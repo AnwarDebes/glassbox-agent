@@ -41,7 +41,8 @@ async function tab() {
 }
 function status(text, cls) { const s = $('status'); s.textContent = text; s.className = 'status ' + (cls || 'idle'); }
 
-// Load the core into every frame that lacks it and return the frame holding the most questions.
+// Check for a human verification request in every readable frame before acting.
+// Otherwise use the frame with the most answer fields, as before.
 async function frameFor(tabId) {
   const run = (target, what) => chrome.scripting.executeScript({target, ...what});
   let res;
@@ -49,21 +50,24 @@ async function frameFor(tabId) {
   catch (e) { res = await run({tabId}, {func: () => typeof globalThis.gbxStep === 'function'}); }
   const need = res.filter(r => !r.result).map(r => r.frameId);
   for (const frameId of need) { try { await run({tabId, frameIds: [frameId]}, {files: CORE}); } catch (e) {} }
-  let best = {frameId: 0, n: -1};
+  let best = null;
   for (const r of res) {
     try {
-      const [c] = await run({tabId, frameIds: [r.frameId]}, {func: () => { try { return gbxCount(); } catch (e) { return -1; } }});
-      const n = c && typeof c.result === 'number' ? c.result : -1;
-      if (n > best.n || (n === best.n && r.frameId === 0)) best = {frameId: r.frameId, n};
+      const [c] = await run({tabId, frameIds: [r.frameId]}, {func: () => gbxFrameState()});
+      if (!c?.result) continue;
+      const {count: n, stop} = c.result;
+      if (stop?.reason === 'verification') return {stop};
+      if (!best || n > best.n || (n === best.n && r.frameId === 0)) best = {frameId: r.frameId, n};
     } catch (e) {}
   }
-  return best.frameId;
+  return best || {stop: {reason: 'error', why: 'The extension could not read any frame'}};
 }
 async function oneStep(tabId, dry) {
-  const frameId = await frameFor(tabId);
+  const {frameId, stop} = await frameFor(tabId);
+  if (stop) return {done: true, ...stop};
   const [r] = await chrome.scripting.executeScript({target: {tabId, frameIds: [frameId]},
     func: (p, m, o) => gbxStep(p, m, o), args: [persona(), memory, {dry}]});
-  const out = r.result || {done: true, why: 'the page did not answer'};
+  const out = r?.result || {done: true, reason: 'error', why: 'The page did not answer'};
   delete out.feats; delete out.obs;
   return out;
 }
@@ -102,13 +106,22 @@ async function go(mode) {  // mode: 'run' | 'step' | 'peek'
     for (let i = 0; i < 400; i++) {
       if (stopAsked) { status(`Stopped by you after ${count} actions.`, 'idle'); break; }
       const r = await oneStep(t.id, mode === 'peek');
-      if (r.done) { status(`${r.stuck ? 'Stopped' : 'Finished'}: ${count} actions in ${((Date.now() - t0) / 1000).toFixed(1)} s. ${r.why}.`, r.stuck ? 'bad' : 'ok'); break; }
+      if (r.done) {
+        const completed = r.reason === 'completed';
+        const label = completed ? 'Finished' : r.reason === 'verification' ? 'Human verification required' : 'Stopped';
+        const stats = mode === 'peek' ? 'Preview only' :
+          `${count} ${count === 1 ? 'action' : 'actions'} in ${((Date.now() - t0) / 1000).toFixed(1)} s`;
+        status(`${label}. ${r.why}. ${stats}.`, completed ? 'ok' : 'bad');
+        break;
+      }
       if (mode === 'peek') { show(r.entry, true); status('This is what it would do next. Nothing was changed.', 'idle'); break; }
       memory[r.key] = (memory[r.key] || 0) + 1; count++;
       show(r.entry, false);
+      if (r.entry.error) { status('Stopped. The last action failed. See the log for details.', 'bad'); break; }
       status(`Working… ${count} actions`, 'running');
       if (r.entry.kind === 'button' || r.entry.kind === 'link') await settle(t.id);
       if (mode === 'step') { status(`Did one action (${count} so far). Press “One step” again or “Answer this page”.`, 'idle'); break; }
+      if (i === 399) { status('Stopped at the 400 action limit. Completion is unconfirmed.', 'bad'); break; }
       if (delay) await sleep(delay);
     }
   } catch (e) {

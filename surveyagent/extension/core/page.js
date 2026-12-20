@@ -1,6 +1,6 @@
 // Eyes: list the controls of the survey on this page.
 // One file, used both by the Chrome extension and by the Python trainer (agent.py reads it).
-// gbxObserve() returns {cands, error, url}; the elements themselves are kept in window.__gbxEls by id.
+// gbxObserve() returns {cands, error, url, stop}; the elements themselves are kept in window.__gbxEls by id.
 globalThis.gbxObserve = function () {
   const txt = el => (el ? (el.innerText || el.textContent || '') : '').replace(/\s+/g, ' ').trim();
   const shown = el => { if (!el) return false; const r = el.getBoundingClientRect(), s = getComputedStyle(el);
@@ -175,5 +175,42 @@ globalThis.gbxObserve = function () {
     const ge = hasErr(node);
     entries.forEach(e => { e.qtext = q; e.required = req; e.gerror = ge; });
   }
-  return {cands: out, error: hasErr(document.body), url: location.pathname};
+  const error = hasErr(document.body);
+  // A page without fields is not evidence of submission. These observations can only
+  // end a run. They never supply new actions or change the model's input features.
+  function stopReason() {
+    const text = document.body?.innerText || '';
+    const human = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|’re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|’m) not a robot|bekreft at du er et menneske)\b/i;
+    if (human.test(text.replace(/\s+/g, ' ')))
+      return {reason: 'verification', why: 'This page asks for human verification'};
+    if (out.some(c => c.kind !== 'button' && c.kind !== 'link')) return null;
+
+    const lines = text.split('\n').map(s => s.trim());
+    if (lines.some(s => /^(?:survey (?:closed|expired)|this survey is (?:closed|no longer available)|you (?:do not|did not) qualify(?: for this survey)?)[.!]?$/i.test(s)))
+      return {reason: 'closed', why: 'The survey is closed or unavailable'};
+    // Recognize a SurveyJS receipt before applying the generic error heuristic.
+    const receipt = document.querySelector('.sd-completedpage');
+    if (!out.length && vis(receipt) && /^Thanks for your feedback[.!]/i.test(txt(receipt)))
+      return {reason: 'completed', why: 'SurveyJS displays its feedback confirmation'};
+    if (error) return {reason: 'error', why: 'The page reports an error and has no supported answer fields'};
+    if (lines.some(s => /^(?:your (?:response|answers?) (?:has|have) been (?:recorded|submitted)|all done, thanks|survey completed)[.!]?$/i.test(s)))
+      return {reason: 'completed', why: 'The page shows a completion message'};
+
+    if (!out.length) return {reason: 'unconfirmed', why: 'No visible controls or completion message found'};
+    // A group of plain buttons under a question may represent choices. Report it
+    // without treating the buttons as fields or guessing which one to press.
+    if (lines.some(s => s.endsWith('?'))) {
+      const siblings = new Map();
+      for (const c of out) {
+        if (c.kind !== 'button' || c.submit || !c.label) continue;
+        const parent = globalThis.__gbxEls[c.id].el.parentElement;
+        siblings.set(parent, (siblings.get(parent) || 0) + 1);
+      }
+      const size = Math.max(0, ...siblings.values());
+      if (size >= 2) return {reason: 'unsupported',
+        why: size + ' buttons may be answer choices. This layout needs manual review'};
+    }
+    return null;
+  }
+  return {cands: out, error, url: location.pathname, stop: stopReason()};
 };

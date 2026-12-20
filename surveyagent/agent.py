@@ -460,7 +460,8 @@ async def observe(page):
             return await page.evaluate(EXTRACT_JS)
         except Exception:
             await page.wait_for_timeout(100)
-    return {"cands": [], "error": False, "url": ""}
+    return {"cands": [], "error": True, "url": "",
+            "stop": {"reason": "error", "why": "Could not read the page"}}
 
 
 async def act(page, c, text=None, value=None):
@@ -551,7 +552,7 @@ async def episode(page, server, seed, split, mode, model=None, tmodel=None, eps=
 
 
 async def run_url(url, persona, model, tmodel, headed=True, slow=150, max_steps=300):
-    """Drive any survey page: the Tsetlin Machine picks each action until no controls are left."""
+    """Drive a test page until the shared reader reports a stop or the action limit is reached."""
     from playwright.async_api import async_playwright
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(channel=os.environ.get("GBX_CHANNEL", "chrome") or None,
@@ -562,8 +563,9 @@ async def run_url(url, persona, model, tmodel, headed=True, slow=150, max_steps=
         while steps < max_steps:
             obs = await observe(page)
             cands = obs["cands"]
-            if not cands:
-                print("no controls left on the page: finished")
+            if obs.get("stop"):
+                stop = obs["stop"]
+                print(f"{stop['reason']}: {stop['why']}")
                 break
             feats = featurize(obs, persona, memory)
             sc = model.scores(feats)

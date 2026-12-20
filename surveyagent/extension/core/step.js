@@ -24,18 +24,22 @@
   const isOn = el => el.tagName === 'INPUT' ? el.checked : el.getAttribute('aria-checked') === 'true';
 
   // how many questions this frame holds; the side panel works in the frame with the most
-  globalThis.gbxCount = () => gbxObserve().cands.filter(c => c.kind !== 'button' && c.kind !== 'link').length;
+  globalThis.gbxFrameState = () => {
+    const {cands, stop} = gbxObserve();
+    return {count: cands.filter(c => c.kind !== 'button' && c.kind !== 'link').length, stop};
+  };
+  globalThis.gbxCount = () => gbxFrameState().count;
 
   globalThis.gbxStep = (persona, memory, opts) => {
     opts = opts || {};
     const obs = gbxObserve(), cands = obs.cands;
-    if (!cands.length) return {done: true, why: 'no controls left on the page'};
+    if (obs.stop) return {done: true, ...obs.stop};
     const feats = gbxFeaturize(obs, persona, memory);
     let a = 0, best = -Infinity;
     feats.forEach((f, i) => { const s = gbxScores(GBX_POLICY, f), d = s[1] - s[0]; if (d > best) { best = d; a = i; } });
     const c = cands[a];
     if (cands.every(x => x.kind === 'button' || x.kind === 'link') && !gbxIsForward(c.label))
-      return {done: true, why: 'no questions left on the page'};
+      return {done: true, reason: 'unconfirmed', why: 'Only buttons or links found. Completion is unconfirmed'};
     const key = gbxMemKey(obs, c);
     if ((memory[key] || 0) >= 3) return {done: true, stuck: true, why: 'stuck: the same action came up four times (' + c.kind + ' "' + c.label.slice(0, 40) + '")'};
     let text = null, value = null, tkind = null;

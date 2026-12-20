@@ -264,12 +264,66 @@ the last three kinds it is one of three fixed sentences per attitude (<code>FREE
 </ul>
 <p>The element is outlined in red for half a second so a person can follow.</p>
 <h3>3.7 When it stops</h3>
-<ul>
-<li>No controls are left on the page.</li>
-<li>Only buttons and links are left and the top choice is not a forward button ("no questions left").</li>
-<li>The same action has been chosen four times ("stuck"). This is the signal that something is wrong.</li>
-<li>The person presses Stop, or 400 actions have been done.</li>
-</ul>
+<p>The page reader reports a stop reason, and the panel shows it. Only a recognised completion message is
+shown as <strong>Finished</strong> (green); every other stop is shown as <strong>Stopped</strong> so that an empty or unreadable page
+is never mistaken for success.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>When</th>
+<th>Shown as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>completed</code></td>
+<td>No answer fields are left and the page shows a completion message ("your response has been recorded", "all done, thanks", a SurveyJS completion page)</td>
+<td>Finished</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td>The page asks the visitor to prove they are human, in any frame. Checked before anything is scored; the agent does not attempt it</td>
+<td>Human verification required</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>The page says the survey is closed, expired, or that the visitor did not qualify</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td><code>unsupported</code></td>
+<td>Only plain buttons under a question are left, which may be answer choices the reader cannot treat as a question</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td><code>unconfirmed</code></td>
+<td>Nothing is left to answer but no completion message was recognised; or only buttons and links remain and the top choice is not a forward button</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>The page could not be read, or reports an error with no answer fields</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td>stuck</td>
+<td>The same action was chosen four times</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td>action failed</td>
+<td>The last action threw an error</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>400 actions</td>
+<td>Stopped</td>
+</tr>
+</tbody>
+</table>
+<p>The person can also press Stop.</p>
 <hr />
 <h2>4. The Chrome extension</h2>
 <h3>4.1 Files (<code>glassbox/surveyagent/extension/</code>)</h3>
@@ -721,6 +775,11 @@ core on the hand-written pages; 3.4 seconds for the 21-action JotForm survey.</p
 <td>The decision logic was ported to JavaScript and packaged as a Chrome extension.</td>
 <td>The agent now runs with no Python and no server.</td>
 </tr>
+<tr>
+<td>11</td>
+<td>Stop reasons added (by a second assistant, reviewed and kept): completion is only reported when a completion message is seen, and the agent stops at human-verification pages. A shortcut that changed the ranking on specially marked local test files was removed, so tests exercise the same code as real use.</td>
+<td>"Finished" can be trusted; the old build showed it even on a page with no fields.</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -821,6 +880,10 @@ retrain, and run <code>export_model.py</code>. The extension reads the kinds and
 <tr>
 <td><code>python tests/run_js.py url &lt;address&gt;</code></td>
 <td>read the log by hand</td>
+</tr>
+<tr>
+<td><code>node tests/mobrog_verification.cjs</code></td>
+<td>prints PASS: recorded text of a human-verification page stops the run before any control is scored</td>
 </tr>
 </tbody>
 </table>

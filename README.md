@@ -9,5 +9,5 @@ and shown with the rule behind it. For testing surveys you own or that exist for
 
 Start with `surveyagent/docs/HANDOVER.md`, which describes everything, and `surveyagent/README.md`.
 
-Exported on 20 December 2026 from commit `f7fd52c` of the local branch `feat/tsetlin-survey-agent`
+Exported on 20 December 2026 from commit `4463a5e` of the local branch `feat/tsetlin-survey-agent`
 in `glassbox-studio`.

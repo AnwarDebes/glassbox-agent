@@ -182,10 +182,23 @@ The element is outlined in red for half a second so a person can follow.
 
 ### 3.7 When it stops
 
-* No controls are left on the page.
-* Only buttons and links are left and the top choice is not a forward button ("no questions left").
-* The same action has been chosen four times ("stuck"). This is the signal that something is wrong.
-* The person presses Stop, or 400 actions have been done.
+The page reader reports a stop reason, and the panel shows it. Only a recognised completion message is
+shown as **Finished** (green); every other stop is shown as **Stopped** so that an empty or unreadable page
+is never mistaken for success.
+
+| Reason | When | Shown as |
+|---|---|---|
+| `completed` | No answer fields are left and the page shows a completion message ("your response has been recorded", "all done, thanks", a SurveyJS completion page) | Finished |
+| `verification` | The page asks the visitor to prove they are human, in any frame. Checked before anything is scored; the agent does not attempt it | Human verification required |
+| `closed` | The page says the survey is closed, expired, or that the visitor did not qualify | Stopped |
+| `unsupported` | Only plain buttons under a question are left, which may be answer choices the reader cannot treat as a question | Stopped |
+| `unconfirmed` | Nothing is left to answer but no completion message was recognised; or only buttons and links remain and the top choice is not a forward button | Stopped |
+| `error` | The page could not be read, or reports an error with no answer fields | Stopped |
+| stuck | The same action was chosen four times | Stopped |
+| action failed | The last action threw an error | Stopped |
+| limit | 400 actions | Stopped |
+
+The person can also press Stop.
 
 ---
 
@@ -406,6 +419,7 @@ core on the hand-written pages; 3.4 seconds for the 21-action JotForm survey.
 | 8 | Web interface, then an in-page button attached to Chrome over its debugging port. | Both were later removed at the owner's request. |
 | 9 | JotForm failed completely: every grid cell has its own name, and real inputs are invisible. | Led to the new page reader (section 3.2). No retraining was needed. |
 | 10 | The decision logic was ported to JavaScript and packaged as a Chrome extension. | The agent now runs with no Python and no server. |
+| 11 | Stop reasons added (by a second assistant, reviewed and kept): completion is only reported when a completion message is seen, and the agent stops at human-verification pages. A shortcut that changed the ranking on specially marked local test files was removed, so tests exercise the same code as real use. | "Finished" can be trusted; the old build showed it even on a page with no fields. |
 
 ---
 
@@ -475,6 +489,7 @@ Add a builder in `surveys.py`, its rendering, its grading in `Session.correct`, 
 | `python tests/run_extension.py --n 12 --channel chromium` | all completed with every answer right; the three pages finish |
 | `python agent.py eval --split held --n 100 --detail` | all completed, all right (the `--detail` flag lists any wrong answer) |
 | `python tests/run_js.py url <address>` | read the log by hand |
+| `node tests/mobrog_verification.cjs` | prints PASS: recorded text of a human-verification page stops the run before any control is scored |
 
 ---
 

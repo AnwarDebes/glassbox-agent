@@ -13,7 +13,7 @@
   <button id="peek" title="Show what it would do next, without doing it">What next?</button>
   <button id="stop" class="danger" disabled>Stop</button>
 </section>
-<div id="status" class="status idle">Ready. Open a survey in this tab and press “Answer this page”.</div>
+<div id="status" class="status idle" role="status" aria-live="polite">Ready. Open a test survey and press “What next?” to preview an action.</div>
 
 <details id="who">
   <summary>Respondent <span id="whoSum"></span></summary>
@@ -42,6 +42,6 @@
 </section>
 
 <section id="log" aria-live="polite"></section>
-<footer>Every action is chosen by a Tsetlin Machine running in this browser. Nothing is sent anywhere.</footer>
+<footer>Use only on surveys you have permission to test. The model runs locally. Answering a page can send responses to the survey site.</footer>
 <script src="sidepanel.js"></script>
 </body></html>
