@@ -238,6 +238,7 @@ After changing any file in the folder, press the reload arrow on the extension's
 | **Stop** | Stops after the current action. |
 | **Control** | *Automatic*: runs on its own. *Ask me before each action*: shows each proposed action, outlines it on the page with a dashed line, and waits for **Approve** or **Stop here**. |
 | **Ask me before it submits** | On by default. Even in automatic mode, pauses before a button that hands in the answers (submit, send, finish, complete, done). Untick for a fully automatic run. |
+| **Show a pointer on the page** | On by default. A drawn pointer glides to each control just before the agent uses it, labelled "click", "type" or "set". It is only a picture for the person watching: it sends no mouse events. |
 | **Save report of this run** | Downloads an HTML page with every action (time, question, answer, clause), the respondent and how the run ended. |
 | **Respondent** | Who is answering. Saved in the browser between sessions. |
 | **Speed** | Pause between actions: slow, medium or none. |

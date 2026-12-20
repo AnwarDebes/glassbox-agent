@@ -56,7 +56,7 @@ async def main():
             await panel.select_option("#mode", mode)
             await panel.eval_on_selector("#asksubmit", "(e, v) => { e.checked = v; e.dispatchEvent(new Event('change')); }", ask_submit)
             await panel.click("#run")
-            asked, badges = [], set()
+            asked, badges, pointer = [], set(), set()
             for _ in range(900):  # the extension page's security policy forbids wait_for_function, so poll
                 try:  # the page may be between two pages of the survey
                     b = await page.evaluate("() => { const h = document.documentElement.querySelector(':scope > div[data-gbx-overlay]'); return h ? h.getAttribute('data-gbx-overlay') : ''; }")
@@ -64,6 +64,12 @@ async def main():
                     b = ""
                 if b:
                     badges.add(b)
+                try:
+                    cur = await page.evaluate("() => { const h = document.documentElement.querySelector(':scope > div[data-gbx-cursor]'); return h ? h.getAttribute('data-gbx-cursor') : ''; }")
+                except Exception:
+                    cur = ""
+                if cur:
+                    pointer.add(cur)
                 if await panel.evaluate("() => !document.getElementById('pending').hidden"):
                     asked.append(await panel.inner_text("#ptext"))
                     await panel.click("#approve")
@@ -72,7 +78,7 @@ async def main():
                     break
                 await asyncio.sleep(0.05)
             rep = await panel.evaluate("() => { const r = gbxReport(); return {n: r.actions.length, rows: (r.html.match(/<tr><td>/g) || []).length, result: r.info.result}; }")
-            extra.update(asked=asked, badges=sorted(badges), report=rep)
+            extra.update(asked=asked, badges=sorted(badges), report=rep, pointer=len(pointer))
             st = await panel.inner_text("#status")
             log = await panel.eval_on_selector_all("#log .st", "els => els.map(e => e.innerText.split('\\n')[0])")
             body = " ".join((await page.inner_text("body")).split())[:300]
@@ -103,9 +109,10 @@ async def main():
         # monitoring: the badge on the page, approval of every action, approval before submitting, the report
         page_url = (HERE / "external_test.html").as_uri()
         st, log, _ = await run_on(page_url, mode="ask")
-        ok1 = st.startswith("Finished") and len(extra["asked"]) == len(log) == extra["report"]["n"] == extra["report"]["rows"]
+        ok1 = (st.startswith("Finished") and len(extra["asked"]) == len(log) == extra["report"]["n"] == extra["report"]["rows"]
+               and extra["pointer"] >= 5)
         print(f"ask before each action: {'PASS' if ok1 else 'FAIL'}  approvals {len(extra['asked'])}, actions {len(log)}, "
-              f"report rows {extra['report']['rows']}, badges seen {extra['badges']}, status: {st[:40]}")
+              f"report rows {extra['report']['rows']}, badges seen {extra['badges']}, pointer positions seen {extra['pointer']}, status: {st[:40]}")
         st, log, _ = await run_on(page_url, mode="auto", ask_submit=True)
         ok2 = st.startswith("Finished") and len(extra["asked"]) == 1 and "hands in the answers" in extra["asked"][0]
         print(f"automatic, ask before submitting: {'PASS' if ok2 else 'FAIL'}  approvals {len(extra['asked'])} "

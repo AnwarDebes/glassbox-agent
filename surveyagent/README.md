@@ -117,6 +117,9 @@ In the panel:
   the answers (submit, send, finish, complete, done). Untick it for a fully automatic run.
 * While it works, a badge at the top of the page says so ("Tsetlin agent is working · action 7", or "waiting
   for approval", or how it ended), so anyone looking at the page can see that an agent is acting.
+* **Show a pointer on the page** (on by default): a drawn pointer glides to each control just before the
+  agent uses it, labelled "click", "type" or "set". It is a picture for the person watching. It sends no
+  mouse events, so the page cannot tell it is there.
 * **Save report of this run** downloads a page listing every action with the time, the question, the answer
   and the clause that chose it, plus the respondent and how the run ended.
 * **Answer this page** runs until the survey is finished.
@@ -134,7 +137,7 @@ How it is built:
 | `core/tm.js` | Tsetlin Machine inference over the exported clauses |
 | `core/model.js` | the trained clauses, written by `python export_model.py` |
 | `core/step.js` | one step: read, score, act |
-| `core/overlay.js` | the badge shown on the page while the agent works |
+| `core/overlay.js` | the badge and the pointer shown on the page while the agent works |
 | `sidepanel.*`, `background.js` | the panel and its loop |
 
 The page reader handles: named radio and checkbox groups; options that share no name (grouped by table

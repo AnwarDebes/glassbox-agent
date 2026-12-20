@@ -61,7 +61,14 @@
                    rule: gbxExplain(GBX_POLICY, feats[a]), score: best,
                    submit: (c.kind === 'button' || c.kind === 'link') && SUBMIT_RX.test(c.label || '')};
     const rec = __gbxEls[c.id], el = rec.el, t = rec.target;
-    if (opts.dry) { if (opts.mark) mark(t); return opts.lean ? {done: false, key, entry} : {done: false, key, entry, feats, obs}; }
+    if (opts.dry) {
+      if (opts.mark) mark(t);
+      if (!opts.lean) return {done: false, key, entry, feats, obs};
+      // where the control is on screen, for the pointer the panel draws before acting
+      try { t.scrollIntoView({block: 'center'}); } catch (e) {}
+      const r = t.getBoundingClientRect();
+      return {done: false, key, entry, at: {x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2}};
+    }
     unmark();
     try {
       flash(t);

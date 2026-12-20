@@ -24,7 +24,7 @@ function summary() {
 async function saveSettings() {
   const o = {};
   document.querySelectorAll('[id^=p_], #speed, #mode').forEach(e => o[e.id] = e.value);
-  o.rules = $('rules').checked; o.asksubmit = $('asksubmit').checked;
+  o.rules = $('rules').checked; o.asksubmit = $('asksubmit').checked; o.cursor = $('cursor').checked;
   await chrome.storage.local.set({gbx: o});
   summary();
 }
@@ -68,7 +68,19 @@ async function oneStep(tabId, dry, mark) {
   if (stop) return {done: true, ...stop};
   const [r] = await chrome.scripting.executeScript({target: {tabId, frameIds: [frameId]},
     func: (p, m, o) => gbxStep(p, m, o), args: [persona(), memory, {dry, mark, lean: true}]});
-  return r?.result || {done: true, reason: 'error', why: 'The page did not answer'};
+  const out = r?.result || {done: true, reason: 'error', why: 'The page did not answer'};
+  out.frameId = frameId;
+  return out;
+}
+// Move the drawn pointer to the control the agent is about to use, in the frame that holds it.
+async function point(tabId, peek, ms) {
+  if (!peek.at || !$('cursor').checked) return;
+  const e = peek.entry, label = e.what === 'click' ? 'click' : e.what === 'type' ? 'type' : 'set';
+  try {
+    await chrome.scripting.executeScript({target: {tabId, frameIds: [peek.frameId]},
+      func: (x, y, l, m) => globalThis.gbxCursor && gbxCursor(x, y, l, m), args: [peek.at.x, peek.at.y, label, ms]});
+    if (ms) await sleep(ms + 80);
+  } catch (err) {}
 }
 // The badge on the page itself, so the person looking at the page sees that the agent is at work.
 async function badge(tabId, state, text) {
@@ -134,11 +146,13 @@ async function go(mode) {  // mode: 'run' | 'step' | 'peek'
       }
       if (mode === 'peek') { show(peek.entry, true); status('This is what it would do next. Nothing was changed.', 'idle'); break; }
       if (askAll || (askSubmit && peek.entry.submit)) {
+        await point(t.id, peek, 220);
         status(peek.entry.submit ? 'Waiting for you: it is about to submit.' : 'Waiting for your approval.', 'running');
         await badge(t.id, 'waiting', 'Tsetlin agent is waiting for approval');
         if (!await ask(peek.entry)) { end(`Stopped by you after ${count} actions.`, 'idle', 'stopped'); break; }
       }
       await badge(t.id, 'working', `Tsetlin agent is working · action ${count + 1}`);
+      await point(t.id, peek, delay >= 600 ? 450 : delay > 0 ? 220 : 0);
       const r = await oneStep(t.id, false);
       if (r.done) continue;  // the page changed between looking and acting: look again
       memory[r.key] = (memory[r.key] || 0) + 1; count++;
@@ -189,7 +203,7 @@ $('run').onclick = () => go('run');
 $('step').onclick = () => go('step');
 $('peek').onclick = () => go('peek');
 $('stop').onclick = () => { stopAsked = true; if (decide) decide(false); };
-document.querySelectorAll('[id^=p_], #speed, #mode, #asksubmit').forEach(e => e.addEventListener('change', saveSettings));
+document.querySelectorAll('[id^=p_], #speed, #mode, #asksubmit, #cursor').forEach(e => e.addEventListener('change', saveSettings));
 $('rules').addEventListener('change', () => { document.body.classList.toggle('norules', !$('rules').checked); saveSettings(); });
 loadSettings();
 tab().then(t => { if (t) $('page').textContent = t.title || t.url; }).catch(() => {});
