@@ -111,6 +111,14 @@ choose the `extension` folder. Pin the icon; clicking it opens the panel.
 
 In the panel:
 
+* **Control** chooses how much it does alone. *Automatic* runs on its own; *Ask me before each action* shows
+  every proposed action, outlines it on the page, and waits for **Approve** or **Stop here**.
+* **Ask me before it submits** (on by default) pauses even in automatic mode before a button that hands in
+  the answers (submit, send, finish, complete, done). Untick it for a fully automatic run.
+* While it works, a badge at the top of the page says so ("Tsetlin agent is working · action 7", or "waiting
+  for approval", or how it ended), so anyone looking at the page can see that an agent is acting.
+* **Save report of this run** downloads a page listing every action with the time, the question, the answer
+  and the clause that chose it, plus the respondent and how the run ended.
 * **Answer this page** runs until the survey is finished.
 * **One step** does a single action; **What next?** shows the next action without doing it.
 * **Stop** halts a run.
@@ -126,6 +134,7 @@ How it is built:
 | `core/tm.js` | Tsetlin Machine inference over the exported clauses |
 | `core/model.js` | the trained clauses, written by `python export_model.py` |
 | `core/step.js` | one step: read, score, act |
+| `core/overlay.js` | the badge shown on the page while the agent works |
 | `sidepanel.*`, `background.js` | the panel and its loop |
 
 The page reader handles: named radio and checkbox groups; options that share no name (grouped by table

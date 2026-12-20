@@ -15,6 +15,12 @@
 </section>
 <div id="status" class="status idle" role="status" aria-live="polite">Ready. Open a test survey and press “What next?” to preview an action.</div>
 
+<div id="pending" class="pending" hidden>
+  <div class="ptitle">The agent wants to:</div>
+  <div id="ptext"></div>
+  <div class="prow"><button id="approve" class="primary">Approve</button><button id="reject" class="danger">Stop here</button></div>
+</div>
+
 <details id="who">
   <summary>Respondent <span id="whoSum"></span></summary>
   <div class="grid">
@@ -37,10 +43,13 @@
 </details>
 
 <section class="opts">
+  <label>Control <select id="mode"><option value="auto">Automatic: it runs on its own</option><option value="ask">Ask me before each action</option></select></label>
+  <label class="check"><input type="checkbox" id="asksubmit" checked> Ask me before it submits the answers</label>
   <label>Speed <select id="speed"><option value="600">Slow, easy to follow</option><option value="200" selected>Medium</option><option value="0">Full speed</option></select></label>
   <label class="check"><input type="checkbox" id="rules" checked> Show the rule behind each action</label>
 </section>
 
+<section class="bar"><button id="report" disabled title="Save a file listing every action of this run">Save report of this run</button></section>
 <section id="log" aria-live="polite"></section>
 <footer>Use only on surveys you have permission to test. The model runs locally. Answering a page can send responses to the survey site.</footer>
 <script src="sidepanel.js"></script>

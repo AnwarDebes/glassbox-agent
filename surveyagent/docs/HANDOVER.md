@@ -236,6 +236,9 @@ After changing any file in the folder, press the reload arrow on the extension's
 | **One step** | Does one action and waits. |
 | **What next?** | Shows the action it would take and the rule behind it, and changes nothing. |
 | **Stop** | Stops after the current action. |
+| **Control** | *Automatic*: runs on its own. *Ask me before each action*: shows each proposed action, outlines it on the page with a dashed line, and waits for **Approve** or **Stop here**. |
+| **Ask me before it submits** | On by default. Even in automatic mode, pauses before a button that hands in the answers (submit, send, finish, complete, done). Untick for a fully automatic run. |
+| **Save report of this run** | Downloads an HTML page with every action (time, question, answer, clause), the respondent and how the run ended. |
 | **Respondent** | Who is answering. Saved in the browser between sessions. |
 | **Speed** | Pause between actions: slow, medium or none. |
 | **Show the rule** | Shows or hides the clause under each action. |
@@ -250,7 +253,12 @@ inside an iframe is found. Each step is one `chrome.scripting.executeScript` cal
 that frame and returns the log entry. After a button it waits for the tab to finish loading. The "already
 acted" memory is kept in the panel and passed in at each step, so it survives page changes.
 
-Everything runs in the browser. No data leaves the machine.
+**Seeing what it does.** While a run is active the page itself carries a badge at the top ("Tsetlin agent is
+working · action 7", "waiting for approval", and how it ended), added by `core/overlay.js`. It sits outside
+`<body>` in a shadow root, so the page reader never sees it and it cannot be clicked. The panel always looks
+first (a dry step) and then acts, which is how it can ask for approval and notice a submit button in advance.
+
+The model runs in the browser. Answering a page can of course send the answers to the survey's own site.
 
 ---
 
@@ -486,7 +494,7 @@ Add a builder in `surveys.py`, its rendering, its grading in `Session.correct`, 
 |---|---|
 | `python tests/run_js.py generated --n 60` | all completed, all answers right, all controls identical |
 | `python tests/run_js.py pages` | each page ends at "All done, thanks!" |
-| `python tests/run_extension.py --n 12 --channel chromium` | all completed with every answer right; the three pages finish |
+| `python tests/run_extension.py --n 12 --channel chromium` | all completed with every answer right; the three pages finish; the three monitoring checks print PASS (approval before each action, approval before submitting only, fully automatic), each with the page badge seen |
 | `python agent.py eval --split held --n 100 --detail` | all completed, all right (the `--detail` flag lists any wrong answer) |
 | `python tests/run_js.py url <address>` | read the log by hand |
 | `node tests/mobrog_verification.cjs` | prints PASS: recorded text of a human-verification page stops the run before any control is scored |

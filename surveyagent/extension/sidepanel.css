@@ -26,3 +26,9 @@ input, select { width: 100%; margin-top: 2px; padding: 5px 6px; border: 1px soli
 .st.peek { border-style: dashed; } .st .err { color: var(--bad); }
 body.norules .st code { display: none; }
 footer { padding: 4px 14px 14px; color: var(--mute); font-size: 11px; }
+.pending { margin: 0 14px 10px; padding: 9px 10px; border: 2px solid #b26a00; border-radius: 8px; background: #fff8ec; }
+.pending[hidden] { display: none; }
+.ptitle { font-weight: 600; color: #b26a00; margin-bottom: 4px; } #ptext b { color: var(--acc); } #ptext .q { color: var(--mute); }
+.prow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .prow .primary { grid-column: auto; }
+#report { grid-column: 1 / -1; }
+.opts label.check { margin-bottom: 6px; } .opts label.check:last-child { margin-bottom: 0; }

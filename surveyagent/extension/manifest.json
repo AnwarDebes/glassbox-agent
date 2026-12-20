@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tsetlin Survey Agent",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Answers the survey on the current page. Every action is chosen by a Tsetlin Machine and shown with the rule behind it.",
   "minimum_chrome_version": "116",
   "permissions": ["sidePanel", "scripting", "storage", "tabs"],

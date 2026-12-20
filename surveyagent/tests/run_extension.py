@@ -39,7 +39,9 @@ async def main():
         ext_id = sw.url.split("/")[2]
         print("extension loaded, id", ext_id)
 
-        async def run_on(url, persona=None):
+        extra = {}
+
+        async def run_on(url, persona=None, mode="auto", ask_submit=False):
             page = await ctx.new_page()
             await page.goto(url, wait_until="domcontentloaded")
             await page.wait_for_timeout(2500 if url.startswith("http") and "127.0.0.1" not in url else 200)
@@ -51,11 +53,26 @@ async def main():
                     val = ", ".join(v) if isinstance(v, list) else ("yes" if v is True else "no" if v is False else str(v))
                     await panel.eval_on_selector(f"#p_{k}", "(e, v) => { e.value = v; e.dispatchEvent(new Event('change')); }", val)
             await panel.select_option("#speed", "0")
+            await panel.select_option("#mode", mode)
+            await panel.eval_on_selector("#asksubmit", "(e, v) => { e.checked = v; e.dispatchEvent(new Event('change')); }", ask_submit)
             await panel.click("#run")
-            for _ in range(600):  # the extension page's security policy forbids wait_for_function, so poll
-                if await panel.evaluate("() => document.getElementById('stop').disabled && !/Working|Ready/.test(document.getElementById('status').textContent)"):
+            asked, badges = [], set()
+            for _ in range(900):  # the extension page's security policy forbids wait_for_function, so poll
+                try:  # the page may be between two pages of the survey
+                    b = await page.evaluate("() => { const h = document.documentElement.querySelector(':scope > div[data-gbx-overlay]'); return h ? h.getAttribute('data-gbx-overlay') : ''; }")
+                except Exception:
+                    b = ""
+                if b:
+                    badges.add(b)
+                if await panel.evaluate("() => !document.getElementById('pending').hidden"):
+                    asked.append(await panel.inner_text("#ptext"))
+                    await panel.click("#approve")
+                    continue
+                if await panel.evaluate("() => document.getElementById('stop').disabled && !/Working|Ready|Waiting/.test(document.getElementById('status').textContent)"):
                     break
-                await asyncio.sleep(0.15)
+                await asyncio.sleep(0.05)
+            rep = await panel.evaluate("() => { const r = gbxReport(); return {n: r.actions.length, rows: (r.html.match(/<tr><td>/g) || []).length, result: r.info.result}; }")
+            extra.update(asked=asked, badges=sorted(badges), report=rep)
             st = await panel.inner_text("#status")
             log = await panel.eval_on_selector_all("#log .st", "els => els.map(e => e.innerText.split('\\n')[0])")
             body = " ".join((await page.inner_text("body")).split())[:300]
@@ -83,6 +100,19 @@ async def main():
             if a.url and u in a.url:
                 for l in log:
                     print("     ", l[:110])
+        # monitoring: the badge on the page, approval of every action, approval before submitting, the report
+        page_url = (HERE / "external_test.html").as_uri()
+        st, log, _ = await run_on(page_url, mode="ask")
+        ok1 = st.startswith("Finished") and len(extra["asked"]) == len(log) == extra["report"]["n"] == extra["report"]["rows"]
+        print(f"ask before each action: {'PASS' if ok1 else 'FAIL'}  approvals {len(extra['asked'])}, actions {len(log)}, "
+              f"report rows {extra['report']['rows']}, badges seen {extra['badges']}, status: {st[:40]}")
+        st, log, _ = await run_on(page_url, mode="auto", ask_submit=True)
+        ok2 = st.startswith("Finished") and len(extra["asked"]) == 1 and "hands in the answers" in extra["asked"][0]
+        print(f"automatic, ask before submitting: {'PASS' if ok2 else 'FAIL'}  approvals {len(extra['asked'])} "
+              f"({extra['asked'][0].splitlines()[0][:50] if extra['asked'] else ''}), actions {len(log)}, badges seen {extra['badges']}")
+        st, log, _ = await run_on(page_url, mode="auto", ask_submit=False)
+        ok3 = st.startswith("Finished") and not extra["asked"] and "working" in extra["badges"]
+        print(f"fully automatic: {'PASS' if ok3 else 'FAIL'}  approvals {len(extra['asked'])}, actions {len(log)}, badges seen {extra['badges']}")
         await ctx.close()
 
 asyncio.run(main())

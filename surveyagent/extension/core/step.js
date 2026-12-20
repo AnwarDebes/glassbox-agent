@@ -22,6 +22,13 @@
     t.style.outline = '3px solid #e5484d'; t.style.outlineOffset = '2px';
     setTimeout(() => { t.style.outline = o; t.style.outlineOffset = off; }, 500); };
   const isOn = el => el.tagName === 'INPUT' ? el.checked : el.getAttribute('aria-checked') === 'true';
+  // a button that hands the answers in, as opposed to one that only moves to the next page
+  const SUBMIT_RX = /\b(submit|send|finish|complete|done)\b/i;
+  // "this is what I am about to do": a dashed outline that stays until the next step
+  const unmark = () => { const m = globalThis.__gbxMarked; if (m) { m.el.style.outline = m.o; m.el.style.outlineOffset = m.off; globalThis.__gbxMarked = null; } };
+  const mark = t => { unmark(); try { t.scrollIntoView({block: 'center'}); } catch (e) {}
+    globalThis.__gbxMarked = {el: t, o: t.style.outline, off: t.style.outlineOffset};
+    t.style.outline = '3px dashed #b26a00'; t.style.outlineOffset = '3px'; };
 
   // how many questions this frame holds; the side panel works in the frame with the most
   globalThis.gbxFrameState = () => {
@@ -51,9 +58,11 @@
     }
     const entry = {what: text !== null ? 'type' : value !== null ? 'set slider' : 'click', kind: c.kind, label: (c.label || '').slice(0, 90),
                    question: (c.qtext || '').slice(0, 140), text: text !== null ? text : (value || ''), textKind: tkind,
-                   rule: gbxExplain(GBX_POLICY, feats[a]), score: best};
-    if (opts.dry) return {done: false, key, entry, feats, obs};
+                   rule: gbxExplain(GBX_POLICY, feats[a]), score: best,
+                   submit: (c.kind === 'button' || c.kind === 'link') && SUBMIT_RX.test(c.label || '')};
     const rec = __gbxEls[c.id], el = rec.el, t = rec.target;
+    if (opts.dry) { if (opts.mark) mark(t); return opts.lean ? {done: false, key, entry} : {done: false, key, entry, feats, obs}; }
+    unmark();
     try {
       flash(t);
       if (c.kind === 'radio' || c.kind === 'checkbox') {

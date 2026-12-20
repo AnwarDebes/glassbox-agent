@@ -422,6 +422,18 @@ is never mistaken for success.</p>
 <td>Stops after the current action.</td>
 </tr>
 <tr>
+<td><strong>Control</strong></td>
+<td><em>Automatic</em>: runs on its own. <em>Ask me before each action</em>: shows each proposed action, outlines it on the page with a dashed line, and waits for <strong>Approve</strong> or <strong>Stop here</strong>.</td>
+</tr>
+<tr>
+<td><strong>Ask me before it submits</strong></td>
+<td>On by default. Even in automatic mode, pauses before a button that hands in the answers (submit, send, finish, complete, done). Untick for a fully automatic run.</td>
+</tr>
+<tr>
+<td><strong>Save report of this run</strong></td>
+<td>Downloads an HTML page with every action (time, question, answer, clause), the respondent and how the run ended.</td>
+</tr>
+<tr>
 <td><strong>Respondent</strong></td>
 <td>Who is answering. Saved in the browser between sessions.</td>
 </tr>
@@ -442,7 +454,11 @@ how many answer controls it holds (<code>gbxCount</code>), and works in the fram
 inside an iframe is found. Each step is one <code>chrome.scripting.executeScript</code> call that runs <code>gbxStep</code> in
 that frame and returns the log entry. After a button it waits for the tab to finish loading. The "already
 acted" memory is kept in the panel and passed in at each step, so it survives page changes.</p>
-<p>Everything runs in the browser. No data leaves the machine.</p>
+<p><strong>Seeing what it does.</strong> While a run is active the page itself carries a badge at the top ("Tsetlin agent is
+working · action 7", "waiting for approval", and how it ended), added by <code>core/overlay.js</code>. It sits outside
+<code>&lt;body&gt;</code> in a shadow root, so the page reader never sees it and it cannot be clicked. The panel always looks
+first (a dry step) and then acts, which is how it can ask for approval and notice a submit button in advance.</p>
+<p>The model runs in the browser. Answering a page can of course send the answers to the survey's own site.</p>
 <hr />
 <h2>5. The training side (Python)</h2>
 <p>Not needed to use the agent. Needed to retrain it or measure it.</p>
@@ -871,7 +887,7 @@ retrain, and run <code>export_model.py</code>. The extension reads the kinds and
 </tr>
 <tr>
 <td><code>python tests/run_extension.py --n 12 --channel chromium</code></td>
-<td>all completed with every answer right; the three pages finish</td>
+<td>all completed with every answer right; the three pages finish; the three monitoring checks print PASS (approval before each action, approval before submitting only, fully automatic), each with the page badge seen</td>
 </tr>
 <tr>
 <td><code>python agent.py eval --split held --n 100 --detail</code></td>
