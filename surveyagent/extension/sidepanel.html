@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tsetlin Survey Agent</title>
+<link rel="stylesheet" href="sidepanel.css"></head>
+<body>
+<header>
+  <div class="mark">T</div>
+  <div><h1>Tsetlin Survey Agent</h1><p id="page">No page yet</p></div>
+</header>
+
+<section class="bar">
+  <button id="run" class="primary">Answer this page</button>
+  <button id="step" title="Do one action, then wait">One step</button>
+  <button id="peek" title="Show what it would do next, without doing it">What next?</button>
+  <button id="stop" class="danger" disabled>Stop</button>
+</section>
+<div id="status" class="status idle">Ready. Open a survey in this tab and press “Answer this page”.</div>
+
+<details id="who">
+  <summary>Respondent <span id="whoSum"></span></summary>
+  <div class="grid">
+    <label>Age<input id="p_age" type="number" value="34"></label>
+    <label>Gender<select id="p_gender"><option>male</option><option>female</option></select></label>
+    <label>Attitude<select id="p_disposition"><option value="pos">positive</option><option value="neu">neutral</option><option value="neg">negative</option></select></label>
+    <label>Country<input id="p_country" value="Norway"></label>
+    <label>Work<select id="p_employment"><option value="full">full-time</option><option value="part">part-time</option><option value="self">self-employed</option><option value="student">student</option><option value="retired">retired</option><option value="unemployed">not working</option></select></label>
+    <label>Education<select id="p_education"><option value="primary">primary</option><option value="high">high school</option><option value="bachelor" selected>bachelor</option><option value="master">master</option><option value="phd">PhD</option></select></label>
+    <label>Children at home<select id="p_children"><option value="no">no</option><option value="yes">yes</option></select></label>
+    <label>Has a car<select id="p_car"><option value="yes">yes</option><option value="no">no</option></select></label>
+    <label>Household size<input id="p_household" type="number" value="2"></label>
+    <label>Postal code<input id="p_zip" value="0150"></label>
+    <label>First name<input id="p_name" value="Alex"></label>
+    <label>City<input id="p_city" value="Oslo"></label>
+    <label class="wide">E-mail<input id="p_email" value="test.user@example.com"></label>
+    <label class="wide">Interests, comma separated<input id="p_interests" value="Music, Travel"></label>
+    <label class="wide">Devices owned, comma separated<input id="p_devices" value="Smartphone, Laptop"></label>
+  </div>
+</details>
+
+<section class="opts">
+  <label>Speed <select id="speed"><option value="600">Slow, easy to follow</option><option value="200" selected>Medium</option><option value="0">Full speed</option></select></label>
+  <label class="check"><input type="checkbox" id="rules" checked> Show the rule behind each action</label>
+</section>
+
+<section id="log" aria-live="polite"></section>
+<footer>Every action is chosen by a Tsetlin Machine running in this browser. Nothing is sent anywhere.</footer>
+<script src="sidepanel.js"></script>
+</body></html>

@@ -1,0 +1,931 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tsetlin Survey Agent: complete handover</title><style>@page{size:A4;margin:16mm 15mm}body{font:10.2pt/1.45 "Segoe UI",Arial,sans-serif;color:#1d1d1b;margin:0}
+h1{font-size:21pt;color:#1f5f5b;margin:0 0 6pt}h2{font-size:14pt;color:#1f5f5b;border-bottom:1px solid #cfd8d6;padding-bottom:3pt;margin:18pt 0 6pt;break-after:avoid}
+h3{font-size:11.5pt;margin:12pt 0 4pt;break-after:avoid}p{margin:0 0 6pt}li{margin-bottom:2pt}
+table{border-collapse:collapse;width:100%;margin:5pt 0 9pt;font-size:9.2pt}th,td{border:1px solid #cfd8d6;padding:3pt 6pt;text-align:left;vertical-align:top}th{background:#eef4f3}tr{break-inside:avoid}
+code{font-family:Consolas,monospace;font-size:8.8pt;background:#f3f3ef;padding:0 2pt;border-radius:2pt}
+pre{background:#f5f5f1;border:1px solid #ddd;border-radius:4pt;padding:6pt 8pt;break-inside:avoid;white-space:pre-wrap}pre code{background:none;padding:0;font-size:8.4pt}
+blockquote{margin:5pt 0 7pt;padding:4pt 10pt;border-left:3px solid #1f5f5b;background:#f3f8f7}hr{border:0;border-top:1px solid #cfd8d6;margin:10pt 0}</style></head><body><h1>Tsetlin Survey Agent: complete handover</h1>
+<p>Written 20 December 2026. This document describes the whole project as it stands on that date: what it is,
+how it is built, how it was trained, what was measured, how to run and change it, and what is not done.
+Someone who has never seen the project should be able to pick it up from here.</p>
+<hr />
+<h2>1. What this is, in one page</h2>
+<p>The Tsetlin Survey Agent is a Chrome extension that answers the survey on the page you are looking at.
+It reads the page, decides what to click or type, does it, and repeats until the survey is finished.</p>
+<p>What makes it unusual is how it decides. Every action is chosen by a <strong>Tsetlin Machine</strong>: a small learning
+model whose knowledge is a list of logical rules (AND-clauses over named yes/no facts). There is no neural
+network and no language model. It runs on the CPU, inside the browser, in well under a second per survey,
+and every decision can be shown as the rule that fired.</p>
+<p><strong>Status: working prototype.</strong> It answers its own practice surveys perfectly in the measurements below, and
+it completed two real survey platforms it was not trained on (JotForm, SurveyJS). It has not been tried on
+other platforms, and it has known weaknesses (section 12).</p>
+<p><strong>Intended use.</strong> Testing surveys you own or that exist for testing: checking that a survey can be
+completed, that required questions and skip buttons work, and what a respondent of a given profile would
+answer. It is not built for, and must not be used on, paid survey panels or other people's live research,
+where it would submit invented answers as if they came from a person. It contains nothing for getting past
+bot detection, CAPTCHAs or logins.</p>
+<h3>The five facts to remember</h3>
+<ol>
+<li>The agent people use is the folder <code>glassbox/surveyagent/extension/</code> (load it in Chrome as an unpacked extension).</li>
+<li>The Python files next to it are the training and measuring side. They are not needed to use the agent.</li>
+<li>The Tsetlin Machine only combines facts into actions. The facts themselves come from hand-written rules.</li>
+<li>Open-text answers are picked from a fixed bank of sentences. The agent does not write language.</li>
+<li>The work is on the local Git branch <code>feat/tsetlin-survey-agent</code> in the <code>glassbox-studio</code> repository. The owner has decided it must <strong>never be pushed</strong> (section 14).</li>
+</ol>
+<hr />
+<h2>2. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tsetlin Machine (TM)</td>
+<td>A learning model made of clauses. Each clause is an AND of literals (a feature, or its negation). Clauses vote for or against a class with an integer weight.</td>
+</tr>
+<tr>
+<td>Clause / rule</td>
+<td>One AND-rule, for example <code>g_first_unans AND pm_match AND unchecked AND NOT attn_other</code>.</td>
+</tr>
+<tr>
+<td>Feature / fact</td>
+<td>A named yes/no statement about one control on the page, such as <code>k:radio</code> or <code>sent_top</code>.</td>
+</tr>
+<tr>
+<td>Control / candidate</td>
+<td>One thing on the page the agent could act on: a radio option, a checkbox, a dropdown option, a text box, a slider, a button, a link.</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>The controls that belong to one question (the five options of a rating, the boxes of a multi-select).</td>
+</tr>
+<tr>
+<td>Respondent / persona</td>
+<td>The made-up person the agent answers as: age, gender, country, work, and so on, plus an attitude.</td>
+</tr>
+<tr>
+<td>Attitude / disposition</td>
+<td><code>pos</code>, <code>neu</code> or <code>neg</code>. Decides answers to opinion questions.</td>
+</tr>
+<tr>
+<td>Policy model</td>
+<td>The Tsetlin Machine that scores every control and so chooses the next action.</td>
+</tr>
+<tr>
+<td>Text model</td>
+<td>A second, smaller Tsetlin Machine that decides what kind of text a text box wants.</td>
+</tr>
+<tr>
+<td>Teacher / oracle</td>
+<td>A scripted program that knows the right answers of a generated survey and is used to create training data.</td>
+</tr>
+<tr>
+<td>Correction round (DAgger)</td>
+<td>Training data collected while the trained agent drives and the teacher labels what should have been done.</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td><code>surveys.py</code>: produces practice surveys and grades the answers.</td>
+</tr>
+<tr>
+<td>Core</td>
+<td>The JavaScript in <code>extension/core/</code> that runs inside the page.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. How it works</h2>
+<h3>3.1 The loop</h3>
+<pre><code>1. read the page        page.js            what controls are there, and what do they say?
+        |
+2. facts per control    features.js        named yes/no facts about each control
+        |
+3. Tsetlin scores       tm.js, model.js    every control gets a score
+        |
+4. act on the top one   step.js            click, select, type or move the slider
+        |
+   back to 1, until nothing is left to answer
+</code></pre>
+<p>One pass through the loop is one action. A typical survey takes 15 to 25 actions.</p>
+<h3>3.2 Step 1: reading the page (<code>extension/core/page.js</code>)</h3>
+<p><code>gbxObserve()</code> returns a list of controls. For each it records the kind, the label, the state (ticked,
+filled), the group it belongs to, the question text, whether the question is required, and whether an error
+message is showing. This is the part that has to cope with how different survey tools build their pages.
+What it does, in order:</p>
+<ol>
+<li><strong>Collect controls:</strong> <code>input</code>, <code>textarea</code>, <code>select</code>, <code>button</code>, links, and ARIA widgets
+   (<code>role=radio</code>, <code>checkbox</code>, <code>switch</code>, <code>button</code>). Hidden, disabled, file, password and search inputs are skipped.</li>
+<li><strong>Find where to click.</strong> Many survey tools hide the real radio button (opacity 0, zero size) and show a
+   graphic instead. The reader keeps the real input, and acts on it directly, while remembering the visible
+   label or box that stands in for it.</li>
+<li><strong>Leave out the website around the survey:</strong> anything inside <code>nav</code>, <code>header</code>, <code>footer</code>, <code>aside</code>, or with
+   a navigation, banner, search, menu, toolbar or tab-list role; and text boxes that are search or filter boxes.</li>
+<li><strong>Keep to the survey's form.</strong> If one <code>&lt;form&gt;</code> holds at least 60% of the answer controls, controls
+   outside it are dropped (buttons are kept if they sit just outside it).</li>
+<li><strong>Group options into questions.</strong> Radios and checkboxes that share a <code>name</code> are one group. When names
+   are unique or missing (JotForm gives every grid cell its own name), the group is the smallest container
+   that holds the option and at least one more of its kind and no other kind of question: in practice a
+   table row, an ARIA radiogroup, or a list.</li>
+<li><strong>Find labels.</strong> For an option in a table with a header row, the label is the column header and the
+   question is the row header. Otherwise: the ARIA label, the <code>&lt;label&gt;</code> element, the text of the table
+   cell, or the text that follows the input.</li>
+<li><strong>Find the question text.</strong> It climbs from the group to the largest container that holds no other
+   question and takes its visible text, leaving out the option labels themselves and hidden elements.</li>
+<li><strong>Detect errors and required marks:</strong> an error is a visible alert or error-classed element, or text such
+   as "this question is required"; required is the <code>required</code> attribute, <code>aria-required</code>, <code>*</code> or "(required)".</li>
+</ol>
+<p>The elements are kept in <code>window.__gbxEls</code> by id so the acting step can reach them.</p>
+<h3>3.3 Step 2: facts (<code>extension/core/features.js</code>, mirrored by <code>featurize()</code> in <code>agent.py</code>)</h3>
+<p>Each control becomes a set of named facts. There are 363 in the trained policy model: 67 structural facts,
+150 label words and 146 question words. The structural ones, by family:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Facts</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kind</td>
+<td><code>k:radio</code> <code>k:checkbox</code> <code>k:option</code> <code>k:text</code> <code>k:textarea</code> <code>k:number</code> <code>k:range</code> <code>k:button</code> <code>k:link</code>, <code>it:email</code> <code>it:number</code> <code>it:text</code> <code>it:range</code></td>
+<td>what sort of control it is</td>
+</tr>
+<tr>
+<td>Own state</td>
+<td><code>checked</code> <code>unchecked</code> <code>filled</code> <code>empty</code> <code>acted1</code> <code>acted2p</code></td>
+<td>ticked or not; already acted on once, or twice and more</td>
+</tr>
+<tr>
+<td>Question state</td>
+<td><code>g_answered</code> <code>g_unanswered</code> <code>g_first_unans</code> <code>g_required</code> <code>g_error</code></td>
+<td>is this question answered; is it the first unanswered one; required; showing an error</td>
+</tr>
+<tr>
+<td>Page state</td>
+<td><code>p_all_answered</code> <code>p_incomplete</code> <code>p_error</code> <code>p_clean</code></td>
+<td>is everything on the page answered; is an error showing</td>
+</tr>
+<tr>
+<td>Group shape</td>
+<td><code>g_size_1</code> <code>g_size_2</code> <code>g_size_3_5</code> <code>g_size_6p</code> <code>idx_first</code> <code>idx_last</code> <code>idx_mid</code></td>
+<td>how many options, and where this one sits</td>
+</tr>
+<tr>
+<td>Fits the respondent</td>
+<td><code>pm_match</code> <code>pm_mismatch</code> <code>pm_unknown</code> <code>g_any_match</code></td>
+<td>does this option fit the persona (section 3.4)</td>
+</tr>
+<tr>
+<td>Attention check</td>
+<td><code>g_attn</code> <code>attn_match</code> <code>attn_other</code></td>
+<td>the question tells the respondent which option to pick, and this is / is not it</td>
+</tr>
+<tr>
+<td>Scale meaning</td>
+<td><code>sent_pos</code> <code>sent_neg</code> <code>sent_neu</code> <code>sent_ext</code> <code>sent_top</code> <code>sent_bottom</code></td>
+<td>where the label sits on an opinion scale; most positive / most negative of its group</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td><code>l_num</code> <code>l_num_max</code> <code>l_num_min</code> <code>l_num_mid</code></td>
+<td>numeric scales such as 0 to 10, or "4 stars"</td>
+</tr>
+<tr>
+<td>Special options</td>
+<td><code>none_opt</code> <code>placeholder</code> <code>consent_box</code> <code>plain_box</code></td>
+<td>"none of the above"; a dropdown's "please choose"; a consent tick box; another single tick box</td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td><code>b_fwd</code> <code>b_back</code> <code>b_quit</code> <code>b_other</code> <code>b_submit</code> <code>b_first</code> <code>b_last</code> <code>b_only</code></td>
+<td>forward, back, quit or other by its words; a submit-type button; position among buttons</td>
+</tr>
+<tr>
+<td>Attitude</td>
+<td><code>d_pos</code> <code>d_neu</code> <code>d_neg</code></td>
+<td>the respondent's attitude</td>
+</tr>
+<tr>
+<td>Words</td>
+<td><code>w:&lt;word&gt;</code> for label words, <code>q:&lt;word&gt;</code> for question words next to text boxes</td>
+<td>the most common of each in training (150 and 146)</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 The hand-written knowledge inside the facts</h3>
+<p>These are rules written by hand, not learned. They live in <code>features.js</code> and <code>agent.py</code> and must be kept
+identical in both (section 9.3).</p>
+<ul>
+<li><strong>Fits the respondent (<code>pmatch</code>).</strong> Gender words; the respondent's country, interests and devices by
+  exact label; and, when the question mentions the topic, age and household size against number ranges
+  ("25-34", "65 or older", "under 18"), yes/no for children and car, work situation and education by word lists.</li>
+<li><strong>Attention checks (<code>attn_index</code>).</strong> If the question contains an instruction word (select, choose, pick,
+  mark, click, tick) and the text of one of the options, that option is the instructed one. The longest
+  matching label wins, so "Strongly agree" beats "Agree".</li>
+<li><strong>Scale words (<code>sentiment</code>).</strong> Word lists for negative, positive, neutral and extreme labels give each
+  option a place from -2 to +2. The top and bottom of each group are marked.</li>
+<li><strong>Button words.</strong> Lists for forward (next, continue, submit, send, finish, start, create, …), back
+  and quit (clear, reset, cancel, exit, …).</li>
+<li><strong>Consent.</strong> A single tick box whose label mentions agree, consent, accept, terms or confirm must be
+  ticked. Any other single optional tick box (a newsletter opt-in) counts as already answered and is left alone.</li>
+<li><strong>Answered or not.</strong> A radio group is answered when one is ticked; a dropdown when a real option is
+  selected; a multi-select when at least one is ticked and no option that fits the respondent is still
+  unticked; a text box when it is not empty; a slider when it has left the midpoint.</li>
+</ul>
+<h3>3.5 Step 3: the Tsetlin Machine (<code>extension/core/tm.js</code>, <code>model.js</code>; training in <code>gbx/tm.py</code>, <code>tm_fast.c</code>)</h3>
+<p>The policy model has two classes, <strong>act</strong> and <strong>leave</strong>, with 200 clauses each (390 are non-empty after
+training). Half the clauses of a class vote for it and half against. A clause fires on a control when every
+literal it includes is true. A control's score is</p>
+<blockquote>
+<p>(votes of firing <em>act</em> clauses) minus (votes of firing <em>leave</em> clauses)</p>
+</blockquote>
+<p>and the control with the highest score is the next action. Ties go to the earlier control on the page.</p>
+<p>Example of a real clause, with its weight:</p>
+<pre><code>+267: g_first_unans AND pm_match AND unchecked AND NOT attn_other AND NOT b_last AND NOT checked ...
+</code></pre>
+<p>Read: act on an option that is in the first unanswered question, fits the respondent, is not ticked, and
+is not a wrong answer to an attention check.</p>
+<p>The text model has 12 classes, one per kind of text: <code>age</code>, <code>zip</code>, <code>city</code>, <code>name</code>, <code>email</code>, <code>count</code>
+(household size), <code>year</code> (of birth), <code>country</code>, <code>job</code>, <code>reason</code>, <code>improve</code>, <code>comment</code>. It reads the question
+words and the input type. The text typed is then taken from the respondent (<code>gbxTextFor</code> / <code>text_for</code>); for
+the last three kinds it is one of three fixed sentences per attitude (<code>FREE_TEXT</code> in <code>surveys.py</code>).</p>
+<h3>3.6 Step 4: acting (<code>extension/core/step.js</code>)</h3>
+<ul>
+<li>Radio or checkbox: <code>click()</code> on the real input (or on the ARIA element); if the state did not change, on its stand-in.</li>
+<li>Dropdown: set the selected option and fire <code>input</code> and <code>change</code>.</li>
+<li>Text box: set the value through the element's native setter (so frameworks such as React notice), fire <code>input</code>, <code>change</code>, blur.</li>
+<li>Slider: set 85%, 55% or 15% of the range for a positive, neutral or negative respondent.</li>
+<li>Button or link: <code>click()</code>.</li>
+</ul>
+<p>The element is outlined in red for half a second so a person can follow.</p>
+<h3>3.7 When it stops</h3>
+<ul>
+<li>No controls are left on the page.</li>
+<li>Only buttons and links are left and the top choice is not a forward button ("no questions left").</li>
+<li>The same action has been chosen four times ("stuck"). This is the signal that something is wrong.</li>
+<li>The person presses Stop, or 400 actions have been done.</li>
+</ul>
+<hr />
+<h2>4. The Chrome extension</h2>
+<h3>4.1 Files (<code>glassbox/surveyagent/extension/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td></td>
+<td>Manifest V3. Permissions: <code>sidePanel</code>, <code>scripting</code>, <code>storage</code>, <code>tabs</code>, and access to all sites (needed to read and act on the page you choose).</td>
+</tr>
+<tr>
+<td><code>background.js</code></td>
+<td>2</td>
+<td>Makes the toolbar icon open the side panel.</td>
+</tr>
+<tr>
+<td><code>sidepanel.html</code>, <code>.css</code></td>
+<td></td>
+<td>The panel.</td>
+</tr>
+<tr>
+<td><code>sidepanel.js</code></td>
+<td>127</td>
+<td>The loop: finds the tab, loads the core into the page, calls one step at a time, shows the log, stores settings.</td>
+</tr>
+<tr>
+<td><code>core/page.js</code></td>
+<td>179</td>
+<td>Reads the page (section 3.2). Also used by <code>agent.py</code>.</td>
+</tr>
+<tr>
+<td><code>core/features.js</code></td>
+<td>148</td>
+<td>Facts (section 3.3).</td>
+</tr>
+<tr>
+<td><code>core/tm.js</code></td>
+<td>28</td>
+<td>Scoring and the "which rule fired" explanation.</td>
+</tr>
+<tr>
+<td><code>core/model.js</code></td>
+<td>generated</td>
+<td>The trained clauses, text kinds and sentence bank. Written by <code>export_model.py</code>. 76 KiB.</td>
+</tr>
+<tr>
+<td><code>core/step.js</code></td>
+<td>64</td>
+<td>One step: read, score, act.</td>
+</tr>
+<tr>
+<td><code>icons/</code></td>
+<td></td>
+<td>Toolbar icons.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Installing</h3>
+<ol>
+<li>Open <code>chrome://extensions</code>.</li>
+<li>Switch on <strong>Developer mode</strong> (top right).</li>
+<li>Press <strong>Load unpacked</strong> and choose the <code>extension</code> folder (or unzip <code>tsetlin-survey-agent-extension.zip</code> and choose that).</li>
+<li>Pin the extension from the puzzle-piece menu. Clicking its icon opens the panel.</li>
+</ol>
+<p>After changing any file in the folder, press the reload arrow on the extension's card in <code>chrome://extensions</code>.</p>
+<h3>4.3 Using the panel</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Answer this page</strong></td>
+<td>Runs until the survey is finished or it stops for a reason in 3.7. Clears the log first.</td>
+</tr>
+<tr>
+<td><strong>One step</strong></td>
+<td>Does one action and waits.</td>
+</tr>
+<tr>
+<td><strong>What next?</strong></td>
+<td>Shows the action it would take and the rule behind it, and changes nothing.</td>
+</tr>
+<tr>
+<td><strong>Stop</strong></td>
+<td>Stops after the current action.</td>
+</tr>
+<tr>
+<td><strong>Respondent</strong></td>
+<td>Who is answering. Saved in the browser between sessions.</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Pause between actions: slow, medium or none.</td>
+</tr>
+<tr>
+<td><strong>Show the rule</strong></td>
+<td>Shows or hides the clause under each action.</td>
+</tr>
+</tbody>
+</table>
+<p>Each log entry shows the action, the answer, the question, and the heaviest clause that voted for it.</p>
+<h3>4.4 How the panel reaches the page</h3>
+<p>The panel injects the five core files into every frame of the tab that does not have them, asks each frame
+how many answer controls it holds (<code>gbxCount</code>), and works in the frame with the most. That is how a survey
+inside an iframe is found. Each step is one <code>chrome.scripting.executeScript</code> call that runs <code>gbxStep</code> in
+that frame and returns the log entry. After a button it waits for the tab to finish loading. The "already
+acted" memory is kept in the panel and passed in at each step, so it survives page changes.</p>
+<p>Everything runs in the browser. No data leaves the machine.</p>
+<hr />
+<h2>5. The training side (Python)</h2>
+<p>Not needed to use the agent. Needed to retrain it or measure it.</p>
+<h3>5.1 Files (<code>glassbox/surveyagent/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>surveys.py</code></td>
+<td>574</td>
+<td>Survey generator, test server, grading.</td>
+</tr>
+<tr>
+<td><code>agent.py</code></td>
+<td>720</td>
+<td>Facts in Python, the teacher, data collection, training, evaluation, a Playwright runner.</td>
+</tr>
+<tr>
+<td><code>tm_fast.c</code></td>
+<td>118</td>
+<td>One training epoch in C. Compiled on first use with <code>gcc</code>.</td>
+</tr>
+<tr>
+<td><code>../gbx/tm.py</code></td>
+<td>217</td>
+<td>The Tsetlin Machine in numpy (from Glassbox Studio). Used for inference in Python and as the trainer when no C compiler is present.</td>
+</tr>
+<tr>
+<td><code>export_model.py</code></td>
+<td>39</td>
+<td>Writes <code>extension/core/model.js</code> from <code>models/*.npz</code>.</td>
+</tr>
+<tr>
+<td><code>models/policy.npz</code>, <code>models/text.npz</code></td>
+<td></td>
+<td>The trained models (145 KB and 96 KB).</td>
+</tr>
+<tr>
+<td><code>tests/run_js.py</code></td>
+<td>132</td>
+<td>Runs the in-browser core on graded surveys, checks fact parity with Python, runs any address.</td>
+</tr>
+<tr>
+<td><code>tests/run_extension.py</code></td>
+<td>88</td>
+<td>Loads the extension in Chromium and drives it through its panel.</td>
+</tr>
+<tr>
+<td><code>external_test.html</code>, <code>test_onepage.html</code>, <code>test_signup.html</code></td>
+<td></td>
+<td>Three hand-written test pages.</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td></td>
+<td>This document and the two-page overviews.</td>
+</tr>
+</tbody>
+</table>
+<p>Requirements: Python 3.12 or later, <code>numpy</code>, <code>playwright</code> (<code>pip install playwright</code>), Google Chrome. For
+the fast trainer, <code>gcc</code>. For <code>tests/run_extension.py</code>, <code>python -m playwright install chromium</code>.</p>
+<h3>5.2 The survey generator (<code>surveys.py</code>)</h3>
+<p>A survey is built from a seed: a respondent, a theme, and pages of questions.</p>
+<p><strong>Question types:</strong> single choice about the respondent (age group, gender, country, work, education,
+children, car, household size) as radios or a dropdown; opinion scales (agree 5 and 7 point, satisfaction,
+likelihood, 0 to 10) in either direction; rating grids; multi-select (interests, devices) with a "none"
+option and 2 to 7 options; attention checks; text boxes of the twelve kinds; a slider; a consent tick box;
+an optional newsletter tick box.</p>
+<p><strong>Themes</strong> vary the HTML so the agent does not learn one layout: five ways to write an option (<code>for</code>
+label, wrapping label, bare text, ARIA divs, hidden input with a styled label) times four ways to write a
+question (fieldset, div, paragraph, card), three kinds of navigation button, button order, extra buttons
+(clear, exit), four error classes, different button wordings, and the required mark present or absent.
+Four option/question combinations are <strong>held out</strong> of training and used only for testing:
+<code>aria/card</code>, <code>bare/fieldset</code>, <code>hidden/p</code>, <code>wrap/card</code>.</p>
+<p><strong>Server.</strong> <code>SurveyServer</code> serves the pages, validates required questions (showing errors), and records
+answers. <code>Session.grade()</code> compares the answers with what the respondent should have answered.</p>
+<h3>5.3 How the models were trained</h3>
+<ol>
+<li><strong>Teacher runs.</strong> The teacher completes 480 generated surveys in Chrome (training themes). At each step,
+   the control the teacher acts on is a positive example; every button, every other option of the same
+   question and six random other controls are negatives. In 6% of steps the teacher instead presses Next
+   too early, Back or Clear, so the data includes error pages and recovery.</li>
+<li><strong>First model.</strong> Trained on those examples.</li>
+<li><strong>Correction round.</strong> The first model drives 324 more surveys while the teacher labels each state it
+   reaches. This teaches recovery from the agent's own mistakes.</li>
+<li><strong>Final model.</strong> Trained on both sets: 228,421 examples.</li>
+<li><strong>Model search.</strong> Six configurations are trained in parallel; the one that most often ranks the
+   teacher's control first on held-out surveys (those whose seed is divisible by 10) is kept.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Policy model</th>
+<th>Text model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classes</td>
+<td>2 (act, leave)</td>
+<td>12 text kinds</td>
+</tr>
+<tr>
+<td>Clauses per class</td>
+<td>200</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Threshold T</td>
+<td>150</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Specificity s</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Literal budget per clause</td>
+<td>24</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Epochs</td>
+<td>14</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Automaton states</td>
+<td>127 each side</td>
+<td>127 each side</td>
+</tr>
+<tr>
+<td>Features</td>
+<td>363</td>
+<td>131</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>228,421</td>
+<td>2,538</td>
+</tr>
+<tr>
+<td>Validation score</td>
+<td>0.991 (teacher's control ranked first)</td>
+<td>1.000 (accuracy)</td>
+</tr>
+</tbody>
+</table>
+<p>Configurations searched for the policy (clauses, T, s): (160, 120, 4), (200, 150, 4), (300, 200, 4),
+(200, 150, 8), (300, 250, 8), (400, 300, 6).</p>
+<p><strong>Training speed.</strong> With <code>tm_fast.c</code>, training all six candidates takes about 65 seconds on six cores. The
+whole pipeline, including recording about 800 browser runs, takes about 11 minutes. The C trainer is fast
+for two reasons: each clause keeps a short list of the literals it includes, so evaluating a clause looks
+at a handful of literals; and the "forget with probability 1/s" step reads a pre-drawn pool of random bits,
+so the feedback loops have no branches.</p>
+<h3>5.4 Retraining, step by step</h3>
+<p>Run from <code>glassbox/surveyagent/</code>. The numbers are the ones used for the current models.</p>
+<pre><code>python agent.py collect --n 480                    # teacher runs      -&gt; data/teacher_*.jsonl
+python agent.py train --epochs 12                  # first model       -&gt; models/*.npz
+python agent.py collect --dagger --n 324           # correction round  -&gt; data/dagger_*.jsonl
+python agent.py train --epochs 14                  # final model
+python agent.py eval --split held --n 100 --detail # measure
+python export_model.py                             # refresh extension/core/model.js
+python tests/run_js.py generated --n 60            # check the in-browser core and fact parity
+</code></pre>
+<p>To use several cores for collection, start several collectors with different <code>--seed</code> and <code>--tag</code> values
+(the server run used six at once: <code>--n 80 --seed 1000 --tag _0</code>, <code>--seed 2000 --tag _1</code>, and so on).
+<code>train</code> reads every <code>data/*_policy.jsonl</code> and <code>data/*_text.jsonl</code>.</p>
+<p>When to retrain: after changing the generator, or after changing a fact in a way that changes its value on
+generated surveys. Changing only how the page is read (so that the same facts come out) does not need
+retraining; that is how JotForm support was added.</p>
+<p>Notes:</p>
+<ul>
+<li>On the Windows PC there is no usable <code>gcc</code>, so training there falls back to the much slower numpy
+  trainer. Train on the Linux server.</li>
+<li>In a container, set nothing: <code>agent.py</code> already pins numpy to one thread per process. Without that,
+  numpy starts one thread per host core and stalls on the CPU quota.</li>
+<li><code>GBX_CHANNEL=</code> (empty) makes Playwright use its own Chromium instead of Google Chrome.</li>
+</ul>
+<hr />
+<h2>6. Results</h2>
+<p>All measured on 20 December 2026.</p>
+<h3>6.1 Generated surveys</h3>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 surveys, held-out layouts, Python agent</td>
+<td>Coder server</td>
+<td>100 completed, every answer right; attention checks 88 of 88</td>
+</tr>
+<tr>
+<td>100 surveys, training layouts, Python agent</td>
+<td>Coder server</td>
+<td>100 completed, every answer right; attention checks 90 of 90</td>
+</tr>
+<tr>
+<td>60 surveys, in-browser core</td>
+<td>Windows PC</td>
+<td>60 completed, all 964 answers right; attention checks 45 of 45</td>
+</tr>
+<tr>
+<td>Same 60, facts compared with Python</td>
+<td>Windows PC</td>
+<td>23,822 of 23,822 controls identical</td>
+</tr>
+<tr>
+<td>12 surveys, extension driven through its panel</td>
+<td>Windows PC, Playwright Chromium</td>
+<td>12 completed, all 189 answers right</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Pages not made by the generator</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>external_test.html</code> (3-step shop feedback, one-page app)</td>
+<td>completed; 9 of 10 right in each graded run. The miss is always "Tell us what we should fix."</td>
+</tr>
+<tr>
+<td><code>test_onepage.html</code> (one long table form)</td>
+<td>completed; 10 of 10 after two fixes</td>
+</tr>
+<tr>
+<td><code>test_signup.html</code> (2-step sign-up with ARIA chips)</td>
+<td>completed; 11 of 11 when the respondent's country is in the list</td>
+</tr>
+<tr>
+<td>JotForm "Customer Service Satisfaction Survey", template preview</td>
+<td>completed in 21 or 22 actions and reached "Thank You!". Before the new page reader it failed on the first question.</td>
+</tr>
+<tr>
+<td>SurveyJS NPS demo</td>
+<td>completed in 6 actions. Before the new page reader it also typed into the site's search box and clicked site menus.</td>
+</tr>
+</tbody>
+</table>
+<p>The hand-written pages were written by the same person as the agent, and their first runs were used to fix
+the agent, so they are a weak check. JotForm and SurveyJS are the only independent platforms tried.</p>
+<h3>6.3 Speed</h3>
+<p>About 1.5 seconds per generated survey for the Python agent run alone; under one second for the in-browser
+core on the hand-written pages; 3.4 seconds for the 21-action JotForm survey.</p>
+<h3>6.4 What has not been verified</h3>
+<ul>
+<li>The side panel opened by hand in Google Chrome. The automated test opens the panel page in a tab of
+  Playwright's Chromium, because Google Chrome does not allow loading an extension from the command line.</li>
+<li>Any survey platform other than JotForm and SurveyJS (Google Forms, Qualtrics, SurveyMonkey, Typeform,
+  LimeSurvey and others are untested).</li>
+<li>Answer correctness on JotForm and SurveyJS was judged by reading the action log, not graded automatically.</li>
+</ul>
+<hr />
+<h2>7. History and the decisions behind it</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happened</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>First design: features per control, a two-class Tsetlin Machine ranks them.</td>
+<td>The ranking view lets one small model choose among any number of controls.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Teacher data, then a correction round.</td>
+<td>Without the correction round the agent could not recover from its own slips.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Attention checks stuck at 80%. Cause: the question text was built by deleting option labels as text, which also deleted the label named in the instruction. Fixed by excluding label nodes instead.</td>
+<td>Accuracy went to 100% on generated surveys.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Scale-meaning facts added.</td>
+<td>Opinion scales then worked on wordings not seen in training.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Training was slow on the server. Cause: numpy started 96 threads in a 6-core container. Pinned to one thread.</td>
+<td>A 12-minute step became under 3 minutes.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C trainer rewritten with per-clause literal lists and branch-free feedback.</td>
+<td>4 epochs over 130,000 examples in 7 seconds.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Hand-written pages exposed three bugs: toggling one checkbox forever in small unmarked multi-selects, ticking a newsletter box, typing a job into "Postcode".</td>
+<td>Fixed by varying the generator and adding the opt-in rule and wording.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Web interface, then an in-page button attached to Chrome over its debugging port.</td>
+<td>Both were later removed at the owner's request.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>JotForm failed completely: every grid cell has its own name, and real inputs are invisible.</td>
+<td>Led to the new page reader (section 3.2). No retraining was needed.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The decision logic was ported to JavaScript and packaged as a Chrome extension.</td>
+<td>The agent now runs with no Python and no server.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Where everything is</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The extension</td>
+<td>PC: <code>C:\Users\anwar\glassbox-studio\glassbox\surveyagent\extension\</code>; a zip in <code>Downloads\tsetlin-survey-agent-extension.zip</code></td>
+</tr>
+<tr>
+<td>Training and tests</td>
+<td>PC: <code>C:\Users\anwar\glassbox-studio\glassbox\surveyagent\</code></td>
+</tr>
+<tr>
+<td>Trained models</td>
+<td>PC: <code>...\surveyagent\models\</code>; also on the server</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Repository <code>glassbox-studio</code>, local branch <code>feat/tsetlin-survey-agent</code>, 13 commits ahead of <code>main</code>. Not on GitHub.</td>
+</tr>
+<tr>
+<td>Coder server</td>
+<td>Workspace <code>glassbox-lm</code> at <code>coder.internal.uia.no</code>, folder <code>~/gbx-survey/</code>. <strong>This is an older version</strong> (before the extension): it has the training code, the data, the models, and the removed web interface and Chrome launcher.</td>
+</tr>
+<tr>
+<td>Earlier overviews</td>
+<td><code>docs/tsetlin-agent-en.pdf</code>, <code>docs/tsetlin-agent-ar.pdf</code>. They describe the version before the extension; sections on how to use it are out of date.</td>
+</tr>
+</tbody>
+</table>
+<p>About the server, for whoever retrains there: the workspace reports 96 cores but is limited to 6; it has a
+Tesla V100 that this project does not use; its default Ubuntu mirror was unreachable on the day and
+<code>archive.ubuntu.com</code> worked instead; the Coder command-line login on the PC had expired, so the server was
+reached through the web terminal. To retrain there, copy the current <code>surveyagent</code> folder and <code>gbx/tm.py</code>
+to it first.</p>
+<hr />
+<h2>9. Changing things</h2>
+<h3>9.1 A survey platform does not work</h3>
+<ol>
+<li>Open the survey, open the panel, press <strong>What next?</strong> and then <strong>One step</strong> a few times. The log shows
+   the question text and label the agent sees for each action.</li>
+<li>If the question or label is wrong, or options are grouped wrongly, the fix is in <code>core/page.js</code>.
+   Inspect the page's HTML for how it names inputs, where labels are, and whether inputs are hidden.</li>
+<li>If the page is read correctly but the choice is wrong, look at the rule shown. A missing fact means a
+   change in <code>features.js</code> <strong>and</strong> <code>agent.py</code>; a missing behaviour means the generator needs that case and
+   the models need retraining.</li>
+<li>Run <code>python tests/run_js.py url &lt;address&gt;</code> to see every action in a terminal.</li>
+<li>Run <code>python tests/run_js.py generated --n 60</code> afterwards. It must still say every answer is right and
+   every control identical.</li>
+</ol>
+<h3>9.2 Adding wording</h3>
+<p>Word lists (<code>FWD_RX</code>, <code>NEG_RX</code>, <code>EMP_RX</code>, …) appear in both <code>features.js</code> and <code>agent.py</code>. Change both the
+same way. No retraining is needed for a word-list change, because the facts they produce already exist.</p>
+<h3>9.3 The two copies of the facts</h3>
+<p><code>featurize()</code> in <code>agent.py</code> and <code>gbxFeaturize()</code> in <code>features.js</code> must give the same facts. <code>tests/run_js.py
+generated</code> compares them on every control and reports how many are identical. Treat anything less than all
+of them as a bug. (A cleaner design would train from the JavaScript facts so that only one copy exists.)</p>
+<h3>9.4 Adding a text kind</h3>
+<p>Add it to <code>TEXT_KINDS</code>, <code>TEXT_Q</code> and <code>text_for</code> in <code>surveys.py</code> (and <code>FREE_TEXT</code> if it is open text),
+retrain, and run <code>export_model.py</code>. The extension reads the kinds and sentences from <code>model.js</code>.</p>
+<h3>9.5 Adding a question type</h3>
+<p>Add a builder in <code>surveys.py</code>, its rendering, its grading in <code>Session.correct</code>, and its handling in
+<code>oracle()</code> in <code>agent.py</code>; add any new fact in both fact files; retrain; export.</p>
+<hr />
+<h2>10. Testing checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python tests/run_js.py generated --n 60</code></td>
+<td>all completed, all answers right, all controls identical</td>
+</tr>
+<tr>
+<td><code>python tests/run_js.py pages</code></td>
+<td>each page ends at "All done, thanks!"</td>
+</tr>
+<tr>
+<td><code>python tests/run_extension.py --n 12 --channel chromium</code></td>
+<td>all completed with every answer right; the three pages finish</td>
+</tr>
+<tr>
+<td><code>python agent.py eval --split held --n 100 --detail</code></td>
+<td>all completed, all right (the <code>--detail</code> flag lists any wrong answer)</td>
+</tr>
+<tr>
+<td><code>python tests/run_js.py url &lt;address&gt;</code></td>
+<td>read the log by hand</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panel says "Open a normal web page with a survey first"</td>
+<td>The tab is a Chrome page (<code>chrome://…</code>, the new-tab page) or the Web Store, which extensions cannot touch.</td>
+</tr>
+<tr>
+<td>"Stuck: the same action came up four times"</td>
+<td>The click does not change the control's state, or the page reader sees the wrong state. Look at the named control in the page's HTML.</td>
+</tr>
+<tr>
+<td>It finishes at once with "no questions left"</td>
+<td>The questions are in a frame the extension could not enter, or in a kind of widget the reader does not list (section 12).</td>
+</tr>
+<tr>
+<td>It answers but picks odd options</td>
+<td>The facts could not tell which option fits; see the rule shown. Often a question the respondent rules do not cover.</td>
+</tr>
+<tr>
+<td>Types the wrong kind of text</td>
+<td>The text model did not recognise the question's words.</td>
+</tr>
+<tr>
+<td>Nothing happens after changing a file</td>
+<td>Reload the extension in <code>chrome://extensions</code>.</td>
+</tr>
+<tr>
+<td>Training is very slow</td>
+<td>No C compiler found (it prints <code>numpy trainer</code>), or many numpy threads in a container.</td>
+</tr>
+<tr>
+<td><code>tests/run_extension.py</code> says the extension did not load</td>
+<td>Use <code>--channel chromium</code>; Google Chrome refuses command-line extensions.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Known limits and weaknesses</h2>
+<p><strong>Not supported at all</strong></p>
+<ul>
+<li>Languages other than English. All word lists and training are English.</li>
+<li>Drag-and-drop ranking, date pickers, file uploads, signature pads, custom dropdowns built from ARIA
+  list boxes, matrix questions with a dropdown in each cell.</li>
+<li>CAPTCHAs, logins, cookie banners and pop-ups. A person has to deal with those first.</li>
+<li>Skip logic is followed only in the sense that the agent answers whatever appears.</li>
+</ul>
+<p><strong>Works, with flaws seen in testing</strong></p>
+<ul>
+<li><strong>Wrong kind of open text.</strong> "Tell us what we should fix." gets a reason for a rating, not a suggestion,
+  because the text model matches whole words and knows "fixing" but not "fix". Word stemming would help.</li>
+<li><strong>Open text is canned.</strong> Three sentences per kind and attitude. Two surveys by the same respondent get the same sentences.</li>
+<li><strong>No last name.</strong> The respondent has only a first name, so "Last name" also gets the first name.</li>
+<li><strong>"Other" options.</strong> On one JotForm question a neutral respondent chose "Other" and the text box next to it was filled with a postal code.</li>
+<li><strong>No right option.</strong> If the respondent's country or work situation is not among the options, the choice is arbitrary.</li>
+<li><strong>Questions the rules do not cover</strong> ("How familiar are you with our services?") get whatever the learned clauses favour, often the first option.</li>
+<li><strong>Scores are not calibrated.</strong> Only the ranking of controls means something; a score has no fixed "good enough" level. An early attempt to stop when the best score was below zero stopped a real survey after one page.</li>
+</ul>
+<p><strong>About the evidence</strong></p>
+<ul>
+<li>The perfect scores are on surveys from the project's own generator. They show the agent has learned that
+  generator, including layouts held out of training. They do not predict accuracy on other platforms.</li>
+<li>Two outside platforms were tried, each on one survey.</li>
+</ul>
+<hr />
+<h2>13. What to do next, in order of value</h2>
+<ol>
+<li><strong>Try the main platforms</strong> (Google Forms, Qualtrics, SurveyMonkey, Typeform, LimeSurvey) on surveys
+   made for the purpose, and fix the page reader for each. Keep each as a saved test page so later changes
+   cannot break it.</li>
+<li><strong>One copy of the facts.</strong> Collect training data using the JavaScript facts so <code>featurize()</code> in Python can be deleted.</li>
+<li><strong>Better text.</strong> Stem the question words; add a last name, phone format and date of birth to the
+   respondent; widen the sentence bank or plug in a text generator for open answers.</li>
+<li><strong>More question types:</strong> ranking, date pickers, ARIA list-box dropdowns, dropdown grids.</li>
+<li><strong>Other languages.</strong> The word lists and the generator's wording are the only English-specific parts.</li>
+<li><strong>A graded outside benchmark.</strong> A set of surveys on real platforms with known right answers per
+   respondent, so that accuracy outside the generator is a number and not a reading of logs.</li>
+<li><strong>A report.</strong> After a run, a downloadable list of every question and answer, for the person testing the survey.</li>
+</ol>
+<hr />
+<h2>14. Rules set by the owner</h2>
+<ul>
+<li><strong>Never push this work.</strong> It lives as local commits on <code>feat/tsetlin-survey-agent</code>. Do not push the
+  branch, open a pull request for it, or merge it into <code>main</code> (which is connected to GitHub).</li>
+<li><strong>Heavy work goes on the Coder server.</strong> Training and large recording runs are done there, not on the PC.
+  Running the finished agent and the tests on the PC is fine.</li>
+<li><strong>Use.</strong> For the owner's own testing. See "Intended use" in section 1.</li>
+</ul>
+<hr />
+<h2>15. Relation to the other Glassbox projects</h2>
+<ul>
+<li><strong>Glassbox Studio</strong> (<code>glassbox-studio</code>) is the repository this lives in. The Tsetlin Machine code
+  (<code>glassbox/gbx/tm.py</code>) comes from its decision layer, where two Tsetlin Machines guard and route an
+  agent's tool calls. The survey agent reuses that machine and the idea of named, readable facts.</li>
+<li><strong>glassbox-lm</strong> is a separate research repository on whether a Tsetlin Machine can be the core of a
+  language model. Its own conclusion so far is mostly no. None of its code is used here, which is why this
+  agent does not generate text.</li>
+</ul></body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tsetlin survey agent: architecture</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Tsetlin survey agent</h1>
+<p class="sub">Architecture, how it decides, and how well it works. Status on 20 December 2026: working prototype on the Coder server.</p>
+
+<h2>1. What it is</h2>
+<p>A browser agent that opens a survey in Google Chrome, answers the questions as a chosen respondent, and submits it. Every action it takes (which option to click, which box to type in, when to press Next) is chosen by a <b>Tsetlin machine</b>: a small, CPU-only learning model whose knowledge is a set of readable logical rules. No neural network and no GPU are involved.</p>
+
+<h2>2. Architecture</h2>
+<div class="flow">
+ <div class="box"><b>1. Eyes</b>A script in the page lists every control: radio buttons, checkboxes, dropdowns, text boxes, sliders, buttons, links, with label, state and question text.</div><div class="arrow">&#9654;</div>
+ <div class="box"><b>2. Features</b>Each control becomes a set of yes/no facts, for example "belongs to the first unanswered question" or "fits the respondent".</div><div class="arrow">&#9654;</div>
+ <div class="box tm"><b>3. Tsetlin policy</b>Scores every control. The highest score is the next action.</div><div class="arrow">&#9654;</div>
+ <div class="box"><b>4. Hands</b>Playwright clicks, selects, types or moves the slider in Chrome.</div>
+</div>
+<p>After each action the page is read again and the loop repeats, about 15 actions per second. Three supporting parts sit around this loop:</p>
+<ul>
+ <li><b>Text model:</b> a second, smaller Tsetlin machine reads the question next to a text box and decides what kind of answer it wants (age, postal code, city, name, e-mail, birth year, job, a reason, a suggestion, a comment). The text itself comes from the respondent's data or a small bank of sentences.</li>
+ <li><b>Respondent:</b> age, gender, country, work, education, children, car, interests, devices and an attitude (positive, neutral, negative) that drives opinion questions.</li>
+ <li><b>Chrome integration:</b> the agent joins an already open Google Chrome through its remote-debugging port and adds a green button to every page. Pressing it lets the agent answer that page. On the server, Chrome runs on a virtual screen and is shown in a browser tab.</li>
+</ul>
+
+<h2>3. How the Tsetlin machine decides</h2>
+<p>The model holds 200 rules ("clauses") for the class <i>act on this control</i> and 200 for <i>leave it</i>. A clause is an AND of features, each used plainly or negated, and it carries a weight. A control's score is the weight of the "act" clauses that match it minus the "leave" clauses that match. One real clause from a run:</p>
+<div class="rule">+267: g_first_unans AND pm_match AND unchecked AND NOT attn_other AND NOT b_last AND NOT checked ...</div>
+<p>In words: act on an option that is in the first unanswered question, fits the respondent, is not yet ticked, and is not a wrong answer to an attention check. Because the decision is these rules and nothing else, every action can be explained by printing the clauses that fired.</p>
+<p><b>What is learned and what is written by hand.</b> The features are hand-written: matching an option to the respondent (age ranges, yes/no, work situation), spotting attention checks ("please select X"), a word list for scale words ("strongly agree", "awful") and for button meaning (forward, back, quit). The Tsetlin machine learns how to combine these facts into the right action.</p>
+
+<h2>4. Training</h2>
+<ol>
+ <li><b>A survey generator</b> produces unlimited practice surveys with many layouts, question types and wordings, served by a local test server.</li>
+ <li><b>A scripted teacher</b> that knows each survey's correct answers completes 480 surveys in Chrome. Every step becomes training examples: the teacher's control is positive, the others negative.</li>
+ <li><b>Correction round:</b> the trained agent drives 324 more surveys while the teacher labels the states it reaches, so it also learns to recover from its own mistakes.</li>
+ <li><b>Model search:</b> six configurations are trained in parallel and the one that best ranks the teacher's choice first on held-out surveys is kept.</li>
+</ol>
+
+<div class="page2"></div>
+<p>The final model was trained on 228,421 examples. The training loop is written in C; training all six candidates takes 65 seconds, and a full retrain including recording the browser runs takes about 11 minutes on 6 CPU cores.</p>
+
+<h2>5. Does it work?</h2>
+<table>
+ <tr><th>Test</th><th>Result</th></tr>
+ <tr><td>100 generated surveys, page layouts never seen in training</td><td>100 completed, all answers right; attention checks 88 of 88</td></tr>
+ <tr><td>100 generated surveys, seen layouts</td><td>100 completed, all answers right; attention checks 90 of 90</td></tr>
+ <tr><td>3 hand-written forms, 2 respondents each (6 runs)</td><td>all 6 completed; 9 to 11 answers right out of 10 or 11</td></tr>
+ <tr><td>Same forms inside real Chrome via the green button</td><td>shop form and sign-up form completed, 13 actions each</td></tr>
+ <tr><td>Public SurveyJS demo survey (an engine it never saw)</td><td>survey completed, but with two mistakes around it (below)</td></tr>
+</table>
+<p>Speed: about 1.5 seconds of agent time per survey, about 4 seconds including starting Chrome.</p>
+<div class="note"><b>The honest reading.</b> On its own practice surveys the agent is reliable. On the one outside website tried, it answered the survey itself (score, text answer, yes/no, Complete) but also typed a postal code into the site's own search box and kept clicking a site menu after the survey had ended. It can answer a survey on a site it has never seen; it cannot yet tell the survey apart from the rest of the web page.</div>
+
+<h2>6. Limits</h2>
+<ul>
+ <li>English only. No drag-and-drop ranking, date pickers, file uploads, CAPTCHAs, logins or cookie banners.</li>
+ <li>Open-text answers are picked from a fixed bank of sentences; the Tsetlin machine does not write language. It sometimes picks the wrong kind (a reason where a suggestion was asked).</li>
+ <li>On a question the hand-written rules do not cover, the choice follows whatever the learned clauses favour, which can be arbitrary.</li>
+ <li>The glassbox-lm research code is not used; the agent uses the Tsetlin machine from glassbox-studio.</li>
+ <li>It is for surveys you own or are testing. It has nothing for getting past bot detection.</li>
+</ul>
+
+<h2>7. Where everything is</h2>
+<table>
+ <tr><th>What</th><th>Where</th></tr>
+ <tr><td>Agent, generator, trainer, launcher</td><td><span class="ltr">~/gbx-survey/surveyagent/</span> on the Coder server: <span class="ltr">agent.py, surveys.py, tm_fast.c, chrome.sh</span></td></tr>
+ <tr><td>Trained models</td><td><span class="ltr">~/gbx-survey/surveyagent/models/</span> (only on the server)</td></tr>
+ <tr><td>Source code</td><td>your PC, <span class="ltr">glassbox-studio</span>, branch <span class="ltr">feat/tsetlin-survey-agent</span>, committed and never pushed</td></tr>
+</table>
+
+<h2>8. How to use it</h2>
+<ol>
+ <li>In the Coder terminal: <span class="ltr">bash ~/gbx-survey/surveyagent/chrome.sh start</span></li>
+ <li>Open the Chrome view: <span class="ltr">https://6080--main--glassbox-lm--anward.coder.internal.uia.no/vnc.html?autoconnect=1&amp;resize=scale</span></li>
+ <li>Type the survey address in Chrome's address bar.</li>
+ <li>Press the green button in the bottom-right corner. It turns red while working and green again with "Done: N actions".</li>
+</ol>
+<p>To choose the respondent, start with <span class="ltr">PERSONA=/path/me.json bash ~/gbx-survey/surveyagent/chrome.sh start</span>. To retrain after changing the generator or the features: <span class="ltr">collect</span>, <span class="ltr">train</span>, <span class="ltr">collect --dagger</span>, <span class="ltr">train</span>, <span class="ltr">eval</span> (see the README).</p>
+
+<h2>9. The next improvement that matters most</h2>
+<p>Teach the agent to find the survey inside a page: train on practice pages that surround the survey with menus, search boxes and links, so that it ignores them and stops when the survey ends.</p>
+</body></html>

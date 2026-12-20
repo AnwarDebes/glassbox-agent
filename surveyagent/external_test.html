@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Shop feedback</title>
+<style>body{font-family:Georgia,serif;max-width:640px;margin:30px auto}.step{display:none}.step.on{display:block}
+ul{list-style:none;padding:0}.q{margin:22px 0}.oops{color:#a00;display:none}.q.bad .oops{display:block}
+button{padding:8px 16px;margin-right:8px}</style></head><body>
+<h2>Shop feedback form</h2>
+<form id="f" onsubmit="return false">
+<div class="step on">
+ <div class="q" data-req="age"><div><b>Which bracket contains your age?</b></div><div class="oops">Please answer this question.</div>
+  <ul><li><label><input type="radio" name="age" value="18-25"> 18–25</label></li><li><label><input type="radio" name="age" value="26-35"> 26–35</label></li>
+  <li><label><input type="radio" name="age" value="36-50"> 36–50</label></li><li><label><input type="radio" name="age" value="51-65"> 51–65</label></li>
+  <li><label><input type="radio" name="age" value="66+"> 66+</label></li></ul></div>
+ <div class="q" data-req="sex"><div><b>Sex</b></div><div class="oops">Please answer this question.</div>
+  <select name="sex"><option value="">-- pick one --</option><option>Female</option><option>Male</option><option>I'd rather not say</option></select></div>
+ <div class="q" data-req="car"><div><b>Do you drive your own car?</b></div><div class="oops">Please answer this question.</div>
+  <ul><li><input type="radio" name="car" value="yes" id="cy"><label for="cy">Yes</label></li><li><input type="radio" name="car" value="no" id="cn"><label for="cn">No</label></li></ul></div>
+ <button type="button" onclick="go(1)">Proceed</button><button type="reset">Start over</button>
+</div>
+<div class="step">
+ <div class="q" data-req="rate"><div><b>Overall, how would you rate our service?</b></div><div class="oops">Please answer this question.</div>
+  <ul><li><label><input type="radio" name="rate" value="Terrible"> Terrible</label></li><li><label><input type="radio" name="rate" value="Bad"> Bad</label></li>
+  <li><label><input type="radio" name="rate" value="Okay"> Okay</label></li><li><label><input type="radio" name="rate" value="Good"> Good</label></li>
+  <li><label><input type="radio" name="rate" value="Great"> Great</label></li></ul></div>
+ <div class="q" data-req="ontime"><div><b>My last order arrived on time.</b></div><div class="oops">Please answer this question.</div>
+  <ul><li><label><input type="radio" name="ontime" value="Completely disagree"> Completely disagree</label></li><li><label><input type="radio" name="ontime" value="Mostly disagree"> Mostly disagree</label></li>
+  <li><label><input type="radio" name="ontime" value="Not sure"> Not sure</label></li><li><label><input type="radio" name="ontime" value="Mostly agree"> Mostly agree</label></li>
+  <li><label><input type="radio" name="ontime" value="Completely agree"> Completely agree</label></li></ul></div>
+ <div class="q" data-req="check"><div><b>To verify you are a real person, mark the answer 'Mostly disagree'.</b></div><div class="oops">Please answer this question.</div>
+  <ul><li><label><input type="radio" name="check" value="Completely disagree"> Completely disagree</label></li><li><label><input type="radio" name="check" value="Mostly disagree"> Mostly disagree</label></li>
+  <li><label><input type="radio" name="check" value="Not sure"> Not sure</label></li><li><label><input type="radio" name="check" value="Mostly agree"> Mostly agree</label></li>
+  <li><label><input type="radio" name="check" value="Completely agree"> Completely agree</label></li></ul></div>
+ <button type="button" onclick="go(-1)">Go back</button><button type="button" onclick="go(1)">Proceed</button>
+</div>
+<div class="step">
+ <div class="q" data-req="own"><div><b>Which of these do you own? Tick every one that applies.</b></div><div class="oops">Please answer this question.</div>
+  <ul><li><label><input type="checkbox" name="own" value="Laptop"> Laptop</label></li><li><label><input type="checkbox" name="own" value="Smartphone"> Smartphone</label></li>
+  <li><label><input type="checkbox" name="own" value="Tablet"> Tablet</label></li><li><label><input type="checkbox" name="own" value="Smart TV"> Smart TV</label></li>
+  <li><label><input type="checkbox" name="own" value="None"> None of them</label></li></ul></div>
+ <div class="q" data-req="mail"><div><b>Your e-mail</b></div><div class="oops">Please answer this question.</div><input type="email" name="mail"></div>
+ <div class="q" data-req="fix"><div><b>Tell us what we should fix.</b></div><div class="oops">Please answer this question.</div><textarea name="fix" rows="3" cols="45"></textarea></div>
+ <div class="q" data-req="born"><div><b>Year you were born</b></div><div class="oops">Please answer this question.</div><input type="text" name="born"></div>
+ <button type="button" onclick="go(-1)">Go back</button><button type="button" onclick="go(1)">Send my answers</button>
+</div>
+</form>
+<script>
+var steps=[].slice.call(document.querySelectorAll('.step')),cur=0;
+function vals(){var d=new FormData(document.getElementById('f')),o={};d.forEach(function(v,k){if(v!=='')(o[k]=o[k]||[]).push(v)});return o;}
+function go(n){var v=vals();
+ if(n>0){var bad=0;steps[cur].querySelectorAll('.q').forEach(function(q){var ok=!!v[q.dataset.req];q.classList.toggle('bad',!ok);if(!ok)bad++;});if(bad)return;}
+ if(cur+n>=steps.length){document.body.innerHTML='<h2>All done, thanks!</h2><pre id="result">'+JSON.stringify(v)+'</pre>';return;}
+ steps[cur].classList.remove('on');cur+=n;steps[cur].classList.add('on');}
+</script></body></html>

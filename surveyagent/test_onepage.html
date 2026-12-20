@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cafe visit</title>
+<style>body{font-family:Verdana,sans-serif;font-size:14px;max-width:700px;margin:24px auto;background:#fffdf7}
+table{width:100%;border-collapse:collapse}td{padding:10px 8px;border-bottom:1px solid #e6dfcf;vertical-align:top}
+td.q{width:44%;font-weight:bold}.msg{color:#b00020;font-weight:bold;display:none}.scale label{margin-right:6px}
+input[type=text],input[type=number],textarea,select{width:95%;padding:5px}.bar{margin-top:18px}</style></head><body>
+<h1>How was your visit to the cafe?</h1>
+<p>It takes two minutes. Fields marked with * must be filled in.</p>
+<p class="msg" id="msg" role="alert">Some required fields are missing. Please answer them.</p>
+<form id="f" onsubmit="return false"><table>
+<tr><td class="q">How likely would you be to recommend us to someone you know? *</td><td class="scale" data-req="nps">
+ <label><input type="radio" name="nps" value="0">0</label><label><input type="radio" name="nps" value="1">1</label><label><input type="radio" name="nps" value="2">2</label>
+ <label><input type="radio" name="nps" value="3">3</label><label><input type="radio" name="nps" value="4">4</label><label><input type="radio" name="nps" value="5">5</label>
+ <label><input type="radio" name="nps" value="6">6</label><label><input type="radio" name="nps" value="7">7</label><label><input type="radio" name="nps" value="8">8</label>
+ <label><input type="radio" name="nps" value="9">9</label><label><input type="radio" name="nps" value="10">10</label></td></tr>
+<tr><td class="q">How was the food? *</td><td data-req="food"><select name="food"><option value="">Choose...</option><option>Awful</option><option>Poor</option><option>Average</option><option>Good</option><option>Excellent</option></select></td></tr>
+<tr><td class="q">The staff made me feel welcome. *</td><td data-req="staff">
+ <input type="radio" name="staff" value="Strongly agree" id="s1"><label for="s1">Strongly agree</label><br><input type="radio" name="staff" value="Agree" id="s2"><label for="s2">Agree</label><br>
+ <input type="radio" name="staff" value="Undecided" id="s3"><label for="s3">Undecided</label><br><input type="radio" name="staff" value="Disagree" id="s4"><label for="s4">Disagree</label><br>
+ <input type="radio" name="staff" value="Strongly disagree" id="s5"><label for="s5">Strongly disagree</label></td></tr>
+<tr><td class="q">Pick 'Average' here to show that you read the questions. *</td><td data-req="read">
+ <input type="radio" name="read" value="Awful" id="r1"><label for="r1">Awful</label> <input type="radio" name="read" value="Poor" id="r2"><label for="r2">Poor</label>
+ <input type="radio" name="read" value="Average" id="r3"><label for="r3">Average</label> <input type="radio" name="read" value="Good" id="r4"><label for="r4">Good</label>
+ <input type="radio" name="read" value="Excellent" id="r5"><label for="r5">Excellent</label></td></tr>
+<tr><td class="q">Which of these are you into? Tick all that fit. *</td><td data-req="into">
+ <label><input type="checkbox" name="into" value="Music"> Music</label><br><label><input type="checkbox" name="into" value="Travel"> Travel</label><br>
+ <label><input type="checkbox" name="into" value="Cooking"> Cooking</label><br><label><input type="checkbox" name="into" value="Sports"> Sports</label><br>
+ <label><input type="checkbox" name="into" value="None"> None of the listed</label></td></tr>
+<tr><td class="q">How many people live in your home, counting you? *</td><td data-req="home"><input type="number" name="home"></td></tr>
+<tr><td class="q">Postcode *</td><td data-req="post"><input type="text" name="post"></td></tr>
+<tr><td class="q">Your first name *</td><td data-req="first"><input type="text" name="first"></td></tr>
+<tr><td class="q">Is there anything else you want to say to us?</td><td><textarea name="more" rows="3"></textarea></td></tr>
+<tr><td class="q">Storage of answers *</td><td data-req="store"><label><input type="checkbox" name="store" value="yes"> I accept that my answers are stored for one year.</label></td></tr>
+</table>
+<div class="bar"><input type="button" value="Cancel" onclick="document.getElementById('f').reset()"> <input type="button" value="Finish" onclick="fin()"></div></form>
+<script>
+function fin(){var d=new FormData(document.getElementById('f')),o={};d.forEach(function(v,k){if(v!=='')(o[k]=o[k]||[]).push(v)});
+ var bad=[].filter.call(document.querySelectorAll('[data-req]'),function(e){return !o[e.dataset.req]});
+ if(bad.length){document.getElementById('msg').style.display='block';return;}
+ document.body.innerHTML='<h1>All done, thanks!</h1><pre>'+JSON.stringify(o)+'</pre>';}
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Tsetlin Survey Agent",
+  "version": "1.0.0",
+  "description": "Answers the survey on the current page. Every action is chosen by a Tsetlin Machine and shown with the rule behind it.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open the Tsetlin Survey Agent", "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" } },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
