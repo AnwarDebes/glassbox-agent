@@ -75,7 +75,7 @@ async function oneStep(tabId, dry, mark) {
 // Move the drawn pointer to the control the agent is about to use, in the frame that holds it.
 async function point(tabId, peek, ms) {
   if (!peek.at || !$('cursor').checked) return;
-  const e = peek.entry, label = e.what === 'click' ? 'click' : e.what === 'type' ? 'type' : 'set';
+  const e = peek.entry, label = e.what === 'click' ? 'click' : e.what === 'type' ? 'type' : e.what === 'open list' ? 'open' : 'set';
   try {
     await chrome.scripting.executeScript({target: {tabId, frameIds: [peek.frameId]},
       func: (x, y, l, m) => globalThis.gbxCursor && gbxCursor(x, y, l, m), args: [peek.at.x, peek.at.y, label, ms]});
@@ -87,8 +87,9 @@ async function badge(tabId, state, text) {
   try { await chrome.scripting.executeScript({target: {tabId, frameIds: [0]}, func: (s, t) => globalThis.gbxOverlay && gbxOverlay(s, t), args: [state, text]}); } catch (e) {}
 }
 function describe(e) {
-  const shown = e.what === 'click' ? e.label : e.text;
-  return `${esc(e.what)} ${esc(e.kind)} <b>“${esc(shown || e.label)}”</b>` + (e.question ? `<div class="q">${esc(e.question)}</div>` : '');
+  const shown = e.what === 'click' || e.what === 'open list' ? e.label : e.text;
+  return `${esc(e.what)} ${esc(e.kind)} <b>“${esc(shown || e.label)}”</b>` + (e.question ? `<div class="q">${esc(e.question)}</div>` : '') +
+    (e.guard ? `<div class="q">Guard: ${esc(e.guard)}</div>` : '') + (e.note ? `<div class="q">Note: ${esc(e.note)}</div>` : '');
 }
 // Show the proposed action and wait for Approve or Stop.
 function ask(e) {
@@ -162,6 +163,7 @@ async function go(mode) {  // mode: 'run' | 'step' | 'peek'
       if (r.entry.error) { end('Stopped. The last action failed. See the log for details.', 'bad', 'stopped'); break; }
       status(`Working… ${count} actions`, 'running');
       if (r.entry.kind === 'button' || r.entry.kind === 'link') await settle(t.id);
+      if (r.entry.what === 'open list') await sleep(350);  // a script-built list needs a moment to appear
       if (mode === 'step') { status(`Did one action (${count} so far). Press “One step” again or “Answer this page”.`, 'idle'); badge(t.id, 'off'); break; }
       if (i === 399) { end('Stopped at the 400 action limit. Completion is unconfirmed.', 'bad', 'stopped'); break; }
       if (delay) await sleep(delay);
@@ -177,7 +179,7 @@ async function go(mode) {  // mode: 'run' | 'step' | 'peek'
 function buildReport() {
   const p = runInfo.respondent;
   const rows = history.map(e => `<tr><td>${e.n}</td><td>${esc(e.time.slice(11, 19))}</td><td>${esc(e.question)}</td>` +
-    `<td>${esc(e.what)} ${esc(e.kind)}</td><td><b>${esc(e.what === 'click' ? e.label : e.text)}</b></td><td><code>${esc(e.rule)}</code></td></tr>`).join('');
+    `<td>${esc(e.what)} ${esc(e.kind)}</td><td><b>${esc(e.what === 'click' || e.what === 'open list' ? e.label : e.text)}</b>${e.guard ? '<br>Guard: ' + esc(e.guard) : ''}</td><td><code>${esc(e.rule)}</code></td></tr>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tsetlin Survey Agent run report</title><style>
 body{font:14px/1.45 system-ui,sans-serif;max-width:1100px;margin:24px auto;color:#1c1c1a}h1{color:#1f5f5b;font-size:20px}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:5px 8px;text-align:left;vertical-align:top}th{background:#eef4f3}

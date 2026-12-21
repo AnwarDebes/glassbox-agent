@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Visit feedback (widget test)</title>
+<style>body{font-family:Verdana,sans-serif;max-width:680px;margin:30px auto}.step{display:none}.step.on{display:block}
+.q{margin:22px 0}.sd-error{color:#a00;display:none}.q.bad .sd-error{display:block}
+.vh{position:absolute;opacity:0;width:1px;height:1px}label.star{cursor:pointer;display:inline-block;padding:2px}
+label.star svg{width:22px;height:22px;fill:#ccc}label.star.on svg{fill:#e6a700}
+.dd{border:1px solid #888;padding:6px;width:260px;position:relative}.dd input{border:0;outline:0;width:120px}
+ul[role=listbox]{list-style:none;margin:0;padding:0;border:1px solid #888;background:#fff;width:260px}
+li[role=option]{padding:6px;cursor:pointer}li[role=option]:hover{background:#eee}
+table{border-collapse:collapse}td,th{padding:6px 14px;text-align:center}button{padding:8px 16px;margin-right:8px}</style></head><body>
+<h2>Visit feedback</h2>
+<!-- The class name below holds the letters "err" without being an error mark. -->
+<div class="survey-root theme-overrides">
+<form id="f" onsubmit="return false">
+<div class="step on">
+ <div class="q" data-req="visit"><div><b>Date of visit *</b></div><div class="sd-error" role="alert">Response required.</div><input type="date" name="visit" max="2999-12-31"></div>
+ <div class="q" data-req="arrive"><div><b>What time did you arrive? *</b></div><div class="sd-error" role="alert">Response required.</div><input type="time" name="arrive"></div>
+ <div class="q"><div><b>Month of your previous visit</b></div><input type="month" name="prev"></div>
+ <div class="q" data-req="guests"><div><b>Number of guests in your party *</b></div><div class="sd-error" role="alert">Response required.</div><input type="number" name="guests" min="1" max="8"></div>
+ <div class="q" data-req="booked"><div><b>When did you book? *</b></div><div class="sd-error" role="alert">Response required.</div><input type="text" name="booked" placeholder="dd/mm/yyyy"></div>
+ <button type="button" onclick="go(1)">Next</button>
+</div>
+<div class="step">
+ <div class="q" data-req="feat"><div><b>Which of the following features do you value the most? *</b></div><div>Please select no more than three features.</div>
+  <div class="sd-error" role="alert">Response required.</div>
+  <div><label><input type="checkbox" name="feat" value="Performance"> Performance</label></div><div><label><input type="checkbox" name="feat" value="Stability"> Stability</label></div>
+  <div><label><input type="checkbox" name="feat" value="User interface"> User interface</label></div><div><label><input type="checkbox" name="feat" value="Complete functionality"> Complete functionality</label></div>
+  <div><label><input type="checkbox" name="feat" value="Quality support"> Quality support</label></div><div><label><input type="checkbox" name="feat" value="Other"> Other features</label></div></div>
+ <button type="button" onclick="go(-1)">Previous</button><button type="button" onclick="go(1)">Next</button>
+</div>
+<div class="step">
+ <div class="q" data-req="stars"><div><b>How important was this visit to you? *</b></div><div class="sd-error" role="alert">Response required.</div>
+  <fieldset role="radiogroup" style="border:0;padding:0"><span>Not very important</span>
+   <label class="star" title="1"><input type="radio" class="vh" name="stars" value="1"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></label>
+   <label class="star" title="2"><input type="radio" class="vh" name="stars" value="2"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></label>
+   <label class="star" title="3"><input type="radio" class="vh" name="stars" value="3"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></label>
+   <label class="star" title="4"><input type="radio" class="vh" name="stars" value="4"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></label>
+   <label class="star" title="5"><input type="radio" class="vh" name="stars" value="5"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></label>
+   <span>Very important</span></fieldset></div>
+ <div class="q" data-req="g_food,g_service,g_price"><div><b>Please rate each of these *</b></div><div class="sd-error" role="alert">Response required: answer questions in all rows.</div>
+  <table><tr><th>Food quality</th><th>Service</th><th>Price</th></tr><tr>
+   <td><fieldset role="radiogroup" aria-label="row Food quality, column column1" style="border:0;padding:0" data-stars="g_food"></fieldset></td>
+   <td><fieldset role="radiogroup" aria-label="row Service, column column1" style="border:0;padding:0" data-stars="g_service"></fieldset></td>
+   <td><fieldset role="radiogroup" aria-label="row Price, column column1" style="border:0;padding:0" data-stars="g_price"></fieldset></td></tr></table></div>
+ <button type="button" onclick="go(-1)">Previous</button><button type="button" onclick="go(1)">Next</button>
+</div>
+<div class="step">
+ <div class="q" data-req="region"><div id="q_region"><b>Which region do you live in? *</b></div><div class="sd-error" role="alert">Response required.</div>
+  <div class="dd"><span id="cb1val"></span><input type="text" id="cb1" role="combobox" readonly autocomplete="off" aria-expanded="false" aria-controls="cb1list" aria-labelledby="q_region" placeholder="Select...">
+   <button type="button" title="Select" tabindex="-1" onclick="tog1()">&#9662;</button></div>
+  <ul id="cb1list" role="listbox" hidden><li role="option" aria-selected="false">North</li><li role="option" aria-selected="false">South</li><li role="option" aria-selected="false">East</li><li role="option" aria-selected="false">West</li></ul>
+  <input type="hidden" name="region" id="regionv"></div>
+ <div class="q" data-req="contact"><div id="q_contact"><b>How should we contact you? *</b></div><div class="sd-error" role="alert">Response required.</div>
+  <button type="button" id="cb2" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="cb2list" aria-labelledby="q_contact">Choose…</button>
+  <input type="hidden" name="contact" id="contactv"></div>
+ <button type="button" onclick="go(-1)">Previous</button><button type="button" onclick="go(1)">Next</button>
+</div>
+<div class="step">
+ <div class="q" data-req="again"><div><b>Would you visit us again? *</b></div><div class="sd-error" role="alert">Response required.</div>
+  <label><input type="radio" name="again" value="Yes"> Yes</label> <label><input type="radio" name="again" value="No"> No</label></div>
+ <button type="button" onclick="go(-1)">Previous</button><button type="button" onclick="go(1)">Complete</button>
+</div>
+</form>
+</div>
+<!-- like many script-built drop-downs, this list lives outside the form and opens on mouse-down, not on click -->
+<ul id="cb2list" role="listbox" hidden><li role="option" aria-selected="false">E-mail</li><li role="option" aria-selected="false">Phone</li><li role="option" aria-selected="false">Letter</li></ul>
+<script>
+var STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>';
+document.querySelectorAll('[data-stars]').forEach(function(f){var n=f.dataset.stars,h='';
+ for(var i=1;i<=5;i++)h+='<label class="star" title="'+i+'"><input type="radio" class="vh" name="'+n+'" value="'+i+'">'+STAR+'</label>';f.innerHTML=h;});
+document.addEventListener('change',function(e){if(e.target.type==='radio'&&e.target.classList.contains('vh')){
+ var fs=e.target.closest('fieldset'),v=+e.target.value;fs.querySelectorAll('label.star').forEach(function(l){l.classList.toggle('on',+l.title<=v);});}});
+// drop-down 1: an input with the combobox role; when it is not in use the chosen text is shown beside it and its own value is empty
+var cb1=document.getElementById('cb1'),l1=document.getElementById('cb1list');
+function tog1(open){var o=open===undefined?l1.hidden:open;l1.hidden=!o;cb1.setAttribute('aria-expanded',o?'true':'false');
+ if(o){cb1.value=document.getElementById('regionv').value;document.getElementById('cb1val').textContent='';}
+ else{cb1.value='';document.getElementById('cb1val').textContent=document.getElementById('regionv').value;}}
+cb1.addEventListener('click',function(){tog1(true);});
+l1.addEventListener('click',function(e){var o=e.target.closest('[role=option]');if(!o)return;
+ l1.querySelectorAll('[role=option]').forEach(function(x){x.setAttribute('aria-selected',x===o?'true':'false');});
+ document.getElementById('regionv').value=o.textContent;cb1.placeholder='';tog1(false);});
+// drop-down 2: a button with the combobox role
+var cb2=document.getElementById('cb2'),l2=document.getElementById('cb2list');
+cb2.addEventListener('mousedown',function(){var o=l2.hidden;l2.hidden=!o;cb2.setAttribute('aria-expanded',o?'true':'false');
+ var r=cb2.getBoundingClientRect();l2.style.position='absolute';l2.style.left=(r.left+scrollX)+'px';l2.style.top=(r.bottom+scrollY)+'px';});
+l2.addEventListener('click',function(e){var o=e.target.closest('[role=option]');if(!o)return;
+ l2.querySelectorAll('[role=option]').forEach(function(x){x.setAttribute('aria-selected',x===o?'true':'false');});
+ document.getElementById('contactv').value=o.textContent;cb2.textContent=o.textContent;l2.hidden=true;cb2.setAttribute('aria-expanded','false');});
+
+var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,nextPresses=0;
+function vals(){var d=new FormData(document.getElementById('f')),o={};d.forEach(function(v,k){if(v!=='')(o[k]=o[k]||[]).push(v)});return o;}
+function go(n){var v=vals();if(n>0)nextPresses++;
+ if(n>0){var bad=0;steps[cur].querySelectorAll('.q').forEach(function(q){if(!q.dataset.req)return;
+   var ok=q.dataset.req.split(',').every(function(k){return !!v[k];});
+   if(q.dataset.req==='feat'&&v.feat&&v.feat.length>3)ok=false;
+   q.classList.toggle('bad',!ok);if(!ok)bad++;});if(bad)return;}
+ if(cur+n>=steps.length){v._nextPresses=nextPresses;
+  document.querySelector('.survey-root').innerHTML='<div class="done"><h3>Thank you for completing the survey</h3><button type="button" onclick="location.reload()">Run survey again</button></div><pre id="result">'+JSON.stringify(v)+'</pre>';return;}
+ steps[cur].classList.remove('on');cur+=n;steps[cur].classList.add('on');}
+</script></body></html>

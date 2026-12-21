@@ -74,7 +74,7 @@ NUM_RX = re.compile(r"\d+(\s*(stars?|points?|/\s*\d+|out of \d+))?$", re.I)  # "
 INSTRUCT_RX = re.compile(r"select|choose|pick|mark|click|tick", re.I)
 CONSENT_RX = re.compile(r"\b(agree|consent|accept|terms|confirm|i have read)\b", re.I)
 FWD_RX = re.compile(r"\b(next|continue|proceed|submit|send|finish|done|forward|complete|go on|confirm|save and continue|"
-                    r"start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b", re.I)
+                    r"start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b|[\u2192\u279D\u2794\u279C\u27A1\u00BB\u203A]\s*$", re.I)
 BACK_RX = re.compile(r"\b(back|previous|prev|return)\b", re.I)
 QUIT_RX = re.compile(r"\b(clear|reset|start over|restart|cancel|exit|quit|close|leave|save and exit|later)\b", re.I)
 NEG_RX = re.compile(r"\b(disagree|dissatisfied|unsatisfied|unlikely|poor|bad|negative|unhappy|never|rarely|difficult|"

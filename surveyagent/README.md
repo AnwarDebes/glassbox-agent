@@ -159,6 +159,37 @@ After retraining, run `python export_model.py` to refresh `core/model.js`.
 | JotForm "Customer Service Satisfaction Survey" template preview (rating grids, star rating, scale, text) | completed, 21 or 22 actions, reached "Thank You!"; it failed outright before the new page reader |
 | SurveyJS NPS demo | completed in 6 actions; no longer types into the site's search box or clicks site menus |
 
+### Version 1.3.0 (21 December 2026)
+
+Version 1.2.0 was run on four public SurveyJS demo surveys and finished none of them. The causes were in
+the page reader and the acting step, not in the model, which is unchanged. What changed:
+
+* Error detection matches class words. Before, the letters "err" inside `sjs-theme-overrides` made every
+  SurveyJS page look like an error page, and a thank-you page was reported as an error stop.
+* Date, time, month, week and number fields get a value in the form the field demands; a date asked for
+  in a plain box follows its `dd/mm/yyyy` hint.
+* A survey that keeps one address for all its pages no longer trips the "same action four times" stop
+  on its fourth "Next": the memory of past actions is kept per page of questions.
+* Guards around the model's choice (shown in the log as "Guard: …"): a required question is answered
+  before a forward button is pressed; a field tried twice is left alone; an open drop-down list gets a choice.
+* Drop-downs built from ARIA combobox and listbox parts, star ratings drawn as pictures, and a table with
+  a whole star scale in each cell are read and answered.
+* Inputs in a hidden step of a form are no longer offered.
+* A field asking for an identity or payment number is never typed into; the run stops there if the page demands it.
+
+| test (21 December 2026, Windows 11) | result |
+|---|---|
+| `tests/run_js.py generated --n 40` | 40 / 40 completed with every answer right (628 answers, 29 attention checks); features identical to `agent.py` on 15,443 / 15,443 controls |
+| `tests/run_extension.py --n 6` | 6 / 6 completed with every answer right (88 answers); three hand-written pages finished; the three monitoring checks PASS |
+| `tests/run_widgets.py` on `test_widgets.html` | 13 / 13 checks PASS |
+| `node tests/mobrog_verification.cjs` | PASS |
+| Ten SurveyJS demo forms through the extension panel (NPS, Leicester cough, restaurant feedback, patient feedback, pain assessment, 360-degree review, conference registration, issue report, hotel booking, COVID-19 screening) | nine reached the completion page; the COVID-19 form stopped as designed at its required "Social Security number" field. With 1.2.0 the four that were tried all failed. |
+
+Completion here means the form accepted the answers and showed its thank-you page. It does not mean every
+answer was sensible: text for questions outside the twelve known kinds was often wrong ("Check amount" and
+"State" received the postal code), the tag box "extras" on the hotel form was left empty, and nobody
+graded these answers. JotForm was not re-run on 1.3.0.
+
 Not tested: the side panel opened by hand in Google Chrome (the automated test opens the panel page in a
 tab of Playwright's Chromium, because Chrome does not allow loading an extension from the command line).
 
@@ -182,8 +213,14 @@ Chrome.
 ## Limits
 
 * English only.
-* No ranking or drag-and-drop questions, date pickers, file uploads, CAPTCHAs
-  or logins.
+* No ranking or drag-and-drop questions, calendar pop-ups, file uploads, CAPTCHAs
+  or logins. Date, time, month, week and number fields of the browser itself, and
+  drop-downs built from ARIA combobox and listbox parts, are handled from version 1.3.0.
+* A field that asks for an identity or payment number (social security number, passport,
+  card number and the like) is never typed into. If the page demands it, the run stops
+  and says so.
 * Cookie banners and pop-ups are not handled.
+* Text answers come from a fixed bank; a question outside the twelve known kinds gets
+  the nearest kind, which can be wrong ("Check amount" received the postal code).
 * On a question the persona rules do not cover, the choice is whatever the
   learned clauses favour, which may be arbitrary.

@@ -14,7 +14,7 @@
   const NONE_RX = /\bnone\b|\bneither\b|nothing/i;
   const INSTRUCT_RX = /select|choose|pick|mark|click|tick/i;
   const CONSENT_RX = /\b(agree|consent|accept|terms|confirm|i have read)\b/i;
-  const FWD_RX = /\b(next|continue|proceed|submit|send|finish|done|forward|complete|go on|confirm|save and continue|start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b/i;
+  const FWD_RX = /\b(next|continue|proceed|submit|send|finish|done|forward|complete|go on|confirm|save and continue|start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b|[\u2192\u279D\u2794\u279C\u27A1\u00BB\u203A]\s*$/i;
   const BACK_RX = /\b(back|previous|prev|return)\b/i;
   const QUIT_RX = /\b(clear|reset|start over|restart|cancel|exit|quit|close|leave|save and exit|later)\b/i;
   const NEG_RX = /\b(disagree|dissatisfied|unsatisfied|unlikely|poor|bad|negative|unhappy|never|rarely|difficult|terrible|awful|horrible|dreadful|worse|worst|not (at all |very )?(satisfied|likely|good|happy|important))\b/i;

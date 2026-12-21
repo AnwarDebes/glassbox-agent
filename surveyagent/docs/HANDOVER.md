@@ -194,11 +194,36 @@ is never mistaken for success.
 | `unsupported` | Only plain buttons under a question are left, which may be answer choices the reader cannot treat as a question | Stopped |
 | `unconfirmed` | Nothing is left to answer but no completion message was recognised; or only buttons and links remain and the top choice is not a forward button | Stopped |
 | `error` | The page could not be read, or reports an error with no answer fields | Stopped |
-| stuck | The same action was chosen four times | Stopped |
+| `sensitive` | An empty field that the page demands asks for an identity or payment number | Stopped; the person fills it in |
+| stuck | A button was used four times on the same page and the page stayed | Stopped; the message lists the questions still open |
 | action failed | The last action threw an error | Stopped |
 | limit | 400 actions | Stopped |
 
 The person can also press Stop.
+
+---
+
+### 3.6 Guards around the model's choice (version 1.3.0)
+
+The Tsetlin Machine still scores every control and its best-scoring control is normally the action.
+Four hand-written guards in `extension/core/step.js` can narrow that choice. Each one that fires is
+written into the log line and the run report as "Guard: …", so it is always visible when a rule, not
+the model, decided.
+
+| Guard | When it applies | What it does |
+|---|---|---|
+| 1. Give up on a field | A field was acted on twice on this page and is still unanswered | The field is left out of the choice, so the run moves on instead of repeating |
+| 2. Answer before going on | The model picks a forward button while a question marked required or showing an error is open, or the same button was already pressed on this page and the page stayed | The model's best-scoring option inside the first such question is taken instead |
+| 3. Open list | A script-built drop-down list is open with nothing chosen | The choice is made among the options of that list (the model's best-scoring one) |
+| 4. Identity and payment numbers | A field's question, label or name asks for a social security number, passport, card number, bank account, password or similar | The field is never typed into. If it is empty and the page demands it, the run ends with reason `sensitive` |
+
+Values for typed fields are also fitted to the field (`gbxTyped`): ISO dates for `date`, `month`, `week`,
+`time` and `datetime-local` fields (today, or the birth year for a birth-date question), numbers kept
+inside `min` and `max`, a date in a plain box written in the pattern of its hint (`dd/mm/yyyy`), the
+respondent's e-mail in a box labelled as e-mail, and text cut to `maxlength`.
+
+The guards and the fitting exist only in the extension. The Python side (`agent.py`) still acts on the
+model's first choice; on the generated practice surveys the two behave the same.
 
 ---
 
@@ -428,6 +453,7 @@ core on the hand-written pages; 3.4 seconds for the 21-action JotForm survey.
 | 8 | Web interface, then an in-page button attached to Chrome over its debugging port. | Both were later removed at the owner's request. |
 | 9 | JotForm failed completely: every grid cell has its own name, and real inputs are invisible. | Led to the new page reader (section 3.2). No retraining was needed. |
 | 10 | The decision logic was ported to JavaScript and packaged as a Chrome extension. | The agent now runs with no Python and no server. |
+| 12 | Version 1.3.0, after four public SurveyJS demo surveys all failed. Causes and fixes: (a) every page was read as "has an error" because the error test matched the letters "err" inside the class name `sjs-theme-overrides`; it now matches class words. (b) Date fields received text; values are now put in the form the field type demands. (c) "Next" on page 4 of a one-address survey counted as the fourth repeat of the same action; the memory key now includes which questions are on the page. (d) The model pressed "Next" over a required tick-box question it had no profile match for; three guards were added in `step.js` (section 3.6). (e) Star ratings without text, a star scale per table cell, and ARIA drop-downs were not read. (f) Inputs in a hidden step of the form could be clicked through the form itself. (g) A thank-you page was reported as an error stop. | The model and its training are unchanged; all of this is in the page reader and the acting step. Graded results and feature parity were re-run and are unchanged. |
 | 11 | Stop reasons added (by a second assistant, reviewed and kept): completion is only reported when a completion message is seen, and the agent stops at human-verification pages. A shortcut that changed the ranking on specially marked local test files was removed, so tests exercise the same code as real use. | "Finished" can be trusted; the old build showed it even on a page with no fields. |
 
 ---
@@ -499,6 +525,7 @@ Add a builder in `surveys.py`, its rendering, its grading in `Session.correct`, 
 | `python agent.py eval --split held --n 100 --detail` | all completed, all right (the `--detail` flag lists any wrong answer) |
 | `python tests/run_js.py url <address>` | read the log by hand |
 | `node tests/mobrog_verification.cjs` | prints PASS: recorded text of a human-verification page stops the run before any control is scored |
+| `python tests/run_widgets.py` | 13 / 13 checks print PASS on `test_widgets.html`: date, time, month and number fields, a date in a plain box, a required tick-box question, star ratings drawn as pictures, a star scale in each table cell, two script-built drop-downs, five steps behind one "Next" button, the thank-you page |
 
 ---
 
@@ -507,7 +534,8 @@ Add a builder in `surveys.py`, its rendering, its grading in `Session.correct`, 
 | Symptom | Likely cause |
 |---|---|
 | Panel says "Open a normal web page with a survey first" | The tab is a Chrome page (`chrome://…`, the new-tab page) or the Web Store, which extensions cannot touch. |
-| "Stuck: the same action came up four times" | The click does not change the control's state, or the page reader sees the wrong state. Look at the named control in the page's HTML. |
+| "The page did not change after … was used four times" | A button was pressed and the page stayed, with nothing left that the agent could answer. The message lists the questions still open; look at those controls in the page's HTML. |
+| "This page asks for an identity or payment number" | Deliberate stop. Fill that field in yourself, then press "Answer this page" again. |
 | It finishes at once with "no questions left" | The questions are in a frame the extension could not enter, or in a kind of widget the reader does not list (section 12). |
 | It answers but picks odd options | The facts could not tell which option fits; see the rule shown. Often a question the respondent rules do not cover. |
 | Types the wrong kind of text | The text model did not recognise the question's words. |
@@ -522,8 +550,11 @@ Add a builder in `surveys.py`, its rendering, its grading in `Session.correct`, 
 **Not supported at all**
 
 * Languages other than English. All word lists and training are English.
-* Drag-and-drop ranking, date pickers, file uploads, signature pads, custom dropdowns built from ARIA
-  list boxes, matrix questions with a dropdown in each cell.
+* Drag-and-drop ranking, calendar pop-ups, file uploads, signature pads, matrix questions with a dropdown
+  in each cell, drop-downs that are not marked with the ARIA combobox and listbox roles.
+* Identity and payment numbers (social security number, passport, card number, bank account, password).
+  This is deliberate: the agent never types into such a field, and stops with the reason when the page
+  demands it.
 * CAPTCHAs, logins, cookie banners and pop-ups. A person has to deal with those first.
 * Skip logic is followed only in the sense that the agent answers whatever appears.
 
