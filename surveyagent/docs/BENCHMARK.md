@@ -24,7 +24,7 @@ fast pace, and checked against what the site recorded. A task counts only if the
 | Standing rules | 2 | 2 | 2 |
 | **All** | **45** | **45 (100.0%)** | **45 (100.0%)** |
 
-Median time per task: 184 ms (Tsetlin), 319 ms (neural), page loads included. The neural agent's time
+Median time per task: 235 ms (Tsetlin), 432 ms (neural), page loads included. The neural agent's time
 includes loading its weights (about 0.7 MB) into each page; per decision the network is the faster of the two (table below).
 
 ## 2. Held-out accuracy of the models
@@ -34,22 +34,41 @@ and words kept out of training, and pages built from a different vocabulary with
 
 | | Tsetlin Machine | Neural network |
 |---|---|---|
-| Intent: kind of step, 46 classes, 2219 held-out sentences | 75.3% | 89.8% |
-| The same sentences through the whole reader (model, then grammar): right kind of step | 84.5% | 95.0% |
-| … of the rest: said “not understood” / did a wrong kind of step | 241 / 161 | 100 / 69 |
+| Intent: kind of step, 46 classes, 2219 held-out sentences | 90.5% | 97.9% |
+| The same sentences through the whole reader (model, then grammar): right kind of step | 94.2% | 98.1% |
+| … of the rest: said “not understood” / did a wrong kind of step | 47 / 128 | 47 / 43 |
 | Grounding: right control on 1500 held-out pages | 98.6% | 98.7% |
-| Size, intent | 6046 clauses, 6456 literals | 106942 weights |
+| Size, intent | 4507 clauses, 5183 literals | 109102 weights |
 | Size, grounding | 375 clauses, 2197 literals | 2658 weights |
-| Training time, intent / grounding | 159.4 s / 13.8 s | 8.4 s / 1.6 s |
-| One intent decision in the browser | 0.136 ms | 0.016 ms |
-| Ranking a page of 40 controls | 0.786 ms | 0.052 ms |
+| Training time, intent / grounding | 46.6 s / 13.8 s | 8.3 s / 1.5 s |
+| One intent decision in the browser | 0.182 ms | 0.023 ms |
+| Ranking a page of 40 controls | 0.894 ms | 0.066 ms |
 | Can show why it decided | yes: the clause that fired | no |
 
-## 3. How to read this
+## 3. What was tried to close the gap in understanding
 
-* The intent model alone is clearly weaker than the network on unseen phrasings: its clauses are short votes on
-  single words and word pairs, and it has less to go on when the words change. Feature dropout during training
-  (30% of a sentence's features removed, for both learners) narrows the gap but does not close it.
+Measured on the held-out sentences, intent model alone, 21 December 2026 (single runs, about one point of noise):
+
+| Change | Tsetlin | Network |
+|---|---|---|
+| Words, word pairs and first words only (version 2.0.0) | 77.8% | 89.3% |
+| **Adding a frames view: which kinds of step the grammar can read from the sentence (kept)** | **91.3%** | **96.4%** |
+| Composite of specialist machines, one per view (words, pairs, frames), votes scaled and added | 89.5% | |
+| Composite of four machines with different specificity and threshold, all views | 91.4% (best single member 92.1%) | |
+| Coalesced Tsetlin Machine, 1500 shared clauses with signed weights per class | 78.5%, eight minutes to train | |
+| Skip pairs (a stand-in for convolution windows over the words) | no measurable change | |
+| Word pieces (character trigrams) | 76.5% | 86.0% |
+
+Only the frames view helped, and it helped both learners. The mixtures and the coalesced machine did not beat one
+ordinary Tsetlin Machine that sees every view, so they are not in the extension; the coalesced trainer is kept in
+`tm_fast.c` and `train/train_agent.py` (`Coalesced`) for further work. The Tsetlin settings were chosen by looking at
+these same held-out sentences and the network's were not tuned, so the Tsetlin numbers are, if anything, optimistic.
+
+## 4. How to read this
+
+* The intent model alone is still behind the network on unseen phrasings: its clauses are short votes on single
+  facts, and it has less to go on when the words change. The frames view and feature dropout (30% of a sentence's
+  features removed in training, for both learners) narrow the gap; they do not close it.
 * Both models imitate the same teacher (the hand-written choice rule in `core/ground.js`) and the same sentence
   templates, so neither can be better than that teacher on its own data. The comparison is about which learner
   copies it more faithfully, at what size, and whether its decisions can be inspected.

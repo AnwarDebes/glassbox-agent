@@ -1,16 +1,16 @@
 {
  "tm": {
   "sentences": 2219,
-  "right": 1876,
-  "accuracy": 0.8454258675078864,
-  "not_understood": 241,
-  "wrong_step": 161
+  "right": 2091,
+  "accuracy": 0.9423163587201442,
+  "not_understood": 47,
+  "wrong_step": 128
  },
  "nn": {
   "sentences": 2219,
-  "right": 2109,
-  "accuracy": 0.950428120775124,
-  "not_understood": 100,
-  "wrong_step": 69
+  "right": 2176,
+  "accuracy": 0.9806219017575485,
+  "not_understood": 47,
+  "wrong_step": 43
  }
 }

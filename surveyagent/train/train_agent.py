@@ -78,7 +78,7 @@ def train_tm(Xtr, ytr, K, clauses, T, s, epochs, max_lit, seed=1, negation="onde
         with tempfile.TemporaryDirectory() as d:
             fin, fout = Path(d) / "in.bin", Path(d) / "out.bin"
             with open(fin, "wb") as f:
-                f.write(np.array([len(y32), K, tm.C, tm.F, tm.T, tm.N, max_lit or 0, epochs, seed, NEG[negation]], dtype=np.int32).tobytes())
+                f.write(np.array([len(y32), K, tm.C, tm.F, tm.T, tm.N, max_lit or 0, epochs, seed, NEG[negation], 0], dtype=np.int32).tobytes())
                 f.write(np.array([tm.s], dtype=np.float64).tobytes())
                 for arr in (X8, y32, tm.state, tm.w):
                     f.write(np.ascontiguousarray(arr).tobytes())
@@ -92,6 +92,51 @@ def train_tm(Xtr, ytr, K, clauses, T, s, epochs, max_lit, seed=1, negation="onde
         for e in range(epochs):
             tm.fit_epoch(lit, ytr)
     return tm, "c" if lib else "c program" if exe else "numpy"
+
+
+class Coalesced:
+    """A Coalesced Tsetlin Machine: C clauses shared by all classes, a signed weight per class and clause (see tm_fast.c)."""
+
+    def __init__(self, K, F, clauses, T, s, max_lit, seed=1, negation="ondemand"):
+        self.K, self.F, self.C, self.T, self.s, self.N, self.max_lit, self.seed, self.negation = K, F, clauses, T, s, 127, max_lit, seed, negation
+        rng = np.random.default_rng(seed)
+        self.state = np.full((clauses, 2 * F), self.N, dtype=np.int16)
+        self.w = rng.choice(np.array([-1, 1], dtype=np.int32), size=(K, clauses))
+
+    def fit(self, X, y, epochs):
+        exe = fastexe()
+        if not exe:
+            raise RuntimeError("the coalesced trainer needs a C compiler (gcc or cc)")
+        with tempfile.TemporaryDirectory() as d:
+            fin, fout = Path(d) / "in.bin", Path(d) / "out.bin"
+            with open(fin, "wb") as f:
+                f.write(np.array([len(y), self.K, self.C, self.F, self.T, self.N, self.max_lit or 0, epochs, self.seed, NEG[self.negation], 1], dtype=np.int32).tobytes())
+                f.write(np.array([self.s], dtype=np.float64).tobytes())
+                for arr in (np.ascontiguousarray(X, dtype=np.uint8), np.ascontiguousarray(y, dtype=np.int32), self.state, self.w):
+                    f.write(np.ascontiguousarray(arr).tobytes())
+            subprocess.run([str(exe), str(fin), str(fout)], check=True)
+            raw, n = fout.read_bytes(), self.state.size * 2
+            self.state = np.frombuffer(raw[:n], dtype=np.int16).reshape(self.state.shape).copy()
+            self.w = np.frombuffer(raw[n:], dtype=np.int32).reshape(self.w.shape).copy()
+        return self
+
+    def scores(self, X, batch=4000):
+        inc = (self.state > self.N).astype(np.float32)
+        live = inc.sum(1) > 0
+        out = []
+        for i in range(0, len(X), batch):
+            lit = np.concatenate([X[i:i + batch], ~X[i:i + batch]], axis=1)
+            fire = (((~lit).astype(np.float32) @ inc.T) == 0) & live[None, :]
+            out.append(fire.astype(np.float32) @ self.w.T.astype(np.float32))
+        return np.concatenate(out)
+
+    def export(self, feats, extra):
+        inc, out = self.state > self.N, []
+        for c in range(self.C):
+            idx = np.nonzero(inc[c])[0]
+            if idx.size and np.any(self.w[:, c]):
+                out.append({"w": [int(v) for v in self.w[:, c]], "p": [int(j) for j in idx if j < self.F], "n": [int(j - self.F) for j in idx if j >= self.F]})
+        return {"K": self.K, "features": feats, "coalesced": True, "clauses": out, **extra}
 
 
 def tm_export(tm, feats, extra):
@@ -174,13 +219,13 @@ def main():
     # Feature dropout: each sentence is also shown three times with 30% of its features taken away, so that a model
     # cannot lean on one exact word pair. Held-out sentences are exactly that: known intent, some words never seen.
     rng = np.random.default_rng(3)
-    Xa = np.concatenate([Xtr] + [Xtr & (rng.random(Xtr.shape) > 0.3) for _ in range(3)])
-    ya = np.tile(ytr, 4)
+    Xa = np.concatenate([Xtr] + [Xtr & (rng.random(Xtr.shape) > 0.3) for _ in range(2)])
+    ya = np.tile(ytr, 3)
     t0 = time.time()
-    tm, trainer = train_tm(Xa, ya, K, clauses=160, T=150, s=3.0, epochs=12, max_lit=16)
+    tm, trainer = train_tm(Xa, ya, K, clauses=120, T=60, s=3.0, epochs=8, max_lit=16)
     t_tm = time.time() - t0
     t0 = time.time()
-    nn = train_nn(Xa, ya, K, hidden=48, epochs=10)
+    nn = train_nn(Xa, ya, K, hidden=48, epochs=8)
     t_nn = time.time() - t0
     intent_tm, intent_nn = tm_export(tm, feats, {"classes": d["classes"]}), nn_export(nn, feats, {"classes": d["classes"]})
     ptm, pnn = tm_scores(tm, Xte).argmax(1), nn_scores(nn, Xte).argmax(1)

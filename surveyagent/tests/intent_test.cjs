@@ -12,7 +12,8 @@ const is = (s, type, want = {}) => { const r = one(s); n++;
   catch (e) { bad++; console.log('FAIL', JSON.stringify(s), '->', r.type, JSON.stringify({...r, rule: undefined, src: undefined}).slice(0, 230)); } };
 
 is('Open example.com', 'open', {url: 'https://example.com'});
-is('go to https://news.example.org/today in a new tab', 'newtab', {url: 'https://news.example.org/today'});
+{ const r = one('go to https://news.example.org/today in a new tab'); n++;  // either reading opens it in a new tab
+  if (!((r.type === 'open' && r.newtab) || r.type === 'newtab') || r.url !== 'https://news.example.org/today') { bad++; console.log('FAIL new tab', r.type); } }
 is('Open a new tab', 'newtab');
 is('Search for tsetlin machine', 'search', {q: 'tsetlin machine'});
 is('go back', 'back'); is('Reload the page', 'reload'); is('go forward', 'forward');

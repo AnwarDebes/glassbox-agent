@@ -271,12 +271,14 @@ Measured on 21 December 2026 (details and caveats in `docs/BENCHMARK.md`):
 | | Tsetlin agent | Neural baseline |
 |---|---|---|
 | 45 tasks on the local test site, through the loaded extension | 45 | 45 |
-| Held-out sentences, right kind of step (model and grammar) | 84.5% | 95.0% |
-| Held-out sentences, intent model alone | 75.3% | 89.8% |
+| Held-out sentences, right kind of step (model and grammar) | 94.2% | 98.1% |
+| Held-out sentences, intent model alone | 90.5% | 97.9% |
 | Held-out pages, right control | 98.6% | 98.7% |
 
 The 45 tasks were also the development set, so that row says both are good enough for that site, not which is
-better. On phrasings unlike its training templates the Tsetlin intent model is clearly behind the network.
+better. On phrasings unlike its training templates the Tsetlin intent model is still behind the network.
+
+Version 2.1.0 (same day) added a "frames" view to both models: which kinds of step the grammar can read from the sentence. It raised the Tsetlin reader from 84.5% to the figure above. Composites of several Tsetlin Machines, a Coalesced Tsetlin Machine and a stand-in for convolution were measured and did not help; see section 3 of `docs/BENCHMARK.md`.
 
 Tests: `python tests/run_agent.py` (24 checks through the loaded extension: the survey skill, permissions and
 approvals, secrets, three tasks at once, the paces, the human-verification hand-over, the panel),

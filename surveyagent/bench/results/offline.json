@@ -1,23 +1,23 @@
 {
  "intent": {
   "classes": 46,
-  "features": 2180,
+  "features": 2225,
   "train": 10327,
   "test": 2219,
   "feature_dropout": 0.3,
   "tm": {
-   "accuracy": 0.7530419107706174,
-   "train_accuracy": 0.9329911881475743,
-   "clauses": 6046,
-   "literals": 6456,
-   "train_s": 159.4,
+   "accuracy": 0.9049121225777377,
+   "train_accuracy": 0.9409315386850005,
+   "clauses": 4507,
+   "literals": 5183,
+   "train_s": 46.6,
    "trainer": "c program"
   },
   "nn": {
-   "accuracy": 0.8981523208652546,
-   "train_accuracy": 0.9996126658274427,
-   "parameters": 106942,
-   "train_s": 8.4
+   "accuracy": 0.9792699414150519,
+   "train_accuracy": 0.999709499370582,
+   "parameters": 109102,
+   "train_s": 8.3
   }
  },
  "ground": {
@@ -34,7 +34,7 @@
   "nn": {
    "pages_right": 0.9866666666666667,
    "parameters": 2658,
-   "train_s": 1.6
+   "train_s": 1.5
   }
  }
 }

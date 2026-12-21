@@ -48,13 +48,18 @@
       .match(/[\p{L}']+/gu) || []).map(t => /^(QUOTE|URL|NUM|EMAIL)$/.test(t) ? t : t.toLowerCase());
     return {s: s.replace(/\s+/g, ' ').trim(), Q, U, E, toks};
   }
+  const FRAMES = ['open', 'newtab', 'newwindow', 'search', 'back', 'forward', 'reload', 'closetab', 'switchtab', 'closeothers', 'duptab', 'pintab', 'unpintab', 'mutetab',
+    'unmutetab', 'listtabs', 'click', 'hover', 'clear', 'check', 'uncheck', 'type', 'select', 'press', 'scroll', 'wait', 'waitfor', 'read', 'find', 'screenshot', 'fill', 'submit',
+    'login', 'remember', 'forget', 'bookmark', 'zoomin', 'zoomout', 'zoomreset', 'download', 'stopif', 'never', 'skip', 'answer', 'prefer'];
   globalThis.gbxIntentFeatures = src => {
-    const {toks, Q} = mask(src), f = new Set();
+    const m = mask(src), {toks, Q} = m, f = new Set();
     toks.forEach((t, i) => { f.add('w:' + t); if (i) f.add('b:' + toks[i - 1] + '_' + t); });
     if (toks.length) f.add('f:' + toks[0]);
     if (toks.length > 1) f.add('f2:' + toks[0] + '_' + toks[1]);
     f.add('nq:' + Math.min(2, Q.length));
     f.add('len:' + (toks.length <= 3 ? 's' : toks.length <= 7 ? 'm' : 'l'));
+    // frames: the kinds of step whose details the grammar can read out of this sentence
+    for (const type of FRAMES) { try { if (details(type, m)) f.add('g:' + type); } catch (e) {} }
     return [...f];
   };
 
@@ -144,7 +149,8 @@
         t = t && tgt(t); return t ? {a: 'hover', target: t} : null;
       case 'clear': t = lead(/^(?:clear|empty|erase|wipe|delete the text (?:in|from)|remove the text (?:in|from)|t\u00f8m)\s+/i);
         t = t && tgt(t); return t ? {a: 'clear', target: t} : null;
-      case 'check': case 'uncheck': t = lead(/^(?:check|tick|enable|turn on|switch on|mark|select|uncheck|untick|disable|turn off|switch off|unmark|deselect|clear|kryss av(?: for)?|huk av(?: for)?|fjern krysset for)\s+/i);
+      case 'check': case 'uncheck': t = lead(type === 'check' ? /^(?:check|tick|enable|turn on|switch on|mark|select|kryss av(?: for)?|huk av(?: for)?)\s+/i
+          : /^(?:uncheck|untick|disable|turn off|switch off|unmark|deselect|clear|fjern krysset for)\s+/i);
         t = t && tgt(t); return t ? {a: type, target: t} : null;
       case 'type': {
         let s = m.s, enter = false;

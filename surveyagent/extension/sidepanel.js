@@ -8,7 +8,7 @@ let where = 'here', openLogs = new Set(), reveal = new Set(), seenPage = null;
 const LIT = [[/^w:(.+)$/, m => 'has \u201c' + m[1].toLowerCase() + '\u201d'], [/^b:(.+)_(.+)$/, m => '\u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'],
   [/^f2:(.+)_(.+)$/, m => 'starts \u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'], [/^f:(.+)$/, m => 'starts \u201c' + m[1].toLowerCase() + '\u201d'],
   [/^nq:(\d)$/, m => m[1] === '0' ? 'no quotes' : m[1] === '1' ? 'one quote' : 'two quotes'], [/^len:(.)$/, m => ({s: 'short', m: 'medium', l: 'long'})[m[1]] + ' sentence'],
-  [/^a:(.+)$/, m => 'asked to ' + m[1]], [/^k:(.+)$/, m => 'is a ' + m[1]], [/^m:(.+)$/, m => 'name matches: ' + m[1]], [/^x:(.+)$/, m => 'hint matches: ' + m[1]],
+  [/^g:(.+)$/, m => 'reads as \u201c' + m[1] + '\u201d'], [/^a:(.+)$/, m => 'asked to ' + m[1]], [/^k:(.+)$/, m => 'is a ' + m[1]], [/^m:(.+)$/, m => 'name matches: ' + m[1]], [/^x:(.+)$/, m => 'hint matches: ' + m[1]],
   [/^r:(.+)$/, m => 'in the ' + m[1]], [/^it:(.+)$/, m => m[1] + ' input'], [/^opt:(.+)$/, m => 'option matches: ' + m[1]]];
 const WORD = {fit: 'right kind for the action', unfit: 'wrong kind', tgt: 'a name was given', notgt: 'no name given', best: 'best match', best1: 'the only best match', bestmany: 'one of several best',
   bestfirst: 'first of the best', notbest: 'not the best match', tight: 'nothing extra in its name', loose: 'extra words in its name', role_yes: 'the kind asked for', role_no: 'not the kind asked for',
