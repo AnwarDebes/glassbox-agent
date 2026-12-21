@@ -3,5 +3,5 @@ nav{display:flex;gap:16px;align-items:center}nav a,.menu-head{color:#234;text-de
 .menu-body[hidden]{display:none}main{max-width:860px;margin:20px auto;padding:0 20px}footer{display:flex;gap:16px;padding:20px 24px;border-top:1px solid #dde;margin-top:40px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:#fff;border:1px solid #dde;border-radius:8px;padding:12px}.card h3{margin:0 0 4px}
 button,input,select,textarea{font:inherit;padding:6px 10px}label{display:block;margin:10px 0 2px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde;padding:8px;text-align:left}
-.cookie-banner{position:fixed;left:0;right:0;bottom:0;background:#223;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:center;z-index:9}.msg{color:#0a6;font-weight:600}.err{color:#c22;font-weight:600}
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;background:#223;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:center;z-index:9}.cookie-banner[hidden]{display:none}.msg{color:#0a6;font-weight:600}.err{color:#c22;font-weight:600}
 [role=tab]{padding:6px 12px;border:1px solid #dde;background:#fff;cursor:pointer}[role=tab][aria-selected=true]{background:#e8eefc}

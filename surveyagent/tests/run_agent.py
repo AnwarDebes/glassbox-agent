@@ -210,6 +210,13 @@ async def main():
             await panel.screenshot(path=str(Path(a.shots) / "panel_tasks.png"), full_page=True)
         await close(*[p for p in ctx.pages if p is not probe])
 
+        page, panel = await open_pair(base + "/index.html?banner=1")
+        r = await run(panel, "Scroll to the bottom. Click the Contact link")
+        check("one of two same-named links, out of view and beside a cookie banner, is still clicked", r["status"] == "done" and page.url.endswith("contact.html"), (r["status"], r["why"], page.url))
+        r = await run(panel, "Click the Zebra link")
+        check("a name that is not on the page is still refused", r["status"] == "failed", (r["status"], r["why"]))
+        await close(page, panel)
+
         # ---- 6. paces
         page, panel = await open_pair(base + "/contact.html")
         r = await run(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter', mode="human")

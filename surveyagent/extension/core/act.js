@@ -114,6 +114,16 @@
       if (best >= 0) bs = Math.max(1, score[best]);
     }
     if (best < 0) score.forEach((s, i) => { if (s > bs) { bs = s; best = i; } });
+    // Guard: the model turned everything down although a usable control carries exactly the words asked for (it is
+    // shy of twins, and of the page behind a cookie banner). The best-scored of those is used, and the log says so.
+    // A cookie banner does not block the page; a real dialog does, and what lies behind one stays refused.
+    let guard = '';
+    if (step.type !== 'submit' && bs <= 0 && g.target && g.target.text) {
+      const no = ['unfit', 'role_no', 'ord_no', 'near_no', 'disabled', 'sem_no'].concat(page.modal ? ['dlg_out'] : []);
+      const sure = feats.map((f, i) => i).filter(i => feats[i].includes('best') && feats[i].includes('m:exact') && !no.some(n => feats[i].includes(n)));
+      if (sure.length) { best = sure.reduce((x, y) => score[y] > score[x] ? y : x); bs = 1;
+        guard = 'The model was unsure, but this control has exactly the name asked for' + (sure.length > 1 ? ' (one of ' + sure.length + ')' : '') + '.'; }
+    }
     if (a === 'scrollto' && g.target && g.target.text) {  // a heading or a line of text is as good a place to scroll to as a control
       const lv = best >= 0 && bs > 0 ? gbxLevel(gbxWords(g.target.text), cands[best].label) : 0, hit = lv < 4 ? textEl(g.target.text) : {};
       if (hit.el) { if (!o.dry) { hit.el.scrollIntoView({block: 'center'}); outline(hit.el, 1500); }
@@ -131,6 +141,7 @@
       rule: gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
       submit: step.type === 'submit' || ((a === 'click') && (c.submit || ((c.kind === 'button' || c.kind === 'link') && SUBMIT.test(c.label)))),
       secretField: c.kind === 'password', href: c.href || ''};
+    if (guard) entry.guard = guard;
     if (a === 'type' && step.enter) entry.submit = true;
     if (!o.quiet) try { target.scrollIntoView({block: 'center'}); } catch (e) {}
     const at = center(target);

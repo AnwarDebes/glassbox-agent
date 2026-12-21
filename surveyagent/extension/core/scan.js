@@ -117,5 +117,5 @@ globalThis.gbxScan = () => {
     cands.push(c);
   }
   globalThis.__gbxScanEls = els;
-  return {cands, title: document.title, url: location.href, dialog: dialogOpen || cands.some(c => c.dlg)};
+  return {cands, title: document.title, url: location.href, dialog: dialogOpen || cands.some(c => c.dlg), modal: dialogOpen};
 };
