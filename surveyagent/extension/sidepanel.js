@@ -1,349 +1,220 @@
-// Side panel: drives the agent in the tab you are looking at.
-// The decision code lives in core/*.js and runs inside the page; this file only loops, shows and stores settings.
-const CORE = ['core/model.js', 'core/page.js', 'core/features.js', 'core/tm.js', 'core/step.js', 'core/overlay.js'];
+// The panel: draws what the engine (engine.js) holds and passes clicks on to it. No decisions are made here.
 const $ = id => document.getElementById(id);
-const fixedTab = new URLSearchParams(location.search).get('tab');  // used by the tests
-let running = false, stopAsked = false, memory = {}, count = 0, runTab = null;
-let history = [], runInfo = null, decide = null;  // the record of this run, and the open approval question
-let journal = [], runNo = 0;                      // everything shown in the log, kept across runs and restarts
-let rules = [], ruleOff = {}, ruleHits = {};      // the person's instructions, split into rules
-
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const clock = iso => String(iso || '').slice(11, 19);
+const params = new URLSearchParams(location.search), fixedTab = parseInt(params.get('tab'), 10) || null;  // ?tab= is used by the tests
+let where = 'here', openLogs = new Set(), reveal = new Set(), seenPage = null;
 
-function persona() {
-  const v = id => $('p_' + id).value.trim();
-  const list = id => v(id).split(',').map(s => s.trim()).filter(Boolean);
-  return {age: parseInt(v('age'), 10) || 30, gender: v('gender'), country: v('country'), employment: v('employment'),
-          education: v('education'), children: v('children') === 'yes', car: v('car') === 'yes',
-          household: parseInt(v('household'), 10) || 1, interests: list('interests'), devices: list('devices'),
-          disposition: v('disposition'), zip: v('zip') || '0000', city: v('city'), name: v('name'), email: v('email')};
+// ---- a rule, readable: the literals of the clause that decided, in plain words
+const LIT = [[/^w:(.+)$/, m => 'has \u201c' + m[1].toLowerCase() + '\u201d'], [/^b:(.+)_(.+)$/, m => '\u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'],
+  [/^f2:(.+)_(.+)$/, m => 'starts \u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'], [/^f:(.+)$/, m => 'starts \u201c' + m[1].toLowerCase() + '\u201d'],
+  [/^nq:(\d)$/, m => m[1] === '0' ? 'no quotes' : m[1] === '1' ? 'one quote' : 'two quotes'], [/^len:(.)$/, m => ({s: 'short', m: 'medium', l: 'long'})[m[1]] + ' sentence'],
+  [/^a:(.+)$/, m => 'asked to ' + m[1]], [/^k:(.+)$/, m => 'is a ' + m[1]], [/^m:(.+)$/, m => 'name matches: ' + m[1]], [/^x:(.+)$/, m => 'hint matches: ' + m[1]],
+  [/^r:(.+)$/, m => 'in the ' + m[1]], [/^it:(.+)$/, m => m[1] + ' input'], [/^opt:(.+)$/, m => 'option matches: ' + m[1]]];
+const WORD = {fit: 'right kind for the action', unfit: 'wrong kind', tgt: 'a name was given', notgt: 'no name given', best: 'best match', best1: 'the only best match', bestmany: 'one of several best',
+  bestfirst: 'first of the best', notbest: 'not the best match', tight: 'nothing extra in its name', loose: 'extra words in its name', role_yes: 'the kind asked for', role_no: 'not the kind asked for',
+  ord_yes: 'the position asked for', ord_no: 'not the position asked for', near_yes: 'next to what was named', near_some: 'partly next to it', near_no: 'not next to it', sem_yes: 'meant for this value',
+  sem_no: 'meant for another value', sem_unk: 'purpose unknown', view: 'visible', offview: 'off screen', dlg_in: 'in the open dialog', dlg_out: 'behind a dialog', firstfit: 'first of its kind', lastfit: 'last of its kind',
+  focused: 'has the cursor', empty: 'empty', filled: 'filled', on: 'ticked', off: 'not ticked', submit: 'submits a form', disabled: 'disabled', QUOTE: 'a quote', URL: 'an address', NUM: 'a number'};
+const lit = n => { if (WORD[n]) return WORD[n]; for (const [rx, f] of LIT) { const m = rx.exec(n); if (m) return f(m).replace(/\u201c(quote|url|num|email)\u201d/g, (z, w) => 'a ' + ({quote: 'quote', url: 'address', num: 'number', email: 'e-mail'})[w]); } return n; };
+function clause(rule) {
+  if (!rule) return '';
+  if (/^YOUR RULE: /.test(rule)) return `<div class="clause"><span class="yours">Your rule: ${esc(rule.slice(11))}</span></div>`;
+  const m = /^\+(\d+): (.*)$/.exec(rule); if (!m) return '';
+  const lits = m[2].replace(/ \.\.\.$/, '').split(' AND ').map(x => /^NOT /.test(x) ? `<b class="neg" title="${esc(x)}">not ${esc(lit(x.slice(4)))}</b>` : `<b title="${esc(x)}">${esc(lit(x))}</b>`);
+  return `<div class="clause" title="The Tsetlin clause that decided, weight ${m[1]}">because ${lits.join(' and ')}</div>`;
 }
-function summary() {
-  const p = persona();
-  $('whoSum').textContent = `· ${p.gender}, ${p.age}, ${({pos: 'positive', neu: 'neutral', neg: 'negative'})[p.disposition]}`;
+const stepLi = (s, state) => `<li class="${state || (s.type === 'unknown' ? 'unknown' : s.standing ? 'rule' : '')}"><span class="dot"></span><span class="what">${esc(s.text)}</span>` +
+  (s.type === 'unknown' ? `<span class="src">\u201c${esc(s.src)}\u201d \u2014 try: Open \u2026, Click \u2026, Type \u2026 into \u2026, Switch to the tab \u2026, Read \u2026</span>` : '') + clause(s.rule) + '</li>';
+
+// ---- composer
+const EXAMPLES = [['Open and read', 'Open example.com\nRead the page title\nRead the links'], ['Search', 'Search for tsetlin machine\nRead the headings'],
+  ['Fill a form', 'Fill in the form\nSubmit the form'], ['Log in', 'Log in'], ['Tabs', 'List the open tabs'], ['Screenshot', 'Take a screenshot'],
+  ['Remember', 'Remember my email is ada@example.com'], ['Careful run', 'Never click Delete\nStop if the page says payment\nFill in the form']];
+const TEMPLATES = [['Read a page into the panel', 'Read the page title\nRead the headings\nRead the links'], ['Answer a survey as me', 'For gender, choose Mann\nMy age is 25\nAnswer the survey'],
+  ['Log in and take a screenshot', 'Log in\nWait 2 seconds\nTake a screenshot'], ['Tidy up tabs', 'List the open tabs\nClose all other tabs'],
+  ['Contact form', 'Type my name into Name\nType my email into Email\nType "Hello, please call me back." into Message\nSubmit the form']];
+let planTimer = null;
+function drawPlan() {
+  const steps = gbxParseTask($('cmd').value);
+  $('plan').innerHTML = steps.map(s => stepLi(s)).join('');
+  $('run').disabled = !steps.some(s => s.type !== 'unknown');
 }
-async function saveSettings() {
-  const o = {};
-  document.querySelectorAll('[id^=p_], #speed, #mode, #instructions').forEach(e => o[e.id] = e.value);
-  o.rules = $('rules').checked; o.asksubmit = $('asksubmit').checked; o.cursor = $('cursor').checked;
-  o.ruleOff = ruleOff;
-  await chrome.storage.local.set({gbx: o});
-  summary();
+function drawComposer() {
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === E.set.mode));
+  document.querySelectorAll('#where button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === where));
+  const label = {ask: 'it asks before every action', careful: 'it asks before submitting, logging in, closing tabs and downloads', bypass: 'bypassed, nothing is asked'}[E.set.perm] || 'custom';
+  $('permline').innerHTML = `Permissions: ${esc(label)}. <a href="#" id="toperm">Change</a>`;
 }
-async function loadSettings() {
-  const {gbx, gbxLog} = await chrome.storage.local.get(['gbx', 'gbxLog']);
-  if (gbx) for (const k in gbx) { const e = $(k); if (!e) continue; if (e.type === 'checkbox') e.checked = gbx[k]; else e.value = gbx[k]; }
-  ruleOff = (gbx && gbx.ruleOff) || {};
-  document.body.classList.toggle('norules', !$('rules').checked);
-  summary();
-  compile();
-  if (Array.isArray(gbxLog) && !fixedTab) { journal = gbxLog; runNo = journal.reduce((m, j) => Math.max(m, j.run || 0), 0); journal.forEach(draw); }
+async function runFromBox(text) {
+  const src = (text || $('cmd').value).trim(); if (!src) return;
+  const t = E.create(src, {where, tabId: fixedTab});
+  if (t.text !== src && !text) $('cmd').value = t.text;   // a secret was moved to memory and taken out of the text
+  openLogs.add(t.id);
+  E.start(t);
 }
 
-// ---- instructions: the text is split into rules; each can be switched off; the page gets the ones that are on
-function compile() {
-  rules = gbxParseRules($('instructions').value);
-  rules.forEach(r => { if (r.type !== 'unknown' && ruleOff[r.src]) r.on = false; });
-  const list = $('rulelist'); list.innerHTML = '';
-  for (const r of rules) {
-    const li = document.createElement('li');
-    li.className = 'rule ' + r.type + (r.on ? '' : ' off');
-    li.dataset.id = r.id;
-    li.innerHTML = `<label class="check"><input type="checkbox" ${r.on ? 'checked' : ''} ${r.type === 'unknown' ? 'disabled' : ''}>` +
-      `<span class="chip">${esc(r.type === 'unknown' ? 'not understood' : r.type)}</span><span class="src">${esc(r.src)}</span></label>` +
-      `<code>${esc(r.text)}</code><span class="hits"></span>`;
-    li.querySelector('input').onchange = e => { r.on = e.target.checked; ruleOff[r.src] = !r.on; li.classList.toggle('off', !r.on); saveSettings(); ruleSummary(); };
-    list.appendChild(li);
-  }
-  ruleSummary(); showHits();
+// ---- tasks
+const STATE = {queued: 'Queued', running: 'Working', paused: 'Paused', waiting: 'Needs approval', 'needs-you': 'Needs you', done: 'Done', failed: 'Failed', stopped: 'Stopped'};
+function logLine(e) {
+  if (e.t === 'step') return `<div class="step">${esc(e.text)}</div>`;
+  if (e.t === 'act') return `<div><span class="n">${e.n}.</span>${esc(e.what)} ${esc(e.kind)} <b>\u201c${esc(e.label)}\u201d</b>${e.text ? ' \u2192 \u201c' + esc(e.text) + '\u201d' : ''}` +
+    (e.question ? `<br><em>${esc(e.question)}</em>` : '') + (e.guard ? `<br><em>Guard: ${esc(e.guard)}</em>` : '') + (e.note ? `<br><em>${esc(e.note)}</em>` : '') + clause(e.rule) + '</div>';
+  return `<div class="${e.t} ${e.cls || ''}">${e.title ? esc(e.title) + ': ' : ''}${esc(e.text)}</div>`;
 }
-function ruleSummary() {
-  const on = rules.filter(r => r.on).length, bad = rules.filter(r => r.type === 'unknown').length;
-  $('instSum').textContent = rules.length ? `· ${on} ${on === 1 ? 'rule' : 'rules'} on` + (bad ? `, ${bad} not understood` : '') : '· none';
-  $('insthelp').hidden = !bad;
+function taskCard(t) {
+  const todo = t.steps.filter(s => !s.standing && s.type !== 'unknown'), done = todo.filter(s => s.state === 'done').length, live = !t.ended && !t.old;
+  const tab = t._tab ? `<a data-act="focus" title="Show this tab">${esc((t._tab.title || t._tab.url || '').slice(0, 50))}</a>` : '';
+  const secs = t.started ? (((t.ended || Date.now()) - t.started) / 1000).toFixed(1) + ' s' : '';
+  return `<article class="task ${t.status}" data-id="${t.id}">
+    <div class="thead"><b>${esc(t.name)}</b><span class="state">${STATE[t.status] || t.status}</span></div>
+    <div class="meta">${[tab, t.count + (t.count === 1 ? ' action' : ' actions'), secs, t.mode, t.brain === 'nn' ? 'neural baseline' : ''].filter(Boolean).join(' \u00b7 ')}</div>
+    <div class="bar"><i style="width:${todo.length ? Math.round(100 * done / todo.length) : 0}%"></i></div>
+    ${t.ask ? `<div class="ask"><p>Allow: ${esc(t.ask.text)}?</p><small>${esc(t.ask.label)}</small>
+      <div class="tools"><button class="primary" data-act="once">Allow once</button><button data-act="always">Always in this task</button><button class="danger" data-act="deny">Stop here</button></div></div>` : ''}
+    ${t.need ? `<div class="ask"><p>${esc(t.need[0].toUpperCase() + t.need.slice(1))}.</p><div class="tools"><button class="primary" data-act="resume">Continue</button><button class="danger" data-act="stop">Stop</button></div></div>` : ''}
+    ${t.ended && t.why ? `<p class="why">${esc(t.why)}</p>` : ''}
+    <ol class="steps">${t.steps.map(s => stepLi(s, s.state === 'todo' ? '' : s.state)).join('')}</ol>
+    ${t.outputs.map((o, i) => o.img ? `<img class="shot" src="${o.img}" alt="${esc(o.title)}">` : `<pre class="out" data-out="${i}" title="${esc(o.title)}">${esc(String(o.text).slice(0, 3000))}</pre>`).join('')}
+    <div class="tools">
+      ${live && t.status === 'paused' ? `<button class="primary small" data-act="go">${t.mode === 'step' ? 'Next step' : 'Continue'}</button>` : ''}
+      ${live && t.status === 'running' ? '<button class="small" data-act="pause">Pause</button>' : ''}
+      ${live ? '<button class="small danger" data-act="stop">Stop</button>' : '<button class="small" data-act="again">Run again</button><button class="small" data-act="edit">Edit</button><button class="small" data-act="report">Save report</button><button class="small ghost" data-act="remove">Remove</button>'}
+      ${t.outputs.some(o => !o.img) ? '<button class="small" data-act="copy">Copy result</button>' : ''}
+    </div>
+    <details class="more" ${openLogs.has(t.id) ? 'open' : ''}><summary>Log, ${t.log.length} lines</summary><div class="log">${t.log.map(logLine).join('')}</div></details>
+  </article>`;
 }
-function showHits() {
-  document.querySelectorAll('#rulelist li').forEach(li => { const n = ruleHits[li.dataset.id] || 0;
-    li.querySelector('.hits').textContent = n ? `used ${n}×` : ''; });
+async function drawTasks() {
+  const tabs = await chrome.tabs.query({}).catch(() => []);
+  E.tasks.forEach(t => { t._tab = tabs.find(x => x.id === t.tabId) || null; });
+  $('tasks').innerHTML = E.tasks.length ? E.tasks.map(taskCard).join('') : '<p class="empty">No tasks yet. Write what you want done above, or pick an example.</p>';
+  document.querySelectorAll('#tasks .log').forEach(l => { l.scrollTop = l.scrollHeight; });
+  const live = E.tasks.filter(t => t.started && !t.ended), wait = live.filter(t => t.ask || t.need).length;
+  $('busy').hidden = !live.length;
+  $('busy').textContent = live.length + ' running' + (wait ? ', ' + wait + ' waiting for you' : '');
 }
-const pageRules = () => rules.filter(r => r.on && ['answer', 'prefer', 'avoid', 'skip', 'click', 'stop'].includes(r.type));
+$('tasks').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'), card = e.target.closest('.task'); if (!b || !card) return;
+  const t = E.tasks.find(x => x.id === card.dataset.id), a = b.dataset.act; if (!t) return;
+  if (a === 'once' || a === 'always' || a === 'deny') E.answer(t, a);
+  else if (a === 'resume') E.resume(t);
+  else if (a === 'stop') E.stop(t);
+  else if (a === 'pause') E.pause(t, true);
+  else if (a === 'go') E.pause(t, false);
+  else if (a === 'remove') E.remove(t);
+  else if (a === 'again') runFromBox(t.text);
+  else if (a === 'edit') { $('cmd').value = t.text; drawPlan(); show('tasks'); $('cmd').focus(); }
+  else if (a === 'focus' && t._tab) { chrome.tabs.update(t._tab.id, {active: true}); chrome.windows.update(t._tab.windowId, {focused: true}); }
+  else if (a === 'copy') navigator.clipboard.writeText(t.outputs.filter(o => !o.img).map(o => o.text).join('\n\n'));
+  else if (a === 'report') save('tsetlin-task-' + new Date(t.started).toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.html', E.report(t));
+});
+$('tasks').addEventListener('toggle', e => { const c = e.target.closest('.task'); if (c && e.target.matches('details.more')) e.target.open ? openLogs.add(c.dataset.id) : openLogs.delete(c.dataset.id); }, true);
+function save(name, html) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
-async function tab() {
-  if (fixedTab) return chrome.tabs.get(parseInt(fixedTab, 10));
-  const [t] = await chrome.tabs.query({active: true, lastFocusedWindow: true});
-  return t;
+// ---- browser
+async function drawBrowser() {
+  const wins = await chrome.windows.getAll({populate: true}).catch(() => []);
+  $('tabs').innerHTML = wins.map((w, i) => `<div class="win">Window ${i + 1}${w.focused ? ', in front' : ''} \u00b7 ${w.tabs.length} tabs</div>` + w.tabs.map(x => {
+    const task = E.tasks.find(t => t.started && !t.ended && t.tabId === x.id);
+    return `<div class="tab ${x.active ? 'active' : ''}" data-tab="${x.id}">${x.favIconUrl && /^https?:|^data:/.test(x.favIconUrl) ? `<img src="${esc(x.favIconUrl)}" alt="">` : '<span class="noicon"></span>'}
+      <span class="t" data-act="focus" title="${esc(x.url)}">${esc(x.title || x.url || 'New tab')}<small>${esc((() => { try { return new URL(x.url).hostname; } catch (e) { return ''; } })())}</small></span>
+      <span>${task ? `<span class="pill">${esc(task.name.slice(0, 18))}</span>` : ''}${x.audible ? ' \u266a' : ''}${x.pinned ? ' \u2022pinned' : ''} <button class="small ghost" data-act="close" title="Close this tab">\u2715</button></span></div>`; }).join('')).join('');
 }
-function status(text, cls) { const s = $('status'); s.textContent = text; s.className = 'status ' + (cls || 'idle'); }
-
-// Check for a human verification request in every readable frame before acting.
-// Otherwise use the frame with the most answer fields, as before.
-async function frameFor(tabId) {
-  const run = (target, what) => chrome.scripting.executeScript({target, ...what});
-  let res;
-  try { res = await run({tabId, allFrames: true}, {func: () => typeof globalThis.gbxStep === 'function'}); }
-  catch (e) { res = await run({tabId}, {func: () => typeof globalThis.gbxStep === 'function'}); }
-  const need = res.filter(r => !r.result).map(r => r.frameId);
-  for (const frameId of need) { try { await run({tabId, frameIds: [frameId]}, {files: CORE}); } catch (e) {} }
-  let best = null;
-  for (const r of res) {
-    try {
-      const [c] = await run({tabId, frameIds: [r.frameId]}, {func: () => gbxFrameState()});
-      if (!c?.result) continue;
-      const {count: n, stop} = c.result;
-      if (stop?.reason === 'verification') return {stop};
-      if (!best || n > best.n || (n === best.n && r.frameId === 0)) best = {frameId: r.frameId, n};
-    } catch (e) {}
-  }
-  return best || {stop: {reason: 'error', why: 'The extension could not read any frame', unread: true}};
-}
-async function oneStep(tabId, dry, mark, quiet) {
-  const {frameId, stop} = await frameFor(tabId);
-  if (stop) return {done: true, ...stop};
-  const [r] = await chrome.scripting.executeScript({target: {tabId, frameIds: [frameId]},
-    func: (p, m, o) => gbxStep(p, m, o), args: [persona(), memory, {dry, mark, lean: true, quiet: !!quiet, rules: pageRules()}]});
-  const out = r?.result || {done: true, reason: 'error', why: 'The page did not answer', unread: true};
-  out.frameId = frameId;
-  return out;
-}
-// Move the drawn pointer to the control the agent is about to use, in the frame that holds it.
-async function point(tabId, peek, ms) {
-  if (!peek.at || !$('cursor').checked) return;
-  const e = peek.entry, label = e.what === 'click' ? 'click' : e.what === 'type' ? 'type' : e.what === 'open list' ? 'open' : 'set';
+$('tabs').addEventListener('click', async e => { const row = e.target.closest('.tab'), b = e.target.closest('[data-act]'); if (!row || !b) return; const id = +row.dataset.tab;
+  if (b.dataset.act === 'close') await chrome.tabs.remove(id); else { const x = await chrome.tabs.update(id, {active: true}); chrome.windows.update(x.windowId, {focused: true}); } });
+async function tabNow() { if (fixedTab) return chrome.tabs.get(fixedTab); const [t] = await chrome.tabs.query({active: true, lastFocusedWindow: true}); return t; }
+$('scan').onclick = async () => {
+  const tab = await tabNow();
+  if (!tab || !/^(https?|file):/.test(tab.url || '')) { $('seen').innerHTML = '<p class="empty">The agent cannot read this kind of page. Open a web page first.</p>'; return; }
   try {
-    await chrome.scripting.executeScript({target: {tabId, frameIds: [peek.frameId]},
-      func: (x, y, l, m) => globalThis.gbxCursor && gbxCursor(x, y, l, m), args: [peek.at.x, peek.at.y, label, ms]});
-    if (ms) await sleep(ms + 80);
-  } catch (err) {}
-}
-// The badge on the page itself, so the person looking at the page sees that the agent is at work.
-async function badge(tabId, state, text) {
-  try { await chrome.scripting.executeScript({target: {tabId, frameIds: [0]}, func: (s, t) => globalThis.gbxOverlay && gbxOverlay(s, t), args: [state, text]}); } catch (e) {}
-}
-function describe(e) {
-  if (e.what === 'command') return `<b>${esc(e.label)}</b>`;
-  const shown = e.what === 'click' || e.what === 'open list' ? e.label : e.text;
-  return `${esc(e.what)} ${esc(e.kind)} <b>“${esc(shown || e.label)}”</b>` + (e.question ? `<div class="q">${esc(e.question)}</div>` : '') +
-    (e.guard ? `<div class="q">Guard: ${esc(e.guard)}</div>` : '') + (e.note ? `<div class="q">Note: ${esc(e.note)}</div>` : '');
-}
-// Show the proposed action and wait for Approve or Stop. The question is tied to the page it was asked on:
-// while it is open the page is looked at again, and when the proposed action is no longer the next one
-// (the page moved on, reloaded or went elsewhere) the question is withdrawn instead of left standing.
-async function ask(peek, tabId) {
-  const e = peek.entry;
-  $('ptext').innerHTML = describe(e) + (e.submit ? '<div class="q">This hands in the answers.</div>' : '');
-  $('pending').hidden = false;
-  $('pending').scrollIntoView({block: 'nearest'});
-  const answer = new Promise(res => { decide = v => { decide = null; $('pending').hidden = true; res(v); }; });
-  let busyLook = false;
-  const watch = setInterval(async () => {
-    if (!decide || busyLook) return;
-    busyLook = true;
-    try {
-      const t = await chrome.tabs.get(tabId);
-      if (!/^(https?|file):/.test(t.url || '')) { if (decide) decide('gone'); return; }
-      if (t.status !== 'complete') return;
-      const now = await oneStep(tabId, true, false, true);
-      if (decide && (now.done || now.key !== peek.key)) decide('stale');
-    } catch (err) { if (decide) decide('gone'); }
-    finally { busyLook = false; }
-  }, 800);
-  const v = await answer;
-  clearInterval(watch);
-  return v;
-}
-async function settle(tabId) {  // after a button, give a new page time to load
-  await sleep(250);
-  for (let i = 0; i < 40; i++) { const t = await chrome.tabs.get(tabId); if (t.status === 'complete') return; await sleep(150); }
-}
-
-// ---- the log: runs, actions, notes and stop reasons, in the order they happened
-function draw(j) {
-  const d = document.createElement('div');
-  if (j.t === 'run') { d.className = 'st runhead'; d.innerHTML = `<b>Run ${j.run}</b> · ${esc(clock(j.time))} · ${esc(j.how)}<div class="q">${esc(j.title || j.url)}</div>`; }
-  else if (j.t === 'note') { d.className = 'st note'; d.innerHTML = `<span class="n">${esc(clock(j.time))}</span>${esc(j.text)}`; }
-  else if (j.t === 'end') { d.className = 'st end ' + (j.cls || ''); d.innerHTML = `<span class="n">${esc(clock(j.time))}</span>${esc(j.text)}`; }
-  else { d.className = 'st' + (j.ruleId ? ' byrule' : '');
-    d.innerHTML = `<span class="n">${j.n}.</span>` + describe(j) + (j.rule ? `<code>${esc(j.rule)}</code>` : '') + (j.error ? `<div class="err">${esc(j.error)}</div>` : ''); }
-  $('log').appendChild(d);
-  d.scrollIntoView({block: 'nearest'});
-}
-function record(j) {
-  j.time = j.time || new Date().toISOString(); j.run = runNo;
-  journal.push(j); draw(j);
-  $('report').disabled = $('clearlog').disabled = false;
-  if (!fixedTab) chrome.storage.local.set({gbxLog: journal.slice(-400)}).catch(() => {});
-}
-const note = text => record({t: 'note', text});
-function showPeek(e) {
-  const d = document.createElement('div');
-  d.className = 'st peek';
-  d.innerHTML = '<span class="n">next</span>' + describe(e) + (e.rule ? `<code>${esc(e.rule)}</code>` : '');
-  $('log').appendChild(d);
-  d.scrollIntoView({block: 'nearest'});
-}
-function busy(on) {
-  running = on;
-  $('run').disabled = $('step').disabled = $('peek').disabled = on;
-  $('stop').disabled = !on;
-}
-
-// What the instructions say to do once, before the page is answered: open an address, go back, reload, scroll, wait.
-async function commands(t) {
-  for (const r of rules.filter(r => r.on && ['nav', 'back', 'reload', 'scroll', 'wait'].includes(r.type))) {
-    if (stopAsked) return;
-    status('Doing: ' + r.src, 'running');
-    if (r.type === 'nav') { await chrome.tabs.update(t.id, {url: r.url}); await settle(t.id); }
-    else if (r.type === 'back') { try { await chrome.tabs.goBack(t.id); } catch (e) {} await settle(t.id); }
-    else if (r.type === 'reload') { await chrome.tabs.reload(t.id); await settle(t.id); }
-    else if (r.type === 'wait') await sleep(r.ms);
-    else await chrome.scripting.executeScript({target: {tabId: t.id}, func: d => window.scrollTo({behavior: 'smooth',
-      top: d === 'top' ? 0 : d === 'bottom' ? document.documentElement.scrollHeight : window.scrollY + (d === 'up' ? -1 : 1) * window.innerHeight * 0.8}), args: [r.dir]});
-    ruleHits[r.id] = (ruleHits[r.id] || 0) + 1; showHits();
-    count++;
-    const e = {what: 'command', kind: r.type, label: r.src, question: '', text: '', rule: 'YOUR RULE: ' + r.text, ruleId: r.id};
-    history.push({n: count, time: new Date().toISOString(), ...e});
-    record({t: 'act', n: count, ...e});
-  }
-}
-
-async function go(mode) {  // mode: 'run' | 'step' | 'peek'
-  let t;
-  try { t = await tab(); } catch (e) {}
-  if (!t || !/^(https?|file):/.test(t.url || '')) { status('Open a normal web page with a survey first. Chrome’s own pages cannot be answered.', 'bad'); return; }
-  $('page').textContent = t.title || t.url;
-  compile();
-  document.querySelectorAll('.st.peek').forEach(e => e.remove());
-  busy(true); stopAsked = false; runTab = t.id;
-  const fresh = mode === 'run' || !runInfo;
-  if (fresh) {  // a new run starts its own count and memory; what earlier runs did stays in the log
-    memory = {}; count = 0; history = []; ruleHits = {}; showHits();
-    runInfo = {url: t.url, title: t.title || '', started: new Date().toISOString(), respondent: persona(), result: '',
-               instructions: rules.filter(r => r.on).map(r => r.text)};
-    if (mode !== 'peek') { runNo++; record({t: 'run', how: mode === 'step' ? 'one step at a time' : $('mode').value === 'ask' ? 'asks before each action' : 'automatic',
-      url: t.url, title: t.title || ''}); }
-  }
-  const delay = parseInt($('speed').value, 10), t0 = Date.now();
-  const askAll = $('mode').value === 'ask', askSubmit = $('asksubmit').checked;
-  const end = (text, cls, state) => { status(text, cls); runInfo.result = text;
-    if (mode !== 'peek') { record({t: 'end', text, cls}); badge(t.id, state, 'Tsetlin agent: ' + text.split('.')[0].toLowerCase()); } };
-  status(mode === 'peek' ? 'Looking…' : 'Working…', 'running');
-  let lastUrl = t.url, waits = 0;
-  try {
-    if (mode === 'run') await commands(t);
-    for (let i = 0; i < 400; i++) {
-      if (stopAsked) { end(`Stopped by you after ${count} actions.`, 'idle', 'stopped'); break; }
-      // the page the run is on now: a move to another address is written down, and the header follows it
-      let now;
-      try { now = await chrome.tabs.get(t.id); } catch (e) { end(`Stopped. The tab was closed after ${count} actions.`, 'bad', 'stopped'); break; }
-      $('page').textContent = now.title || now.url;
-      if (now.url !== lastUrl) { lastUrl = now.url; if (mode !== 'peek') note('Page changed: ' + (now.title ? now.title + ' · ' : '') + now.url); }
-      if (!/^(https?|file):/.test(now.url || '')) { end(`Stopped. The tab left the survey for a page the agent cannot read. ${count} actions done.`, 'bad', 'stopped'); break; }
-      // look first: this is how a finished page, a submit button or a needed approval is noticed before anything is done
-      const peek = await oneStep(t.id, true, mode !== 'peek' && askAll);
-      if (peek.done) {
-        // a page that is still loading shows nothing yet: wait and look again before calling it the end
-        if ((peek.reason === 'unconfirmed' || peek.unread || now.status !== 'complete') && waits < 8 && peek.reason !== 'rule') {
-          waits++; status('Waiting for the page to load…', 'running'); await sleep(600); continue; }
-        if (peek.ruleId) { ruleHits[peek.ruleId] = (ruleHits[peek.ruleId] || 0) + 1; showHits(); }
-        const completed = peek.reason === 'completed';
-        const label = completed ? 'Finished' : peek.reason === 'verification' ? 'Human verification required' : 'Stopped';
-        const stats = mode === 'peek' ? 'Preview only' :
-          `${count} ${count === 1 ? 'action' : 'actions'} in ${((Date.now() - t0) / 1000).toFixed(1)} s`;
-        end(`${label}. ${peek.why}. ${stats}.`, completed ? 'ok' : 'bad', completed ? 'done' : 'stopped');
-        break;
-      }
-      if (mode === 'peek') { showPeek(peek.entry); status('This is what it would do next. Nothing was changed.', 'idle'); break; }
-      if (askAll || (askSubmit && peek.entry.submit)) {
-        await point(t.id, peek, 220);
-        status(peek.entry.submit ? 'Waiting for you: it is about to submit.' : 'Waiting for your approval.', 'running');
-        await badge(t.id, 'waiting', 'Tsetlin agent is waiting for approval');
-        const said = await ask(peek, t.id);
-        if (said === 'stale') { note('The page changed while the agent waited for approval, so that question was withdrawn.'); status('Working…', 'running'); continue; }
-        if (said === 'gone') { end(`Stopped. The tab left the survey while the agent waited for approval. ${count} actions done.`, 'bad', 'stopped'); break; }
-        if (said !== true) { end(`Stopped by you after ${count} actions.`, 'idle', 'stopped'); break; }
-      }
-      await badge(t.id, 'working', `Tsetlin agent is working · action ${count + 1}`);
-      await point(t.id, peek, delay >= 600 ? 450 : delay > 0 ? 220 : 0);
-      const r = await oneStep(t.id, false);
-      if (r.done) continue;  // the page changed between looking and acting: look again
-      // what was done must be what was shown and approved; anything else is said in the log
-      if (r.key !== peek.key && (askAll || (askSubmit && peek.entry.submit))) r.entry.note = (r.entry.note ? r.entry.note + ' ' : '') + 'The page changed after approval; this is what was done.';
-      memory[r.key] = (memory[r.key] || 0) + 1; count++; waits = 0;
-      if (r.entry.ruleId) { ruleHits[r.entry.ruleId] = (ruleHits[r.entry.ruleId] || 0) + 1; showHits(); }
-      history.push({n: count, time: new Date().toISOString(), ...r.entry});
-      record({t: 'act', n: count, ...r.entry});
-      if (r.entry.error) { end('Stopped. The last action failed. See the log for details.', 'bad', 'stopped'); break; }
-      status(`Working… ${count} actions`, 'running');
-      if (r.entry.kind === 'button' || r.entry.kind === 'link') await settle(t.id);
-      if (r.entry.what === 'open list') await sleep(350);  // a script-built list needs a moment to appear
-      if (mode === 'step') { status(`Did one action (${count} so far). Press “One step” again or “Answer this page”.`, 'idle'); badge(t.id, 'off'); break; }
-      if (i === 399) { end('Stopped at the 400 action limit. Completion is unconfirmed.', 'bad', 'stopped'); break; }
-      if (delay) await sleep(delay);
-    }
-  } catch (e) {
-    const text = 'Could not work on this page: ' + (e && e.message ? e.message : e);
-    status(text, 'bad'); runInfo.result = text;
-    if (mode !== 'peek') record({t: 'end', text, cls: 'bad'});
-  }
-  if (decide) decide(false);
-  busy(false); runTab = null;
-}
-
-// The record of every run in the log, as a page a person can read and keep.
-function buildReport() {
-  const p = runInfo ? runInfo.respondent : persona();
-  const rows = journal.map(e =>
-    e.t === 'run' ? `<tr class="run"><td colspan="6"><b>Run ${e.run}</b> · ${esc(e.time)} · ${esc(e.how)}<br>${esc(e.title)} ${esc(e.url)}</td></tr>` :
-    e.t === 'note' ? `<tr class="note"><td></td><td>${esc(clock(e.time))}</td><td colspan="4">${esc(e.text)}</td></tr>` :
-    e.t === 'end' ? `<tr class="end"><td></td><td>${esc(clock(e.time))}</td><td colspan="4"><b>${esc(e.text)}</b></td></tr>` :
-    `<tr><td>${e.n}</td><td>${esc(clock(e.time))}</td><td>${esc(e.question)}</td>` +
-    `<td>${esc(e.what)} ${esc(e.kind)}</td><td><b>${esc(e.what === 'click' || e.what === 'open list' || e.what === 'command' ? e.label : e.text)}</b>${e.guard ? '<br>Guard: ' + esc(e.guard) : ''}${e.note ? '<br>Note: ' + esc(e.note) : ''}</td><td><code>${esc(e.rule)}</code></td></tr>`).join('');
-  const acts = journal.filter(e => e.t === 'act').length;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tsetlin Survey Agent run report</title><style>
-body{font:14px/1.45 system-ui,sans-serif;max-width:1100px;margin:24px auto;color:#1c1c1a}h1{color:#1f5f5b;font-size:20px}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:5px 8px;text-align:left;vertical-align:top}th,tr.run td{background:#eef4f3}
-tr.note td{color:#666}tr.end td{background:#faf6ea}
-code{font:11px ui-monospace,Consolas,monospace;color:#555}dl{display:grid;grid-template-columns:140px 1fr;gap:2px 10px}dt{color:#666}</style></head><body>
-<h1>Tsetlin Survey Agent: run report</h1><dl>
-<dt>Last page</dt><dd>${esc(runInfo ? runInfo.title : '')}<br>${esc(runInfo ? runInfo.url : '')}</dd><dt>Last run started</dt><dd>${esc(runInfo ? runInfo.started : '')}</dd>
-<dt>Last result</dt><dd>${esc((runInfo && runInfo.result) || 'not finished')}</dd><dt>Actions</dt><dd>${acts}</dd>
-<dt>Respondent</dt><dd>${esc(JSON.stringify(p))}</dd>
-<dt>Your rules</dt><dd>${rules.filter(r => r.on).map(r => esc(r.text)).join('<br>') || 'none'}</dd></dl>
-<table><tr><th>#</th><th>Time</th><th>Question</th><th>Action</th><th>Answer</th><th>Rule that chose it</th></tr>${rows}</table></body></html>`;
-}
-globalThis.gbxReport = () => ({info: runInfo, actions: history, journal, html: journal.length ? buildReport() : ''});  // for the tests
-$('report').onclick = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([buildReport()], {type: 'text/html'}));
-  a.download = 'tsetlin-run-' + new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.html';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    await chrome.scripting.executeScript({target: {tabId: tab.id}, files: CORE});
+    const [r] = await chrome.scripting.executeScript({target: {tabId: tab.id}, func: () => gbxSee()});
+    seenPage = {tabId: tab.id, ...r.result}; drawSeen();
+  } catch (err) { $('seen').innerHTML = `<p class="empty">Could not read the page: ${esc(err.message)}</p>`; }
 };
-$('clearlog').onclick = () => {
-  if (running) return;
-  journal = []; $('log').innerHTML = ''; $('report').disabled = $('clearlog').disabled = true;
-  chrome.storage.local.remove('gbxLog').catch(() => {});
-};
-$('approve').onclick = () => decide && decide(true);
-$('reject').onclick = () => decide && decide(false);
-
-$('run').onclick = () => go('run');
-$('step').onclick = () => go('step');
-$('peek').onclick = () => go('peek');
-$('stop').onclick = () => { stopAsked = true; if (decide) decide(false); };
-document.querySelectorAll('[id^=p_], #speed, #mode, #asksubmit, #cursor').forEach(e => e.addEventListener('change', saveSettings));
-$('rules').addEventListener('change', () => { document.body.classList.toggle('norules', !$('rules').checked); saveSettings(); });
-let typing = null;
-$('instructions').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { compile(); saveSettings(); }, 350); });
-$('compile').onclick = () => { compile(); saveSettings(); };
-
-// The header names the page that is in front now, not the one that was there when the panel opened.
-async function showPage() {
-  try { const t = runTab !== null ? await chrome.tabs.get(runTab) : await tab(); if (t) $('page').textContent = t.title || t.url || 'No page yet'; } catch (e) {}
+function drawSeen() {
+  if (!seenPage) return;
+  const q = $('scanq').value.toLowerCase(), list = seenPage.cands.filter(c => !q || (c.kind + ' ' + c.label).toLowerCase().includes(q));
+  const kinds = {}; seenPage.cands.forEach(c => { kinds[c.kind] = (kinds[c.kind] || 0) + 1; });
+  $('seen').innerHTML = `<p class="hint">${esc(seenPage.title)}: ${seenPage.cands.length} controls (${Object.entries(kinds).map(([k, n]) => n + ' ' + k).join(', ')})${seenPage.dialog ? '. A dialog is open' : ''}. Click one to show it on the page.</p>` +
+    list.slice(0, 400).map(c => `<div class="seen ${c.inView ? '' : 'off'}" data-c="${c.id}"><span>${esc(c.kind)}</span><span>${esc(c.label || '(no name)')}</span></div>`).join('');
 }
-chrome.tabs.onUpdated.addListener((id, change) => { if (change.title || change.url || change.status === 'complete') showPage(); });
-chrome.tabs.onActivated.addListener(showPage);
-chrome.tabs.onRemoved.addListener(id => { if (id === runTab) { stopAsked = true; if (decide) decide('gone'); } });
-loadSettings().then(showPage);
+$('scanq').oninput = drawSeen;
+$('seen').addEventListener('click', e => { const r = e.target.closest('.seen'); if (r && seenPage) chrome.scripting.executeScript({target: {tabId: seenPage.tabId}, func: id => gbxPoint(id), args: [+r.dataset.c]}).catch(() => {}); });
+
+// ---- automations
+function drawAutos() {
+  const item = (a, i, mine) => `<div class="item" data-i="${i}" data-mine="${mine ? 1 : ''}"><b>${esc(a.name)}</b><pre>${esc(a.text)}</pre>
+    <div class="tools"><button class="small primary" data-act="run">Run</button><button class="small" data-act="load">Edit</button>${mine ? '<button class="small ghost" data-act="del">Delete</button>' : ''}</div></div>`;
+  $('autos').innerHTML = E.autos.length ? E.autos.map((a, i) => item(a, i, true)).join('') : '<p class="empty">Nothing saved yet. Write instructions under Tasks and press Save.</p>';
+  $('templates').innerHTML = TEMPLATES.map(([name, text], i) => item({name, text}, i, false)).join('');
+}
+const autoClick = e => { const b = e.target.closest('[data-act]'), it = e.target.closest('.item'); if (!b || !it) return;
+  const a = it.dataset.mine ? E.autos[+it.dataset.i] : {text: TEMPLATES[+it.dataset.i][1]};
+  if (b.dataset.act === 'run') { show('tasks'); runFromBox(a.text); }
+  else if (b.dataset.act === 'load') { $('cmd').value = a.text; drawPlan(); show('tasks'); }
+  else if (b.dataset.act === 'del') { E.autos.splice(+it.dataset.i, 1); E.save(); drawAutos(); } };
+$('autos').addEventListener('click', autoClick); $('templates').addEventListener('click', autoClick);
+$('saveauto').onclick = () => { const text = $('cmd').value.trim(); if (!text) return;
+  const first = gbxParseTask(text).find(s => s.type !== 'unknown'); E.autos.unshift({name: first ? first.text.slice(0, 50) : 'Automation', text: E.create(text).text}); E.tasks.shift(); E.save(); show('autos'); };
+
+// ---- memory
+function drawMemory() {
+  $('facts').innerHTML = E.facts.length ? E.facts.map(f => `<div class="fact" data-id="${f.id}"><span class="k">${esc(f.key)}<small>${f.site ? 'only on ' + esc(f.site) : 'any site'}${f.keep === 'session' ? ', until the browser closes' : ''}</small></span>
+    <span class="v">${f.secret && !reveal.has(f.id) ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' : esc(f.value)}</span>
+    <span>${f.secret ? `<button class="small ghost" data-act="eye">${reveal.has(f.id) ? 'Hide' : 'Show'}</button>` : ''}<button class="small danger" data-act="del" title="Remove it from memory for good">Forget</button></span></div>`).join('')
+    : '<p class="empty">Nothing yet. Add a fact below, or tell the agent: \u201cRemember my email is \u2026\u201d.</p>';
+  if (document.activeElement !== $('rules')) $('rules').value = E.rules;
+  $('rulelist').innerHTML = gbxParseTask(E.rules).map(s => stepLi(s.standing ? s : {...s, type: 'unknown', text: 'Not a rule (use Never \u2026, Stop if \u2026, For \u2026 choose \u2026)', rule: ''})).join('');
+}
+$('facts').addEventListener('click', e => { const b = e.target.closest('[data-act]'), row = e.target.closest('.fact'); if (!b || !row) return;
+  if (b.dataset.act === 'del') E.delFact(row.dataset.id); else { reveal.has(row.dataset.id) ? reveal.delete(row.dataset.id) : reveal.add(row.dataset.id); drawMemory(); } });
+$('addfact').onsubmit = e => { e.preventDefault();
+  if ($('fsecret').checked && !$('fsite').value.trim()) { $('fsite').focus(); $('fsite').placeholder = 'A secret needs the site it belongs to'; return; }
+  E.addFact({key: $('fkey').value, value: $('fval').value, site: $('fsite').value, secret: $('fsecret').checked, keep: $('fsession').checked ? 'session' : 'always'});
+  $('addfact').reset(); $('fval').type = 'text'; $('fsite').placeholder = 'Site, e.g. example.com (optional)'; };
+$('fkey').oninput = () => { if (/pass|pin\b|secret|token|card|cvv/i.test($('fkey').value)) { $('fsecret').checked = true; $('fval').type = 'password'; } else $('fval').type = 'text'; };
+$('forgetall').onclick = () => { E.forget(null); };
+let ruleTimer = null;
+$('rules').oninput = () => { clearTimeout(ruleTimer); ruleTimer = setTimeout(() => { E.rules = $('rules').value; E.save(); drawMemory(); }, 300); };
+
+// ---- settings
+const PRESET_TEXT = {ask: ['Ask before every action', 'Nothing happens on a page until you allow it.'], careful: ['Ask for sensitive actions', 'Clicks and typing go ahead. It asks before submitting, logging in, closing tabs, downloads and bookmarks.'],
+  bypass: ['Bypass permissions', 'Nothing is asked. The agent submits forms, closes tabs and logs in with the logins you saved. A secret is still only used on its own site.']};
+function drawSettings() {
+  $('presets').innerHTML = Object.entries(PRESET_TEXT).map(([p, [name, text]]) => `<button role="radio" data-p="${p}" aria-checked="${E.set.perm === p}"><b>${name}</b><small>${text}</small></button>`).join('');
+  $('grid').innerHTML = Object.entries(E.CATS).map(([c, name]) => `<label>${esc(name)}<select data-c="${c}">${['allow', 'ask', 'deny'].map(v => `<option value="${v}" ${E.set.grid[c] === v ? 'selected' : ''}>${({allow: 'Allow', ask: 'Ask me', deny: 'Never'})[v]}</option>`).join('')}</select></label>`).join('');
+  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group;
+  document.body.classList.toggle('norules', !E.set.showRules);
+}
+$('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; E.set.perm = b.dataset.p; E.set.grid = {...E.PRESETS[b.dataset.p]}; E.save(); drawSettings(); drawComposer(); });
+$('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (!c) return; E.set.grid[c] = e.target.value;
+  E.set.perm = Object.keys(E.PRESETS).find(p => Object.keys(E.CATS).every(k => E.PRESETS[p][k] === E.set.grid[k])) || 'custom'; E.save(); drawSettings(); drawComposer(); });
+for (const id of ['brain', 'timeout', 'showRules', 'group']) $(id).onchange = () => { const el = $(id); E.set[id] = el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value;
+  globalThis.GBX_BRAIN = E.set.brain; E.save(); drawSettings(); drawPlan(); };
+$('clearhist').onclick = () => { E.tasks = E.tasks.filter(t => !t.ended); E.saveTasks(); E.changed(); };
+
+// ---- shell
+function show(view) {
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
+  document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'view-' + view; });
+  if (view === 'browser') drawBrowser(); if (view === 'autos') drawAutos(); if (view === 'memory') drawMemory(); if (view === 'settings') drawSettings();
+}
+document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+$('dash').onclick = () => chrome.tabs.create({url: chrome.runtime.getURL('sidepanel.html')});
+$('mode').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { E.set.mode = b.dataset.v; E.save(); drawComposer(); } });
+$('where').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { where = b.dataset.v; drawComposer(); } });
+$('cmd').addEventListener('input', () => { clearTimeout(planTimer); planTimer = setTimeout(drawPlan, 150); });
+$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runFromBox(); });
+$('run').onclick = () => runFromBox();
+$('permline').addEventListener('click', e => { if (e.target.id === 'toperm') { e.preventDefault(); show('settings'); } });
+$('examples').innerHTML = EXAMPLES.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
+$('examples').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { $('cmd').value = EXAMPLES[+b.dataset.i][1]; drawPlan(); $('cmd').focus(); } });
+async function drawHeader() { try { const t = await tabNow(); $('page').textContent = t ? t.title || t.url || 'New tab' : 'No page yet'; } catch (e) {} }
+E.listeners.add(() => { drawTasks(); drawHeader(); const v = document.querySelector('.views [aria-selected=true]').dataset.view;
+  if (v === 'browser' || matchMedia('(min-width: 900px)').matches && !$('view-browser').hidden) drawBrowser(); if (!$('view-memory').hidden) drawMemory(); });
+setInterval(() => { if (E.tasks.some(t => t.started && !t.ended)) drawTasks(); }, 1000);  // the clock on running tasks
+
+if (fixedTab) E.noSave = true;
+globalThis.gbx = {E, run: (text, o = {}) => E.run(text, {tabId: fixedTab, ...o})};  // for the tests and the benchmark
+E.load().then(() => { globalThis.GBX_BRAIN = E.set.brain; if (matchMedia('(min-width: 900px)').matches) show('browser'); drawComposer(); drawPlan(); drawTasks(); drawHeader(); drawSettings(); globalThis.gbxReady = true; });

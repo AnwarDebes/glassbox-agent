@@ -1,0 +1,288 @@
+"""The agent through the real extension:  python tests/run_agent.py [--n 6] [--channel chromium|chrome] [--shots DIR]
+
+Checks what the benchmark does not: permissions and approvals, memory and secrets, several tasks at once, the paces,
+the hand-over on human verification, the survey skill with its rules, and the panel itself.
+"""
+import argparse, asyncio, functools, http.server, json, sys, tempfile, threading
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE))
+import surveys  # noqa: E402
+
+EXT, PAGES = str(HERE / "extension"), HERE / "tests" / "pages"
+SECRET = "tsetlin-demo-1"   # the test site's only password; it must never show up in a log, a report or a kept instruction
+fails = 0
+
+
+def check(name, ok, detail=""):
+    global fails
+    fails += not ok
+    print(f"{'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else f"\n      {str(detail)[:600]}"))
+
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=6)
+    ap.add_argument("--channel", default="chromium")
+    ap.add_argument("--shots", default="")
+    a = ap.parse_args()
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *x):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(HERE / "bench" / "site")))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        ctx = await pw.chromium.launch_persistent_context(
+            tempfile.mkdtemp(prefix="gbx-agent-"), channel=a.channel, headless=False, viewport={"width": 1280, "height": 900},
+            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}", "--disable-features=DisableLoadExtensionCommandLineSwitch", "--headless=new"])
+        for _ in range(50):
+            if ctx.service_workers:
+                break
+            await asyncio.sleep(0.2)
+        if not ctx.service_workers:
+            sys.exit("EXTENSION DID NOT LOAD in channel " + a.channel)
+        sw = ctx.service_workers[0]
+        ext_id = sw.url.split("/")[2]
+        probe = ctx.pages[0]
+        await probe.goto(base + "/blank.html")
+        state = lambda: probe.evaluate("() => JSON.parse(localStorage.getItem('bench') || '{}')")
+
+        async def open_pair(url, facts=()):
+            await probe.evaluate("localStorage.clear()")
+            page = await ctx.new_page()
+            await page.goto(url, wait_until="domcontentloaded")
+            tab_id = await sw.evaluate("async u => { const ts = await chrome.tabs.query({}); const t = ts.find(t => t.url === u); return t && t.id; }", page.url)
+            panel = await ctx.new_page()
+            await panel.goto(f"chrome-extension://{ext_id}/sidepanel.html?tab={tab_id}")
+            for _ in range(100):
+                if await panel.evaluate("() => globalThis.gbxReady === true"):
+                    break
+                await asyncio.sleep(0.05)
+            await panel.evaluate("f => { gbx.E.facts = f; gbx.E.rules = ''; }", list(facts))
+            return page, panel
+
+        async def close(*pages):
+            for p in pages:
+                await p.close()
+
+        run = lambda panel, text, **o: panel.evaluate("([t, o]) => gbx.run(t, o)", [text, {"perm": "bypass", "mode": "fast", "timeout": 3, **o}])
+        start = lambda panel, text, **o: panel.evaluate("([t, o]) => { globalThis.__p = gbx.run(t, o); }", [text, {"mode": "fast", "timeout": 3, **o}])
+        task = lambda panel: panel.evaluate("() => { const t = gbx.E.tasks[0]; return {status: t.status, why: t.why, ask: t.ask && t.ask.text, need: t.need, count: t.count, text: t.text, log: JSON.stringify(t.log)}; }")
+
+        async def until(panel, cond, limit=20.0):
+            for _ in range(int(limit / 0.05)):
+                t = await task(panel)
+                if cond(t):
+                    return t
+                await asyncio.sleep(0.05)
+            return await task(panel)
+        ended = lambda t: t["status"] in ("done", "failed", "stopped")
+
+        # ---- 1. the survey skill, through the new engine: generated surveys are graded, the hand-written pages finish
+        server, res = surveys.SurveyServer(), []
+        for i in range(a.n):
+            s = server.create(730000 + i, "held" if i % 2 else "train")
+            page, panel = await open_pair(f"{server.base}/s/{s.sid}/0")
+            r = await run(panel, "Answer the survey", persona=s.persona)
+            g = s.grade()
+            g["status"] = r["status"]
+            res.append(g)
+            await close(page, panel)
+        check(f"generated surveys through the engine: {sum(g['done'] for g in res)}/{len(res)} completed, answers {sum(g['correct'] for g in res)}/{sum(g['n'] for g in res)}",
+              all(g["done"] and g["correct"] == g["n"] and g["status"] == "done" for g in res), [(g["status"], g["wrong"][:2]) for g in res if g["correct"] != g["n"]])
+        done = []
+        for f in ("external_test.html", "test_onepage.html", "test_signup.html"):
+            page, panel = await open_pair((HERE / f).as_uri())
+            r = await run(panel, "Fill in the form")
+            done.append((r["status"], (await page.inner_text("body"))[:16]))
+            await close(page, panel)
+        check("the three hand-written pages are filled in and submitted", all(s == "done" and "All done" in b for s, b in done), done)
+
+        # ---- 2. rules and memory steer the survey skill
+        page, panel = await open_pair((PAGES / "norwegian_profile.html").as_uri())
+        r = await run(panel, "For gender, choose Kvinne. My age is 31. Answer the survey")
+        got = json.loads(await page.inner_text("#result"))
+        check("a rule and a remembered fact decide the answers: Kvinne and 31 on both steps",
+              got.get("kjonn") == got.get("kjonn2") == "Kvinne" and str(got.get("alder")) == str(got.get("alder2")) == "31" and r["status"] == "done", (r["status"], r["why"], got))
+        facts = await panel.evaluate("() => gbx.E.facts.map(f => [f.key, f.value])")
+        check("\u201cMy age is 31\u201d became a fact in memory", ["age", "31"] in facts, facts)
+        await close(page, panel)
+
+        # ---- 3. permissions
+        page, panel = await open_pair((HERE / "external_test.html").as_uri())
+        await start(panel, "Fill in the form", perm="careful")
+        t = await until(panel, lambda t: t["ask"] or ended(t))
+        asked = t["ask"] or ""
+        n_before = t["count"]
+        await panel.click("#tasks .ask [data-act=once]")
+        t = await until(panel, ended)
+        check("careful: the form is filled without questions, and one approval is asked before it is handed in",
+              "hands in the answers" in asked and n_before >= 8 and t["status"] == "done", (asked, n_before, t["status"], t["why"]))
+        await close(page, panel)
+
+        page, panel = await open_pair(base + "/contact.html")
+        await start(panel, 'Type "Ada" into Name. Click Reset.', perm="ask")
+        asks = []
+        for _ in range(400):
+            t = await task(panel)
+            if ended(t):
+                break
+            if t["ask"]:
+                asks.append(t["ask"])
+                await panel.click("#tasks .ask [data-act=once]")
+            await asyncio.sleep(0.05)
+        check("ask every action: each of the two actions waits for approval", len(asks) == 2 and t["status"] == "done" and (await state()).get("reset") is True, (asks, t["status"], t["why"]))
+        await close(page, panel)
+
+        page, panel = await open_pair(base + "/contact.html")
+        await start(panel, "Click Send message", perm="careful")
+        t = await until(panel, lambda t: t["ask"] or ended(t))
+        await panel.click("#tasks .ask [data-act=deny]")
+        t2 = await until(panel, ended)
+        check("a denied approval stops the task and nothing is sent", bool(t["ask"]) and t2["status"] == "stopped" and "contact" not in await state(), (t["ask"], t2))
+        await close(page, panel)
+
+        page, panel = await open_pair((PAGES / "fix_text.html").as_uri())
+        await start(panel, "Answer the survey", perm="careful")
+        t = await until(panel, lambda t: t["ask"] or ended(t))
+        await page.goto((PAGES / "welcome_raquo.html").as_uri())
+        t2 = await until(panel, lambda t: not t["ask"], 6)
+        for _ in range(300):
+            t3 = await task(panel)
+            if ended(t3):
+                break
+            if t3["ask"]:
+                await panel.click("#tasks .ask [data-act=once]")
+            await asyncio.sleep(0.05)
+        check("an approval question is withdrawn when the page under it changes, and the task carries on",
+              bool(t["ask"]) and not t2["ask"] and "withdrawn" in t3["log"] and t3["status"] == "done", (t["ask"], t2["ask"], t3["status"], t3["why"]))
+        await close(page, panel)
+
+        # ---- 4. memory and secrets
+        page, panel = await open_pair(base + "/login.html")
+        r = await run(panel, f"Remember my password for 127.0.0.1 is {SECRET}. Remember my username is demo. Log in")
+        t = await task(panel)
+        report = await panel.evaluate("() => gbx.E.report(gbx.E.tasks[0])")
+        st = await state()
+        check("\u201cRemember my password \u2026\u201d then \u201cLog in\u201d signs in with the saved login", r["status"] == "done" and st.get("login") == "demo", (r["status"], r["why"], st))
+        check("the password is in memory only: not in the kept instruction, the log, the result or the report",
+              SECRET not in t["text"] and SECRET not in t["log"] and SECRET not in json.dumps(r) and SECRET not in report and "[saved in memory]" in t["text"], t["text"])
+        await panel.evaluate("() => { const f = gbx.E.facts.find(f => f.key === 'password'); gbx.E.delFact(f.id); }")
+        await page.goto(base + "/login.html")
+        r2 = await run(panel, "Log in")
+        kept = await panel.evaluate("() => JSON.stringify(gbx.E.facts) + JSON.stringify(gbx.E.tasks.map(t => [t.text, t.log]))")
+        check("after the fact is deleted the agent no longer knows the password and says so", r2["status"] == "failed" and "no password" in r2["why"] and SECRET not in kept, (r2["status"], r2["why"]))
+        await close(page, panel)
+
+        other = [{"id": "x1", "key": "password", "value": SECRET, "site": "example.com", "secret": True, "keep": "always"}]
+        page, panel = await open_pair(base + "/login.html", other)
+        r = await run(panel, "Type my password into Password")
+        check("a secret saved for another site is not typed here", r["status"] == "failed" and "only used on the site it was saved for" in r["why"] and "f_pass" not in await state(), (r["status"], r["why"]))
+        await close(page, panel)
+
+        login = [{"id": "b1", "key": "username", "value": "demo", "site": "127.0.0.1", "secret": False, "keep": "always"},
+                 {"id": "b2", "key": "password", "value": SECRET, "site": "127.0.0.1", "secret": True, "keep": "always"}]
+        page, panel = await open_pair(base + "/login.html", login)
+        await start(panel, "Log in", perm="careful")
+        t = await until(panel, lambda t: t["ask"] or ended(t))
+        await panel.click("#tasks .ask [data-act=deny]")
+        t2 = await until(panel, ended)
+        check("careful: using a saved login needs approval first", "Log in on 127.0.0.1" in (t["ask"] or "") and t2["status"] == "stopped" and "login" not in await state(), (t["ask"], t2["status"]))
+        await close(page, panel)
+
+        # ---- 5. several tasks at once, each in its own tab
+        page, panel = await open_pair(base + "/index.html")
+        both = await panel.evaluate("""async b => { const o = {perm: 'bypass', mode: 'fast', timeout: 3, where: 'new'};
+            const rs = await Promise.all([gbx.E.run('Open ' + b + '/help.html. Read the headings', o), gbx.E.run('Open ' + b + '/products.html. Read the table', o), gbx.run('Click the second Add to cart button', o)]);
+            return rs.map(r => [r.status, r.outputs.map(x => x.text).join(' ').slice(0, 300)]); }""", base)
+        tabs = await sw.evaluate("async () => (await chrome.tabs.query({})).map(t => t.url)")
+        check("three tasks run at the same time in three tabs and all finish",
+              [x[0] for x in both] == ["done"] * 3 and "Returns" in both[0][1] and "Red Lamp" in both[1][1] and (await state()).get("cart") == ["Red Lamp"]
+              and any(u.endswith("help.html") for u in tabs) and any(u.endswith("products.html") for u in tabs), (both, tabs))
+        cards = await panel.locator("#tasks .task").count()
+        check("the panel shows a card for each task", cards == 3, cards)
+        if a.shots:
+            await panel.set_viewport_size({"width": 400, "height": 1100})
+            await panel.screenshot(path=str(Path(a.shots) / "panel_tasks.png"), full_page=True)
+        await close(*[p for p in ctx.pages if p is not probe])
+
+        # ---- 6. paces
+        page, panel = await open_pair(base + "/contact.html")
+        r = await run(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter', mode="human")
+        cur = await page.evaluate("() => !!document.documentElement.querySelector(':scope > div[data-gbx-cursor]')")
+        check("human pace: a pointer is drawn on the page and the task takes its time", r["status"] == "done" and cur and r["ms"] > 1200 and (await state()).get("f_name") == "Ada", (r["status"], cur, r["ms"]))
+        await close(page, panel)
+        page, panel = await open_pair(base + "/contact.html")
+        await start(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter. Click Reset', mode="step", perm="bypass")
+        t = await until(panel, lambda t: t["status"] == "paused" or ended(t))
+        mid = await state()
+        await panel.click("#tasks [data-act=go]")
+        await until(panel, lambda t: t["status"] == "paused" or ended(t))
+        await panel.click("#tasks [data-act=go]")
+        t3 = await until(panel, ended)
+        check("step pace: one step, then it waits for \u201cNext step\u201d", t["status"] == "paused" and mid.get("f_name") == "Ada" and "f_news" not in mid and t3["status"] == "done" and (await state()).get("reset") is True,
+              (t["status"], mid, t3["status"]))
+        await close(page, panel)
+
+        # ---- 7. a page that asks for a human is handed back, in every permission mode
+        page, panel = await open_pair((PAGES / "verify.html").as_uri())
+        await start(panel, "Click Continue", perm="bypass")
+        t = await until(panel, lambda t: t["need"] or ended(t))
+        clicked = await page.evaluate("() => window.clicks")
+        await page.click("#human")
+        await panel.click("#tasks [data-act=resume]")
+        t2 = await until(panel, ended)
+        check("human verification: the agent stops, touches nothing, and goes on after the person has done it",
+              "human verification" in (t["need"] or "") and clicked == 0 and t2["status"] == "done" and await page.evaluate("() => window.clicks") == 1, (t["need"], clicked, t2["status"], t2["why"]))
+        await close(page, panel)
+
+        # ---- 8. the panel: plan preview, memory form, permission presets, the browser view
+        page, panel = await open_pair(base + "/index.html")
+        await panel.fill("#cmd", 'Click the Contact link\nType "Ada" into Name\nBe nice')
+        await asyncio.sleep(0.4)
+        plan = await panel.eval_on_selector_all("#plan li", "els => els.map(e => [e.className.trim(), e.querySelector('.what').textContent, !!e.querySelector('.clause')])")
+        check("the plan under the box shows each sentence as a step with its rule, and marks what is not understood",
+              len(plan) == 3 and plan[0][1].startswith("Click") and plan[0][2] and plan[1][1].startswith("Type") and plan[2][0] == "unknown", plan)
+        await panel.click("#run")
+        t = await until(panel, ended)
+        check("Run task carries out the understood steps and skips the other", t["status"] == "done" and (await state()).get("f_name") == "Ada" and "Not understood" in t["log"], (t["status"], t["why"]))
+        await panel.click(".views [data-view=memory]")
+        await panel.fill("#fkey", "password")
+        await panel.fill("#fval", "hunter-two")
+        await panel.click("#addfact button.primary")
+        need_site = await panel.evaluate("() => gbx.E.facts.length")
+        await panel.fill("#fsite", "127.0.0.1")
+        await panel.click("#addfact button.primary")
+        row = await panel.inner_text("#facts .fact")
+        check("memory: a secret needs its site, is hidden in the list, and one click forgets it", need_site == 0 and "hunter-two" not in row and "127.0.0.1" in row, (need_site, row))
+        await panel.click("#facts [data-act=del]")
+        check("memory is empty again after Forget", await panel.evaluate("() => gbx.E.facts.length") == 0)
+        await panel.click(".views [data-view=settings]")
+        await panel.click("#presets [data-p=bypass]")
+        grid = await panel.evaluate("() => [gbx.E.set.perm, Object.values(gbx.E.set.grid).every(v => v === 'allow')]")
+        check("settings: Bypass permissions allows every kind of action", grid == ["bypass", True], grid)
+        await panel.click(".views [data-view=browser]")
+        await panel.click("#scan")
+        await asyncio.sleep(0.5)
+        seen = await panel.locator("#seen .seen").count()
+        tabrows = await panel.locator("#tabs .tab").count()
+        check("browser view: the open tabs are listed and the page's controls can be shown", seen > 8 and tabrows >= 3, (seen, tabrows))
+        if a.shots:
+            for v in ("tasks", "browser", "memory", "settings"):
+                await panel.set_viewport_size({"width": 400, "height": 900})
+                await panel.click(f".views [data-view={v}]")
+                await panel.screenshot(path=str(Path(a.shots) / f"panel_{v}.png"), full_page=True)
+            await panel.set_viewport_size({"width": 1280, "height": 900})
+            await panel.screenshot(path=str(Path(a.shots) / "dashboard.png"), full_page=True)
+        await close(page, panel)
+        await ctx.close()
+    srv.shutdown()
+    print("all passed" if not fails else f"{fails} failed")
+    sys.exit(1 if fails else 0)
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+asyncio.run(main())

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your account - Nordlys Shop</title><link rel="stylesheet" href="site.css"><script src="site.js"></script></head><body>
+<main><h1>Your account</h1><p id="hello"></p>
+<div role="tablist"><span role="tab" tabindex="0" aria-selected="true">Profile</span><span role="tab" tabindex="0" aria-selected="false">Orders</span><span role="tab" tabindex="0" aria-selected="false">Security</span></div>
+<div id="panel" style="padding:12px 0">Profile: demo@example.com</div>
+<p><a href="help.html" target="_blank" rel="opener">Open help in a new tab</a></p><p><button id="out">Log out</button></p></main>
+<script>
+hello.textContent = S.login ? 'Welcome back, ' + S.login + '.' : 'You are not signed in.';
+document.querySelectorAll('[role=tab]').forEach(t => t.onclick = () => { document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === t)); panel.textContent = t.textContent + ' panel'; rec('tab', t.textContent); });
+out.onclick = () => { rec('login', ''); rec('loggedOut', true); location.href = 'login.html'; };
+</script></body></html>

@@ -3,3 +3,5 @@ data/
 *.dll
 *_cache.npz
 __pycache__/
+*.exe
+*.bin

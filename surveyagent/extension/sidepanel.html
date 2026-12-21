@@ -1,73 +1,112 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Tsetlin Survey Agent</title>
+<html lang="en"><head><meta charset="utf-8"><title>Tsetlin Agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="sidepanel.css"></head>
 <body>
-<header>
-  <div class="mark">T</div>
-  <div><h1>Tsetlin Survey Agent</h1><p id="page">No page yet</p></div>
+<header class="top">
+  <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="who"><h1>Tsetlin Agent</h1><p id="page">No page yet</p></div>
+  <span id="busy" class="pill" hidden></span>
+  <button id="dash" class="ghost" title="Open this panel as a full page, with room for everything">Dashboard</button>
 </header>
+<nav class="views" role="tablist">
+  <button role="tab" data-view="tasks" aria-selected="true">Tasks</button>
+  <button role="tab" data-view="browser">Browser</button>
+  <button role="tab" data-view="autos">Automations</button>
+  <button role="tab" data-view="memory">Memory</button>
+  <button role="tab" data-view="settings">Settings</button>
+</nav>
 
-<section class="bar">
-  <button id="run" class="primary">Answer this page</button>
-  <button id="step" title="Do one action, then wait">One step</button>
-  <button id="peek" title="Show what it would do next, without doing it">What next?</button>
-  <button id="stop" class="danger" disabled>Stop</button>
-</section>
-<div id="status" class="status idle" role="status" aria-live="polite">Ready. Open a test survey and press “What next?” to preview an action.</div>
-
-<div id="pending" class="pending" hidden>
-  <div class="ptitle">The agent wants to:</div>
-  <div id="ptext"></div>
-  <div class="prow"><button id="approve" class="primary">Approve</button><button id="reject" class="danger">Stop here</button></div>
-</div>
-
-<details id="inst" open>
-  <summary>Instructions <span id="instSum"></span></summary>
-  <textarea id="instructions" rows="5" spellcheck="false" placeholder="Write what the agent should do, one instruction per line. For example:
-For gender, choose Mann
-My age is 25
-Click &quot;Godta alle&quot;
-Never click Avbryt
-Skip questions about income
-Stop if the page says payment
-Go to example.com/survey"></textarea>
-  <div class="prow"><button id="compile">Split into rules</button><span class="hint">Each line becomes one rule. Untick a rule to switch it off.</span></div>
-  <ol id="rulelist"></ol>
-  <p id="insthelp" class="hint" hidden>A line marked “not understood” is not used. Try: For &lt;question&gt;, choose &lt;answer&gt; · Always choose &lt;answer&gt; · Never click &lt;button&gt; · Click &lt;button&gt; · Skip questions about &lt;topic&gt; · Stop if the page says &lt;words&gt; · Go to &lt;address&gt; · Wait 2 seconds.</p>
-</details>
-
-<details id="who">
-  <summary>Respondent <span id="whoSum"></span></summary>
-  <div class="grid">
-    <label>Age<input id="p_age" type="number" value="34"></label>
-    <label>Gender<select id="p_gender"><option>male</option><option>female</option></select></label>
-    <label>Attitude<select id="p_disposition"><option value="pos">positive</option><option value="neu">neutral</option><option value="neg">negative</option></select></label>
-    <label>Country<input id="p_country" value="Norway"></label>
-    <label>Work<select id="p_employment"><option value="full">full-time</option><option value="part">part-time</option><option value="self">self-employed</option><option value="student">student</option><option value="retired">retired</option><option value="unemployed">not working</option></select></label>
-    <label>Education<select id="p_education"><option value="primary">primary</option><option value="high">high school</option><option value="bachelor" selected>bachelor</option><option value="master">master</option><option value="phd">PhD</option></select></label>
-    <label>Children at home<select id="p_children"><option value="no">no</option><option value="yes">yes</option></select></label>
-    <label>Has a car<select id="p_car"><option value="yes">yes</option><option value="no">no</option></select></label>
-    <label>Household size<input id="p_household" type="number" value="2"></label>
-    <label>Postal code<input id="p_zip" value="0150"></label>
-    <label>First name<input id="p_name" value="Alex"></label>
-    <label>City<input id="p_city" value="Oslo"></label>
-    <label class="wide">E-mail<input id="p_email" value="test.user@example.com"></label>
-    <label class="wide">Interests, comma separated<input id="p_interests" value="Music, Travel"></label>
-    <label class="wide">Devices owned, comma separated<input id="p_devices" value="Smartphone, Laptop"></label>
+<main>
+<section id="view-tasks" class="view">
+  <div class="composer">
+    <label for="cmd" class="lead">What should the agent do?</label>
+    <textarea id="cmd" rows="4" spellcheck="false" placeholder="One step per line or sentence, in your own words.
+Open example.com
+Click &quot;More information&quot;
+Read the page title"></textarea>
+    <ol id="plan" aria-live="polite"></ol>
+    <div class="row">
+      <div class="seg" id="mode" role="radiogroup" aria-label="Pace">
+        <button data-v="fast" title="Full speed. Nothing is drawn on the page.">Fast</button>
+        <button data-v="human" title="Slow enough to watch: a pointer shows each action and text is typed letter by letter.">Human</button>
+        <button data-v="step" title="Does one step, then waits for you.">Step</button>
+      </div>
+      <div class="seg" id="where" role="radiogroup" aria-label="Where">
+        <button data-v="here" title="Work in the tab you are looking at">This tab</button>
+        <button data-v="new" title="Work in a new background tab, so several tasks can run at once">New tab</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="run" class="primary">Run task</button>
+      <button id="saveauto" title="Keep these instructions as an automation you can run again">Save</button>
+    </div>
+    <p class="hint" id="permline"></p>
+    <div class="chips" id="examples"></div>
   </div>
-</details>
-
-<section class="opts">
-  <label>Control <select id="mode"><option value="auto">Automatic: it runs on its own</option><option value="ask">Ask me before each action</option></select></label>
-  <label class="check"><input type="checkbox" id="asksubmit" checked> Ask me before it submits the answers</label>
-  <label>Speed <select id="speed"><option value="600">Slow, easy to follow</option><option value="200" selected>Medium</option><option value="0">Full speed</option></select></label>
-  <label class="check"><input type="checkbox" id="cursor" checked> Show a pointer on the page for each action</label>
-  <label class="check"><input type="checkbox" id="rules" checked> Show the rule behind each action</label>
+  <div id="tasks" aria-live="polite"></div>
 </section>
 
-<section class="bar"><button id="report" disabled title="Save a file listing every action in the log">Save report</button><button id="clearlog" disabled title="Empty the log. Runs are kept until you do this.">Clear log</button></section>
-<section id="log" aria-live="polite"></section>
-<footer>Use only on surveys you have permission to test. The model runs locally. Answering a page can send responses to the survey site.</footer>
-<script src="core/rules.js"></script>
+<section id="view-browser" class="view" hidden>
+  <h2>Windows and tabs</h2>
+  <p class="hint">What the agent can see of your browser. A tab a task is working in carries the task's name.</p>
+  <div id="tabs"></div>
+  <h2>This page, as the agent sees it</h2>
+  <div class="row"><button id="scan">Look at this page</button><input id="scanq" type="search" placeholder="Filter controls" aria-label="Filter controls"></div>
+  <div id="seen"></div>
+</section>
+
+<section id="view-autos" class="view" hidden>
+  <h2>Your automations</h2>
+  <p class="hint">Instructions you saved. Run one again with a click, or load it into the box to change it.</p>
+  <div id="autos"></div>
+  <h2>Ready-made examples</h2>
+  <div id="templates"></div>
+</section>
+
+<section id="view-memory" class="view" hidden>
+  <h2>What the agent knows about you</h2>
+  <p class="hint">This list is the agent's whole memory of you. The models hold rules about pages and sentences, nothing personal. Delete a line and it is gone for good.</p>
+  <div id="facts"></div>
+  <form id="addfact" class="addfact" autocomplete="off">
+    <input id="fkey" list="fkeys" placeholder="What (email, password, age…)" required aria-label="What">
+    <datalist id="fkeys"><option>email</option><option>username</option><option>password</option><option>name</option><option>first name</option><option>phone</option><option>address</option><option>city</option><option>postcode</option><option>country</option><option>age</option><option>gender</option><option>employment</option><option>education</option><option>interests</option><option>attitude</option></datalist>
+    <input id="fval" placeholder="Value" required aria-label="Value">
+    <input id="fsite" placeholder="Site, e.g. example.com (optional)" aria-label="Site">
+    <label class="check"><input type="checkbox" id="fsecret"> Secret: hide it and only use it on this site</label>
+    <label class="check"><input type="checkbox" id="fsession"> Forget when the browser closes</label>
+    <button class="primary">Remember</button>
+  </form>
+  <div class="row"><button id="forgetall" class="danger">Forget everything</button></div>
+  <h2>Rules it always follows</h2>
+  <p class="hint">One rule per line. They hold for every task, on top of what a task itself says.</p>
+  <textarea id="rules" rows="4" spellcheck="false" placeholder="Never click Delete
+Stop if the page says payment
+For gender, choose Mann"></textarea>
+  <ol id="rulelist"></ol>
+</section>
+
+<section id="view-settings" class="view" hidden>
+  <h2>Permissions</h2>
+  <div id="presets" class="presets" role="radiogroup" aria-label="Permission mode"></div>
+  <div id="grid" class="grid"></div>
+  <h2>How it works</h2>
+  <label class="field">Decisions are made by
+    <select id="brain"><option value="tm">Tsetlin Machine: every choice comes with its rule</option><option value="nn">Neural network baseline: for comparison, no rules to show</option></select></label>
+  <label class="field">Give up on a missing control after
+    <select id="timeout"><option value="3">3 seconds</option><option value="6">6 seconds</option><option value="12">12 seconds</option><option value="30">30 seconds</option></select></label>
+  <label class="check"><input type="checkbox" id="showRules"> Show the rule behind each step and action</label>
+  <label class="check"><input type="checkbox" id="group"> Put the tabs a task opens into a named tab group</label>
+  <h2>History</h2>
+  <div class="row"><button id="clearhist">Clear finished tasks</button></div>
+  <p class="hint">Tasks run while this panel or the dashboard is open. A page that asks whether you are human is always handed back to you.</p>
+</section>
+</main>
+<script src="core/tm.js"></script>
+<script src="core/agent_model.js"></script>
+<script src="core/nn_model.js"></script>
+<script src="core/ground.js"></script>
+<script src="core/intent.js"></script>
+<script src="engine.js"></script>
 <script src="sidepanel.js"></script>
 </body></html>

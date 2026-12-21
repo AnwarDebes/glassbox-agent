@@ -1,5 +1,7 @@
 # Tsetlin Survey Agent: complete handover
 
+> From version 2.0.0 the extension is a general browser agent, described in `AGENT.md`. This document covers the survey skill and its training, which are unchanged. The HTML and PDF copies of this file predate that note.
+
 Written 20 December 2026. This document describes the whole project as it stands on that date: what it is,
 how it is built, how it was trained, what was measured, how to run and change it, and what is not done.
 Someone who has never seen the project should be able to pick it up from here.

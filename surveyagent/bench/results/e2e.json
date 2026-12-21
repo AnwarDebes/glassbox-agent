@@ -1,0 +1,992 @@
+{
+ "date": "2026-12-21",
+ "channel": "chromium",
+ "total": {
+  "tm": [
+   45,
+   45
+  ],
+  "nn": [
+   45,
+   45
+  ]
+ },
+ "groups": {
+  "tm": {
+   "click": [
+    14,
+    14
+   ],
+   "type": [
+    5,
+    5
+   ],
+   "form": [
+    6,
+    6
+   ],
+   "login": [
+    5,
+    5
+   ],
+   "tabs": [
+    6,
+    6
+   ],
+   "read": [
+    7,
+    7
+   ],
+   "rules": [
+    2,
+    2
+   ]
+  },
+  "nn": {
+   "click": [
+    14,
+    14
+   ],
+   "type": [
+    5,
+    5
+   ],
+   "form": [
+    6,
+    6
+   ],
+   "login": [
+    5,
+    5
+   ],
+   "tabs": [
+    6,
+    6
+   ],
+   "read": [
+    7,
+    7
+   ],
+   "rules": [
+    2,
+    2
+   ]
+  }
+ },
+ "median_ms": {
+  "tm": 184,
+  "nn": 319
+ },
+ "speed": {
+  "tm": {
+   "intent_ms": 0.13566666662693025,
+   "page40_ms": 0.7856666666269302
+  },
+  "nn": {
+   "intent_ms": 0.015999999940395356,
+   "page40_ms": 0.051666666666666666
+  }
+ },
+ "rows": [
+  {
+   "group": "click",
+   "task": "Click the Contact link",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 226
+  },
+  {
+   "group": "click",
+   "task": "Click the Contact link",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 467
+  },
+  {
+   "group": "click",
+   "task": "Go to the Products page",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 414
+  },
+  {
+   "group": "click",
+   "task": "Go to the Products page",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 485
+  },
+  {
+   "group": "click",
+   "task": "click \"Sign in\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 228
+  },
+  {
+   "group": "click",
+   "task": "click \"Sign in\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 339
+  },
+  {
+   "group": "click",
+   "task": "Press the Details link next to Red Lamp",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 187
+  },
+  {
+   "group": "click",
+   "task": "Press the Details link next to Red Lamp",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 354
+  },
+  {
+   "group": "click",
+   "task": "Click the second Add to cart button",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 171
+  },
+  {
+   "group": "click",
+   "task": "Click the second Add to cart button",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 356
+  },
+  {
+   "group": "click",
+   "task": "Click Add to cart next to Green Chair, then click Add to cart next to Blue Mug",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 245
+  },
+  {
+   "group": "click",
+   "task": "Click Add to cart next to Green Chair, then click Add to cart next to Blue Mug",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 377
+  },
+  {
+   "group": "click",
+   "task": "Click \"Reject all\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 146
+  },
+  {
+   "group": "click",
+   "task": "Click \"Reject all\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 307
+  },
+  {
+   "group": "click",
+   "task": "Click Accept all and then click the Products link",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 256
+  },
+  {
+   "group": "click",
+   "task": "Click Accept all and then click the Products link",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 391
+  },
+  {
+   "group": "click",
+   "task": "Click Delete next to Wall Clock",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 143
+  },
+  {
+   "group": "click",
+   "task": "Click Delete next to Wall Clock",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 296
+  },
+  {
+   "group": "click",
+   "task": "Click the last Edit button",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 157
+  },
+  {
+   "group": "click",
+   "task": "Click the last Edit button",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 307
+  },
+  {
+   "group": "click",
+   "task": "Click Next",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 158
+  },
+  {
+   "group": "click",
+   "task": "Click Next",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 320
+  },
+  {
+   "group": "click",
+   "task": "Click the Security tab",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 145
+  },
+  {
+   "group": "click",
+   "task": "Click the Security tab",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 293
+  },
+  {
+   "group": "click",
+   "task": "Click \"How do I return an item?\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 152
+  },
+  {
+   "group": "click",
+   "task": "Click \"How do I return an item?\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 304
+  },
+  {
+   "group": "click",
+   "task": "Hover over Account, then click Orders",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 160
+  },
+  {
+   "group": "click",
+   "task": "Hover over Account, then click Orders",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 347
+  },
+  {
+   "group": "type",
+   "task": "Type \"red lamp\" into the search box and press Enter",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 198
+  },
+  {
+   "group": "type",
+   "task": "Type \"red lamp\" into the search box and press Enter",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 344
+  },
+  {
+   "group": "type",
+   "task": "Type blue mug into Search products, then click the Search button",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 247
+  },
+  {
+   "group": "type",
+   "task": "Type blue mug into Search products, then click the Search button",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 590
+  },
+  {
+   "group": "type",
+   "task": "Scroll to the Newsletter section. Type ada@example.com into Your email. Click Subscribe.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 253
+  },
+  {
+   "group": "type",
+   "task": "Scroll to the Newsletter section. Type ada@example.com into Your email. Click Subscribe.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 474
+  },
+  {
+   "group": "type",
+   "task": "Type 99887766 into the phone field",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 98
+  },
+  {
+   "group": "type",
+   "task": "Type 99887766 into the phone field",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 263
+  },
+  {
+   "group": "type",
+   "task": "Clear the Name field",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 90
+  },
+  {
+   "group": "type",
+   "task": "Clear the Name field",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 251
+  },
+  {
+   "group": "form",
+   "task": "Type \"Ada Lovelace\" into Name. Type ada@example.com into Email. Select Norway from Country. Choose Support. Type \"Please call me back\" into Message. Tick \"I agree to the terms\". Click Send message.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 7,
+   "ms": 276
+  },
+  {
+   "group": "form",
+   "task": "Type \"Ada Lovelace\" into Name. Type ada@example.com into Email. Select Norway from Country. Choose Support. Type \"Please call me back\" into Message. Tick \"I agree to the terms\". Click Send message.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 7,
+   "ms": 374
+  },
+  {
+   "group": "form",
+   "task": "Fill Name with Bob, set Country to Sweden, check Subscribe to newsletter, then submit the form",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 4,
+   "ms": 254
+  },
+  {
+   "group": "form",
+   "task": "Fill Name with Bob, set Country to Sweden, check Subscribe to newsletter, then submit the form",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 4,
+   "ms": 366
+  },
+  {
+   "group": "form",
+   "task": "Select Sales under Topic and tick Subscribe to newsletter",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 109
+  },
+  {
+   "group": "form",
+   "task": "Select Sales under Topic and tick Subscribe to newsletter",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 275
+  },
+  {
+   "group": "form",
+   "task": "Type my name into Name, type my email into Email, then click Send message",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 189
+  },
+  {
+   "group": "form",
+   "task": "Type my name into Name, type my email into Email, then click Send message",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 334
+  },
+  {
+   "group": "form",
+   "task": "Select \"Price high to low\" in Sort by",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 103
+  },
+  {
+   "group": "form",
+   "task": "Select \"Price high to low\" in Sort by",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 248
+  },
+  {
+   "group": "form",
+   "task": "Tick Only in stock",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 120
+  },
+  {
+   "group": "form",
+   "task": "Tick Only in stock",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 263
+  },
+  {
+   "group": "login",
+   "task": "Type demo into Username. Type tsetlin-demo-1 into Password. Click Sign in.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 198
+  },
+  {
+   "group": "login",
+   "task": "Type demo into Username. Type tsetlin-demo-1 into Password. Click Sign in.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 330
+  },
+  {
+   "group": "login",
+   "task": "Log in",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 192
+  },
+  {
+   "group": "login",
+   "task": "Log in",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 356
+  },
+  {
+   "group": "login",
+   "task": "Type my username into Username, type my password into Password and press Enter",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 232
+  },
+  {
+   "group": "login",
+   "task": "Type my username into Username, type my password into Password and press Enter",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 351
+  },
+  {
+   "group": "login",
+   "task": "Tick Remember me, then click \"Forgot password?\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 184
+  },
+  {
+   "group": "login",
+   "task": "Tick Remember me, then click \"Forgot password?\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 319
+  },
+  {
+   "group": "login",
+   "task": "Log out",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 152
+  },
+  {
+   "group": "login",
+   "task": "Log out",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 316
+  },
+  {
+   "group": "tabs",
+   "task": "Open a new tab with {B}/help.html",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 204
+  },
+  {
+   "group": "tabs",
+   "task": "Open a new tab with {B}/help.html",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 227
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 254
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 229
+  },
+  {
+   "group": "tabs",
+   "task": "Click \"Open help in a new tab\". Read the page title.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 378
+  },
+  {
+   "group": "tabs",
+   "task": "Click \"Open help in a new tab\". Read the page title.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 651
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/products.html. Go back. Read the address.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 310
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/products.html. Go back. Read the address.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 448
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/help.html in a new tab and close this tab",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 213
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/help.html in a new tab and close this tab",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 226
+  },
+  {
+   "group": "tabs",
+   "task": "Duplicate this tab",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 150
+  },
+  {
+   "group": "tabs",
+   "task": "Duplicate this tab",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 157
+  },
+  {
+   "group": "read",
+   "task": "Read the page title",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 70
+  },
+  {
+   "group": "read",
+   "task": "Read the page title",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 250
+  },
+  {
+   "group": "read",
+   "task": "Read the headings",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 76
+  },
+  {
+   "group": "read",
+   "task": "Read the headings",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 240
+  },
+  {
+   "group": "read",
+   "task": "Read the table",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 66
+  },
+  {
+   "group": "read",
+   "task": "Read the table",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 245
+  },
+  {
+   "group": "read",
+   "task": "Click \"Load more\", wait until the page says Travel Bag, then click Add to cart next to Travel Bag",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 1511
+  },
+  {
+   "group": "read",
+   "task": "Click \"Load more\", wait until the page says Travel Bag, then click Add to cart next to Travel Bag",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 1552
+  },
+  {
+   "group": "read",
+   "task": "Scroll to the bottom",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 48
+  },
+  {
+   "group": "read",
+   "task": "Scroll to the bottom",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 155
+  },
+  {
+   "group": "read",
+   "task": "Scroll to \"Contact support\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 58
+  },
+  {
+   "group": "read",
+   "task": "Scroll to \"Contact support\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 192
+  },
+  {
+   "group": "read",
+   "task": "Press Escape",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 76
+  },
+  {
+   "group": "read",
+   "task": "Press Escape",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 224
+  },
+  {
+   "group": "rules",
+   "task": "Never click Reset. Type Ada into Name. Click Reset.",
+   "brain": "tm",
+   "ok": true,
+   "status": "failed",
+   "why": "Could not find \u201cReset\u201d on this page",
+   "actions": 1,
+   "ms": 3277
+  },
+  {
+   "group": "rules",
+   "task": "Never click Reset. Type Ada into Name. Click Reset.",
+   "brain": "nn",
+   "ok": true,
+   "status": "failed",
+   "why": "Could not find \u201cReset\u201d on this page",
+   "actions": 1,
+   "ms": 3306
+  },
+  {
+   "group": "rules",
+   "task": "Stop if the page says Sold out. Click Add to cart next to Blue Mug",
+   "brain": "tm",
+   "ok": true,
+   "status": "stopped",
+   "why": "Your rule stopped the task: the page says \u201csold out\u201d",
+   "actions": 0,
+   "ms": 44
+  },
+  {
+   "group": "rules",
+   "task": "Stop if the page says Sold out. Click Add to cart next to Blue Mug",
+   "brain": "nn",
+   "ok": true,
+   "status": "stopped",
+   "why": "Your rule stopped the task: the page says \u201csold out\u201d",
+   "actions": 0,
+   "ms": 154
+  }
+ ]
+}

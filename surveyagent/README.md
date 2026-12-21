@@ -237,6 +237,56 @@ right and feature parity 15443/15443 (`run_js.py generated`), 12/12 through the 
 and the widget and verification tests. Not re-run on 1.4.0: the public SurveyJS and JotForm pages, and no
 live third-party survey was used.
 
+### Version 2.0.0 (21 December 2026): a general browser agent
+
+The extension is now "Tsetlin Agent". It carries out instructions written in plain words in the browser, in one
+tab or several at once; the survey answerer of the sections above is one of its skills (`Fill in the form`,
+`Answer the survey`). `docs/AGENT.md` is the guide to this version. In short:
+
+* **Instructions become steps.** A Tsetlin Machine classifies each sentence into one of 45 kinds of step (open,
+  click, type, select, switch tab, read, log in, remember, ...) and a grammar reads the details. The plan is shown,
+  with the clause behind each step, before anything runs. What is not understood is marked and skipped.
+* **Steps find their control.** A second Tsetlin Machine ranks every control on the page for the step, from
+  facts such as "its name is exactly the words asked for" or "it is next to what was named".
+* **Tasks.** Several can run at once, each in its own tab. A card per task shows progress, every action with
+  its rule, what was read, and any approval it is waiting for. Paces: Fast (default), Human (pointer, letter-by-letter
+  typing, pauses, for watching) and Step.
+* **Browser awareness.** Tabs and windows can be opened, switched to by name, closed, duplicated, pinned and
+  listed; links that open new tabs are followed; the Browser view shows all tabs and what the agent sees on a page.
+* **Permissions.** Seven kinds of action, each Allow / Ask me / Never, with the presets "Ask before every
+  action", "Ask for sensitive actions" (default) and "Bypass permissions".
+* **Memory.** Facts about the person (including logins, bound to their site) and standing rules are lines in
+  the Memory tab. Deleting a line is all it takes for the agent not to know it: the models hold nothing personal.
+  Secrets are never written to logs, reports or kept instructions.
+* **Always.** A secret is only typed on the site it was saved for, and a page that asks for human verification is
+  handed back to the person, in every permission mode.
+
+New code: `extension/engine.js`, `extension/core/{intent,ground,scan,act}.js`, `train/` (data generator and
+trainer for both models and the neural baseline), `bench/` (test site, 45 tasks, runner). The side panel was
+rewritten. `tm_fast.c` gained on-demand negation and a literal budget that is a real cap, and can be built as a
+program where the compiler cannot build a library the Python can load.
+
+Measured on 21 December 2026 (details and caveats in `docs/BENCHMARK.md`):
+
+| | Tsetlin agent | Neural baseline |
+|---|---|---|
+| 45 tasks on the local test site, through the loaded extension | 45 | 45 |
+| Held-out sentences, right kind of step (model and grammar) | 84.5% | 95.0% |
+| Held-out sentences, intent model alone | 75.3% | 89.8% |
+| Held-out pages, right control | 98.6% | 98.7% |
+
+The 45 tasks were also the development set, so that row says both are good enough for that site, not which is
+better. On phrasings unlike its training templates the Tsetlin intent model is clearly behind the network.
+
+Tests: `python tests/run_agent.py` (24 checks through the loaded extension: the survey skill, permissions and
+approvals, secrets, three tasks at once, the paces, the human-verification hand-over, the panel),
+`node tests/intent_test.cjs` (60 instructions), and the earlier `run_js.py`, `run_regression.py`,
+`run_widgets.py` and `mobrog_verification.cjs`. All passed on 21 December 2026. `tests/run_extension.py`,
+`tests/run_panel.py` and `tests/rules_test.cjs` tested the old panel and were replaced by the first two.
+Not done: no live website was used, MiniWoB++ was not run, and the public SurveyJS and JotForm pages were not re-run.
+
+To rebuild the models: `node train/gen_data.cjs`, then `python train/train_agent.py` (about four minutes).
+
 ## Use
 
 ```

@@ -1,0 +1,176 @@
+// Hands for the general agent: carry out one step on this page.
+// gbxAct(step, opts) scans the page, lets the grounding model choose the control the step means, and uses it.
+//   opts.dry     only say what would be done (and where), change nothing
+//   opts.human   go at a pace a person can follow: outline the control, type letter by letter
+//   opts.secret  the value is a secret from memory: it is typed but never written into the returned record
+//   opts.avoid   names the person said never to use
+// Returns {ok, entry, at} or {ok: false, why, seen}. A page that asks for human verification is never acted on.
+(() => {
+  const VERIFY = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|\u2019re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|\u2019m) not a robot|bekreft at du er et menneske)\b/i;
+  const SUBMIT = /\b(submit|send|finish|complete|done|place order|pay|buy|purchase|confirm|book|order|sign up|register|create account|delete|remove|send inn|fullf\u00f8r|bestill|betal|kj\u00f8p|bekreft|slett)\b/i;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const fire = (el, type, init) => el.dispatchEvent(new Event(type, {bubbles: true, ...init}));
+  const mouse = (el, type) => el.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true, view: window}));
+  const low = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+  const pageText = () => (document.body ? document.body.innerText : '') || '';
+  const has = text => low(pageText()).includes(low(text));
+  const setValue = (el, v) => {
+    if (el.isContentEditable) { el.focus(); document.execCommand('selectAll', false, null); if (!document.execCommand('insertText', false, v)) el.textContent = v; fire(el, 'input'); return; }
+    const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    const d = Object.getOwnPropertyDescriptor(proto, 'value');
+    d && d.set ? d.set.call(el, v) : (el.value = v);
+    fire(el, 'input');
+  };
+  const outline = (t, ms) => { const o = t.style.outline, off = t.style.outlineOffset;
+    t.style.outline = '3px solid #2f5bea'; t.style.outlineOffset = '2px'; setTimeout(() => { t.style.outline = o; t.style.outlineOffset = off; }, ms || 500); };
+  const center = t => { const r = t.getBoundingClientRect(); return {x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2}; };
+  const click = t => { for (const ev of ['pointerdown', 'mousedown']) mouse(t, ev); if (t.focus) t.focus({preventScroll: true}); for (const ev of ['pointerup', 'mouseup']) mouse(t, ev); t.click(); };
+  const key = (el, k, type) => el.dispatchEvent(new KeyboardEvent(type, {key: k, code: k === ' ' ? 'Space' : k.length === 1 ? 'Key' + k.toUpperCase() : k, bubbles: true, cancelable: true}));
+  const enter = el => { const go = key(el, 'Enter', 'keydown'); key(el, 'Enter', 'keypress'); key(el, 'Enter', 'keyup');
+    if (go && el.form) el.form.requestSubmit ? el.form.requestSubmit() : el.form.submit(); };
+  const textEl = text => {  // the smallest element whose text holds these words
+    const want = low(text), walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let first = null, n = 0;
+    for (let node; (node = walker.nextNode());) { if (!low(node.textContent).includes(want)) continue;
+      const p = node.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || !p.getClientRects().length) continue;
+      n++; if (!first) first = p; }
+    return {el: first, n};
+  };
+  const scrollable = () => { if (document.scrollingElement && document.scrollingElement.scrollHeight > innerHeight + 4) return document.scrollingElement;
+    let best = null; for (const el of document.querySelectorAll('main,div,section,article,ul')) { if (el.scrollHeight > el.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(el).overflowY) && (!best || el.clientHeight > best.clientHeight)) best = el; }
+    return best || document.scrollingElement || document.documentElement; };
+
+  function direct(step, o) {
+    if (step.type === 'pagehas') return {ok: true, hit: (step.texts || []).find(has) || ''};
+    if (step.type === 'waitfor') return {ok: has(step.phrase), why: 'The page does not say \u201c' + step.phrase + '\u201d yet', retry: true, entry: {what: 'saw', kind: 'text', label: step.phrase}};
+    if (step.type === 'press') {
+      const el = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body, k = step.key;
+      if (!o.dry) {
+        if (k === 'Enter') enter(el);
+        else { const go = key(el, k, 'keydown'); key(el, k, 'keyup');
+          if (go) { const s = scrollable();
+            if (k === 'PageDown' || k === ' ') s.scrollBy(0, innerHeight * 0.85); else if (k === 'PageUp') s.scrollBy(0, -innerHeight * 0.85);
+            else if (k === 'ArrowDown') s.scrollBy(0, 60); else if (k === 'ArrowUp') s.scrollBy(0, -60); else if (k === 'Home') s.scrollTo(0, 0); else if (k === 'End') s.scrollTo(0, s.scrollHeight);
+            else if (k === 'Tab') { const f = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e => !e.disabled && e.getClientRects().length);
+              const next = f[(f.indexOf(el) + 1) % f.length]; if (next) next.focus(); }
+            else if (k === 'Backspace' && 'value' in el) setValue(el, String(el.value).slice(0, -1));
+            else if (k === 'Escape' && el.blur) el.blur(); } } }
+      return {ok: true, entry: {what: 'press', kind: 'key', label: k === ' ' ? 'Space' : k}};
+    }
+    if (step.type === 'scroll' && step.a !== 'scrollto') {
+      const s = scrollable(), n = step.times || 1;
+      if (!o.dry) { if (step.dir === 'top') s.scrollTo(0, 0); else if (step.dir === 'bottom') s.scrollTo(0, s.scrollHeight); else s.scrollBy(0, (step.dir === 'up' ? -1 : 1) * innerHeight * 0.85 * n); }
+      return {ok: true, entry: {what: 'scroll', kind: 'page', label: step.dir + (n > 1 ? ' \u00d7' + n : '')}};
+    }
+    if (step.type === 'find') { const {el, n} = textEl(step.phrase);
+      if (!el) return {ok: false, why: '\u201c' + step.phrase + '\u201d is not on this page', retry: true};
+      if (!o.dry) { el.scrollIntoView({block: 'center'}); outline(el, 2500); }
+      return {ok: true, entry: {what: 'find', kind: 'text', label: step.phrase}, out: 'Found \u201c' + step.phrase + '\u201d ' + n + (n === 1 ? ' time' : ' times'), at: center(el)};
+    }
+    if (step.type === 'read') {
+      const lines = a => a.filter(Boolean).slice(0, 300).join('\n');
+      let out;
+      if (step.what === 'title') out = document.title;
+      else if (step.what === 'url') out = location.href;
+      else if (step.what === 'selection') out = String(getSelection());
+      else if (step.what === 'links') out = lines([...new Map([...document.querySelectorAll('a[href]')].filter(a => a.getClientRects().length).map(a => [a.href, (a.innerText || a.title || '').replace(/\s+/g, ' ').trim() + '\t' + a.href])).values()]);
+      else if (step.what === 'headings') out = lines([...document.querySelectorAll('h1,h2,h3,h4,[role=heading]')].filter(h => h.getClientRects().length).map(h => h.innerText.replace(/\s+/g, ' ').trim()));
+      else if (step.what === 'table') out = lines([...document.querySelectorAll('table')].slice(0, 5).flatMap(t => [...t.rows].map(r => [...r.cells].map(c => c.innerText.replace(/\s+/g, ' ').trim()).join('\t')).concat([''])));
+      else if (step.what === 'page') out = pageText().replace(/\n{3,}/g, '\n\n').trim();
+      else {  // a named thing: a field's value, else the line of text that holds the words
+        const page = gbxScan(), want = gbxWords(step.phrase);
+        const f = page.cands.find(c => ['text', 'textarea', 'select', 'combo'].includes(c.kind) && gbxLevel(want, c.label) >= 3);
+        if (f) { const el = __gbxScanEls[f.id].el; out = f.kind === 'select' ? (el.selectedOptions[0] || {}).text || '' : el.value !== undefined ? el.value : el.textContent; }
+        else { const {el} = textEl(step.phrase);
+          if (!el) return {ok: false, why: 'Nothing on this page is called \u201c' + step.phrase + '\u201d', retry: true};
+          let box = el; while (box.parentElement && box.parentElement !== document.body && (box.innerText || '').trim().length <= step.phrase.length + 3 && (box.parentElement.innerText || '').length < 400) box = box.parentElement;
+          out = (box.innerText || '').replace(/\s+/g, ' ').trim(); }
+      }
+      return {ok: true, entry: {what: 'read', kind: step.what === 'target' ? 'text' : 'page', label: step.what === 'target' ? step.phrase : step.what}, out: String(out || '').slice(0, 20000)};
+    }
+    return null;
+  }
+
+  globalThis.gbxAct = async (step, o = {}) => {
+    if (!document.body) return {ok: false, why: 'The page has no content yet', retry: true};
+    if (VERIFY.test(pageText().replace(/\s+/g, ' '))) return {ok: false, verify: true, why: 'This page asks for human verification'};
+    const d = direct(step, o);
+    if (d) return d;
+    const page = gbxScan();
+    const avoid = (o.avoid || []).map(gbxWords).filter(w => w.length);
+    const banned = c => avoid.some(w => gbxLevel(w, c.label) >= 4 || (c.alts || []).some(a => gbxLevel(w, a) >= 5));
+    const cands = page.cands.filter(c => !banned(c));
+    if (!cands.length) return {ok: false, why: 'This page has no controls the agent may use', retry: true};
+    const a = step.type === 'submit' ? 'click' : step.type === 'download' ? 'click' : step.a || step.type;
+    const g = {a, target: step.type === 'submit' ? {text: 'submit'} : step.target, value: step.value, vk: step.vk || ''};
+    const feats = gbxGroundFeatures(g, cands, page);
+    let best = -1, bs = -Infinity;
+    const score = feats.map(f => { const s = gbxBrain('ground', f); return s[1] - s[0]; });
+    if (step.type === 'submit') {  // the button that hands the form in: the one in the form being worked on, else what the model finds
+      const subs = cands.map((c, i) => i).filter(i => cands[i].submit && !cands[i].disabled);
+      const here = document.activeElement && document.activeElement.form;
+      best = subs.find(i => here && __gbxScanEls[cands[i].id].el.form === here);
+      if (best === undefined) best = subs.length ? subs.reduce((x, y) => (cands[y].dlg || (cands[y].inView && !cands[x].inView) ? y : x)) : -1;
+      if (best >= 0) bs = Math.max(1, score[best]);
+    }
+    if (best < 0) score.forEach((s, i) => { if (s > bs) { bs = s; best = i; } });
+    if (a === 'scrollto' && g.target && g.target.text) {  // a heading or a line of text is as good a place to scroll to as a control
+      const lv = best >= 0 && bs > 0 ? gbxLevel(gbxWords(g.target.text), cands[best].label) : 0, hit = lv < 4 ? textEl(g.target.text) : {};
+      if (hit.el) { if (!o.dry) { hit.el.scrollIntoView({block: 'center'}); outline(hit.el, 1500); }
+        return {ok: true, entry: {what: 'scroll to', kind: 'text', label: g.target.text, rule: '', score: 1}, at: center(hit.el)}; }
+    }
+    if (best < 0 || bs <= 0) {
+      const want = gbxWords((g.target && g.target.text) || g.value || '');
+      const seen = cands.map(c => [Math.max(gbxLevel(want, c.label), ...(c.alts || []).map(x => gbxLevel(want, x) - 0.5)), c.label || c.alts[0] || c.kind]).filter(x => x[0] > 0).sort((x, y) => y[0] - x[0]).slice(0, 4).map(x => x[1]);
+      const what = g.target && (g.target.text || g.target.role) ? '\u201c' + (g.target.text || g.target.role) + '\u201d' : g.value ? 'a place for \u201c' + (o.secret ? '\u2022\u2022\u2022' : g.value) + '\u201d' : 'a control';
+      return {ok: false, retry: true, why: 'Could not find ' + what + ' on this page' + (seen.length ? '. Closest: ' + seen.join(', ') : ''), seen};
+    }
+    const c = cands[best], {el, target} = __gbxScanEls[c.id], isSel = c.kind === 'select';
+    const shownValue = o.secret ? '\u2022\u2022\u2022\u2022\u2022\u2022' : g.value;
+    const entry = {what: a === 'type' && isSel ? 'select' : a, kind: c.kind, label: (c.label || c.alts[0] || c.kind).slice(0, 90), text: a === 'type' || a === 'select' ? String(shownValue == null ? '' : shownValue).slice(0, 140) : '',
+      rule: gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
+      submit: step.type === 'submit' || ((a === 'click') && (c.submit || ((c.kind === 'button' || c.kind === 'link') && SUBMIT.test(c.label)))),
+      secretField: c.kind === 'password', href: c.href || ''};
+    if (a === 'type' && step.enter) entry.submit = true;
+    if (!o.quiet) try { target.scrollIntoView({block: 'center'}); } catch (e) {}
+    const at = center(target);
+    if (o.dry) return {ok: true, entry, at};
+    try {
+      if (o.human) { outline(target, 700); await sleep(120); }
+      const link = a === 'click' && (el.closest ? el.closest('a[href]') : null);
+      if (link && link.target === '_blank' && /^https?:|^file:/.test(link.href)) return {ok: true, entry, at, openTab: link.href};
+      if (a === 'click') click(target);
+      else if (a === 'hover') { for (const ev of ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'mousemove']) mouse(target, ev); }
+      else if (a === 'scrollto') outline(target, 1500);
+      else if (a === 'check' || a === 'uncheck') { if (c.checked !== (a === 'check')) click(el.tagName === 'INPUT' && target === el ? el : target); else entry.note = 'It was already ' + (c.checked ? 'ticked' : 'unticked') + '.'; }
+      else if (a === 'clear') { el.focus(); setValue(el, ''); fire(el, 'change'); }
+      else if (isSel) {
+        const want = gbxWords(g.value); let oi = -1, ol = 0;
+        [...el.options].forEach((op, i) => { const l = gbxLevel(want, op.text) || (low(op.value) === low(g.value) ? 5 : 0); if (l > ol) { ol = l; oi = i; } });
+        if (oi < 0) return {ok: false, why: '\u201c' + c.label + '\u201d has no option \u201c' + g.value + '\u201d. It offers: ' + [...el.options].map(x => x.text.trim()).filter(Boolean).slice(0, 8).join(', ')};
+        el.focus(); el.selectedIndex = oi; fire(el, 'input'); fire(el, 'change'); entry.text = el.options[oi].text.trim();
+      } else if (a === 'select') {
+        if (c.kind === 'combo') {  // a list built by script: open it, then take the option by name
+          click(target); await sleep(300);
+          const p2 = gbxScan(), want = gbxWords(g.value);
+          const opt = p2.cands.filter(x => ['option', 'menuitem', 'radio'].includes(x.kind)).map(x => [gbxLevel(want, x.label), x]).sort((x, y) => y[0] - x[0])[0];
+          if (!opt || opt[0] < 3) return {ok: false, why: 'The list \u201c' + c.label + '\u201d has no option \u201c' + g.value + '\u201d'};
+          click(__gbxScanEls[opt[1].id].target);
+        } else if (!c.checked) click(target);
+      } else if (a === 'type') {
+        const v = String(g.value == null ? '' : g.value);
+        el.focus();
+        if (o.human && v.length <= 80 && !el.isContentEditable) { setValue(el, ''); for (let i = 1; i <= v.length; i++) { setValue(el, v.slice(0, i)); await sleep(28); } }
+        else setValue(el, v);
+        fire(el, 'change');
+        if (!o.secret && 'value' in el && String(el.value) !== v && el.type !== 'number' && el.type !== 'date') entry.note = 'The field did not keep the value as typed.';
+        if (step.enter) enter(el);
+      }
+    } catch (e) { return {ok: false, why: 'The action failed: ' + String(e).slice(0, 140), entry}; }
+    return {ok: true, entry, at};
+  };
+  // What the agent sees on this page, for the "Browser" view: counts and the names of the controls.
+  globalThis.gbxSee = () => { const p = gbxScan();
+    return {title: p.title, url: p.url, dialog: p.dialog, cands: p.cands.map(c => ({id: c.id, kind: c.kind, label: c.label || c.alts[0] || '', region: c.region, inView: c.inView}))}; };
+  globalThis.gbxPoint = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (r) { r.target.scrollIntoView({block: 'center'}); outline(r.target, 1800); } };
+})();

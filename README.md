@@ -1,13 +1,20 @@
-# Tsetlin Survey Agent
+# Tsetlin Agent
 
-A Chrome extension that answers the survey on the current page. Actions are chosen by a Tsetlin Machine, or by rules made from instructions you write,
-and each is shown with the rule behind it. For testing surveys you own or that exist for testing.
+A Chrome extension that does things in your browser from instructions in plain words: open pages, click, type,
+fill forms, log in, work across tabs, read things out. Every choice is made by a Tsetlin Machine and shown
+with the rule behind it, and everything it knows about you is a list you can edit and delete.
 
-* `surveyagent/extension/` is the extension (load it unpacked in Chrome).
-* `surveyagent/` holds the training and test code, the trained models and the documentation.
-* `gbx/tm.py` is the Tsetlin Machine used for training and for inference in Python.
+It began as a survey answerer (versions 1.x); answering a survey is now one of its skills.
 
-Start with `surveyagent/docs/HANDOVER.md`, which describes everything, and `surveyagent/README.md`.
+* `surveyagent/extension/` is the extension. Load it unpacked in Chrome (`chrome://extensions`, Developer mode).
+* `surveyagent/docs/AGENT.md` explains what it can do, the paces, permissions and memory, and how it works.
+* `surveyagent/docs/BENCHMARK.md` compares the Tsetlin agent with a small neural network agent.
+* `surveyagent/docs/RESEARCH.md` reviews the open-source projects that were considered for reuse.
+* `surveyagent/docs/HANDOVER.md` and `surveyagent/README.md` describe the survey skill and its training.
+* `surveyagent/train/` and `surveyagent/bench/` hold the training and benchmark code; `gbx/tm.py` is the Tsetlin Machine.
 
-Exported on 20 December 2026 from commit `4463a5e` of the local branch `feat/tsetlin-survey-agent`
-in `glassbox-studio`.
+Use it on your own accounts and on sites you are allowed to automate. A page that asks whether you are human
+is always handed back to you.
+
+The 1.x code was exported on 20 December 2026 from commit `4463a5e` of the local branch
+`feat/tsetlin-survey-agent` in `glassbox-studio`.

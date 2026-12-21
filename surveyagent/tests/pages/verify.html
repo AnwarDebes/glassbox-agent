@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Check</title></head><body>
+<div id="gate"><h1>One moment</h1><p>Please verify that you are a human before you go on.</p><button id="human">I am here</button></div>
+<p><button id="go">Continue</button></p><p id="out"></p>
+<script>window.clicks = 0; human.onclick = () => gate.remove(); go.onclick = () => { window.clicks++; out.textContent = 'Went on.'; };</script></body></html>

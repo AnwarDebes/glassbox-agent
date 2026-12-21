@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in - Nordlys Shop</title><link rel="stylesheet" href="site.css"><script src="site.js"></script></head><body>
+<main><h1>Sign in</h1><p id="err" class="err"></p>
+<form id="f"><label for="user">Username</label><input id="user" name="user" autocomplete="username">
+<label for="pass">Password</label><input id="pass" name="pass" type="password" autocomplete="current-password">
+<label><input type="checkbox" name="remember"> Remember me</label>
+<p><button type="submit">Sign in</button></p></form>
+<p><a href="#" id="forgot">Forgot password?</a> &nbsp; <a href="contact.html">Create account</a></p></main>
+<script>
+f.onsubmit = e => { e.preventDefault(); if (f.user.value === 'demo' && f.pass.value === 'tsetlin-demo-1') { rec('login', 'demo'); location.href = 'account.html'; } else { rec('loginFailed', (S.loginFailed || 0) + 1); err.textContent = 'Wrong user name or password.'; } };
+forgot.onclick = e => { e.preventDefault(); rec('forgot', true); };
+</script></body></html>

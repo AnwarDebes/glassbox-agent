@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Nordlys Shop</title><link rel="stylesheet" href="site.css"><script src="site.js"></script></head><body>
+<main><h1>Things for your home</h1>
+<form id="search" role="search"><input name="q" type="search" placeholder="Search products"> <button type="submit" class="search-btn" title="Search">&#128269;</button></form>
+<p>Items in cart: <b id="count">0</b></p>
+<div class="cards" id="cards"></div>
+<p><button id="more">Load more</button></p>
+<section style="margin-top:700px"><h2 data-mark>Newsletter</h2><p>One letter a month.</p>
+<form id="news"><input name="newsmail" type="email" placeholder="Your email"> <button>Subscribe</button></form><p id="newsmsg" class="msg"></p></section></main>
+<div class="cookie-banner" id="banner" hidden><span>We use cookies to remember your cart.</span><button data-c="accept">Accept all</button><button data-c="reject">Reject all</button></div>
+<script>
+const items = [['Blue Mug', '120 kr'], ['Red Lamp', '340 kr'], ['Green Chair', '990 kr'], ['Wall Clock', '210 kr \u00b7 Sold out']];
+const card = ([n, p]) => `<div class="card product"><h3>${n}</h3><p>${p}</p><button data-add="${n}">Add to cart</button> <a href="#" data-d="${n}">Details</a></div>`;
+cards.innerHTML = items.map(card).join('');
+cards.addEventListener('click', e => { const a = e.target.dataset.add, d = e.target.dataset.d; if (a) { push('cart', a); count.textContent = S.cart.length; } if (d) { e.preventDefault(); rec('details', d); } });
+more.onclick = () => { more.disabled = true; setTimeout(() => { cards.insertAdjacentHTML('beforeend', card(['Travel Bag', '560 kr'])); more.remove(); }, 1200); };
+search.onsubmit = e => { e.preventDefault(); rec('search', search.q.value); };
+news.onsubmit = e => { e.preventDefault(); rec('newsletter', news.newsmail.value); newsmsg.textContent = 'Subscribed.'; };
+if (/banner=1/.test(location.search)) { banner.hidden = false;
+  banner.addEventListener('click', e => { if (e.target.dataset.c) { rec('cookie', e.target.dataset.c); banner.hidden = true; } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !banner.hidden) { rec('cookie', 'escape'); banner.hidden = true; } }); }
+</script></body></html>
