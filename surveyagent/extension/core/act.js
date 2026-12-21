@@ -6,7 +6,7 @@
 //   opts.avoid   names the person said never to use
 // Returns {ok, entry, at} or {ok: false, why, seen}. A page that asks for human verification is never acted on.
 (() => {
-  const VERIFY = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|\u2019re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|\u2019m) not a robot|bekreft at du er et menneske|(?:made|done|sent) by a human|unusual traffic from your)\b/i;
+  const VERIFY = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|\u2019re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|\u2019m) not a robot|bekreft at du er et menneske|(?:made|done|sent) by a human|unusual traffic from your|performing security verification|(?:verif\w+|confirm|check\w*) (?:that )?you(?: are|'re|\u2019re) not a (?:ro)?bot|checking your browser)\b/i;
   const SUBMIT = /\b(submit|send|finish|complete|done|place order|pay|buy|purchase|confirm|book|order|sign up|register|create account|delete|remove|send inn|fullf\u00f8r|bestill|betal|kj\u00f8p|bekreft|slett)\b/i;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fire = (el, type, init) => el.dispatchEvent(new Event(type, {bubbles: true, ...init}));
@@ -134,6 +134,7 @@
 
   globalThis.gbxAct = async (step, o = {}) => {
     if (!document.body) return {ok: false, why: 'The page has no content yet', retry: true};
+    if (step.type === 'walls') { const w = gbxSkill(step, o); return {...w, human: VERIFY.test(pageText().slice(0, 4000).replace(/\s+/g, ' '))}; }
     if (VERIFY.test(pageText().replace(/\s+/g, ' '))) return {ok: false, verify: true, why: 'This page asks for human verification'};
     const k = globalThis.gbxSkill && gbxSkill(step, o);
     if (k) return k;

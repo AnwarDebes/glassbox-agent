@@ -305,6 +305,13 @@ Requests that no pattern knows ("i am in the mood for some jazz", "book me a fli
 A search engine that refuses is left for another source, and the page that opens is checked to be the one chosen. On 30
 hand-written sentences the Tsetlin Machine named the right goal in 90%, the small network in 83% (caveats in `docs/BENCHMARK.md`).
 
+### Version 4.0.0 (21 December 2026): chains of thousands of actions
+
+A second Tsetlin planner (`extension/core/longplan.js`, carried out by `extension/long.js`) leads long work: every item on every page,
+comparing shops, reading several sources, collecting lists, repeating steps. Progress is saved and can be continued after a crash.
+A later step can use what an earlier one found. Trained by `train/long_world.cjs` and `train/train_long.py`; the endurance run is
+`bench/run_long.py`, its result is in `docs/BENCHMARK.md`.
+
 ## Use
 
 ```

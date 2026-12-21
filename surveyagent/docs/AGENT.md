@@ -23,8 +23,24 @@ happened, and goes on until the goal is reached or no way is left.
 | Search a site | `Go to finn.no and search for sofa` |
 | Find something out | `What is the capital of Norway?` |
 | Get something | `Book me a flight to London`: finds a place for it and opens it. Choosing and paying stay with you |
+| Compare shops | `Compare the price of airpods pro on elkjop and power` |
+| Lowest price | `Find the cheapest airpods pro` |
+| Read several sources | `Research tsetlin machines from 3 sources` |
+| Every item of a list | `For each product on all pages, open it and read the price` |
+| A whole list | `Collect all titles and prices from all pages` |
+| Over and over | `Click Next. Read the page title. Repeat 500 times` |
+| One step after another | `What is the capital of Norway, then search wikipedia for it` |
 | One of several | `Open the second result` |
 | Around the page | `Summarize this page`, `Pause the video`, `Close the popup`, `Reject cookies`, `Next page` |
+
+### Long work
+
+Going through a list, comparing, researching and collecting are led by a planner of their own (`core/longplan.js`, a Tsetlin Machine
+too). It works on a pile: what is left, what is noted, whether there is a next page. A page that fails goes to the back of the
+pile and is tried up to three more times before it is left out, and the report names what was left out. The work is saved every few
+seconds; if the panel or the browser is closed, the task shows **Continue where I left off**. Results can be saved as a table.
+On other people's sites it waits at least a second and a half between pages, so a thousand pages take about half an hour or more.
+Look at a site's terms before collecting much from it.
 
 It never guesses between buttons: when nothing carries the name you used, it offers the closest ones. Every real click is
 checked to have landed on its target.
@@ -173,6 +189,8 @@ open-source projects that preceded this version.
 * File uploads, drag and drop, drawing, and anything inside a cross-origin frame the extension cannot enter are
   not supported.
 * Tasks stop when the panel and the dashboard are both closed.
-* The benchmark is local. `tests/run_live.py` tries 19 everyday requests on real sites; on 21 December 2026 it finished 17.
-  In the other two DuckDuckGo asked for a human check and Bing returned nothing that fitted. Results differ from run to run:
-  the run before, with two faults since fixed, finished 15. Reading Google's results was tested only on a copy of such a page.
+* Many shops refuse automated browsers; in the tests Komplett, Prisjakt, Proshop and NetOnNet did. The agent leaves them and says so.
+  A price comparison takes the price written largest and leaves out accessories by how they are named. It can be wrong: look before buying.
+* The benchmark is local. `tests/run_live.py` tries 26 requests on real sites, from "open the first result" to comparing shops. On 21 December 2026
+  19 everyday ones finished in each of three rounds in a row, and then all of the 25 there were at the time. These requests were also
+  used to find and fix faults, so expect less on requests and sites it has never seen. Reading Google's results was tested only on a copy of such a page.

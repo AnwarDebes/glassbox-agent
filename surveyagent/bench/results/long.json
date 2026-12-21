@@ -1,0 +1,13 @@
+{
+ "facts": 39,
+ "actions": 13,
+ "held_out": 502,
+ "tm": {
+  "accuracy": 0.9920318725099602,
+  "clauses": 1286
+ },
+ "nn": {
+  "accuracy": 0.9960159362549801,
+  "parameters": 1709
+ }
+}

@@ -6,7 +6,7 @@
     twitter: 'x.com', reddit: 'www.reddit.com', linkedin: 'www.linkedin.com', netflix: 'www.netflix.com', spotify: 'open.spotify.com', amazon: 'www.amazon.com', github: 'github.com',
     tiktok: 'www.tiktok.com', twitch: 'www.twitch.tv', ebay: 'www.ebay.com', imdb: 'www.imdb.com', stackoverflow: 'stackoverflow.com', pinterest: 'www.pinterest.com', whatsapp: 'web.whatsapp.com',
     chatgpt: 'chatgpt.com', outlook: 'outlook.live.com', 'google maps': 'www.google.com/maps', 'google translate': 'translate.google.com', nrk: 'www.nrk.no', vg: 'www.vg.no', dagbladet: 'www.dagbladet.no',
-    finn: 'www.finn.no', komplett: 'www.komplett.no', prisjakt: 'www.prisjakt.no', yr: 'www.yr.no'};
+    finn: 'www.finn.no', komplett: 'www.komplett.no', prisjakt: 'www.prisjakt.no', elkjop: 'www.elkjop.no', 'elkj\u00f8p': 'www.elkjop.no', power: 'www.power.no', yr: 'www.yr.no'};
   const low = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
   const off1 = (a, b) => { if (a === b) return true; if (a.length < 6 || Math.abs(a.length - b.length) > 1) return false;
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
@@ -47,6 +47,8 @@
     if (m('(?:i (?:want|would like|need)(?: you)? to|i\'d like to|help me(?: to)?|let\'?s|jeg vil(?: gjerne)?|kan du) (.+)')) {
       const rest = r[1], t = rest.replace(/^(?:see|know|check|learn about|read about|se|vite) /i, '');
       return read(t) || (t !== rest ? [goal('answer', noThe(t), 'Find out: ' + noThe(t))] : null); }
+
+    if (globalThis.gbxLongGoal && (w = gbxLongGoal(s))) return w;
 
     // --- sites
     if ((w = gbxSite(s)) && !/^(?:finn|vg|yr|nrk)$/i.test(s)) return [open(w.host)];

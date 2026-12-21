@@ -260,6 +260,18 @@ async def main():
         check("a button that is not in sight is looked for: pop-up closed, menu opened, scrolled on", r["status"] == "done" and await page.evaluate("() => window.got.join()") == "Pricing,Late button", (r["status"], r["why"], await page.evaluate("() => window.got.join()"), [e.get("text") for e in r["log"] if e["t"] == "step"]))
         await close(page, panel)
 
+        page, panel = await open_pair(base + "/index.html")
+        r = await run(panel, "Click Add to cart next to Blue Mug. Click Add to cart next to Red Lamp. Repeat 40 times")
+        cart = (await state()).get("cart") or []
+        check("repeat: two clicks, 40 rounds, exactly 80 items in order", r["status"] == "done" and cart == ["Blue Mug", "Red Lamp"] * 40, (r["status"], r["why"], len(cart)))
+        await close(page, panel)
+        page, panel = await open_pair(base + "/products.html")
+        r = await run(panel, "Collect all names and prices from all pages")
+        rows = await panel.evaluate("() => gbx.E.tasks[0].rows")
+        csv = await panel.evaluate("() => gbx.E.csv(gbx.E.tasks[0])")
+        check("collect: the rows of a table on every page, as a table to save", r["status"] == "done" and [x["product"] for x in rows] == ["Blue Mug", "Red Lamp", "Green Chair", "Wall Clock", "Travel Bag", "Desk Plant", "Notebook"] and '"Travel Bag";"560 kr"' in csv, (r["status"], r["why"], rows))
+        await close(page, panel)
+
         # ---- 6. paces
         page, panel = await open_pair(base + "/contact.html")
         r = await run(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter', mode="human")

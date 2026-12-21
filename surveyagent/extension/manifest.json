@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tsetlin Agent",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "A browser agent you can read: it carries out your instructions in tabs and pages, and every choice is made by a Tsetlin Machine and shown with its rule.",
   "minimum_chrome_version": "116",
   "permissions": [

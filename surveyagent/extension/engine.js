@@ -17,7 +17,7 @@ const PRESETS = {
   careful: {navigate: 'allow', interact: 'allow', tabs: 'allow', close: 'ask', submit: 'ask', credentials: 'ask', browser: 'ask'},
   bypass: Object.fromEntries(Object.keys(CATS).map(c => [c, 'allow'])),
 };
-const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', goal: 'navigate', openmenu: 'interact', lookfor: 'navigate', channelvideos: 'navigate', translate: 'navigate', pick: 'interact', media: 'interact', cookies: 'interact', closepopup: 'interact', back: 'navigate', forward: 'navigate', reload: 'navigate', newtab: 'tabs', newwindow: 'tabs',
+const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', goal: 'navigate', long: 'navigate', openmenu: 'interact', lookfor: 'navigate', channelvideos: 'navigate', translate: 'navigate', pick: 'interact', media: 'interact', cookies: 'interact', closepopup: 'interact', back: 'navigate', forward: 'navigate', reload: 'navigate', newtab: 'tabs', newwindow: 'tabs',
   switchtab: 'tabs', duptab: 'tabs', pintab: 'tabs', unpintab: 'tabs', mutetab: 'tabs', unmutetab: 'tabs', closetab: 'close', closeothers: 'close',
   click: 'interact', type: 'interact', select: 'interact', check: 'interact', uncheck: 'interact', clear: 'interact', press: 'interact', fill: 'interact',
   submit: 'submit', login: 'credentials', bookmark: 'browser', zoomin: 'browser', zoomout: 'browser', zoomreset: 'browser', download: 'browser'};
@@ -27,7 +27,7 @@ const E = globalThis.E = {
   tasks: [], facts: [], rules: '', autos: [],
   set: {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', showRules: false, group: true, real: true, cookies: 'ask', timeout: 6},
   CATS, PRESETS, listeners: new Set(),
-  changed() { clearTimeout(E._t); E._t = setTimeout(() => E.listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } }), 30); },
+  changed() { if (E._t) return; E._t = setTimeout(() => { E._t = 0; E.listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }, E._busy ? 250 : 30); },  // often enough to watch, rarely enough for thousands of actions
 
   // ------------------------------------------------------------ storage
   async load() {
@@ -44,7 +44,7 @@ const E = globalThis.E = {
   async saveTasks() {
     if (E.noSave) return;
     const slim = E.tasks.filter(t => t.ended).slice(0, 25).map(t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, count: t.count,
-      mode: t.mode, perm: t.perm, brain: t.brain, steps: t.steps.map(s => ({id: s.id, type: s.type, text: s.text, src: s.src, state: s.state, standing: s.standing, subs: s.subs})),
+      mode: t.mode, perm: t.perm, brain: t.brain, steps: t.steps.map(s => ({id: s.id, type: s.type, text: s.text, src: s.src, state: s.state, standing: s.standing, subs: s.subs, progress: s.progress})),
       log: t.log.slice(-250), outputs: t.outputs.filter(o => !o.img).map(o => ({...o, text: String(o.text).slice(0, 6000)}))}));
     await chrome.storage.local.set({gbx2tasks: slim});
   },
@@ -106,26 +106,31 @@ const E = globalThis.E = {
     await E.start(t);
     return {id: t.id, status: t.status, why: t.why, count: t.count, ms: t.ended - t.started, log: t.log, outputs: t.outputs, steps: t.steps.map(s => ({type: s.type, state: s.state, text: s.text}))};
   },
-  log(t, e) { e.time = Date.now(); t.log.push(e); E.changed(); return e; },
-  async start(t) {
-    t.status = 'running'; t.started = Date.now(); E.changed();
+  log(t, e) { e.time = Date.now(); t.log.push(e); if (t.log.length > 700) t.log.splice(20, 300, {t: 'note', time: e.time, text: '(earlier lines are left out)'}); E.changed(); return e; },
+  async start(t, goingOn) {
+    t.status = 'running'; if (!goingOn) t.started = Date.now(); E._busy = t.steps.some(s => s.type === 'long' || s.type === 'repeat'); E.changed();
     try {
       const front = t.fixedTab ? null : await activeTab();
-      if (t.fixedTab) t.tabId = t.fixedTab;
+      if (goingOn) { /* its tab is known */ }
+      else if (t.fixedTab) t.tabId = t.fixedTab;
       else if (t.where === 'new' || !front || E.tasks.some(x => x !== t && !x.ended && x.started && x.tabId === front.id)) {
         const tab = await chrome.tabs.create({active: false}); t.tabId = tab.id; t.own.push(tab.id); await group(t, tab.id);
         if (t.where !== 'new') E.log(t, {t: 'note', text: 'Another task is using this tab, so this one works in a new tab.'});
       } else t.tabId = front.id;
       for (; t.i < t.steps.length; t.i++) {
         const s = t.steps[t.i];
-        if (s.state === 'rule') continue;
+        if (s.state === 'rule' || (goingOn && s.state === 'done' && s.type !== 'repeat')) continue;
+        if (s.type === 'repeat') { s.round = (s.round || 1) + 1; s.progress = {round: Math.min(s.round, s.times), times: s.times};
+          if (s.round <= s.times) { goingOn = false; t.steps.slice(0, t.i).forEach(x => { if (x.state !== 'rule' && x.type !== 'remember') { x.state = 'todo'; x.st = null; x.subs = null; } }); t.i = -1; await E.saveRun(t); continue; }
+          s.state = 'done'; continue; }
+        if (s.type === 'remember' && s.state === 'done') continue;
         if (s.type === 'unknown') { E.log(t, {t: 'note', text: 'Not understood, skipped: \u201c' + s.src + '\u201d'}); continue; }
         await gate(t);
         await stopRules(t);
         s.state = 'doing'; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
         const r = await exec(t, s);
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
-        s.state = 'done'; E.changed();
+        s.state = 'done'; E.changed(); await E.saveRun(t);
         if (PACE[t.mode].gap) await sleep(PACE[t.mode].gap);
         if (t.mode === 'step' && t.steps.slice(t.i + 1).some(x => x.state === 'todo')) t.paused = true;
       }
@@ -151,7 +156,7 @@ async function group(t, tabId) {
     await chrome.tabGroups.update(t.groupId, {title: 'Agent: ' + t.name.slice(0, 22), color: 'blue'}); } catch (e) {}
 }
 function end(t, status, why) {
-  unwire(t);
+  unwire(t); if (status === 'done' || status === 'failed' || !t.steps.some(s => s.st || s.type === 'repeat')) E.clearRun(); else { t.resumable = true; E.saveRun(t, true); }
   t.status = status; t.why = why; t.ended = Date.now(); t.ask = null; t.choice = null; t.need = '';
   E.log(t, {t: 'end', text: why, cls: status === 'done' ? 'ok' : status === 'stopped' ? 'idle' : 'bad'});
   if (t.tabId && t.mode !== 'fast') overlay(t, status === 'done' ? 'done' : 'stopped', 'Tsetlin agent: ' + why.split('.')[0].toLowerCase());
@@ -263,6 +268,9 @@ async function realKey(tabId, key) {
   await cdp(tabId, 'Input.dispatchKeyEvent', {type: 'keyUp', ...k}).catch(() => {});
 }
 const landed = (tabId, frameId) => Promise.race([chrome.scripting.executeScript({target: {tabId, frameIds: [frameId || 0]}, func: () => globalThis.gbxLanded ? gbxLanded() : true}).then(x => x[0].result !== false), sleep(800).then(() => true)]).catch(() => true);
+// Is it still the very same page? A site may answer a search by loading the address it already had.
+const sameDoc = async (t, url) => { const tab = await chrome.tabs.get(t.tabId); if (tab.url !== url || tab.status === 'loading') return false;
+  return chrome.scripting.executeScript({target: {tabId: t.tabId}, func: () => !!window.__gbxHere}).then(x => x[0].result).catch(() => false); };
 async function realDo(t, step, r) {
   const id = t.tabId, d = r.real, inPage = (func, args) => chrome.scripting.executeScript({target: {tabId: id, frameIds: [r.frameId || 0]}, func, args}).then(x => x[0].result);
   if (d.do === 'hover') return realMouse(id, d.x, d.y, false);
@@ -350,6 +358,7 @@ async function pageStep(t, step, o = {}) {
     if (t.mode !== 'fast') overlay(t, 'working', 'Tsetlin agent: ' + step.text.slice(0, 60));
     const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu'].includes(step.type) && await realOn(t);
     if (real && step.type === 'press') { await realKey(t.tabId, step.key); act(t, {...good.entry, by: 'mouse'}); await settle(t.tabId, pace.after); return good; }
+    if (o.mustGo) await chrome.scripting.executeScript({target: {tabId: t.tabId}, func: () => { window.__gbxHere = 1; }}).catch(() => {});
     const wasTab = t.tabId, wasUrl = (await chrome.tabs.get(t.tabId)).url;
     const [r] = await callPage(t, step, {...opts, real}, [good.frameId]).catch(err => [{ok: false, why: String(err.message || err)}]);
     if (!r || !r.ok) { if (r && r.retry && Date.now() < deadline) { await sleep(200); continue; } return {ok: false, why: (r && r.why) || 'The page changed before the action could be done'}; }
@@ -370,8 +379,8 @@ async function pageStep(t, step, o = {}) {
     if (step.type === 'pick' && step.what === 'result') for (let i = 0; i < 40; i++) {  // search engines send you on through a page of their own
       const at = await chrome.tabs.get(t.tabId); if (at.status === 'complete' && hostOf(at.url) !== hostOf(wasUrl) && hostOf(at.url)) break; if (hostOf(r.href) === hostOf(wasUrl) && !/bing|google|duckduckgo/.test(hostOf(wasUrl))) break; await sleep(100); }
     if (step.enter && r.entry.search) for (let i = 0; i < 25 && (await chrome.tabs.get(t.tabId)).url === wasUrl; i++) await sleep(60);
-    if (o.mustGo && (await chrome.tabs.get(t.tabId)).url === wasUrl) {  // the site did not react to Enter: once more, then its search button
-      const still = async n => { for (let i = 0; i < n; i++) { await sleep(100); if ((await chrome.tabs.get(t.tabId)).url !== wasUrl) return false; } return true; };
+    if (o.mustGo && await sameDoc(t, wasUrl) && (await chrome.tabs.get(t.tabId)).url === wasUrl) {  // the site did not react to Enter: once more, then its search button
+      const still = async n => { for (let i = 0; i < n; i++) { await sleep(100); if (!await sameDoc(t, wasUrl)) return false; } return true; };
       if (r.real) await realKey(t.tabId, 'Enter');
       if (await still(15)) { const b = await pageStep(t, {type: 'click', a: 'click', target: {text: 'search', role: 'button', ord: 0, near: ''}, text: 'Press the search button'}, {noAsk: true, timeout: 1.5}); if (b.stop) return b;
         if (await still(15)) return {ok: false, why: 'The site did not react to the search'}; } }
@@ -429,8 +438,28 @@ async function elsewhere(t, g) {
   await moved(t.tabId, was); await calm(t); act(t, {what: 'open', kind: 'browser', label: g.goal === 'answer' ? 'wikipedia.org' : 'bing.com', rule: ''});
   if (g.goal === 'answer' && /[?&]search=/.test((await chrome.tabs.get(t.tabId)).url)) await pageStep(t, {type: 'pick', what: 'result', ord: 1, about, text: 'Open the best article'}, {timeout: 4});
 }
+// The first result that fits what was searched for. A search engine that wants a human check, or has nothing that fits, is
+// left for the next source, and the log says so. On any other site the agent stays where it was sent.
+async function firstResult(t, s) {
+  const engine = u => /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com)$/.test(hostOf(u)), q = t.asked, step = {...s, about: q};
+  if (!engine((await chrome.tabs.get(t.tabId)).url)) return pageStep(t, step);
+  let r = {ok: false, why: 'No search engine gave a result for \u201c' + q + '\u201d'};
+  for (const source of ['', 'https://www.bing.com/search?q=', 'https://en.wikipedia.org/w/index.php?search=']) {
+    const was = (await chrome.tabs.get(t.tabId)).url;
+    if (source && hostOf(source) === hostOf(was)) continue;
+    if (source) { E.log(t, {t: 'note', text: r.why + '. Trying ' + hostOf(source).replace(/^www\./, '') + ' instead.'}); await chrome.tabs.update(t.tabId, {url: source + encodeURIComponent(q)}); await moved(t.tabId, was); await calm(t); act(t, {what: 'open', kind: 'browser', label: hostOf(source), rule: ''});
+      if (/wikipedia\.org\/wiki\//.test((await chrome.tabs.get(t.tabId)).url)) return {ok: true}; }  // straight to the article
+    await calm(t);
+    const seen = await callPage(t, {type: 'observe'}, {}).catch(() => []);
+    if (seen.some(x => x.verify) || /\/sorry\//.test((await chrome.tabs.get(t.tabId)).url)) { r = {ok: false, why: hostOf(was) && !source ? hostOf(was).replace(/^www\./, '') + ' wants a human check' : 'This search engine wants a human check'}; continue; }
+    r = await pageStep(t, step, {timeout: 6});
+    if (r.ok || r.stop) return r;
+  }
+  return r;
+}
 async function pursue(t, s, g) {
-  const mem = {did: {}, fail: {}}, box = {type: 'type', a: 'type', value: g.q, vk: 'search', target: null, enter: true, text: s.text}; let last = '';
+  const mem = {did: {}, fail: g.only ? {search_web: 2, other_source: 2} : {}},  // only: on this site or not at all
+    box = {type: 'type', a: 'type', value: g.q, vk: 'search', target: null, enter: true, text: s.text}; let last = '';
   s.subs = gbxForesee(g).map(x => ({...x, state: 'todo'}));
   globalThis.GBX_BRAIN = t.brain;
   for (let n = 0; n < 30; n++) {
@@ -459,7 +488,8 @@ async function pursue(t, s, g) {
     if (r.stop) return r;
     const tally = r.ok ? mem.did : mem.fail; tally[a] = (tally[a] || 0) + 1;
     x.state = r.ok ? 'done' : 'failed'; if (!r.ok) { last = r.why; E.log(t, {t: 'note', text: r.why + '. Looking for another way.'}); }
-    if (r.ok) { t.went = true; mem.did.wait = 0; }
+    if (r.ok && a === 'read_out' && g.goal === 'answer') { const tab = await chrome.tabs.get(t.tabId); if (/wikipedia\.org\/wiki\//.test(tab.url)) t.found = tab.title.replace(/ [-\u2013\u2014] Wikipedia.*$/, ''); }
+    if (r.ok) { t.went = true; mem.did.wait = 0; if (g.goal === 'find' && a.startsWith('search')) t.asked = g.q; }
   }
   return {ok: false, why: 'Stopped after 30 looks without reaching the goal'};
 }
@@ -500,6 +530,8 @@ async function reach(t, step, o = {}) {
 const tabName = x => (x.title || x.url || 'tab').slice(0, 60);
 
 async function exec(t, s) {
+  if (t.found) for (const k of ['q', 'value']) if (typeof s[k] === 'string' && /^(?:it|that|this|there)$|\b(?:to|in|for|about|of|from) (?:it|there|that)$|\bits\b/i.test(s[k])) { const was = s[k];
+    s = {...s, [k]: /^(?:it|that|this|there)$/i.test(was) ? t.found : was.replace(/\b(to|in|for|about|of|from) (?:it|there|that)$/i, '$1 ' + t.found).replace(/\bits\b/i, t.found)}; E.log(t, {t: 'note', text: '\u201c' + was + '\u201d is read as \u201c' + s[k] + '\u201d.'}); }
   const cat = CAT_OF[s.type];
   const ask = async text => { const ok = await permit(t, cat, text || s.text); return ok === true; };
   const browser = (what, label) => { act(t, {what, kind: 'browser', label, rule: ''}); return {ok: true}; };
@@ -511,6 +543,7 @@ async function exec(t, s) {
       else { const was = (await chrome.tabs.get(t.tabId)).url; await chrome.tabs.update(t.tabId, {url: s.url}); await moved(t.tabId, was); }
       await settle(t.tabId); t.went = true;
       return browser('open', s.url); }
+    case 'long': { if (!(await ask())) return {ok: false, stop: true}; return pursueLong(t, s); }
     case 'goal': case 'sitesearch': {
       if (!(await ask())) return {ok: false, stop: true};
       return pursue(t, s, gbxGoalOf(s)); }
@@ -616,7 +649,7 @@ async function exec(t, s) {
       if (!w) return r;
       E.log(t, {t: 'note', text: r.why + '. It is a site the agent knows, so it is opened instead.'});
       return exec(t, {type: 'open', url: 'https://' + w.host + '/', text: 'Open ' + w.host}); }
-    case 'pick': if (s.what === 'result' && s.ord === 1 && t.asked) s.about = t.asked;  // falls through
+    case 'pick': if (s.what === 'result' && s.ord === 1 && t.asked) return firstResult(t, s);  // falls through
     case 'media': case 'cookies': case 'closepopup': case 'results': case 'summary': return pageStep(t, s);
     default: return pageSteps.includes(s.type) ? (s.target && s.target.text && s.type !== 'scroll' ? reach(t, s) : pageStep(t, s)) : {ok: false, why: 'The agent does not know how to do \u201c' + s.type + '\u201d'};
   }

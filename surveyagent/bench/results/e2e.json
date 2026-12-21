@@ -74,17 +74,17 @@
   }
  },
  "median_ms": {
-  "tm": 625,
-  "nn": 783
+  "tm": 621,
+  "nn": 721
  },
  "speed": {
   "tm": {
-   "intent_ms": 0.1969999999801318,
-   "page40_ms": 0.6333333333333333
+   "intent_ms": 0.07466666668653488,
+   "page40_ms": 0.4456666666269302
   },
   "nn": {
-   "intent_ms": 0.01633333335320155,
-   "page40_ms": 0.05233333339293798
+   "intent_ms": 0.012000000079472859,
+   "page40_ms": 0.06666666666666667
   }
  },
  "rows": [
@@ -96,7 +96,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 678
+   "ms": 615
   },
   {
    "group": "click",
@@ -106,31 +106,11 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 822
+   "ms": 708
   },
   {
    "group": "click",
    "task": "Go to the Products page",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 666
-  },
-  {
-   "group": "click",
-   "task": "Go to the Products page",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 748
-  },
-  {
-   "group": "click",
-   "task": "click \"Sign in\"",
    "brain": "tm",
    "ok": true,
    "status": "done",
@@ -140,117 +120,37 @@
   },
   {
    "group": "click",
+   "task": "Go to the Products page",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 722
+  },
+  {
+   "group": "click",
+   "task": "click \"Sign in\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 554
+  },
+  {
+   "group": "click",
    "task": "click \"Sign in\"",
    "brain": "nn",
    "ok": true,
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 724
+   "ms": 678
   },
   {
    "group": "click",
    "task": "Press the Details link next to Red Lamp",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 856
-  },
-  {
-   "group": "click",
-   "task": "Press the Details link next to Red Lamp",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 978
-  },
-  {
-   "group": "click",
-   "task": "Click the second Add to cart button",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 853
-  },
-  {
-   "group": "click",
-   "task": "Click the second Add to cart button",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 943
-  },
-  {
-   "group": "click",
-   "task": "Click Add to cart next to Green Chair, then click Add to cart next to Blue Mug",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 1286
-  },
-  {
-   "group": "click",
-   "task": "Click Add to cart next to Green Chair, then click Add to cart next to Blue Mug",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 1398
-  },
-  {
-   "group": "click",
-   "task": "Click \"Reject all\"",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 844
-  },
-  {
-   "group": "click",
-   "task": "Click \"Reject all\"",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 945
-  },
-  {
-   "group": "click",
-   "task": "Click Accept all and then click the Products link",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 984
-  },
-  {
-   "group": "click",
-   "task": "Click Accept all and then click the Products link",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 1104
-  },
-  {
-   "group": "click",
-   "task": "Click Delete next to Wall Clock",
    "brain": "tm",
    "ok": true,
    "status": "done",
@@ -260,87 +160,7 @@
   },
   {
    "group": "click",
-   "task": "Click Delete next to Wall Clock",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 941
-  },
-  {
-   "group": "click",
-   "task": "Click the last Edit button",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 833
-  },
-  {
-   "group": "click",
-   "task": "Click the last Edit button",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 938
-  },
-  {
-   "group": "click",
-   "task": "Click Next",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 558
-  },
-  {
-   "group": "click",
-   "task": "Click Next",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 676
-  },
-  {
-   "group": "click",
-   "task": "Click the Security tab",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 852
-  },
-  {
-   "group": "click",
-   "task": "Click the Security tab",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 940
-  },
-  {
-   "group": "click",
-   "task": "Click \"How do I return an item?\"",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 832
-  },
-  {
-   "group": "click",
-   "task": "Click \"How do I return an item?\"",
+   "task": "Press the Details link next to Red Lamp",
    "brain": "nn",
    "ok": true,
    "status": "done",
@@ -350,13 +170,193 @@
   },
   {
    "group": "click",
+   "task": "Click the second Add to cart button",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 842
+  },
+  {
+   "group": "click",
+   "task": "Click the second Add to cart button",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 948
+  },
+  {
+   "group": "click",
+   "task": "Click Add to cart next to Green Chair, then click Add to cart next to Blue Mug",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 1284
+  },
+  {
+   "group": "click",
+   "task": "Click Add to cart next to Green Chair, then click Add to cart next to Blue Mug",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 1388
+  },
+  {
+   "group": "click",
+   "task": "Click \"Reject all\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 837
+  },
+  {
+   "group": "click",
+   "task": "Click \"Reject all\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 943
+  },
+  {
+   "group": "click",
+   "task": "Click Accept all and then click the Products link",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 991
+  },
+  {
+   "group": "click",
+   "task": "Click Accept all and then click the Products link",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 1101
+  },
+  {
+   "group": "click",
+   "task": "Click Delete next to Wall Clock",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 838
+  },
+  {
+   "group": "click",
+   "task": "Click Delete next to Wall Clock",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 973
+  },
+  {
+   "group": "click",
+   "task": "Click the last Edit button",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 834
+  },
+  {
+   "group": "click",
+   "task": "Click the last Edit button",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 939
+  },
+  {
+   "group": "click",
+   "task": "Click Next",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 559
+  },
+  {
+   "group": "click",
+   "task": "Click Next",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 667
+  },
+  {
+   "group": "click",
+   "task": "Click the Security tab",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 857
+  },
+  {
+   "group": "click",
+   "task": "Click the Security tab",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 932
+  },
+  {
+   "group": "click",
+   "task": "Click \"How do I return an item?\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 827
+  },
+  {
+   "group": "click",
+   "task": "Click \"How do I return an item?\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 936
+  },
+  {
+   "group": "click",
    "task": "Hover over Account, then click Orders",
    "brain": "tm",
    "ok": true,
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 844
+   "ms": 862
   },
   {
    "group": "click",
@@ -366,7 +366,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 961
+   "ms": 967
   },
   {
    "group": "type",
@@ -376,7 +376,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 2427
+   "ms": 2433
   },
   {
    "group": "type",
@@ -386,7 +386,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 2548
+   "ms": 2538
   },
   {
    "group": "type",
@@ -396,7 +396,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 915
+   "ms": 885
   },
   {
    "group": "type",
@@ -406,7 +406,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 986
+   "ms": 994
   },
   {
    "group": "type",
@@ -416,7 +416,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 909
+   "ms": 883
   },
   {
    "group": "type",
@@ -426,7 +426,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 1005
+   "ms": 1003
   },
   {
    "group": "type",
@@ -436,7 +436,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 442
+   "ms": 453
   },
   {
    "group": "type",
@@ -446,7 +446,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 544
+   "ms": 555
   },
   {
    "group": "type",
@@ -466,7 +466,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 545
+   "ms": 532
   },
   {
    "group": "form",
@@ -476,7 +476,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 7,
-   "ms": 1056
+   "ms": 1051
   },
   {
    "group": "form",
@@ -486,7 +486,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 7,
-   "ms": 1147
+   "ms": 1163
   },
   {
    "group": "form",
@@ -496,7 +496,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 4,
-   "ms": 935
+   "ms": 933
   },
   {
    "group": "form",
@@ -506,7 +506,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 4,
-   "ms": 1040
+   "ms": 1004
   },
   {
    "group": "form",
@@ -516,7 +516,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 467
+   "ms": 500
   },
   {
    "group": "form",
@@ -526,7 +526,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 569
+   "ms": 560
   },
   {
    "group": "form",
@@ -536,7 +536,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 951
+   "ms": 941
   },
   {
    "group": "form",
@@ -546,11 +546,31 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 1068
+   "ms": 1073
   },
   {
    "group": "form",
    "task": "Select \"Price high to low\" in Sort by",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 424
+  },
+  {
+   "group": "form",
+   "task": "Select \"Price high to low\" in Sort by",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 523
+  },
+  {
+   "group": "form",
+   "task": "Tick Only in stock",
    "brain": "tm",
    "ok": true,
    "status": "done",
@@ -560,33 +580,13 @@
   },
   {
    "group": "form",
-   "task": "Select \"Price high to low\" in Sort by",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 538
-  },
-  {
-   "group": "form",
-   "task": "Tick Only in stock",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 420
-  },
-  {
-   "group": "form",
    "task": "Tick Only in stock",
    "brain": "nn",
    "ok": true,
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 532
+   "ms": 525
   },
   {
    "group": "login",
@@ -596,7 +596,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 612
+   "ms": 648
   },
   {
    "group": "login",
@@ -606,7 +606,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 783
+   "ms": 756
   },
   {
    "group": "login",
@@ -616,7 +616,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 613
+   "ms": 661
   },
   {
    "group": "login",
@@ -626,7 +626,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 824
+   "ms": 665
   },
   {
    "group": "login",
@@ -636,7 +636,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 625
+   "ms": 621
   },
   {
    "group": "login",
@@ -646,7 +646,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 766
+   "ms": 721
   },
   {
    "group": "login",
@@ -656,7 +656,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 874
+   "ms": 865
   },
   {
    "group": "login",
@@ -666,7 +666,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 985
+   "ms": 944
   },
   {
    "group": "login",
@@ -676,7 +676,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 534
+   "ms": 543
   },
   {
    "group": "login",
@@ -686,7 +686,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 563
+   "ms": 648
   },
   {
    "group": "tabs",
@@ -696,7 +696,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 159
+   "ms": 168
   },
   {
    "group": "tabs",
@@ -706,87 +706,87 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
+   "ms": 164
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 175
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 185
+  },
+  {
+   "group": "tabs",
+   "task": "Click \"Open help in a new tab\". Read the page title.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 631
+  },
+  {
+   "group": "tabs",
+   "task": "Click \"Open help in a new tab\". Read the page title.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 1038
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/products.html. Go back. Read the address.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 335
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/products.html. Go back. Read the address.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 427
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/help.html in a new tab and close this tab",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
    "ms": 176
   },
   {
    "group": "tabs",
-   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 250
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 205
-  },
-  {
-   "group": "tabs",
-   "task": "Click \"Open help in a new tab\". Read the page title.",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 658
-  },
-  {
-   "group": "tabs",
-   "task": "Click \"Open help in a new tab\". Read the page title.",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 829
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/products.html. Go back. Read the address.",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 3,
-   "ms": 301
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/products.html. Go back. Read the address.",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 3,
-   "ms": 425
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/help.html in a new tab and close this tab",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 177
-  },
-  {
-   "group": "tabs",
    "task": "Open {B}/help.html in a new tab and close this tab",
    "brain": "nn",
    "ok": true,
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 208
+   "ms": 191
   },
   {
    "group": "tabs",
@@ -796,7 +796,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 154
+   "ms": 157
   },
   {
    "group": "tabs",
@@ -806,7 +806,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 146
+   "ms": 138
   },
   {
    "group": "read",
@@ -816,7 +816,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 64
+   "ms": 66
   },
   {
    "group": "read",
@@ -826,7 +826,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 232
+   "ms": 206
   },
   {
    "group": "read",
@@ -836,7 +836,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 63
+   "ms": 69
   },
   {
    "group": "read",
@@ -846,7 +846,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 217
+   "ms": 254
   },
   {
    "group": "read",
@@ -856,7 +856,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 91
+   "ms": 95
   },
   {
    "group": "read",
@@ -866,12 +866,22 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 244
+   "ms": 255
   },
   {
    "group": "read",
    "task": "Click \"Load more\", wait until the page says Travel Bag, then click Add to cart next to Travel Bag",
    "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 2157
+  },
+  {
+   "group": "read",
+   "task": "Click \"Load more\", wait until the page says Travel Bag, then click Add to cart next to Travel Bag",
+   "brain": "nn",
    "ok": true,
    "status": "done",
    "why": "Finished",
@@ -880,23 +890,13 @@
   },
   {
    "group": "read",
-   "task": "Click \"Load more\", wait until the page says Travel Bag, then click Add to cart next to Travel Bag",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 3,
-   "ms": 2213
-  },
-  {
-   "group": "read",
    "task": "Scroll to the bottom",
    "brain": "tm",
    "ok": true,
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 46
+   "ms": 45
   },
   {
    "group": "read",
@@ -906,7 +906,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 167
+   "ms": 156
   },
   {
    "group": "read",
@@ -916,7 +916,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 64
+   "ms": 56
   },
   {
    "group": "read",
@@ -926,7 +926,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 204
+   "ms": 192
   },
   {
    "group": "read",
@@ -936,7 +936,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 501
+   "ms": 490
   },
   {
    "group": "read",
@@ -946,7 +946,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 606
+   "ms": 601
   },
   {
    "group": "rules",
@@ -956,7 +956,7 @@
    "status": "failed",
    "why": "Could not find \u201cReset\u201d on this page",
    "actions": 2,
-   "ms": 4594
+   "ms": 4631
   },
   {
    "group": "rules",
@@ -966,7 +966,7 @@
    "status": "failed",
    "why": "Could not find \u201cReset\u201d on this page",
    "actions": 2,
-   "ms": 4534
+   "ms": 4508
   },
   {
    "group": "rules",
@@ -976,7 +976,7 @@
    "status": "stopped",
    "why": "Your rule stopped the task: the page says \u201csold out\u201d",
    "actions": 0,
-   "ms": 43
+   "ms": 35
   },
   {
    "group": "rules",
@@ -986,7 +986,7 @@
    "status": "stopped",
    "why": "Your rule stopped the task: the page says \u201csold out\u201d",
    "actions": 0,
-   "ms": 161
+   "ms": 111
   }
  ]
 }

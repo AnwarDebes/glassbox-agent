@@ -43,12 +43,45 @@
   const buttons = root => [...root.querySelectorAll('button,[role=button],a[href],input[type=button],input[type=submit]')].filter(shown);
   const name = b => clean(b.innerText || b.value || b.getAttribute('aria-label') || b.title);
 
+  // ---- for long work: the list on a page, its next page, one item, rows, offers with a price
+  const NEXT = /^(?:next|next page|neste|neste side|older|more results|\u203a|\u00bb|>|next \u203a|next \u00bb|neste \u203a|neste \u00bb)$/i;
+  const nextLink = () => { const a = document.querySelector('a[rel~=next][href],link[rel=next][href]') || [...document.querySelectorAll('a[href]')].find(x => shown(x) && (NEXT.test(name(x)) || NEXT.test(clean(x.getAttribute('aria-label')))) && x.getAttribute('aria-disabled') !== 'true' && !/disabled/.test(x.className));
+    return a && a.href.split('#')[0] !== location.href.split('#')[0] && /^(?:https?|file):/.test(a.href) ? a.href : ''; };
+  const PRICE = /(?:(?:kr\.?|nok|\$|\u20ac|\u00a3|usd|eur)\s?(\d[\d\u00a0\u202f .,]*))|(?:(\d[\d\u00a0\u202f .,]*)(?:\s?(?:kr\b|nok\b|\u20ac|usd\b|eur\b|\u00a3)|,-|,\u2013))/i;
+  const NOTPRICE = /spar\b|spare|save|rabatt|\boff\b|%|f\u00f8r\b|before|\bwas\b|veil|pr\.? ?m\u00e5?n|\/ ?m[n\u00e5]|per month|m\u00e5ned|frakt|levering|shipping|delivery|bonus|cashback/i;
+  const money = s => { const m = PRICE.exec(s); if (!m) return null; let n = (m[1] || m[2]).replace(/[\s\u00a0\u202f]/g, '').replace(/[.,]$/, ''); n = /[.,]\d{2}$/.test(n) ? n.slice(0, -3).replace(/[.,]/g, '') + '.' + n.slice(-2) : n.replace(/[.,]/g, ''); const v = parseFloat(n); return v > 0 ? v : null; };
+  // the same kind of link over and over is a list: headings with links first, else the largest family of alike links
+  const listed = what => { const l = items(what === 'video' ? 'video' : 'result'); if (l.length > 1 || what === 'video') return l;
+    const fam = new Map(); for (const a of document.querySelectorAll('a[href]')) { if (!shown(a) || a.closest(OUT) || a.closest(AD) || clean(a.innerText).length < 2 || NEXT.test(name(a)) || a.href.split('#')[0] === location.href.split('#')[0]) continue;
+      const p = a.parentElement, k = a.tagName + '.' + a.className + '<' + p.tagName + '.' + p.className + '<' + (p.parentElement ? p.parentElement.tagName : ''); if (!fam.has(k)) fam.set(k, []); fam.get(k).push(link(a)); }
+    const best = [...fam.values()].sort((x, y) => y.length - x.length)[0] || []; return best.length > 1 ? uniq(best, x => x.href.split('#')[0]) : l; };
+  const card = (el, cap) => { let b = el; while (b.parentElement && b.parentElement !== document.body && clean(b.parentElement.innerText).length < cap && !(money(b.innerText || '') && [...b.parentElement.querySelectorAll('a[href]')].length > b.querySelectorAll('a[href]').length + 6)) b = b.parentElement; return b; };
   const DIALOG = 'dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true],[class*=modal i],[class*=popup i],[id*=popup i]';
   const covers = b => { const r = b.getBoundingClientRect(); return shown(b) && r.width > innerWidth * 0.25 && r.height > innerHeight * 0.2 && r.bottom > 40 && r.top < innerHeight - 40; };
   const CONSENT = /cookie|informasjonskaps|consent|samtykke/i;
   const menuButton = () => [...document.querySelectorAll('button,[role=button],summary,input[type=checkbox][aria-haspopup],label[aria-label]')].find(b => shown(b) && b.getAttribute('aria-expanded') !== 'true' &&
     /^(?:\u2630|menu|meny|main menu|hovedmeny|open menu|\u00e5pne meny|navigation|more|mer|site menu)$/i.test(name(b)) || (shown(b) && b.getAttribute('aria-expanded') !== 'true' && /^(?:menu|meny|main menu|hovedmeny|open menu|\u00e5pne meny)$/i.test(b.getAttribute('aria-label') || '')));
   const DO = {
+    walls() { const t = document.body ? document.body.innerText.slice(0, 1500) : ''; if (!document.body || document.readyState === 'loading') return {ok: false, why: 'loading'};
+      const d = [...document.querySelectorAll(DIALOG + ',iframe')].filter(covers), text = b => b.tagName === 'IFRAME' ? b.src + ' ' + b.title + ' ' + b.id : (b.innerText || '').slice(0, 800); return {ok: true, cookie: d.some(b => CONSENT.test(text(b))), human: false, empty: clean(t).length < 3}; },
+    gather(s) { let l = listed(s.what); if (s.about) { const w = gbxWords(s.about).filter(x => x.length > 3), hit = x => { const n = gbxWords(clean(card(x.el, 500).innerText).slice(0, 700)); return w.filter(y => n.some(z => z.startsWith(y.slice(0, 6)))).length >= Math.ceil(w.length / 2); }; if (w.length) l = l.filter(hit); l = l.filter(x => !/^https?:\/\/(?:[\w-]+\.)*(?:google|bing|duckduckgo|microsoft)\.[a-z.]+\/(?!ck\/)/.test(x.href)); }
+      if (!l.length) return {ok: false, retry: true, why: 'There is no list on this page'}; return {ok: true, links: l.map(x => ({href: x.href, label: x.label})), next: nextLink()}; },
+    item(s) { const h = [...document.querySelectorAll('h1')].find(shown), title = clean(h ? h.innerText : document.title), main = document.querySelector('main,article,[role=main]') || document.body, text = main.innerText || '';
+      if (clean(text).length < 3) return {ok: false, retry: true, why: 'The page is empty'};
+      if (/^(?:404|500|502|503|not found|page not found|server error|internal server error|service unavailable|siden finnes ikke)\b/i.test(title || clean(text))) return {ok: false, why: 'the page says \u201c' + (title || clean(text)).slice(0, 40) + '\u201d'};
+      let value; if (s.field && !/^(?:title|name|price|pris|tittel|navn)/i.test(s.field)) { const w = s.field.toLowerCase(), lines = text.split('\n').map(clean).filter(Boolean), i = lines.findIndex(l => l.toLowerCase().startsWith(w)); if (i >= 0) value = clean(lines[i].slice(w.length).replace(/^[\s:\u2013-]+/, '')) || lines[i + 1] || ''; else { const l = lines.find(l => l.toLowerCase().includes(w)); value = l ? l.slice(0, 160) : ''; } }
+      const p = [...main.querySelectorAll('[itemprop=price],[class*=price i],[data-price],p,span,div,strong,b')].filter(e => e.childElementCount < 3 && shown(e)).map(e => money(e.innerText || '')).find(Boolean) || null;
+      return {ok: true, title, price: p, value}; },
+    rows() { const tb = [...document.querySelectorAll('table')].filter(shown).sort((a, b) => b.rows.length - a.rows.length)[0];
+      if (tb && tb.rows.length > 2) { const head = [...tb.rows[0].cells].map((c, i) => clean(c.innerText).toLowerCase() || 'column ' + (i + 1)), isHead = tb.rows[0].querySelector('th'); return {ok: true, next: nextLink(), rows: [...tb.rows].slice(isHead ? 1 : 0).map(r => [...r.cells].map((c, i) => [isHead ? head[i] || 'column ' + (i + 1) : 'column ' + (i + 1), c.querySelector('button') && !clean([...c.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('')) ? '' : clean(c.innerText)]).filter(x => x[1])) }; }
+      const l = listed('result'); if (!l.length) return {ok: false, retry: true, why: 'There is no list on this page'}; return {ok: true, next: nextLink(), rows: l.map(x => [['title', x.label], ['price', money(card(x.el, 400).innerText || '')], ['href', x.href]])}; },   // pairs, because the order of the columns would be lost on the way
+    offers(s) { const w = gbxWords(s.about).filter(x => x.length > 1), found = new Map();
+      for (const e of document.querySelectorAll('span,div,p,strong,b,a,td,h3,h4')) { if (e.childElementCount > 2 || !shown(e) || e.closest(AD)) continue; const txt = e.innerText || ''; if (txt.length > 40) continue; const v = money(txt); if (!v) continue;
+        if (NOTPRICE.test(clean(e.innerText)) || (e.parentElement && clean(e.parentElement.innerText).length < 60 && NOTPRICE.test(clean(e.parentElement.innerText)))) continue;
+        const c = card(e, 420), size = parseFloat(getComputedStyle(e).fontSize) || 0, a = c.querySelector('h2 a[href],h3 a[href],h4 a[href],a[href]') || e.closest('a[href]') || c.closest('a[href]'), h = c.querySelector('h2,h3,h4'); if (!a) continue;
+        const title = clean((h || a).innerText || a.getAttribute('aria-label')).slice(0, 110) || clean(c.innerText).slice(0, 110), words = gbxWords(clean(c.innerText) + ' ' + title);
+        if (!w.every(x => words.some(y => y === x || (x.length > 4 && y.startsWith(x))))) continue; const k = a.href.split('#')[0]; const o = found.get(k); if (!o || size > o.size + 0.5) found.set(k, {title, price: v, href: a.href, size}); }   // the price is what is written largest
+      const l = [...found.values()].slice(0, 60); return l.length ? {ok: true, offers: l} : {ok: false, retry: true, why: 'No price for \u201c' + s.about + '\u201d on this page'}; },
     observe(s) {
       const walls = [...document.querySelectorAll(DIALOG + ',iframe')].filter(covers), text = b => b.tagName === 'IFRAME' ? b.src + ' ' + b.title + ' ' + b.id : (b.innerText || '').slice(0, 1500), root = document.scrollingElement || document.documentElement;
       const cookie = walls.some(b => CONSENT.test(text(b)));
@@ -107,6 +140,10 @@
       const ps = [...root.querySelectorAll('p')].filter(shown).map(p => clean(p.innerText).replace(/\[\d+\]/g, '')).filter(t => t.length > 60);
       const sents = ps.slice(0, 80).flatMap(t => t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t]).map(clean).filter(t => t.length > 40 && t.length < 700);
       const asked = gbxWords(s.about || '').filter(w => w.length > 2 && !/^(?:the|and|how|who|what|when|where|why|which|does|did|was|were|are)$/.test(w)).map(w => w.slice(0, 5)), year = /^(?:when|n\u00e5r)\b/i.test(s.about || '');
+      if (s.strict) {  // a source must be about the subject: its words stand together more than in passing
+        const phrase = gbxWords(s.about).filter(w => w.length > 2).map(w => w.replace(/s$/, '')), all = gbxWords(root.innerText || '').map(w => w.replace(/s$/, '')); let n = 0;
+        for (let i = 0; i + phrase.length <= all.length && n < 3; i++) if (phrase.every((w, k) => all[i + k] === w)) n++;
+        if (n < 3 && phrase.length < 5) return {ok: false, why: 'it is not really about \u201c' + s.about + '\u201d'}; }
       if (!sents.length) return {ok: false, why: 'This page has too little running text to sum up'};
       const n = new Map(), long = t => gbxWords(t).filter(w => w.length > 4);
       sents.forEach(t => new Set(long(t)).forEach(w => n.set(w, (n.get(w) || 0) + 1)));

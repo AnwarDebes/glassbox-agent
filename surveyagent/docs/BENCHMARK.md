@@ -24,7 +24,7 @@ fast pace, and checked against what the site recorded. A task counts only if the
 | Standing rules | 2 | 2 | 2 |
 | **All** | **45** | **45 (100.0%)** | **45 (100.0%)** |
 
-Median time per task: 625 ms (Tsetlin), 783 ms (neural), page loads included. The neural agent's time
+Median time per task: 621 ms (Tsetlin), 721 ms (neural), page loads included. The neural agent's time
 includes loading its weights (about 0.7 MB) into each page; per decision the network is the faster of the two (table below).
 
 ## Reaching goals: the planner
@@ -47,6 +47,33 @@ for, or show a cookie or robot question. 15769 situations were kept out of train
 This is the kind of decision a Tsetlin Machine is well suited to: few facts, clear conditions, and a rule to read for every
 choice. The network is as accurate, so the gain is that the choices can be read, not that they are better. Not every goal can be reached: some of the
 made-up sites have no such channel or never load, and there stopping is right. The teacher sets the ceiling for both.
+
+## Long chains
+
+Work that goes on for thousands of actions is led by a second planner (`extension/core/longplan.js`). One request, “for each product on
+all pages, open it and read the price”, was run in the real browser on a local catalogue of 2500 products (`bench/run_long.py`).
+62 product pages failed at first, 10 were gone for good, others were slow or showed a pop-up, one list page failed twice, and the
+panel was closed part of the way through, as in a crash, and told to continue.
+
+| | Tsetlin agent |
+|---|---|
+| Actions on pages / decisions by the planner | 5285 / 5590 |
+| Time | 8.3 minutes |
+| Products noted, of 2490 that exist | 2490 |
+| Missing / noted twice / wrong price | 0 / 0 / 0 |
+| Left out because they were gone | 10 of 10 |
+| Panel closed and work continued after | 1004 notes |
+
+The neural network was not run through this one. In the made-up world both models were:
+
+| | Tsetlin Machine | Neural network | The teacher |
+|---|---|---|---|
+| Right next action in 502 unseen situations | 99.2% | 99.6% | 100% |
+| 1000 short chains finished (longest 113 actions) | 100.0% | 100.0% | 100.0% |
+| 60 long chains finished (longest 4979 actions) | 100.0% | 100.0% | 100.0% |
+
+In a chain of thousands a wrong choice now and then is certain, so a choice that cannot be carried out is refused and the teacher's
+rule is used for that one step; the log says when. The chain holds because of both: the model and the check around it.
 
 ## Recognising the goal
 
@@ -79,8 +106,8 @@ and words kept out of training, and pages built from a different vocabulary with
 | Size, intent | 4507 clauses, 5183 literals | 109102 weights |
 | Size, grounding | 375 clauses, 2197 literals | 2658 weights |
 | Training time, intent / grounding | 46.6 s / 13.8 s | 8.3 s / 1.5 s |
-| One intent decision in the browser | 0.197 ms | 0.016 ms |
-| Ranking a page of 40 controls | 0.633 ms | 0.052 ms |
+| One intent decision in the browser | 0.075 ms | 0.012 ms |
+| Ranking a page of 40 controls | 0.446 ms | 0.067 ms |
 | Can show why it decided | yes: the clause that fired | no |
 
 ## 3. What was tried to close the gap in understanding

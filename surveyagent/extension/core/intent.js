@@ -298,6 +298,13 @@
     return {type: 'unknown', src, standing: false, rule: '', score: order[0][0], text: gbxDescribe({type: 'unknown'})};
   };
   globalThis.gbxParseTask = text => {
+    const steps = parse(text), out = [];
+    for (const s of steps) { const last = out[out.length - 1];
+      if (last && last.type === 'long' && last.goal === 'each' && !last.read && s.type === 'read') { last.read = low(s.what === 'target' ? s.phrase : s.what).replace(/^(?:its|their|the)\s+/, ''); last.text += ', noting the ' + last.read; continue; }
+      if (last && last.type === 'long' && last.goal === 'each' && s.type === 'click' && /^(?:it|them|each)$/i.test((s.target || {}).text || '')) continue;
+      out.push(s); }
+    return out.map((s, i) => ({...s, id: 's' + (i + 1)})); };
+  const parse = text => {
     let host = '';  // the site this task has gone to: "search for" then means that site's own search
     return gbxSplit(text).flatMap(src => (globalThis.gbxGoal && gbxGoal(src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [gbxGuessGoal(src) || x] : [x])(gbxParseStep(src))).map((s, i) => {
       if (s.type === 'search' && host && !s.web && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) { s.here = host; s.text = 'Search for ' + q(s.q) + ' on ' + host; }

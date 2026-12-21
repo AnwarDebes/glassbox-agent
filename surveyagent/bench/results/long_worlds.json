@@ -1,0 +1,50 @@
+{
+ "tm": {
+  "short": {
+   "chains": 1000,
+   "finished": 1,
+   "actions": 12,
+   "longest": 113,
+   "items_lost": 0
+  },
+  "long": {
+   "chains": 60,
+   "finished": 1,
+   "actions": 523,
+   "longest": 4979,
+   "items_lost": 0
+  }
+ },
+ "nn": {
+  "short": {
+   "chains": 1000,
+   "finished": 1,
+   "actions": 13,
+   "longest": 98,
+   "items_lost": 0
+  },
+  "long": {
+   "chains": 60,
+   "finished": 1,
+   "actions": 523,
+   "longest": 4979,
+   "items_lost": 0
+  }
+ },
+ "teacher": {
+  "short": {
+   "chains": 1000,
+   "finished": 1,
+   "actions": 13,
+   "longest": 98,
+   "items_lost": 0
+  },
+  "long": {
+   "chains": 60,
+   "finished": 1,
+   "actions": 523,
+   "longest": 4979,
+   "items_lost": 0
+  }
+ }
+}

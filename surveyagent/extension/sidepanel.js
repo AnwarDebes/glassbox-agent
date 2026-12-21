@@ -24,7 +24,8 @@ function clause(rule) {
   const lits = m[2].replace(/ \.\.\.$/, '').split(' AND ').map(x => /^NOT /.test(x) ? `<b class="neg" title="${esc(x)}">not ${esc(lit(x.slice(4)))}</b>` : `<b title="${esc(x)}">${esc(lit(x))}</b>`);
   return `<div class="clause" title="The Tsetlin clause that decided, weight ${m[1]}">because ${lits.join(' and ')}</div>`;
 }
-const subs = s => { const g = gbxGoalOf(s), l = s.subs || (g ? gbxForesee(g) : []); return l.length > 1 || s.subs ? '<ol class="subs">' + l.map(x => `<li class="${x.state === 'todo' ? '' : x.state || ''}"><span class="dot"></span><span>${esc(x.text)}</span>${clause(x.rule)}</li>`).join('') + '</ol>' : ''; };
+const progress = p => !p ? '' : `<div class="src">${p.times ? `Round ${p.round} of ${p.times}` : `${p.n} noted${p.max ? ' of ' + p.max : ''}, page ${p.page}${p.left ? ', ' + p.left + ' waiting' : ''}${p.skipped ? ', ' + p.skipped + ' skipped' : ''}`}</div>`;
+const subs = s => { const g = gbxGoalOf(s), l = s.progress ? [] : s.type === 'long' ? s.subs || gbxLongForesee(s) : s.subs || (g ? gbxForesee(g) : []); if (s.progress) return progress(s.progress); return l.length > 1 || s.subs ? '<ol class="subs">' + l.map(x => `<li class="${x.state === 'todo' ? '' : x.state || ''}"><span class="dot"></span><span>${esc(x.text)}</span>${clause(x.rule)}</li>`).join('') + '</ol>' : ''; };
 const stepLi = (s, state) => `<li class="${state || (s.type === 'unknown' ? 'unknown' : s.standing ? 'rule' : '')}"><span class="dot"></span><span class="what">${esc(s.text)}</span>` +
   (s.type === 'unknown' ? `<span class="src">\u201c${esc(s.src)}\u201d. Say it another way, or <button class="small" data-search="${esc(s.src)}">Search the web for it</button></span>` : '') + clause(s.rule) + subs(s) + '</li>';
 
@@ -51,7 +52,7 @@ async function runFromBox(text) {
 }
 
 // ---- tasks
-const STATE = {queued: 'Waiting', running: 'Working', paused: 'Paused', waiting: 'Asking you', 'needs-you': 'Asking you', done: 'Done', failed: 'Could not finish', stopped: 'Stopped'};
+const STATE = {queued: 'Waiting', running: 'Working', paused: 'Paused', waiting: 'Asking you', 'needs-you': 'Asking you', done: 'Done', failed: 'Could not finish', stopped: 'Stopped', interrupted: 'Put down'};
 function logLine(e) {
   if (e.t === 'step') return `<div class="step">${esc(e.text)}${e.facts ? clause(e.rule) : ''}</div>`;
   if (e.t === 'act') return `<div><span class="n">${e.n}.</span>${esc(e.what)} ${esc(e.kind)} <b>\u201c${esc(e.label)}\u201d</b>${e.text ? ' \u2192 \u201c' + esc(e.text) + '\u201d' : ''}` +
@@ -71,7 +72,8 @@ function taskCard(t) {
     <div class="tools">
       ${live && t.status === 'paused' ? btn('go', t.mode === 'step' ? 'Next step' : 'Continue', 'primary') : ''}
       ${live && t.status === 'running' ? btn('pause', 'Pause') : ''}
-      ${live ? (t.choice || t.need ? '' : btn('stop', 'Stop', 'danger')) : btn('again', 'Run again') + btn('edit', 'Change it')}
+      ${live ? (t.choice || t.need ? '' : btn('stop', 'Stop', 'danger')) : (t.resumable ? btn('takeup', 'Continue where I left off', 'primary') : '') + btn('again', 'Run again') + btn('edit', 'Change it')}
+      ${t.rows && t.rows.length ? btn('csv', 'Save as a table') : ''}
       ${t.outputs.some(o => !o.img) ? btn('copy', 'Copy') : ''}
     </div>
     <details class="more" ${openLogs.has(t.id) ? 'open' : ''}><summary>Details</summary><div class="log">${t.log.map(logLine).join('')}</div>
@@ -96,7 +98,9 @@ $('tasks').addEventListener('click', e => {
   else if (a === 'stop') E.stop(t);
   else if (a === 'pause') E.pause(t, true);
   else if (a === 'go') E.pause(t, false);
-  else if (a === 'remove') E.remove(t);
+  else if (a === 'remove') { if (t.resumable) E.clearRun(); E.remove(t); }
+  else if (a === 'takeup') E.takeUp(t);
+  else if (a === 'csv') save('tsetlin-table-' + new Date().toISOString().slice(0, 10) + '.csv', E.csv(t), 'text/csv');
   else if (a === 'again') runFromBox(t.text);
   else if (a === 'edit') { $('cmd').value = t.text; drawPlan(); show('tasks'); $('cmd').focus(); }
   else if (a === 'focus' && t._tab) { chrome.tabs.update(t._tab.id, {active: true}); chrome.windows.update(t._tab.windowId, {focused: true}); }
@@ -104,7 +108,7 @@ $('tasks').addEventListener('click', e => {
   else if (a === 'report') save('tsetlin-task-' + new Date(t.started).toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.html', E.report(t));
 });
 $('tasks').addEventListener('toggle', e => { const c = e.target.closest('.task'); if (c && e.target.matches('details.more')) e.target.open ? openLogs.add(c.dataset.id) : openLogs.delete(c.dataset.id); }, true);
-function save(name, html) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function save(name, html, type = 'text/html') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
 // ---- browser
 async function drawBrowser() {
@@ -209,5 +213,6 @@ E.listeners.add(() => { drawTasks(); if (view === 'browser') drawBrowser(); if (
 setInterval(() => { if (E.tasks.some(t => t.started && !t.ended)) drawTasks(); }, 1000);  // the clock on running tasks
 
 if (fixedTab) E.noSave = true;
+if (params.get('keep')) E.keepRun = true;
 globalThis.gbx = {E, run: (text, o = {}) => E.run(text, {tabId: fixedTab, ...o})};  // for the tests and the benchmark
-E.load().then(() => { globalThis.GBX_BRAIN = E.set.brain; drawComposer(); drawPlan(); drawTasks(); drawSettings(); globalThis.gbxReady = true; });
+E.load().then(() => fixedTab && !E.keepRun ? null : E.loadRun()).then(() => { globalThis.GBX_BRAIN = E.set.brain; drawComposer(); drawPlan(); drawTasks(); drawSettings(); globalThis.gbxReady = true; });

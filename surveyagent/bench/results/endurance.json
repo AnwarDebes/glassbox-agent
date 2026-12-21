@@ -1,0 +1,22 @@
+{
+ "tm": {
+  "products": 2500,
+  "gone_for_good": 10,
+  "failed_at_first": 62,
+  "brain": "tm",
+  "status": "done",
+  "why": "Finished",
+  "actions": 5285,
+  "decisions": 5590,
+  "minutes": 8.3,
+  "closed_and_continued_at_note": 1004,
+  "noted": 2490,
+  "missing": 0,
+  "twice": 0,
+  "wrong_price": 0,
+  "skipped_rightly": 10,
+  "skipped_wrongly": 0,
+  "rows_in_table": 2490,
+  "perfect": true
+ }
+}

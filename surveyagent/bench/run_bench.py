@@ -224,6 +224,23 @@ def report(tot, summ, med, speed, rows, groups, channel, date):
           "choice. The network is as accurate, so the gain is that the choices can be read, not that they are better. Not every goal can be reached: some of the",
           "made-up sites have no such channel or never load, and there stopping is right. The teacher sets the ceiling for both.", "",
           ]
+    lo, lw, en = (json.loads((HERE / "bench" / "results" / f).read_text(encoding="utf-8")) for f in ("long.json", "long_worlds.json", "endurance.json"))
+    e = en["tm"]
+    L += ["## Long chains", "",
+          "Work that goes on for thousands of actions is led by a second planner (`extension/core/longplan.js`). One request, \u201cfor each product on",
+          f"all pages, open it and read the price\u201d, was run in the real browser on a local catalogue of {e['products']} products (`bench/run_long.py`).",
+          f"{e['failed_at_first']} product pages failed at first, {e['gone_for_good']} were gone for good, others were slow or showed a pop-up, one list page failed twice, and the",
+          "panel was closed part of the way through, as in a crash, and told to continue.", "",
+          "| | Tsetlin agent |", "|---|---|",
+          f"| Actions on pages / decisions by the planner | {e['actions']} / {e['decisions']} |", f"| Time | {e['minutes']} minutes |",
+          f"| Products noted, of {e['products'] - e['gone_for_good']} that exist | {e['noted']} |", f"| Missing / noted twice / wrong price | {e['missing']} / {e['twice']} / {e['wrong_price']} |",
+          f"| Left out because they were gone | {e['skipped_rightly']} of {e['gone_for_good']} |", f"| Panel closed and work continued after | {e['closed_and_continued_at_note']} notes |", "",
+          "The neural network was not run through this one. In the made-up world both models were:", "",
+          "| | Tsetlin Machine | Neural network | The teacher |", "|---|---|---|---|",
+          f"| Right next action in {lo['held_out']} unseen situations | {pct(lo['tm']['accuracy'])} | {pct(lo['nn']['accuracy'])} | 100% |",
+          *[f"| {n} chains finished (longest {lw['tm'][k]['longest']} actions) | {pct(lw['tm'][k]['finished'])} | {pct(lw['nn'][k]['finished'])} | {pct(lw['teacher'][k]['finished'])} |" for k, n in (("short", "1000 short"), ("long", "60 long"))], "",
+          "In a chain of thousands a wrong choice now and then is certain, so a choice that cannot be carried out is refused and the teacher's",
+          "rule is used for that one step; the log says when. The chain holds because of both: the model and the check around it.", ""]
     go = json.loads((HERE / "bench" / "results" / "goal.json").read_text(encoding="utf-8"))
     L += ["## Recognising the goal", "",
           "A request that no fixed pattern and no instruction fits goes to the goal model: newest video, play, find out, get something,",

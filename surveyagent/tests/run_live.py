@@ -34,6 +34,14 @@ T = [
     ("click History of Oslo", "https://en.wikipedia.org/wiki/Oslo", lambda u, o, t: "History" in u or "Oslo#" in u or "Timeline" in u),
     ("open a new tab and go to vg.no. read the headings", "https://example.com", lambda u, o, t: "vg.no" in u and len(o) > 100),
     ("go to duckduckgo.com and search for tsetlin machine and open the first result", "https://example.com", lambda u, o, t: "duckduckgo" not in u and "example.com" not in u),
+    # ---- advanced: several sites, several tabs, notes, one step using what another found
+    ("compare the price of airpods pro on elkjop, power and prisjakt", "https://example.com", lambda u, o, t: sum(x in o for x in ("elkjop.no\n\u2022 ", "power.no\n\u2022 ", "prisjakt.no\n\u2022 ")) >= 2 and "Lowest:" in o),
+    ("find the cheapest airpods pro", "https://example.com", lambda u, o, t: "Lowest:" in o and "eksel" not in o and re.search(r"(elkjop|power|prisjakt)\.no/.{12,}", u)),
+    ("research tsetlin machines from 3 sources", "https://example.com", lambda u, o, t: re.search(r"from [23] sources", o) and "/Tsetlin_machine" in o and "Restricted" not in o),
+    ("research the northern lights from 4 sources", "https://example.com", lambda u, o, t: "from 4 sources" in o and o.count("http") >= 4),
+    ("what is the capital of norway, then search wikipedia for it, then read the page title", "https://example.com", lambda u, o, t: "Oslo" in o.split("\n")[-1]),
+    ("go through the first 5 books on every page and read the availability", "https://books.toscrape.com", lambda u, o, t: "5 noted" in o and o.lower().count("in stock") >= 5),
+    ("collect all titles and prices from all pages", "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html", lambda u, o, t: "32 noted on 2 pages" in o),
     ("open news.ycombinator.com\nclick new", "https://example.com", lambda u, o, t: "newest" in u),
 ]
 
@@ -59,7 +67,7 @@ async def worker(pw, tasks, headed, out, shot="", cookies="reject"):
                 await asyncio.sleep(0.05)
             await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tid)
             try:
-                r = await asyncio.wait_for(panel.evaluate("([t, c]) => gbx.run(t, {perm: 'bypass', mode: 'fast', cookies: c})", [text, cookies]), 80)
+                r = await asyncio.wait_for(panel.evaluate("([t, c]) => gbx.run(t, {perm: 'bypass', mode: 'fast', cookies: c})", [text, cookies]), 150)
             except asyncio.TimeoutError:
                 r = await panel.evaluate("() => { const t = gbx.E.tasks[0], r = {status: t.need ? 'needs you' : 'too slow', why: t.need || t.status, outputs: t.outputs, log: t.log}; gbx.E.stop(t); return r; }")
             tab = await sw.evaluate("async id => { const t = await chrome.tabs.get(id); return {url: t.url, title: t.title}; }", await panel.evaluate("() => gbx.E.tasks[0].tabId"))
@@ -79,11 +87,12 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--cookies", default="reject", choices=["reject", "accept"])
+    ap.add_argument("--rounds", type=int, default=1, help="repeat everything, to see how steady it is")
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--shot", default="", help="save a picture of the last page of each task here")
     a = ap.parse_args()
     from playwright.async_api import async_playwright
-    tasks = [(i, t) for i, t in enumerate(T) if a.only.lower() in t[0].lower()]
+    tasks = [(i + 1000 * k, t) for k in range(a.rounds) for i, t in enumerate(T) if a.only.lower() in t[0].lower()]
     out = {}
     async with async_playwright() as pw:
         await asyncio.gather(*[worker(pw, tasks, a.headed, out, a.shot, a.cookies) for _ in range(min(3, len(tasks)))])
@@ -91,7 +100,7 @@ async def main():
         ok, status, text, why, url, read, log, s = out[i]
         print(f"{'PASS' if ok else 'ASKS' if status == 'needs you' else 'FAIL'}  {text!r}  {s:.0f} s  {url[:110]}")
         if not ok or a.only:
-            print("      ", status, "|", why[:200], "| read:", read[:160].replace("\n", " / "))
+            print("      ", status, "|", why[:200], "| read:", read[:900 if a.only else 160].replace("\n", " / "))
             for e in log:
                 print("         ", *[str(x)[:90] for x in e])
     asked = sum(o[1] == "needs you" for o in out.values())

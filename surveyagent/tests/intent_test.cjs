@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ctx = vm.createContext({});
-for (const f of ['tm.js', 'agent_model.js', 'ground.js', 'goals.js', 'intent.js'])
+for (const f of ['tm.js', 'agent_model.js', 'ground.js', 'longplan.js', 'goals.js', 'intent.js'])
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'extension', 'core', f), 'utf8'), ctx, {filename: f});
 const one = s => JSON.parse(JSON.stringify(ctx.gbxParseStep(s)));
 let n = 0, bad = 0;
@@ -54,6 +54,9 @@ is('find me mester beast channel', 'sitesearch', {site: 'www.youtube.com', q: 'm
 is('search youtube for mister beast', 'sitesearch', {q: 'mister beast'}); is('Search for lofi music on yotube', 'sitesearch', {q: 'lofi music'});
 is('open youtube', 'open', {url: 'https://www.youtube.com/'}); is('Find me cheap flights', 'search', {q: 'cheap flights'});
 is('click inside youtube', 'click', {'target.text': 'youtube'});
+is('compare the price of airpods pro on elkjop, power and prisjakt', 'long', {goal: 'compare', q: 'airpods pro', hosts: ['www.elkjop.no', 'www.power.no', 'www.prisjakt.no']});
+is('find the cheapest sofa on finn', 'long', {goal: 'cheapest', q: 'sofa', hosts: ['www.finn.no']}); is('research tsetlin machines from 4 sources', 'long', {goal: 'research', max: 4});
+is('go through the first 200 products', 'long', {goal: 'each', max: 200}); is('collect all titles from every page', 'long', {goal: 'collect'}); is('Repeat 1000 times', 'repeat', {times: 1000});
 is('Be nice to the survey', 'unknown'); is('hello', 'unknown');
 // a secret never stays in the text that is kept
 assert.ok(!one('Remember my password for 127.0.0.1 is tsetlin-demo-1').src.includes('tsetlin-demo-1'));
@@ -61,5 +64,7 @@ assert.ok(!one('Remember my password for 127.0.0.1 is tsetlin-demo-1').src.inclu
 const many = JSON.parse(JSON.stringify(ctx.gbxParseTask('Open example.com, then click "More information" and read the page title.\n- Type hello into Search and press Enter; wait 1 second')));
 assert.equal(many.map(s => s.type).join(), 'open,click,read,type,wait', JSON.stringify(many.map(s => s.type)));
 assert.ok(many.every(s => s.text && s.id));
+const loop = JSON.parse(JSON.stringify(ctx.gbxParseTask('for each product on all pages, open it and read the price')));
+assert.equal(loop.length, 1); assert.equal(loop[0].read, 'price');
 console.log(bad ? `${bad} of ${n} FAILED` : `PASS: ${n} instructions understood, plus splitting and secret scrubbing.`);
 process.exit(bad ? 1 : 0);
