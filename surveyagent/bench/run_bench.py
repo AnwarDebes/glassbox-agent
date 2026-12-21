@@ -173,7 +173,8 @@ async def main():
     med = {b: round(statistics.median([r["ms"] for r in rows if r["brain"] == b])) for b in ("tm", "nn")}
     out = HERE / "bench" / "results"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "e2e.json").write_text(json.dumps({"date": time.strftime("%Y-%m-%d"), "channel": a.channel, "total": tot, "groups": summ, "median_ms": med, "speed": speed, "rows": rows}, indent=1), encoding="utf-8")
+    if not a.only and not a.grep:  # a partial run must not replace the full results
+        (out / "e2e.json").write_text(json.dumps({"date": time.strftime("%Y-%m-%d"), "channel": a.channel, "total": tot, "groups": summ, "median_ms": med, "speed": speed, "rows": rows}, indent=1), encoding="utf-8")
     print(f"tasks {tot['tm'][1]}: Tsetlin {tot['tm'][0]}, neural {tot['nn'][0]}; median task time {med['tm']} ms vs {med['nn']} ms")
     for g in groups:
         print(f"  {g:6s} Tsetlin {summ['tm'][g][0]}/{summ['tm'][g][1]}   neural {summ['nn'][g][0]}/{summ['nn'][g][1]}")
