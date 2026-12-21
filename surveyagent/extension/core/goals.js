@@ -104,7 +104,7 @@
     const here = /\b(?:tabs?|title|url|page|this|heading|headings|links|faner|it|you|we|your|du|do|think|not)\b/i;
     if (/^(?:what|who|whose|when|where|why|how|which|hva|hvem|n\u00e5r|hvor|hvorfor|hvordan)(?:'s|'re)?\s/i.test(s) && s.split(' ').length >= 3 && !here.test(s)) return [goal('answer', s, 'Find out: ' + s)];
     if (m('(?:the )?(?:weather|v\u00e6ret|v\u00e6r)(?: forecast)?(?: (?:in|for|i) (.+))?')) return [goal('answer', s, 'Find out: ' + s)];
-    if (m('(?:buy|order|shop for|kj\u00f8p|bestill) (.+)')) return [web('buy ' + noThe(r[1]))];
+    if (m('(?:buy|order|shop for|kj\u00f8p|bestill) (.+)')) return [goal('lookup', 'buy ' + noThe(r[1]), 'Find a place to buy ' + q(noThe(r[1])))];
     if (m('(?:find me|finn meg) (.+)')) return [web(noThe(r[1]).replace(/^(?:information|info|results) (?:about|on|for) /i, ''))];
     if (m('(?:find|finn|let etter) (.+)') && !/\b(?:page|siden|text|word|words|phrase|information|info|results)\b/i.test(s) && !/["\u201c]/.test(s)) return [{type: 'lookfor', q: noThe(r[1]), text: 'Find ' + q(noThe(r[1])) + ' here, or search for it'}];
     return null;

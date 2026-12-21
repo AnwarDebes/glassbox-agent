@@ -9,10 +9,10 @@ const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 
 
 // One goal, played to its end. choose(facts, mem) picks the action; trouble (0..1) is how often things go wrong.
 function play(R, trouble, choose, visit) {
-  const p = x => R() < x, g = {goal: ctx.GBX_PLAN_GOALS[Math.floor(R() * 6)], q: 'x', host: 'site'}, video = ['latest', 'play', 'channel'].includes(g.goal);
+  const p = x => R() < x, g = {goal: ctx.GBX_PLAN_GOALS[Math.floor(R() * 7)], q: 'x', host: 'site'}, video = ['latest', 'play', 'channel'].includes(g.goal);
   const noChannel = p(trouble * 0.5), noBox = p(trouble * 0.3), deadSite = p(trouble * 0.15);
   let s = {}, reached = false; const mem = {did: {}, fail: {}};
-  if (g.goal !== 'answer' && p(0.35)) s = {here: true, sees_box: !noBox, sees_item: video && p(0.6)};               // already on the site
+  if (!['answer', 'lookup'].includes(g.goal) && p(0.35)) s = {here: true, sees_box: !noBox, sees_item: video && p(0.6)};               // already on the site
   if (g.goal === 'latest' && p(0.12)) s = {here: true, sees_box: true, [p(0.5) ? 'channel' : 'videos']: true, sees_item: true};
   if (g.goal === 'channel' && p(0.05)) s = {here: true, sees_box: true, channel: true};
   if (p(0.1)) s.webresults = !s.here;
@@ -21,23 +21,24 @@ function play(R, trouble, choose, visit) {
   if (g.goal === 'use') s = {menu: spot === 'menu' || p(0.4), more_below: spot === 'below' || p(0.6), popup: spot === 'popup' || p(trouble * 0.3)};
   for (let n = 0; n < 24; n++) {
     if (p(trouble * 0.18)) s = {...s, cookie_wall: true};
-    if (p(trouble * 0.05)) s = {...s, human_wall: true};
+    if (p(trouble * 0.05) || (mem.did.search_web === 1 && !mem.did.other_source && ['answer', 'lookup'].includes(g.goal) && p(trouble * 0.3))) s = {...s, human_wall: true};
     // what a real page also shows and the goal does not care about
     const extra = {}; if (g.goal !== 'use') for (const k of ['menu', 'more_below', 'popup']) if (p(0.4)) extra[k] = true;
     if (g.goal === 'use') for (const k of ['sees_box', 'sees_item', 'sees_channel', 'here']) if (p(0.25)) extra[k] = true;
     if (['find', 'answer'].includes(g.goal) && p(0.2)) extra.sees_item = true;
-    const slow = loading > 0 ? {sees_item: false, sees_channel: false} : {}, now = {...s, ...extra, ...slow};
+    if (g.goal !== 'lookup' && p(0.4)) extra.sees_result = true;
+    const slow = loading > 0 ? {sees_item: false, sees_channel: false, sees_result: false} : {}, now = {...s, ...extra, ...slow};
     const facts = ctx.gbxPlanFacts(g, now, mem), a = choose(facts, mem, ctx.gbxPlanReached(g, now, mem));
     if (visit) visit(facts);
     if (a === 'done') return {ok: reached || (g.goal === 'channel' && !!(s.channel || s.videos)), n, a};
     if (a === 'give_up') return {ok: false, n, a, fair: noChannel || noBox || deadSite || (g.goal === 'use' && spot === 'nowhere') || Object.values(mem.fail).some(x => x > 1)};
     // does it work here and now?
-    const blocked = (s.human_wall && a !== 'ask_person') || (s.cookie_wall && a !== 'cookies' && a !== 'ask_person');
-    const can = {open_site: !deadSite, search_site: s.here && !noBox, search_web: true, wait: true, open_channel: now.sees_channel, open_videos: s.channel, open_item: now.sees_item && (s.results || s.videos || s.channel), read_out: s.webresults, use_it: s.sees_target, close_popup: s.popup, open_menu: s.menu, scroll_on: s.more_below, reload: true, cookies: s.cookie_wall, ask_person: s.cookie_wall || s.human_wall}[a];
+    const blocked = (s.human_wall && a !== 'ask_person' && a !== 'other_source') || (s.cookie_wall && a !== 'cookies' && a !== 'ask_person' && a !== 'other_source');
+    const can = {open_site: !deadSite, search_site: s.here && !noBox, search_web: true, wait: true, open_channel: now.sees_channel, open_videos: s.channel, open_item: now.sees_item && (s.results || s.videos || s.channel), read_out: s.webresults || s.article, open_result: now.sees_result && s.webresults, other_source: true, use_it: s.sees_target, close_popup: s.popup, open_menu: s.menu, scroll_on: s.more_below, reload: true, cookies: s.cookie_wall, ask_person: s.cookie_wall || s.human_wall}[a];
     if (blocked || !can || (a !== 'ask_person' && a !== 'wait' && p(trouble * 0.2))) { mem.fail[a] = (mem.fail[a] || 0) + 1; continue; }
     mem.did[a] = (mem.did[a] || 0) + 1;
     s = ctx.gbxPlanEffect(g, a, s);
-    if (a === 'wait') loading--; else if (['open_site', 'search_site', 'open_channel', 'open_videos'].includes(a)) loading = p(0.3 + trouble * 0.3) ? 1 + Math.floor(R() * 3) : p(trouble * 0.05) ? 99 : 0;   // slow, or never loads
+    if (a === 'wait') loading--; else if (['open_site', 'search_site', 'search_web', 'other_source', 'open_channel', 'open_videos'].includes(a)) loading = p(0.3 + trouble * 0.3) ? 1 + Math.floor(R() * 3) : p(trouble * 0.05) ? 99 : 0;   // slow, or never loads
     if (a === 'close_popup') s = {...s, popup: false, sees_target: s.sees_target || spot === 'popup'};
     if (a === 'open_menu') s = {...s, menu: false, sees_target: s.sees_target || spot === 'menu'};
     if (a === 'scroll_on') { down++; s = {...s, sees_target: s.sees_target || (spot === 'below' && down >= depth), more_below: spot === 'below' ? down < 5 : p(0.6)}; }
@@ -46,7 +47,7 @@ function play(R, trouble, choose, visit) {
     if (noChannel) s.sees_channel = false;
     if (a === 'search_site' && p(trouble * 0.15)) s.sees_item = false;
     // "find" is reached by searching, "answer" by reading the results, the video goals by opening a video from the right list
-    if (a === 'use_it' || a === 'open_item' || a === 'read_out' || (g.goal === 'find' && a.startsWith('search'))) reached = true;
+    if (a === 'use_it' || a === 'open_item' || a === 'read_out' || a === 'open_result' || (g.goal === 'find' && a.startsWith('search'))) reached = true;
   }
   return {ok: false, n: 24, a: 'endless'};
 }

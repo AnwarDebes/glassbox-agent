@@ -2,70 +2,70 @@
  "tm": {
   "smooth": {
    "goals": 2000,
-   "reached": 0.955,
-   "gave_up_rightly": 0.0405,
+   "reached": 0.965,
+   "gave_up_rightly": 0.0265,
    "endless": 0,
-   "actions": 2.9875
+   "actions": 2.9805
   },
   "usual": {
    "goals": 2000,
-   "reached": 0.794,
-   "gave_up_rightly": 0.189,
+   "reached": 0.809,
+   "gave_up_rightly": 0.166,
    "endless": 0,
-   "actions": 3.978
+   "actions": 4.162
   },
   "rough": {
    "goals": 2000,
-   "reached": 0.6635,
-   "gave_up_rightly": 0.328,
+   "reached": 0.682,
+   "gave_up_rightly": 0.3005,
    "endless": 0,
-   "actions": 5.0545
+   "actions": 5.561
   }
  },
  "nn": {
   "smooth": {
    "goals": 2000,
-   "reached": 0.955,
-   "gave_up_rightly": 0.0405,
+   "reached": 0.9635,
+   "gave_up_rightly": 0.0275,
    "endless": 0,
-   "actions": 2.9875
+   "actions": 2.9765
   },
   "usual": {
    "goals": 2000,
-   "reached": 0.794,
-   "gave_up_rightly": 0.189,
+   "reached": 0.8065,
+   "gave_up_rightly": 0.1685,
    "endless": 0,
-   "actions": 3.978
+   "actions": 4.1775
   },
   "rough": {
    "goals": 2000,
-   "reached": 0.6635,
-   "gave_up_rightly": 0.328,
+   "reached": 0.682,
+   "gave_up_rightly": 0.301,
    "endless": 0,
-   "actions": 5.0545
+   "actions": 5.5625
   }
  },
  "teacher": {
   "smooth": {
    "goals": 2000,
-   "reached": 0.955,
-   "gave_up_rightly": 0.0405,
+   "reached": 0.9635,
+   "gave_up_rightly": 0.0275,
    "endless": 0,
-   "actions": 2.9875
+   "actions": 2.9765
   },
   "usual": {
    "goals": 2000,
-   "reached": 0.794,
-   "gave_up_rightly": 0.189,
+   "reached": 0.8065,
+   "gave_up_rightly": 0.1685,
    "endless": 0,
-   "actions": 3.978
+   "actions": 4.1775
   },
   "rough": {
    "goals": 2000,
-   "reached": 0.6635,
-   "gave_up_rightly": 0.328,
+   "reached": 0.682,
+   "gave_up_rightly": 0.301,
    "endless": 0,
-   "actions": 5.0545
+   "actions": 5.5625
   }
  }
 }

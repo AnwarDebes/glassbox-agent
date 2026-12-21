@@ -225,7 +225,7 @@ async function settle(tabId, first = 0) {
 }
 // after asking the browser to go somewhere: wait until it has really left, then until the new page is there
 async function moved(tabId, before) {
-  for (let i = 0; i < 30; i++) { const tab = await chrome.tabs.get(tabId); if (tab.url !== before || tab.status === 'loading') break; await sleep(50); }
+  for (let i = 0; i < 80; i++) { const tab = await chrome.tabs.get(tabId); if (tab.url !== before || tab.status === 'loading') break; await sleep(50); }
   return settle(tabId);
 }
 // ---------------------------------------------------------------- real mouse and keyboard
@@ -365,11 +365,14 @@ async function pageStep(t, step, o = {}) {
     if (r.goHere) { await chrome.tabs.update(t.tabId, {url: r.goHere}); await moved(t.tabId, wasUrl); }
     if (step.type === 'pick' && r.href && t.tabId === wasTab) {  // a page that swallowed the click is opened by its address
       for (let i = 0; i < 25 && (await chrome.tabs.get(t.tabId)).url === wasUrl; i++) await sleep(100);
-      if ((await chrome.tabs.get(t.tabId)).url === wasUrl) await chrome.tabs.update(t.tabId, {url: r.href}); }
+      const got = (await chrome.tabs.get(t.tabId)).url, vid = u => (/[?&]v=([\w-]+)/.exec(u) || [])[1];
+      if (got === wasUrl || (vid(r.href) && vid(got) !== vid(r.href))) { if (got !== wasUrl) E.log(t, {t: 'note', text: 'Something else opened, so the chosen one is opened by its address.'}); await chrome.tabs.update(t.tabId, {url: r.href}); await moved(t.tabId, got); } }
+    if (step.type === 'pick' && step.what === 'result') for (let i = 0; i < 40; i++) {  // search engines send you on through a page of their own
+      const at = await chrome.tabs.get(t.tabId); if (at.status === 'complete' && hostOf(at.url) !== hostOf(wasUrl) && hostOf(at.url)) break; if (hostOf(r.href) === hostOf(wasUrl) && !/bing|google|duckduckgo/.test(hostOf(wasUrl))) break; await sleep(100); }
     if (step.enter && r.entry.search) for (let i = 0; i < 25 && (await chrome.tabs.get(t.tabId)).url === wasUrl; i++) await sleep(60);
-    if (o.mustGo && r.real && (await chrome.tabs.get(t.tabId)).url === wasUrl) {  // the site did not react to Enter: once more, then its search button
+    if (o.mustGo && (await chrome.tabs.get(t.tabId)).url === wasUrl) {  // the site did not react to Enter: once more, then its search button
       const still = async n => { for (let i = 0; i < n; i++) { await sleep(100); if ((await chrome.tabs.get(t.tabId)).url !== wasUrl) return false; } return true; };
-      await realKey(t.tabId, 'Enter');
+      if (r.real) await realKey(t.tabId, 'Enter');
       if (await still(15)) { const b = await pageStep(t, {type: 'click', a: 'click', target: {text: 'search', role: 'button', ord: 0, near: ''}, text: 'Press the search button'}, {noAsk: true, timeout: 1.5}); if (b.stop) return b;
         if (await still(15)) return {ok: false, why: 'The site did not react to the search'}; } }
     if (['click', 'open', 'close'].includes(r.entry.what) || step.enter) await calm(t, t.tabId === wasTab ? wasUrl : undefined);
@@ -405,6 +408,7 @@ async function look(t, g, mem) {
   const tab = await settle(t.tabId), host = hostOf(tab.url), bareHost = String(g.host || '').replace(/^www\./, ''), url = decodeURIComponent(tab.url || '').toLowerCase().replace(/\+/g, ' ');
   const seen = {here: !!bareHost && ('.' + host).endsWith('.' + bareHost), webresults: /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com)$/.test(host) && /[?&](q|p)=/.test(tab.url),
     human_wall: /google\.[a-z.]+\/sorry\//.test(tab.url), cookie_wall: /^consent\./.test(host)};
+  seen.article = /(^|\.)wikipedia\.org$/.test(host) && !!mem.did.other_source;
   if (!readable(tab.url)) return seen;
   await calm(t);
   if (/(^|\.)youtube\.com$/.test(host)) {
@@ -414,9 +418,16 @@ async function look(t, g, mem) {
   }
   const rs = await callPage(t, {type: 'observe', what: ['latest', 'play', 'channel'].includes(g.goal) ? 'video' : ''}, {}).catch(() => []), top = rs.find(r => r.frameId === 0 && r.ok);
   if (rs.some(r => r.verify)) seen.human_wall = true;
-  if (top) for (const k of ['sees_item', 'sees_channel', 'sees_box', 'cookie_wall', 'popup', 'menu', 'more_below']) seen[k] = seen[k] || top[k];
+  if (top) for (const k of ['sees_item', 'sees_channel', 'sees_box', 'cookie_wall', 'popup', 'menu', 'more_below', 'sees_result']) seen[k] = seen[k] || top[k];
   if (t.wallsDone) seen.cookie_wall = seen.cookie_wall && /^consent\./.test(host);
   return seen;
+}
+// A source that refuses is left, never argued with: Wikipedia for a question, another search engine for the rest.
+async function elsewhere(t, g) {
+  const was = (await chrome.tabs.get(t.tabId)).url, about = g.goal === 'answer' ? g.q.replace(/^(?:what|who|where|when|which|how|hva|hvem|hvor|n\u00e5r)(?:'s| is| are| was| were| er| var)?\s+/i, '').replace(/^(?:the|a|an)\s+/i, '') : g.q;
+  await chrome.tabs.update(t.tabId, {url: g.goal === 'answer' ? 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(about) : 'https://www.bing.com/search?q=' + encodeURIComponent(about)});
+  await moved(t.tabId, was); await calm(t); act(t, {what: 'open', kind: 'browser', label: g.goal === 'answer' ? 'wikipedia.org' : 'bing.com', rule: ''});
+  if (g.goal === 'answer' && /[?&]search=/.test((await chrome.tabs.get(t.tabId)).url)) await pageStep(t, {type: 'pick', what: 'result', ord: 1, about, text: 'Open the best article'}, {timeout: 4});
 }
 async function pursue(t, s, g) {
   const mem = {did: {}, fail: {}}, box = {type: 'type', a: 'type', value: g.q, vk: 'search', target: null, enter: true, text: s.text}; let last = '';
@@ -426,7 +437,7 @@ async function pursue(t, s, g) {
     if (t.stopAsked) throw STOP;
     if (t.paused) await gate(t);
     const now = await look(t, g, mem), facts = gbxPlanFacts(g, now, mem), next = gbxPlanNext(facts, mem, gbxPlanReached(g, now, mem)), a = next.action, text = gbxPlanSay(g, a);
-    if (a === 'done') { s.subs = s.subs.filter(x => x.state !== 'todo'); return {ok: true}; }
+    if ((a === 'done' || gbxPlanReached(g, now, mem)) && !now.cookie_wall) { s.subs = s.subs.filter(x => x.state !== 'todo'); return {ok: true}; }
     if (a === 'give_up') return {ok: false, why: 'I tried ' + (Object.keys({...mem.did, ...mem.fail}).length) + ' ways and could not finish: ' + (last || 'nothing here fits')};
     if (a === 'wait') { mem.did.wait = (mem.did.wait || 0) + 1; await sleep(700); continue; }
     const x = mark(s, a, text, next.rule, 'doing');
@@ -435,11 +446,13 @@ async function pursue(t, s, g) {
     if (a === 'open_site') { const was = (await chrome.tabs.get(t.tabId)).url; await chrome.tabs.update(t.tabId, {url: 'https://' + g.host + '/'}); await moved(t.tabId, was); act(t, {what: 'open', kind: 'browser', label: g.host, rule: ''}); r = {ok: true}; }
     else if (a === 'search_site') { r = await pageStep(t, box, {mustGo: true});
       if (!r.ok && !r.stop) { const icon = await pageStep(t, {type: 'click', a: 'click', target: {text: 'search', role: '', ord: 0, near: ''}, text}, {noAsk: true, timeout: 2}); r = icon.stop ? icon : icon.ok ? await pageStep(t, box, {timeout: 3, mustGo: true}) : r; } }
-    else if (a === 'search_web') r = await exec(t, {type: 'search', web: true, q: g.goal === 'answer' ? g.q : g.q + (g.host ? ' ' + g.host.replace(/^www\./, '') : ''), src: s.src || '', text});
+    else if (a === 'search_web') r = await exec(t, {type: 'search', web: true, q: g.goal === 'answer' ? g.q : g.q + (g.host ? ' ' + g.host.replace(/^www\./, '') : ''), src: s.src || '', inGoal: true, text});
     else if (a === 'open_channel') r = await pageStep(t, {type: 'pick', what: 'channel', ord: 1, name: g.q, text});
     else if (a === 'open_videos') r = await exec(t, {type: 'channelvideos', text});
     else if (a === 'open_item') r = await pageStep(t, {type: 'pick', what: 'video', ord: 1, text});
-    else if (a === 'read_out') r = await pageStep(t, {type: 'results', text});
+    else if (a === 'open_result') r = await pageStep(t, {type: 'pick', what: 'result', ord: 1, about: g.q, text});
+    else if (a === 'other_source') { await elsewhere(t, g); r = {ok: true}; }
+    else if (a === 'read_out') r = await pageStep(t, {type: 'results', about: g.goal === 'answer' ? g.q : '', text});
     else if (a === 'cookies') { const ok = await cookieWall(t); r = {ok, stop: !ok}; if (ok) t.wallsDone = true; }
     else if (a === 'ask_person') { await needYou(t, 'this page wants to know that you are human, or needs an answer only you can give. Do it on the page, then press Continue'); r = {ok: true}; }
     else r = {ok: false, why: 'The planner chose \u201c' + a + '\u201d, which does not fit here'};
@@ -509,17 +522,10 @@ async function exec(t, s) {
       return browser(s.type === 'newwindow' ? 'new window' : 'new tab', s.url || 'empty'); }
     case 'search': {
       if (!(await ask())) return {ok: false, stop: true};
-      // on a site this task has gone to, "search for" means that site's own search box, unless the web is named
-      if (!s.web && (t.went || s.here) && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) {
-        await calm(t);
-        const find = {type: 'type', a: 'type', value: s.q, vk: 'search', target: null, enter: true, text: s.text};
-        const rs = await callPage(t, find, {dry: true, quiet: true}).catch(() => []);
-        if (rs.some(r => r.ok && r.entry.search)) return pageStep(t, find, {mustGo: true});
-        if (s.here) { const icon = await pageStep(t, {type: 'click', a: 'click', target: {text: 'search', role: '', ord: 0, near: ''}, text: 'Open the search'}, {noAsk: true, timeout: 2});  // a search box behind an icon
-          if (icon.stop) return icon;
-          if (icon.ok) { const r = await pageStep(t, find, {timeout: 3, mustGo: true}); if (r.ok || r.stop) return r; } } }
+      if (s.here) return pursue(t, s, gbxGoalOf(s));  // on a site this task has gone to, "search for" means that site's own search
       try { await chrome.search.query({text: s.q, tabId: t.tabId}); } catch (e) { await chrome.tabs.update(t.tabId, {url: 'https://duckduckgo.com/?q=' + encodeURIComponent(s.q)}); }
-      await settle(t.tabId, 300); await calm(t); t.went = false;
+      await settle(t.tabId, 300); await calm(t); t.went = false; t.asked = s.q;
+      if (s.src !== undefined && !s.inGoal && /google\.[a-z.]+\/sorry\//.test((await chrome.tabs.get(t.tabId)).url)) { E.log(t, {t: 'note', text: 'Google wants a human check, so another search engine is used.'}); await elsewhere(t, {goal: 'lookup', q: s.q}); return {ok: true}; }
       return browser('search', s.q); }
     case 'channelvideos': {
       let base = null;
@@ -610,7 +616,8 @@ async function exec(t, s) {
       if (!w) return r;
       E.log(t, {t: 'note', text: r.why + '. It is a site the agent knows, so it is opened instead.'});
       return exec(t, {type: 'open', url: 'https://' + w.host + '/', text: 'Open ' + w.host}); }
-    case 'pick': case 'media': case 'cookies': case 'closepopup': case 'results': case 'summary': return pageStep(t, s);
+    case 'pick': if (s.what === 'result' && s.ord === 1 && t.asked) s.about = t.asked;  // falls through
+    case 'media': case 'cookies': case 'closepopup': case 'results': case 'summary': return pageStep(t, s);
     default: return pageSteps.includes(s.type) ? (s.target && s.target.text && s.type !== 'scroll' ? reach(t, s) : pageStep(t, s)) : {ok: false, why: 'The agent does not know how to do \u201c' + s.type + '\u201d'};
   }
 }

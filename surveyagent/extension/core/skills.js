@@ -9,7 +9,10 @@
   const link = a => ({el: a, href: a.href, label: clean(a.getAttribute('title') || a.innerText || a.getAttribute('aria-label')).slice(0, 120)});
   function items(what) {
     if (what === 'video') {
-      const all = [...document.querySelectorAll('a[href*="/watch?v="],a[href*="youtu.be/"],a[href*="/video/"],a[href*="/videos/"]')]
+      // YouTube keeps the page it came from for a while: on a channel's videos page only that page's own grid counts
+      const root = /(^|\.)youtube\.com$/.test(location.hostname) && /\/videos\/?$/.test(location.pathname) ? [...document.querySelectorAll('[role=main] ytd-rich-grid-renderer,ytd-browse ytd-rich-grid-renderer')].find(shown) : document;
+      if (!root) return [];
+      const all = [...root.querySelectorAll('a[href*="/watch?v="],a[href*="youtu.be/"],a[href*="/video/"],a[href*="/videos/"]')]
         .filter(a => shown(a) && !a.closest(AD) && !a.closest('nav,footer,[role=navigation],ytd-mini-guide-renderer,ytd-guide-renderer'));
       const id = x => (/[?&]v=([\w-]+)/.exec(x.href) || [0, x.href.split(/[?#]/)[0]])[1], here = (/[?&]v=([\w-]+)/.exec(location.href) || [])[1];
       const by = new Map();  // a picture and a title link to the same video: keep the one that carries the title
@@ -23,7 +26,7 @@
       const any = [...document.querySelectorAll('a[href^="/@"],a[href^="/channel/"]')].filter(a => shown(a) && !a.closest(AD) && !a.closest('ytd-guide-renderer,ytd-mini-guide-renderer,#guide')).map(link);
       return uniq(pri.concat(any), x => x.href.split(/[?#]/)[0]);
     }
-    const heads = [...document.querySelectorAll('h1 a[href],h2 a[href],h3 a[href],h4 a[href],a[href] h2,a[href] h3,a[href] h4,a[data-testid="result-title-a"],article a[href],[role=listitem] a[href]')]
+    const heads = [...document.querySelectorAll('h1 a[href],h2 a[href],h3 a[href],h4 a[href],a[href] h2,a[href] h3,a[href] h4,a[data-testid="result-title-a"],article a[href],[role=listitem] a[href],.mw-search-result-heading a[href],li.b_algo h2 a[href]')]
       .map(e => e.closest('a[href]')).filter(a => a && shown(a) && !a.closest(AD) && !a.closest(OUT) && /^https?:|^file:/.test(a.href) && a.href.split('#')[0] !== location.href.split('#')[0] && clean(a.innerText).length > 2);
     return uniq(heads.map(link), x => x.href.split('#')[0]);
   }
@@ -49,7 +52,7 @@
     observe(s) {
       const walls = [...document.querySelectorAll(DIALOG + ',iframe')].filter(covers), text = b => b.tagName === 'IFRAME' ? b.src + ' ' + b.title + ' ' + b.id : (b.innerText || '').slice(0, 1500), root = document.scrollingElement || document.documentElement;
       const cookie = walls.some(b => CONSENT.test(text(b)));
-      return {ok: true, sees_item: s.what === 'video' ? items('video').length > 0 : false, sees_channel: s.what === 'video' ? items('channel').length > 0 : false,
+      return {ok: true, sees_result: items('result').length > 0, sees_item: s.what === 'video' ? items('video').length > 0 : false, sees_channel: s.what === 'video' ? items('channel').length > 0 : false,
         sees_box: [...document.querySelectorAll('input,textarea,[role=combobox],[role=searchbox]')].some(e => shown(e) && (e.type === 'search' || /search|s\u00f8k|query|\bq\b/i.test([e.name, e.id, e.placeholder, e.getAttribute('aria-label'), e.title].join(' ')))),
         cookie_wall: cookie, popup: !cookie && walls.some(b => b.tagName !== 'IFRAME'), menu: !!menuButton(), more_below: root.scrollTop + innerHeight < root.scrollHeight - 60};
     },
@@ -58,6 +61,11 @@
       let list = items(s.what);
       if (s.what === 'channel' && s.name) { const w = gbxWords(s.name).join('');
         const hit = list.find(x => decodeURIComponent(x.href).toLowerCase().includes('/@' + w)) || list.find(x => gbxWords(x.label.split(/[@\u2022]/)[0]).join('') === w); if (hit) list = [hit, ...list]; }
+      if (s.what === 'result' && s.about) {  // the first result that has to do with the question; search engines mix in others
+        const w = gbxWords(s.about).filter(y => y.length > 3 && !/^(?:what|when|where|which|with|from|that|does)$/.test(y)), near = x => { let b = x.el; for (let k = 0; k < 5 && b.parentElement && clean(b.innerText).length < 160; k++) b = b.parentElement; return gbxWords(clean(b.innerText).slice(0, 600) + ' ' + x.href); };
+        const fit = w.length ? list.find(x => { const n = near(x); return w.filter(y => n.some(z => z.startsWith(y.slice(0, 6)))).length >= Math.ceil(w.length / 2); }) : null;
+        if (w.length && list.length && !fit) return {ok: false, retry: true, why: 'None of the results has to do with \u201c' + s.about + '\u201d'};
+        if (fit) list = [fit, ...list.filter(x => x !== fit)]; }
       const x = s.ord < 0 ? list[list.length - 1] : list[(s.ord || 1) - 1];
       if (!x) return {ok: false, retry: true, why: list.length ? 'This page shows only ' + list.length + ' ' + s.what + (list.length > 1 ? 's' : '') : 'There is no ' + s.what + ' to open on this page'};
       return press(x.el, entry('open', s.what, x.label || s.what), o, {href: x.href});
@@ -85,7 +93,8 @@
         if (x) return press(x, entry('close', 'pop-up', name(x) || 'Close'), o); }
       return {ok: false, retry: true, why: 'There is no pop-up on this page'};
     },
-    results() {
+    results(s) {
+      if (/(^|\.)wikipedia\.org$/.test(location.hostname) && document.querySelector('#mw-content-text p')) return DO.summary(s);
       const heads = items('result').slice(0, 5), box = document.querySelector('#rso,#search,#links,#b_results,main') || document.body, lead = clean(box.innerText).slice(0, 420);
       if (!heads.length && lead.length < 80) return {ok: false, retry: true, why: 'No results have appeared'};
       const lines = heads.map((x, i) => { const h = x.el.querySelector('h2,h3,h4'), title = clean(h ? h.innerText : x.label);
@@ -93,14 +102,15 @@
         const t = clean(b.innerText).split(title).pop().trim().slice(0, 220); return (i + 1) + '. ' + title + (t.length > 30 ? '\n   ' + t : ''); });
       return {ok: true, entry: entry('read', 'results', document.title), out: lines.length ? lines.join('\n') : lead};
     },
-    summary() {  // the sentences that carry the page's most used words, in the order they stand
+    summary(s) {  // the sentences that carry the page's most used words, in the order they stand
       const root = document.querySelector('article,main,[role=main]') || document.body;
       const ps = [...root.querySelectorAll('p')].filter(shown).map(p => clean(p.innerText).replace(/\[\d+\]/g, '')).filter(t => t.length > 60);
-      const sents = ps.slice(0, 80).flatMap(t => t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t]).map(clean).filter(t => t.length > 40 && t.length < 400);
+      const sents = ps.slice(0, 80).flatMap(t => t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t]).map(clean).filter(t => t.length > 40 && t.length < 700);
+      const asked = gbxWords(s.about || '').filter(w => w.length > 2 && !/^(?:the|and|how|who|what|when|where|why|which|does|did|was|were|are)$/.test(w)).map(w => w.slice(0, 5)), year = /^(?:when|n\u00e5r)\b/i.test(s.about || '');
       if (!sents.length) return {ok: false, why: 'This page has too little running text to sum up'};
       const n = new Map(), long = t => gbxWords(t).filter(w => w.length > 4);
       sents.forEach(t => new Set(long(t)).forEach(w => n.set(w, (n.get(w) || 0) + 1)));
-      const top = sents.map((t, i) => { const w = long(t); return [w.reduce((a, x) => a + n.get(x), 0) / (w.length + 4) + (i < 2 ? 4 : 0), i, t]; }).sort((a, b) => b[0] - a[0]).slice(0, 5).sort((a, b) => a[1] - b[1]);
+      const top = sents.map((t, i) => { const w = long(t); return [w.reduce((a, x) => a + n.get(x), 0) / (w.length + 4) + (i < 2 ? 4 : 0) + 3 * asked.filter(a => gbxWords(t).some(x => x.startsWith(a))).length + (year && /\b1?\d{3}\b/.test(t) ? 3 : 0), i, t]; }).sort((a, b) => b[0] - a[0]).slice(0, 5).sort((a, b) => a[1] - b[1]);
       return {ok: true, entry: entry('read', 'page', document.title), out: document.title + '\n' + top.map(x => '\u2022 ' + x[2]).join('\n')};
     },
   };

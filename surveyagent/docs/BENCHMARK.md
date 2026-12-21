@@ -24,29 +24,46 @@ fast pace, and checked against what the site recorded. A task counts only if the
 | Standing rules | 2 | 2 | 2 |
 | **All** | **45** | **45 (100.0%)** | **45 (100.0%)** |
 
-Median time per task: 669 ms (Tsetlin), 848 ms (neural), page loads included. The neural agent's time
+Median time per task: 625 ms (Tsetlin), 783 ms (neural), page loads included. The neural agent's time
 includes loading its weights (about 0.7 MB) into each page; per decision the network is the faster of the two (table below).
 
 ## Reaching goals: the planner
 
 The planner (`extension/core/planner.js`) turns a goal into actions. After every action the situation is written as
-yes/no facts and the model picks one of 17 next actions. Both models learned from the same situations, labelled by a
+yes/no facts and the model picks one of 19 next actions. Both models learned from the same situations, labelled by a
 hand-written teacher, in a small made-up web (`train/plan_world.cjs`) where pages load slowly, fail, lack the thing looked
-for, or show a cookie or robot question. 13879 situations were kept out of training.
+for, or show a cookie or robot question. 15769 situations were kept out of training.
 
 | | Tsetlin Machine | Neural network | The teacher |
 |---|---|---|---|
-| Right next action in unseen situations | 99.84% | 99.88% | 100% |
-| Goals reached, nothing goes wrong (2000 goals) | 95.5% | 95.5% | 95.5% |
-| Goals reached, some trouble (2000 goals) | 79.4% | 79.4% | 79.4% |
-| Goals reached, a lot of trouble (2000 goals) | 66.3% | 66.3% | 66.3% |
+| Right next action in unseen situations | 99.78% | 99.91% | 100% |
+| Goals reached, nothing goes wrong (2000 goals) | 96.5% | 96.4% | 96.4% |
+| Goals reached, some trouble (2000 goals) | 80.9% | 80.7% | 80.7% |
+| Goals reached, a lot of trouble (2000 goals) | 68.2% | 68.2% | 68.2% |
 | Ran in circles, a lot of trouble | 0.0% | 0.0% | 0.0% |
-| Size | 2353 clauses | 2737 weights | |
+| Size | 2626 clauses | 3091 weights | |
 | Can show why it chose an action | yes: the clause that fired | no | |
 
 This is the kind of decision a Tsetlin Machine is well suited to: few facts, clear conditions, and a rule to read for every
 choice. The network is as accurate, so the gain is that the choices can be read, not that they are better. Not every goal can be reached: some of the
 made-up sites have no such channel or never load, and there stopping is right. The teacher sets the ceiling for both.
+
+## Recognising the goal
+
+A request that no fixed pattern and no instruction fits goes to the goal model: newest video, play, find out, get something,
+or no goal. Trained on phrase templates; measured on 30 sentences written by hand (`train/gen_goals.cjs`). Both models
+see the same features. The agent acts only when the model is sure enough, and otherwise says it did not understand.
+
+| | Tsetlin Machine | Neural network |
+|---|---|---|
+| Right goal | 90.0% | 83.3% |
+| Sure enough to act, of 24 requests with a goal | 21, 20 of them right | 18, 18 of them right |
+
+What made the difference was the kind of input. On raw words and word pairs alone, an earlier set of 40 sentences gave 60% for the
+Tsetlin Machine and 82.5% for the network. With facts added (“asks for something new”, “names music”, “wants to know”) the Tsetlin
+Machine reached 95% on those same 40, which had by then guided the choice of facts and settings, and the figures above on the new ones.
+With 30 sentences, one sentence is 3 points, and four Tsetlin settings were tried against one for the network: read this as
+“at least level”, not as a proven lead.
 
 ## 2. Held-out accuracy of the models
 
@@ -62,8 +79,8 @@ and words kept out of training, and pages built from a different vocabulary with
 | Size, intent | 4507 clauses, 5183 literals | 109102 weights |
 | Size, grounding | 375 clauses, 2197 literals | 2658 weights |
 | Training time, intent / grounding | 46.6 s / 13.8 s | 8.3 s / 1.5 s |
-| One intent decision in the browser | 0.202 ms | 0.017 ms |
-| Ranking a page of 40 controls | 0.682 ms | 0.052 ms |
+| One intent decision in the browser | 0.197 ms | 0.016 ms |
+| Ranking a page of 40 controls | 0.633 ms | 0.052 ms |
 | Can show why it decided | yes: the clause that fired | no |
 
 ## 3. What was tried to close the gap in understanding

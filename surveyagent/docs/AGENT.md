@@ -6,14 +6,14 @@ happened, and goes on until the goal is reached or no way is left.
 ## What decides
 
 * **The planner, a Tsetlin Machine.** Before each action the situation is a handful of yes/no facts: on the right site,
-  results showing, a cookie question in the way, that action failed before. The planner picks the next of 17 actions
+  results showing, a cookie question in the way, that action failed before. The planner picks the next of 19 actions
   from them. So there is no fixed script: already on the channel, it skips the search; a button out of sight, it
   closes the pop-up, opens the menu, looks further down, loads the page again. "Done" only counts when a separate check
   agrees that the goal is reached. **Settings > Advanced > Show the rule behind each choice** shows the clause that decided.
 * **The intent and grounding models, two more Tsetlin Machines**, read plain instructions and find the control they mean.
-* **Fixed patterns** (`core/goals.js`, English and Norwegian) recognise which goal a sentence names and what it is about.
-  This part is not learned, and it is the limit of what the agent understands: a goal of a kind it does not know is
-  marked "not understood", with the offer to search the web for it.
+* **Goals** are recognised by fixed patterns first (`core/goals.js`, English and Norwegian). What they do not know goes to the
+  goal model (`core/goalmodel.js`), a fourth Tsetlin Machine: "i am in the mood for some jazz", "i forgot when world war two
+  ended". When it is not sure, the sentence is marked "not understood", with the offer to search the web for it.
 
 | Kind of goal | Say |
 |---|---|
@@ -22,6 +22,7 @@ happened, and goes on until the goal is reached or no way is left.
 | A channel | `Open the NASA channel` |
 | Search a site | `Go to finn.no and search for sofa` |
 | Find something out | `What is the capital of Norway?` |
+| Get something | `Book me a flight to London`: finds a place for it and opens it. Choosing and paying stay with you |
 | One of several | `Open the second result` |
 | Around the page | `Summarize this page`, `Pause the video`, `Close the popup`, `Reject cookies`, `Next page` |
 
@@ -31,8 +32,9 @@ checked to have landed on its target.
 ## How much it does on its own
 
 **Settings > When should I ask you first?** With *Never* it does everything without asking. *Only for important things*
-(the default) asks before it sends, buys, deletes, logs in, downloads or closes tabs. In every mode a robot check is handed
-to you, a password is used only on its own site, and it stops when it needs something only you know.
+(the default) asks before it sends, buys, deletes, logs in, downloads or closes tabs. A search engine that asks for
+proof of a human is left for another source (Wikipedia for a question, Bing for the rest); the check itself is never
+attempted. On a site you named yourself it is handed to you. In every mode a password is used only on its own site, and it stops when it needs something only you know.
 
 ## Using it, in detail
 
@@ -160,7 +162,8 @@ open-source projects that preceded this version.
 
 ## Limits
 
-* It reaches the kinds of goal in the table above. A goal of another kind, such as "book me a flight", it cannot plan.
+* It reaches the kinds of goal in the table above. For "book me a flight" it opens a place to book; it does not compare,
+  choose or fill in the booking.
 * The intent model is weaker than the neural baseline on phrasings unlike its training templates. When a
   sentence is not understood, the plan says so before anything runs; rephrase with a plain verb.
 * Real input needs the tab in front. In a background tab (**New tab** tasks) controls are used by script, which some
@@ -170,6 +173,6 @@ open-source projects that preceded this version.
 * File uploads, drag and drop, drawing, and anything inside a cross-origin frame the extension cannot enter are
   not supported.
 * Tasks stop when the panel and the dashboard are both closed.
-* The benchmark is local. `tests/run_live.py` tries 16 everyday requests on real sites; on 21 December 2026 it finished 12,
-  handed a robot check to the person in 3 (Google and DuckDuckGo stop automated test browsers), and in 1 opened the right
-  video after the test's time limit. Reading Google's results was tested only on a copy of such a page.
+* The benchmark is local. `tests/run_live.py` tries 19 everyday requests on real sites; on 21 December 2026 it finished 17.
+  In the other two DuckDuckGo asked for a human check and Bing returned nothing that fitted. Results differ from run to run:
+  the run before, with two faults since fixed, finished 15. Reading Google's results was tested only on a copy of such a page.

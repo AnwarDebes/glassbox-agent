@@ -299,7 +299,7 @@
   };
   globalThis.gbxParseTask = text => {
     let host = '';  // the site this task has gone to: "search for" then means that site's own search
-    return gbxSplit(text).flatMap(src => (globalThis.gbxGoal && gbxGoal(src)) || [gbxParseStep(src)]).map((s, i) => {
+    return gbxSplit(text).flatMap(src => (globalThis.gbxGoal && gbxGoal(src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [gbxGuessGoal(src) || x] : [x])(gbxParseStep(src))).map((s, i) => {
       if (s.type === 'search' && host && !s.web && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) { s.here = host; s.text = 'Search for ' + q(s.q) + ' on ' + host; }
       if (s.type === 'open' && s.url) { try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) {} } else if (s.type === 'sitesearch' || (s.type === 'goal' && s.host)) host = (s.site || s.host).replace(/^www\./, '');
       else if (['search', 'switchtab', 'newtab', 'back'].includes(s.type) && !s.here) host = '';

@@ -248,6 +248,7 @@ async def main():
         page, panel = await open_pair(base + "/index.html")
         await start(panel, "Click Load everything", perm="bypass", interactive=True, timeout=1)
         t = await until(panel, lambda t: t["status"] == "needs-you" or ended(t))
+        await asyncio.sleep(0.4)  # the panel draws the question a moment later
         opts = await panel.eval_on_selector_all("#tasks [data-act=choose]", "els => els.map(e => e.textContent)")
         await panel.dispatch_event("#tasks [data-act=choose] >> nth=0", "click")
         t2 = await until(panel, ended)

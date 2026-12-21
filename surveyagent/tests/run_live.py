@@ -3,20 +3,30 @@
 Public pages only, nothing is submitted, no accounts. Sites change and may show a cookie or robot question, so a
 failure here is something to look at, not always a fault of the agent; those runs end as "needs you" and are shown so.
 """
-import argparse, asyncio, re, sys, tempfile, time
+import argparse, asyncio, re, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 EXT = str(Path(__file__).resolve().parent.parent / "extension")
 # (what the person writes, start page, check on (address, what was read, page title))
+def newest():
+    """The newest full-length MrBeast video by YouTube's own feed, to check the agent against."""
+    feed = urllib.request.urlopen("https://www.youtube.com/feeds/videos.xml?channel_id=UCX6OQ3DkcsbYNE6H8uQQuVA", timeout=15).read().decode("utf-8")
+    return re.search(r'href="https://www\.youtube\.com/watch\?v=([\w-]+)"', feed)[1]
+
+
+NEWEST = newest()
 T = [
-    ("find the latest video from mrbeast", "https://example.com", lambda u, o, t: "youtube.com/watch" in u),
-    ("navigate to youtube and find the latest youtube video to mester beast", "https://example.com", lambda u, o, t: "youtube.com/watch" in u),
+    ("find the latest video from mrbeast", "https://example.com", lambda u, o, t: "v=" + NEWEST in u),
+    ("navigate to youtube and find the latest youtube video to mester beast", "https://example.com", lambda u, o, t: "v=" + NEWEST in u),
     ("play despacito on youtube, then pause the video", "https://example.com", lambda u, o, t: "v=kJQP7kiw5Fk" in u),
     ("search youtube for lofi music and click the second video", "https://example.com", lambda u, o, t: "youtube.com/watch" in u),
     ("open the nasa channel\nclick Videos", "https://example.com", lambda u, o, t: re.search(r"youtube\.com/@?nasa[^/]*/videos", u, re.I)),
     ("go to wikipedia and search for norway\nsummarize this page", "https://example.com", lambda u, o, t: "wikipedia.org/wiki/Norway" in u and "Norway" in o and len(o) > 200),
     ("open wikipedia page about trondheim. read the page title", "https://example.com", lambda u, o, t: o.strip().startswith("Trondheim")),
     ("what is the capital of norway", "https://example.com", lambda u, o, t: "oslo" in o.lower()),
+    ("book me a flight to london", "https://example.com", lambda u, o, t: not re.search(r"google\.[a-z.]+/(search|sorry)|bing\.com/search|example\.com|consent\.", u)),
+    ("i am in the mood for some jazz", "https://example.com", lambda u, o, t: "youtube.com/watch" in u),
+    ("i forgot when world war two ended", "https://example.com", lambda u, o, t: "1945" in o),
     ("search for tsetlin machine and open the first result", "https://example.com", lambda u, o, t: not re.search(r"google\.|duckduckgo|bing\.", u) and "example.com" not in u),
     ("go to github and search for tsetlin machine", "https://example.com", lambda u, o, t: "github.com/search" in u and "tsetlin" in u.lower()),
     ("go to finn.no and search for sofa", "https://example.com", lambda u, o, t: "finn.no" in u and "sofa" in u.lower()),

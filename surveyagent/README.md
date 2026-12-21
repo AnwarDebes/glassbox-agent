@@ -298,6 +298,13 @@ box, one card per task, and four tabs. The agent offers the closest names instea
 loading, answers cookie questions as you chose, and checks that each click landed. See `docs/AGENT.md`; the planner is measured
 in `docs/BENCHMARK.md`, and `tests/run_live.py` tries everyday requests on real sites.
 
+### Version 3.1.0 (21 December 2026): a Tsetlin Machine that recognises goals
+
+Requests that no pattern knows ("i am in the mood for some jazz", "book me a flight to london") go to a goal model
+(`extension/core/goalmodel.js`, trained by `train/gen_goals.cjs` and `train/train_plan.py`). It acts only when it is sure.
+A search engine that refuses is left for another source, and the page that opens is checked to be the one chosen. On 30
+hand-written sentences the Tsetlin Machine named the right goal in 90%, the small network in 83% (caveats in `docs/BENCHMARK.md`).
+
 ## Use
 
 ```
