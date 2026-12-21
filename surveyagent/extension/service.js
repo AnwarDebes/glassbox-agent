@@ -9,6 +9,10 @@ Object.assign(E, {plans: [], inbox: [], sites: {}, troubles: [], up: false});
 Object.assign(E.set, {notify: true, ...E.set});
 const liveTasks = () => E.tasks.filter(t => !t.ended && !t.old);
 const clockOf = ms => { const d = new Date(ms); return d.toDateString() === new Date().toDateString() ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : gbxWhenSay({kind: 'once', at: ms}).toLowerCase().replace(/^\w/, c => c.toUpperCase()); };
+// Other parts (papers, jobs) join in here: what they load, back up, restore, forget, tidy away and do on the clock.
+const HOOKS = {load: [], backup: [], restore: [], forget: [], tidy: [], tick: []};
+E.hook = (when, f) => { HOOKS[when].push(f); };
+E.forgetAll = async () => { const n = E.forget(null); for (const f of HOOKS.forget) await f(); return n; };
 const storeKeep = {plans: 'plans', inbox: 'inbox', sites: 'sites', troubles: 'troubles'};
 E.keep = part => { E.touch(part); return E.write({[storeKeep[part]]: E[part]}); };
 
@@ -57,7 +61,7 @@ if (chrome.notifications) {
 
 // ---------------------------------------------------------------- planned work
 E.addPlan = (text, when, o = {}) => {
-  const p = {id: newId('p'), name: o.name || text.split('\n')[0].slice(0, 60), text, when, next: gbxNext(when, Date.now()), last: 0, on: true, made: Date.now(), runs: 0, fails: 0, tries: 0, hash: '', history: [], mem: {}};
+  const p = {id: newId('p'), name: o.name || text.split('\n')[0].slice(0, 60), text, when, next: gbxNext(when, Date.now()), last: 0, on: true, made: Date.now(), runs: 0, fails: 0, tries: 0, hash: '', history: [], mem: {}, url: o.url || ''};
   E.plans.unshift(p); E.keep('plans'); alarms(); return p;
 };
 E.setPlan = (id, patch) => { const p = E.plans.find(x => x.id === id); if (!p) return; Object.assign(p, patch); if (patch.on || patch.when) { p.tries = 0; p.next = gbxNext(p.when, Date.now()); } E.keep('plans'); alarms(); };
@@ -67,7 +71,7 @@ E.runPlan = (p, late = 0) => {
   if (E.tasks.some(t => t.plan === p.id && !t.ended)) { p.next = gbxNext(p.when, now); E.keep('plans'); return null; }  // the last run is still at it
   p.last = now; p.runs++; p.next = gbxNext(p.when, now); if (!p.next) p.on = false;
   E.keep('plans'); alarms();
-  const t = E.create(p.text, {auto: true, plan: p.id, where: 'new', name: p.name, cookies: E.set.cookies === 'ask' ? 'reject' : E.set.cookies, timeout: Math.max(8, E.set.timeout)});
+  const t = E.create(p.text, {auto: true, plan: p.id, where: 'new', name: p.name, at: p.url, cookies: E.set.cookies === 'ask' ? 'reject' : E.set.cookies, timeout: Math.max(8, E.set.timeout)});
   if (late > 10 * MIN) E.log(t, {t: 'note', text: 'Planned for ' + clockOf(now - late) + '. It starts now, because the browser was closed then.'});
   E.start(t).catch(e => E.trouble('plan ' + p.name, e));
   return t;
@@ -108,7 +112,7 @@ async function tick() {
     const due = E.plans.filter(p => p.on && p.next && p.next <= now).sort((a, b) => a.next - b.next);
     if (due.length && navigator.onLine !== false) for (const p of due) { if (E.tasks.filter(t => t.auto && !t.ended).length >= AT_ONCE) break; E.runPlan(p, now - p.next); }
     for (const t of liveTasks()) if (t.status === 'running' && t.begun && now - Math.max(t.beat || 0, t.begun) > 5 * MIN) revive(t);
-    if (E.onTick) E.onTick(now);
+    for (const f of HOOKS.tick) await f(now);
     if (now - (E._tidied || 0) > 6 * HOUR) { E._tidied = now; tidy(now); }
   } catch (e) { E.trouble('clock', e); }
   ticking = false;
@@ -146,7 +150,8 @@ async function tidy(now) {
   for (const h in E.sites) if (now - E.sites[h].at > 30 * 24 * HOUR) delete E.sites[h]; E.keep('sites');
   E.inbox = E.inbox.filter(x => !x.seen || now - x.at < 60 * 24 * HOUR); E.keep('inbox');
   const all = await chrome.storage.local.get(null), alive = new Set(E.tasks.filter(t => !t.ended || t.resumable).map(t => 'run:' + t.id));  // saved runs nobody owns any more
-  const stale = Object.keys(all).filter(k => k.startsWith('run:') && !alive.has(k)); if (stale.length) await chrome.storage.local.remove(stale);
+  const files = new Set(E.tasks.flatMap(t => t.outputs).map(o => o.file && o.file.id).filter(Boolean)); for (const f of HOOKS.tidy) (await f(now) || []).forEach(id => files.add(id));  // the papers that still belong to something
+  const stale = Object.keys(all).filter(k => (k.startsWith('run:') && !alive.has(k)) || (k.startsWith('file:') && !files.has(k.slice(5)) && now - (all[k].at || 0) > 24 * HOUR)); if (stale.length) await chrome.storage.local.remove(stale);
 }
 
 // ---------------------------------------------------------------- the panel
@@ -154,7 +159,7 @@ const ports = new Set();
 const viewStep = ({st, ...s}) => s.secret ? {...s, value: ''} : s;
 E.view = t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, old: !!t.old, auto: !!t.auto, plan: t.plan, count: t.count, mode: t.mode, perm: t.perm, resumable: !!t.resumable, tabId: t.tabId, need: t.need,
   ask: t.ask ? {cat: t.ask.cat, text: t.ask.text, label: t.ask.label, detail: t.ask.detail} : null, choice: t.choice ? {title: t.choice.title, options: t.choice.options} : null, rowsN: (t.rows || []).length,
-  steps: t.steps.map(viewStep), outputs: t.outputs.map((o, i) => o.img ? {title: o.title, img: i + 1} : {title: o.title, text: String(o.text).slice(0, 8000), file: o.file}), log: t.log.slice(-150)});
+  steps: t.steps.map(viewStep), outputs: t.outputs.map((o, i) => o.img ? {title: o.title, img: i + 1} : {title: o.title, text: String(o.text).slice(0, 8000), file: o.file, note: o.note}), log: t.log.slice(-150)});
 const PARTS = {set: () => E.set, rules: () => E.rules, autos: () => E.autos, plans: () => E.plans.map(({mem, history, ...p}) => ({...p, history: history.slice(0, 5)})), inbox: () => E.inbox, troubles: () => E.troubles,
   facts: () => E.facts.map(f => f.secret ? {...f, value: ''} : f)};
 const BIG = {};  // parts that are only sent when their number in E.rev has moved, because comparing them would cost more than sending
@@ -184,26 +189,28 @@ chrome.runtime.onConnect.addListener(port => {
 const onTask = f => (id, ...a) => { const t = E.task(id); return t ? f(t, ...a) : null; };
 const API = globalThis.API = {
   // what is written in the box: a time in it makes it planned work
-  run(text, o = {}) { const w = o.now ? null : gbxWhen(text); if (w) return {plan: E.addPlan(w.rest, w.when).id}; const t = E.create(text, {interactive: true, ...o}); E.start(t); return {task: t.id}; },
+  async run(text, o = {}) { const w = o.now ? null : gbxWhen(text), rest = w ? w.rest : text, eye = !o.now && gbxParseTask(rest).filter(s => s.type === 'watch' && !s.url), tab = !o.now && (eye.length || (w && /\b(?:this|here|current|denne|dette|her)\b/i.test(rest))) ? await activeTab() : null, url = tab && readable(tab.url) ? tab.url : '';
+    if (eye && eye.length && !url) throw new Error('Open the page I should keep an eye on, or write its address');
+    if (w) return {plan: E.addPlan(w.rest, w.when, {url}).id}; if (!o.now && gbxParseTask(text).some(s => s.type === 'watch')) return {plan: E.watchFrom(text, url).id}; const t = E.create(text, {interactive: true, ...o}); E.start(t); return {task: t.id}; },
   answer: onTask((t, how) => E.answer(t, how)), choose: onTask((t, name) => E.choose(t, name)), resume: onTask(t => E.resume(t)), stop: onTask(t => E.stop(t)), pause: onTask((t, on) => E.pause(t, on)),
   remove: onTask(t => E.remove(t)), takeUp: onTask(t => { E.takeUp(t); }), report: onTask(t => E.report(t)), csv: onTask(t => E.csv(t)), image: onTask((t, i) => (t.outputs[i - 1] || {}).img || ''),
   clearHistory() { E.tasks.filter(t => t.ended && t.resumable).forEach(t => E.clearRun(t)); E.tasks = E.tasks.filter(t => !t.ended); return E.saveTasks().then(() => E.changed()); },
   set(patch) { Object.assign(E.set, patch); globalThis.GBX_BRAIN = E.set.brain; E.changed(); return E.save(); },
   rules(text) { E.rules = String(text); E.changed(); return E.save(); },
-  addFact(f) { return !!E.addFact(f); }, delFact(id) { E.delFact(id); }, forgetAll() { return E.forgetAll ? E.forgetAll() : E.forget(null); }, secret(id) { const f = E.facts.find(x => x.id === id); return f ? f.value : ''; },
+  addFact(f) { return !!E.addFact(f); }, delFact(id) { E.delFact(id); }, forgetAll() { return E.forgetAll(); }, secret(id) { const f = E.facts.find(x => x.id === id); return f ? f.value : ''; },
   addAuto(text) { const t = E.create(text); E.tasks.shift(); E.autos.unshift({id: newId('a'), name: text.split('\n')[0].slice(0, 50), text: t.text}); E.changed(); return E.save(); },
   delAuto(id) { E.autos = E.autos.filter((a, i) => (a.id || String(i)) !== id); E.changed(); return E.save(); },
   setPlan(id, patch) { E.setPlan(id, patch); }, delPlan(id) { E.delPlan(id); }, runPlan(id) { const p = E.plans.find(x => x.id === id); return p ? !!E.runPlan(p) : false; },
   seen(id) { E.inbox.forEach(x => { if (!id || x.id === id) x.seen = true; }); return E.keep('inbox'); }, delMessage(id) { E.inbox = id ? E.inbox.filter(x => x.id !== id) : []; return E.keep('inbox'); },
   async see(tabId) { await inject({target: {tabId}, files: CORE}); return (await inject({target: {tabId}, func: () => gbxSee()}))[0].result; },
   async health() { const bytes = await chrome.storage.local.getBytesInUse(null).catch(() => 0); return {version: chrome.runtime.getManifest().version, bytes, since: E.born, tasks: E.tasks.length, live: liveTasks().length, plans: E.plans.filter(p => p.on).length, sites: Object.entries(E.sites).filter(([, s]) => s.until > Date.now()).map(([h, s]) => ({host: h, until: s.until, why: s.why})), troubles: E.troubles}; },
-  backup(secrets) { return JSON.stringify({app: 'tsetlin-agent', v: 5, at: new Date().toISOString(), facts: E.facts.filter(f => secrets || !f.secret), rules: E.rules, autos: E.autos, set: E.set, plans: E.plans, ...(E.moreBackup ? E.moreBackup() : {})}, null, 1); },
+  backup(secrets) { return JSON.stringify({app: 'tsetlin-agent', v: 5, at: new Date().toISOString(), facts: E.facts.filter(f => secrets || !f.secret), rules: E.rules, autos: E.autos, set: E.set, plans: E.plans, ...Object.assign({}, ...HOOKS.backup.map(f => f()))}, null, 1); },
   async restore(text) { let b; try { b = JSON.parse(text); } catch (e) { throw new Error('This is not a backup of the Tsetlin Agent'); } if (!b || b.app !== 'tsetlin-agent' || !Array.isArray(b.facts)) throw new Error('This is not a backup of the Tsetlin Agent');
     const have = new Set(E.facts.map(f => f.key + '|' + (f.site || '') + '|' + f.value)); E.facts.push(...b.facts.filter(f => f && f.key && !have.has(f.key + '|' + (f.site || '') + '|' + f.value)).map(f => ({...f, id: newId('f')})));
     if (b.rules && !E.rules.includes(b.rules)) E.rules = (E.rules ? E.rules + '\n' : '') + b.rules;
     const names = new Set(E.autos.map(a => a.text)); E.autos.push(...(b.autos || []).filter(a => !names.has(a.text))); const plans = new Set(E.plans.map(p => p.text + JSON.stringify(p.when)));
     E.plans.push(...(b.plans || []).filter(p => p && p.when && !plans.has(p.text + JSON.stringify(p.when))).map(p => ({...p, id: newId('p'), history: p.history || [], mem: p.mem || {}, next: gbxNext(p.when, Date.now())})));
-    if (E.moreRestore) E.moreRestore(b); await E.save(); E.keep('plans'); alarms(); E.changed(); return b.facts.length; },
+    for (const f of HOOKS.restore) await f(b); await E.save(); E.keep('plans'); alarms(); E.changed(); return b.facts.length; },
 };
 
 // ---------------------------------------------------------------- start
@@ -213,7 +220,7 @@ E.ready = (async () => {
     const got = await chrome.storage.local.get(['gbx2run', ...Object.values(storeKeep)]);
     for (const k in storeKeep) if (got[storeKeep[k]]) E[k] = got[storeKeep[k]];
     if (got.gbx2run) { await chrome.storage.local.set({['run:' + got.gbx2run.id]: got.gbx2run}); await chrome.storage.local.remove('gbx2run'); }  // version 4 kept one run only
-    await E.load(); if (E.loadMore) await E.loadMore();
+    await E.load(); for (const f of HOOKS.load) await f();
     globalThis.GBX_BRAIN = E.set.brain;
     const runs = await E.loadRuns();
     E.up = true; alarms.every = 0;

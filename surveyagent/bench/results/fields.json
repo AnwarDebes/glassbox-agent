@@ -1,0 +1,47 @@
+{
+ "key": {
+  "facts": 324,
+  "kinds": 72,
+  "examples": 66312,
+  "test_examples": 9694,
+  "tm": {
+   "accuracy": 0.9835,
+   "clauses": 4054
+  },
+  "nn": {
+   "accuracy": 0.989
+  },
+  "hardest": [
+   [
+    0.571,
+    "company",
+    28
+   ],
+   [
+    0.75,
+    "languages",
+    84
+   ],
+   [
+    0.835,
+    "date",
+    85
+   ],
+   [
+    0.84,
+    "captcha",
+    50
+   ],
+   [
+    0.856,
+    "full_name",
+    181
+   ],
+   [
+    0.904,
+    "subject",
+    73
+   ]
+  ]
+ }
+}

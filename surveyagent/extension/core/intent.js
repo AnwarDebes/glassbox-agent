@@ -10,7 +10,7 @@
   const TLD = 'com|org|net|no|io|dev|app|ai|co|uk|de|se|dk|fi|fr|es|it|nl|eu|us|ca|au|ch|at|be|pl|in|jp|br|edu|gov|info|me|tv|xyz|shop|store|blog|wiki|html?';
   const URX = new RegExp('(?:https?:\\/\\/|file:\\/\\/\\/?)[^\\s,;]+|\\b(?:localhost|\\d{1,3}(?:\\.\\d{1,3}){3})(?::\\d+)?(?:\\/[^\\s,;]*)?|\\b[\\w-]+(?:\\.[\\w-]+)*\\.(?:' + TLD + ')\\b(?:[\\/:][^\\s,;]*)?', 'gi');
   const POLITE = /^(?:please|kindly|now|then|and|also|next|first|finally|after that|afterwards|can you|could you|would you|will you|i want you to|i need you to|i would like you to|i'd like you to|you should|vennligst|deretter|s\u00e5)[,\s]+/i;
-  const VERBS = 'play|watch|pause|resume|like|subscribe|skip|accept|reject|show|buy|translate|summarize|spill|finn|vis|click|press|tap|hit|push|type|write|enter|input|paste|put|set|change|select|choose|pick|check|tick|uncheck|untick|enable|disable|open|go|navigate|visit|scroll|wait|pause|submit|send|close|switch|search|google|read|extract|copy|get|grab|hover|fill|complete|log|sign|reload|refresh|find|locate|highlight|take|capture|bookmark|zoom|clear|empty|remember|forget|stop|answer|download|mute|unmute|pin|unpin|duplicate|list|klikk|trykk|skriv|velg|\u00e5pne|g\u00e5|s\u00f8k|lukk|bytt|vent|les|logg';
+  const VERBS = 'play|watch|pause|resume|like|subscribe|skip|accept|reject|show|buy|translate|summarize|spill|finn|vis|click|press|tap|hit|push|type|write|enter|input|paste|put|set|change|select|choose|pick|check|tick|uncheck|untick|enable|disable|open|go|navigate|visit|scroll|wait|pause|submit|send|close|switch|search|google|read|extract|copy|get|grab|hover|fill|complete|log|sign|reload|refresh|find|locate|highlight|take|capture|bookmark|zoom|clear|empty|remember|forget|stop|answer|download|mute|unmute|pin|unpin|duplicate|list|klikk|trykk|skriv|velg|\u00e5pne|g\u00e5|s\u00f8k|lukk|bytt|vent|les|logg|apply(?= (?:to|for|on|there|here|now))|(?:make|create|lag|lage|opprett)(?= (?:a|an|my|the|me|en|et|min|meg)\\b)|fyll(?= ut)|remind(?= me)|minn(?= meg)|tell(?= me (?:when|if|as))|si(?= fra)';
 
   // ---- sentences
   globalThis.gbxSplit = text => {
@@ -306,7 +306,7 @@
     return out.map((s, i) => ({...s, id: 's' + (i + 1)})); };
   const parse = text => {
     let host = '';  // the site this task has gone to: "search for" then means that site's own search
-    return gbxSplit(text).flatMap(src => (globalThis.gbxGoal && gbxGoal(src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [gbxGuessGoal(src) || x] : [x])(gbxParseStep(src))).map((s, i) => {
+    return gbxSplit(text).flatMap(src => (globalThis.gbxTalk && gbxTalk(src)) || (globalThis.gbxGoal && gbxGoal(src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [gbxGuessGoal(src) || x] : [x])(gbxParseStep(src))).map((s, i) => {
       if (s.type === 'search' && host && !s.web && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) { s.here = host; s.text = 'Search for ' + q(s.q) + ' on ' + host; }
       if (s.type === 'open' && s.url) { try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) {} } else if (s.type === 'sitesearch' || (s.type === 'goal' && s.host)) host = (s.site || s.host).replace(/^www\./, '');
       else if (['search', 'switchtab', 'newtab', 'back'].includes(s.type) && !s.here) host = '';

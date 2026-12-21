@@ -29,7 +29,7 @@ const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', go
 const PACE = {fast: {gap: 0, glide: 0, after: 60}, human: {gap: 650, glide: 450, after: 350}, step: {gap: 0, glide: 220, after: 120}};
 
 const E = globalThis.E = {
-  tasks: [], facts: [], rules: '', autos: [], rev: {},
+  tasks: [], facts: [], rules: '', autos: [], rev: {}, steps: {},  // steps: what other files add to exec(), by type
   set: {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', showRules: false, group: true, real: true, cookies: 'ask', timeout: 6},
   CATS, PRESETS, listeners: new Set(),
   touch(part) { E.rev[part] = (E.rev[part] || 0) + 1; E.changed(); },  // the panel asks again for a part whose number has moved
@@ -59,7 +59,7 @@ const E = globalThis.E = {
   addFact(f) {
     const key = String(f.key || '').toLowerCase().replace(/\s+/g, ' ').trim(), site = String(f.site || '').toLowerCase().replace(/^https?:\/\//, '').replace(/[\/:].*$/, '').trim();
     if (!key) return null;
-    E.facts = E.facts.filter(x => !(x.key === key && (x.site || '') === site));
+    E.facts = E.facts.filter(x => x.kind || !(x.key === key && (x.site || '') === site));
     const fact = {id: newId('f'), key, value: String(f.value == null ? '' : f.value), site, secret: !!f.secret, keep: f.keep === 'session' ? 'session' : 'always'};
     E.facts.push(fact); E.save(); E.changed();
     return fact;
@@ -76,7 +76,7 @@ const E = globalThis.E = {
     const fits = f => !f.site || host === f.site || host.endsWith('.' + f.site);
     for (const key of [].concat(keys)) {
       const k = String(key).toLowerCase().trim(), cat = gbxSemKey(k);
-      const hit = E.facts.filter(f => (f.key === k || (cat && gbxSemKey(f.key) === cat)) && fits(f) && (!f.secret || f.site))
+      const hit = E.facts.filter(f => (f.key === k || (cat && gbxSemKey(f.key) === cat)) && fits(f) && (!f.secret || f.site) && !f.kind)
         .sort((a, b) => (b.key === k) - (a.key === k) || (b.site ? 1 : 0) - (a.site ? 1 : 0))[0];
       if (hit) return hit;
     }
@@ -103,7 +103,7 @@ const E = globalThis.E = {
     const t = {id: newId('t'), auto: !!o.auto, plan: o.plan || '', name: o.name || kept.split('\n').filter(Boolean).join(', ').slice(0, 70) || 'Task', interactive: !!o.interactive, choice: null, cookies: o.cookies || '',
       text: kept, steps, status: 'queued', i: 0, log: [], outputs: [], count: 0, why: '', mode: o.mode || E.set.mode, perm: o.perm || E.set.perm,
       grid: {...(o.perm ? PRESETS[o.perm] : E.set.grid)}, brain: o.brain || E.set.brain, timeout: o.timeout || E.set.timeout, allowed: new Set(), tabId: null, own: [],
-      created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, persona: o.persona || null, where: o.where || 'here', fixedTab: o.tabId || null, begun: 0};
+      created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, persona: o.persona || null, where: o.where || 'here', at: o.at || '', fixedTab: o.tabId || null, begun: 0};
     E.tasks.unshift(t); E.changed();
     return t;
   },
@@ -121,7 +121,7 @@ const E = globalThis.E = {
       if (goingOn) { /* its tab is known */ }
       else if (t.fixedTab) t.tabId = t.fixedTab;
       else if (t.where === 'new' || !front || E.tasks.some(x => x !== t && !x.ended && x.started && x.tabId === front.id)) {
-        const tab = await ownTab(t, 'about:blank', false);
+        const tab = await ownTab(t, 'about:blank', false); if (t.at) await visit(t, t.at);
         if (t.where !== 'new') E.log(t, {t: 'note', text: 'Another task is using this tab, so this one works in a new tab.'});
       } else t.tabId = front.id;
       for (; t.i < t.steps.length; t.i++) {
@@ -227,8 +227,12 @@ async function calm(t, was) {
   const tab = await settle(t.tabId);
   if (!readable(tab.url)) return tab;
   if (was !== undefined && tab.url !== was && /youtube\.com|instagram\.com|x\.com|facebook\.com|reddit\.com|github\.com/.test(tab.url)) await sleep(600);  // these change page without loading one
-  try { await inject({target: {tabId: t.tabId}, func: () => globalThis.gbxQuiet ? gbxQuiet(140, 1800) : null}); } catch (e) {}
+  try { const [r] = await inject({target: {tabId: t.tabId}, func: () => globalThis.gbxQuiet ? gbxQuiet(140, 1800) : document.hidden ? 'hidden' : null}); if (r && r.result === 'hidden') await still(t.tabId); } catch (e) {}
   return tab;
+}
+// The same for a page in the background: looked at from here until two looks in a row see the same.
+async function still(tabId, max = 2500) {
+  let was = ''; for (const until = Date.now() + max; Date.now() < until;) { const [r] = await inject({target: {tabId}, func: () => document.getElementsByTagName('*').length + ':' + (document.body ? document.body.textContent.length : 0)}); const now = r && r.result; if (now === was) return; was = now; await sleep(160); }
 }
 // May this be done? 'allow' goes on, 'deny' stops, 'ask' waits for the person. watch() can withdraw a question whose page moved on.
 async function permit(t, cat, text, watch) {
@@ -581,6 +585,7 @@ async function exec(t, s) {
   const cat = CAT_OF[s.type];
   const ask = async text => { const ok = await permit(t, cat, text || s.text); return ok === true; };
   const browser = (what, label) => { act(t, {what, kind: 'browser', label, rule: ''}); return {ok: true}; };
+  if (Object.hasOwn(E.steps, s.type)) return E.steps[s.type](t, s);
   const pageSteps = ['click', 'hover', 'clear', 'check', 'uncheck', 'select', 'press', 'scroll', 'read', 'find', 'waitfor', 'submit'];
   switch (s.type) {
     case 'open': {
@@ -677,7 +682,7 @@ async function exec(t, s) {
       if (s.secret && !site) return {ok: false, why: 'A secret needs a site: write \u201cmy ' + s.key + ' for example.com is \u2026\u201d'};
       E.addFact({key: s.key, value: s.value, site, secret: s.secret}); s.value = s.secret ? '' : s.value;
       return browser('remember', s.key + (site ? ' for ' + site : '')); }
-    case 'forget': { const n = E.forget(s.all ? null : s.key, s.site); return browser('forget', n + (n === 1 ? ' fact' : ' facts') + ' removed from memory'); }
+    case 'forget': { const n = s.all ? await E.forgetAll() : E.forget(s.key, s.site); return browser('forget', n + (n === 1 ? ' fact' : ' facts') + ' removed from memory'); }
     case 'type': {
       let value = s.value, secret = false, vk = s.vk || '';
       if (s.ref) { const host = hostOf((await chrome.tabs.get(t.tabId)).url), f = E.factFor(s.ref, host);

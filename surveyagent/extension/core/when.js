@@ -52,6 +52,8 @@ function gbxWhen(text, now = Date.now()) {
   // words in quotes are not looked at, but keep their place
   const src = String(text || '').trim(), low = src.toLowerCase().replace(/"[^"]*"|\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb/g, x => '\u0001'.repeat(x.length));
   if (!low) return null;
+  const mid = /^((?:please\s+)?(?:remind me|minne? meg(?: p\u00e5)?))\s+(.+?)[\s,]+((?:to|about|that|p\u00e5|om|at|\u00e5)\s+.+)$/i.exec(src);  // "remind me tomorrow at 9 to call": the time stands in the middle
+  if (mid) { const w = gbxWhen(mid[2] + ', xyz', now); if (w && w.rest === 'Xyz') return {...w, rest: mid[1][0].toUpperCase() + mid[1].slice(1) + ' ' + mid[3]}; }
   const clock = '(?:\\s*,?\\s*(?:' + W_PART + ')?\\s*,?\\s*(' + W_CLOCKS + '))', part = '(\\s+' + W_PART + ')?';
   const tidy = s => s.replace(/^[\s,;:.\-\u2013]+/, '').replace(/^(?:then|please|and|s\u00e5|v\u00e6r s\u00e5 snill)\s+/i, '').replace(/[\s,;]+$/, '').trim();
   const hits = [];
@@ -70,8 +72,8 @@ function gbxWhen(text, now = Date.now()) {
     if (!h.rest || h.rest.length < 3) continue;
     const when = whenOf(h, now, low); if (!when) continue;
     // "tomorrow" or "on Friday" at the end without a time of day usually belongs to the question itself
-    if (h.kind === 'day' && h.at === 'end' && !whenClocks((h.m[1] || '') + ' ' + (h.m[4] || '')).length) continue;
-    if (h.kind === 'date' && h.at === 'end' && !whenClocks((h.m[1] || '') + ' ' + (h.m[4] || '')).length) continue;
+    if (h.kind === 'day' && h.at === 'end' && !/^(?:please\s+)?(?:remind|minne? meg|husk)/.test(low) && !whenClocks((h.m[1] || '') + ' ' + (h.m[4] || '')).length) continue;
+    if (h.kind === 'date' && h.at === 'end' && !/^(?:please\s+)?(?:remind|minne? meg|husk)/.test(low) && !whenClocks((h.m[1] || '') + ' ' + (h.m[4] || '')).length) continue;
     const next = gbxNext(when, now); if (!next) continue;
     return {when, rest: h.rest[0].toUpperCase() + h.rest.slice(1), say: gbxWhenSay(when, now), next};
   }

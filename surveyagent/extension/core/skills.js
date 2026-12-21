@@ -47,9 +47,12 @@
   const NEXT = /^(?:next|next page|neste|neste side|older|more results|\u203a|\u00bb|>|next \u203a|next \u00bb|neste \u203a|neste \u00bb)$/i;
   const nextLink = () => { const a = document.querySelector('a[rel~=next][href],link[rel=next][href]') || [...document.querySelectorAll('a[href]')].find(x => shown(x) && (NEXT.test(name(x)) || NEXT.test(clean(x.getAttribute('aria-label')))) && x.getAttribute('aria-disabled') !== 'true' && !/disabled/.test(x.className));
     return a && a.href.split('#')[0] !== location.href.split('#')[0] && /^(?:https?|file):/.test(a.href) ? a.href : ''; };
+  globalThis.gbxNextLink = nextLink;
   const PRICE = /(?:(?:kr\.?|nok|\$|\u20ac|\u00a3|usd|eur)\s?(\d[\d\u00a0\u202f .,]*))|(?:(\d[\d\u00a0\u202f .,]*)(?:\s?(?:kr\b|nok\b|\u20ac|usd\b|eur\b|\u00a3)|,-|,\u2013))/i;
   const NOTPRICE = /spar\b|spare|save|rabatt|\boff\b|%|f\u00f8r\b|before|\bwas\b|veil|pr\.? ?m\u00e5?n|\/ ?m[n\u00e5]|per month|m\u00e5ned|frakt|levering|shipping|delivery|bonus|cashback/i;
   const money = s => { const m = PRICE.exec(s); if (!m) return null; let n = (m[1] || m[2]).replace(/[\s\u00a0\u202f]/g, '').replace(/[.,]$/, ''); n = /[.,]\d{2}$/.test(n) ? n.slice(0, -3).replace(/[.,]/g, '') + '.' + n.slice(-2) : n.replace(/[.,]/g, ''); const v = parseFloat(n); return v > 0 ? v : null; };
+  const BROKEN = /^(?:404|500|502|503|not found|page not found|server error|internal server error|service unavailable|siden finnes ikke)\b/i, RESTLESS = /^\W*[\d\s.,:]+\W*$|\b\d+\s*(?:s|sec|min|h|hour|day|sek|time|dag|uke|week)\w*\s*(?:ago|siden)\b|\bsiden\b.{0,12}\d|\b(?:views?|visninger|likes?|online now|besøkende)\b/i;  // counters and \u201c5 minutes ago\u201d are no news
+  const priceIn = main => [...main.querySelectorAll('[itemprop=price],[class*=price i],[data-price],p,span,div,strong,b')].filter(e => e.childElementCount < 3 && shown(e)).map(e => money(e.innerText || '')).find(Boolean) || null;
   // the same kind of link over and over is a list: headings with links first, else the largest family of alike links
   const listed = what => { const l = items(what === 'video' ? 'video' : 'result'); if (l.length > 1 || what === 'video') return l;
     const fam = new Map(); for (const a of document.querySelectorAll('a[href]')) { if (!shown(a) || a.closest(OUT) || a.closest(AD) || clean(a.innerText).length < 2 || NEXT.test(name(a)) || a.href.split('#')[0] === location.href.split('#')[0]) continue;
@@ -68,10 +71,16 @@
       if (!l.length) return {ok: false, retry: true, why: 'There is no list on this page'}; return {ok: true, links: l.map(x => ({href: x.href, label: x.label})), next: nextLink()}; },
     item(s) { const h = [...document.querySelectorAll('h1')].find(shown), title = clean(h ? h.innerText : document.title), main = document.querySelector('main,article,[role=main]') || document.body, text = main.innerText || '';
       if (clean(text).length < 3) return {ok: false, retry: true, why: 'The page is empty'};
-      if (/^(?:404|500|502|503|not found|page not found|server error|internal server error|service unavailable|siden finnes ikke)\b/i.test(title || clean(text))) return {ok: false, why: 'the page says \u201c' + (title || clean(text)).slice(0, 40) + '\u201d'};
+      if (BROKEN.test(title || clean(text))) return {ok: false, why: 'the page says \u201c' + (title || clean(text)).slice(0, 40) + '\u201d'};
       let value; if (s.field && !/^(?:title|name|price|pris|tittel|navn)/i.test(s.field)) { const w = s.field.toLowerCase(), lines = text.split('\n').map(clean).filter(Boolean), i = lines.findIndex(l => l.toLowerCase().startsWith(w)); if (i >= 0) value = clean(lines[i].slice(w.length).replace(/^[\s:\u2013-]+/, '')) || lines[i + 1] || ''; else { const l = lines.find(l => l.toLowerCase().includes(w)); value = l ? l.slice(0, 160) : ''; } }
-      const p = [...main.querySelectorAll('[itemprop=price],[class*=price i],[data-price],p,span,div,strong,b')].filter(e => e.childElementCount < 3 && shown(e)).map(e => money(e.innerText || '')).find(Boolean) || null;
-      return {ok: true, title, price: p, value}; },
+      return {ok: true, title, price: priceIn(main), value}; },
+    // one look at a page that is watched: its price, whether it says something, what stands on it
+    lookat(s) { const main = document.querySelector('main,article,[role=main]') || document.body, text = main.innerText || '', h = [...document.querySelectorAll('h1')].find(shown), title = clean(h ? h.innerText : document.title).slice(0, 120), has = v => clean(text).toLowerCase().includes(clean(v).toLowerCase());
+      if (clean(text).length < 3) return {ok: false, retry: true, why: 'The page is empty'}; if (BROKEN.test(title)) return {ok: false, why: 'the page says \u201c' + title.slice(0, 40) + '\u201d'};
+      const price = s.what === 'below' ? priceIn(main) : null, ld = s.what === 'stock' ? [...document.querySelectorAll('script[type="application/ld+json"]')].map(x => (/"availability"\s*:\s*"[^"]*?(\w+)"/.exec(x.textContent) || [])[1]).find(Boolean) : '';
+      const lines = s.what === 'change' ? [...new Set(text.split('\n').map(clean).filter(l => l.length > 3 && (money(l) || !RESTLESS.test(l))))].slice(0, 400) : [];
+      const hit = s.what === 'below' ? !!price && price <= s.value : s.what === 'text' ? has(s.value) : s.what === 'gone' ? !has(s.value) : s.what === 'stock' ? (ld ? /^InStock|^LimitedAvailability|^OnlineOnly/i.test(ld) : /\b(?:in stock|add to (?:cart|basket|bag)|buy now|legg i (?:handle)?(?:kurv|vogn)|available now)\b|p\u00e5 lager|kj\u00f8p n\u00e5/i.test(text) && !/\b(?:out of stock|sold out|unavailable|utsolgt|ikke p\u00e5 lager|ikke tilgjengelig|coming soon|kommer snart)\b/i.test(text)) : false;
+      return {ok: true, title, price, hit, lines}; },
     rows() { const tb = [...document.querySelectorAll('table')].filter(shown).sort((a, b) => b.rows.length - a.rows.length)[0];
       if (tb && tb.rows.length > 2) { const head = [...tb.rows[0].cells].map((c, i) => clean(c.innerText).toLowerCase() || 'column ' + (i + 1)), isHead = tb.rows[0].querySelector('th'); return {ok: true, next: nextLink(), rows: [...tb.rows].slice(isHead ? 1 : 0).map(r => [...r.cells].map((c, i) => [isHead ? head[i] || 'column ' + (i + 1) : 'column ' + (i + 1), c.querySelector('button') && !clean([...c.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('')) ? '' : clean(c.innerText)]).filter(x => x[1])) }; }
       const l = listed('result'); if (!l.length) return {ok: false, retry: true, why: 'There is no list on this page'}; return {ok: true, next: nextLink(), rows: l.map(x => [['title', x.label], ['price', money(card(x.el, 400).innerText || '')], ['href', x.href]])}; },   // pairs, because the order of the columns would be lost on the way
@@ -153,7 +162,7 @@
   };
   globalThis.gbxSkill = (s, o) => { s0 = s.type; return Object.hasOwn(DO, s.type) ? DO[s.type](s, o) : null; };
   // Wait until the page has stopped building itself: no new elements for a moment.
-  globalThis.gbxQuiet = (ms, max) => new Promise(done => {
+  globalThis.gbxQuiet = (ms, max) => document.hidden ? 'hidden' : new Promise(done => {  // timers of a page nobody sees run once a minute: the engine waits instead
     let t = 0, cap = 0; const end = () => { clearTimeout(t); clearTimeout(cap); ob.disconnect(); done(true); };
     const ob = new MutationObserver(l => { if (l.some(m => m.addedNodes.length)) { clearTimeout(t); t = setTimeout(end, ms); } });
     ob.observe(document.documentElement, {childList: true, subtree: true}); t = setTimeout(end, ms); cap = setTimeout(end, max); });
