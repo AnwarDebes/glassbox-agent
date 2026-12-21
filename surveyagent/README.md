@@ -193,6 +193,50 @@ graded these answers. JotForm was not re-run on 1.3.0.
 Not tested: the side panel opened by hand in Google Chrome (the automated test opens the panel page in a
 tab of Playwright's Chromium, because Chrome does not allow loading an extension from the command line).
 
+### Version 1.4.0 (21 December 2026)
+
+Fixes for the findings of the 1.3.0 test, and instructions that the agent carries out as rules.
+
+**Instructions.** The side panel has an Instructions box. What is written there is split into sentences and each
+sentence becomes one rule, shown under the box with the clause it was read as. A rule can be switched off. A
+sentence that is not understood is marked as such and is not used; nothing is guessed. `core/rules.js` does the
+splitting without any model; `core/step.js` applies the rules inside the page.
+
+| Write | Rule |
+|---|---|
+| `For gender, choose Mann` / `My age is 25` / `Type 0150 in the postcode field` | IF question has … THEN answer … |
+| `Always choose Vet ikke` | IF an option says … THEN choose it |
+| `Never click Avbryt` | NEVER use what says … |
+| `Skip questions about income` | IF question has … THEN leave it unanswered |
+| `Click "Godta alle"` | IF a button says … THEN click it, once per page |
+| `Stop if the page says payment` | IF page says … THEN stop |
+| `Go to example.com/survey` / `Go back` / `Reload` / `Scroll down` / `Wait 2 seconds` | done once, in order, when a run starts |
+
+A rule decides over the Tsetlin Machine for the question it names, and the log marks those actions with
+`YOUR RULE`. Rules stay inside the same limits as the model: a human-verification page ends the run before
+any rule is read, identity and payment fields are never typed into, and the approval before submitting still applies.
+
+**Fixes.**
+
+* Welcome pages: `Neste`, `>>`, and buttons that are only an icon are used to go on. An icon button is named
+  from its picture or its markup; a page whose only button has no name at all uses that button.
+* Profile answers: Norwegian gender and age questions follow the respondent (`Mann`/`Kvinne`, `alder`,
+  `hvor gammel`). Before a forward button is pressed, a gender or age that contradicts the profile is corrected.
+* Free text: a question that asks what to fix or improve gets an improvement suggestion.
+* Stale state: the header follows the page the tab is on. An approval question is withdrawn when the page under
+  it changes, and the run stops if the tab leaves for a page the agent cannot read. A page that is still
+  loading is waited for before the run is called unconfirmed.
+* Log: a new run no longer clears the log. Runs, page changes and every stop reason are listed, kept when the
+  panel is reopened, and included in the report, until "Clear log" is pressed.
+* Norwegian completion messages ("Takk for at du deltok") are recognised.
+
+Tests added: `python tests/run_regression.py` (17 checks on the pages in `tests/pages/`),
+`python tests/run_panel.py` (11 checks through the loaded extension) and `node tests/rules_test.cjs`.
+On 21 December 2026 these passed, together with the earlier ones: generated surveys 40/40 with every answer
+right and feature parity 15443/15443 (`run_js.py generated`), 12/12 through the panel (`run_extension.py`),
+and the widget and verification tests. Not re-run on 1.4.0: the public SurveyJS and JotForm pages, and no
+live third-party survey was used.
+
 ## Use
 
 ```

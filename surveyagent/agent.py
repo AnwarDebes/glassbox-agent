@@ -57,9 +57,9 @@ EXTRACT_JS = (HERE / "extension" / "core" / "page.js").read_text(encoding="utf-8
 # ------------------------------------------------------------------ features
 TOK = re.compile(r"[a-z]+")
 TOPIC_RX = {
-    "age": r"\bage\b|\bold\b", "household": r"household|people live|persons? live|in your home",
-    "children": r"child|\bparent\b|\bkids?\b",
-    "car": r"\bcar\b|vehicle|\bdrive", "employment": r"employ|\bwork|occupation|\bjob",
+    "age": r"\bage\b|\bold\b|\balder\b|gammel", "household": r"household|people live|persons? live|in your home",
+    "children": r"child|\bparent\b|\bkids?\b|\bbarn\b",
+    "car": r"\bcar\b|vehicle|\bdrive|\bbil\b", "employment": r"employ|\bwork|occupation|\bjob",
     "education": r"educat|degree|school|qualification",
 }
 EMP_RX = {"full": r"full", "part": r"\bpart", "self": r"self|freelanc|own business|business owner|contractor",
@@ -74,9 +74,10 @@ NUM_RX = re.compile(r"\d+(\s*(stars?|points?|/\s*\d+|out of \d+))?$", re.I)  # "
 INSTRUCT_RX = re.compile(r"select|choose|pick|mark|click|tick", re.I)
 CONSENT_RX = re.compile(r"\b(agree|consent|accept|terms|confirm|i have read)\b", re.I)
 FWD_RX = re.compile(r"\b(next|continue|proceed|submit|send|finish|done|forward|complete|go on|confirm|save and continue|"
-                    r"start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b|[\u2192\u279D\u2794\u279C\u27A1\u00BB\u203A]\s*$", re.I)
-BACK_RX = re.compile(r"\b(back|previous|prev|return)\b", re.I)
-QUIT_RX = re.compile(r"\b(clear|reset|start over|restart|cancel|exit|quit|close|leave|save and exit|later)\b", re.I)
+                    r"start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b|[>\u2192\u279D\u2794\u279C\u27A1\u00BB\u203A]\s*$|"
+                    r"(?<![a-z\u00e6\u00f8\u00e5\u00e4])(neste|n[\u00e4\u00e6]ste|videre|fortsett|fullf[\u00f8o]r|ferdig|send inn|begynn|bekreft|weiter)(?![a-z\u00e6\u00f8\u00e5\u00e4])", re.I)
+BACK_RX = re.compile(r"\b(back|previous|prev|return|tilbake|forrige)\b", re.I)
+QUIT_RX = re.compile(r"\b(clear|reset|start over|restart|cancel|exit|quit|close|leave|save and exit|later|avbryt|avslutt|lukk)\b", re.I)
 NEG_RX = re.compile(r"\b(disagree|dissatisfied|unsatisfied|unlikely|poor|bad|negative|unhappy|never|rarely|difficult|"
                     r"terrible|awful|horrible|dreadful|worse|worst|not (at all |very )?(satisfied|likely|good|happy|important))\b", re.I)
 POS_RX = re.compile(r"\b(agree|satisfied|likely|good|excellent|outstanding|positive|happy|always|often|easy|great|"
@@ -106,23 +107,27 @@ def _range(label: str):
     nums = [int(x) for x in re.findall(r"\d+", s)]
     if not nums:
         return None
-    if re.search(r"under|below|younger|less than", s):
+    if re.search(r"under|below|younger|less than|yngre|mindre enn", s):
         return 0, nums[0] - 1
-    if re.search(r"\+|or (older|more|over|above|higher)|and (over|older|above|more)", s):
+    if re.search(r"\+|or (older|more|over|above|higher)|and (over|older|above|more)|eller (eldre|mer|over)|og (over|eldre|oppover)", s):
         return nums[0], 10 ** 6
-    if re.search(r"over|older than|more than|above", s):
+    if re.search(r"over|older than|more than|above|eldre enn|mer enn", s):
         return nums[0] + 1, 10 ** 6
     if len(nums) >= 2:
         return nums[0], nums[1]
     return (nums[0], nums[0]) if re.fullmatch(r"\s*\d+\s*", s) else None
 
 
+MALE_WORDS = ("male", "man", "mann", "gutt")
+FEMALE_WORDS = ("female", "woman", "kvinne", "jente")
+
+
 def pmatch(q: str, label: str, p: dict):
     """Does this option fit the persona? True, False, or None when it cannot tell."""
     ql, l = q.lower(), label.lower().strip()
     res = []
-    if l in ("male", "man", "female", "woman"):
-        res.append((l in ("male", "man")) == (p["gender"] == "male"))
+    if l in MALE_WORDS + FEMALE_WORDS:
+        res.append((l in MALE_WORDS) == (p["gender"] == "male"))
     if l == p["country"].lower() or l in [x.lower() for x in p["interests"] + p["devices"]]:
         res.append(True)
     topics = {t for t, rx in TOPIC_RX.items() if re.search(rx, ql)}
@@ -131,9 +136,9 @@ def pmatch(q: str, label: str, p: dict):
         if r:
             res.append(r[0] <= p[t] <= r[1])
     for t in topics & {"children", "car"}:
-        if re.match(r"yes\b", l):
+        if re.match(r"(yes|ja)\b", l):
             res.append(bool(p[t]))
-        elif re.match(r"no\b", l):
+        elif re.match(r"(no|nei)\b", l):
             res.append(not p[t])
     for t, table in (("employment", EMP_RX), ("education", EDU_RX)):
         if t in topics:

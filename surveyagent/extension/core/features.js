@@ -2,8 +2,8 @@
 // tests/parity.py checks that both give the same facts on the same pages.
 (() => {
   const TOPIC_RX = {
-    age: /\bage\b|\bold\b/, household: /household|people live|persons? live|in your home/,
-    children: /child|\bparent\b|\bkids?\b/, car: /\bcar\b|vehicle|\bdrive/,
+    age: /\bage\b|\bold\b|\balder\b|gammel/, household: /household|people live|persons? live|in your home/,
+    children: /child|\bparent\b|\bkids?\b|\bbarn\b/, car: /\bcar\b|vehicle|\bdrive|\bbil\b/,
     employment: /employ|\bwork|occupation|\bjob/, education: /educat|degree|school|qualification/,
   };
   const EMP_RX = {full: /full/, part: /\bpart/, self: /self|freelanc|own business|business owner|contractor/,
@@ -14,14 +14,15 @@
   const NONE_RX = /\bnone\b|\bneither\b|nothing/i;
   const INSTRUCT_RX = /select|choose|pick|mark|click|tick/i;
   const CONSENT_RX = /\b(agree|consent|accept|terms|confirm|i have read)\b/i;
-  const FWD_RX = /\b(next|continue|proceed|submit|send|finish|done|forward|complete|go on|confirm|save and continue|start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b|[\u2192\u279D\u2794\u279C\u27A1\u00BB\u203A]\s*$/i;
-  const BACK_RX = /\b(back|previous|prev|return)\b/i;
-  const QUIT_RX = /\b(clear|reset|start over|restart|cancel|exit|quit|close|leave|save and exit|later)\b/i;
+  const FWD_RX = /\b(next|continue|proceed|submit|send|finish|done|forward|complete|go on|confirm|save and continue|start|begin|create|register|sign up|join|apply|ok|okay|agree and continue)\b|[>\u2192\u279D\u2794\u279C\u27A1\u00BB\u203A]\s*$|(?<![a-z\u00e6\u00f8\u00e5\u00e4])(neste|n[\u00e4\u00e6]ste|videre|fortsett|fullf[\u00f8o]r|ferdig|send inn|begynn|bekreft|weiter)(?![a-z\u00e6\u00f8\u00e5\u00e4])/i;
+  const BACK_RX = /\b(back|previous|prev|return|tilbake|forrige)\b/i;
+  const QUIT_RX = /\b(clear|reset|start over|restart|cancel|exit|quit|close|leave|save and exit|later|avbryt|avslutt|lukk)\b/i;
   const NEG_RX = /\b(disagree|dissatisfied|unsatisfied|unlikely|poor|bad|negative|unhappy|never|rarely|difficult|terrible|awful|horrible|dreadful|worse|worst|not (at all |very )?(satisfied|likely|good|happy|important))\b/i;
   const POS_RX = /\b(agree|satisfied|likely|good|excellent|outstanding|positive|happy|always|often|easy|great|better|best|important)\b/i;
   const NEU_RX = /\b(neither|neutral|not sure|unsure|undecided|no opinion|fair|average|sometimes|okay|don't know|do not know)\b/i;
   const EXT_RX = /\b(strongly|very|extremely|completely|totally|definitely|excellent|terrible|awful|horrible|dreadful|outstanding|always|never|best|worst|not at all)\b/i;
   const NUM_RX = /^\d+(\s*(stars?|points?|\/\s*\d+|out of \d+))?$/i;  // "7", "4 stars", "3/5", "3 out of 5"
+  const MALE = ['male', 'man', 'mann', 'gutt'], FEMALE = ['female', 'woman', 'kvinne', 'jente'];
   const OPTK = ['radio', 'checkbox', 'option'];
   const toks = s => s.toLowerCase().match(/[a-z]+/g) || [];
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -34,18 +35,18 @@
   const range = label => { const s = label.toLowerCase().replace(/\u2013/g, '-');
     const nums = (s.match(/\d+/g) || []).map(Number);
     if (!nums.length) return null;
-    if (/under|below|younger|less than/.test(s)) return [0, nums[0] - 1];
-    if (/\+|or (older|more|over|above|higher)|and (over|older|above|more)/.test(s)) return [nums[0], 1e6];
-    if (/over|older than|more than|above/.test(s)) return [nums[0] + 1, 1e6];
+    if (/under|below|younger|less than|yngre|mindre enn/.test(s)) return [0, nums[0] - 1];
+    if (/\+|or (older|more|over|above|higher)|and (over|older|above|more)|eller (eldre|mer|over)|og (over|eldre|oppover)/.test(s)) return [nums[0], 1e6];
+    if (/over|older than|more than|above|eldre enn|mer enn/.test(s)) return [nums[0] + 1, 1e6];
     if (nums.length >= 2) return [nums[0], nums[1]];
     return /^\s*\d+\s*$/.test(s) ? [nums[0], nums[0]] : null; };
   const pmatch = (q, label, p) => { const ql = q.toLowerCase(), l = label.toLowerCase().trim(), res = [];
-    if (['male', 'man', 'female', 'woman'].includes(l)) res.push(['male', 'man'].includes(l) === (p.gender === 'male'));
+    if (MALE.includes(l) || FEMALE.includes(l)) res.push(MALE.includes(l) === (p.gender === 'male'));
     if (l === String(p.country).toLowerCase() || [...p.interests, ...p.devices].map(x => x.toLowerCase()).includes(l)) res.push(true);
     const topics = Object.keys(TOPIC_RX).filter(t => TOPIC_RX[t].test(ql));
     for (const t of ['age', 'household']) if (topics.includes(t)) { const r = range(label); if (r) res.push(r[0] <= p[t] && p[t] <= r[1]); }
     for (const t of ['children', 'car']) if (topics.includes(t)) {
-      if (/^yes\b/.test(l)) res.push(!!p[t]); else if (/^no\b/.test(l)) res.push(!p[t]); }
+      if (/^(yes|ja)\b/.test(l)) res.push(!!p[t]); else if (/^(no|nei)\b/.test(l)) res.push(!p[t]); }
     for (const [t, table] of [['employment', EMP_RX], ['education', EDU_RX]]) if (topics.includes(t))
       for (const key in table) if (table[key].test(l)) res.push(key === p[t]);
     return res.includes(true) ? true : (res.includes(false) ? false : null); };
@@ -58,6 +59,7 @@
 
   globalThis.gbxMemKey = (obs, c) => [obs.url, c.kind, (c.qtext || '').slice(0, 60), c.label].join('\u0001');
   globalThis.gbxIsForward = label => FWD_RX.test(label);
+  globalThis.gbxIsBackOrQuit = label => BACK_RX.test(label) || QUIT_RX.test(label);
 
   globalThis.gbxFeaturize = (obs, p, memory) => {
     const cands = obs.cands, groups = {}, order = [];

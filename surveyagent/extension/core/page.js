@@ -137,7 +137,23 @@ globalThis.gbxObserve = function () {
     return txt(hr.children[ci]);
   };
   const labelOf = c => { const el = c.el;
-    if (c.kind === 'button' || c.kind === 'link') return (el.tagName === 'INPUT' ? el.value : txt(el)) || el.getAttribute('aria-label') || el.title || '';
+    if (c.kind === 'button' || c.kind === 'link') {
+      const own = (el.tagName === 'INPUT' ? el.value : txt(el)) || el.getAttribute('aria-label') || el.title || '';
+      if (own) return own;
+      if (el.tagName === 'INPUT' && c.type === 'submit') return 'Submit';
+      // a button that is only a picture: the name its picture carries, else what its markup calls it
+      const pic = el.querySelector('img[alt],[aria-label],[title]'), svgT = el.querySelector('svg title');
+      const alt = (pic && (pic.getAttribute('alt') || pic.getAttribute('aria-label') || pic.getAttribute('title'))) || (svgT && txt(svgT)) || el.getAttribute('alt') || '';
+      if (alt.trim()) return alt.trim();
+      const cls = n => (n.getAttribute && n.getAttribute('class')) || '';
+      const hint = [el.id, el.getAttribute('name'), cls(el), el.getAttribute('data-action'), el.getAttribute('data-testid'), el.getAttribute('rel'),
+        ...[...el.querySelectorAll('[class]')].slice(0, 4).map(cls)].join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+      const word = rx => new RegExp('(^|[^a-z])(' + rx + ')([^a-z]|$)').test(hint);
+      if (word('prev|previous|back|left|tilbake|forrige')) return 'Back';
+      if (word('close|dismiss|cancel|lukk|avbryt')) return 'Close';
+      if (word('next|forward|continue|proceed|right|neste|videre|submit')) return 'Next';
+      return '';
+    }
     const opt = c.kind === 'radio' || c.kind === 'checkbox';
     const cell = opt ? el.closest('td,th') : null;
     const lone = cell && cell.querySelectorAll('input[type=radio],input[type=checkbox],[role=radio],[role=checkbox]').length === 1;
@@ -272,9 +288,9 @@ globalThis.gbxObserve = function () {
     const receipt = document.querySelector('.sd-completedpage');
     if (vis(receipt) && txt(receipt))
       return {reason: 'completed', why: 'SurveyJS displays its completion page'};
-    const doneRx = /^(?:your (?:response|answers?|submission|feedback|form) (?:has|have) been (?:recorded|submitted|received|sent|saved)|all done, thanks|survey completed?|(?:thank you|thanks)(?: very much| so much)?(?:,? ?for (?:completing|taking|filling|your (?:time|feedback|response|responses|answers|participation|submission|input))\b.*)?|(?:thank you|thanks)[.!]? your (?:response|answers?|submission|feedback) (?:has|have) been .*)[.!]?$/i;
+    const doneRx = /^(?:your (?:response|answers?|submission|feedback|form) (?:has|have) been (?:recorded|submitted|received|sent|saved)|all done, thanks|survey completed?|(?:thank you|thanks)(?: very much| so much)?(?:,? ?for (?:completing|taking|filling|your (?:time|feedback|response|responses|answers|participation|submission|input))\b.*)?|(?:thank you|thanks)[.!]? your (?:response|answers?|submission|feedback) (?:has|have) been .*|(?:tusen )?takk(?: skal du ha)?(?:,? ?for (?:at du (?:deltok|svarte|tok deg tid)|din deltakelse|deltakelsen|svarene|svaret|hjelpen|tiden|tilbakemeldingen|besvarelsen)(?:[ ,].*)?)?|(?:svarene dine|svaret ditt|besvarelsen(?: din)?) er (?:sendt|registrert|lagret|mottatt).*|unders[\u00f8o]kelsen er (?:fullf[\u00f8o]rt|ferdig|avsluttet))[.!]?$/i;
     // words of thanks on a page that still offers a way forward are a welcome, not a receipt
-    const onward = out.some(c => (c.kind === 'button' || c.kind === 'link') && /\b(next|continue|start|begin|proceed|submit|send)\b/i.test(c.label || ''));
+    const onward = out.some(c => (c.kind === 'button' || c.kind === 'link') && /\b(next|continue|start|begin|proceed|submit|send|neste|videre|fortsett|begynn)\b|>\s*$/i.test(c.label || ''));
     if (!onward && lines.some(s => s.length <= 160 && doneRx.test(s)))
       return {reason: 'completed', why: 'The page shows a completion message'};
     if (error) return {reason: 'error', why: 'The page reports an error and has no supported answer fields'};

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Velkommen (Neste)</title>
+<style>
+body{font-family:sans-serif;max-width:640px;margin:40px auto}
+label{display:block;margin:6px 0}
+.q{margin:18px 0}
+.btn{margin-top:16px;padding:8px 18px}
+.err{color:#b00}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app = document.getElementById('app'), answers = {};
+function show(html) { app.innerHTML = html; }
+function finish(thanks) {
+  show('<p>' + thanks + '</p><pre id="result"></pre>');
+  document.getElementById('result').textContent = JSON.stringify(answers);
+}
+function need(ok) {
+  let e = document.getElementById('err');
+  if (!e) { e = document.createElement('p'); e.id = 'err'; e.className = 'err'; app.appendChild(e); }
+  e.textContent = ok ? '' : 'Vennligst svar på alle spørsmål.';
+  return ok;
+}
+const NEXT = '<button type="button" class="btn">Neste</button>';
+function question() {
+  show('<form onsubmit="return false"><fieldset class="q"><legend>Hvor fornøyd er du?</legend>' +
+    ['Misfornøyd', 'Verken eller', 'Fornøyd'].map(o =>
+      '<label><input type="radio" name="fornoyd" value="' + o + '"> ' + o + '</label>').join('') +
+    '</fieldset>' + NEXT + '</form>');
+  app.querySelector('button').onclick = () => {
+    const c = app.querySelector('input[name=fornoyd]:checked');
+    if (!need(!!c)) return;
+    answers.fornoyd = c.value;
+    finish('Takk for at du deltok!');
+  };
+}
+function welcome() {
+  show('<h1>Velkommen</h1><p>Dette er en kort undersøkelse. Det tar omtrent ett minutt.</p>' + NEXT);
+  app.querySelector('button').onclick = question;
+}
+welcome();
+
+</script>
+</body>
+</html>

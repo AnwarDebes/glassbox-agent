@@ -80,7 +80,7 @@ async def main():
             rep = await panel.evaluate("() => { const r = gbxReport(); return {n: r.actions.length, rows: (r.html.match(/<tr><td>/g) || []).length, result: r.info.result}; }")
             extra.update(asked=asked, badges=sorted(badges), report=rep, pointer=len(pointer))
             st = await panel.inner_text("#status")
-            log = await panel.eval_on_selector_all("#log .st", "els => els.map(e => e.innerText.split('\\n')[0])")
+            log = await panel.eval_on_selector_all("#log .st:not(.runhead):not(.note):not(.end)", "els => els.map(e => e.innerText.split('\\n')[0])")
             body = " ".join((await page.inner_text("body")).split())[:300]
             await panel.close()
             await page.close()

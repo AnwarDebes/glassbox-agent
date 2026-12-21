@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Profil</title>
+<style>
+body{font-family:sans-serif;max-width:640px;margin:40px auto}
+label{display:block;margin:6px 0}
+.q{margin:18px 0}
+.btn{margin-top:16px;padding:8px 18px}
+.err{color:#b00}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app = document.getElementById('app'), answers = {};
+function show(html) { app.innerHTML = html; }
+function finish(thanks) {
+  show('<p>' + thanks + '</p><pre id="result"></pre>');
+  document.getElementById('result').textContent = JSON.stringify(answers);
+}
+function need(ok) {
+  let e = document.getElementById('err');
+  if (!e) { e = document.createElement('p'); e.id = 'err'; e.className = 'err'; app.appendChild(e); }
+  e.textContent = ok ? '' : 'Vennligst svar på alle spørsmål.';
+  return ok;
+}
+function step1() {
+  show('<form onsubmit="return false"><fieldset class="q"><legend>Hva er ditt kjønn?</legend>' +
+    ['Kvinne', 'Mann', 'Annet'].map(o =>
+      '<label><input type="radio" name="kjonn" value="' + o + '"> ' + o + '</label>').join('') +
+    '</fieldset><div class="q"><label for="alder">Hvor gammel er du?</label>' +
+    '<input type="number" id="alder" name="alder"></div>' +
+    '<button type="button" class="btn">Neste</button></form>');
+  app.querySelector('button').onclick = () => {
+    const c = app.querySelector('input[name=kjonn]:checked'), a = app.querySelector('#alder').value.trim();
+    if (!need(!!c && a !== '')) return;
+    answers.kjonn = c.value; answers.alder = a;
+    step2();
+  };
+}
+function step2() {
+  show('<form onsubmit="return false"><div class="q"><label for="alder2">Alder</label>' +
+    '<input type="text" id="alder2" name="alder2" maxlength="2"></div>' +
+    '<div class="q"><label for="kjonn2">Kjønn</label><select id="kjonn2" name="kjonn2">' +
+    '<option value="">Velg...</option><option>Kvinne</option><option>Mann</option></select></div>' +
+    '<button type="button" class="btn">Neste</button></form>');
+  app.querySelector('button').onclick = () => {
+    const a = app.querySelector('#alder2').value.trim(), k = app.querySelector('#kjonn2').value;
+    if (!need(a !== '' && k !== '')) return;
+    answers.alder2 = a; answers.kjonn2 = k;
+    finish('Takk for at du deltok!');
+  };
+}
+step1();
+
+</script>
+</body>
+</html>
