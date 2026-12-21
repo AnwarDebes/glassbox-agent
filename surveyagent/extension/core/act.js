@@ -28,6 +28,35 @@
   const key = (el, k, type) => el.dispatchEvent(new KeyboardEvent(type, {key: k, code: k === ' ' ? 'Space' : k.length === 1 ? 'Key' + k.toUpperCase() : k, bubbles: true, cancelable: true}));
   const enter = el => { const go = key(el, 'Enter', 'keydown'); key(el, 'Enter', 'keypress'); key(el, 'Enter', 'keyup');
     if (go && el.form) el.form.requestSubmit ? el.form.requestSubmit() : el.form.submit(); };
+  // Where the browser's own mouse should press: a spot in view where this control is really on top, in the
+  // coordinates of the whole tab. Null when it is covered, or in a frame whose place on the page cannot be read.
+  globalThis.gbxSpot = t => {
+    let dx = 0, dy = 0;
+    try { for (let w = window; w !== w.top; w = w.parent) { const f = w.frameElement; if (!f) return null; const r = f.getBoundingClientRect(); dx += r.left + f.clientLeft; dy += r.top + f.clientTop; } } catch (e) { return null; }
+    const root = t.getRootNode().elementFromPoint ? t.getRootNode() : document;
+    for (const r of [...t.getClientRects()].slice(0, 4)) {
+      const l = Math.max(r.left, 0), u = Math.max(r.top, 0), w = Math.min(r.right, innerWidth) - l, h = Math.min(r.bottom, innerHeight) - u;
+      if (w < 2 || h < 2) continue;
+      for (const [fx, fy] of [[.5, .5], [.25, .5], [.75, .5], [.5, .25], [.5, .75], [.1, .5]]) {
+        const x = l + w * fx, y = u + h * fy, hit = root.elementFromPoint(x, y);
+        if (hit && (hit === t || t.contains(hit))) return {x: x + dx, y: y + dy};
+      }
+    }
+    return null;
+  };
+  // Before real typing: the field has the cursor and what it holds is selected, so typing replaces it.
+  globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; const el = r.el;
+    if (document.activeElement !== el) el.focus({preventScroll: true});
+    if (el.isContentEditable) document.execCommand('selectAll', false, null); else if (el.select) el.select();
+    return (el.getRootNode().activeElement || document.activeElement) === el; };
+  globalThis.gbxHolds = (id, v) => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; return !r || !r.el.isConnected || !('value' in r.el) || String(r.el.value) === v; };
+  // A misspelt word in the name asked for is read as the closest word on the page, when nothing matched as written.
+  const near = (a, b) => { const lim = a.length >= 8 ? 2 : a.length >= 5 ? 1 : 0; if (!lim || Math.abs(a.length - b.length) > lim) return 99;
+    let p = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; }
+    return p[b.length] <= lim ? p[b.length] : 99; };
+  const respell = (text, cands) => { const vocab = new Set(cands.flatMap(c => gbxWords(c.label)));
+    return gbxWords(text).map(w => { if (vocab.has(w)) return w; let b = w, d = 99; vocab.forEach(v => { const k = near(w, v); if (k < d) { d = k; b = v; } }); return b; }).join(' '); };
   const textEl = text => {  // the smallest element whose text holds these words
     const want = low(text), walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let first = null, n = 0;
@@ -103,6 +132,10 @@
     if (!cands.length) return {ok: false, why: 'This page has no controls the agent may use', retry: true};
     const a = step.type === 'submit' ? 'click' : step.type === 'download' ? 'click' : step.a || step.type;
     const g = {a, target: step.type === 'submit' ? {text: 'submit'} : step.target, value: step.value, vk: step.vk || ''};
+    let respelt = '';
+    if (g.target && g.target.text && step.type !== 'submit') { const w = gbxWords(g.target.text);
+      if (!cands.some(c => gbxLevel(w, c.label) >= 3 || (c.alts || []).some(x => gbxLevel(w, x) >= 3))) { const fixed = respell(g.target.text, cands);
+        if (fixed !== w.join(' ')) { respelt = 'Read \u201c' + g.target.text + '\u201d as \u201c' + fixed + '\u201d. '; g.target = {...g.target, text: fixed}; } } }
     const feats = gbxGroundFeatures(g, cands, page);
     let best = -1, bs = -Infinity;
     const score = feats.map(f => { const s = gbxBrain('ground', f); return s[1] - s[0]; });
@@ -120,9 +153,9 @@
     let guard = '';
     if (step.type !== 'submit' && bs <= 0 && g.target && g.target.text) {
       const no = ['unfit', 'role_no', 'ord_no', 'near_no', 'disabled', 'sem_no'].concat(page.modal ? ['dlg_out'] : []);
-      const sure = feats.map((f, i) => i).filter(i => feats[i].includes('best') && feats[i].includes('m:exact') && !no.some(n => feats[i].includes(n)));
+      const sure = feats.map((f, i) => i).filter(i => feats[i].includes('best') && (feats[i].includes('m:exact') || (feats[i].includes('m:phrase') && cands[i].kind === 'link')) && !no.some(n => feats[i].includes(n)));
       if (sure.length) { best = sure.reduce((x, y) => score[y] > score[x] ? y : x); bs = 1;
-        guard = 'The model was unsure, but this control has exactly the name asked for' + (sure.length > 1 ? ' (one of ' + sure.length + ')' : '') + '.'; }
+        guard = 'The model was unsure, but this control carries the name asked for' + (sure.length > 1 ? ' (one of ' + sure.length + ')' : '') + '.'; }
     }
     if (a === 'scrollto' && g.target && g.target.text) {  // a heading or a line of text is as good a place to scroll to as a control
       const lv = best >= 0 && bs > 0 ? gbxLevel(gbxWords(g.target.text), cands[best].label) : 0, hit = lv < 4 ? textEl(g.target.text) : {};
@@ -141,13 +174,22 @@
       rule: gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
       submit: step.type === 'submit' || ((a === 'click') && (c.submit || ((c.kind === 'button' || c.kind === 'link') && SUBMIT.test(c.label)))),
       secretField: c.kind === 'password', href: c.href || ''};
-    if (guard) entry.guard = guard;
-    if (a === 'type' && step.enter) entry.submit = true;
-    if (!o.quiet) try { target.scrollIntoView({block: 'center'}); } catch (e) {}
+    if (guard || respelt) entry.guard = (respelt + guard).trim();
+    // sending a search is not handing in a form
+    entry.search = ['text', 'combo', 'textarea'].includes(c.kind) && (c.itype === 'search' || /search|s\u00f8k|query/i.test([c.label, ...(c.alts || [])].join(' ')));
+    if (a === 'type' && step.enter && !entry.search) entry.submit = true;
+    if (!o.quiet) try { target.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
     const at = center(target);
     if (o.dry) return {ok: true, entry, at};
     try {
       if (o.human) { outline(target, 700); await sleep(120); }
+      // Real input: say where to press, and the engine presses there with the browser's own mouse and keyboard.
+      const hard = isSel || (a === 'type' && /^(date|time|month|week|datetime-local|color|range)$/.test(c.itype));
+      if (o.real && !hard && a !== 'scrollto') {
+        const spot = gbxSpot(target), what = a === 'check' || a === 'uncheck' ? (c.checked !== (a === 'check') ? 'click' : '') : a === 'select' ? (c.checked && c.kind !== 'combo' ? '' : 'click') : a;
+        if (spot && what) return {ok: true, entry, at, real: {do: what, ...spot, id: c.id, pick: a === 'select' && c.kind === 'combo', blank: !!(el.closest && el.closest('a[target=_blank]'))}};
+        if (what) entry.note = 'Something covers this control, so it was used by script instead of the mouse.';
+      }
       const link = a === 'click' && (el.closest ? el.closest('a[href]') : null);
       if (link && link.target === '_blank' && /^https?:|^file:/.test(link.href)) return {ok: true, entry, at, openTab: link.href};
       if (a === 'click') click(target);
@@ -180,6 +222,9 @@
     } catch (e) { return {ok: false, why: 'The action failed: ' + String(e).slice(0, 140), entry}; }
     return {ok: true, entry, at};
   };
+  globalThis.gbxOption = value => { const want = gbxWords(value);
+    const opt = gbxScan().cands.filter(x => ['option', 'menuitem', 'radio'].includes(x.kind)).map(x => [gbxLevel(want, x.label), x]).sort((x, y) => y[0] - x[0])[0];
+    if (!opt || opt[0] < 3) return null; const t = __gbxScanEls[opt[1].id].target; t.scrollIntoView({block: 'nearest', behavior: 'instant'}); return gbxSpot(t); };
   // What the agent sees on this page, for the "Browser" view: counts and the names of the controls.
   globalThis.gbxSee = () => { const p = gbxScan();
     return {title: p.title, url: p.url, dialog: p.dialog, cands: p.cands.map(c => ({id: c.id, kind: c.kind, label: c.label || c.alts[0] || '', region: c.region, inView: c.inView}))}; };

@@ -63,6 +63,7 @@ async def main():
                     break
                 await asyncio.sleep(0.05)
             await panel.evaluate("f => { gbx.E.facts = f; gbx.E.rules = ''; }", list(facts))
+            await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tab_id)  # in front, as for a person using the side panel
             return page, panel
 
         async def close(*pages):
@@ -118,7 +119,7 @@ async def main():
         t = await until(panel, lambda t: t["ask"] or ended(t))
         asked = t["ask"] or ""
         n_before = t["count"]
-        await panel.click("#tasks .ask [data-act=once]")
+        await panel.dispatch_event("#tasks .ask [data-act=once]", "click")
         t = await until(panel, ended)
         check("careful: the form is filled without questions, and one approval is asked before it is handed in",
               "hands in the answers" in asked and n_before >= 8 and t["status"] == "done", (asked, n_before, t["status"], t["why"]))
@@ -133,7 +134,7 @@ async def main():
                 break
             if t["ask"]:
                 asks.append(t["ask"])
-                await panel.click("#tasks .ask [data-act=once]")
+                await panel.dispatch_event("#tasks .ask [data-act=once]", "click")
             await asyncio.sleep(0.05)
         check("ask every action: each of the two actions waits for approval", len(asks) == 2 and t["status"] == "done" and (await state()).get("reset") is True, (asks, t["status"], t["why"]))
         await close(page, panel)
@@ -141,7 +142,7 @@ async def main():
         page, panel = await open_pair(base + "/contact.html")
         await start(panel, "Click Send message", perm="careful")
         t = await until(panel, lambda t: t["ask"] or ended(t))
-        await panel.click("#tasks .ask [data-act=deny]")
+        await panel.dispatch_event("#tasks .ask [data-act=deny]", "click")
         t2 = await until(panel, ended)
         check("a denied approval stops the task and nothing is sent", bool(t["ask"]) and t2["status"] == "stopped" and "contact" not in await state(), (t["ask"], t2))
         await close(page, panel)
@@ -156,7 +157,7 @@ async def main():
             if ended(t3):
                 break
             if t3["ask"]:
-                await panel.click("#tasks .ask [data-act=once]")
+                await panel.dispatch_event("#tasks .ask [data-act=once]", "click")
             await asyncio.sleep(0.05)
         check("an approval question is withdrawn when the page under it changes, and the task carries on",
               bool(t["ask"]) and not t2["ask"] and "withdrawn" in t3["log"] and t3["status"] == "done", (t["ask"], t2["ask"], t3["status"], t3["why"]))
@@ -189,7 +190,7 @@ async def main():
         page, panel = await open_pair(base + "/login.html", login)
         await start(panel, "Log in", perm="careful")
         t = await until(panel, lambda t: t["ask"] or ended(t))
-        await panel.click("#tasks .ask [data-act=deny]")
+        await panel.dispatch_event("#tasks .ask [data-act=deny]", "click")
         t2 = await until(panel, ended)
         check("careful: using a saved login needs approval first", "Log in on 127.0.0.1" in (t["ask"] or "") and t2["status"] == "stopped" and "login" not in await state(), (t["ask"], t2["status"]))
         await close(page, panel)
@@ -217,6 +218,20 @@ async def main():
         check("a name that is not on the page is still refused", r["status"] == "failed", (r["status"], r["why"]))
         await close(page, panel)
 
+        page, panel = await open_pair((PAGES / "trusted.html").as_uri())
+        r = await run(panel, 'Click Pres me. Type "Ada 1" into Nickname. Tick "Tick me". Hover over Tools. Click Export. Click Inside frame. Type lofi into Search videos and press Enter')
+        got = await page.evaluate("() => real")
+        check("real input: clicks, keys, ticks, hover menus, frames and Enter all count on a page that ignores scripted events, and a typo is read right",
+              r["status"] == "done" and got == {"button": True, "keys": 6, "text": "Ada 1", "tick": True, "menu": True, "frame": True, "search": "lofi"}, (r["status"], r["why"], got))
+        n_tabs = len(ctx.pages)
+        r = await run(panel, "Click Open the other page. Read the page title")
+        check("a real click on a link that opens a new tab: the task follows it", r["status"] == "done" and len(ctx.pages) == n_tabs + 1 and "Only real" not in r["outputs"][0]["text"], (r["status"], r["why"], r["outputs"]))
+        await panel.evaluate("() => { gbx.E.set.real = false; }")
+        await sw.evaluate("async () => { const t = (await chrome.tabs.query({})).find(t => t.url.includes('trusted.html') && !t.url.includes('sidepanel')); await chrome.tabs.update(t.id, {active: true}); }")
+        r = await run(panel, "Click Press me")
+        check("with the setting off it works by script, as before", r["status"] == "done" and (await page.evaluate("() => real.fake || 0")) > 0, r["why"])
+        await close(*[p for p in ctx.pages if p is not probe])
+
         # ---- 6. paces
         page, panel = await open_pair(base + "/contact.html")
         r = await run(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter', mode="human")
@@ -227,9 +242,9 @@ async def main():
         await start(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter. Click Reset', mode="step", perm="bypass")
         t = await until(panel, lambda t: t["status"] == "paused" or ended(t))
         mid = await state()
-        await panel.click("#tasks [data-act=go]")
+        await panel.dispatch_event("#tasks [data-act=go]", "click")
         await until(panel, lambda t: t["status"] == "paused" or ended(t))
-        await panel.click("#tasks [data-act=go]")
+        await panel.dispatch_event("#tasks [data-act=go]", "click")
         t3 = await until(panel, ended)
         check("step pace: one step, then it waits for \u201cNext step\u201d", t["status"] == "paused" and mid.get("f_name") == "Ada" and "f_news" not in mid and t3["status"] == "done" and (await state()).get("reset") is True,
               (t["status"], mid, t3["status"]))
@@ -241,7 +256,7 @@ async def main():
         t = await until(panel, lambda t: t["need"] or ended(t))
         clicked = await page.evaluate("() => window.clicks")
         await page.click("#human")
-        await panel.click("#tasks [data-act=resume]")
+        await panel.dispatch_event("#tasks [data-act=resume]", "click")
         t2 = await until(panel, ended)
         check("human verification: the agent stops, touches nothing, and goes on after the person has done it",
               "human verification" in (t["need"] or "") and clicked == 0 and t2["status"] == "done" and await page.evaluate("() => window.clicks") == 1, (t["need"], clicked, t2["status"], t2["why"]))
@@ -254,26 +269,26 @@ async def main():
         plan = await panel.eval_on_selector_all("#plan li", "els => els.map(e => [e.className.trim(), e.querySelector('.what').textContent, !!e.querySelector('.clause')])")
         check("the plan under the box shows each sentence as a step with its rule, and marks what is not understood",
               len(plan) == 3 and plan[0][1].startswith("Click") and plan[0][2] and plan[1][1].startswith("Type") and plan[2][0] == "unknown", plan)
-        await panel.click("#run")
+        await panel.dispatch_event("#run", "click")
         t = await until(panel, ended)
         check("Run task carries out the understood steps and skips the other", t["status"] == "done" and (await state()).get("f_name") == "Ada" and "Not understood" in t["log"], (t["status"], t["why"]))
-        await panel.click(".views [data-view=memory]")
+        await panel.dispatch_event(".views [data-view=memory]", "click")
         await panel.fill("#fkey", "password")
         await panel.fill("#fval", "hunter-two")
-        await panel.click("#addfact button.primary")
+        await panel.dispatch_event("#addfact button.primary", "click")
         need_site = await panel.evaluate("() => gbx.E.facts.length")
         await panel.fill("#fsite", "127.0.0.1")
-        await panel.click("#addfact button.primary")
+        await panel.dispatch_event("#addfact button.primary", "click")
         row = await panel.inner_text("#facts .fact")
         check("memory: a secret needs its site, is hidden in the list, and one click forgets it", need_site == 0 and "hunter-two" not in row and "127.0.0.1" in row, (need_site, row))
-        await panel.click("#facts [data-act=del]")
+        await panel.dispatch_event("#facts [data-act=del]", "click")
         check("memory is empty again after Forget", await panel.evaluate("() => gbx.E.facts.length") == 0)
-        await panel.click(".views [data-view=settings]")
-        await panel.click("#presets [data-p=bypass]")
+        await panel.dispatch_event(".views [data-view=settings]", "click")
+        await panel.dispatch_event("#presets [data-p=bypass]", "click")
         grid = await panel.evaluate("() => [gbx.E.set.perm, Object.values(gbx.E.set.grid).every(v => v === 'allow')]")
         check("settings: Bypass permissions allows every kind of action", grid == ["bypass", True], grid)
-        await panel.click(".views [data-view=browser]")
-        await panel.click("#scan")
+        await panel.dispatch_event(".views [data-view=browser]", "click")
+        await panel.dispatch_event("#scan", "click")
         await asyncio.sleep(0.5)
         seen = await panel.locator("#seen .seen").count()
         tabrows = await panel.locator("#tabs .tab").count()
@@ -281,7 +296,7 @@ async def main():
         if a.shots:
             for v in ("tasks", "browser", "memory", "settings"):
                 await panel.set_viewport_size({"width": 400, "height": 900})
-                await panel.click(f".views [data-view={v}]")
+                await panel.dispatch_event(f".views [data-view={v}]", "click")
                 await panel.screenshot(path=str(Path(a.shots) / f"panel_{v}.png"), full_page=True)
             await panel.set_viewport_size({"width": 1280, "height": 900})
             await panel.screenshot(path=str(Path(a.shots) / "dashboard.png"), full_page=True)

@@ -113,7 +113,7 @@
         if (b && x.slice(b[0].length).trim()) { role = r; x = ' ' + x.slice(b[0].length); break; }
       }
       x = x.replace(/\s(?:page|section|screen)\s*$/i, ' ').replace(/^\s*(?:the|a|an)\s+/i, ' ');
-      const text = txt(x);
+      const text = txt(x.replace(/^\s*(?:inside|into|in|on)\s+(?=\S)/i, ' '));
       return text || role || ord ? {text, role, ord, near} : null; };
     const val = x => { const v = txt(x), r = /^(?:my|the saved|the stored|mitt?|min)\s+(.+)$/i.exec(one(x) !== null ? '' : v);
       return r ? {ref: low(r[1]).replace(/\s+(?:from|in) (?:memory|my profile)$/, '')} : {value: v}; };
@@ -240,6 +240,28 @@
     }
   }
 
+  // Sites people name without an address, and requests that name what to find rather than what to press.
+  const SITES = {youtube: 'www.youtube.com', google: 'www.google.com', gmail: 'mail.google.com', wikipedia: 'www.wikipedia.org', facebook: 'www.facebook.com', instagram: 'www.instagram.com',
+    twitter: 'x.com', reddit: 'www.reddit.com', linkedin: 'www.linkedin.com', netflix: 'www.netflix.com', spotify: 'open.spotify.com', amazon: 'www.amazon.com', github: 'github.com',
+    tiktok: 'www.tiktok.com', twitch: 'www.twitch.tv'};
+  const off1 = (a, b) => { if (a === b) return true; if (a.length < 6 || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); };
+  globalThis.gbxSite = name => { const n = low(name).replace(/^(?:the|www\.)\s*/, '').replace(/\.(?:com|org)$/, '').replace(/\s+(?:site|website|page)$/, '');
+    const k = Object.keys(SITES).find(s => off1(n, s)); return k ? {name: k, host: SITES[k]} : null; };
+  function goal(m) {
+    const back = x => String(x).replace(/\s*\u0001(\d+)\u0001\s*/g, (z, i) => ' ' + m.Q[+i] + ' ').replace(/\s+/g, ' ').trim(), s = m.s;
+    let r = /^(?:open(?: up)?|go to|visit|launch|start|navigate to|\u00e5pne|g\u00e5 til)\s+(\S+(?: (?:site|website))?)$/i.exec(s), w = r && !m.U.length && gbxSite(r[1]);
+    if (w) return {type: 'open', url: 'https://' + w.host + '/', newtab: false};
+    r = /^(?:search|look|find|play|watch|s\u00f8k|finn)(?: me)?(?: up)?(?: for| etter)?\s+(.+?)\s+(?:on|in|inside|at|from|p\u00e5|i)\s+(\S+)$/i.exec(s);
+    w = r && gbxSite(r[2]); let q = w && r[1];
+    if (!w) { r = /^search (?:on |in |inside )?(\S+) for (.+)$/i.exec(s); w = r && gbxSite(r[1]); q = w && r[2]; }
+    if (w) return w.name === 'google' ? {type: 'search', q: back(q)} : {type: 'sitesearch', site: w.host, q: back(q)};
+    r = /^(?:find me|finn meg|show me (?=.*\b(?:videos?|channel)\b))\s*(?:the |a |an )?(.+)$/i.exec(s);
+    if (r && !/\b(?:page|siden)$/i.test(s)) { q = back(r[1]).replace(/^(?:information|info|results) (?:about|on|for)\s+/i, '');
+      return /\b(?:videos?|channel|kanal)\b/i.test(q) ? {type: 'sitesearch', site: SITES.youtube, q: q.replace(/\b(videos?|channel) (?:to|of|by|from)\b/i, '$1')} : {type: 'search', q}; }
+    return null;
+  }
   const q = s => '\u201c' + s + '\u201d';
   const tdesc = t => !t ? '' : [t.ord ? (t.ord < 0 ? 'last' : ['', 'first', 'second', 'third', 'fourth', 'fifth'][t.ord] || t.ord + 'th') : '',
     t.text ? q(t.text) : '', t.role || (t.text ? '' : 'control'), t.near ? 'next to ' + q(t.near) : ''].filter(Boolean).join(' ');
@@ -247,6 +269,7 @@
   globalThis.gbxDescribe = s => ({
     open: () => (s.newtab ? 'Open in a new tab: ' : 'Open ') + s.url, newtab: () => 'Open a new tab' + (s.url ? ' with ' + s.url : ''),
     newwindow: () => 'Open a new window' + (s.url ? ' with ' + s.url : ''), search: () => 'Search the web for ' + q(s.q),
+    sitesearch: () => 'Search ' + s.site.replace(/^www\./, '') + ' for ' + q(s.q),
     back: () => 'Go back', forward: () => 'Go forward', reload: () => 'Reload the page',
     closetab: () => 'Close ' + (s.which ? 'the tab matching ' + q(s.which) : s.index ? 'tab ' + s.index : s.rel ? 'the ' + s.rel + ' tab' : 'this tab'),
     switchtab: () => 'Switch to ' + (s.which ? 'the tab matching ' + q(s.which) : s.index ? 'tab ' + s.index : 'the ' + s.rel + ' tab'),
@@ -275,6 +298,8 @@
 
   // One sentence → one step. The model's best supported class whose details can be read wins.
   globalThis.gbxParseStep = src => {
+    const g = goal(mask(src));
+    if (g) { const step = {...g, src, standing: false, rule: '', score: 1, margin: 1}; step.text = gbxDescribe(step); return step; }
     const m = mask(src), feats = gbxIntentFeatures(src), model = GBX_AGENT.intent, sc = gbxBrain('intent', feats);
     const order = sc.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]).slice(0, 6);
     for (const [v, k] of order) {

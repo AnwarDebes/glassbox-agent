@@ -184,13 +184,13 @@ const PRESET_TEXT = {ask: ['Ask before every action', 'Nothing happens on a page
 function drawSettings() {
   $('presets').innerHTML = Object.entries(PRESET_TEXT).map(([p, [name, text]]) => `<button role="radio" data-p="${p}" aria-checked="${E.set.perm === p}"><b>${name}</b><small>${text}</small></button>`).join('');
   $('grid').innerHTML = Object.entries(E.CATS).map(([c, name]) => `<label>${esc(name)}<select data-c="${c}">${['allow', 'ask', 'deny'].map(v => `<option value="${v}" ${E.set.grid[c] === v ? 'selected' : ''}>${({allow: 'Allow', ask: 'Ask me', deny: 'Never'})[v]}</option>`).join('')}</select></label>`).join('');
-  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group;
+  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group; $('real').checked = E.set.real;
   document.body.classList.toggle('norules', !E.set.showRules);
 }
 $('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; E.set.perm = b.dataset.p; E.set.grid = {...E.PRESETS[b.dataset.p]}; E.save(); drawSettings(); drawComposer(); });
 $('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (!c) return; E.set.grid[c] = e.target.value;
   E.set.perm = Object.keys(E.PRESETS).find(p => Object.keys(E.CATS).every(k => E.PRESETS[p][k] === E.set.grid[k])) || 'custom'; E.save(); drawSettings(); drawComposer(); });
-for (const id of ['brain', 'timeout', 'showRules', 'group']) $(id).onchange = () => { const el = $(id); E.set[id] = el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value;
+for (const id of ['brain', 'timeout', 'showRules', 'group', 'real']) $(id).onchange = () => { const el = $(id); E.set[id] = el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value;
   globalThis.GBX_BRAIN = E.set.brain; E.save(); drawSettings(); drawPlan(); };
 $('clearhist').onclick = () => { E.tasks = E.tasks.filter(t => !t.ended); E.saveTasks(); E.changed(); };
 

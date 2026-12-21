@@ -50,6 +50,10 @@ is('Forget my password', 'forget', {key: 'password'}); is('Forget everything', '
 is('Bookmark this page', 'bookmark'); is('Zoom in', 'zoomin');
 is('Never click Reset', 'never'); is('Stop if the page says Sold out', 'stopif'); is('Skip questions about income', 'skip');
 is('For gender, choose Kvinne', 'answer'); is('Always choose Neutral', 'prefer');
+is('find me mester beast channel', 'sitesearch', {site: 'www.youtube.com', q: 'mester beast channel'});
+is('search youtube for mister beast', 'sitesearch', {q: 'mister beast'}); is('Search for lofi music on yotube', 'sitesearch', {q: 'lofi music'});
+is('open youtube', 'open', {url: 'https://www.youtube.com/'}); is('Find me cheap flights', 'search', {q: 'cheap flights'});
+is('click inside youtube', 'click', {'target.text': 'youtube'});
 is('Be nice to the survey', 'unknown'); is('hello', 'unknown');
 // a secret never stays in the text that is kept
 assert.ok(!one('Remember my password for 127.0.0.1 is tsetlin-demo-1').src.includes('tsetlin-demo-1'));

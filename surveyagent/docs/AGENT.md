@@ -75,6 +75,16 @@ Two things hold in every mode, bypass included:
 * A page that asks whether you are human is handed back to you. The agent does not attempt it; the task waits
   with **Continue** until you have done it yourself.
 
+### Real mouse and keyboard (2.2.0)
+
+Clicks, hovering and typing go through the browser's own input (`chrome.debugger`), so controls
+that ignore events made by a script work too. Chrome shows a "debugging" bar while a task
+does this; its Cancel button stops the task. Date fields, colour fields and native drop-downs are still set by script,
+as is any control that something covers. **Settings → Use the real mouse and keyboard** turns it off.
+
+A misspelt name is read as the closest word on the page and the log says so. `Find me ...`, `Search youtube for ...`
+and `Open youtube` are understood for a short list of well-known sites; a search on a site uses that site's search box.
+
 ### Memory
 
 **Memory** lists what the agent knows about you: facts (`email`, `age`, `password` for a site, …) and the
@@ -134,8 +144,9 @@ open-source projects that preceded this version.
   goal such as "book me a flight" requires.
 * The intent model is weaker than the neural baseline on phrasings unlike its training templates. When a
   sentence is not understood, the plan says so before anything runs; rephrase with a plain verb.
-* Hovering sends the mouse events a script can send. Menus that open only through the browser's own `:hover`
-  state do not open.
+* Real input needs the tab in front. In a background tab (**New tab** tasks) controls are used by script, which some
+  sites ignore and which does not open menus that depend on the browser's own hover state.
+* The benchmark figures were measured before real input was added.
 * Pages the browser does not let extensions read (`chrome://`, the Web Store, the new-tab page) cannot be worked on.
 * File uploads, drag and drop, drawing, and anything inside a cross-origin frame the extension cannot enter are
   not supported.

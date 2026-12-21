@@ -125,6 +125,7 @@ async def main():
                     break
                 await asyncio.sleep(0.05)
             await panel.evaluate("f => { gbx.E.facts = f; gbx.E.rules = ''; }", task[4] if len(task) > 4 else [])
+            await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tab_id)  # in front, so that real input is used
             c = Ctx()
             t0 = time.time()
             try:

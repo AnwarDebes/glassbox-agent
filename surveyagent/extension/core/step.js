@@ -255,6 +255,11 @@
       return {done: false, key, entry, at: {x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2}};
     }
     unmark();
+    if (opts.real && globalThis.gbxSpot && ['radio', 'checkbox', 'button', 'link'].includes(c.kind)) {
+      try { t.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
+      const spot = gbxSpot(t);
+      if (spot) return {done: false, key, entry, real: {do: 'click', ...spot}};
+    }
     try {
       flash(t);
       if (c.kind === 'radio' || c.kind === 'checkbox') {
