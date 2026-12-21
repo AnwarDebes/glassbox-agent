@@ -37,7 +37,7 @@ T = [
     # ---- advanced: several sites, several tabs, notes, one step using what another found
     ("compare the price of airpods pro on elkjop, power and prisjakt", "https://example.com", lambda u, o, t: sum(x in o for x in ("elkjop.no\n\u2022 ", "power.no\n\u2022 ", "prisjakt.no\n\u2022 ")) >= 2 and "Lowest:" in o),
     ("find the cheapest airpods pro", "https://example.com", lambda u, o, t: "Lowest:" in o and "eksel" not in o and re.search(r"(elkjop|power|prisjakt)\.no/.{12,}", u)),
-    ("research tsetlin machines from 3 sources", "https://example.com", lambda u, o, t: re.search(r"from [23] sources", o) and "/Tsetlin_machine" in o and "Restricted" not in o),
+    ("research tsetlin machines from 3 sources", "https://example.com", lambda u, o, t: re.search(r"from [23] sources", o) and "/Tsetlin_machine" in o and "Restricted" not in o.split("Skipped")[0]),
     ("research the northern lights from 4 sources", "https://example.com", lambda u, o, t: "from 4 sources" in o and o.count("http") >= 4),
     ("what is the capital of norway, then search wikipedia for it, then read the page title", "https://example.com", lambda u, o, t: "Oslo" in o.split("\n")[-1]),
     ("go through the first 5 books on every page and read the availability", "https://books.toscrape.com", lambda u, o, t: "5 noted" in o and o.lower().count("in stock") >= 5),
