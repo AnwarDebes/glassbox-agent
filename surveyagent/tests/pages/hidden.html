@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hidden things</title></head><body>
+<button id="m" aria-expanded="false" aria-label="Menu">=</button><div id="menu"></div><div style="height:2600px">A long page.</div><div id="end"></div>
+<div id="pop" role="dialog" style="position:fixed;inset:60px;background:#eef"><p>Join our club!</p><button onclick="pop.remove()">No thanks</button></div>
+<script>window.got = []; const add = (box, n) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => got.push(n); box.append(b); };
+m.onclick = () => { m.setAttribute('aria-expanded', 'true'); if (!menu.children.length) add(menu, 'Pricing'); };
+addEventListener('scroll', () => { if (scrollY > 1200 && !end.children.length) add(end, 'Late button'); });</script></body></html>

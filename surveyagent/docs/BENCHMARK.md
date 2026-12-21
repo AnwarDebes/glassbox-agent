@@ -24,8 +24,29 @@ fast pace, and checked against what the site recorded. A task counts only if the
 | Standing rules | 2 | 2 | 2 |
 | **All** | **45** | **45 (100.0%)** | **45 (100.0%)** |
 
-Median time per task: 235 ms (Tsetlin), 432 ms (neural), page loads included. The neural agent's time
+Median time per task: 669 ms (Tsetlin), 848 ms (neural), page loads included. The neural agent's time
 includes loading its weights (about 0.7 MB) into each page; per decision the network is the faster of the two (table below).
+
+## Reaching goals: the planner
+
+The planner (`extension/core/planner.js`) turns a goal into actions. After every action the situation is written as
+yes/no facts and the model picks one of 17 next actions. Both models learned from the same situations, labelled by a
+hand-written teacher, in a small made-up web (`train/plan_world.cjs`) where pages load slowly, fail, lack the thing looked
+for, or show a cookie or robot question. 13879 situations were kept out of training.
+
+| | Tsetlin Machine | Neural network | The teacher |
+|---|---|---|---|
+| Right next action in unseen situations | 99.84% | 99.88% | 100% |
+| Goals reached, nothing goes wrong (2000 goals) | 95.5% | 95.5% | 95.5% |
+| Goals reached, some trouble (2000 goals) | 79.4% | 79.4% | 79.4% |
+| Goals reached, a lot of trouble (2000 goals) | 66.3% | 66.3% | 66.3% |
+| Ran in circles, a lot of trouble | 0.0% | 0.0% | 0.0% |
+| Size | 2353 clauses | 2737 weights | |
+| Can show why it chose an action | yes: the clause that fired | no | |
+
+This is the kind of decision a Tsetlin Machine is well suited to: few facts, clear conditions, and a rule to read for every
+choice. The network is as accurate, so the gain is that the choices can be read, not that they are better. Not every goal can be reached: some of the
+made-up sites have no such channel or never load, and there stopping is right. The teacher sets the ceiling for both.
 
 ## 2. Held-out accuracy of the models
 
@@ -41,8 +62,8 @@ and words kept out of training, and pages built from a different vocabulary with
 | Size, intent | 4507 clauses, 5183 literals | 109102 weights |
 | Size, grounding | 375 clauses, 2197 literals | 2658 weights |
 | Training time, intent / grounding | 46.6 s / 13.8 s | 8.3 s / 1.5 s |
-| One intent decision in the browser | 0.182 ms | 0.023 ms |
-| Ranking a page of 40 controls | 0.894 ms | 0.066 ms |
+| One intent decision in the browser | 0.202 ms | 0.017 ms |
+| Ranking a page of 40 controls | 0.682 ms | 0.052 ms |
 | Can show why it decided | yes: the clause that fired | no |
 
 ## 3. What was tried to close the gap in understanding

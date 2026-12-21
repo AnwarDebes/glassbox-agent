@@ -2,7 +2,8 @@
 // gbxScan() returns {cands, title, url, dialog}; the elements are kept in globalThis.__gbxScanEls by id.
 // Unlike page.js (which keeps to the survey and leaves out menus and footers) this lists the whole page,
 // open shadow roots included. Frames are scanned one by one by the engine.
-globalThis.gbxScan = () => {
+globalThis.gbxScan = opts => {
+  const wantCtx = !opts || opts.ctx !== false;  // the text around each control is slow to read on a long page; only some steps need it
   const SEL = 'a[href],button,input,textarea,select,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[role=radio],' +
     '[role=switch],[role=option],[role=combobox],[role=textbox],[role=searchbox],[contenteditable=""],[contenteditable=true],[onclick],[tabindex]';
   const ROLEKIND = {button: 'button', link: 'link', tab: 'tab', menuitem: 'menuitem', checkbox: 'checkbox', radio: 'radio', switch: 'switch',
@@ -98,7 +99,7 @@ globalThis.gbxScan = () => {
     }
     if (kind === 'other') { const up = el.parentElement && el.parentElement.closest('a[href],button,[role=button],[role=link]'); if (up) continue; }
     if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT' && el.tagName !== 'TEXTAREA' && ['checkbox', 'radio', 'switch', 'combo'].includes(kind) && el.querySelector('input,select')) continue;
-    const r = target.getBoundingClientRect(), box = el.closest(BOX), label = nameOf(el, kind);
+    const r = target.getBoundingClientRect(), box = wantCtx || kind === 'radio' || kind === 'option' ? el.closest(BOX) : null, label = nameOf(el, kind);
     const boxText = box ? txt(box, 400) : '';
     const c = {id: cands.length, kind, label, itype: el.tagName === 'INPUT' ? (el.type || 'text') : '', auto: el.getAttribute('autocomplete') || '',
       alts: [el.getAttribute('placeholder'), hint(el), el.title, kind === 'link' ? (el.getAttribute('href') || '').split(/[?#]/)[0].split('/').filter(Boolean).pop() : '']

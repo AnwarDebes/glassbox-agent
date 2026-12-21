@@ -1,0 +1,71 @@
+{
+ "tm": {
+  "smooth": {
+   "goals": 2000,
+   "reached": 0.955,
+   "gave_up_rightly": 0.0405,
+   "endless": 0,
+   "actions": 2.9875
+  },
+  "usual": {
+   "goals": 2000,
+   "reached": 0.794,
+   "gave_up_rightly": 0.189,
+   "endless": 0,
+   "actions": 3.978
+  },
+  "rough": {
+   "goals": 2000,
+   "reached": 0.6635,
+   "gave_up_rightly": 0.328,
+   "endless": 0,
+   "actions": 5.0545
+  }
+ },
+ "nn": {
+  "smooth": {
+   "goals": 2000,
+   "reached": 0.955,
+   "gave_up_rightly": 0.0405,
+   "endless": 0,
+   "actions": 2.9875
+  },
+  "usual": {
+   "goals": 2000,
+   "reached": 0.794,
+   "gave_up_rightly": 0.189,
+   "endless": 0,
+   "actions": 3.978
+  },
+  "rough": {
+   "goals": 2000,
+   "reached": 0.6635,
+   "gave_up_rightly": 0.328,
+   "endless": 0,
+   "actions": 5.0545
+  }
+ },
+ "teacher": {
+  "smooth": {
+   "goals": 2000,
+   "reached": 0.955,
+   "gave_up_rightly": 0.0405,
+   "endless": 0,
+   "actions": 2.9875
+  },
+  "usual": {
+   "goals": 2000,
+   "reached": 0.794,
+   "gave_up_rightly": 0.189,
+   "endless": 0,
+   "actions": 3.978
+  },
+  "rough": {
+   "goals": 2000,
+   "reached": 0.6635,
+   "gave_up_rightly": 0.328,
+   "endless": 0,
+   "actions": 5.0545
+  }
+ }
+}

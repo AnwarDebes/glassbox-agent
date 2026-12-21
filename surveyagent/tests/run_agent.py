@@ -203,7 +203,7 @@ async def main():
         tabs = await sw.evaluate("async () => (await chrome.tabs.query({})).map(t => t.url)")
         check("three tasks run at the same time in three tabs and all finish",
               [x[0] for x in both] == ["done"] * 3 and "Returns" in both[0][1] and "Red Lamp" in both[1][1] and (await state()).get("cart") == ["Red Lamp"]
-              and any(u.endswith("help.html") for u in tabs) and any(u.endswith("products.html") for u in tabs), (both, tabs))
+              and any(u.endswith("help.html") for u in tabs) and any(u.endswith("products.html") for u in tabs), (await state(), await panel.evaluate("() => JSON.stringify(gbx.E.tasks[0].log)"), both, tabs))
         cards = await panel.locator("#tasks .task").count()
         check("the panel shows a card for each task", cards == 3, cards)
         if a.shots:
@@ -223,6 +223,8 @@ async def main():
         got = await page.evaluate("() => real")
         check("real input: clicks, keys, ticks, hover menus, frames and Enter all count on a page that ignores scripted events, and a typo is read right",
               r["status"] == "done" and got == {"button": True, "keys": 6, "text": "Ada 1", "tick": True, "menu": True, "frame": True, "search": "lofi"}, (r["status"], r["why"], got))
+        r = await run(panel, "Click Runaway")
+        check("a button that moves away under the mouse is still pressed, exactly once", r["status"] == "done" and await page.evaluate("() => window.caught") == 1, (r["status"], r["why"], await page.evaluate("() => window.caught")))
         n_tabs = len(ctx.pages)
         r = await run(panel, "Click Open the other page. Read the page title")
         check("a real click on a link that opens a new tab: the task follows it", r["status"] == "done" and len(ctx.pages) == n_tabs + 1 and "Only real" not in r["outputs"][0]["text"], (r["status"], r["why"], r["outputs"]))
@@ -231,6 +233,31 @@ async def main():
         r = await run(panel, "Click Press me")
         check("with the setting off it works by script, as before", r["status"] == "done" and (await page.evaluate("() => real.fake || 0")) > 0, r["why"])
         await close(*[p for p in ctx.pages if p is not probe])
+
+        page, panel = await open_pair((PAGES / "results.html").as_uri())
+        r = await run(panel, "Open the second result", cookies="reject")
+        check("a cookie question in the way is answered as chosen, and the second result is opened, not the ad", r["status"] == "done" and page.url.endswith("welcome_neste.html") and "Reject all" in json.dumps(r["log"]), (r["status"], r["why"], page.url))
+        await close(page, panel)
+        page, panel = await open_pair((PAGES / "results.html").as_uri())
+        await start(panel, "Open the first result", perm="bypass", interactive=True)
+        t = await until(panel, lambda t: t["status"] == "needs-you" or ended(t))
+        await panel.dispatch_event("#tasks [data-act=choose] >> nth=1", "click")
+        t2 = await until(panel, ended)
+        check("without a choice in Settings the person is asked about cookies, then the task goes on", t["status"] == "needs-you" and t2["status"] == "done" and page.url.endswith("fix_text.html"), (t["status"], t2["status"], t2["why"], page.url))
+        await close(page, panel)
+        page, panel = await open_pair(base + "/index.html")
+        await start(panel, "Click Load everything", perm="bypass", interactive=True, timeout=1)
+        t = await until(panel, lambda t: t["status"] == "needs-you" or ended(t))
+        opts = await panel.eval_on_selector_all("#tasks [data-act=choose]", "els => els.map(e => e.textContent)")
+        await panel.dispatch_event("#tasks [data-act=choose] >> nth=0", "click")
+        t2 = await until(panel, ended)
+        check("a name that only half fits is not guessed: the closest ones are offered and the chosen one is used", t["status"] == "needs-you" and opts == ["Load more"] and t2["status"] == "done", (t["status"], opts, t2["status"], t2["why"]))
+        await close(page, panel)
+
+        page, panel = await open_pair((PAGES / "hidden.html").as_uri())
+        r = await run(panel, "Click Pricing. Click Late button. Read the page title")
+        check("a button that is not in sight is looked for: pop-up closed, menu opened, scrolled on", r["status"] == "done" and await page.evaluate("() => window.got.join()") == "Pricing,Late button", (r["status"], r["why"], await page.evaluate("() => window.got.join()"), [e.get("text") for e in r["log"] if e["t"] == "step"]))
+        await close(page, panel)
 
         # ---- 6. paces
         page, panel = await open_pair(base + "/contact.html")
@@ -287,7 +314,7 @@ async def main():
         await panel.dispatch_event("#presets [data-p=bypass]", "click")
         grid = await panel.evaluate("() => [gbx.E.set.perm, Object.values(gbx.E.set.grid).every(v => v === 'allow')]")
         check("settings: Bypass permissions allows every kind of action", grid == ["bypass", True], grid)
-        await panel.dispatch_event(".views [data-view=browser]", "click")
+        await panel.dispatch_event("[data-view=browser]", "click")
         await panel.dispatch_event("#scan", "click")
         await asyncio.sleep(0.5)
         seen = await panel.locator("#seen .seen").count()
@@ -296,7 +323,7 @@ async def main():
         if a.shots:
             for v in ("tasks", "browser", "memory", "settings"):
                 await panel.set_viewport_size({"width": 400, "height": 900})
-                await panel.dispatch_event(f".views [data-view={v}]", "click")
+                await panel.dispatch_event(f"[data-view={v}]", "click")
                 await panel.screenshot(path=str(Path(a.shots) / f"panel_{v}.png"), full_page=True)
             await panel.set_viewport_size({"width": 1280, "height": 900})
             await panel.screenshot(path=str(Path(a.shots) / "dashboard.png"), full_page=True)

@@ -1,0 +1,17 @@
+{
+ "facts": 67,
+ "actions": 17,
+ "train_rows": 50054,
+ "held_out": 13879,
+ "tm": {
+  "accuracy": 0.9984148713884285,
+  "clauses": 2353,
+  "literals": 15726,
+  "train_s": 41.4
+ },
+ "nn": {
+  "accuracy": 0.9988471791915844,
+  "parameters": 2737,
+  "train_s": 3.2
+ }
+}

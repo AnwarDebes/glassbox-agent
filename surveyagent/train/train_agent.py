@@ -270,4 +270,5 @@ def main():
     print("agent_model.js", (core / "agent_model.js").stat().st_size // 1024, "KiB; nn_model.js", (core / "nn_model.js").stat().st_size // 1024, "KiB")
 
 
-main()
+if __name__ == "__main__":
+    main()

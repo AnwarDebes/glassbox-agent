@@ -4,6 +4,9 @@ A Chrome extension that does things in your browser from instructions in plain w
 fill forms, log in, work across tabs, read things out. Every choice is made by a Tsetlin Machine and shown
 with the rule behind it, and everything it knows about you is a list you can edit and delete.
 
+Give it a goal ("find the latest video from MrBeast") and a Tsetlin Machine planner picks one action after another, from what
+it sees, until the goal is reached.
+
 It began as a survey answerer (versions 1.x); answering a survey is now one of its skills.
 
 * `surveyagent/extension/` is the extension. Load it unpacked in Chrome (`chrome://extensions`, Developer mode).

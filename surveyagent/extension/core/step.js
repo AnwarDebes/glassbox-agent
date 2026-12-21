@@ -258,6 +258,7 @@
     if (opts.real && globalThis.gbxSpot && ['radio', 'checkbox', 'button', 'link'].includes(c.kind)) {
       try { t.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
       const spot = gbxSpot(t);
+      if (spot) gbxAim(t);
       if (spot) return {done: false, key, entry, real: {do: 'click', ...spot}};
     }
     try {

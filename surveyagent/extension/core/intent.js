@@ -10,7 +10,7 @@
   const TLD = 'com|org|net|no|io|dev|app|ai|co|uk|de|se|dk|fi|fr|es|it|nl|eu|us|ca|au|ch|at|be|pl|in|jp|br|edu|gov|info|me|tv|xyz|shop|store|blog|wiki|html?';
   const URX = new RegExp('(?:https?:\\/\\/|file:\\/\\/\\/?)[^\\s,;]+|\\b(?:localhost|\\d{1,3}(?:\\.\\d{1,3}){3})(?::\\d+)?(?:\\/[^\\s,;]*)?|\\b[\\w-]+(?:\\.[\\w-]+)*\\.(?:' + TLD + ')\\b(?:[\\/:][^\\s,;]*)?', 'gi');
   const POLITE = /^(?:please|kindly|now|then|and|also|next|first|finally|after that|afterwards|can you|could you|would you|will you|i want you to|i need you to|i would like you to|i'd like you to|you should|vennligst|deretter|s\u00e5)[,\s]+/i;
-  const VERBS = 'click|press|tap|hit|push|type|write|enter|input|paste|put|set|change|select|choose|pick|check|tick|uncheck|untick|enable|disable|open|go|navigate|visit|scroll|wait|pause|submit|send|close|switch|search|google|read|extract|copy|get|grab|hover|fill|complete|log|sign|reload|refresh|find|locate|highlight|take|capture|bookmark|zoom|clear|empty|remember|forget|stop|answer|download|mute|unmute|pin|unpin|duplicate|list|klikk|trykk|skriv|velg|\u00e5pne|g\u00e5|s\u00f8k|lukk|bytt|vent|les|logg';
+  const VERBS = 'play|watch|pause|resume|like|subscribe|skip|accept|reject|show|buy|translate|summarize|spill|finn|vis|click|press|tap|hit|push|type|write|enter|input|paste|put|set|change|select|choose|pick|check|tick|uncheck|untick|enable|disable|open|go|navigate|visit|scroll|wait|pause|submit|send|close|switch|search|google|read|extract|copy|get|grab|hover|fill|complete|log|sign|reload|refresh|find|locate|highlight|take|capture|bookmark|zoom|clear|empty|remember|forget|stop|answer|download|mute|unmute|pin|unpin|duplicate|list|klikk|trykk|skriv|velg|\u00e5pne|g\u00e5|s\u00f8k|lukk|bytt|vent|les|logg';
 
   // ---- sentences
   globalThis.gbxSplit = text => {
@@ -23,8 +23,8 @@
         if (!quote) {
           if (ch === ';' || ((ch === '.' || ch === '!') && /\s/.test(line[i + 1] || ' '))) { push(); continue; }
           let m = /^,?\s+(?:and\s+)?(?:then|after that|afterwards|deretter|s\u00e5)[,\s]+/i.exec(rest) ||
-                  new RegExp('^,?\\s+(?:and|og)\\s+(?=(?:then\\s+)?(?:' + VERBS + ')\\b)', 'i').exec(rest) ||
-                  (/^(?:if|when|whenever|for|on|in|at|into|hvis|n\u00e5r|i)\b/i.test(cur.trim()) ? null : new RegExp('^,\\s+(?=(?:' + VERBS + ')\\b)', 'i').exec(rest));  // "For gender, choose X" is one rule
+                  new RegExp('^,?\\s+(?:and|og)\\s+(?=(?:then\\s+)?(?:' + VERBS + ')(?=\\s|$))', 'i').exec(rest) ||
+                  (/^(?:if|when|whenever|for|on|in|at|into|hvis|n\u00e5r|i)\b/i.test(cur.trim()) ? null : new RegExp('^,\\s+(?=(?:' + VERBS + ')(?=\\s|$))', 'i').exec(rest));  // "For gender, choose X" is one rule
           // "type X and press Enter" stays one step: Enter belongs to the typing
           if (m && /^,?\s+(?:and|og)\s+(?:then\s+)?(?:press|hit|trykk)\s+(?:the\s+)?(?:enter|return)\b/i.test(rest) && /^(?:\S+\s+)?(?:type|write|enter|input|skriv|search|fill)/i.test(cur.trim())) m = null;
           if (m && cur.trim()) { push(); i += m[0].length - 1; continue; }
@@ -240,28 +240,6 @@
     }
   }
 
-  // Sites people name without an address, and requests that name what to find rather than what to press.
-  const SITES = {youtube: 'www.youtube.com', google: 'www.google.com', gmail: 'mail.google.com', wikipedia: 'www.wikipedia.org', facebook: 'www.facebook.com', instagram: 'www.instagram.com',
-    twitter: 'x.com', reddit: 'www.reddit.com', linkedin: 'www.linkedin.com', netflix: 'www.netflix.com', spotify: 'open.spotify.com', amazon: 'www.amazon.com', github: 'github.com',
-    tiktok: 'www.tiktok.com', twitch: 'www.twitch.tv'};
-  const off1 = (a, b) => { if (a === b) return true; if (a.length < 6 || Math.abs(a.length - b.length) > 1) return false;
-    let i = 0; while (i < a.length && a[i] === b[i]) i++;
-    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); };
-  globalThis.gbxSite = name => { const n = low(name).replace(/^(?:the|www\.)\s*/, '').replace(/\.(?:com|org)$/, '').replace(/\s+(?:site|website|page)$/, '');
-    const k = Object.keys(SITES).find(s => off1(n, s)); return k ? {name: k, host: SITES[k]} : null; };
-  function goal(m) {
-    const back = x => String(x).replace(/\s*\u0001(\d+)\u0001\s*/g, (z, i) => ' ' + m.Q[+i] + ' ').replace(/\s+/g, ' ').trim(), s = m.s;
-    let r = /^(?:open(?: up)?|go to|visit|launch|start|navigate to|\u00e5pne|g\u00e5 til)\s+(\S+(?: (?:site|website))?)$/i.exec(s), w = r && !m.U.length && gbxSite(r[1]);
-    if (w) return {type: 'open', url: 'https://' + w.host + '/', newtab: false};
-    r = /^(?:search|look|find|play|watch|s\u00f8k|finn)(?: me)?(?: up)?(?: for| etter)?\s+(.+?)\s+(?:on|in|inside|at|from|p\u00e5|i)\s+(\S+)$/i.exec(s);
-    w = r && gbxSite(r[2]); let q = w && r[1];
-    if (!w) { r = /^search (?:on |in |inside )?(\S+) for (.+)$/i.exec(s); w = r && gbxSite(r[1]); q = w && r[2]; }
-    if (w) return w.name === 'google' ? {type: 'search', q: back(q)} : {type: 'sitesearch', site: w.host, q: back(q)};
-    r = /^(?:find me|finn meg|show me (?=.*\b(?:videos?|channel)\b))\s*(?:the |a |an )?(.+)$/i.exec(s);
-    if (r && !/\b(?:page|siden)$/i.test(s)) { q = back(r[1]).replace(/^(?:information|info|results) (?:about|on|for)\s+/i, '');
-      return /\b(?:videos?|channel|kanal)\b/i.test(q) ? {type: 'sitesearch', site: SITES.youtube, q: q.replace(/\b(videos?|channel) (?:to|of|by|from)\b/i, '$1')} : {type: 'search', q}; }
-    return null;
-  }
   const q = s => '\u201c' + s + '\u201d';
   const tdesc = t => !t ? '' : [t.ord ? (t.ord < 0 ? 'last' : ['', 'first', 'second', 'third', 'fourth', 'fifth'][t.ord] || t.ord + 'th') : '',
     t.text ? q(t.text) : '', t.role || (t.text ? '' : 'control'), t.near ? 'next to ' + q(t.near) : ''].filter(Boolean).join(' ');
@@ -298,8 +276,8 @@
 
   // One sentence → one step. The model's best supported class whose details can be read wins.
   globalThis.gbxParseStep = src => {
-    const g = goal(mask(src));
-    if (g) { const step = {...g, src, standing: false, rule: '', score: 1, margin: 1}; step.text = gbxDescribe(step); return step; }
+    const g = globalThis.gbxGoal && gbxGoal(src);
+    if (g) return g[0];
     const m = mask(src), feats = gbxIntentFeatures(src), model = GBX_AGENT.intent, sc = gbxBrain('intent', feats);
     const order = sc.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]).slice(0, 6);
     for (const [v, k] of order) {
@@ -319,7 +297,13 @@
     }
     return {type: 'unknown', src, standing: false, rule: '', score: order[0][0], text: gbxDescribe({type: 'unknown'})};
   };
-  globalThis.gbxParseTask = text => gbxSplit(text).map((src, i) => ({id: 's' + (i + 1), ...gbxParseStep(src)}));
+  globalThis.gbxParseTask = text => {
+    let host = '';  // the site this task has gone to: "search for" then means that site's own search
+    return gbxSplit(text).flatMap(src => (globalThis.gbxGoal && gbxGoal(src)) || [gbxParseStep(src)]).map((s, i) => {
+      if (s.type === 'search' && host && !s.web && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) { s.here = host; s.text = 'Search for ' + q(s.q) + ' on ' + host; }
+      if (s.type === 'open' && s.url) { try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) {} } else if (s.type === 'sitesearch' || (s.type === 'goal' && s.host)) host = (s.site || s.host).replace(/^www\./, '');
+      else if (['search', 'switchtab', 'newtab', 'back'].includes(s.type) && !s.here) host = '';
+      return {id: 's' + (i + 1), ...s}; }); };
   globalThis.gbxIntentMask = mask;
   globalThis.gbxIntentDetails = (type, src) => details(type, mask(src));
 })();

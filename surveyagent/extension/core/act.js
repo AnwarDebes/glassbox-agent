@@ -6,7 +6,7 @@
 //   opts.avoid   names the person said never to use
 // Returns {ok, entry, at} or {ok: false, why, seen}. A page that asks for human verification is never acted on.
 (() => {
-  const VERIFY = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|\u2019re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|\u2019m) not a robot|bekreft at du er et menneske)\b/i;
+  const VERIFY = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|\u2019re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|\u2019m) not a robot|bekreft at du er et menneske|(?:made|done|sent) by a human|unusual traffic from your)\b/i;
   const SUBMIT = /\b(submit|send|finish|complete|done|place order|pay|buy|purchase|confirm|book|order|sign up|register|create account|delete|remove|send inn|fullf\u00f8r|bestill|betal|kj\u00f8p|bekreft|slett)\b/i;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fire = (el, type, init) => el.dispatchEvent(new Event(type, {bubbles: true, ...init}));
@@ -44,6 +44,18 @@
     }
     return null;
   };
+  // Did the press land where it was meant to? The page is asked afterwards; when it moved in between, the control
+  // is pressed by script instead, once. A page that has already gone elsewhere answers nothing, which is fine.
+  globalThis.gbxAim = t => { globalThis.__gbxLand = {t, hit: false};
+    addEventListener('mousedown', e => { if (__gbxLand && __gbxLand.t === t && e.isTrusted && e.composedPath().includes(t)) __gbxLand.hit = true; }, {capture: true, once: true}); };
+  globalThis.gbxLanded = () => { const l = globalThis.__gbxLand; globalThis.__gbxLand = null; if (!l || l.hit || !l.t.isConnected) return true; l.t.click(); return false; };
+  // Is a cookie question lying over this control? The person decides that before the agent goes on.
+  const COOKIE = /cookie|informasjonskaps|consent|samtykke|personvern/i;
+  globalThis.gbxWall = t => { if (gbxSpot(t)) return ''; const r = t.getBoundingClientRect(); if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) return '';
+    let e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+    if (!e || t.contains(e)) return '';
+    const boxes = [...document.querySelectorAll('[role=dialog],dialog,[aria-modal=true],iframe,[id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i]')].filter(b => { const q = b.getBoundingClientRect(); return q.width > 200 && q.height > 60 && getComputedStyle(b).visibility !== 'hidden' && q.bottom > 0 && q.top < innerHeight; });
+    return boxes.some(b => !b.contains(t) && COOKIE.test(b.tagName === 'IFRAME' ? b.src + ' ' + b.title + ' ' + b.id : (b.innerText || '').slice(0, 1500))) ? 'cookies' : ''; };
   // Before real typing: the field has the cursor and what it holds is selected, so typing replaces it.
   globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; const el = r.el;
     if (document.activeElement !== el) el.focus({preventScroll: true});
@@ -123,9 +135,11 @@
   globalThis.gbxAct = async (step, o = {}) => {
     if (!document.body) return {ok: false, why: 'The page has no content yet', retry: true};
     if (VERIFY.test(pageText().replace(/\s+/g, ' '))) return {ok: false, verify: true, why: 'This page asks for human verification'};
+    const k = globalThis.gbxSkill && gbxSkill(step, o);
+    if (k) return k;
     const d = direct(step, o);
     if (d) return d;
-    const page = gbxScan();
+    const page = gbxScan({ctx: !!(step.target && step.target.near) || step.a === 'select' || step.type === 'select'});
     const avoid = (o.avoid || []).map(gbxWords).filter(w => w.length);
     const banned = c => avoid.some(w => gbxLevel(w, c.label) >= 4 || (c.alts || []).some(a => gbxLevel(w, a) >= 5));
     const cands = page.cands.filter(c => !banned(c));
@@ -134,7 +148,9 @@
     const g = {a, target: step.type === 'submit' ? {text: 'submit'} : step.target, value: step.value, vk: step.vk || ''};
     let respelt = '';
     if (g.target && g.target.text && step.type !== 'submit') { const w = gbxWords(g.target.text);
-      if (!cands.some(c => gbxLevel(w, c.label) >= 3 || (c.alts || []).some(x => gbxLevel(w, x) >= 3))) { const fixed = respell(g.target.text, cands);
+      if (!cands.some(c => gbxLevel(w, c.label) >= 3 || (c.alts || []).some(x => gbxLevel(w, x) >= 3))) {
+        const other = (globalThis.gbxSame ? gbxSame(g.target.text) : []).find(x => cands.some(c => gbxLevel(gbxWords(x), c.label) >= 4));
+        const fixed = other || respell(g.target.text, cands);
         if (fixed !== w.join(' ')) { respelt = 'Read \u201c' + g.target.text + '\u201d as \u201c' + fixed + '\u201d. '; g.target = {...g.target, text: fixed}; } } }
     const feats = gbxGroundFeatures(g, cands, page);
     let best = -1, bs = -Infinity;
@@ -157,16 +173,25 @@
       if (sure.length) { best = sure.reduce((x, y) => score[y] > score[x] ? y : x); bs = 1;
         guard = 'The model was unsure, but this control carries the name asked for' + (sure.length > 1 ? ' (one of ' + sure.length + ')' : '') + '.'; }
     }
+    // A control is only used when its name holds every word asked for. Anything less is a guess, and the person is asked.
+    if (best >= 0 && bs > 0 && step.type !== 'submit' && a !== 'scrollto' && g.target && g.target.text && !(a === 'select' && ['radio', 'option', 'checkbox', 'menuitem', 'switch'].includes(cands[best].kind))) {
+      const w = gbxWords(g.target.text), c = cands[best];
+      if (w.length && Math.max(gbxLevel(w, c.label), ...(c.alts || []).map(x => gbxLevel(w, x))) < 3) { best = -1; bs = 0; }
+    }
     if (a === 'scrollto' && g.target && g.target.text) {  // a heading or a line of text is as good a place to scroll to as a control
       const lv = best >= 0 && bs > 0 ? gbxLevel(gbxWords(g.target.text), cands[best].label) : 0, hit = lv < 4 ? textEl(g.target.text) : {};
       if (hit.el) { if (!o.dry) { hit.el.scrollIntoView({block: 'center'}); outline(hit.el, 1500); }
         return {ok: true, entry: {what: 'scroll to', kind: 'text', label: g.target.text, rule: '', score: 1}, at: center(hit.el)}; }
     }
+    if ((best < 0 || bs <= 0) && a === 'click' && g.target && g.target.text) {  // a link of that name inside a closed menu
+      const w = gbxWords(g.target.text), hid = [...document.querySelectorAll('a[href]')].find(x => /^https?:|^file:/.test(x.href) && x.href.split('#')[0] !== location.href.split('#')[0] && gbxLevel(w, x.textContent) === 5 && !avoid.some(v => gbxLevel(v, x.textContent) >= 4));
+      if (hid) return {ok: true, entry: {what: 'click', kind: 'link', label: hid.textContent.replace(/\s+/g, ' ').trim().slice(0, 90), text: '', rule: '', score: 1, submit: SUBMIT.test(hid.textContent), href: hid.href, note: 'It is inside a closed menu, so its page was opened directly.'}, goHere: hid.href};
+    }
     if (best < 0 || bs <= 0) {
       const want = gbxWords((g.target && g.target.text) || g.value || '');
-      const seen = cands.map(c => [Math.max(gbxLevel(want, c.label), ...(c.alts || []).map(x => gbxLevel(want, x) - 0.5)), c.label || c.alts[0] || c.kind]).filter(x => x[0] > 0).sort((x, y) => y[0] - x[0]).slice(0, 4).map(x => x[1]);
+      const seen = cands.map(c => [Math.max(gbxLevel(want, c.label), ...(c.alts || []).map(x => gbxLevel(want, x) - 0.5)), c.label || c.alts[0] || c.kind]).filter(x => x[0] > 0).sort((x, y) => y[0] - x[0]).map(x => x[1].slice(0, 60)).filter((x, i, l) => l.indexOf(x) === i).slice(0, 5);
       const what = g.target && (g.target.text || g.target.role) ? '\u201c' + (g.target.text || g.target.role) + '\u201d' : g.value ? 'a place for \u201c' + (o.secret ? '\u2022\u2022\u2022' : g.value) + '\u201d' : 'a control';
-      return {ok: false, retry: true, why: 'Could not find ' + what + ' on this page' + (seen.length ? '. Closest: ' + seen.join(', ') : ''), seen};
+      return {ok: false, retry: true, typed: page.cands.some(c => ['text', 'textarea', 'password'].includes(c.kind) && c.value && __gbxScanEls[c.id].el.defaultValue !== undefined && __gbxScanEls[c.id].el.value !== __gbxScanEls[c.id].el.defaultValue), why: 'Could not find ' + what + ' on this page' + (seen.length ? '. Closest: ' + seen.join(', ') : ''), seen};
     }
     const c = cands[best], {el, target} = __gbxScanEls[c.id], isSel = c.kind === 'select';
     const shownValue = o.secret ? '\u2022\u2022\u2022\u2022\u2022\u2022' : g.value;
@@ -180,13 +205,14 @@
     if (a === 'type' && step.enter && !entry.search) entry.submit = true;
     if (!o.quiet) try { target.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
     const at = center(target);
-    if (o.dry) return {ok: true, entry, at};
+    if (o.dry) return {ok: true, entry, at, wall: gbxWall(target)};
     try {
       if (o.human) { outline(target, 700); await sleep(120); }
       // Real input: say where to press, and the engine presses there with the browser's own mouse and keyboard.
       const hard = isSel || (a === 'type' && /^(date|time|month|week|datetime-local|color|range)$/.test(c.itype));
       if (o.real && !hard && a !== 'scrollto') {
         const spot = gbxSpot(target), what = a === 'check' || a === 'uncheck' ? (c.checked !== (a === 'check') ? 'click' : '') : a === 'select' ? (c.checked && c.kind !== 'combo' ? '' : 'click') : a;
+        if (spot && what && what !== 'hover') gbxAim(target);
         if (spot && what) return {ok: true, entry, at, real: {do: what, ...spot, id: c.id, pick: a === 'select' && c.kind === 'combo', blank: !!(el.closest && el.closest('a[target=_blank]'))}};
         if (what) entry.note = 'Something covers this control, so it was used by script instead of the mouse.';
       }

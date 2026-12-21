@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ctx = vm.createContext({});
-for (const f of ['tm.js', 'agent_model.js', 'ground.js', 'intent.js'])
+for (const f of ['tm.js', 'agent_model.js', 'ground.js', 'goals.js', 'intent.js'])
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'extension', 'core', f), 'utf8'), ctx, {filename: f});
 const one = s => JSON.parse(JSON.stringify(ctx.gbxParseStep(s)));
 let n = 0, bad = 0;

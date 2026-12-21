@@ -5,108 +5,90 @@
 <body>
 <header class="top">
   <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="who"><h1>Tsetlin Agent</h1><p id="page">No page yet</p></div>
-  <span id="busy" class="pill" hidden></span>
-  <button id="dash" class="ghost" title="Open this panel as a full page, with room for everything">Dashboard</button>
+  <nav class="views" role="tablist">
+    <button role="tab" data-view="tasks" aria-selected="true">Agent</button>
+    <button role="tab" data-view="autos" aria-selected="false">Saved</button>
+    <button role="tab" data-view="memory" aria-selected="false">Memory</button>
+    <button role="tab" data-view="settings" aria-selected="false">Settings</button>
+  </nav>
 </header>
-<nav class="views" role="tablist">
-  <button role="tab" data-view="tasks" aria-selected="true">Tasks</button>
-  <button role="tab" data-view="browser">Browser</button>
-  <button role="tab" data-view="autos">Automations</button>
-  <button role="tab" data-view="memory">Memory</button>
-  <button role="tab" data-view="settings">Settings</button>
-</nav>
 
 <main>
 <section id="view-tasks" class="view">
   <div class="composer">
-    <label for="cmd" class="lead">What should the agent do?</label>
-    <textarea id="cmd" rows="4" spellcheck="false" placeholder="One step per line or sentence, in your own words.
-Open example.com
-Click &quot;More information&quot;
-Read the page title"></textarea>
+    <textarea id="cmd" rows="2" spellcheck="false" aria-label="What should I do?" placeholder="What should I do?"></textarea>
     <ol id="plan" aria-live="polite"></ol>
     <div class="row">
-      <div class="seg" id="mode" role="radiogroup" aria-label="Pace">
-        <button data-v="fast" title="Full speed. Nothing is drawn on the page.">Fast</button>
-        <button data-v="human" title="Slow enough to watch: a pointer shows each action and text is typed letter by letter.">Human</button>
-        <button data-v="step" title="Does one step, then waits for you.">Step</button>
-      </div>
-      <div class="seg" id="where" role="radiogroup" aria-label="Where">
-        <button data-v="here" title="Work in the tab you are looking at">This tab</button>
-        <button data-v="new" title="Work in a new background tab, so several tasks can run at once">New tab</button>
-      </div>
+      <select id="mode" aria-label="Speed"><option value="fast">Fast</option><option value="human">Slow, to follow</option><option value="step">Step by step</option></select>
+      <select id="where" aria-label="Where to work"><option value="here">In this tab</option><option value="new">In a new tab</option></select>
+      <button id="saveauto" class="ghost" title="Keep this to run again later">Save</button>
+      <button id="run" class="primary">Run</button>
     </div>
-    <div class="row">
-      <button id="run" class="primary">Run task</button>
-      <button id="saveauto" title="Keep these instructions as an automation you can run again">Save</button>
-    </div>
-    <p class="hint" id="permline"></p>
-    <div class="chips" id="examples"></div>
   </div>
+  <div id="examples" class="examples"></div>
   <div id="tasks" aria-live="polite"></div>
 </section>
 
-<section id="view-browser" class="view" hidden>
-  <h2>Windows and tabs</h2>
-  <p class="hint">What the agent can see of your browser. A tab a task is working in carries the task's name.</p>
-  <div id="tabs"></div>
-  <h2>This page, as the agent sees it</h2>
-  <div class="row"><button id="scan">Look at this page</button><input id="scanq" type="search" placeholder="Filter controls" aria-label="Filter controls"></div>
-  <div id="seen"></div>
-</section>
-
 <section id="view-autos" class="view" hidden>
-  <h2>Your automations</h2>
-  <p class="hint">Instructions you saved. Run one again with a click, or load it into the box to change it.</p>
+  <h2>Saved tasks</h2>
   <div id="autos"></div>
-  <h2>Ready-made examples</h2>
+  <h2>Ideas</h2>
   <div id="templates"></div>
 </section>
 
 <section id="view-memory" class="view" hidden>
-  <h2>What the agent knows about you</h2>
-  <p class="hint">This list is the agent's whole memory of you. The models hold rules about pages and sentences, nothing personal. Delete a line and it is gone for good.</p>
+  <h2>What I know about you</h2>
+  <p class="hint">Only what is on this list. Forget a line and I no longer know it.</p>
   <div id="facts"></div>
   <form id="addfact" class="addfact" autocomplete="off">
-    <input id="fkey" list="fkeys" placeholder="What (email, password, age…)" required aria-label="What">
-    <datalist id="fkeys"><option>email</option><option>username</option><option>password</option><option>name</option><option>first name</option><option>phone</option><option>address</option><option>city</option><option>postcode</option><option>country</option><option>age</option><option>gender</option><option>employment</option><option>education</option><option>interests</option><option>attitude</option></datalist>
+    <input id="fkey" list="fkeys" placeholder="What, for example email" required aria-label="What">
+    <datalist id="fkeys"><option>email</option><option>username</option><option>password</option><option>name</option><option>first name</option><option>phone</option><option>address</option><option>city</option><option>postcode</option><option>country</option><option>age</option><option>gender</option></datalist>
     <input id="fval" placeholder="Value" required aria-label="Value">
-    <input id="fsite" placeholder="Site, e.g. example.com (optional)" aria-label="Site">
-    <label class="check"><input type="checkbox" id="fsecret"> Secret: hide it and only use it on this site</label>
-    <label class="check"><input type="checkbox" id="fsession"> Forget when the browser closes</label>
+    <input id="fsite" placeholder="Only on this site (optional)" aria-label="Site">
+    <label class="check"><input type="checkbox" id="fsecret"> Keep it secret, for passwords</label>
+    <label class="check"><input type="checkbox" id="fsession"> Forget it when the browser closes</label>
     <button class="primary">Remember</button>
   </form>
-  <div class="row"><button id="forgetall" class="danger">Forget everything</button></div>
-  <h2>Rules it always follows</h2>
-  <p class="hint">One rule per line. They hold for every task, on top of what a task itself says.</p>
-  <textarea id="rules" rows="4" spellcheck="false" placeholder="Never click Delete
-Stop if the page says payment
-For gender, choose Mann"></textarea>
+  <h2>Rules I always follow</h2>
+  <textarea id="rules" rows="3" spellcheck="false" placeholder="Never click Delete
+Stop if the page says payment"></textarea>
   <ol id="rulelist"></ol>
+  <button id="forgetall" class="danger">Forget everything</button>
 </section>
 
 <section id="view-settings" class="view" hidden>
-  <h2>Permissions</h2>
-  <div id="presets" class="presets" role="radiogroup" aria-label="Permission mode"></div>
-  <div id="grid" class="grid"></div>
-  <h2>How it works</h2>
-  <label class="field">Decisions are made by
-    <select id="brain"><option value="tm">Tsetlin Machine: every choice comes with its rule</option><option value="nn">Neural network baseline: for comparison, no rules to show</option></select></label>
-  <label class="field">Give up on a missing control after
-    <select id="timeout"><option value="3">3 seconds</option><option value="6">6 seconds</option><option value="12">12 seconds</option><option value="30">30 seconds</option></select></label>
-  <label class="check"><input type="checkbox" id="real"> Use the real mouse and keyboard (Chrome shows a “debugging” bar while a task runs)</label>
-  <label class="check"><input type="checkbox" id="showRules"> Show the rule behind each step and action</label>
-  <label class="check"><input type="checkbox" id="group"> Put the tabs a task opens into a named tab group</label>
-  <h2>History</h2>
-  <div class="row"><button id="clearhist">Clear finished tasks</button></div>
-  <p class="hint">Tasks run while this panel or the dashboard is open. A page that asks whether you are human is always handed back to you.</p>
+  <h2>When should I ask you first?</h2>
+  <div id="presets" class="presets" role="radiogroup" aria-label="When to ask"></div>
+  <label class="field">When a site asks about cookies
+    <select id="cookies"><option value="ask">Ask me</option><option value="reject">Reject them</option><option value="accept">Accept them</option></select></label>
+  <details class="adv"><summary>Choose for each kind of action</summary><div id="grid" class="grid"></div></details>
+  <details class="adv"><summary>Advanced</summary>
+    <label class="check"><input type="checkbox" id="real"> Use the real mouse and keyboard. Chrome shows a “debugging” bar meanwhile</label>
+    <label class="check"><input type="checkbox" id="showRules"> Show the rule behind each choice</label>
+    <label class="check"><input type="checkbox" id="group"> Group the tabs a task opens</label>
+    <label class="field">Decisions are made by
+      <select id="brain"><option value="tm">Tsetlin Machine</option><option value="nn">Neural network, for comparison</option></select></label>
+    <label class="field">Look for a missing button for
+      <select id="timeout"><option value="3">3 seconds</option><option value="6">6 seconds</option><option value="12">12 seconds</option><option value="30">30 seconds</option></select></label>
+    <div class="row"><button data-view="browser">See what I see</button><button id="dash">Open as a full page</button><button id="clearhist">Clear finished tasks</button></div>
+  </details>
+</section>
+
+<section id="view-browser" class="view" hidden>
+  <h2>Open tabs</h2>
+  <div id="tabs"></div>
+  <h2>This page, as I see it</h2>
+  <div class="row"><button id="scan">Look at this page</button><input id="scanq" type="search" placeholder="Filter" aria-label="Filter"></div>
+  <div id="seen"></div>
 </section>
 </main>
 <script src="core/tm.js"></script>
 <script src="core/agent_model.js"></script>
 <script src="core/nn_model.js"></script>
+<script src="core/plan_model.js"></script>
+<script src="core/planner.js"></script>
 <script src="core/ground.js"></script>
+<script src="core/goals.js"></script>
 <script src="core/intent.js"></script>
 <script src="engine.js"></script>
 <script src="sidepanel.js"></script>

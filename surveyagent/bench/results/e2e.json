@@ -74,17 +74,17 @@
   }
  },
  "median_ms": {
-  "tm": 235,
-  "nn": 432
+  "tm": 669,
+  "nn": 848
  },
  "speed": {
   "tm": {
-   "intent_ms": 0.18233333339293797,
-   "page40_ms": 0.8936666666467985
+   "intent_ms": 0.20200000007947286,
+   "page40_ms": 0.6819999999801318
   },
   "nn": {
-   "intent_ms": 0.023000000019868214,
-   "page40_ms": 0.06566666662693024
+   "intent_ms": 0.016999999980131787,
+   "page40_ms": 0.051999999980131786
   }
  },
  "rows": [
@@ -96,7 +96,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 432
+   "ms": 1037
   },
   {
    "group": "click",
@@ -106,7 +106,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 505
+   "ms": 1282
   },
   {
    "group": "click",
@@ -116,7 +116,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 413
+   "ms": 726
   },
   {
    "group": "click",
@@ -126,7 +126,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 447
+   "ms": 935
   },
   {
    "group": "click",
@@ -136,7 +136,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 240
+   "ms": 770
   },
   {
    "group": "click",
@@ -146,7 +146,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 678
+   "ms": 889
   },
   {
    "group": "click",
@@ -156,7 +156,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 235
+   "ms": 1109
   },
   {
    "group": "click",
@@ -166,7 +166,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 447
+   "ms": 1221
   },
   {
    "group": "click",
@@ -176,7 +176,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 260
+   "ms": 886
   },
   {
    "group": "click",
@@ -186,7 +186,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 341
+   "ms": 1049
   },
   {
    "group": "click",
@@ -196,7 +196,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 243
+   "ms": 1319
   },
   {
    "group": "click",
@@ -206,7 +206,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 432
+   "ms": 1516
   },
   {
    "group": "click",
@@ -216,7 +216,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 196
+   "ms": 881
   },
   {
    "group": "click",
@@ -226,7 +226,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 335
+   "ms": 1014
   },
   {
    "group": "click",
@@ -236,7 +236,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 253
+   "ms": 1162
   },
   {
    "group": "click",
@@ -246,7 +246,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 394
+   "ms": 1561
   },
   {
    "group": "click",
@@ -256,7 +256,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 139
+   "ms": 969
   },
   {
    "group": "click",
@@ -266,7 +266,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 300
+   "ms": 1031
   },
   {
    "group": "click",
@@ -276,7 +276,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 159
+   "ms": 850
   },
   {
    "group": "click",
@@ -286,7 +286,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 347
+   "ms": 951
   },
   {
    "group": "click",
@@ -296,7 +296,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 498
+   "ms": 583
   },
   {
    "group": "click",
@@ -306,7 +306,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 460
+   "ms": 700
   },
   {
    "group": "click",
@@ -316,7 +316,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 222
+   "ms": 848
   },
   {
    "group": "click",
@@ -326,7 +326,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 658
+   "ms": 949
   },
   {
    "group": "click",
@@ -336,7 +336,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 290
+   "ms": 842
   },
   {
    "group": "click",
@@ -346,7 +346,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 550
+   "ms": 954
   },
   {
    "group": "click",
@@ -356,7 +356,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 326
+   "ms": 948
   },
   {
    "group": "click",
@@ -366,7 +366,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 392
+   "ms": 1305
   },
   {
    "group": "type",
@@ -376,7 +376,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 215
+   "ms": 2704
   },
   {
    "group": "type",
@@ -386,7 +386,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 527
+   "ms": 3024
   },
   {
    "group": "type",
@@ -396,7 +396,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 284
+   "ms": 895
   },
   {
    "group": "type",
@@ -406,7 +406,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 615
+   "ms": 1019
   },
   {
    "group": "type",
@@ -416,7 +416,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 252
+   "ms": 907
   },
   {
    "group": "type",
@@ -426,7 +426,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 690
+   "ms": 1017
   },
   {
    "group": "type",
@@ -436,7 +436,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 127
+   "ms": 442
   },
   {
    "group": "type",
@@ -446,7 +446,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 603
+   "ms": 559
   },
   {
    "group": "type",
@@ -456,7 +456,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 197
+   "ms": 439
   },
   {
    "group": "type",
@@ -466,7 +466,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 585
+   "ms": 578
   },
   {
    "group": "form",
@@ -476,7 +476,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 7,
-   "ms": 458
+   "ms": 1122
   },
   {
    "group": "form",
@@ -486,7 +486,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 7,
-   "ms": 901
+   "ms": 1171
   },
   {
    "group": "form",
@@ -496,7 +496,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 4,
-   "ms": 413
+   "ms": 935
   },
   {
    "group": "form",
@@ -506,7 +506,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 4,
-   "ms": 566
+   "ms": 1067
   },
   {
    "group": "form",
@@ -516,7 +516,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 247
+   "ms": 475
   },
   {
    "group": "form",
@@ -526,7 +526,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 547
+   "ms": 723
   },
   {
    "group": "form",
@@ -536,7 +536,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 364
+   "ms": 1083
   },
   {
    "group": "form",
@@ -546,7 +546,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 741
+   "ms": 1144
   },
   {
    "group": "form",
@@ -556,7 +556,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 95
+   "ms": 472
   },
   {
    "group": "form",
@@ -566,7 +566,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 238
+   "ms": 647
   },
   {
    "group": "form",
@@ -576,7 +576,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 82
+   "ms": 434
   },
   {
    "group": "form",
@@ -586,7 +586,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 268
+   "ms": 567
   },
   {
    "group": "login",
@@ -596,7 +596,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 500
+   "ms": 668
   },
   {
    "group": "login",
@@ -606,7 +606,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 383
+   "ms": 798
   },
   {
    "group": "login",
@@ -616,7 +616,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 181
+   "ms": 669
   },
   {
    "group": "login",
@@ -626,7 +626,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 366
+   "ms": 786
   },
   {
    "group": "login",
@@ -636,7 +636,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 208
+   "ms": 642
   },
   {
    "group": "login",
@@ -646,11 +646,71 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 390
+   "ms": 770
   },
   {
    "group": "login",
    "task": "Tick Remember me, then click \"Forgot password?\"",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 875
+  },
+  {
+   "group": "login",
+   "task": "Tick Remember me, then click \"Forgot password?\"",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 970
+  },
+  {
+   "group": "login",
+   "task": "Log out",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 554
+  },
+  {
+   "group": "login",
+   "task": "Log out",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 664
+  },
+  {
+   "group": "tabs",
+   "task": "Open a new tab with {B}/help.html",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 167
+  },
+  {
+   "group": "tabs",
+   "task": "Open a new tab with {B}/help.html",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 1,
+   "ms": 167
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
    "brain": "tm",
    "ok": true,
    "status": "done",
@@ -659,66 +719,6 @@
    "ms": 175
   },
   {
-   "group": "login",
-   "task": "Tick Remember me, then click \"Forgot password?\"",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 474
-  },
-  {
-   "group": "login",
-   "task": "Log out",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 320
-  },
-  {
-   "group": "login",
-   "task": "Log out",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 355
-  },
-  {
-   "group": "tabs",
-   "task": "Open a new tab with {B}/help.html",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 259
-  },
-  {
-   "group": "tabs",
-   "task": "Open a new tab with {B}/help.html",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 1,
-   "ms": 192
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 218
-  },
-  {
    "group": "tabs",
    "task": "Open {B}/contact.html in a new tab, then switch to the tab Nordlys Shop",
    "brain": "nn",
@@ -726,7 +726,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 248
+   "ms": 183
   },
   {
    "group": "tabs",
@@ -736,47 +736,47 @@
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 628
-  },
-  {
-   "group": "tabs",
-   "task": "Click \"Open help in a new tab\". Read the page title.",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 2,
-   "ms": 1551
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/products.html. Go back. Read the address.",
-   "brain": "tm",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 3,
-   "ms": 546
-  },
-  {
-   "group": "tabs",
-   "task": "Open {B}/products.html. Go back. Read the address.",
-   "brain": "nn",
-   "ok": true,
-   "status": "done",
-   "why": "Finished",
-   "actions": 3,
    "ms": 642
   },
   {
    "group": "tabs",
+   "task": "Click \"Open help in a new tab\". Read the page title.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 2,
+   "ms": 848
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/products.html. Go back. Read the address.",
+   "brain": "tm",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 284
+  },
+  {
+   "group": "tabs",
+   "task": "Open {B}/products.html. Go back. Read the address.",
+   "brain": "nn",
+   "ok": true,
+   "status": "done",
+   "why": "Finished",
+   "actions": 3,
+   "ms": 421
+  },
+  {
+   "group": "tabs",
    "task": "Open {B}/help.html in a new tab and close this tab",
    "brain": "tm",
    "ok": true,
    "status": "done",
    "why": "Finished",
    "actions": 2,
-   "ms": 220
+   "ms": 189
   },
   {
    "group": "tabs",
@@ -796,7 +796,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 162
+   "ms": 153
   },
   {
    "group": "tabs",
@@ -806,7 +806,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 150
+   "ms": 143
   },
   {
    "group": "read",
@@ -816,7 +816,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 72
+   "ms": 68
   },
   {
    "group": "read",
@@ -826,7 +826,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 286
+   "ms": 226
   },
   {
    "group": "read",
@@ -836,7 +836,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 98
+   "ms": 63
   },
   {
    "group": "read",
@@ -846,7 +846,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 421
+   "ms": 233
   },
   {
    "group": "read",
@@ -856,7 +856,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 77
+   "ms": 93
   },
   {
    "group": "read",
@@ -866,7 +866,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 249
+   "ms": 233
   },
   {
    "group": "read",
@@ -876,7 +876,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 1475
+   "ms": 2155
   },
   {
    "group": "read",
@@ -886,7 +886,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 3,
-   "ms": 1547
+   "ms": 2234
   },
   {
    "group": "read",
@@ -896,7 +896,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 44
+   "ms": 45
   },
   {
    "group": "read",
@@ -906,7 +906,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 202
+   "ms": 159
   },
   {
    "group": "read",
@@ -916,7 +916,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 152
+   "ms": 62
   },
   {
    "group": "read",
@@ -926,7 +926,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 291
+   "ms": 274
   },
   {
    "group": "read",
@@ -936,7 +936,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 70
+   "ms": 520
   },
   {
    "group": "read",
@@ -946,7 +946,7 @@
    "status": "done",
    "why": "Finished",
    "actions": 1,
-   "ms": 460
+   "ms": 643
   },
   {
    "group": "rules",
@@ -955,8 +955,8 @@
    "ok": true,
    "status": "failed",
    "why": "Could not find \u201cReset\u201d on this page",
-   "actions": 1,
-   "ms": 3443
+   "actions": 2,
+   "ms": 4443
   },
   {
    "group": "rules",
@@ -965,8 +965,8 @@
    "ok": true,
    "status": "failed",
    "why": "Could not find \u201cReset\u201d on this page",
-   "actions": 1,
-   "ms": 3682
+   "actions": 2,
+   "ms": 4673
   },
   {
    "group": "rules",
@@ -976,7 +976,7 @@
    "status": "stopped",
    "why": "Your rule stopped the task: the page says \u201csold out\u201d",
    "actions": 0,
-   "ms": 67
+   "ms": 65
   },
   {
    "group": "rules",
@@ -986,7 +986,7 @@
    "status": "stopped",
    "why": "Your rule stopped the task: the page says \u201csold out\u201d",
    "actions": 0,
-   "ms": 376
+   "ms": 158
   }
  ]
 }

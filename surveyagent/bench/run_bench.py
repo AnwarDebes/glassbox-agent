@@ -208,7 +208,22 @@ def report(tot, summ, med, speed, rows, groups, channel, date):
     bad = [r for r in rows if not r["ok"]]
     if bad:
         L += ["Tasks that were not solved:", ""] + [f"* {'Tsetlin' if r['brain'] == 'tm' else 'Neural'}: \u201c{r['task']}\u201d. {r['status']}: {r['why'][:160]}" for r in bad] + [""]
-    L += ["## 2. Held-out accuracy of the models", "",
+    pl, pw = (json.loads((HERE / "bench" / "results" / f).read_text(encoding="utf-8")) for f in ("plan.json", "plan_worlds.json"))
+    L += ["## Reaching goals: the planner", "",
+          "The planner (`extension/core/planner.js`) turns a goal into actions. After every action the situation is written as",
+          f"yes/no facts and the model picks one of {pl['actions']} next actions. Both models learned from the same situations, labelled by a",
+          "hand-written teacher, in a small made-up web (`train/plan_world.cjs`) where pages load slowly, fail, lack the thing looked",
+          f"for, or show a cookie or robot question. {pl['held_out']} situations were kept out of training.", "",
+          "| | Tsetlin Machine | Neural network | The teacher |", "|---|---|---|---|",
+          f"| Right next action in unseen situations | {100 * pl['tm']['accuracy']:.2f}% | {100 * pl['nn']['accuracy']:.2f}% | 100% |",
+          *[f"| Goals reached, {n} (2000 goals) | {pct(pw['tm'][k]['reached'])} | {pct(pw['nn'][k]['reached'])} | {pct(pw['teacher'][k]['reached'])} |" for k, n in (("smooth", "nothing goes wrong"), ("usual", "some trouble"), ("rough", "a lot of trouble"))],
+          f"| Ran in circles, a lot of trouble | {pct(pw['tm']['rough']['endless'])} | {pct(pw['nn']['rough']['endless'])} | {pct(pw['teacher']['rough']['endless'])} |",
+          f"| Size | {pl['tm']['clauses']} clauses | {pl['nn']['parameters']} weights | |",
+          "| Can show why it chose an action | yes: the clause that fired | no | |", "",
+          "This is the kind of decision a Tsetlin Machine is well suited to: few facts, clear conditions, and a rule to read for every",
+          "choice. The network is as accurate, so the gain is that the choices can be read, not that they are better. Not every goal can be reached: some of the",
+          "made-up sites have no such channel or never load, and there stopping is right. The teacher sets the ceiling for both.", "",
+          "## 2. Held-out accuracy of the models", "",
           "Measured by `train/train_agent.py` on generated data the models did not train on: sentences from phrase templates",
           "and words kept out of training, and pages built from a different vocabulary with more look-alike controls.", "",
           "| | Tsetlin Machine | Neural network |", "|---|---|---|",

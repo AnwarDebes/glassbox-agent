@@ -289,6 +289,15 @@ Not done: no live website was used, MiniWoB++ was not run, and the public Survey
 
 To rebuild the models: `node train/gen_data.cjs`, then `python train/train_agent.py` (about four minutes).
 
+### Version 3.0.0 (21 December 2026): goals, a Tsetlin planner, a simpler panel
+
+You give a goal and the agent keeps going until it is reached. A Tsetlin Machine planner chooses every next action from the
+facts of the situation (`extension/core/planner.js`, trained by `train/plan_world.cjs` and `train/train_plan.py`). Everyday
+requests are recognised by fixed patterns (`core/goals.js`); page skills are in `core/skills.js`. The panel was reduced to one
+box, one card per task, and four tabs. The agent offers the closest names instead of guessing, waits for pages that change without
+loading, answers cookie questions as you chose, and checks that each click landed. See `docs/AGENT.md`; the planner is measured
+in `docs/BENCHMARK.md`, and `tests/run_live.py` tries everyday requests on real sites.
+
 ## Use
 
 ```

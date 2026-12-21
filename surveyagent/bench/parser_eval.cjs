@@ -3,7 +3,7 @@
 // A sentence counts when the step that comes out is of the kind the sentence was generated for.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const HERE = path.join(__dirname, '..'), ctx = vm.createContext({});
-for (const f of ['tm.js', 'agent_model.js', 'nn_model.js', 'ground.js', 'intent.js']) vm.runInContext(fs.readFileSync(path.join(HERE, 'extension', 'core', f), 'utf8'), ctx);
+for (const f of ['tm.js', 'agent_model.js', 'nn_model.js', 'ground.js', 'goals.js', 'intent.js']) vm.runInContext(fs.readFileSync(path.join(HERE, 'extension', 'core', f), 'utf8'), ctx);
 const d = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'agent_intent.json'), 'utf8')), out = {};
 for (const brain of ['tm', 'nn']) {
   ctx.GBX_BRAIN = brain;

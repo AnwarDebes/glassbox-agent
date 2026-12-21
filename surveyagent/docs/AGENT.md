@@ -1,32 +1,52 @@
-# Tsetlin Agent 2.0.0: a browser agent you can read
+# Tsetlin Agent 3.0: give it a goal
 
-From version 2.0.0 the extension is no longer only a survey answerer. You write what you want done in plain
-words; the agent turns each sentence into a step and carries the steps out in your tabs. Answering a survey or
-filling a form is now one skill among others.
+You write what you want in your own words. The agent works out the actions, does them in your browser, looks at what
+happened, and goes on until the goal is reached or no way is left.
 
-Three things set it apart from agents built on a large language model:
+## What decides
 
-* **Every choice has a rule you can read.** Which kind of step a sentence is, and which control on the page
-  a step means, are decided by Tsetlin Machines. The clause that decided is shown under the step and under
-  each action.
-* **What it knows about you is a list.** The Memory tab holds every personal fact as a line you can delete.
-  The models hold rules about sentences and pages and were trained on generated data only. Delete a line and
-  the agent does not know it any more; there is nothing else to retrain or clear.
-* **Nothing leaves the browser.** No server, no account, no model outside the extension.
+* **The planner, a Tsetlin Machine.** Before each action the situation is a handful of yes/no facts: on the right site,
+  results showing, a cookie question in the way, that action failed before. The planner picks the next of 17 actions
+  from them. So there is no fixed script: already on the channel, it skips the search; a button out of sight, it
+  closes the pop-up, opens the menu, looks further down, loads the page again. "Done" only counts when a separate check
+  agrees that the goal is reached. **Settings > Advanced > Show the rule behind each choice** shows the clause that decided.
+* **The intent and grounding models, two more Tsetlin Machines**, read plain instructions and find the control they mean.
+* **Fixed patterns** (`core/goals.js`, English and Norwegian) recognise which goal a sentence names and what it is about.
+  This part is not learned, and it is the limit of what the agent understands: a goal of a kind it does not know is
+  marked "not understood", with the offer to search the web for it.
 
-## Using it
+| Kind of goal | Say |
+|---|---|
+| Newest video of someone | `Find the latest video from MrBeast` |
+| Play something | `Play despacito` |
+| A channel | `Open the NASA channel` |
+| Search a site | `Go to finn.no and search for sofa` |
+| Find something out | `What is the capital of Norway?` |
+| One of several | `Open the second result` |
+| Around the page | `Summarize this page`, `Pause the video`, `Close the popup`, `Reject cookies`, `Next page` |
 
-Open the side panel from the toolbar icon, or the same panel as a full page with **Dashboard**.
+It never guesses between buttons: when nothing carries the name you used, it offers the closest ones. Every real click is
+checked to have landed on its target.
 
-1. Write the task under **Tasks**, one step per line or sentence. The plan under the box shows how each
-   sentence was understood, with its rule, before anything runs. A sentence that is not understood is marked
+## How much it does on its own
+
+**Settings > When should I ask you first?** With *Never* it does everything without asking. *Only for important things*
+(the default) asks before it sends, buys, deletes, logs in, downloads or closes tabs. In every mode a robot check is handed
+to you, a password is used only on its own site, and it stops when it needs something only you know.
+
+## Using it, in detail
+
+Open the side panel from the toolbar icon. **Settings > Advanced** opens it as a full page.
+
+1. Write the task under **Agent**, one step per line or sentence. The plan under the box shows how each
+   sentence was understood, before anything runs. A sentence that is not understood is marked
    and skipped; nothing is guessed.
 2. Pick a pace and where to run, then press **Run task**.
 3. Watch the task card: the step it is on, every action with its rule, what it read, and any question it has
    for you. Pause, stop, run again, edit, or save a report from the card.
 
 Several tasks can run at once. Start each with **New tab** and it works in its own background tab; the
-**Browser** tab shows every window and tab and which task is in which.
+**Settings > Advanced > See what I see** shows every window and tab and which task is in which.
 
 ### What you can ask for
 
@@ -140,8 +160,7 @@ open-source projects that preceded this version.
 
 ## Limits
 
-* It does what the sentences say, step by step. It does not plan, and it does not decide on its own what a
-  goal such as "book me a flight" requires.
+* It reaches the kinds of goal in the table above. A goal of another kind, such as "book me a flight", it cannot plan.
 * The intent model is weaker than the neural baseline on phrasings unlike its training templates. When a
   sentence is not understood, the plan says so before anything runs; rephrase with a plain verb.
 * Real input needs the tab in front. In a background tab (**New tab** tasks) controls are used by script, which some
@@ -151,4 +170,6 @@ open-source projects that preceded this version.
 * File uploads, drag and drop, drawing, and anything inside a cross-origin frame the extension cannot enter are
   not supported.
 * Tasks stop when the panel and the dashboard are both closed.
-* The test site and the benchmark are local. Nothing here was measured on live websites.
+* The benchmark is local. `tests/run_live.py` tries 16 everyday requests on real sites; on 21 December 2026 it finished 12,
+  handed a robot check to the person in 3 (Google and DuckDuckGo stop automated test browsers), and in 1 opened the right
+  video after the test's time limit. Reading Google's results was tested only on a copy of such a page.

@@ -2,15 +2,16 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const params = new URLSearchParams(location.search), fixedTab = parseInt(params.get('tab'), 10) || null;  // ?tab= is used by the tests
-let where = 'here', openLogs = new Set(), reveal = new Set(), seenPage = null;
+let where = 'here', view = 'tasks', openLogs = new Set(), reveal = new Set(), seenPage = null;
 
 // ---- a rule, readable: the literals of the clause that decided, in plain words
 const LIT = [[/^w:(.+)$/, m => 'has \u201c' + m[1].toLowerCase() + '\u201d'], [/^b:(.+)_(.+)$/, m => '\u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'],
   [/^f2:(.+)_(.+)$/, m => 'starts \u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'], [/^f:(.+)$/, m => 'starts \u201c' + m[1].toLowerCase() + '\u201d'],
   [/^nq:(\d)$/, m => m[1] === '0' ? 'no quotes' : m[1] === '1' ? 'one quote' : 'two quotes'], [/^len:(.)$/, m => ({s: 'short', m: 'medium', l: 'long'})[m[1]] + ' sentence'],
-  [/^g:(.+)$/, m => 'reads as \u201c' + m[1] + '\u201d'], [/^a:(.+)$/, m => 'asked to ' + m[1]], [/^k:(.+)$/, m => 'is a ' + m[1]], [/^m:(.+)$/, m => 'name matches: ' + m[1]], [/^x:(.+)$/, m => 'hint matches: ' + m[1]],
+  [/^goal:(.+)$/, m => 'the goal is to ' + ({latest: 'play the newest video', play: 'play something', channel: 'open a channel', find: 'search a site', answer: 'find something out', use: 'find a button'})[m[1]]], [/^did:(.+)$/, m => PLANW[m[1]] + ' is done'], [/^fail2?:(.+)$/, m => PLANW[m[1]] + ' failed'], [/^g:(.+)$/, m => 'reads as \u201c' + m[1] + '\u201d'], [/^a:(.+)$/, m => 'asked to ' + m[1]], [/^k:(.+)$/, m => 'is a ' + m[1]], [/^m:(.+)$/, m => 'name matches: ' + m[1]], [/^x:(.+)$/, m => 'hint matches: ' + m[1]],
   [/^r:(.+)$/, m => 'in the ' + m[1]], [/^it:(.+)$/, m => m[1] + ' input'], [/^opt:(.+)$/, m => 'option matches: ' + m[1]]];
-const WORD = {fit: 'right kind for the action', unfit: 'wrong kind', tgt: 'a name was given', notgt: 'no name given', best: 'best match', best1: 'the only best match', bestmany: 'one of several best',
+const PLANW = {open_site: 'opening the site', search_site: 'searching the site', search_web: 'searching the web', open_channel: 'opening the channel', open_videos: 'going to the videos', open_item: 'opening the video', read_out: 'reading', cookies: 'the cookie question', ask_person: 'asking you', done: 'finishing', give_up: 'stopping', use_it: 'using it', close_popup: 'closing the pop-up', open_menu: 'opening the menu', scroll_on: 'scrolling', reload: 'reloading', wait: 'waiting'};
+const WORD = {here: 'on the right site', results: 'the results are showing', webresults: 'web results are showing', channel: 'on the channel', videos: 'on its videos page', sees_item: 'a video is in sight', sees_channel: 'a channel is in sight', sees_box: 'there is a search box', cookie_wall: 'a cookie question is in the way', human_wall: 'a human check is in the way', sees_target: 'the button is in sight', popup: 'a pop-up is in the way', menu: 'there is a closed menu', more_below: 'there is more further down', scrolled_far: 'scrolled far already', waited_long: 'waited long enough',fit: 'right kind for the action', unfit: 'wrong kind', tgt: 'a name was given', notgt: 'no name given', best: 'best match', best1: 'the only best match', bestmany: 'one of several best',
   bestfirst: 'first of the best', notbest: 'not the best match', tight: 'nothing extra in its name', loose: 'extra words in its name', role_yes: 'the kind asked for', role_no: 'not the kind asked for',
   ord_yes: 'the position asked for', ord_no: 'not the position asked for', near_yes: 'next to what was named', near_some: 'partly next to it', near_no: 'not next to it', sem_yes: 'meant for this value',
   sem_no: 'meant for another value', sem_unk: 'purpose unknown', view: 'visible', offview: 'off screen', dlg_in: 'in the open dialog', dlg_out: 'behind a dialog', firstfit: 'first of its kind', lastfit: 'last of its kind',
@@ -23,80 +24,74 @@ function clause(rule) {
   const lits = m[2].replace(/ \.\.\.$/, '').split(' AND ').map(x => /^NOT /.test(x) ? `<b class="neg" title="${esc(x)}">not ${esc(lit(x.slice(4)))}</b>` : `<b title="${esc(x)}">${esc(lit(x))}</b>`);
   return `<div class="clause" title="The Tsetlin clause that decided, weight ${m[1]}">because ${lits.join(' and ')}</div>`;
 }
+const subs = s => { const g = gbxGoalOf(s), l = s.subs || (g ? gbxForesee(g) : []); return l.length > 1 || s.subs ? '<ol class="subs">' + l.map(x => `<li class="${x.state === 'todo' ? '' : x.state || ''}"><span class="dot"></span><span>${esc(x.text)}</span>${clause(x.rule)}</li>`).join('') + '</ol>' : ''; };
 const stepLi = (s, state) => `<li class="${state || (s.type === 'unknown' ? 'unknown' : s.standing ? 'rule' : '')}"><span class="dot"></span><span class="what">${esc(s.text)}</span>` +
-  (s.type === 'unknown' ? `<span class="src">\u201c${esc(s.src)}\u201d \u2014 try: Open \u2026, Click \u2026, Type \u2026 into \u2026, Switch to the tab \u2026, Read \u2026</span>` : '') + clause(s.rule) + '</li>';
+  (s.type === 'unknown' ? `<span class="src">\u201c${esc(s.src)}\u201d. Say it another way, or <button class="small" data-search="${esc(s.src)}">Search the web for it</button></span>` : '') + clause(s.rule) + subs(s) + '</li>';
 
 // ---- composer
-const EXAMPLES = [['Open and read', 'Open example.com\nRead the page title\nRead the links'], ['Search', 'Search for tsetlin machine\nRead the headings'],
-  ['Fill a form', 'Fill in the form\nSubmit the form'], ['Log in', 'Log in'], ['Tabs', 'List the open tabs'], ['Screenshot', 'Take a screenshot'],
-  ['Remember', 'Remember my email is ada@example.com'], ['Careful run', 'Never click Delete\nStop if the page says payment\nFill in the form']];
-const TEMPLATES = [['Read a page into the panel', 'Read the page title\nRead the headings\nRead the links'], ['Answer a survey as me', 'For gender, choose Mann\nMy age is 25\nAnswer the survey'],
-  ['Log in and take a screenshot', 'Log in\nWait 2 seconds\nTake a screenshot'], ['Tidy up tabs', 'List the open tabs\nClose all other tabs'],
-  ['Contact form', 'Type my name into Name\nType my email into Email\nType "Hello, please call me back." into Message\nSubmit the form']];
+const EXAMPLES = ['Find the latest video from MrBeast', 'What is the weather in Trondheim?', 'Go to finn.no and search for sofa', 'Summarize this page'];
+const TEMPLATES = [['Music while I work', 'Play lofi music'], ['Read this page to me', 'Read the page title\nSummarize this page'], ['Log in here', 'Log in'],
+  ['Tidy up my tabs', 'List the open tabs\nClose all other tabs'], ['Look something up', 'Open wikipedia page about Trondheim\nSummarize this page']];
 let planTimer = null;
 function drawPlan() {
   const steps = gbxParseTask($('cmd').value);
   $('plan').innerHTML = steps.map(s => stepLi(s)).join('');
   $('run').disabled = !steps.some(s => s.type !== 'unknown');
 }
-function drawComposer() {
-  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === E.set.mode));
-  document.querySelectorAll('#where button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === where));
-  const label = {ask: 'it asks before every action', careful: 'it asks before submitting, logging in, closing tabs and downloads', bypass: 'bypassed, nothing is asked'}[E.set.perm] || 'custom';
-  $('permline').innerHTML = `Permissions: ${esc(label)}. <a href="#" id="toperm">Change</a>`;
+function drawComposer() { $('mode').value = E.set.mode; $('where').value = where; drawExamples(); }
+function drawExamples() {
+  const show = !E.tasks.length && !$('cmd').value.trim();
+  $('examples').innerHTML = show ? '<p>Try one of these</p>' + EXAMPLES.map((n, i) => `<button data-i="${i}">${esc(n)}</button>`).join('') : '';
 }
 async function runFromBox(text) {
   const src = (text || $('cmd').value).trim(); if (!src) return;
-  const t = E.create(src, {where, tabId: fixedTab});
-  if (t.text !== src && !text) $('cmd').value = t.text;   // a secret was moved to memory and taken out of the text
-  openLogs.add(t.id);
+  const t = E.create(src, {where, tabId: fixedTab, interactive: true});
+  $('cmd').value = ''; drawPlan(); drawExamples();
   E.start(t);
 }
 
 // ---- tasks
-const STATE = {queued: 'Queued', running: 'Working', paused: 'Paused', waiting: 'Needs approval', 'needs-you': 'Needs you', done: 'Done', failed: 'Failed', stopped: 'Stopped'};
+const STATE = {queued: 'Waiting', running: 'Working', paused: 'Paused', waiting: 'Asking you', 'needs-you': 'Asking you', done: 'Done', failed: 'Could not finish', stopped: 'Stopped'};
 function logLine(e) {
-  if (e.t === 'step') return `<div class="step">${esc(e.text)}</div>`;
+  if (e.t === 'step') return `<div class="step">${esc(e.text)}${e.facts ? clause(e.rule) : ''}</div>`;
   if (e.t === 'act') return `<div><span class="n">${e.n}.</span>${esc(e.what)} ${esc(e.kind)} <b>\u201c${esc(e.label)}\u201d</b>${e.text ? ' \u2192 \u201c' + esc(e.text) + '\u201d' : ''}` +
     (e.question ? `<br><em>${esc(e.question)}</em>` : '') + (e.guard ? `<br><em>Guard: ${esc(e.guard)}</em>` : '') + (e.note ? `<br><em>${esc(e.note)}</em>` : '') + clause(e.rule) + '</div>';
   return `<div class="${e.t} ${e.cls || ''}">${e.title ? esc(e.title) + ': ' : ''}${esc(e.text)}</div>`;
 }
 function taskCard(t) {
-  const todo = t.steps.filter(s => !s.standing && s.type !== 'unknown'), done = todo.filter(s => s.state === 'done').length, live = !t.ended && !t.old;
-  const tab = t._tab ? `<a data-act="focus" title="Show this tab">${esc((t._tab.title || t._tab.url || '').slice(0, 50))}</a>` : '';
-  const secs = t.started ? (((t.ended || Date.now()) - t.started) / 1000).toFixed(1) + ' s' : '';
+  const live = !t.ended && !t.old, btn = (a, name, c = '') => `<button class="small ${c}" data-act="${a}">${name}</button>`;
   return `<article class="task ${t.status}" data-id="${t.id}">
     <div class="thead"><b>${esc(t.name)}</b><span class="state">${STATE[t.status] || t.status}</span></div>
-    <div class="meta">${[tab, t.count + (t.count === 1 ? ' action' : ' actions'), secs, t.mode, t.brain === 'nn' ? 'neural baseline' : ''].filter(Boolean).join(' \u00b7 ')}</div>
-    <div class="bar"><i style="width:${todo.length ? Math.round(100 * done / todo.length) : 0}%"></i></div>
-    ${t.ask ? `<div class="ask"><p>Allow: ${esc(t.ask.text)}?</p><small>${esc(t.ask.label)}</small>
-      <div class="tools"><button class="primary" data-act="once">Allow once</button><button data-act="always">Always in this task</button><button class="danger" data-act="deny">Stop here</button></div></div>` : ''}
-    ${t.need ? `<div class="ask"><p>${esc(t.need[0].toUpperCase() + t.need.slice(1))}.</p><div class="tools"><button class="primary" data-act="resume">Continue</button><button class="danger" data-act="stop">Stop</button></div></div>` : ''}
-    ${t.ended && t.why ? `<p class="why">${esc(t.why)}</p>` : ''}
-    <ol class="steps">${t.steps.map(s => stepLi(s, s.state === 'todo' ? '' : s.state)).join('')}</ol>
-    ${t.outputs.map((o, i) => o.img ? `<img class="shot" src="${o.img}" alt="${esc(o.title)}">` : `<pre class="out" data-out="${i}" title="${esc(o.title)}">${esc(String(o.text).slice(0, 3000))}</pre>`).join('')}
+    ${t.steps.length > 1 || live ? `<ol class="steps">${t.steps.map(s => stepLi(s, s.state === 'todo' ? '' : s.state)).join('')}</ol>` : ''}
+    ${t.ask ? `<div class="ask"><p>May I: ${esc(t.ask.text)}?</p><div class="tools">${btn('once', 'Yes', 'primary')}${btn('always', 'Yes, for this whole task')}${btn('deny', 'No, stop', 'danger')}</div></div>` : ''}
+    ${t.choice ? `<div class="ask"><p>${esc(t.choice.title)}</p><div class="tools stack">${t.choice.options.map(o => `<button class="small" data-act="choose" data-name="${esc(o)}">${esc(o)}</button>`).join('')}${btn('stop', 'None of these, stop', 'danger')}</div></div>` : ''}
+    ${t.need ? `<div class="ask"><p>${esc(t.need[0].toUpperCase() + t.need.slice(1))}.</p><div class="tools">${btn('resume', 'Continue', 'primary')}${btn('stop', 'Stop', 'danger')}</div></div>` : ''}
+    ${t.ended && t.why && t.status !== 'done' ? `<p class="why">${esc(t.why)}.</p>` : ''}
+    ${t.outputs.map(o => o.img ? `<img class="shot" src="${o.img}" alt="${esc(o.title)}">` : `<div class="answer">${esc(String(o.text).slice(0, 4000))}</div>`).join('')}
     <div class="tools">
-      ${live && t.status === 'paused' ? `<button class="primary small" data-act="go">${t.mode === 'step' ? 'Next step' : 'Continue'}</button>` : ''}
-      ${live && t.status === 'running' ? '<button class="small" data-act="pause">Pause</button>' : ''}
-      ${live ? '<button class="small danger" data-act="stop">Stop</button>' : '<button class="small" data-act="again">Run again</button><button class="small" data-act="edit">Edit</button><button class="small" data-act="report">Save report</button><button class="small ghost" data-act="remove">Remove</button>'}
-      ${t.outputs.some(o => !o.img) ? '<button class="small" data-act="copy">Copy result</button>' : ''}
+      ${live && t.status === 'paused' ? btn('go', t.mode === 'step' ? 'Next step' : 'Continue', 'primary') : ''}
+      ${live && t.status === 'running' ? btn('pause', 'Pause') : ''}
+      ${live ? (t.choice || t.need ? '' : btn('stop', 'Stop', 'danger')) : btn('again', 'Run again') + btn('edit', 'Change it')}
+      ${t.outputs.some(o => !o.img) ? btn('copy', 'Copy') : ''}
     </div>
-    <details class="more" ${openLogs.has(t.id) ? 'open' : ''}><summary>Log, ${t.log.length} lines</summary><div class="log">${t.log.map(logLine).join('')}</div></details>
+    <details class="more" ${openLogs.has(t.id) ? 'open' : ''}><summary>Details</summary><div class="log">${t.log.map(logLine).join('')}</div>
+      <div class="tools">${t._tab ? btn('focus', 'Show the tab') : ''}${live ? '' : btn('report', 'Save report') + btn('remove', 'Remove')}</div></details>
   </article>`;
 }
 async function drawTasks() {
   const tabs = await chrome.tabs.query({}).catch(() => []);
   E.tasks.forEach(t => { t._tab = tabs.find(x => x.id === t.tabId) || null; });
-  $('tasks').innerHTML = E.tasks.length ? E.tasks.map(taskCard).join('') : '<p class="empty">No tasks yet. Write what you want done above, or pick an example.</p>';
+  const live = E.tasks.filter(t => !t.ended && !t.old), rest = E.tasks.filter(t => t.ended || t.old), now = live.length ? live : rest.slice(0, 1), old = live.length ? rest : rest.slice(1);
+  const wasOpen = !!document.querySelector('#tasks .old[open]');
+  $('tasks').innerHTML = now.map(taskCard).join('') + (old.length ? `<details class="old" ${wasOpen ? 'open' : ''}><summary>Earlier, ${old.length}</summary>${old.map(taskCard).join('')}</details>` : '');
   document.querySelectorAll('#tasks .log').forEach(l => { l.scrollTop = l.scrollHeight; });
-  const live = E.tasks.filter(t => t.started && !t.ended), wait = live.filter(t => t.ask || t.need).length;
-  $('busy').hidden = !live.length;
-  $('busy').textContent = live.length + ' running' + (wait ? ', ' + wait + ' waiting for you' : '');
+  drawExamples();
 }
 $('tasks').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'), card = e.target.closest('.task'); if (!b || !card) return;
   const t = E.tasks.find(x => x.id === card.dataset.id), a = b.dataset.act; if (!t) return;
   if (a === 'once' || a === 'always' || a === 'deny') E.answer(t, a);
+  else if (a === 'choose') E.choose(t, b.dataset.name);
   else if (a === 'resume') E.resume(t);
   else if (a === 'stop') E.stop(t);
   else if (a === 'pause') E.pause(t, true);
@@ -144,9 +139,9 @@ $('seen').addEventListener('click', e => { const r = e.target.closest('.seen'); 
 
 // ---- automations
 function drawAutos() {
-  const item = (a, i, mine) => `<div class="item" data-i="${i}" data-mine="${mine ? 1 : ''}"><b>${esc(a.name)}</b><pre>${esc(a.text)}</pre>
-    <div class="tools"><button class="small primary" data-act="run">Run</button><button class="small" data-act="load">Edit</button>${mine ? '<button class="small ghost" data-act="del">Delete</button>' : ''}</div></div>`;
-  $('autos').innerHTML = E.autos.length ? E.autos.map((a, i) => item(a, i, true)).join('') : '<p class="empty">Nothing saved yet. Write instructions under Tasks and press Save.</p>';
+  const item = (a, i, mine) => `<div class="item" data-i="${i}" data-mine="${mine ? 1 : ''}"><b>${esc(a.name)}</b><p>${esc(a.text)}</p>
+    <div class="tools"><button class="small primary" data-act="run">Run</button><button class="small" data-act="load">Change it</button>${mine ? '<button class="small ghost" data-act="del">Delete</button>' : ''}</div></div>`;
+  $('autos').innerHTML = E.autos.length ? E.autos.map((a, i) => item(a, i, true)).join('') : '<p class="empty">Nothing saved yet. Write a task and press Save.</p>';
   $('templates').innerHTML = TEMPLATES.map(([name, text], i) => item({name, text}, i, false)).join('');
 }
 const autoClick = e => { const b = e.target.closest('[data-act]'), it = e.target.closest('.item'); if (!b || !it) return;
@@ -156,14 +151,14 @@ const autoClick = e => { const b = e.target.closest('[data-act]'), it = e.target
   else if (b.dataset.act === 'del') { E.autos.splice(+it.dataset.i, 1); E.save(); drawAutos(); } };
 $('autos').addEventListener('click', autoClick); $('templates').addEventListener('click', autoClick);
 $('saveauto').onclick = () => { const text = $('cmd').value.trim(); if (!text) return;
-  const first = gbxParseTask(text).find(s => s.type !== 'unknown'); E.autos.unshift({name: first ? first.text.slice(0, 50) : 'Automation', text: E.create(text).text}); E.tasks.shift(); E.save(); show('autos'); };
+  const first = gbxParseTask(text).find(s => s.type !== 'unknown'); E.autos.unshift({name: text.split('\n')[0].slice(0, 50), text: E.create(text).text}); E.tasks.shift(); E.save(); show('autos'); };
 
 // ---- memory
 function drawMemory() {
-  $('facts').innerHTML = E.facts.length ? E.facts.map(f => `<div class="fact" data-id="${f.id}"><span class="k">${esc(f.key)}<small>${f.site ? 'only on ' + esc(f.site) : 'any site'}${f.keep === 'session' ? ', until the browser closes' : ''}</small></span>
+  $('facts').innerHTML = E.facts.length ? E.facts.map(f => `<div class="fact" data-id="${f.id}"><span class="k">${esc(f.key)}${f.site ? ', only on ' + esc(f.site) : ''}${f.keep === 'session' ? ', until the browser closes' : ''}</span>
     <span class="v">${f.secret && !reveal.has(f.id) ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' : esc(f.value)}</span>
-    <span>${f.secret ? `<button class="small ghost" data-act="eye">${reveal.has(f.id) ? 'Hide' : 'Show'}</button>` : ''}<button class="small danger" data-act="del" title="Remove it from memory for good">Forget</button></span></div>`).join('')
-    : '<p class="empty">Nothing yet. Add a fact below, or tell the agent: \u201cRemember my email is \u2026\u201d.</p>';
+    <span class="b">${f.secret ? `<button class="small ghost" data-act="eye">${reveal.has(f.id) ? 'Hide' : 'Show'}</button>` : ''}<button class="small danger" data-act="del">Forget</button></span></div>`).join('')
+    : '<p class="empty">Nothing yet.</p>';
   if (document.activeElement !== $('rules')) $('rules').value = E.rules;
   $('rulelist').innerHTML = gbxParseTask(E.rules).map(s => stepLi(s.standing ? s : {...s, type: 'unknown', text: 'Not a rule (use Never \u2026, Stop if \u2026, For \u2026 choose \u2026)', rule: ''})).join('');
 }
@@ -179,42 +174,40 @@ let ruleTimer = null;
 $('rules').oninput = () => { clearTimeout(ruleTimer); ruleTimer = setTimeout(() => { E.rules = $('rules').value; E.save(); drawMemory(); }, 300); };
 
 // ---- settings
-const PRESET_TEXT = {ask: ['Ask before every action', 'Nothing happens on a page until you allow it.'], careful: ['Ask for sensitive actions', 'Clicks and typing go ahead. It asks before submitting, logging in, closing tabs, downloads and bookmarks.'],
-  bypass: ['Bypass permissions', 'Nothing is asked. The agent submits forms, closes tabs and logs in with the logins you saved. A secret is still only used on its own site.']};
+const PRESET_TEXT = {careful: ['Only for important things', 'Before I send, buy, delete, log in, download or close tabs.'], ask: ['Before everything', 'I do nothing on a page until you say yes.'],
+  bypass: ['Never', 'I do it all without asking. A password is still only used on its own site.']};
 function drawSettings() {
   $('presets').innerHTML = Object.entries(PRESET_TEXT).map(([p, [name, text]]) => `<button role="radio" data-p="${p}" aria-checked="${E.set.perm === p}"><b>${name}</b><small>${text}</small></button>`).join('');
   $('grid').innerHTML = Object.entries(E.CATS).map(([c, name]) => `<label>${esc(name)}<select data-c="${c}">${['allow', 'ask', 'deny'].map(v => `<option value="${v}" ${E.set.grid[c] === v ? 'selected' : ''}>${({allow: 'Allow', ask: 'Ask me', deny: 'Never'})[v]}</option>`).join('')}</select></label>`).join('');
-  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group; $('real').checked = E.set.real;
+  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group; $('real').checked = E.set.real; $('cookies').value = E.set.cookies;
   document.body.classList.toggle('norules', !E.set.showRules);
 }
 $('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; E.set.perm = b.dataset.p; E.set.grid = {...E.PRESETS[b.dataset.p]}; E.save(); drawSettings(); drawComposer(); });
 $('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (!c) return; E.set.grid[c] = e.target.value;
   E.set.perm = Object.keys(E.PRESETS).find(p => Object.keys(E.CATS).every(k => E.PRESETS[p][k] === E.set.grid[k])) || 'custom'; E.save(); drawSettings(); drawComposer(); });
-for (const id of ['brain', 'timeout', 'showRules', 'group', 'real']) $(id).onchange = () => { const el = $(id); E.set[id] = el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value;
+for (const id of ['brain', 'timeout', 'showRules', 'group', 'real', 'cookies']) $(id).onchange = () => { const el = $(id); E.set[id] = el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value;
   globalThis.GBX_BRAIN = E.set.brain; E.save(); drawSettings(); drawPlan(); };
 $('clearhist').onclick = () => { E.tasks = E.tasks.filter(t => !t.ended); E.saveTasks(); E.changed(); };
 
 // ---- shell
-function show(view) {
-  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
-  document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'view-' + view; });
-  if (view === 'browser') drawBrowser(); if (view === 'autos') drawAutos(); if (view === 'memory') drawMemory(); if (view === 'settings') drawSettings();
+function show(v) {
+  view = v;
+  document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === (v === 'browser' ? 'settings' : v)));
+  document.querySelectorAll('.view').forEach(x => { x.hidden = x.id !== 'view-' + v; });
+  if (v === 'browser') drawBrowser(); if (v === 'autos') drawAutos(); if (v === 'memory') drawMemory(); if (v === 'settings') drawSettings();
 }
-document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) return show(b.dataset.view);
+  const w = e.target.closest('[data-search]'); if (w) { show('tasks'); runFromBox('Search the web for ' + w.dataset.search); } });
 $('dash').onclick = () => chrome.tabs.create({url: chrome.runtime.getURL('sidepanel.html')});
-$('mode').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { E.set.mode = b.dataset.v; E.save(); drawComposer(); } });
-$('where').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { where = b.dataset.v; drawComposer(); } });
-$('cmd').addEventListener('input', () => { clearTimeout(planTimer); planTimer = setTimeout(drawPlan, 150); });
-$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runFromBox(); });
+$('mode').onchange = () => { E.set.mode = $('mode').value; E.save(); };
+$('where').onchange = () => { where = $('where').value; };
+$('cmd').addEventListener('input', () => { clearTimeout(planTimer); planTimer = setTimeout(() => { drawPlan(); drawExamples(); }, 150); });
+$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); drawPlan(); if (!$('run').disabled) runFromBox(); } });
 $('run').onclick = () => runFromBox();
-$('permline').addEventListener('click', e => { if (e.target.id === 'toperm') { e.preventDefault(); show('settings'); } });
-$('examples').innerHTML = EXAMPLES.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
-$('examples').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { $('cmd').value = EXAMPLES[+b.dataset.i][1]; drawPlan(); $('cmd').focus(); } });
-async function drawHeader() { try { const t = await tabNow(); $('page').textContent = t ? t.title || t.url || 'New tab' : 'No page yet'; } catch (e) {} }
-E.listeners.add(() => { drawTasks(); drawHeader(); const v = document.querySelector('.views [aria-selected=true]').dataset.view;
-  if (v === 'browser' || matchMedia('(min-width: 900px)').matches && !$('view-browser').hidden) drawBrowser(); if (!$('view-memory').hidden) drawMemory(); });
+$('examples').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { $('cmd').value = EXAMPLES[+b.dataset.i]; drawPlan(); drawExamples(); $('cmd').focus(); } });
+E.listeners.add(() => { drawTasks(); if (view === 'browser') drawBrowser(); if (view === 'memory') drawMemory(); });
 setInterval(() => { if (E.tasks.some(t => t.started && !t.ended)) drawTasks(); }, 1000);  // the clock on running tasks
 
 if (fixedTab) E.noSave = true;
 globalThis.gbx = {E, run: (text, o = {}) => E.run(text, {tabId: fixedTab, ...o})};  // for the tests and the benchmark
-E.load().then(() => { globalThis.GBX_BRAIN = E.set.brain; if (matchMedia('(min-width: 900px)').matches) show('browser'); drawComposer(); drawPlan(); drawTasks(); drawHeader(); drawSettings(); globalThis.gbxReady = true; });
+E.load().then(() => { globalThis.GBX_BRAIN = E.set.brain; drawComposer(); drawPlan(); drawTasks(); drawSettings(); globalThis.gbxReady = true; });
