@@ -51,6 +51,8 @@ async def main():
         await probe.goto(base + "/blank.html")
         state = lambda: probe.evaluate("() => JSON.parse(localStorage.getItem('bench') || '{}')")
 
+        tab_of = {}
+
         async def open_pair(url, facts=()):
             await probe.evaluate("localStorage.clear()")
             page = await ctx.new_page()
@@ -62,7 +64,8 @@ async def main():
                 if await panel.evaluate("() => globalThis.gbxReady === true"):
                     break
                 await asyncio.sleep(0.05)
-            await panel.evaluate("f => { gbx.E.facts = f; gbx.E.rules = ''; }", list(facts))
+            await sw.evaluate("f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; Object.assign(E.set, {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', real: true, cookies: 'ask', timeout: 6, notify: false}); E.changed(); }", list(facts))
+            tab_of[panel] = tab_id
             await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tab_id)  # in front, as for a person using the side panel
             return page, panel
 
@@ -70,9 +73,9 @@ async def main():
             for p in pages:
                 await p.close()
 
-        run = lambda panel, text, **o: panel.evaluate("([t, o]) => gbx.run(t, o)", [text, {"perm": "bypass", "mode": "fast", "timeout": 3, **o}])
-        start = lambda panel, text, **o: panel.evaluate("([t, o]) => { globalThis.__p = gbx.run(t, o); }", [text, {"mode": "fast", "timeout": 3, **o}])
-        task = lambda panel: panel.evaluate("() => { const t = gbx.E.tasks[0]; return {status: t.status, why: t.why, ask: t.ask && t.ask.text, need: t.need, count: t.count, text: t.text, log: JSON.stringify(t.log)}; }")
+        run = lambda panel, text, **o: sw.evaluate("([t, o]) => E.run(t, o)", [text, {"tabId": tab_of[panel], "perm": "bypass", "mode": "fast", "timeout": 3, **o}])
+        start = lambda panel, text, **o: sw.evaluate("([t, o]) => { E.run(t, o); }", [text, {"tabId": tab_of[panel], "mode": "fast", "timeout": 3, **o}])
+        task = lambda panel: sw.evaluate("() => { const t = E.tasks[0]; return {status: t.status, why: t.why, ask: t.ask && t.ask.text, need: t.need, count: t.count, text: t.text, log: JSON.stringify(t.log)}; }")
 
         async def until(panel, cond, limit=20.0):
             for _ in range(int(limit / 0.05)):
@@ -109,7 +112,7 @@ async def main():
         got = json.loads(await page.inner_text("#result"))
         check("a rule and a remembered fact decide the answers: Kvinne and 31 on both steps",
               got.get("kjonn") == got.get("kjonn2") == "Kvinne" and str(got.get("alder")) == str(got.get("alder2")) == "31" and r["status"] == "done", (r["status"], r["why"], got))
-        facts = await panel.evaluate("() => gbx.E.facts.map(f => [f.key, f.value])")
+        facts = await sw.evaluate("() => E.facts.map(f => [f.key, f.value])")
         check("\u201cMy age is 31\u201d became a fact in memory", ["age", "31"] in facts, facts)
         await close(page, panel)
 
@@ -167,15 +170,15 @@ async def main():
         page, panel = await open_pair(base + "/login.html")
         r = await run(panel, f"Remember my password for 127.0.0.1 is {SECRET}. Remember my username is demo. Log in")
         t = await task(panel)
-        report = await panel.evaluate("() => gbx.E.report(gbx.E.tasks[0])")
+        report = await sw.evaluate("() => E.report(E.tasks[0])")
         st = await state()
         check("\u201cRemember my password \u2026\u201d then \u201cLog in\u201d signs in with the saved login", r["status"] == "done" and st.get("login") == "demo", (r["status"], r["why"], st))
         check("the password is in memory only: not in the kept instruction, the log, the result or the report",
               SECRET not in t["text"] and SECRET not in t["log"] and SECRET not in json.dumps(r) and SECRET not in report and "[saved in memory]" in t["text"], t["text"])
-        await panel.evaluate("() => { const f = gbx.E.facts.find(f => f.key === 'password'); gbx.E.delFact(f.id); }")
+        await sw.evaluate("() => { const f = E.facts.find(f => f.key === 'password'); E.delFact(f.id); }")
         await page.goto(base + "/login.html")
         r2 = await run(panel, "Log in")
-        kept = await panel.evaluate("() => JSON.stringify(gbx.E.facts) + JSON.stringify(gbx.E.tasks.map(t => [t.text, t.log]))")
+        kept = await sw.evaluate("() => JSON.stringify(E.facts) + JSON.stringify(E.tasks.map(t => [t.text, t.log]))")
         check("after the fact is deleted the agent no longer knows the password and says so", r2["status"] == "failed" and "no password" in r2["why"] and SECRET not in kept, (r2["status"], r2["why"]))
         await close(page, panel)
 
@@ -197,13 +200,13 @@ async def main():
 
         # ---- 5. several tasks at once, each in its own tab
         page, panel = await open_pair(base + "/index.html")
-        both = await panel.evaluate("""async b => { const o = {perm: 'bypass', mode: 'fast', timeout: 3, where: 'new'};
-            const rs = await Promise.all([gbx.E.run('Open ' + b + '/help.html. Read the headings', o), gbx.E.run('Open ' + b + '/products.html. Read the table', o), gbx.run('Click the second Add to cart button', o)]);
-            return rs.map(r => [r.status, r.outputs.map(x => x.text).join(' ').slice(0, 300)]); }""", base)
+        both = await sw.evaluate("""async b => { const o = {perm: 'bypass', mode: 'fast', timeout: 3, where: 'new'};
+            const rs = await Promise.all([E.run('Open ' + b + '/help.html. Read the headings', o), E.run('Open ' + b + '/products.html. Read the table', o), E.run('Click the second Add to cart button', {...o, where: 'here', tabId: ID})]);
+            return rs.map(r => [r.status, r.outputs.map(x => x.text).join(' ').slice(0, 300)]); }""".replace("ID", str(tab_of[panel])), base)
         tabs = await sw.evaluate("async () => (await chrome.tabs.query({})).map(t => t.url)")
         check("three tasks run at the same time in three tabs and all finish",
               [x[0] for x in both] == ["done"] * 3 and "Returns" in both[0][1] and "Red Lamp" in both[1][1] and (await state()).get("cart") == ["Red Lamp"]
-              and any(u.endswith("help.html") for u in tabs) and any(u.endswith("products.html") for u in tabs), (await state(), await panel.evaluate("() => JSON.stringify(gbx.E.tasks[0].log)"), both, tabs))
+              and any(u.endswith("help.html") for u in tabs) and any(u.endswith("products.html") for u in tabs), (await state(), await sw.evaluate("() => JSON.stringify(E.tasks[0].log)"), both, tabs))
         cards = await panel.locator("#tasks .task").count()
         check("the panel shows a card for each task", cards == 3, cards)
         if a.shots:
@@ -228,7 +231,7 @@ async def main():
         n_tabs = len(ctx.pages)
         r = await run(panel, "Click Open the other page. Read the page title")
         check("a real click on a link that opens a new tab: the task follows it", r["status"] == "done" and len(ctx.pages) == n_tabs + 1 and "Only real" not in r["outputs"][0]["text"], (r["status"], r["why"], r["outputs"]))
-        await panel.evaluate("() => { gbx.E.set.real = false; }")
+        await sw.evaluate("() => { E.set.real = false; }")
         await sw.evaluate("async () => { const t = (await chrome.tabs.query({})).find(t => t.url.includes('trusted.html') && !t.url.includes('sidepanel')); await chrome.tabs.update(t.id, {active: true}); }")
         r = await run(panel, "Click Press me")
         check("with the setting off it works by script, as before", r["status"] == "done" and (await page.evaluate("() => real.fake || 0")) > 0, r["why"])
@@ -267,8 +270,8 @@ async def main():
         await close(page, panel)
         page, panel = await open_pair(base + "/products.html")
         r = await run(panel, "Collect all names and prices from all pages")
-        rows = await panel.evaluate("() => gbx.E.tasks[0].rows")
-        csv = await panel.evaluate("() => gbx.E.csv(gbx.E.tasks[0])")
+        rows = await sw.evaluate("() => E.tasks[0].rows")
+        csv = await sw.evaluate("() => E.csv(E.tasks[0])")
         check("collect: the rows of a table on every page, as a table to save", r["status"] == "done" and [x["product"] for x in rows] == ["Blue Mug", "Red Lamp", "Green Chair", "Wall Clock", "Travel Bag", "Desk Plant", "Notebook"] and '"Travel Bag";"560 kr"' in csv, (r["status"], r["why"], rows))
         await close(page, panel)
 
@@ -316,16 +319,16 @@ async def main():
         await panel.fill("#fkey", "password")
         await panel.fill("#fval", "hunter-two")
         await panel.dispatch_event("#addfact button.primary", "click")
-        need_site = await panel.evaluate("() => gbx.E.facts.length")
+        need_site = await sw.evaluate("() => E.facts.length")
         await panel.fill("#fsite", "127.0.0.1")
         await panel.dispatch_event("#addfact button.primary", "click")
         row = await panel.inner_text("#facts .fact")
         check("memory: a secret needs its site, is hidden in the list, and one click forgets it", need_site == 0 and "hunter-two" not in row and "127.0.0.1" in row, (need_site, row))
         await panel.dispatch_event("#facts [data-act=del]", "click")
-        check("memory is empty again after Forget", await panel.evaluate("() => gbx.E.facts.length") == 0)
+        check("memory is empty again after Forget", await sw.evaluate("() => E.facts.length") == 0)
         await panel.dispatch_event(".views [data-view=settings]", "click")
         await panel.dispatch_event("#presets [data-p=bypass]", "click")
-        grid = await panel.evaluate("() => [gbx.E.set.perm, Object.values(gbx.E.set.grid).every(v => v === 'allow')]")
+        grid = await sw.evaluate("() => [E.set.perm, Object.values(E.set.grid).every(v => v === 'allow')]")
         check("settings: Bypass permissions allows every kind of action", grid == ["bypass", True], grid)
         await panel.dispatch_event("[data-view=browser]", "click")
         await panel.dispatch_event("#scan", "click")

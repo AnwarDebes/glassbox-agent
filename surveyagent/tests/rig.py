@@ -1,0 +1,100 @@
+"""What the browser tests share: the extension in a real browser, a site on this computer, and the agent in the background."""
+import asyncio, functools, http.server, tempfile, threading
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+EXT = str(HERE / "extension")
+RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; E.troubles = [];
+  Object.assign(E.set, {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', real: true, cookies: 'ask', timeout: 6, notify: false}); E.changed(); }"""
+
+
+def serve(folder):
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *x):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+class Rig:
+    """One browser with the extension. js() runs in the background worker, also right after it was killed."""
+    def __init__(self, pw, folder=None, shown=False, size=(1280, 900)):
+        self.pw, self.folder, self.shown, self.size = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size
+
+    async def start(self):
+        self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]},
+            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]))
+        for _ in range(100):
+            if self.ctx.service_workers:
+                break
+            await asyncio.sleep(0.1)
+        self.id = self.ctx.service_workers[0].url.split("/")[2]
+        await self.js("() => E.ready")
+        return self
+
+    async def js(self, what, arg=None, patient=True):
+        for k in range(200):
+            try:
+                if self.ctx.service_workers:
+                    return await self.ctx.service_workers[-1].evaluate(what, arg)
+            except Exception as e:  # noqa: BLE001
+                if not patient or not any(x in str(e) for x in ("closed", "destroyed", "Target", "not defined", "crashed")):
+                    raise
+            await asyncio.sleep(0.05)
+        raise RuntimeError("the background worker did not come back")
+
+    async def kill(self):
+        """The worker goes away in the middle of whatever it is doing, as in a crash."""
+        cdp = await self.ctx.new_cdp_session(self.ctx.pages[0])
+        n = 0
+        for t in (await cdp.send("Target.getTargets"))["targetInfos"]:
+            if t["type"] == "service_worker" and self.id in t["url"]:
+                await cdp.send("Target.closeTarget", {"targetId": t["targetId"]})
+                n += 1
+        await asyncio.sleep(0.3)
+        return n
+
+    async def tab(self, url):
+        page = await self.ctx.new_page()
+        await page.goto(url, wait_until="domcontentloaded")
+        tid = await self.js("async u => (await chrome.tabs.query({})).filter(t => t.url === u).pop().id", page.url)
+        return page, tid
+
+    async def panel(self, tid=None, width=400, height=900):
+        p = await self.ctx.new_page()
+        await p.set_viewport_size({"width": width, "height": height})
+        await p.goto(f"chrome-extension://{self.id}/sidepanel.html" + (f"?tab={tid}" if tid else ""))
+        for _ in range(200):
+            if await p.evaluate("() => globalThis.gbxReady === true"):
+                return p
+            await asyncio.sleep(0.05)
+        raise RuntimeError("the panel did not open")
+
+    async def until(self, what, limit=20.0, arg=None):
+        """Wait until a piece of JavaScript in the worker gives something, and return that."""
+        r = None
+        for _ in range(int(limit / 0.1)):
+            r = await self.js(what, arg)
+            if r:
+                return r
+            await asyncio.sleep(0.1)
+        return r
+
+    async def stop(self):
+        await self.ctx.close()
+
+
+class Checks:
+    def __init__(self):
+        self.bad, self.n = 0, 0
+
+    def __call__(self, name, ok, detail=""):
+        self.n += 1
+        self.bad += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else f"\n      {str(detail)[:900]}"), flush=True)
+        return ok
+
+    def end(self):
+        print(f"all {self.n} passed" if not self.bad else f"{self.bad} of {self.n} failed")
+        return 1 if self.bad else 0

@@ -67,10 +67,10 @@ async def worker(pw, tasks, headed, out, shot="", cookies="reject"):
                 await asyncio.sleep(0.05)
             await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tid)
             try:
-                r = await asyncio.wait_for(panel.evaluate("([t, c]) => gbx.run(t, {perm: 'bypass', mode: 'fast', cookies: c})", [text, cookies]), 150)
+                r = await asyncio.wait_for(sw.evaluate("([t, c, id]) => { E.tasks = E.tasks.filter(x => !x.ended); return E.run(t, {tabId: id, perm: 'bypass', mode: 'fast', cookies: c}); }", [text, cookies, tid]), 150)
             except asyncio.TimeoutError:
-                r = await panel.evaluate("() => { const t = gbx.E.tasks[0], r = {status: t.need ? 'needs you' : 'too slow', why: t.need || t.status, outputs: t.outputs, log: t.log}; gbx.E.stop(t); return r; }")
-            tab = await sw.evaluate("async id => { const t = await chrome.tabs.get(id); return {url: t.url, title: t.title}; }", await panel.evaluate("() => gbx.E.tasks[0].tabId"))
+                r = await sw.evaluate("() => { const t = E.tasks[0], r = {status: t.need ? 'needs you' : 'too slow', why: t.need || t.status, outputs: t.outputs, log: t.log}; E.stop(t); return r; }")
+            tab = await sw.evaluate("async id => { const t = await chrome.tabs.get(id); return {url: t.url, title: t.title}; }", await sw.evaluate("() => E.tasks[0].tabId"))
             read = "\n".join(str(o.get("text", "")) for o in r["outputs"])
             ok = r["status"] == "done" and bool(check(tab["url"], read, tab["title"] or ""))
             out[i] = (ok, r["status"], text, r["why"], tab["url"], read, [(e["t"], e.get("what", ""), e.get("label") or e.get("text") or "", e.get("by", ""), e.get("note", ""), f"{(e['time'] - r['log'][0]['time']) / 1000:.1f} s") for e in r["log"]], time.time() - t0)

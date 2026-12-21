@@ -10,7 +10,7 @@ async function politely(url) {  // thousands of pages are not asked for as fast 
 async function goTo(t, url) {
   await politely(url);
   const was = (await chrome.tabs.get(t.tabId)).url;
-  if (url === was) { await chrome.tabs.reload(t.tabId); await sleep(80); } else await chrome.tabs.update(t.tabId, {url});
+  if (url === was) { await chrome.tabs.reload(t.tabId); await sleep(80); } else await visit(t, url);
   for (let i = 0; i < 200; i++) { const tab = await chrome.tabs.get(t.tabId); if ((tab.url !== was || url === was) && tab.status === 'complete') break; await sleep(i < 40 ? 15 : 60); }
   act(t, {what: 'open', kind: 'page', label: url.replace(/^https?:\/\//, '').slice(0, 90), rule: ''});
 }
@@ -27,14 +27,21 @@ async function pursueLong(t, s) {
   const st = s.st, seenSet = new Set(st.seen); let quick = 0;
   globalThis.GBX_BRAIN = t.brain;
   s.subs = gbxLongForesee(s).map(x => ({...x, state: 'todo'}));
+  // Taken up again: the tab may have moved on since the last save, so what was in hand goes back on the pile, or the list is opened anew.
+  if (st.back) { st.back = false; if (st.on && (st.on.href || st.on.host)) { if (!st.noted) st.pile.unshift(st.on); st.on = null; st.noted = false; } else if (/^https?:|^file:/.test(st.list || '') && s.goal !== 'research' && s.goal !== 'compare' && s.goal !== 'cheapest') await goTo(t, st.list); }
   const show = () => { const n = st.notes.length, k = s.subs.length; if (!k) return;
     s.progress = {n, skipped: st.skipped.length, left: st.pile.length, page: st.page, max: s.max, actions: st.actions}; E.changed(); };
   const good = () => { st.fail = {}; st.waits = 0; quick = 0; };
   for (;;) {
     if (t.stopAsked) throw STOP;
+    t.beat = Date.now();
     if (t.paused) { await E.saveRun(t, true); await gate(t); }
     const tab = await chrome.tabs.get(t.tabId).catch(() => null);
-    if (!tab) { const nt = await chrome.tabs.create({url: st.on && st.on.url || st.list, active: false}); t.tabId = nt.id; t.own.push(nt.id); await settle(nt.id); continue; }
+    if (!tab) { const nt = await ownTab(t, st.on && st.on.url || st.list, false); await settle(nt.id); continue; }
+    // a note is only taken from the page that was opened for it: if the tab is somewhere else, that page is opened again
+    if (st.on && st.on.href && !st.noted && st.at && tab.status === 'complete' && plainUrl(tab.url) !== st.at) {
+      if ((st.astray = (st.astray || 0) + 1) < 3) { await goTo(t, st.on.href); if (st.astray > 1) st.at = plainUrl((await chrome.tabs.get(t.tabId)).url); continue; }
+      st.at = plainUrl(tab.url); }  // the page itself changes its address: so be it
     // a quick look; the full one (walls, pop-ups) only when something is off, or every so often
     const w = await probe(t, {type: 'walls'}), fail = {...st.fail, wait_long: st.waits > 5};
     const seen = {on_item: !!st.on, noted: st.noted, loading: tab.status !== 'complete' || !w.ok, left: st.pile.length > 0, gathered: st.gathered, on_list: !st.on && sameList(tab.url, st), has_next: !!st.next, enough: s.max > 0 && st.notes.length + (s.goal === 'research' ? 0 : st.skipped.length) >= s.max,
@@ -57,10 +64,10 @@ async function pursueLong(t, s) {
         st.pile.push(...fresh.slice(0, room)); st.gathered = true; if (s.goal === 'each') { st.next = fresh.length ? r.next || '' : ''; st.list = tab.url; } if (!fresh.length) st.why = 'the page shows no list'; act(t, {what: 'gather', kind: 'list', label: fresh.length + ' on page ' + st.page, rule: ''}); }
     } else if (a === 'next_item') {
       const x = st.pile.shift(); st.on = x; st.noted = false; st.waits = 0;
-      if (x.host) { const nt = await chrome.tabs.create({url: 'about:blank', active: tab.active}); t.tabId = nt.id; t.own.push(nt.id); await group(t, nt.id);
+      if (x.host) { await ownTab(t, 'about:blank', tab.active && !t.auto);
         const sub = {type: 'goal', text: 'Search ' + x.host, subs: []}; r = await pursue(t, sub, {goal: 'find', q: s.q, host: x.host, only: true}).catch(e => { if (e === STOP) throw e; return {ok: false, why: String(e.message || e)}; });
         if (r.stop) return r; if (!r.ok) { st.why = r.why; st.fail = {take_note: 2}; continue; } }
-      else await goTo(t, x.href);
+      else { await goTo(t, x.href); st.at = plainUrl((await chrome.tabs.get(t.tabId)).url); st.astray = 0; }
     } else if (a === 'take_note') {
       r = await noteDown(t, s, st);
       if (r.ok) { st.noted = true; act(t, {what: 'note', kind: s.goal === 'collect' ? 'rows' : 'item', label: r.label, rule: ''}); if (s.goal === 'each' || s.goal === 'collect') st.on = s.goal === 'collect' ? st.on : null; if (s.goal === 'each') st.noted = false; }
@@ -82,6 +89,7 @@ async function pursueLong(t, s) {
     if (PACE[t.mode].gap) await sleep(PACE[t.mode].gap);
   }
 }
+const plainUrl = u => String(u || '').split('#')[0];
 const sameList = (url, st) => String(url).split('#')[0] === String(st.list).split('#')[0];
 // The offers for the thing itself. Its own title starts with its name, at most after the maker's ("Apple AirPods Pro 3"); a cover or
 // a cable names it later, or says what it is. Those are left out unless they were asked for.
@@ -126,16 +134,30 @@ function report(t, s, st) {
 }
 E.csv = t => { const keys = [...new Set(t.rows.flatMap(r => Object.keys(r)))], q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; return '\ufeff' + [keys.map(q).join(';'), ...t.rows.map(r => keys.map(k => q(r[k])).join(';'))].join('\r\n'); };
 
-// ---- putting work down and taking it up again
+// ---- putting work down and taking it up again. Every running task has an entry of its own in storage, 'run:' and its id.
 E.saveRun = async (t, now) => {
-  if ((E.noSave && !E.keepRun) || (!now && Date.now() - (E._saved || 0) < 3000)) return; E._saved = Date.now();
-  const tab = await chrome.tabs.get(t.tabId).catch(() => null);
-  const {_tab, allowed, ask, choice, resume, wires, log, outputs, persona, memory, ...rest} = t;
-  await chrome.storage.local.set({gbx2run: JSON.parse(JSON.stringify({...rest, url: tab ? tab.url : '', steps: t.steps.map(s => s.secret ? {...s, value: ''} : s), log: log.slice(-40), outputs: outputs.filter(o => !o.img).slice(-5)}))}).catch(() => {});
+  if (!now && Date.now() - (t._saved || 0) < 3000) return; t._saved = Date.now();
+  const at = t.tabId ? await chrome.tabs.get(t.tabId).catch(() => null) : null; if (at && readable(at.url)) t.lastUrl = at.url;
+  const {_tab, _saved, _told, allowed, ask, choice, resume, wires, log, outputs, memory, ...rest} = t;
+  await E.write({['run:' + t.id]: JSON.parse(JSON.stringify({...rest, url: t.lastUrl || '', steps: t.steps.map(s => s.secret ? {...s, value: ''} : s), log: log.slice(-60), outputs: outputs.filter(o => !o.img).slice(-5)}))});
 };
-E.clearRun = () => (E.noSave && !E.keepRun) ? null : chrome.storage.local.remove('gbx2run').catch(() => {});
-E.loadRun = async () => { const {gbx2run: r} = await chrome.storage.local.get('gbx2run'); if (!r || r.ended) return null;
-  const t = {...r, allowed: new Set(), ask: null, choice: null, need: '', status: 'interrupted', paused: false, stopAsked: false, own: [], memory: {}, fixedTab: null, why: '', resumable: true, ended: Date.now()}; E.tasks = E.tasks.filter(x => x.id !== t.id); E.tasks.unshift(t); E.changed(); return t; };
-E.takeUp = async t => { const have = await chrome.tabs.get(t.tabId).catch(() => null);
-  if (!have) { const nt = await chrome.tabs.create({url: readable(t.url) ? t.url : 'about:blank'}); t.tabId = nt.id; await settle(nt.id); }
-  t.ended = 0; t.old = false; t.resumable = false; t.stopAsked = false; t.why = ''; t.steps.forEach(s => { if (s.state === 'doing' || s.state === 'failed') s.state = 'todo'; }); E.log(t, {t: 'note', text: 'Taken up again after ' + t.count + ' actions.'}); return E.start(t, true); };
+E.clearRun = t => { E._w = (E._w || Promise.resolve()).catch(() => {}).then(() => chrome.storage.local.remove('run:' + t.id)).catch(() => {}); return E._w; };
+E.loadRuns = async () => {
+  const all = await chrome.storage.local.get(null), out = [];
+  for (const k in all) { if (!k.startsWith('run:')) continue; const r = all[k];
+    const t = {...r, allowed: new Set(), ask: null, choice: null, need: '', status: 'interrupted', begun: 0, paused: false, stopAsked: false, memory: {}, fixedTab: null, why: '', resumable: true, wasStopped: !!r.ended, ended: r.ended || Date.now()};
+    E.tasks = E.tasks.filter(x => x.id !== t.id); E.tasks.unshift(t); out.push(t); }
+  if (out.length) E.changed();
+  return out;
+};
+E.takeUp = async t => {
+  const have = t.tabId ? await chrome.tabs.get(t.tabId).catch(() => null) : null;
+  if (!have || (t.url && readable(t.url) && hostOf(have.url) !== hostOf(t.url))) { t.own = []; const nt = await ownTab(t, readable(t.url) ? t.url : 'about:blank', false); await settle(nt.id); }
+  Object.assign(t, {ended: 0, old: false, resumable: false, wasStopped: false, stopAsked: false, why: '', begun: 0, taken: (t.taken || 0) + 1});
+  // it was in the middle of sending something: whether that went through cannot be known from here, so it is not sent again
+  if (t.sending) { const x = t.sending; t.sending = null; E.log(t, {t: 'note', text: 'The work was cut off while this was being sent: ' + x.what + '. It is not sent a second time.'});
+    const s = t.steps[t.i]; if (s && s.state === 'doing') s.state = 'done'; }
+  t.steps.forEach(s => { if (s.state === 'doing' || s.state === 'failed') s.state = 'todo'; if (s.st) s.st.back = true; });
+  E.log(t, {t: 'note', text: 'Taken up again after ' + t.count + ' actions.'});
+  return E.start(t, true);
+};

@@ -1,0 +1,225 @@
+// The service around the engine: it is what lets the agent work alone, for years.
+//   - unfinished work is taken up again after a crash, a restart or an update, from the last saved point
+//   - planned work (E.plans) starts on time, or as soon as the computer is on again; a failed run is tried again later
+//   - what the person should see lands in the inbox (E.inbox), with a notification; a question never holds up other work
+//   - a site that refuses is left alone for a while; a task that shows no sign of life is started again
+//   - the panel is only a window onto this: it connects, is sent what has changed, and asks by name (API below)
+const MIN = 60000, HOUR = 60 * MIN, KEEP = {inbox: 200, troubles: 60, history: 30}, AT_ONCE = 3;
+Object.assign(E, {plans: [], inbox: [], sites: {}, troubles: [], up: false});
+Object.assign(E.set, {notify: true, ...E.set});
+const liveTasks = () => E.tasks.filter(t => !t.ended && !t.old);
+const clockOf = ms => { const d = new Date(ms); return d.toDateString() === new Date().toDateString() ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : gbxWhenSay({kind: 'once', at: ms}).toLowerCase().replace(/^\w/, c => c.toUpperCase()); };
+const storeKeep = {plans: 'plans', inbox: 'inbox', sites: 'sites', troubles: 'troubles'};
+E.keep = part => { E.touch(part); return E.write({[storeKeep[part]]: E[part]}); };
+
+// ---------------------------------------------------------------- trouble is written down, never swallowed
+E.trouble = (where, e) => {
+  const text = String((e && (e.stack || e.message)) || e).slice(0, 400), last = E.troubles[0];
+  if (last && last.where === where && last.text === text) { last.n = (last.n || 1) + 1; last.at = Date.now(); } else E.troubles.unshift({at: Date.now(), where, text, n: 1});
+  E.troubles.length = Math.min(E.troubles.length, KEEP.troubles); E.touch('troubles');
+  chrome.storage.local.set({troubles: E.troubles}).catch(() => {});  // not through E.write: that is what may have failed
+};
+self.addEventListener('unhandledrejection', ev => { E.trouble('background', ev.reason); ev.preventDefault(); });
+self.addEventListener('error', ev => E.trouble('background', ev.error || ev.message));
+
+// ---------------------------------------------------------------- the inbox and notifications
+E.tell = m => {
+  const old = m.key ? E.inbox.find(x => x.key === m.key) : null, x = old || {id: newId('m')}, {loud, ...rest} = m;
+  Object.assign(x, rest, {n: old && !old.seen ? (old.n || 1) + 1 : 1, at: Date.now(), seen: false});
+  E.inbox = [x, ...E.inbox.filter(y => y !== x)].slice(0, KEEP.inbox); E.keep('inbox');
+  if (loud !== false) notify('m:' + x.id, x.title, String(x.text || '').slice(0, 220));
+  return x;
+};
+function notify(id, title, message, buttons) {
+  if (!E.set.notify || !chrome.notifications) return;
+  chrome.notifications.create(id, {type: 'basic', iconUrl: chrome.runtime.getURL('icons/128.png'), title: title.slice(0, 90), message: message || ' ', ...(buttons ? {buttons, requireInteraction: true} : {})}, () => void chrome.runtime.lastError);
+}
+// What a task is waiting for, in one line: the same words in the panel, the inbox and the notification.
+E.asking = t => t.ended ? null : t.ask ? {kind: 'ask', text: 'May I: ' + t.ask.text + '?'} : t.choice ? {kind: 'choice', text: t.choice.title} : t.need ? {kind: 'need', text: t.need[0].toUpperCase() + t.need.slice(1) + '.'} : null;
+const seenPanels = () => [...ports].some(p => p.shown);
+function questions() {
+  let n = E.inbox.filter(x => !x.seen).length;
+  for (const t of E.tasks) { const q = E.asking(t);
+    if (q) { n++; if (t._told !== q.text && !seenPanels()) { t._told = q.text; notify('ask:' + t.id, t.name, q.text, q.kind === 'ask' ? [{title: 'Yes'}, {title: 'No, stop'}] : q.kind === 'need' ? [{title: 'Continue'}, {title: 'Stop'}] : undefined); } }
+    else if (t._told) { t._told = ''; chrome.notifications.clear('ask:' + t.id, () => void chrome.runtime.lastError); } }
+  n += (E.apps || []).filter(a => a.status === 'ready' || a.status === 'question').length;
+  chrome.action.setBadgeText({text: n ? String(n) : ''}).catch(() => {}); chrome.action.setBadgeBackgroundColor({color: '#2f5bea'}).catch(() => {});
+}
+async function openPanel() {
+  const w = await chrome.windows.getLastFocused().catch(() => null);
+  try { await chrome.sidePanel.open({windowId: w.id}); } catch (e) { chrome.tabs.create({url: chrome.runtime.getURL('sidepanel.html')}).catch(() => chrome.windows.create({url: chrome.runtime.getURL('sidepanel.html')})); }
+}
+if (chrome.notifications) {
+  chrome.notifications.onClicked.addListener(id => { openPanel(); chrome.notifications.clear(id); });
+  chrome.notifications.onButtonClicked.addListener(async (id, i) => { await E.ready; const t = id.startsWith('ask:') && E.task(id.slice(4)); if (!t) return;
+    if (t.ask) E.answer(t, i ? 'deny' : 'once'); else if (i) E.stop(t); else if (t.need) E.resume(t); });
+}
+
+// ---------------------------------------------------------------- planned work
+E.addPlan = (text, when, o = {}) => {
+  const p = {id: newId('p'), name: o.name || text.split('\n')[0].slice(0, 60), text, when, next: gbxNext(when, Date.now()), last: 0, on: true, made: Date.now(), runs: 0, fails: 0, tries: 0, hash: '', history: [], mem: {}};
+  E.plans.unshift(p); E.keep('plans'); alarms(); return p;
+};
+E.setPlan = (id, patch) => { const p = E.plans.find(x => x.id === id); if (!p) return; Object.assign(p, patch); if (patch.on || patch.when) { p.tries = 0; p.next = gbxNext(p.when, Date.now()); } E.keep('plans'); alarms(); };
+E.delPlan = id => { E.plans = E.plans.filter(p => p.id !== id); E.keep('plans'); alarms(); };
+E.runPlan = (p, late = 0) => {
+  const now = Date.now();
+  if (E.tasks.some(t => t.plan === p.id && !t.ended)) { p.next = gbxNext(p.when, now); E.keep('plans'); return null; }  // the last run is still at it
+  p.last = now; p.runs++; p.next = gbxNext(p.when, now); if (!p.next) p.on = false;
+  E.keep('plans'); alarms();
+  const t = E.create(p.text, {auto: true, plan: p.id, where: 'new', name: p.name, cookies: E.set.cookies === 'ask' ? 'reject' : E.set.cookies, timeout: Math.max(8, E.set.timeout)});
+  if (late > 10 * MIN) E.log(t, {t: 'note', text: 'Planned for ' + clockOf(now - late) + '. It starts now, because the browser was closed then.'});
+  E.start(t).catch(e => E.trouble('plan ' + p.name, e));
+  return t;
+};
+const hashOf = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+function planEnded(p, t) {
+  const now = Date.now(), said = t.outputs.filter(o => !o.img).map(o => o.text).join('\n\n'), ok = t.status === 'done';
+  p.history = [{at: now, ok, why: ok ? '' : t.why, count: t.count}, ...p.history].slice(0, KEEP.history);
+  if (ok) { p.fails = p.tries = 0; const h = said ? hashOf(said) : '';
+    if (said && !t.quiet) E.tell({key: 'plan:' + p.id, kind: 'result', title: p.name, text: said.slice(0, 8000), taskId: t.id, planId: p.id, same: h === p.hash, loud: h !== p.hash});  // the same answer as last time is no news
+    p.hash = h || p.hash; }
+  else if (t.status === 'failed') { p.fails++; p.tries++; p.since = p.fails === 1 ? now : p.since || now;
+    if (p.tries <= 3) { const retry = now + [5, 30, 120][p.tries - 1] * MIN; if (!p.next || retry < p.next) { p.next = retry; p.on = true; } }
+    else { p.tries = 0; E.tell({key: 'plan:' + p.id, kind: 'trouble', title: 'Not done: ' + p.name, text: t.why + (p.fails > 4 ? '. It has not worked since ' + clockOf(p.since) : '') + '.' + (p.next ? ' I try again ' + clockOf(p.next) + '.' : ''), taskId: t.id, planId: p.id, loud: p.fails < 12 || p.fails % 28 < 4}); } }
+  E.keep('plans'); alarms();
+}
+E.onEnd = t => {
+  const p = t.plan && E.plans.find(x => x.id === t.plan);
+  if (p) planEnded(p, t);
+  else if (!seenPanels() && t.status !== 'stopped' && t.ended - t.started > 20000) { const out = t.outputs.filter(o => !o.img).map(o => o.text).join('\n\n');  // the person is elsewhere: tell them it is done
+    E.tell({key: 'task:' + t.id, kind: t.status === 'done' ? 'result' : 'trouble', title: (t.status === 'done' ? 'Done: ' : 'Not finished: ') + t.name, text: (t.status === 'done' ? out : t.why).slice(0, 8000), taskId: t.id}); }
+  alarms(); setTimeout(tick, 50);
+};
+
+// ---------------------------------------------------------------- sites that refuse are left alone, longer each time
+E.refused = (host, why) => { const s = E.sites[host] || {n: 0}; s.n = Date.now() - (s.at || 0) > 7 * 24 * HOUR ? 1 : s.n + 1; s.at = Date.now(); s.why = why; s.until = s.at + [15 * MIN, HOUR, 6 * HOUR, 24 * HOUR][Math.min(3, s.n - 1)]; E.sites[host] = s; E.keep('sites'); return s; };
+E.resting = host => { const s = E.sites[host]; return s && s.until > Date.now() ? s : null; };
+
+// ---------------------------------------------------------------- the clock
+let lastTick = Date.now(), ticking = false;
+async function tick() {
+  if (!E.up || ticking) return; ticking = true;
+  try {
+    const now = Date.now();
+    if (now - lastTick > 3 * MIN) E.tasks.forEach(t => { t.beat = now; });  // the computer was asleep: nobody could give a sign of life
+    lastTick = now;
+    if (liveTasks().length) chrome.runtime.getPlatformInfo(() => void chrome.runtime.lastError);  // keeps the worker from being put to sleep in the middle of something
+    const due = E.plans.filter(p => p.on && p.next && p.next <= now).sort((a, b) => a.next - b.next);
+    if (due.length && navigator.onLine !== false) for (const p of due) { if (E.tasks.filter(t => t.auto && !t.ended).length >= AT_ONCE) break; E.runPlan(p, now - p.next); }
+    for (const t of liveTasks()) if (t.status === 'running' && t.begun && now - Math.max(t.beat || 0, t.begun) > 5 * MIN) revive(t);
+    if (E.onTick) E.onTick(now);
+    if (now - (E._tidied || 0) > 6 * HOUR) { E._tidied = now; tidy(now); }
+  } catch (e) { E.trouble('clock', e); }
+  ticking = false;
+}
+function alarms() {  // a wake-up twice a minute while there is work, once an hour otherwise, and one at the time of the next plan
+  if (!chrome.alarms) return;
+  const every = liveTasks().length ? 0.5 : 60, next = Math.min(...E.plans.filter(p => p.on && p.next).map(p => p.next), Infinity);
+  if (alarms.every !== every) { alarms.every = every; chrome.alarms.create('beat', {periodInMinutes: every, delayInMinutes: every}); }
+  if (next < Infinity) chrome.alarms.create('plan', {when: Math.max(Date.now() + 1000, next)}); else chrome.alarms.clear('plan');
+}
+if (chrome.alarms) chrome.alarms.onAlarm.addListener(() => { E.ready.then(tick); });
+setInterval(() => { if (E.up) tick(); }, 20000);
+chrome.runtime.onStartup.addListener(() => {});  // being listened for is what starts this file together with the browser
+chrome.runtime.onInstalled.addListener(() => {});
+
+// No log line, no page call, nothing for five minutes: the old worker is cut loose and the task goes on from what was saved.
+function revive(t) {
+  E.trouble('task ' + t.name, 'no sign of life for five minutes at: ' + ((t.steps[t.i] || {}).text || ''));
+  const fresh = {...t, steps: JSON.parse(JSON.stringify(t.steps)), log: [...t.log], lives: (t.lives || 0) + 1, ask: null, choice: null, need: '', begun: 0, resume: null};
+  t.gone = true; t.stopAsked = true; if (t.resume) t.resume();
+  E.tasks[E.tasks.indexOf(t)] = fresh; fresh.beat = Date.now();
+  if (fresh.lives > 3) { fresh.begun = 1; return endTask(fresh, 'failed', 'It got stuck several times at the same place: ' + ((t.steps[t.i] || {}).text || '')); }
+  E.log(fresh, {t: 'note', text: 'Nothing happened for five minutes, so this is started again from the last saved point.'});
+  E.takeUp(fresh).catch(e => E.trouble('restart', e));
+}
+// After a crash or a restart: everything that was running runs again. What keeps breaking at one place is left for the person.
+function comeBack(t) {
+  t.backs = (t.backs || []).filter(x => Date.now() - x.at < 2 * HOUR);
+  if (t.backs.filter(x => x.count === t.count).length >= 4) { E.tell({key: 'task:' + t.id, kind: 'trouble', title: 'Put down: ' + t.name, text: 'It was cut off four times at the same place, so it waits for you to continue it.', taskId: t.id}); return; }
+  t.backs.push({at: Date.now(), count: t.count});
+  E.takeUp(t).catch(e => E.trouble('coming back', e));
+}
+async function tidy(now) {
+  E.plans = E.plans.filter(p => p.on || p.when.kind !== 'once' || now - p.last < 7 * 24 * HOUR); E.keep('plans');
+  for (const h in E.sites) if (now - E.sites[h].at > 30 * 24 * HOUR) delete E.sites[h]; E.keep('sites');
+  E.inbox = E.inbox.filter(x => !x.seen || now - x.at < 60 * 24 * HOUR); E.keep('inbox');
+  const all = await chrome.storage.local.get(null), alive = new Set(E.tasks.filter(t => !t.ended || t.resumable).map(t => 'run:' + t.id));  // saved runs nobody owns any more
+  const stale = Object.keys(all).filter(k => k.startsWith('run:') && !alive.has(k)); if (stale.length) await chrome.storage.local.remove(stale);
+}
+
+// ---------------------------------------------------------------- the panel
+const ports = new Set();
+const viewStep = ({st, ...s}) => s.secret ? {...s, value: ''} : s;
+E.view = t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, old: !!t.old, auto: !!t.auto, plan: t.plan, count: t.count, mode: t.mode, perm: t.perm, resumable: !!t.resumable, tabId: t.tabId, need: t.need,
+  ask: t.ask ? {cat: t.ask.cat, text: t.ask.text, label: t.ask.label, detail: t.ask.detail} : null, choice: t.choice ? {title: t.choice.title, options: t.choice.options} : null, rowsN: (t.rows || []).length,
+  steps: t.steps.map(viewStep), outputs: t.outputs.map((o, i) => o.img ? {title: o.title, img: i + 1} : {title: o.title, text: String(o.text).slice(0, 8000), file: o.file}), log: t.log.slice(-150)});
+const PARTS = {set: () => E.set, rules: () => E.rules, autos: () => E.autos, plans: () => E.plans.map(({mem, history, ...p}) => ({...p, history: history.slice(0, 5)})), inbox: () => E.inbox, troubles: () => E.troubles,
+  facts: () => E.facts.map(f => f.secret ? {...f, value: ''} : f)};
+const BIG = {};  // parts that are only sent when their number in E.rev has moved, because comparing them would cost more than sending
+E.part = (name, f, big) => { (big ? BIG : PARTS)[name] = f; };
+function send(port) {
+  const m = {t: 'state'}, was = port.was || (port.was = {parts: {}, tasks: new Map(), rev: {}});
+  for (const k in PARTS) { const s = JSON.stringify(PARTS[k]() || null); if (was.parts[k] !== s) { was.parts[k] = s; m[k] = JSON.parse(s); } }
+  for (const k in BIG) if (was.rev[k] !== (E.rev[k] || 0)) { was.rev[k] = E.rev[k] || 0; m[k] = BIG[k](); }
+  m.order = E.tasks.map(t => t.id); m.tasks = [];
+  for (const t of E.tasks) { const sig = t.ended ? [t.status, t.ended, t.log.length, t.outputs.length, !!t.resumable].join() : ''; if (sig && was.tasks.get(t.id) === sig) continue; was.tasks.set(t.id, sig); m.tasks.push(E.view(t)); }
+  try { port.postMessage(m); } catch (e) { ports.delete(port); }
+}
+E.listeners.add(() => { ports.forEach(send); questions(); });
+chrome.runtime.onConnect.addListener(port => {
+  const from = port.sender || {};
+  if (port.name !== 'panel' || from.id !== chrome.runtime.id || !String(from.url || '').startsWith(chrome.runtime.getURL(''))) return port.disconnect();  // only this extension's own pages
+  ports.add(port); port.shown = true;
+  port.onDisconnect.addListener(() => { ports.delete(port); });
+  port.onMessage.addListener(async m => {
+    if (m.ping) { port.shown = !!m.shown; return; }
+    await E.ready;
+    try { if (!Object.hasOwn(API, m.do)) throw new Error('unknown request ' + m.do); const value = await API[m.do](...(m.args || [])); port.postMessage({re: m.n, value: value === undefined ? null : value}); }
+    catch (e) { try { port.postMessage({re: m.n, error: String(e && e.message || e)}); } catch (x) {} }
+  });
+  E.ready.then(() => send(port));
+});
+const onTask = f => (id, ...a) => { const t = E.task(id); return t ? f(t, ...a) : null; };
+const API = globalThis.API = {
+  // what is written in the box: a time in it makes it planned work
+  run(text, o = {}) { const w = o.now ? null : gbxWhen(text); if (w) return {plan: E.addPlan(w.rest, w.when).id}; const t = E.create(text, {interactive: true, ...o}); E.start(t); return {task: t.id}; },
+  answer: onTask((t, how) => E.answer(t, how)), choose: onTask((t, name) => E.choose(t, name)), resume: onTask(t => E.resume(t)), stop: onTask(t => E.stop(t)), pause: onTask((t, on) => E.pause(t, on)),
+  remove: onTask(t => E.remove(t)), takeUp: onTask(t => { E.takeUp(t); }), report: onTask(t => E.report(t)), csv: onTask(t => E.csv(t)), image: onTask((t, i) => (t.outputs[i - 1] || {}).img || ''),
+  clearHistory() { E.tasks.filter(t => t.ended && t.resumable).forEach(t => E.clearRun(t)); E.tasks = E.tasks.filter(t => !t.ended); return E.saveTasks().then(() => E.changed()); },
+  set(patch) { Object.assign(E.set, patch); globalThis.GBX_BRAIN = E.set.brain; E.changed(); return E.save(); },
+  rules(text) { E.rules = String(text); E.changed(); return E.save(); },
+  addFact(f) { return !!E.addFact(f); }, delFact(id) { E.delFact(id); }, forgetAll() { return E.forgetAll ? E.forgetAll() : E.forget(null); }, secret(id) { const f = E.facts.find(x => x.id === id); return f ? f.value : ''; },
+  addAuto(text) { const t = E.create(text); E.tasks.shift(); E.autos.unshift({id: newId('a'), name: text.split('\n')[0].slice(0, 50), text: t.text}); E.changed(); return E.save(); },
+  delAuto(id) { E.autos = E.autos.filter((a, i) => (a.id || String(i)) !== id); E.changed(); return E.save(); },
+  setPlan(id, patch) { E.setPlan(id, patch); }, delPlan(id) { E.delPlan(id); }, runPlan(id) { const p = E.plans.find(x => x.id === id); return p ? !!E.runPlan(p) : false; },
+  seen(id) { E.inbox.forEach(x => { if (!id || x.id === id) x.seen = true; }); return E.keep('inbox'); }, delMessage(id) { E.inbox = id ? E.inbox.filter(x => x.id !== id) : []; return E.keep('inbox'); },
+  async see(tabId) { await inject({target: {tabId}, files: CORE}); return (await inject({target: {tabId}, func: () => gbxSee()}))[0].result; },
+  async health() { const bytes = await chrome.storage.local.getBytesInUse(null).catch(() => 0); return {version: chrome.runtime.getManifest().version, bytes, since: E.born, tasks: E.tasks.length, live: liveTasks().length, plans: E.plans.filter(p => p.on).length, sites: Object.entries(E.sites).filter(([, s]) => s.until > Date.now()).map(([h, s]) => ({host: h, until: s.until, why: s.why})), troubles: E.troubles}; },
+  backup(secrets) { return JSON.stringify({app: 'tsetlin-agent', v: 5, at: new Date().toISOString(), facts: E.facts.filter(f => secrets || !f.secret), rules: E.rules, autos: E.autos, set: E.set, plans: E.plans, ...(E.moreBackup ? E.moreBackup() : {})}, null, 1); },
+  async restore(text) { let b; try { b = JSON.parse(text); } catch (e) { throw new Error('This is not a backup of the Tsetlin Agent'); } if (!b || b.app !== 'tsetlin-agent' || !Array.isArray(b.facts)) throw new Error('This is not a backup of the Tsetlin Agent');
+    const have = new Set(E.facts.map(f => f.key + '|' + (f.site || '') + '|' + f.value)); E.facts.push(...b.facts.filter(f => f && f.key && !have.has(f.key + '|' + (f.site || '') + '|' + f.value)).map(f => ({...f, id: newId('f')})));
+    if (b.rules && !E.rules.includes(b.rules)) E.rules = (E.rules ? E.rules + '\n' : '') + b.rules;
+    const names = new Set(E.autos.map(a => a.text)); E.autos.push(...(b.autos || []).filter(a => !names.has(a.text))); const plans = new Set(E.plans.map(p => p.text + JSON.stringify(p.when)));
+    E.plans.push(...(b.plans || []).filter(p => p && p.when && !plans.has(p.text + JSON.stringify(p.when))).map(p => ({...p, id: newId('p'), history: p.history || [], mem: p.mem || {}, next: gbxNext(p.when, Date.now())})));
+    if (E.moreRestore) E.moreRestore(b); await E.save(); E.keep('plans'); alarms(); E.changed(); return b.facts.length; },
+};
+
+// ---------------------------------------------------------------- start
+E.ready = (async () => {
+  E.born = Date.now();
+  try {
+    const got = await chrome.storage.local.get(['gbx2run', ...Object.values(storeKeep)]);
+    for (const k in storeKeep) if (got[storeKeep[k]]) E[k] = got[storeKeep[k]];
+    if (got.gbx2run) { await chrome.storage.local.set({['run:' + got.gbx2run.id]: got.gbx2run}); await chrome.storage.local.remove('gbx2run'); }  // version 4 kept one run only
+    await E.load(); if (E.loadMore) await E.loadMore();
+    globalThis.GBX_BRAIN = E.set.brain;
+    const runs = await E.loadRuns();
+    E.up = true; alarms.every = 0;
+    if (runs.some(t => !t.wasStopped)) for (let i = 0; i < 20 && !(await chrome.windows.getAll().catch(() => [])).length; i++) await sleep(500);  // the browser is still opening its windows
+    runs.filter(t => !t.wasStopped).forEach(comeBack);
+    alarms(); questions(); E.changed();
+  } catch (e) { E.up = true; E.trouble('start', e); }
+  setTimeout(tick, 300);
+})();

@@ -4,7 +4,7 @@
 
 The local shop has --pages x --per products, each on a page of its own. Some pages fail at first and work later, a few are gone
 for good, some are slow, some show a pop-up, a list page fails twice, and a cookie question lies over the first page. Part of
-the way through, the panel is closed as if the browser had crashed, opened again, and "Continue" is pressed.
+the way through, the background worker that runs the agent is killed; nobody presses anything, it has to come back by itself.
 The agent gets one sentence: "for each product on all pages, open it and read the price". Every note is checked.
 """
 import argparse, asyncio, http.server, json, random, re, sys, tempfile, threading, time
@@ -83,37 +83,41 @@ async def main():
         await page.goto(base + "/list?page=1")
         tid = await sw.evaluate("async u => (await chrome.tabs.query({})).find(t => t.url === u).id", page.url)
 
-        async def panel():
-            async with ctx.expect_page() as w:
-                await sw.evaluate("u => chrome.windows.create({url: u, focused: false})", f"chrome-extension://{eid}/sidepanel.html?tab={tid}&keep=1")
-            p = await w.value
-            while not await p.evaluate("() => globalThis.gbxReady === true"):
+        look = "() => { const t = E.tasks[0]; if (!t) return {status: 'none', why: '', count: 0, notes: 0, chosen: 0, page: 0}; const s = t.steps[0]; return {status: t.status, why: t.why, count: t.count, notes: s.st ? s.st.notes.length : 0, chosen: s.st ? s.st.actions : 0, page: s.st ? s.st.page : 0, log: t.log.length}; }"
+
+        async def ask(what, arg=None):  # the worker may be on its way back up
+            nonlocal sw
+            for _ in range(200):
+                try:
+                    if ctx.service_workers:
+                        sw = ctx.service_workers[-1]
+                        return await sw.evaluate(what, arg)
+                except Exception:  # noqa: BLE001
+                    pass
                 await asyncio.sleep(0.05)
-            return p
-        look = "() => { const t = gbx.E.tasks[0], s = t.steps[0]; return {status: t.status, why: t.why, count: t.count, notes: s.st ? s.st.notes.length : 0, chosen: s.st ? s.st.actions : 0, page: s.st ? s.st.page : 0, log: t.log.length}; }"
-        p = await panel()
-        t0, crashed, closed_at, last = time.time(), False, 0, 0
-        await p.evaluate("([q, b]) => { gbx.run(q, {perm: 'bypass', mode: 'fast', cookies: 'reject', brain: b}); }", ["for each product on all pages, open it and read the price", a.brain])
+            raise RuntimeError("the background worker did not come back")
+        t0, crashed, killed_at, last = time.time(), False, 0, 0
+        await sw.evaluate("([q, b, id]) => { E.set.notify = false; E.run(q, {tabId: id, perm: 'bypass', mode: 'fast', cookies: 'reject', brain: b}); }", ["for each product on all pages, open it and read the price", a.brain, tid])
+        cdp = await ctx.browser.new_browser_cdp_session() if ctx.browser else await ctx.new_cdp_session(page)
         while time.time() - t0 < a.limit:
             await asyncio.sleep(0.5)
-            s = await p.evaluate(look)
+            s = await ask(look)
             if s["status"] in ("done", "failed", "stopped"):
                 break
-            if not crashed and s["notes"] > N * 0.4:
-                crashed, closed_at = True, s["notes"]
-                await p.close()
-                await asyncio.sleep(1)
-                p = await panel()
-                await p.evaluate("() => { gbx.E.takeUp(gbx.E.tasks[0]); }")
+            if not crashed and s["notes"] > N * 0.4:  # the background worker is killed in the middle of it, as a crash or the browser would; nobody presses anything
+                crashed, killed_at = True, s["notes"]
+                for t in (await cdp.send("Target.getTargets"))["targetInfos"]:
+                    if t["type"] == "service_worker" and eid in t["url"]:
+                        await cdp.send("Target.closeTarget", {"targetId": t["targetId"]})
             if s["count"] - last >= 500:
                 last = s["count"]
                 print(f"  {time.time() - t0:5.0f} s  {s['count']} actions, {s['notes']} notes, page {s['page']}", flush=True)
         took = time.time() - t0
-        s = await p.evaluate(look)
+        s = await ask(look)
         if a.log:
-            for e in await p.evaluate("() => gbx.E.tasks[0].log.map(e => [e.t, e.text || e.what + ' ' + e.label, e.facts || ''])"):
+            for e in await ask("() => E.tasks[0].log.map(e => [e.t, e.text || e.what + ' ' + e.label, e.facts || ''])"):
                 print("   ", *[str(x)[:150] for x in e])
-        d = await p.evaluate("() => { const t = gbx.E.tasks[0], st = t.steps[0].st; return {notes: st.notes, skipped: st.skipped, rows: (t.rows || []).length}; }")
+        d = await ask("() => { const t = E.tasks[0], st = t.steps[0].st; return {notes: st.notes, skipped: st.skipped, rows: (t.rows || []).length, taken: t.taken || 0}; }")
         await ctx.close()
     srv.shutdown()
     got = {}
@@ -122,7 +126,7 @@ async def main():
     skipped = {int(x["href"].rsplit("/", 1)[1]) for x in d["skipped"]}
     want = set(PRICE) - GONE
     res = {"products": N, "gone_for_good": len(GONE), "failed_at_first": max(1, N // 40), "brain": a.brain, "status": s["status"], "why": s["why"], "actions": s["count"], "decisions": s["chosen"], "minutes": round(took / 60, 1),
-           "closed_and_continued_at_note": closed_at, "noted": len(got), "missing": len(want - set(got)), "twice": sum(len(v) > 1 for v in got.values()), "wrong_price": sum(v[0]["price"] != PRICE[k] for k, v in got.items()),
+           "killed_and_continued_at_note": killed_at, "times_taken_up_again": d["taken"], "noted": len(got), "missing": len(want - set(got)), "twice": sum(len(v) > 1 for v in got.values()), "wrong_price": sum(v[0]["price"] != PRICE[k] for k, v in got.items()),
            "skipped_rightly": len(skipped & GONE), "skipped_wrongly": len(skipped - GONE), "rows_in_table": d["rows"]}
     res["perfect"] = s["status"] == "done" and not (res["missing"] or res["twice"] or res["wrong_price"] or res["skipped_wrongly"])
     print(json.dumps(res))

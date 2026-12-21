@@ -1,8 +1,8 @@
-// The panel: draws what the engine (engine.js) holds and passes clicks on to it. No decisions are made here.
+// The panel: draws what the agent in the background holds (remote.js keeps the copy) and passes clicks on to it. No decisions are made here.
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const params = new URLSearchParams(location.search), fixedTab = parseInt(params.get('tab'), 10) || null;  // ?tab= is used by the tests
-let where = 'here', view = 'tasks', openLogs = new Set(), reveal = new Set(), seenPage = null;
+let where = 'here', view = 'tasks', openLogs = new Set(), reveal = new Map(), seenPage = null;
 
 // ---- a rule, readable: the literals of the clause that decided, in plain words
 const LIT = [[/^w:(.+)$/, m => 'has \u201c' + m[1].toLowerCase() + '\u201d'], [/^b:(.+)_(.+)$/, m => '\u201c' + m[1].toLowerCase() + ' ' + m[2].toLowerCase() + '\u201d'],
@@ -35,8 +35,9 @@ const TEMPLATES = [['Music while I work', 'Play lofi music'], ['Read this page t
   ['Tidy up my tabs', 'List the open tabs\nClose all other tabs'], ['Look something up', 'Open wikipedia page about Trondheim\nSummarize this page']];
 let planTimer = null;
 function drawPlan() {
-  const steps = gbxParseTask($('cmd').value);
-  $('plan').innerHTML = steps.map(s => stepLi(s)).join('');
+  const w = gbxWhen($('cmd').value), steps = gbxParseTask(w ? w.rest : $('cmd').value);
+  $('plan').innerHTML = (w ? `<li class="rule"><span class="dot"></span><span class="what">${esc(w.say)}</span></li>` : '') + steps.map(s => stepLi(s)).join('');
+  $('run').textContent = w ? 'Plan it' : 'Run';
   $('run').disabled = !steps.some(s => s.type !== 'unknown');
 }
 function drawComposer() { $('mode').value = E.set.mode; $('where').value = where; drawExamples(); }
@@ -46,9 +47,8 @@ function drawExamples() {
 }
 async function runFromBox(text) {
   const src = (text || $('cmd').value).trim(); if (!src) return;
-  const t = E.create(src, {where, tabId: fixedTab, interactive: true});
   $('cmd').value = ''; drawPlan(); drawExamples();
-  E.start(t);
+  return E.call('run', src, {where, tabId: fixedTab, interactive: true}).catch(e => { $('cmd').value = src; drawPlan(); });
 }
 
 // ---- tasks
@@ -68,18 +68,21 @@ function taskCard(t) {
     ${t.choice ? `<div class="ask"><p>${esc(t.choice.title)}</p><div class="tools stack">${t.choice.options.map(o => `<button class="small" data-act="choose" data-name="${esc(o)}">${esc(o)}</button>`).join('')}${btn('stop', 'None of these, stop', 'danger')}</div></div>` : ''}
     ${t.need ? `<div class="ask"><p>${esc(t.need[0].toUpperCase() + t.need.slice(1))}.</p><div class="tools">${btn('resume', 'Continue', 'primary')}${btn('stop', 'Stop', 'danger')}</div></div>` : ''}
     ${t.ended && t.why && t.status !== 'done' ? `<p class="why">${esc(t.why)}.</p>` : ''}
-    ${t.outputs.map(o => o.img ? `<img class="shot" src="${o.img}" alt="${esc(o.title)}">` : `<div class="answer">${esc(String(o.text).slice(0, 4000))}</div>`).join('')}
+    ${t.outputs.map(o => o.img ? `<img class="shot" ${picture(t, o)} alt="${esc(o.title)}">` : `<div class="answer">${esc(String(o.text).slice(0, 4000))}</div>`).join('')}
     <div class="tools">
       ${live && t.status === 'paused' ? btn('go', t.mode === 'step' ? 'Next step' : 'Continue', 'primary') : ''}
       ${live && t.status === 'running' ? btn('pause', 'Pause') : ''}
       ${live ? (t.choice || t.need ? '' : btn('stop', 'Stop', 'danger')) : (t.resumable ? btn('takeup', 'Continue where I left off', 'primary') : '') + btn('again', 'Run again') + btn('edit', 'Change it')}
-      ${t.rows && t.rows.length ? btn('csv', 'Save as a table') : ''}
+      ${t.rowsN ? btn('csv', 'Save as a table') : ''}
       ${t.outputs.some(o => !o.img) ? btn('copy', 'Copy') : ''}
     </div>
     <details class="more" ${openLogs.has(t.id) ? 'open' : ''}><summary>Details</summary><div class="log">${t.log.map(logLine).join('')}</div>
       <div class="tools">${t._tab ? btn('focus', 'Show the tab') : ''}${live ? '' : btn('report', 'Save report') + btn('remove', 'Remove')}</div></details>
   </article>`;
 }
+// a picture is fetched once and kept: it is far too big to be sent with every change
+const pictures = new Map();
+const picture = (t, o) => { const k = t.id + o.img; if (!pictures.has(k)) { pictures.set(k, ''); E.call('image', t.id, o.img).then(src => { pictures.set(k, src); drawTasks(); }); } return pictures.get(k) ? `src="${pictures.get(k)}"` : ''; };
 async function drawTasks() {
   const tabs = await chrome.tabs.query({}).catch(() => []);
   E.tasks.forEach(t => { t._tab = tabs.find(x => x.id === t.tabId) || null; });
@@ -92,20 +95,18 @@ async function drawTasks() {
 $('tasks').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'), card = e.target.closest('.task'); if (!b || !card) return;
   const t = E.tasks.find(x => x.id === card.dataset.id), a = b.dataset.act; if (!t) return;
-  if (a === 'once' || a === 'always' || a === 'deny') E.answer(t, a);
-  else if (a === 'choose') E.choose(t, b.dataset.name);
-  else if (a === 'resume') E.resume(t);
-  else if (a === 'stop') E.stop(t);
-  else if (a === 'pause') E.pause(t, true);
-  else if (a === 'go') E.pause(t, false);
-  else if (a === 'remove') { if (t.resumable) E.clearRun(); E.remove(t); }
-  else if (a === 'takeup') E.takeUp(t);
-  else if (a === 'csv') save('tsetlin-table-' + new Date().toISOString().slice(0, 10) + '.csv', E.csv(t), 'text/csv');
+  if (a === 'once' || a === 'always' || a === 'deny') E.call('answer', t.id, a);
+  else if (a === 'choose') E.call('choose', t.id, b.dataset.name);
+  else if (a === 'resume' || a === 'stop' || a === 'remove') E.call(a, t.id);
+  else if (a === 'pause') E.call('pause', t.id, true);
+  else if (a === 'go') E.call('pause', t.id, false);
+  else if (a === 'takeup') E.call('takeUp', t.id);
+  else if (a === 'csv') E.call('csv', t.id).then(x => save('tsetlin-table-' + new Date().toISOString().slice(0, 10) + '.csv', x, 'text/csv'));
   else if (a === 'again') runFromBox(t.text);
   else if (a === 'edit') { $('cmd').value = t.text; drawPlan(); show('tasks'); $('cmd').focus(); }
   else if (a === 'focus' && t._tab) { chrome.tabs.update(t._tab.id, {active: true}); chrome.windows.update(t._tab.windowId, {focused: true}); }
   else if (a === 'copy') navigator.clipboard.writeText(t.outputs.filter(o => !o.img).map(o => o.text).join('\n\n'));
-  else if (a === 'report') save('tsetlin-task-' + new Date(t.started).toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.html', E.report(t));
+  else if (a === 'report') E.call('report', t.id).then(x => save('tsetlin-task-' + new Date(t.started).toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.html', x));
 });
 $('tasks').addEventListener('toggle', e => { const c = e.target.closest('.task'); if (c && e.target.matches('details.more')) e.target.open ? openLogs.add(c.dataset.id) : openLogs.delete(c.dataset.id); }, true);
 function save(name, html, type = 'text/html') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
@@ -126,9 +127,7 @@ $('scan').onclick = async () => {
   const tab = await tabNow();
   if (!tab || !/^(https?|file):/.test(tab.url || '')) { $('seen').innerHTML = '<p class="empty">The agent cannot read this kind of page. Open a web page first.</p>'; return; }
   try {
-    await chrome.scripting.executeScript({target: {tabId: tab.id}, files: CORE});
-    const [r] = await chrome.scripting.executeScript({target: {tabId: tab.id}, func: () => gbxSee()});
-    seenPage = {tabId: tab.id, ...r.result}; drawSeen();
+    seenPage = {tabId: tab.id, ...await E.call('see', tab.id)}; drawSeen();
   } catch (err) { $('seen').innerHTML = `<p class="empty">Could not read the page: ${esc(err.message)}</p>`; }
 };
 function drawSeen() {
@@ -152,46 +151,50 @@ const autoClick = e => { const b = e.target.closest('[data-act]'), it = e.target
   const a = it.dataset.mine ? E.autos[+it.dataset.i] : {text: TEMPLATES[+it.dataset.i][1]};
   if (b.dataset.act === 'run') { show('tasks'); runFromBox(a.text); }
   else if (b.dataset.act === 'load') { $('cmd').value = a.text; drawPlan(); show('tasks'); }
-  else if (b.dataset.act === 'del') { E.autos.splice(+it.dataset.i, 1); E.save(); drawAutos(); } };
+  else if (b.dataset.act === 'del') E.call('delAuto', E.autos[+it.dataset.i].id || it.dataset.i).then(drawAutos); };
 $('autos').addEventListener('click', autoClick); $('templates').addEventListener('click', autoClick);
 $('saveauto').onclick = () => { const text = $('cmd').value.trim(); if (!text) return;
-  const first = gbxParseTask(text).find(s => s.type !== 'unknown'); E.autos.unshift({name: text.split('\n')[0].slice(0, 50), text: E.create(text).text}); E.tasks.shift(); E.save(); show('autos'); };
+  E.call('addAuto', text).then(() => show('autos')); };
 
 // ---- memory
 function drawMemory() {
   $('facts').innerHTML = E.facts.length ? E.facts.map(f => `<div class="fact" data-id="${f.id}"><span class="k">${esc(f.key)}${f.site ? ', only on ' + esc(f.site) : ''}${f.keep === 'session' ? ', until the browser closes' : ''}</span>
-    <span class="v">${f.secret && !reveal.has(f.id) ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' : esc(f.value)}</span>
+    <span class="v">${f.secret ? reveal.has(f.id) ? esc(reveal.get(f.id)) : '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' : esc(f.value)}</span>
     <span class="b">${f.secret ? `<button class="small ghost" data-act="eye">${reveal.has(f.id) ? 'Hide' : 'Show'}</button>` : ''}<button class="small danger" data-act="del">Forget</button></span></div>`).join('')
     : '<p class="empty">Nothing yet.</p>';
   if (document.activeElement !== $('rules')) $('rules').value = E.rules;
   $('rulelist').innerHTML = gbxParseTask(E.rules).map(s => stepLi(s.standing ? s : {...s, type: 'unknown', text: 'Not a rule (use Never \u2026, Stop if \u2026, For \u2026 choose \u2026)', rule: ''})).join('');
 }
 $('facts').addEventListener('click', e => { const b = e.target.closest('[data-act]'), row = e.target.closest('.fact'); if (!b || !row) return;
-  if (b.dataset.act === 'del') E.delFact(row.dataset.id); else { reveal.has(row.dataset.id) ? reveal.delete(row.dataset.id) : reveal.add(row.dataset.id); drawMemory(); } });
+  const id = row.dataset.id;
+  if (b.dataset.act === 'del') E.call('delFact', id); else if (reveal.delete(id)) drawMemory(); else E.call('secret', id).then(v => { reveal.set(id, v); drawMemory(); }); });
 $('addfact').onsubmit = e => { e.preventDefault();
   if ($('fsecret').checked && !$('fsite').value.trim()) { $('fsite').focus(); $('fsite').placeholder = 'A secret needs the site it belongs to'; return; }
-  E.addFact({key: $('fkey').value, value: $('fval').value, site: $('fsite').value, secret: $('fsecret').checked, keep: $('fsession').checked ? 'session' : 'always'});
+  E.call('addFact', {key: $('fkey').value, value: $('fval').value, site: $('fsite').value, secret: $('fsecret').checked, keep: $('fsession').checked ? 'session' : 'always'});
   $('addfact').reset(); $('fval').type = 'text'; $('fsite').placeholder = 'Site, e.g. example.com (optional)'; };
 $('fkey').oninput = () => { if (/pass|pin\b|secret|token|card|cvv/i.test($('fkey').value)) { $('fsecret').checked = true; $('fval').type = 'password'; } else $('fval').type = 'text'; };
-$('forgetall').onclick = () => { E.forget(null); };
+$('forgetall').onclick = () => { E.call('forgetAll'); };
 let ruleTimer = null;
-$('rules').oninput = () => { clearTimeout(ruleTimer); ruleTimer = setTimeout(() => { E.rules = $('rules').value; E.save(); drawMemory(); }, 300); };
+$('rules').oninput = () => { clearTimeout(ruleTimer); ruleTimer = setTimeout(() => { E.rules = $('rules').value; E.call('rules', E.rules); drawMemory(); }, 300); };
 
 // ---- settings
 const PRESET_TEXT = {careful: ['Only for important things', 'Before I send, buy, delete, log in, download or close tabs.'], ask: ['Before everything', 'I do nothing on a page until you say yes.'],
   bypass: ['Never', 'I do it all without asking. A password is still only used on its own site.']};
+const PRESETS = {ask: () => 'ask', careful: c => ['navigate', 'interact', 'tabs'].includes(c) ? 'allow' : 'ask', bypass: () => 'allow'};
+const preset = p => Object.fromEntries(Object.keys(E.CATS).map(c => [c, PRESETS[p](c)]));
+const setting = patch => { Object.assign(E.set, patch); drawSettings(); drawComposer(); return E.call('set', patch); };
 function drawSettings() {
   $('presets').innerHTML = Object.entries(PRESET_TEXT).map(([p, [name, text]]) => `<button role="radio" data-p="${p}" aria-checked="${E.set.perm === p}"><b>${name}</b><small>${text}</small></button>`).join('');
   $('grid').innerHTML = Object.entries(E.CATS).map(([c, name]) => `<label>${esc(name)}<select data-c="${c}">${['allow', 'ask', 'deny'].map(v => `<option value="${v}" ${E.set.grid[c] === v ? 'selected' : ''}>${({allow: 'Allow', ask: 'Ask me', deny: 'Never'})[v]}</option>`).join('')}</select></label>`).join('');
   $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group; $('real').checked = E.set.real; $('cookies').value = E.set.cookies;
   document.body.classList.toggle('norules', !E.set.showRules);
 }
-$('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; E.set.perm = b.dataset.p; E.set.grid = {...E.PRESETS[b.dataset.p]}; E.save(); drawSettings(); drawComposer(); });
-$('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (!c) return; E.set.grid[c] = e.target.value;
-  E.set.perm = Object.keys(E.PRESETS).find(p => Object.keys(E.CATS).every(k => E.PRESETS[p][k] === E.set.grid[k])) || 'custom'; E.save(); drawSettings(); drawComposer(); });
-for (const id of ['brain', 'timeout', 'showRules', 'group', 'real', 'cookies']) $(id).onchange = () => { const el = $(id); E.set[id] = el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value;
-  globalThis.GBX_BRAIN = E.set.brain; E.save(); drawSettings(); drawPlan(); };
-$('clearhist').onclick = () => { E.tasks = E.tasks.filter(t => !t.ended); E.saveTasks(); E.changed(); };
+$('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) setting({perm: b.dataset.p, grid: preset(b.dataset.p)}); });
+$('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (!c) return; const grid = {...E.set.grid, [c]: e.target.value};
+  setting({grid, perm: Object.keys(PRESETS).find(p => Object.keys(E.CATS).every(k => PRESETS[p](k) === grid[k])) || 'custom'}); });
+for (const id of ['brain', 'timeout', 'showRules', 'group', 'real', 'cookies']) $(id).onchange = () => { const el = $(id);
+  setting({[id]: el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value}); globalThis.GBX_BRAIN = E.set.brain; drawPlan(); };
+$('clearhist').onclick = () => { E.call('clearHistory'); };
 
 // ---- shell
 function show(v) {
@@ -203,16 +206,14 @@ function show(v) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) return show(b.dataset.view);
   const w = e.target.closest('[data-search]'); if (w) { show('tasks'); runFromBox('Search the web for ' + w.dataset.search); } });
 $('dash').onclick = () => chrome.tabs.create({url: chrome.runtime.getURL('sidepanel.html')});
-$('mode').onchange = () => { E.set.mode = $('mode').value; E.save(); };
+$('mode').onchange = () => { setting({mode: $('mode').value}); };
 $('where').onchange = () => { where = $('where').value; };
 $('cmd').addEventListener('input', () => { clearTimeout(planTimer); planTimer = setTimeout(() => { drawPlan(); drawExamples(); }, 150); });
 $('cmd').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); drawPlan(); if (!$('run').disabled) runFromBox(); } });
 $('run').onclick = () => runFromBox();
 $('examples').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { $('cmd').value = EXAMPLES[+b.dataset.i]; drawPlan(); drawExamples(); $('cmd').focus(); } });
-E.listeners.add(() => { drawTasks(); if (view === 'browser') drawBrowser(); if (view === 'memory') drawMemory(); });
-setInterval(() => { if (E.tasks.some(t => t.started && !t.ended)) drawTasks(); }, 1000);  // the clock on running tasks
+E.listeners.add(m => { drawTasks(); if (view === 'browser') drawBrowser(); if (view === 'memory' && (m.facts || m.rules !== undefined)) drawMemory(); if (view === 'autos') drawAutos(); if (view === 'settings' && m.set) drawSettings(); });
+chrome.tabs.onUpdated.addListener((id, ch) => { if (ch.title || ch.url) { if (view === 'browser') drawBrowser(); else if (E.tasks.some(t => !t.ended && t.tabId === id)) drawTasks(); } });
 
-if (fixedTab) E.noSave = true;
-if (params.get('keep')) E.keepRun = true;
-globalThis.gbx = {E, run: (text, o = {}) => E.run(text, {tabId: fixedTab, ...o})};  // for the tests and the benchmark
-E.load().then(() => fixedTab && !E.keepRun ? null : E.loadRun()).then(() => { globalThis.GBX_BRAIN = E.set.brain; drawComposer(); drawPlan(); drawTasks(); drawSettings(); globalThis.gbxReady = true; });
+globalThis.gbx = {E, tab: fixedTab};  // for the tests
+E.connect().then(() => { globalThis.GBX_BRAIN = E.set.brain; drawComposer(); drawPlan(); drawTasks(); drawSettings(); globalThis.gbxReady = true; });

@@ -124,19 +124,19 @@ async def main():
                 if await panel.evaluate("() => globalThis.gbxReady === true"):
                     break
                 await asyncio.sleep(0.05)
-            await panel.evaluate("f => { gbx.E.facts = f; gbx.E.rules = ''; }", task[4] if len(task) > 4 else [])
+            await sw.evaluate("f => { E.tasks = []; E.facts = f; E.rules = ''; E.set.notify = false; }", task[4] if len(task) > 4 else [])
             await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tab_id)  # in front, so that real input is used
             c = Ctx()
             t0 = time.time()
             try:
-                res = await asyncio.wait_for(panel.evaluate("([t, o]) => gbx.run(t, o)", [text.replace("{B}", base), {"brain": brain, "perm": "bypass", "mode": "fast", "timeout": 3}]), 60)
+                res = await asyncio.wait_for(sw.evaluate("([t, o]) => E.run(t, o)", [text.replace("{B}", base), {"tabId": tab_id, "brain": brain, "perm": "bypass", "mode": "fast", "timeout": 3}]), 60)
             except Exception as e:  # noqa: BLE001
                 res = {"status": "error", "why": str(e)[:200], "count": 0, "outputs": [], "ms": 0}
             c.ms = (time.time() - t0) * 1000
             c.status, c.why, c.count = res["status"], res.get("why", ""), res.get("count", 0)
             c.out = "\n".join(str(o.get("text", "")) for o in res.get("outputs", []))
             info = await sw.evaluate("async id => { const all = await chrome.tabs.query({}); const t = await chrome.tabs.get(id).catch(() => null); return {urls: all.map(t => t.url), url: t ? t.url : ''}; }",
-                                     await panel.evaluate("() => gbx.E.tasks[0].tabId"))
+                                     await sw.evaluate("() => E.tasks[0].tabId"))
             c.url, c.tabs = info["url"], [u.split("?")[0] for u in info["urls"] if u.startswith(base) and not u.endswith("blank.html")]
             c.S = await probe.evaluate("() => JSON.parse(localStorage.getItem('bench') || '{}')")
             try:
