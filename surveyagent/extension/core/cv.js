@@ -72,7 +72,7 @@
     ['mother tongue', 'morsm\u00e5l'], ['native', 'morsm\u00e5l'], ['native speaker', 'morsm\u00e5l'], ['fluent', 'flytende'], ['very good', 'meget god'], ['good', 'god'], ['basic', 'grunnleggende'], ['intermediate', 'middels'], ['advanced', 'avansert'], ['conversational', 'muntlig'], ['months', 'm\u00e5neder'], ['month', 'm\u00e5ned'], ['weeks', 'uker'], ['week', 'uke'], ['days', 'dager'], ['year', '\u00e5r'], ['years', '\u00e5r']];
   const TO = {no: new Map(WORDS.map(([e, n]) => [e, n])), en: new Map(WORDS.slice().reverse().map(([e, n]) => [n, e]))};
   const say = (s, L, name) => { const t = String(s || ''), whole = TO[L].get(t.toLowerCase().trim()), up = x => name && L === 'en' ? x[0].toUpperCase() + x.slice(1) : x; if (whole) return up(whole); const m = /^(\d+)\s+(\S+)$/.exec(t.trim()); return m && TO[L].get(m[2].toLowerCase()) ? m[1] + ' ' + TO[L].get(m[2].toLowerCase()) : t; };
-  const capital = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  globalThis.gbxSay = say; const capital = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
   // ---- dates and headings
   const MON = {en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], no: ['jan.', 'feb.', 'mars', 'april', 'mai', 'juni', 'juli', 'aug.', 'sep.', 'okt.', 'nov.', 'des.']};
@@ -139,9 +139,10 @@
       const at = [...p.work, ...p.projects.map(x => ({...x, company: x.name, points: [x.text], project: true}))].find(w => gbxNamed(s.name, [w.title, ...(w.points || []), ...(w.skills || []), w.text].filter(Boolean).join(' '))); have.push({name: s.name, at: at || null}); }
     return have;
   };
+  // o.parts, when given, is filled with the paragraphs that say why the person fits, for a form that asks just that
   globalThis.gbxLetter = (profile, job, o = {}) => {
     const p = profile, b = p.basics, L = o.lang || 'en', no = L === 'no', at = job.company || '', out = [], date = o.date || new Date(), now = p.work.find(x => !x.to), ad = adWords(job);
-    const T = job.title || (no ? 'stillingen' : 'the position');
+    const T = job.role || job.title || (no ? 'stillingen' : 'the position');
     out.push(job.contact ? (no ? 'Hei ' : 'Dear ') + job.contact + ',' : no ? 'Hei,' : at ? 'Dear hiring team at ' + at + ',' : 'Dear hiring team,');
     const since = x => /^\d{4}-\d/.test(x.from || '') ? when(x.from, L, LONG) : x.from || '';
     let open = no ? 'Jeg s\u00f8ker stillingen som ' + T + (at ? ' hos ' + at : '') + '.' : 'I am applying for the position of ' + T + (at ? ' at ' + at : '') + '.';
@@ -158,6 +159,7 @@
     // the person's own lines that lie closest to this job, word for word
     const lines = [...p.work.flatMap(w => (w.points || []).map(q => ({q, w}))), ...p.projects.filter(x => x.text).map(x => ({q: x.name + ': ' + x.text, w: x})), ...p.volunteer.flatMap(w => (w.points || (w.text ? [w.text] : [])).map(q => ({q, w})))].map(x => ({...x, s: closeness(x.q, ad)})).filter(x => x.s > 0.12).sort((x, y) => y.s - x.s).slice(0, 3);
     if (lines.length) out.push((no ? 'Noe av det jeg har gjort som ligger n\u00e6r denne jobben:' : 'Some of what I have done that is close to this job:') + '\n' + lines.map(x => '\u2022 ' + dot(x.q)).join('\n'));
+    if (o.parts) o.parts.fit = out.slice(2).join('\n\n');
     if (b.motivation) out.push(dot(b.motivation.replace(/\{(company|bedrift|firma)\}/gi, at || (no ? 'dere' : 'you')).replace(/\{(title|stilling)\}/gi, T)));
     const pr = [], text = (job.text || '') + ' ' + T;
     if (/f\u00f8rerkort|driv(?:er'?s|ing)?.?licen/i.test(text) && b.drivers_license && !/^(no|nei)/i.test(b.drivers_license)) pr.push(no ? 'Jeg har f\u00f8rerkort' + (/^(ja|yes)$/i.test(b.drivers_license) ? '' : ' klasse ' + b.drivers_license.replace(/^(ja|yes|class|klasse)[, ]*/i, '')) + '.' : 'I have a driving licence' + (/^(ja|yes)$/i.test(b.drivers_license) ? '' : ', class ' + b.drivers_license.replace(/^(ja|yes|class|klasse)[, ]*/i, '')) + '.');
@@ -183,7 +185,7 @@
     d.parts([b.email && {text: b.email, link: 'mailto:' + b.email}, b.phone && {text: b.phone}, [b.postcode, b.city].filter(Boolean).length && {text: [b.address, [b.postcode, b.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')}].filter(Boolean), {after: 14}); d.rule('c9d2e6'); d.space(20);
     if (job.company) d.text(job.company, {size: 10.5, color: SOFT, lead: 15});
     d.text((b.city ? b.city + ', ' : '') + dateSay([date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-'), L), {size: 10.5, color: SOFT, lead: 15, after: 18});
-    if (job.title) d.text((L === 'no' ? 'S\u00f8knad p\u00e5 stillingen som ' : 'Application for the position of ') + job.title, {size: 12.5, font: 'b', color: INK, lead: 18, after: 10});
+    if (job.title) d.text((L === 'no' ? 'S\u00f8knad p\u00e5 stillingen som ' : 'Application for the position of ') + (job.role || job.title), {size: 12.5, font: 'b', color: INK, lead: 18, after: 10});
     for (const para of String(text).split(/\n{2,}/)) { for (const line of para.split('\n')) { const bullet = /^[\u2022\-*]\s+/.test(line); d.text(line.replace(/^[\u2022\-*]\s+/, ''), {size: 10.8, color: INK, lead: 16, ...(bullet ? {left: 13, mark: '\u2022', hang: 12, mcolor: '7d8db3'} : {})}); } d.space(9); }
     return d;
   };

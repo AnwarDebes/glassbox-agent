@@ -290,7 +290,7 @@ const cdp = (tabId, method, args = {}) => Promise.race([chrome.debugger.sendComm
   sleep(3000).then(() => { throw new Error('the browser did not take the input in time'); })]);
 async function realOn(t) {
   if (!E.set.real || !chrome.debugger) return false;
-  const say = why => { if (!t.saidScript) { t.saidScript = true; E.log(t, {t: 'note', text: 'Working by script, without the real mouse: ' + why}); } return false; };
+  const say = why => { if (!t.saidScript && !t.auto) { t.saidScript = true; E.log(t, {t: 'note', text: 'Working by script, without the real mouse: ' + why}); } return false; };
   const tab = await chrome.tabs.get(t.tabId), win = await chrome.windows.get(tab.windowId);
   if (!tab.active || win.state === 'minimized') return say('the tab is in the background.');
   if (!wired.has(tab.id)) wired.set(tab.id, (async () => { await chrome.debugger.attach({tabId: tab.id}, '1.3');
