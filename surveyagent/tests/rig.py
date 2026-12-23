@@ -1,10 +1,10 @@
 """What the browser tests share: the extension in a real browser, a site on this computer, and the agent in the background."""
-import asyncio, functools, http.server, tempfile, threading
+import asyncio, functools, http.server, os, tempfile, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-EXT = str(HERE / "extension")
-RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; E.troubles = [];
+EXT = os.environ.get("TSETLIN_EXT") or str(HERE / "extension")  # another copy can be tested while this one is being worked on
+RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; E.troubles = []; E.docs = []; E.apps = []; E.likes = []; taste = null;
   Object.assign(E.set, {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', real: true, cookies: 'ask', timeout: 6, notify: false}); E.changed(); }"""
 
 
