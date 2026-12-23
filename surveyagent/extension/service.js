@@ -71,7 +71,7 @@ E.runPlan = (p, late = 0) => {
   if (E.tasks.some(t => t.plan === p.id && !t.ended)) { p.next = gbxNext(p.when, now); E.keep('plans'); return null; }  // the last run is still at it
   p.last = now; p.runs++; p.next = gbxNext(p.when, now); if (!p.next) p.on = false;
   E.keep('plans'); alarms();
-  const t = E.create(p.text, {auto: true, plan: p.id, where: 'new', name: p.name, at: p.url, cookies: E.set.cookies === 'ask' ? 'reject' : E.set.cookies, timeout: Math.max(8, E.set.timeout)});
+  const t = E.create(p.text, {auto: true, plan: p.id, where: 'new', name: p.name, at: p.url, timeout: Math.max(8, E.set.timeout)});
   if (late > 10 * MIN) E.log(t, {t: 'note', text: 'Planned for ' + clockOf(now - late) + '. It starts now, because the browser was closed then.'});
   E.start(t).catch(e => E.trouble('plan ' + p.name, e));
   return t;
@@ -157,8 +157,8 @@ async function tidy(now) {
 // ---------------------------------------------------------------- the panel
 const ports = new Set();
 const viewStep = ({st, ...s}) => s.secret ? {...s, value: ''} : s;
-E.view = t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, old: !!t.old, auto: !!t.auto, plan: t.plan, count: t.count, mode: t.mode, perm: t.perm, resumable: !!t.resumable, tabId: t.tabId, need: t.need,
-  ask: t.ask ? {cat: t.ask.cat, text: t.ask.text, label: t.ask.label, detail: t.ask.detail} : null, choice: t.choice ? {title: t.choice.title, options: t.choice.options} : null, rowsN: (t.rows || []).length,
+E.view = t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, old: !!t.old, auto: !!t.auto, plan: t.plan, count: t.count, mode: t.mode, perm: lim(t).perm, resumable: !!t.resumable, tabId: t.tabId, need: t.need,
+  ask: t.ask ? {cat: t.ask.cat, text: t.ask.text, label: t.ask.label, why: t.ask.why, detail: t.ask.detail} : null, choice: t.choice ? {title: t.choice.title, options: t.choice.options} : null, rowsN: (t.rows || []).length,
   steps: t.steps.map(viewStep), outputs: t.outputs.map((o, i) => o.img ? {title: o.title, img: i + 1} : {title: o.title, text: String(o.text).slice(0, 8000), file: o.file, note: o.note}), log: t.log.slice(-150)});
 const PARTS = {set: () => E.set, rules: () => E.rules, autos: () => E.autos, plans: () => E.plans.map(({mem, history, ...p}) => ({...p, history: history.slice(0, 5)})), inbox: () => E.inbox, troubles: () => E.troubles,
   facts: () => E.facts.map(f => f.secret ? {...f, value: ''} : f)};
@@ -195,7 +195,8 @@ const API = globalThis.API = {
   answer: onTask((t, how) => E.answer(t, how)), choose: onTask((t, name) => E.choose(t, name)), resume: onTask(t => E.resume(t)), stop: onTask(t => E.stop(t)), pause: onTask((t, on) => E.pause(t, on)),
   remove: onTask(t => E.remove(t)), takeUp: onTask(t => { E.takeUp(t); }), report: onTask(t => E.report(t)), csv: onTask(t => E.csv(t)), image: onTask((t, i) => (t.outputs[i - 1] || {}).img || ''),
   clearHistory() { E.tasks.filter(t => t.ended && t.resumable).forEach(t => E.clearRun(t)); E.tasks = E.tasks.filter(t => !t.ended); return E.saveTasks().then(() => E.changed()); },
-  set(patch) { Object.assign(E.set, patch); globalThis.GBX_BRAIN = E.set.brain; E.changed(); return E.save(); },
+  set(patch) { Object.assign(E.set, patch); if (patch.grid || patch.guard) { Object.assign(E.set, gbxLimitsFrom(E.set)); E.relimit(); } globalThis.GBX_BRAIN = E.set.brain; E.changed(); return E.save(); },
+  limits(preset) { if (preset !== 'back' && !Object.hasOwn(GBX_PRESETS, preset)) throw new Error('There is no such preset'); return E.limits(preset); },
   rules(text) { E.rules = String(text); E.changed(); return E.save(); },
   addFact(f) { return !!E.addFact(f); }, delFact(id) { E.delFact(id); }, forgetAll() { return E.forgetAll(); }, secret(id) { const f = E.facts.find(x => x.id === id); return f ? f.value : ''; },
   addAuto(text) { const t = E.create(text); E.tasks.shift(); E.autos.unshift({id: newId('a'), name: text.split('\n')[0].slice(0, 50), text: t.text}); E.changed(); return E.save(); },
@@ -208,6 +209,7 @@ const API = globalThis.API = {
   async restore(text) { let b; try { b = JSON.parse(text); } catch (e) { throw new Error('This is not a backup of the Tsetlin Agent'); } if (!b || b.app !== 'tsetlin-agent' || !Array.isArray(b.facts)) throw new Error('This is not a backup of the Tsetlin Agent');
     const have = new Set(E.facts.map(f => f.key + '|' + (f.site || '') + '|' + f.value)); E.facts.push(...b.facts.filter(f => f && f.key && !have.has(f.key + '|' + (f.site || '') + '|' + f.value)).map(f => ({...f, id: newId('f')})));
     if (b.rules && !E.rules.includes(b.rules)) E.rules = (E.rules ? E.rules + '\n' : '') + b.rules;
+    if (b.set && typeof b.set === 'object') { const {before, ...s} = b.set; Object.assign(E.set, s, gbxLimitsFrom(s)); E.relimit(); }
     const names = new Set(E.autos.map(a => a.text)); E.autos.push(...(b.autos || []).filter(a => !names.has(a.text))); const plans = new Set(E.plans.map(p => p.text + JSON.stringify(p.when)));
     E.plans.push(...(b.plans || []).filter(p => p && p.when && !plans.has(p.text + JSON.stringify(p.when))).map(p => ({...p, id: newId('p'), history: p.history || [], mem: p.mem || {}, next: gbxNext(p.when, Date.now())})));
     for (const f of HOOKS.restore) await f(b); await E.save(); E.keep('plans'); alarms(); E.changed(); return b.facts.length; },

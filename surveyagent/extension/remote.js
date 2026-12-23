@@ -1,8 +1,7 @@
 // The panel's line to the agent in the background (service.js). E holds a copy of what the agent has, kept up to date by
 // messages; anything that changes something is asked for by name with E.call(name, ...), and answered with a promise.
 const E = globalThis.E = {
-  tasks: [], facts: [], rules: '', autos: [], plans: [], inbox: [], troubles: [], set: {grid: {}}, listeners: new Set(), online: false, _n: 0, _wait: new Map(), _ready: null,
-  CATS: {navigate: 'Open pages and search', interact: 'Click, type and choose on pages', tabs: 'Open and switch tabs', close: 'Close tabs', submit: 'Submit forms, send, buy or delete', credentials: 'Use saved logins and type into password fields', browser: 'Bookmarks, downloads and zoom'},
+  tasks: [], facts: [], rules: '', autos: [], plans: [], inbox: [], troubles: [], set: {...gbxPreset('careful')}, listeners: new Set(), online: false, _n: 0, _wait: new Map(), _ready: null,
   call(name, ...args) {
     return E.connect().then(() => new Promise((ok, no) => { const n = ++E._n; E._wait.set(n, {ok, no}); try { E._port.postMessage({n, do: name, args}); } catch (e) { E._wait.delete(n); no(e); } }));
   },

@@ -15,13 +15,6 @@ const late = (p, ms, why) => { let t; return Promise.race([p, new Promise((_, no
 const inject = (o, ms = 20000) => late(chrome.scripting.executeScript(o), ms, 'The page does not answer');
 const newId = p => p + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36).padStart(3, '0');
 
-const CATS = {navigate: 'Open pages and search', interact: 'Click, type and choose on pages', tabs: 'Open and switch tabs', close: 'Close tabs',
-  submit: 'Submit forms, send, buy or delete', credentials: 'Use saved logins and type into password fields', browser: 'Bookmarks, downloads and zoom'};
-const PRESETS = {
-  ask: Object.fromEntries(Object.keys(CATS).map(c => [c, 'ask'])),
-  careful: {navigate: 'allow', interact: 'allow', tabs: 'allow', close: 'ask', submit: 'ask', credentials: 'ask', browser: 'ask'},
-  bypass: Object.fromEntries(Object.keys(CATS).map(c => [c, 'allow'])),
-};
 const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', goal: 'navigate', long: 'navigate', openmenu: 'interact', lookfor: 'navigate', channelvideos: 'navigate', translate: 'navigate', pick: 'interact', media: 'interact', cookies: 'interact', closepopup: 'interact', back: 'navigate', forward: 'navigate', reload: 'navigate', newtab: 'tabs', newwindow: 'tabs',
   switchtab: 'tabs', duptab: 'tabs', pintab: 'tabs', unpintab: 'tabs', mutetab: 'tabs', unmutetab: 'tabs', closetab: 'close', closeothers: 'close',
   click: 'interact', type: 'interact', select: 'interact', check: 'interact', uncheck: 'interact', clear: 'interact', press: 'interact', fill: 'interact',
@@ -30,15 +23,17 @@ const PACE = {fast: {gap: 0, glide: 0, after: 60}, human: {gap: 650, glide: 450,
 
 const E = globalThis.E = {
   tasks: [], facts: [], rules: '', autos: [], rev: {}, steps: {},  // steps: what other files add to exec(), by type
-  set: {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', showRules: false, group: true, real: true, cookies: 'ask', timeout: 6},
-  CATS, PRESETS, listeners: new Set(),
+  set: {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', showRules: false, group: true, real: true, timeout: 6},  // perm, grid and guard: see limits.js
+  tally: {day: '', n: 0},  // how many things went out today
+  listeners: new Set(),
   touch(part) { E.rev[part] = (E.rev[part] || 0) + 1; E.changed(); },  // the panel asks again for a part whose number has moved
   changed() { if (E._t) return; E._t = setTimeout(() => { E._t = 0; E.listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }, E._busy ? 250 : 30); },  // often enough to watch, rarely enough for thousands of actions
 
   // ------------------------------------------------------------ storage
   async load() {
-    const {gbx2, gbx2tasks} = await chrome.storage.local.get(['gbx2', 'gbx2tasks']);
-    if (gbx2) { E.facts = gbx2.facts || []; E.rules = gbx2.rules || ''; E.autos = gbx2.autos || []; Object.assign(E.set, gbx2.set || {}); }
+    const {gbx2, gbx2tasks, tally} = await chrome.storage.local.get(['gbx2', 'gbx2tasks', 'tally']);
+    if (gbx2) { E.facts = gbx2.facts || []; E.rules = gbx2.rules || ''; E.autos = gbx2.autos || []; Object.assign(E.set, gbx2.set || {}, gbxLimitsFrom(gbx2.set || {})); delete E.set.cookies; delete E.set.capDay; }
+    if (tally && tally.day) E.tally = tally;
     try { const {gbx2s} = await chrome.storage.session.get('gbx2s'); if (gbx2s) E.facts.push(...gbx2s); } catch (e) {}
     if (Array.isArray(gbx2tasks)) E.tasks = gbx2tasks.map(t => ({...t, old: true, allowed: new Set()}));
   },
@@ -50,7 +45,7 @@ const E = globalThis.E = {
   async saveTasks() {
     const over = E.tasks.filter(t => t.ended && !t.resumable).slice(60); if (over.length) E.tasks = E.tasks.filter(t => !over.includes(t));  // sixty finished tasks are kept, however many years it runs
     const slim = E.tasks.filter(t => t.ended).slice(0, 25).map(t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, count: t.count,
-      mode: t.mode, perm: t.perm, brain: t.brain, plan: t.plan, rows: (t.rows || []).slice(0, 3000), steps: t.steps.map(s => ({id: s.id, type: s.type, text: s.text, src: s.src, state: s.state, standing: s.standing, subs: s.subs, progress: s.progress})),
+      mode: t.mode, perm: lim(t).perm, brain: t.brain, plan: t.plan, rows: (t.rows || []).slice(0, 3000), steps: t.steps.map(s => ({id: s.id, type: s.type, text: s.text, src: s.src, state: s.state, standing: s.standing, subs: s.subs, progress: s.progress})),
       log: t.log.slice(-120), outputs: t.outputs.filter(o => !o.img).map(o => ({...o, text: String(o.text).slice(0, 6000)}))}));
     await E.write({gbx2tasks: slim});
   },
@@ -71,13 +66,13 @@ const E = globalThis.E = {
     E.save(); E.changed();
     return n - E.facts.length;
   },
-  // A fact for this key on this site. A secret is only ever given to the site it was saved for.
-  factFor(keys, host) {
-    const fits = f => !f.site || host === f.site || host.endsWith('.' + f.site);
+  // A fact for this key on this site. A password is only given to the site it was saved for, unless the person allows it anywhere (any).
+  factFor(keys, host, any) {
+    const fits = f => any || !f.site || host === f.site || host.endsWith('.' + f.site), mine = f => !!f.site && (host === f.site || host.endsWith('.' + f.site));
     for (const key of [].concat(keys)) {
       const k = String(key).toLowerCase().trim(), cat = gbxSemKey(k);
-      const hit = E.facts.filter(f => (f.key === k || (cat && gbxSemKey(f.key) === cat)) && fits(f) && (!f.secret || f.site) && !f.kind)
-        .sort((a, b) => (b.key === k) - (a.key === k) || (b.site ? 1 : 0) - (a.site ? 1 : 0))[0];
+      const hit = E.facts.filter(f => (f.key === k || (cat && gbxSemKey(f.key) === cat)) && fits(f) && (any || !f.secret || f.site || gbxPrivate(f.key) !== 'password') && !f.kind)
+        .sort((a, b) => mine(b) - mine(a) || (b.key === k) - (a.key === k) || (any ? !!a.site - !!b.site : !!b.site - !!a.site))[0];
       if (hit) return hit;
     }
     return null;
@@ -101,8 +96,8 @@ const E = globalThis.E = {
     let kept = text;
     for (const s of steps) if (s.type === 'remember' && s.secret) { kept = kept.replace(gbxSplit(text).find(x => gbxParseStep(x).src === s.src) || '\u0000', s.src); }
     const t = {id: newId('t'), auto: !!o.auto, plan: o.plan || '', name: o.name || kept.split('\n').filter(Boolean).join(', ').slice(0, 70) || 'Task', interactive: !!o.interactive, choice: null, cookies: o.cookies || '',
-      text: kept, steps, status: 'queued', i: 0, log: [], outputs: [], count: 0, why: '', mode: o.mode || E.set.mode, perm: o.perm || E.set.perm,
-      grid: {...(o.perm ? PRESETS[o.perm] : E.set.grid)}, brain: o.brain || E.set.brain, timeout: o.timeout || E.set.timeout, allowed: new Set(), tabId: null, own: [],
+      text: kept, steps, status: 'queued', i: 0, log: [], outputs: [], count: 0, why: '', mode: o.mode || E.set.mode,
+      limits: o.limits || (o.perm ? gbxPreset(o.perm) : null), brain: o.brain || E.set.brain, timeout: o.timeout || E.set.timeout, allowed: new Set(), tabId: null, own: [],
       created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, persona: o.persona || null, where: o.where || 'here', at: o.at || '', fixedTab: o.tabId || null, begun: 0};
     E.tasks.unshift(t); E.changed();
     return t;
@@ -154,9 +149,31 @@ const E = globalThis.E = {
   pause(t, on) { t.paused = on; if (!on && t.resume && !t.need) t.resume(); E.changed(); },
   answer(t, how) { if (t.ask) t.ask.done(how); },
   resume(t) { t.need = ''; t.paused = false; if (t.resume) t.resume(); E.changed(); },
+  // Choosing a preset sets every switch at once. What was there before No limits comes back when it is turned off again.
+  limits(p) {
+    const s = E.set, now = () => JSON.parse(JSON.stringify({perm: s.perm, grid: s.grid, guard: s.guard}));
+    if (p === 'back') Object.assign(s, s.before ? gbxLimitsFrom(s.before) : gbxPreset('careful'), {before: null});
+    else { if (p === 'bypass' && s.perm !== 'bypass') s.before = now(); const l = gbxPreset(p); if (p !== 'bypass') { const was = s.perm === 'bypass' && s.before ? s.before.guard : s.guard; l.guard.away = [...was.away]; l.guard.cur = was.cur; s.before = null; } Object.assign(s, l); }
+    E.relimit(); return E.save();
+  },
+  // The limits hold for work that is going on as well: a question that need not be asked any more is answered by them.
+  relimit() { for (const t of E.tasks) if (!t.ended && t.ask) { const go = gbxMay(lim(t), t.ask.cat, t.ask.o).go; if (go === 'allow') t.ask.done('once'); else if (go === 'deny') t.ask.done('no'); } E.changed(); },
   remove(t) { if (t.resumable) E.clearRun(t); E.tasks = E.tasks.filter(x => x !== t); E.saveTasks(); E.changed(); },
   task(id) { return E.tasks.find(t => t.id === id) || null; },
 };
+
+// A task keeps to the limits in Settings as they are now, unless it was given its own.
+const lim = t => t.limits || E.set;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+E.sentToday = () => E.tally.day === today() ? E.tally.n : 0;
+const sentOne = () => { E.tally = {day: today(), n: E.sentToday() + 1}; return E.write({tally: E.tally}); };
+const barred = (t, url) => { const h = hostOf(url); return h && (lim(t).guard.away || []).map(x => String(x).toLowerCase().replace(/^\w+:\/\//, '').replace(/^www\./, '').replace(/[\/:?#].*$/, '').trim()).find(x => x && (h === x || h.endsWith('.' + x))) || ''; };
+const keepOut = (t, url) => { const x = barred(t, url); if (x) throw new Error('You told me to stay away from ' + x); };
+// The most actions a task may take, when the person has set such a limit: then it waits, and may go on for as many again.
+async function within(t) {
+  const most = lim(t).guard.actions; if (!most || t.count < most * (t.more || 1)) return;
+  await needYou(t, 'it has done ' + t.count + ' actions, the most you allow in one task. Press Continue to let it go on'); t.more = Math.floor(t.count / most) + 1;
+}
 
 // The tab the person is looking at. The agent's own page (the panel as a full tab) is never meant: then it is the page used before it.
 async function activeTab() {
@@ -167,7 +184,7 @@ async function activeTab() {
 }
 // A tab of the task's own. Chrome may not put it to sleep to save memory: a task that waits for hours needs its page as it left it.
 async function ownTab(t, url, active) {
-  let tab; try { tab = await chrome.tabs.create({url, active: !!active}); } catch (e) { tab = (await chrome.windows.create({url, focused: !!active, ...(active ? {} : {state: 'minimized'})})).tabs[0]; }  // no window is open: Chrome runs on in the background
+  keepOut(t, url); let tab; try { tab = await chrome.tabs.create({url, active: !!active}); } catch (e) { tab = (await chrome.windows.create({url, focused: !!active, ...(active ? {} : {state: 'minimized'})})).tabs[0]; }  // no window is open: Chrome runs on in the background
   t.tabId = tab.id; t.own.push(tab.id);
   for (let i = 0; i < 40; i++) { const x = await chrome.tabs.get(tab.id); if (x.status !== 'unloaded' && (x.status === 'complete' || x.pendingUrl || x.url === url)) break; await sleep(25); }  // a tab that is not there yet loses the first address it is given
   chrome.tabs.update(tab.id, {autoDiscardable: false}).catch(() => {}); await group(t, tab.id); return tab;
@@ -210,14 +227,15 @@ async function whichOne(t, title, options) {
 }
 // A cookie question is in the way: answered the way the person chose, in Settings or now.
 async function cookieWall(t) {
-  let how = t.cookies || (E.set.cookies !== 'ask' ? E.set.cookies : '');
+  const set = lim(t).guard.cookies; let how = t.cookies || (set !== 'ask' ? set : '');
   if (!how && t.interactive) { const said = await whichOne(t, 'This site asks about cookies. What should I answer?', ['Reject', 'Accept', 'I answered it myself']);
     if (!said) return false;
     if (/myself/.test(said)) return true;
     how = t.cookies = said.toLowerCase(); }
   const gone = async () => { for (const until = Date.now() + 4000; Date.now() < until;) { await sleep(250); const tab = await settle(t.tabId); if (/^consent\./.test(hostOf(tab.url))) continue;
     const rs = await callPage(t, {type: 'observe'}, {}).catch(() => []); if (rs.length && !rs.some(x => x.cookie_wall)) return true; } return false; };
-  for (let k = 0; how && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: how === 'accept', text: how === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
+  for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
+  if (how === 'pass') { E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); t.wallsDone = true; return true; }
   await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue');
   return true;
 }
@@ -234,23 +252,25 @@ async function calm(t, was) {
 async function still(tabId, max = 2500) {
   let was = ''; for (const until = Date.now() + max; Date.now() < until;) { const [r] = await inject({target: {tabId}, func: () => document.getElementsByTagName('*').length + ':' + (document.body ? document.body.textContent.length : 0)}); const now = r && r.result; if (now === was) return; was = now; await sleep(160); }
 }
-// May this be done? 'allow' goes on, 'deny' stops, 'ask' waits for the person. watch() can withdraw a question whose page moved on.
-async function permit(t, cat, text, watch) {
-  const p = t.grid[cat] || 'allow';
-  if (p === 'allow' || t.allowed.has(cat)) return true;
-  if (p === 'deny') { t.why = 'Stopped: your permissions do not allow \u201c' + CATS[cat].toLowerCase() + '\u201d'; return false; }
+// May this be done? The limits say 'allow', 'deny' or 'ask', and 'ask' waits for the person. watch() can withdraw a question whose page
+// moved on. o.amount is what a payment comes to.
+const nameOf = cat => cat === 'numbers' ? 'Type a card, bank or ID number' : GBX_ACTS[cat][0];
+async function permit(t, cat, text, watch, o = {}) {
+  const {go, why} = gbxMay(lim(t), cat, {...o, sent: E.sentToday()});
+  if (go === 'allow' || (go === 'ask' && t.allowed.has(cat) && !why)) return true;
+  if (go === 'deny') { t.why = 'Stopped: under Limits, \u201c' + nameOf(cat) + '\u201d is set to never'; return false; }
   t.status = 'waiting';
   overlay(t, 'waiting', 'Tsetlin agent is waiting for approval');
   const said = await new Promise(res => {
     const timer = watch ? setInterval(async () => { const w = await watch().catch(() => 'gone'); if (w && t.ask) t.ask.done(w); }, 800) : null;
-    t.ask = {cat, text, label: CATS[cat], done: v => { clearInterval(timer); t.ask = null; res(v); }};
+    t.ask = {cat, text, why, o, label: nameOf(cat), done: v => { clearInterval(timer); t.ask = null; res(v); }};
     E.changed();
   });
   t.status = 'running'; E.changed();
   if (said === 'always') { t.allowed.add(cat); return true; }
   if (said === 'once') return true;
   if (said === 'stale' || said === 'gone') return said;
-  t.why = 'Stopped by you at: ' + text;
+  t.why = said === 'no' ? 'Stopped: under Limits, \u201c' + nameOf(cat) + '\u201d is set to never' : 'Stopped by you at: ' + text;
   return false;
 }
 async function settle(tabId, first = 0) {
@@ -261,7 +281,7 @@ async function settle(tabId, first = 0) {
 // Go to an address and be there. The browser can drop such a request, or leave a tab with no process behind it (it happens
 // when several tabs are opened at one moment): it is asked again, then the tab is loaded anew, then a fresh tab is used.
 async function visit(t, url) {
-  const was = (await chrome.tabs.get(t.tabId)).url;
+  keepOut(t, url); const was = (await chrome.tabs.get(t.tabId)).url; if (/^https?:/.test(was)) await leaveFreely(t);
   for (let k = 0; k < 4; k++) {
     if (k < 2) await chrome.tabs.update(t.tabId, {url}); else if (k === 2) await chrome.tabs.reload(t.tabId).catch(() => {});
     else { const old = t.tabId, mine = t.own.includes(old); await ownTab(t, url, (await chrome.tabs.get(old)).active && !t.auto); if (mine) chrome.tabs.remove(old).catch(() => {}); }
@@ -321,12 +341,20 @@ const sameDoc = async (t, url) => { const tab = await chrome.tabs.get(t.tabId); 
   return inject({target: {tabId: t.tabId}, func: () => !!window.__gbxHere}).then(x => x[0].result).catch(() => false); };
 // A click made by script may not open a window: Chrome wants a person's own click for that. The address it asked for is kept,
 // and the agent opens the tab itself.
-const keepOpens = (t, frameId) => inject({target: {tabId: t.tabId, frameIds: [frameId || 0]}, world: 'MAIN', func: () => {
-  if (window.__opensKept) return; window.__opensKept = true;
+// The page's own message boxes would stop everything. "Are you sure?" is answered with what the person allowed: yes when they have
+// said yes to this press, otherwise no, and the question is kept, so that it can be put to them (askedBy).
+const keepOpens = (t, frameId, yes = false) => inject({target: {tabId: t.tabId, frameIds: [frameId || 0]}, world: 'MAIN', args: [yes], func: yes => {
+  window.__gbxMine = {yes, until: Date.now() + 6000}; delete document.documentElement.dataset.gbxAsked; if (window.__opensKept) return; window.__opensKept = true;  // after a press of the agent, and only then
+  const mine = () => window.__gbxMine.until > Date.now(), keepText = (k, m) => { document.documentElement.dataset[k] = String(m).slice(0, 300); }, {alert, confirm} = window;
+  window.alert = function (m) { return mine() ? keepText('gbxTold', m) : alert.apply(window, arguments); };
+  window.confirm = function (m) { if (!mine()) return confirm.apply(window, arguments); if (!window.__gbxMine.yes) keepText('gbxAsked', m || 'Are you sure?'); return window.__gbxMine.yes; };
   const was = window.open, keep = u => { try { document.documentElement.dataset.gbxOpen = new URL(u, document.baseURI).href; } catch (e) {} };
-  window.open = function (u) { const w = was.apply(this, arguments); if (w) return w; if (u && u !== 'about:blank') keep(u);
+  window.open = function (u) { const w = was.apply(this, arguments); if (w || !mine()) return w; if (u && u !== 'about:blank') keep(u);
     return {closed: false, focus() {}, close() {}, blur() {}, postMessage() {}, document: {write() {}, close() {}}, get location() { return {set href(v) { keep(v); }, assign: keep, replace: keep}; }, set location(v) { keep(v); }}; };
 }}, 3000).catch(() => {});
+const askedBy = (t, frameId) => inject({target: {tabId: t.tabId, frameIds: [frameId || 0]}, func: () => { const d = document.documentElement.dataset, r = {ask: d.gbxAsked || '', told: d.gbxTold || ''}; delete d.gbxAsked; delete d.gbxTold; return r; }}, 3000).then(x => x[0].result || {}).catch(() => ({}));
+// a page with a half filled form asks "Leave this page?"; the agent leaves without being asked
+const leaveFreely = t => inject({target: {tabId: t.tabId, allFrames: true}, world: 'MAIN', func: () => { window.onbeforeunload = null; addEventListener('beforeunload', e => { e.stopImmediatePropagation(); delete e.returnValue; }, true); }}, 4000).catch(() => {});
 async function openKept(t, frameId) {
   const [r] = await inject({target: {tabId: t.tabId, frameIds: [frameId || 0]}, func: () => { const d = document.documentElement.dataset, u = d.gbxOpen; delete d.gbxOpen; return u || ''; }}, 3000).catch(() => [{}]);
   if (!r || !/^(https?|file):/.test(r.result || '')) return false;
@@ -383,8 +411,20 @@ async function stopRules(t) {
   const hit = rs.find(r => r.hit);
   if (hit) { t.why = 'Your rule stopped the task: the page says \u201c' + hit.hit + '\u201d'; throw STOP; }
 }
+// The languages of the page, from what it says of itself and from the words on its buttons.
+function langsOf(r) { const said = gbxLangCode(r.lang), g = gbxGuessLang(r.names || []); return [...new Set([g && g[1] > 2 && g[0] !== said ? g[0] : '', GBX_WORDS.send[said] ? said : '', g ? g[0] : '', 'en'].filter(Boolean))].slice(0, 3); }
+// 'buy', 'remove', 'account', 'submit' or '': what using this control does to the world outside the browser.
+function riskOf(step, r) {
+  const on = r.on; if (!on) return '';
+  return gbxRisk(on.label, {langs: langsOf(r), submit: !!on.sub, link: !!on.link, form: on.form || {}}) || (step.type === 'submit' && !(on.form && (on.form.search || on.form.login)) ? 'submit' : '');
+}
+// What a payment comes to, as far as the page says it.
+const costOf = (t, label) => inject({target: {tabId: t.tabId}, func: () => globalThis.gbxTotals ? gbxTotals() : []}, 5000).then(x => { const own = gbxAmounts(label); if (own.length) return own[own.length - 1]; const l = x[0].result || [];
+  for (const row of l) { const a = gbxAmounts(row.text, row.lang), k = gbxMeaning(row.head, [gbxLangCode(row.lang), 'en']); if (a.length && k.total) return a[a.length - 1]; } return null; }).catch(() => null);
+
 // One step on the page: wait for the page, find the control (retrying while the page settles), ask if needed, act, record.
 async function pageStep(t, step, o = {}) {
+  await within(t);
   const pace = PACE[t.mode], passive = ['read', 'waitfor', 'find', 'results', 'summary'].includes(step.type), slow = ['pick', 'results', 'media'].includes(step.type);
   let deadline = Date.now() + (step.type === 'waitfor' ? 20 : slow && !o.timeout ? Math.max(step.type === 'media' ? 20 : 10, t.timeout) : o.timeout || t.timeout) * 1000;
   for (;;) {
@@ -392,6 +432,7 @@ async function pageStep(t, step, o = {}) {
     const tab = await settle(t.tabId);
     if (/^consent\./.test(hostOf(tab.url)) && step.type !== 'cookies') { if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
     if (!readable(tab.url)) return {ok: false, why: 'The agent cannot read this kind of page (' + (tab.url || 'empty tab').slice(0, 40) + '). Open a web page first'};
+    { const x = barred(t, tab.url); if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
     const opts = {avoid: avoidOf(t), secret: !!o.secret, human: t.mode === 'human'};
     const rs = await callPage(t, step, {...opts, dry: !passive}).catch(e => [{ok: false, why: String(e.message || e)}]);
     if (rs.some(r => r.verify) || /google\.[a-z.]+\/sorry\//.test(tab.url)) { await needYou(t, 'the page asks for human verification. Do it yourself, then press Continue'); deadline = Date.now() + t.timeout * 1000; continue; }
@@ -399,7 +440,7 @@ async function pageStep(t, step, o = {}) {
     if (!good) {
       if (Date.now() < deadline && !rs.some(r => r.retry === undefined && r.why)) { await sleep(200); continue; }
       const bad = rs.find(r => r.why) || {}, seen = [...new Set(rs.flatMap(r => r.seen || []))].slice(0, 5);
-      if (t.interactive && seen.length && step.target && step.target.text && !o.noAsk) { const name = await whichOne(t, 'I can\u2019t find \u201c' + step.target.text + '\u201d. Did you mean one of these?', seen);
+      if (t.interactive && seen.length && step.target && step.target.text && !o.noAsk && lim(t).guard.unknown === 'ask') { const name = await whichOne(t, 'I can\u2019t find \u201c' + step.target.text + '\u201d. Did you mean one of these?', seen);
         if (name) { E.log(t, {t: 'note', text: 'You chose \u201c' + name + '\u201d.'}); step = {...step, target: {text: name, role: '', ord: 0, near: ''}}; deadline = Date.now() + t.timeout * 1000; continue; }
         return {ok: false, stop: true}; }
       return {ok: false, why: bad.why || 'The page did not answer', seen, missing: !!(step.target && step.target.text && bad.retry)};
@@ -411,19 +452,23 @@ async function pageStep(t, step, o = {}) {
       return good;
     }
     if (good.wall === 'cookies' && (t.walls || 0) < 4) { t.walls = (t.walls || 0) + 1; if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
-    const e = good.entry, cat = e.submit ? 'submit' : o.secret || (e.secretField && step.a === 'type') ? 'credentials' : CAT_OF[step.type] || 'interact';
-    if (pace.glide && t.grid[cat] !== 'allow') await cursor(t, good, 220);
-    const ok = await permit(t, cat, describe(e), async () => { const tb = await chrome.tabs.get(t.tabId); return readable(tb.url) ? '' : 'gone'; });
+    const e = good.entry, risk = e.submit = riskOf(step, good), cat = risk || (o.numbers ? 'numbers' : o.secret || (e.secretField && step.a === 'type') ? 'credentials' : CAT_OF[step.type] || 'interact');
+    { const x = e.href && ['click', 'pick'].includes(step.type) ? barred(t, e.href) : ''; if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
+    if (risk && risk !== 'remove' && good.box) { await needYou(t, 'the page wants to know that you are human before this can be sent. Tick its box, then press Continue'); deadline = Date.now() + t.timeout * 1000; continue; }
+    const may = async (cat, text) => { if (pace.glide && gbxMay(lim(t), cat).go !== 'allow') await cursor(t, good, 220);
+      return permit(t, cat, text, async () => { const tb = await chrome.tabs.get(t.tabId); return readable(tb.url) ? '' : 'gone'; }, cat === 'buy' ? {amount: await costOf(t, e.label)} : {}); };
+    const ok = await may(cat, describe(e));
     if (ok === 'gone') return {ok: false, why: 'The tab left the page while the agent waited for approval'};
     if (ok !== true) return {ok: false, stop: true};
     if (pace.glide) await cursor(t, good, pace.glide);
     if (t.mode !== 'fast') overlay(t, 'working', 'Tsetlin agent: ' + step.text.slice(0, 60));
     const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu'].includes(step.type) && await realOn(t);
+    const presses = ['click', 'pick', 'submit', 'press', 'check', 'uncheck'].includes(step.type), sure = !!risk || step.sure; if (presses) await keepOpens(t, good.frameId, sure);
     if (real && step.type === 'press') { await realKey(t.tabId, step.key); act(t, {...good.entry, by: 'mouse'}); await settle(t.tabId, pace.after); return good; }
     if (o.mustGo) await inject({target: {tabId: t.tabId}, func: () => { window.__gbxHere = 1; }}).catch(() => {});
-    if (e.submit) { t.sending = {what: describe(e), url: tab.url, at: Date.now()}; await E.saveRun(t, true); }
+    if (risk) { t.sending = {what: describe(e), url: tab.url, at: Date.now()}; await E.saveRun(t, true); }
     const wasTab = t.tabId, wasUrl = (await chrome.tabs.get(t.tabId)).url;
-    const mayOpen = !real && ['click', 'pick', 'submit', 'press'].includes(step.type); if (mayOpen) await keepOpens(t, good.frameId);
+    const mayOpen = !real && presses;
     const [r] = await callPage(t, step, {...opts, real}, [good.frameId]).catch(err => [{ok: false, why: String(err.message || err)}]);
     if (!r || !r.ok) { if (r && r.retry && Date.now() < deadline) { await sleep(200); continue; } return {ok: false, why: (r && r.why) || 'The page changed before the action could be done'}; }
     if (r.real) {
@@ -432,6 +477,13 @@ async function pageStep(t, step, o = {}) {
       act(t, r.entry);
       if (r.real.blank) for (let i = 0; i < 20 && t.tabId === wasTab; i++) await sleep(50);  // the new tab is on its way; the task follows it
     } else act(t, r.entry);
+    if (presses && t.tabId === wasTab) {
+      const said = await askedBy(t, good.frameId); if (said.told) E.log(t, {t: 'note', text: 'The page says: \u201c' + said.told + '\u201d'});
+      if (said.ask) {  // "Are you sure?": the answer was no until now. What it asks tells what the press would do
+        const k = gbxRisk(said.ask, {langs: langsOf(good)}) || 'submit', ok = await may(k, describe(e) + '. The page asks: \u201c' + said.ask + '\u201d'); if (ok !== true) return {ok: false, stop: ok !== 'gone', why: 'The tab left the page while the agent waited for approval'};
+        step = {...step, sure: true}; deadline = Date.now() + t.timeout * 1000; continue; }
+    }
+    if (risk === 'submit' || risk === 'buy' || risk === 'account') await sentOne();
     if (r.openTab) {  // a link meant for a new tab: opened here, and the task goes with it
       const tab = await ownTab(t, r.openTab, t.mode !== 'fast' && !t.auto);
       E.log(t, {t: 'note', text: 'The link opens a new tab; the task follows it.'}); await settle(tab.id, 100); }
@@ -589,7 +641,7 @@ async function reach(t, step, o = {}) {
   }
   // left on its own, one close and unmistakable name is used; otherwise the person is asked, if there is one
   const want = gbxWords(step.target.text), near = (r.seen || []).filter(x => gbxLevel(want, x) >= 2);
-  if (t.perm === 'bypass' && near.length === 1) { E.log(t, {t: 'note', text: 'Nothing is called exactly \u201c' + step.target.text + '\u201d; the closest is \u201c' + near[0] + '\u201d.'}); return pageStep(t, {...step, target: {...step.target, text: near[0]}}, {noAsk: true, timeout: 1}); }
+  if (near.length && (lim(t).guard.unknown === 'decide' || (near.length === 1 && lim(t).guard.unknown === 'skip'))) { E.log(t, {t: 'note', text: 'Nothing is called exactly \u201c' + step.target.text + '\u201d; the closest is \u201c' + near[0] + '\u201d.'}); return pageStep(t, {...step, target: {...step.target, text: near[0]}}, {noAsk: true, timeout: 1}); }
   return t.interactive && (r.seen || []).length && !o.noAsk ? pageStep(t, step, {...o, timeout: 0.3}) : r;
 }
 const tabName = x => (x.title || x.url || 'tab').slice(0, 60);
@@ -693,19 +745,19 @@ async function exec(t, s) {
       if (!(await ask('Download ' + url))) return {ok: false, stop: true};
       await chrome.downloads.download({url}); return browser('download', url); }
     case 'wait': for (const until = Date.now() + s.ms; Date.now() < until;) { if (t.stopAsked) throw STOP; t.beat = Date.now(); await sleep(Math.min(500, Math.max(1, until - Date.now()))); } return browser('wait', s.ms / 1000 + ' s');
-    case 'remember': { const tab = await chrome.tabs.get(t.tabId).catch(() => null), site = s.site || (s.secret && tab && readable(tab.url) ? hostOf(tab.url) : '');
-      if (s.secret && !site) return {ok: false, why: 'A secret needs a site: write \u201cmy ' + s.key + ' for example.com is \u2026\u201d'};
-      E.addFact({key: s.key, value: s.value, site, secret: s.secret}); s.value = s.secret ? '' : s.value;
+    case 'remember': { const tab = await chrome.tabs.get(t.tabId).catch(() => null), site = s.site || (s.secret && lim(t).guard.passwords === 'own' && tab && readable(tab.url) ? hostOf(tab.url) : '');
+      const word = s.secret && gbxPrivate(s.key) === 'password'; if (word && !site && lim(t).guard.passwords === 'own') return {ok: false, why: 'A password needs its site: write \u201cmy ' + s.key + ' for example.com is \u2026\u201d'};
+      E.addFact({key: s.key, value: s.value, site: word || s.site ? site : '', secret: s.secret}); s.value = s.secret ? '' : s.value;
       return browser('remember', s.key + (site ? ' for ' + site : '')); }
     case 'forget': { const n = s.all ? await E.forgetAll() : E.forget(s.key, s.site); return browser('forget', n + (n === 1 ? ' fact' : ' facts') + ' removed from memory'); }
     case 'type': {
-      let value = s.value, secret = false, vk = s.vk || '';
-      if (s.ref) { const host = hostOf((await chrome.tabs.get(t.tabId)).url), f = E.factFor(s.ref, host);
+      let value = s.value, secret = false, vk = s.vk || '', numbers = false;
+      if (s.ref) { const host = hostOf((await chrome.tabs.get(t.tabId)).url), f = E.factFor(s.ref, host, lim(t).guard.passwords === 'any');
         if (!f) return {ok: false, why: 'Memory holds no \u201c' + s.ref + '\u201d' + (E.facts.some(x => x.key === s.ref && x.secret) ? ' for ' + (host || 'this page') + ': a secret is only used on the site it was saved for' : '') + '. Add it under Memory'};
-        value = f.value; secret = f.secret; vk = gbxSemKey(f.key); }
-      return s.target && s.target.text ? reach(t, {...s, value, vk}, {secret}) : pageStep(t, {...s, value, vk}, {secret}); }
+        value = f.value; secret = f.secret; vk = gbxSemKey(f.key); numbers = secret && !['', 'password'].includes(gbxPrivate(f.key)); }
+      return s.target && s.target.text ? reach(t, {...s, value, vk}, {secret, numbers}) : pageStep(t, {...s, value, vk}, {secret, numbers}); }
     case 'login': return login(t);
-    case 'fill': return fill(t);
+    case 'fill': return !s.src || /survey|questionnaire|poll|quiz|unders\u00f8kelse|sp\u00f8rreskjema/i.test(s.src) || t.persona ? fill(t) : E.steps.fillform(t, s);  // a survey is answered page by page as somebody would; any other form with what is true
     case 'click': { const known = s.target && gbxSite(s.target.text), r = known ? await pageStep(t, s, {noAsk: true, timeout: 2}) : await reach(t, s, {noAsk: /^(?:please |now |then )*(?:open|go to|visit)\b/i.test(s.src || '')}), w = !r.ok && !r.stop && s.target && gbxSite(s.target.text);
       if (r.ok) t.went = true;
       const name = s.target && s.target.text;
@@ -724,11 +776,14 @@ async function exec(t, s) {
 // Log in with the login saved for this site. Username first, then the password; a two-page login is followed.
 async function login(t) {
   const tab = await settle(t.tabId), host = hostOf(tab.url);
-  const pass = E.factFor('password', host), user = E.factFor(['username', 'email', 'login'], host);
-  if (!pass) return {ok: false, why: 'Memory holds no password for ' + (host || 'this page') + '. Add one under Memory, with this site'};
+  const any = lim(t).guard.passwords === 'any', pass = E.factFor('password', host, any), user = E.factFor(['username', 'email', 'login'], pass && pass.site ? pass.site : host, any);
+  if (!pass) {  // the browser may have put its own saved login in already: then only the button is missing
+    const [r] = await inject({target: {tabId: t.tabId}, func: () => { const l = [...document.querySelectorAll('input[type=password]')].filter(e => e.getBoundingClientRect().width > 3); return l.length > 0 && l.every(e => e.value || e.matches(':autofill')); }}).catch(() => []);
+    if (r && r.result) { if (await permit(t, 'credentials', 'Log in on ' + host + ' with the login your browser has filled in') !== true) return {ok: false, stop: true}; return pageStep(t, {type: 'submit', text: 'Send the login form'}); }
+    return {ok: false, why: 'Memory holds no password for ' + (host || 'this page') + '. Add one under Memory, with this site'}; }
   const ok = await permit(t, 'credentials', 'Log in on ' + host + (user ? ' as ' + user.value : ''));
   if (ok !== true) return {ok: false, stop: true};
-  t.allowed.add('credentials'); t.allowed.add('submit');
+  const had = new Set(t.allowed); t.allowed.add('credentials'); t.allowed.add('submit');
   const quick = t.timeout; t.timeout = 2;
   try {
     // a site's front page: go to its login page first
@@ -740,7 +795,7 @@ async function login(t) {
       p = await pageStep(t, {type: 'type', a: 'type', value: pass.value, vk: 'password', target: null, text: 'Type the password'}, {secret: true}); }
     if (!p.ok) return {ok: false, why: 'No password field was found on ' + host};
     return pageStep(t, {type: 'submit', text: 'Send the login form'});
-  } finally { t.timeout = quick; t.allowed.delete('credentials'); t.allowed.delete('submit'); }
+  } finally { t.timeout = quick; for (const c of ['credentials', 'submit']) if (!had.has(c)) t.allowed.delete(c); }
 }
 
 // Fill in the form or survey on the page: the survey skill of earlier versions, one action at a time, until the page is done.
@@ -762,9 +817,9 @@ async function fill(t) {
     const [r] = await inject({target: {tabId: t.tabId, frameIds: [f.frameId]}, func: (p, m, o) => gbxStep(p, m, o), args: [persona, t.memory, {dry, real, lean: true, quiet: !!quiet, rules}]});
     return {...(r && r.result ? r.result : {done: true, reason: 'error', why: 'The page did not answer', unread: true}), frameId: f.frameId}; };
   let waits = 0, n = 0, lastUrl = '';
-  for (let i = 0; i < 400; i++) {
+  for (let i = 0; i < 20000; i++) {
     if (t.stopAsked) throw STOP;
-    if (t.paused) await gate(t);
+    if (t.paused) await gate(t); await within(t);
     const tab = await chrome.tabs.get(t.tabId).catch(() => null);
     if (!tab) return {ok: false, why: 'The tab was closed'};
     if (!readable(tab.url)) return {ok: false, why: 'The tab left the form for a page the agent cannot read'};
@@ -776,6 +831,8 @@ async function fill(t) {
       if ((peek.reason === 'unconfirmed' || peek.unread || tab.status !== 'complete') && waits < 8 && peek.reason !== 'rule') { waits++; await sleep(600); continue; }
       if (peek.reason === 'completed' || (n > 0 && peek.reason === 'unconfirmed')) { E.log(t, {t: 'note', text: peek.why + '. ' + n + (n === 1 ? ' action' : ' actions') + ' on the form.'}); return {ok: true}; }
       if (peek.reason === 'rule') { t.why = peek.why; return {ok: false, stop: true}; }
+      if (peek.reason === 'sensitive' && lim(t).guard.numbers !== 'never' && !t.memory['numbers ' + tab.url]) {  // a page that wants a card or an ID number: the general form engine knows how to treat those
+        t.memory['numbers ' + tab.url] = 1; const r = await E.steps.fillform(t, {text: 'Fill in this page'}); if (r.stop || !r.ok) return r; n++; continue; }
       return {ok: false, why: peek.why};
     }
     const e = peek.entry, ok = await permit(t, e.submit ? 'submit' : 'interact', describe({...e, text: e.what === 'type' ? e.text : ''}) + (e.submit ? '. This hands in the answers' : ''),
@@ -792,11 +849,12 @@ async function fill(t) {
     if (r.entry.ruleId) t.hits[r.entry.ruleId] = (t.hits[r.entry.ruleId] || 0) + 1;
     act(t, r.entry);
     if (r.entry.error) return {ok: false, why: 'An action on the form failed: ' + r.entry.error};
+    if (t.memory[r.key] > 60) return {ok: false, why: 'The form takes the same answer again and again, and does not go on'};
     if (r.entry.kind === 'button' || r.entry.kind === 'link') await settle(t.tabId, 250);
     if (r.entry.what === 'open list') await sleep(350);
     if (pace.gap) await sleep(pace.gap);
   }
-  return {ok: false, why: 'Stopped at the 400 action limit. Completion is unconfirmed'};
+  return {ok: false, why: 'The form has no end. Completion is unconfirmed'};
 }
 
 // ---------------------------------------------------------------- the browser around the tasks
@@ -824,7 +882,7 @@ E.report = t => {
 body{font:14px/1.45 system-ui,sans-serif;max-width:1100px;margin:24px auto;color:#16203a}h1{font-size:20px}table{border-collapse:collapse;width:100%}
 th,td{border:1px solid #d5dbe6;padding:5px 8px;text-align:left;vertical-align:top}th,tr.run td{background:#eef2fb}tr.note td,tr.out td{color:#5b6477}tr.end td{background:#f6f3e6}
 code{font:11px ui-monospace,Consolas,monospace;color:#555}pre{white-space:pre-wrap;background:#f6f7fa;padding:8px;border-radius:6px}</style></head><body>
-<h1>Tsetlin Agent: task report</h1><p><b>${esc(t.name)}</b><br>Result: ${esc(t.status)}. ${esc(t.why)}<br>Started ${new Date(t.started).toISOString()} \u00b7 ${t.count} actions \u00b7 pace ${esc(t.mode)} \u00b7 permissions ${esc(t.perm)} \u00b7 model ${t.brain === 'nn' ? 'neural baseline' : 'Tsetlin Machine'}</p>
+<h1>Tsetlin Agent: task report</h1><p><b>${esc(t.name)}</b><br>Result: ${esc(t.status)}. ${esc(t.why)}<br>Started ${new Date(t.started).toISOString()} \u00b7 ${t.count} actions \u00b7 pace ${esc(t.mode)} \u00b7 limits ${esc((GBX_PRESETS[lim(t).perm] || {name: 'set by hand'}).name)} \u00b7 model ${t.brain === 'nn' ? 'neural baseline' : 'Tsetlin Machine'}</p>
 <pre>${esc(t.text)}</pre><table><tr><th>#</th><th>Time</th><th>Action</th><th>On</th><th>Rule that chose it</th></tr>${rows}</table>
 ${t.outputs.filter(o => !o.img).map(o => '<h3>' + esc(o.title) + '</h3><pre>' + esc(o.text) + '</pre>').join('')}</body></html>`;
 };

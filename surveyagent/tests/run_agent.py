@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 import surveys  # noqa: E402
+from rig import RESET
 
 EXT, PAGES = str(HERE / "extension"), HERE / "tests" / "pages"
 SECRET = "tsetlin-demo-1"   # the test site's only password; it must never show up in a log, a report or a kept instruction
@@ -64,7 +65,7 @@ async def main():
                 if await panel.evaluate("() => globalThis.gbxReady === true"):
                     break
                 await asyncio.sleep(0.05)
-            await sw.evaluate("f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; Object.assign(E.set, {mode: 'fast', perm: 'careful', grid: {...PRESETS.careful}, brain: 'tm', real: true, cookies: 'ask', timeout: 6, notify: false}); E.changed(); }", list(facts))
+            await sw.evaluate(RESET, list(facts))
             tab_of[panel] = tab_id
             await sw.evaluate("id => chrome.tabs.update(id, {active: true})", tab_id)  # in front, as for a person using the side panel
             return page, panel

@@ -3,12 +3,12 @@
 // visit, the notes made, the page of the list. Closing the panel or the browser puts the work down; "Continue" takes it up.
 const LOCAL = h => /^(localhost|127\.|\[::1\])|\.(test|localhost)$/.test(h) || h === '';
 let lastLoad = 0;
-async function politely(url) {  // thousands of pages are not asked for as fast as possible on somebody else's site
-  if (LOCAL(hostOf(url))) return;
+async function politely(t, url) {  // thousands of pages are not asked for as fast as possible on somebody else's site, unless the person has switched that off
+  if (LOCAL(hostOf(url)) || !lim(t).guard.gentle) return;
   const wait = lastLoad + 1500 - Date.now(); if (wait > 0) await sleep(wait); lastLoad = Date.now();
 }
 async function goTo(t, url) {
-  await politely(url);
+  await within(t); keepOut(t, url); await politely(t, url);
   const was = (await chrome.tabs.get(t.tabId)).url;
   if (url === was) { await chrome.tabs.reload(t.tabId); await sleep(80); } else await visit(t, url);
   for (let i = 0; i < 200; i++) { const tab = await chrome.tabs.get(t.tabId); if ((tab.url !== was || url === was) && tab.status === 'complete') break; await sleep(i < 40 ? 15 : 60); }

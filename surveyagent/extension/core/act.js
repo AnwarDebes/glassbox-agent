@@ -4,16 +4,35 @@
 //   opts.human   go at a pace a person can follow: outline the control, type letter by letter
 //   opts.secret  the value is a secret from memory: it is typed but never written into the returned record
 //   opts.avoid   names the person said never to use
-// Returns {ok, entry, at} or {ok: false, why, seen}. A page that asks for human verification is never acted on.
+// Returns {ok, entry, at, on} or {ok: false, why, seen}. on: what would be handed in by it, for the engine to judge (riskOf).
+//   gbxHuman()   '', 'page' when the whole page is a check for humans, 'box' when a box to tick stands on it unticked. Neither is ever
+//                touched: that is the website's own lock, and a person opens it
 (() => {
   const VERIFY = /\b(?:verify|confirm|prove) (?:that )?you(?: are|'re|\u2019re) (?:a )?human\b|\b(?:human verification|i(?: am|'m|\u2019m) not a robot|bekreft at du er et menneske|(?:made|done|sent) by a human|unusual traffic from your|performing security verification|(?:verif\w+|confirm|check\w*) (?:that )?you(?: are|'re|\u2019re) not a (?:ro)?bot|checking your browser)\b/i;
-  const SUBMIT = /\b(submit|send|finish|complete|done|place order|pay|buy|purchase|confirm|book|order|sign up|register|create account|delete|remove|send inn|fullf\u00f8r|bestill|betal|kj\u00f8p|bekreft|slett)\b/i;
+  const CHECKS = /\/recaptcha\/|\.?recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|arkoselabs\.com|captcha-delivery\.com/;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fire = (el, type, init) => el.dispatchEvent(new Event(type, {bubbles: true, ...init}));
   const mouse = (el, type) => el.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true, view: window}));
   const low = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
   const pageText = () => (document.body ? document.body.innerText : '') || '';
   const has = text => low(pageText()).includes(low(text));
+  globalThis.gbxHuman = () => { if (!document.body || (CHECKS.test(location.href) && top !== self)) return '';
+    const big = (e, w, h) => { const r = e.getBoundingClientRect(); return r.width > w && r.height > h && r.bottom > 0 && r.right > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0'; };
+    const text = pageText().replace(/\s+/g, ' '), locks = [...document.querySelectorAll('iframe')].filter(f => CHECKS.test(f.src));
+    if (VERIFY.test(text) && (text.length < 2500 || [...document.querySelectorAll('dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true]')].some(d => big(d, 80, 40) && VERIFY.test(d.innerText)))) return 'page';
+    if (locks.some(f => /bframe|challenge/i.test(f.src) && big(f, 200, 240))) return 'page';
+    return locks.some(f => big(f, 120, 40)) && ![...document.querySelectorAll('[name=g-recaptcha-response],[name=h-captcha-response],[name=cf-turnstile-response]')].some(x => x.value) ? 'box' : ''; };
+  // What stands on a button, and what is in the form round it.
+  const wordsOn = b => b ? String(b.innerText || b.value || b.getAttribute('aria-label') || b.title || '').replace(/\s+/g, ' ').trim().slice(0, 90) : '';
+  const formOf = el => { const f = el.form || (el.closest && el.closest('form,[role=search],[role=form],dialog,[role=dialog]')); if (!f) return null;
+    const i = [...f.querySelectorAll('input,textarea,select')].filter(x => !['hidden', 'submit', 'button', 'image', 'reset'].includes(x.type) && x.getClientRects().length), hint = x => [x.name, x.id, x.autocomplete, x.placeholder, x.getAttribute('aria-label')].join(' '), pw = i.filter(x => x.type === 'password');
+    return {password: pw.length + (pw.some(x => /new-password/.test(x.autocomplete)) ? 1 : 0), card: i.some(x => /cc-(?:number|csc|exp)|card.{0,4}(?:number|no\b)|\bcvv|\bcvc/i.test(hint(x))), search: f.getAttribute('role') === 'search' || i.some(x => x.type === 'search') || (i.length <= 2 && i.some(x => /search|query|(?:^| )q(?: |$)|s\u00f8k|suche|buscar|recherche|cerca|zoek|szukaj|hledat|ara\b/i.test(hint(x)))), login: pw.length === 1 && i.filter(x => x.type !== 'checkbox').length <= 3, n: i.length}; };
+  const sender = el => { const f = el && el.form; return f ? [...f.elements, ...f.querySelectorAll('input[type=image]')].find(b => (b.type === 'submit' || b.type === 'image') && !b.disabled) : null; };
+  // The lines that put a sum beside a few words ("Total $12").
+  globalThis.gbxTotals = () => { const out = [], lang = document.documentElement.lang || '', w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), was = new Set(); let n = 0;
+    for (let x; (x = w.nextNode()) && n < 8000 && out.length < 200;) { n++; const s = x.textContent; if (s.length > 60 || !/\p{Nd}/u.test(s)) continue;
+      for (let p = x.parentElement, i = 0; p && i < 5 && p !== document.body; i++, p = p.parentElement) { const t = (p.innerText || '').replace(/\s+/g, ' ').trim(); if (t.length > 110 || was.has(p)) break; const head = t.replace(/[^\p{L} ]+/gu, ' ').replace(/ +/g, ' ').trim(); if (head.length > 3) { was.add(p); out.push({text: t, head, lang}); break; } } }
+    return out; };
   const setValue = (el, v) => {
     if (el.isContentEditable) { el.focus(); document.execCommand('selectAll', false, null); if (!document.execCommand('insertText', false, v)) el.textContent = v; fire(el, 'input'); return; }
     const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
@@ -96,7 +115,8 @@
               const next = f[(f.indexOf(el) + 1) % f.length]; if (next) next.focus(); }
             else if (k === 'Backspace' && 'value' in el) setValue(el, String(el.value).slice(0, -1));
             else if (k === 'Escape' && el.blur) el.blur(); } } }
-      return {ok: true, entry: {what: 'press', kind: 'key', label: k === ' ' ? 'Space' : k}};
+      const box = el !== document.body ? el : null, on = !box ? null : k === 'Enter' && box.form && !['TEXTAREA', 'BUTTON'].includes(box.tagName) ? {label: wordsOn(sender(box)), sub: true, form: formOf(box)} : (k === 'Enter' || k === ' ') && box.matches('button,[role=button],input[type=submit],a') ? {label: wordsOn(box), sub: box.type === 'submit' && !!box.form, form: formOf(box)} : null;
+      return {ok: true, entry: {what: 'press', kind: 'key', label: k === ' ' ? 'Space' : k}, on, lang: document.documentElement.lang || ''};
     }
     if (step.type === 'scroll' && step.a !== 'scrollto') {
       const s = scrollable(), n = step.times || 1;
@@ -134,8 +154,9 @@
 
   globalThis.gbxAct = async (step, o = {}) => {
     if (!document.body) return {ok: false, why: 'The page has no content yet', retry: true};
-    if (step.type === 'walls') { const w = gbxSkill(step, o); return {...w, human: VERIFY.test(pageText().slice(0, 4000).replace(/\s+/g, ' '))}; }
-    if (VERIFY.test(pageText().replace(/\s+/g, ' '))) return {ok: false, verify: true, why: 'This page asks for human verification'};
+    if (CHECKS.test(location.href) && top !== self) return {ok: false, retry: true};  // the check itself, in a frame of its own
+    const human = gbxHuman(); if (step.type === 'walls') { const w = gbxSkill(step, o); return {...w, human: human === 'page'}; }
+    if (human === 'page') return {ok: false, verify: true, why: 'This page asks for human verification'};
     const k = globalThis.gbxSkill && gbxSkill(step, o);
     if (k) return k;
     const d = direct(step, o);
@@ -186,7 +207,7 @@
     }
     if ((best < 0 || bs <= 0) && a === 'click' && g.target && g.target.text) {  // a link of that name inside a closed menu
       const w = gbxWords(g.target.text), hid = [...document.querySelectorAll('a[href]')].find(x => /^https?:|^file:/.test(x.href) && x.href.split('#')[0] !== location.href.split('#')[0] && gbxLevel(w, x.textContent) === 5 && !avoid.some(v => gbxLevel(v, x.textContent) >= 4));
-      if (hid) return {ok: true, entry: {what: 'click', kind: 'link', label: hid.textContent.replace(/\s+/g, ' ').trim().slice(0, 90), text: '', rule: '', score: 1, submit: SUBMIT.test(hid.textContent), href: hid.href, note: 'It is inside a closed menu, so its page was opened directly.'}, goHere: hid.href};
+      if (hid) return {ok: true, entry: {what: 'click', kind: 'link', label: hid.textContent.replace(/\s+/g, ' ').trim().slice(0, 90), text: '', rule: '', score: 1, href: hid.href, note: 'It is inside a closed menu, so its page was opened directly.'}, on: {label: wordsOn(hid) || hid.textContent.trim(), link: true}, lang: document.documentElement.lang || '', goHere: hid.href};
     }
     if (best < 0 || bs <= 0) {
       const want = gbxWords((g.target && g.target.text) || g.value || '');
@@ -198,15 +219,16 @@
     const shownValue = o.secret ? '\u2022\u2022\u2022\u2022\u2022\u2022' : g.value;
     const entry = {what: a === 'type' && isSel ? 'select' : a, kind: c.kind, label: (c.label || c.alts[0] || c.kind).slice(0, 90), text: a === 'type' || a === 'select' ? String(shownValue == null ? '' : shownValue).slice(0, 140) : '',
       rule: gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
-      submit: step.type === 'submit' || ((a === 'click') && (c.submit || ((c.kind === 'button' || c.kind === 'link') && SUBMIT.test(c.label)))),
       secretField: c.kind === 'password', href: c.href || ''};
     if (guard || respelt) entry.guard = (respelt + guard).trim();
     // sending a search is not handing in a form
     entry.search = ['text', 'combo', 'textarea'].includes(c.kind) && (c.itype === 'search' || /search|s\u00f8k|query/i.test([c.label, ...(c.alts || [])].join(' ')));
-    if (a === 'type' && step.enter && !entry.search) entry.submit = true;
+    const goes = c.kind === 'link' && /^(?:https?|file):/.test(c.href) && c.href.split('#')[0] !== location.href.split('#')[0], hands = a === 'type' && step.enter && !entry.search;
+    const on = a === 'click' ? {label: c.label || c.alts[0] || '', sub: c.submit || step.type === 'submit', link: goes, form: formOf(el)} : hands ? {label: wordsOn(sender(el)), sub: true, form: formOf(el)} : null;
+    const tongue = {lang: document.documentElement.lang || '', names: on ? cands.filter(x => x.label && x.label.length < 40).slice(0, 80).map(x => x.label) : []};
     if (!o.quiet) try { target.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
     const at = center(target);
-    if (o.dry) return {ok: true, entry, at, wall: gbxWall(target)};
+    if (o.dry) return {ok: true, entry, at, on, ...tongue, box: !!on && human === 'box', wall: gbxWall(target)};
     try {
       if (o.human) { outline(target, 700); await sleep(120); }
       // Real input: say where to press, and the engine presses there with the browser's own mouse and keyboard.

@@ -170,8 +170,10 @@
         r = /^(?:select|choose|pick|velg)\s+(?:the option\s+|option\s+)?(.+)$/i.exec(m.s);
         return r ? {a: 'select', value: txt(r[1]), target: null} : null;
       case 'press': { const l = m.s.toLowerCase().replace(/\b(?:the|key|button)\b/g, ' ').replace(/\s+/g, ' ');
-        const k = Object.keys(KEYS).sort((a, b) => b.length - a.length).find(k => wordIn(l, k));
-        return k ? {key: KEYS[k]} : null; }
+        const k = Object.keys(KEYS).sort((a, b) => b.length - a.length).find(k => wordIn(l, k)); if (!k) return null;
+        // "press Delete" is a key, "click Delete post" is a button
+        const left = l.replace(k, ' ').replace(/\b(?:please|now|then|press|hit|push|tap|strike|use|trykk|p\u00e5|on|once|twice|again|times?|\d+|tast(?:en)?|keyboard|arrow|down|up|my|and|og|to|submit|send|search|confirm|in|it|that|field|box)\b/g, ' ').trim();
+        return /\b(?:key|tast(?:en)?)\b/i.test(m.s) || (!left && !/^(?:please |now |then )*(?:click|klikk)\b/i.test(m.s)) ? {key: KEYS[k]} : null; }
       case 'scroll': {
         r = /^scroll(?: the page)?(?: down| up)? (?:to|until you (?:see|reach|find)|til)\s+(?!the (?:top|bottom|end|start)\b)(.+?)(?: is visible| appears| into view)?$/i.exec(m.s) || /^(?:scroll|bring)\s+(.+?)\s+into view$/i.exec(m.s);
         if (r && !/^(?:top|bottom|end|start|bunnen|toppen)$/i.test(txt(r[1]))) return {a: 'scrollto', target: tgt(r[1])};
@@ -301,6 +303,8 @@
     const steps = parse(text), out = [];
     for (const s of steps) { const last = out[out.length - 1];
       if (last && last.type === 'long' && last.goal === 'each' && !last.read && s.type === 'read') { last.read = low(s.what === 'target' ? s.phrase : s.what).replace(/^(?:its|their|the)\s+/, ''); last.text += ', noting the ' + last.read; continue; }
+      if (last && last.type === 'fillform' && /^[^:=\n]{2,40}\s*[:=]\s*(?!\/\/)\S/.test(s.src || '')) { last.src += '\n' + s.src; continue; }  // "Date: 5 May" on a line of its own goes into the form
+      if (last && last.type === 'fillform' && s.type === 'submit') continue;  // "... and send it": handing it in belongs to it
       if (last && last.type === 'long' && last.goal === 'each' && s.type === 'click' && /^(?:it|them|each)$/i.test((s.target || {}).text || '')) continue;
       out.push(s); }
     return out.map((s, i) => ({...s, id: 's' + (i + 1)})); };

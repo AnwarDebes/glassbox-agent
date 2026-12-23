@@ -178,21 +178,24 @@ let ruleTimer = null;
 $('rules').oninput = () => { clearTimeout(ruleTimer); ruleTimer = setTimeout(() => { E.rules = $('rules').value; E.call('rules', E.rules); drawMemory(); }, 300); };
 
 // ---- settings
-const PRESET_TEXT = {careful: ['Only for important things', 'Before I send, buy, delete, log in, download or close tabs.'], ask: ['Before everything', 'I do nothing on a page until you say yes.'],
-  bypass: ['Never', 'I do it all without asking. A password is still only used on its own site.']};
-const PRESETS = {ask: () => 'ask', careful: c => ['navigate', 'interact', 'tabs'].includes(c) ? 'allow' : 'ask', bypass: () => 'allow'};
-const preset = p => Object.fromEntries(Object.keys(E.CATS).map(c => [c, PRESETS[p](c)]));
 const setting = patch => { Object.assign(E.set, patch); drawSettings(); drawComposer(); return E.call('set', patch); };
+const guard = (k, v) => setting({guard: {...E.set.guard, [k]: v}});
 function drawSettings() {
-  $('presets').innerHTML = Object.entries(PRESET_TEXT).map(([p, [name, text]]) => `<button role="radio" data-p="${p}" aria-checked="${E.set.perm === p}"><b>${name}</b><small>${text}</small></button>`).join('');
-  $('grid').innerHTML = Object.entries(E.CATS).map(([c, name]) => `<label>${esc(name)}<select data-c="${c}">${['allow', 'ask', 'deny'].map(v => `<option value="${v}" ${E.set.grid[c] === v ? 'selected' : ''}>${({allow: 'Allow', ask: 'Ask me', deny: 'Never'})[v]}</option>`).join('')}</select></label>`).join('');
-  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group; $('real').checked = E.set.real; $('cookies').value = E.set.cookies;
+  const {perm, grid, guard} = E.set, opt = (v, name, now) => `<option value="${esc(v)}" ${now === v ? 'selected' : ''}>${esc(name)}</option>`;
+  $('presets').innerHTML = Object.entries(GBX_PRESETS).map(([p, x]) => `<button role="radio" data-p="${p}" aria-checked="${perm === p}"><b>${x.name}</b><small>${x.text}</small></button>`).join('');
+  $('grid').innerHTML = Object.entries(GBX_ACTS).map(([a, [name, more]]) => `<label><span>${esc(name)}${more ? ` <small>${esc(more)}</small>` : ''}</span><select data-c="${a}">${opt('allow', 'Yes', grid[a])}${opt('ask', 'Ask me', grid[a])}${opt('deny', 'Never', grid[a])}</select></label>`).join('');
+  if (!$('guards').contains(document.activeElement)) $('guards').innerHTML = Object.entries(GBX_GUARDS).map(([k, g]) => g.pick ? `<label class="field">${esc(g.name)}<select data-g="${k}">${Object.entries(g.pick).map(([v, name]) => opt(v, name, guard[k])).join('')}</select></label>`
+    : g.number ? `<label class="field">${esc(g.name)}<span class="two"><input data-g="${k}" type="number" min="0" inputmode="numeric" placeholder="${esc(g.none)}" value="${guard[k] || ''}">${g.cur ? `<input data-g="cur" maxlength="3" size="4" placeholder="NOK" aria-label="Currency" value="${esc(guard.cur)}">` : ''}</span></label>`
+    : g.list ? `<label class="field">${esc(g.name)}<textarea data-g="${k}" rows="2" placeholder="one on each line, for example shop.com">${esc((guard[k] || []).join('\n'))}</textarea></label>`
+    : `<label class="check"><input data-g="${k}" type="checkbox" ${guard[k] ? 'checked' : ''}> <span>${esc(g.name)} <small>${esc(g.check)}</small></span></label>`).join('');
+  $('brain').value = E.set.brain; $('timeout').value = String(E.set.timeout); $('showRules').checked = E.set.showRules; $('group').checked = E.set.group; $('real').checked = E.set.real;
   document.body.classList.toggle('norules', !E.set.showRules);
 }
-$('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) setting({perm: b.dataset.p, grid: preset(b.dataset.p)}); });
-$('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (!c) return; const grid = {...E.set.grid, [c]: e.target.value};
-  setting({grid, perm: Object.keys(PRESETS).find(p => Object.keys(E.CATS).every(k => PRESETS[p](k) === grid[k])) || 'custom'}); });
-for (const id of ['brain', 'timeout', 'showRules', 'group', 'real', 'cookies']) $(id).onchange = () => { const el = $(id);
+$('presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) E.call('limits', b.dataset.p); });
+$('grid').addEventListener('change', e => { const c = e.target.dataset.c; if (c) setting({grid: {...E.set.grid, [c]: e.target.value}}); });
+$('guards').addEventListener('change', e => { const k = e.target.dataset.g, g = GBX_GUARDS[k], v = e.target.value; if (!k) return;
+  guard(k, k === 'cur' ? v.trim().toUpperCase() : g.number ? Math.max(0, +v || 0) : g.list ? v.split(/[\s,;]+/).filter(Boolean) : g.pick ? v : e.target.checked); });
+for (const id of ['brain', 'timeout', 'showRules', 'group', 'real']) $(id).onchange = () => { const el = $(id);
   setting({[id]: el.type === 'checkbox' ? el.checked : id === 'timeout' ? +el.value : el.value}); globalThis.GBX_BRAIN = E.set.brain; drawPlan(); };
 $('clearhist').onclick = () => { E.call('clearHistory'); };
 

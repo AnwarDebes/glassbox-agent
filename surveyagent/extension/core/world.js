@@ -4,6 +4,9 @@
 //   gbxPageLangs()                         ['de', 'en']  the languages of the page this runs in
 //   gbxRisk(label, {langs, submit, form})  'buy', 'remove', 'account', 'submit' or '': what pressing it does to the world
 //   gbxAmount('ab 1.299,00 \u20ac')            {n: 1299, cur: 'EUR'}
+//   gbxEnglish('Vorname *', ['de'])        'first name *'      gbxCountry('Norwegen', ['de']) 'NO'
+//   gbxDays('from 5 May to 12 May')        [{iso: '2027-05-05', from, to}, ...]
+//   gbxPrivate('CVV')                      which private thing a name in Memory stands for, or ''
 // Pure functions over text, but for gbxPageLangs: the same file runs in pages, in the background and in Node.
 (() => {
   const ZERO = [0x30, 0x660, 0x6f0, 0x7c0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xed0, 0xf20, 0x1040, 0x17e0, 0x1810, 0xff10];
@@ -30,6 +33,17 @@
   globalThis.gbxSays = (text, what, langs) => { const m = meaning(text, langs); return Math.max(0, ...what.split(' ').map(c => m[c] || 0)); };
   // The usual word for something in a language, to look for or to show.
   globalThis.gbxWord = (concept, lang) => ((GBX_WORDS[concept] || {})[gbxLangCode(lang)] || (GBX_WORDS[concept] || {}).en || '').split('|')[0];
+  // The same text in English, as far as the dictionary reaches: what was learned from English pages then holds for the others.
+  // Norwegian stays as it is, because the machines learned it as well.
+  const inEn = new Map();
+  globalThis.gbxEnglish = (text, langs) => { const l = (langs || []).filter(x => x !== 'en' && x !== 'no' && GBX_WORDS.send[x]); if (!l.length || !text) return text || '';
+    const key = l.join() + '|' + text, was = inEn.get(key); if (was !== undefined) return was; let s = String(text); const en = c => (GBX_WORDS[c].en || '').split('|')[0], known = book('en').m;
+    for (const g of l) { const {m, loose} = book(g);
+      if (loose.length && TIGHT.test(s)) { for (const w of [...loose].sort((a, b) => b.length - a.length)) { const i = s.toLowerCase().indexOf(w); if (i >= 0) s = s.slice(0, i) + ' ' + en(m.get(w)[0]) + ' ' + s.slice(i + w.length); } s = s.replace(/ {2,}/g, ' ').trim(); continue; }
+      const parts = s.split(/([^\p{L}\p{N}\p{M}'\u2019-]+)/u); let out = '';
+      for (let i = 0; i < parts.length; i++) { if (i % 2) { out += parts[i]; continue; } let hit = 0; for (let n = 5; n >= 1 && !hit; n--) { if (!parts[i + 2 * n - 2]) continue; const w = plain(parts.slice(i, i + 2 * n - 1).join('')), c = w.length > 1 && !known.has(w) && m.get(w); if (c) { out += en(c[0]); hit = n; } } if (hit) i += 2 * hit - 2; else out += parts[i]; }
+      s = out; }
+    if (inEn.size > 6000) inEn.clear(); inEn.set(key, s); return s; };
   // Which languages do these labels speak? The one whose words fit most of them, when it is clear.
   globalThis.gbxGuessLang = labels => { const n = {}, en = book('en').m, set = new Set(labels.map(plain).filter(x => x && x.length < 40).slice(0, 250));
     const all = Object.keys(GBX_WORDS.send); for (const l of all) { if (l === 'en') continue; const m = book(l).m; for (const x of set) if (!en.has(x) && m.has(x)) n[l] = (n[l] || 0) + 1; }
@@ -43,16 +57,50 @@
   const HARMLESS = 'search next continue back close cancel filter sort more show_more show_less menu login ok cart play refresh skip expand collapse select open edit add details help clear', CANCELS = /\bcancel (?:my |the |this |your )?(?:order|booking|reservation|subscription|plan|membership|account|appointment|flight|trip|ticket)|\b(?:close|deactivate|terminate) (?:my |the |this |your )?account|\berase\b/i;
   globalThis.gbxRisk = (label, o = {}) => { const m = meaning(label, o.langs), f = o.form || {}, is = (what, n = 2) => what.split(' ').some(c => m[c] >= n);
     if (f.search && o.submit && !is('buy remove send post', 3)) return '';
-    if (is('buy') && !is('add_cart') && !is('orders help details about', 3) && !(o.link && !o.submit && String(label).length > 28)) return 'buy';
+    if (is('buy') && !is('add_cart') && !is('orders help details about', 3) && !(o.link && !o.submit)) return 'buy';
     if (o.submit && f.card && !is('back cancel close search', 3)) return 'buy';
     if (CANCELS.test(label) || is('unsubscribe')) return 'remove';
     if (is('remove') && !is('filter cart search sort')) return 'remove';
-    if (o.link && !o.submit) return is('send post', 3) && !/^(?:post|posts|enter)$/i.test(plain(label)) ? 'submit' : '';
+    if (o.link && !o.submit) return '';  // it only opens another page
     if (is('signup') || (o.submit && f.password > 1)) return o.submit || f.password ? 'account' : '';
     if (f.login && o.submit) return '';
     if (is('send post reply', 2) || is('confirm', 2) || /^(?:finish|complete|tweet|i agree|agree|fullf\u00f8r)\b/i.test(plain(label))) return 'submit';
     if (HARMLESS.split(' ').some(c => m[c] >= 2)) return '';
     return o.submit ? 'submit' : ''; };
+
+  // Things that are nobody's business: they are kept as secrets, never written into a log, and typed only as the limits allow.
+  const PRIVATE = [['password', 'password', /pass ?(?:word|code|phrase)|\bpwd\b|\bpin\b|secret|token|api.?key/], ['card_code', 'card_code', /\bcv[vc2]\b|\bcsc\b|security code|card code|kontrollkode/], ['card_date', 'card_date', /\bexp(?:iry|ires|iration)?\b.*|card date|utl\u00f8p/], ['card_name', 'card_name', /name on (?:the )?card|card ?holder/], ['card_number', 'card_number', /(?:credit|debit|bank|visa|master)? ?card(?: ?(?:number|no|nr))?$|kortnummer/],
+    ['passport', 'passport', /passport|\bpass ?(?:nr|no|number)\b/], ['bank_account', 'bank_account', /\biban\b|bank ?account|account ?(?:number|no)\b|sort code|routing|\bbic\b|\bswift\b|kontonummer/], ['national_id', 'national_id', /\bssn\b|social security|national (?:id|insurance)|personal (?:number|id)|(?:id|identity) (?:number|no|card)|tax (?:id|number)|\bcpf\b|\bdni\b|\bnie\b|\bpesel\b|\bbsn\b|aadhaar|f\u00f8dselsnummer|personnummer|licen[cs]e number/]];
+  globalThis.gbxPrivate = (key, langs) => { const k = plain(String(key || '').replace(/_/g, ' ')), m = meaning(k, langs); const hit = PRIVATE.find(([, , rx]) => rx.test(k)) || PRIVATE.find(([, c]) => m[c] === 3); return hit ? hit[0] : ''; };
+
+  // ---------------------------------------------------------------- countries, months and days, in any language the browser knows
+  const DIAL = Object.fromEntries('AF93 AL355 DZ213 AD376 AO244 AG1 AR54 AM374 AW297 AU61 AT43 AZ994 BS1 BH973 BD880 BB1 BY375 BE32 BZ501 BJ229 BM1 BT975 BO591 BA387 BW267 BR55 BN673 BG359 BF226 BI257 KH855 CM237 CA1 CV238 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CR506 CI225 HR385 CU53 CY357 CZ420 DK45 DJ253 DM1 DO1 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FO298 FJ679 FI358 FR33 GA241 GM220 GE995 DE49 GH233 GI350 GR30 GL299 GD1 GT502 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IL972 IT39 JM1 JP81 JO962 KZ7 KE254 KI686 KP850 KR82 KW965 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MR222 MU230 MX52 FM691 MD373 MC377 MN976 ME382 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NZ64 NI505 NE227 NG234 MK389 NO47 OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1 QA974 RO40 RU7 RW250 KN1 LC1 VC1 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SK421 SI386 SB677 SO252 ZA27 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TO676 TT1 TN216 TR90 TM993 TV688 UG256 UA380 AE971 GB44 US1 UY598 UZ998 VU678 VE58 VN84 YE967 ZM260 ZW263 XK383'.split(' ').map(x => [x.slice(0, 2), x.slice(2)]));
+  const ALSO = {usa: 'US', us: 'US', 'united states of america': 'US', america: 'US', uk: 'GB', england: 'GB', scotland: 'GB', wales: 'GB', 'great britain': 'GB', storbritannia: 'GB', holland: 'NL', korea: 'KR', 'south korea': 'KR', 'czech republic': 'CZ', turkey: 'TR', 'ivory coast': 'CI', uae: 'AE', emirates: 'AE', burma: 'MM', macedonia: 'MK', palestine: 'PS', congo: 'CG', noreg: 'NO', norge: 'NO', 'hong kong': 'HK', macau: 'MO'};
+  const namesIn = {}, tag = l => l === 'no' ? 'nb' : l, landsIn = l => { if (namesIn[l]) return namesIn[l]; const m = new Map(); try { const d = new Intl.DisplayNames([tag(l)], {type: 'region'}); for (const c in DIAL) { const n = d.of(c); if (n && n !== c) m.set(plain(n), c); } } catch (e) {} return (namesIn[l] = m); };
+  // 'Norwegen' -> 'NO'. langs: the languages to try beside English and Norwegian
+  globalThis.gbxCountry = (text, langs = []) => { const s = String(text || '').trim(), p = plain(s); if (!p) return ''; if (/^[A-Z]{2}$/.test(s) && DIAL[s]) return s; if (ALSO[p]) return ALSO[p]; for (const l of new Set(['en', 'no', ...langs])) { const c = landsIn(l).get(p); if (c) return c; } return ''; };
+  globalThis.gbxCountryNames = (code, langs = []) => { const out = []; for (const l of new Set([...langs, 'en', 'no'])) for (const [n, c] of landsIn(l)) if (c === code) { try { out.push(new Intl.DisplayNames([tag(l)], {type: 'region'}).of(code)); } catch (e) {} } for (const a in ALSO) if (ALSO[a] === code) out.push(a.length < 4 ? a.toUpperCase() : a.replace(/(?<!\p{L})\p{L}/gu, x => x.toUpperCase())); return [...new Set([...out, code])]; };
+  globalThis.gbxDial = code => DIAL[code] || '';
+  globalThis.gbxDialled = phone => { const n = String(phone).replace(/^(?:\+|00)|\D/g, ''), first = {1: 'US', 7: 'RU', 39: 'IT', 44: 'GB', 47: 'NO', 61: 'AU', 212: 'MA', 262: 'RE'}; for (let k = 4; k > 0; k--) { const d = n.slice(0, k); if (first[d]) return first[d]; const c = Object.keys(DIAL).find(c => DIAL[c] === d); if (c) return c; } return ''; };
+  const monthsIn = {}, months = l => { if (monthsIn[l]) return monthsIn[l]; const m = new Map(); try { for (const month of ['long', 'short']) for (const day of [undefined, 'numeric']) { const f = new Intl.DateTimeFormat(tag(l), {month, day, timeZone: 'UTC', calendar: 'gregory'}); for (let i = 0; i < 12; i++) { const w = plain((f.formatToParts(new Date(Date.UTC(2024, i, 15))).find(x => x.type === 'month') || {}).value); if (w && !/^\d+$/.test(w) && !m.has(w)) m.set(w, i + 1); } } } catch (e) {} return (monthsIn[l] = m); };
+  const daysIn = {}, days = l => { if (daysIn[l]) return daysIn[l]; const m = new Map(); try { for (const weekday of ['long', 'short']) { const f = new Intl.DateTimeFormat(tag(l), {weekday, timeZone: 'UTC'}); for (let i = 0; i < 7; i++) { const w = plain(f.format(new Date(Date.UTC(2024, 0, 7 + i)))); if (w.length > 1 && !m.has(w)) m.set(w, i); } } } catch (e) {} return (daysIn[l] = m); };
+  globalThis.gbxMonth = (text, langs = ['en']) => { const p = plain(text); for (const l of new Set([...langs, 'en'])) { const m = months(l), hit = m.get(p) || (p.length > 2 && [...m].find(([w]) => w.length > 2 && (w.startsWith(p) || p.startsWith(w) && w.length > 3)) || [])[1]; if (hit) return hit; } return 0; };
+  // The day a text speaks of, as 2027-05-05, or ''. now decides which year is meant, and what "tomorrow" is.
+  // {iso, from, to}: from and to say where in the text it stands.
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), real = (y, m, d) => { const x = new Date(y, m - 1, d); return x.getMonth() === m - 1 && x.getDate() === d ? x : null; };
+  globalThis.gbxDays = (text, langs = ['en'], now = new Date()) => { const s = digits(String(text || '')), low_ = s.toLowerCase(), out = [], L = [...new Set([...langs, 'en'])], put = (d, from, len) => { if (d && !out.some(o => from < o.to && from + len > o.from)) out.push({iso: iso(d), from, to: from + len}); }, plus = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+    const near_ = (m, d) => { const x = real(now.getFullYear(), m, d); return x && x < plus(0) ? real(now.getFullYear() + 1, m, d) : x; }, year = y => y ? (y.length === 2 ? 2000 + +y : +y) : 0; let m; const each = (rx, f) => { rx.lastIndex = 0; while ((m = rx.exec(low_))) f(m); };
+    each(/(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)/g, m => put(real(+m[1], +m[2], +m[3]), m.index, m[0].length));
+    each(/(?<!\d)(\d{4})\s?[\u5e74\ub144]\s?(\d{1,2})\s?[\u6708\uc6d4]\s?(\d{1,2})\s?[\u65e5\uc77c]/g, m => put(real(+m[1], +m[2], +m[3]), m.index, m[0].length)); each(/(?<!\d)(\d{1,2})\s?[\u6708\uc6d4]\s?(\d{1,2})\s?[\u65e5\uc77c]/g, m => put(near_(+m[1], +m[2]), m.index, m[0].length));
+    const us = L[0] === 'en' && !/en-(?!us)/i.test(langs[0] || ''); each(/(?<![\d.,])(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})(?!\d)/g, m => { let [a, b] = [+m[1], +m[3]]; if ((us && m[2] === '/' && a <= 12) || b > 12) [a, b] = [b, a]; put(real(year(m[4]), b, a), m.index, m[0].length); });
+    const names = new Map(), wd = new Map(); for (const l of L) { for (const [w, i] of months(l)) if (!names.has(w)) names.set(w, i); for (const [w, i] of days(l)) if (!wd.has(w)) wd.set(w, i); } const alt = x => [...x.keys()].filter(w => w.length > 2).sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), M = alt(names), W = alt(wd), B = '(?<![\\p{L}\\p{N}])', A = '(?![\\p{L}])';
+    if (M) { each(new RegExp(B + '(\\d{1,2})(?:st|nd|rd|th|er|\u00ba|\\.)?(?:\\s+(?:of|de|del|di)\\s+|\\s*[-.]?\\s*)(' + M + ')\\.?' + A + '(?:(?:\\s+(?:de|del))?,?\\s*(\\d{4}))?', 'gu'), m => put(m[3] ? real(+m[3], names.get(m[2]), +m[1]) : near_(names.get(m[2]), +m[1]), m.index, m[0].length));
+      each(new RegExp(B + '(' + M + ')\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?!\\d)(?:,?\\s*(\\d{4}))?', 'gu'), m => put(m[3] ? real(+m[3], names.get(m[1]), +m[2]) : near_(names.get(m[1]), +m[2]), m.index, m[0].length)); }
+    for (const [c, n] of [['today', 0], ['tomorrow', 1], ['yesterday', -1]]) for (const l of L) for (const w of ((GBX_WORDS[c] || {})[l] || '').split('|')) if (w) { const i = low_.indexOf(w); if (i >= 0 && (TIGHT.test(w) || (!/\p{L}/u.test(low_[i - 1] || ' ') && !/\p{L}/u.test(low_[i + w.length] || ' ')))) put(plus(n), i, w.length); }
+    each(/\bin (\d+|a|an|one|two|three) (day|week|month)s?\b|\bom (\d+|en|ei|to|tre) (dag|uke|m\u00e5ned)(?:er)?\b/g, m => { const q = m[1] || m[3], u = m[2] || m[4], n = +q || ({a: 1, an: 1, one: 1, en: 1, ei: 1, two: 2, to: 2, three: 3, tre: 3})[q]; put(/^m/.test(u) ? new Date(now.getFullYear(), now.getMonth() + n, now.getDate()) : plus(n * (/^d/.test(u) ? 1 : 7)), m.index, m[0].length); });
+    if (W) each(new RegExp(B + '((?:this|next|on|coming|neste|til|p\u00e5|den) )?(' + W + ')' + A, 'gu'), m => { const n = (wd.get(m[2]) - now.getDay() + 7) % 7 || 7; put(plus(n + (/next/.test(m[1] || '') && n < 7 && wd.get(m[2]) > now.getDay() ? 7 : 0)), m.index + (m[1] || '').length, m[2].length); });
+    return out.sort((a, b) => a.from - b.from); };
+  globalThis.gbxDay = (text, langs, now) => (gbxDays(text, langs, now)[0] || {}).iso || '';
 
   // ---------------------------------------------------------------- money and numbers, as they are written round the world
   const SIGN = {'\u20ac': 'EUR', '\u00a3': 'GBP', '\u20b9': 'INR', '\u20bd': 'RUB', '\u20a9': 'KRW', '\u20ba': 'TRY', '\u20ab': 'VND', '\u20aa': 'ILS', '\u0e3f': 'THB', '\u20b4': 'UAH', '\u20b1': 'PHP', '\u20a6': 'NGN', '\u20bf': 'BTC', '\u20b8': 'KZT', '\u20be': 'GEL', '\u17db': 'KHR',

@@ -59,8 +59,7 @@ Stop if the page says payment"></textarea>
 <section id="view-settings" class="view" hidden>
   <h2>When should I ask you first?</h2>
   <div id="presets" class="presets" role="radiogroup" aria-label="When to ask"></div>
-  <label class="field">When a site asks about cookies
-    <select id="cookies"><option value="ask">Ask me</option><option value="reject">Reject them</option><option value="accept">Accept them</option></select></label>
+  <div id="guards"></div>
   <details class="adv"><summary>Choose for each kind of action</summary><div id="grid" class="grid"></div></details>
   <details class="adv"><summary>Advanced</summary>
     <label class="check"><input type="checkbox" id="real"> Use the real mouse and keyboard. Chrome shows a “debugging” bar meanwhile</label>
@@ -95,6 +94,7 @@ Stop if the page says payment"></textarea>
 <script src="core/goalmodel.js"></script>
 <script src="core/intent.js"></script>
 <script src="core/when.js"></script>
+<script src="limits.js"></script>
 <script src="remote.js"></script>
 <script src="sidepanel.js"></script>
 </body></html>
