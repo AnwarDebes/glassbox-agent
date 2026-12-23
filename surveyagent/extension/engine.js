@@ -781,6 +781,8 @@ async function login(t) {
     const [r] = await inject({target: {tabId: t.tabId}, func: () => { const l = [...document.querySelectorAll('input[type=password]')].filter(e => e.getBoundingClientRect().width > 3); return l.length > 0 && l.every(e => e.value || e.matches(':autofill')); }}).catch(() => []);
     if (r && r.result) { if (await permit(t, 'credentials', 'Log in on ' + host + ' with the login your browser has filled in') !== true) return {ok: false, stop: true}; return pageStep(t, {type: 'submit', text: 'Send the login form'}); }
     return {ok: false, why: 'Memory holds no password for ' + (host || 'this page') + '. Add one under Memory, with this site'}; }
+  // a login that the site has turned down is not tried again: that is how accounts get locked
+  const tried = pass.id + '|' + pass.value.length + '|' + host, refused = {ok: false, refused: true, why: host + ' did not take the saved login. Look it over under Memory'}; if ((t.refused = t.refused || {})[tried]) return refused;
   const ok = await permit(t, 'credentials', 'Log in on ' + host + (user ? ' as ' + user.value : ''));
   if (ok !== true) return {ok: false, stop: true};
   const had = new Set(t.allowed); t.allowed.add('credentials'); t.allowed.add('submit');
@@ -794,7 +796,11 @@ async function login(t) {
     if (!p.ok) { await pageStep(t, {type: 'submit', text: 'Go on to the password'}); await settle(t.tabId, 300); t.timeout = quick;
       p = await pageStep(t, {type: 'type', a: 'type', value: pass.value, vk: 'password', target: null, text: 'Type the password'}, {secret: true}); }
     if (!p.ok) return {ok: false, why: 'No password field was found on ' + host};
-    return await pageStep(t, {type: 'submit', text: 'Send the login form'});
+    const r = await pageStep(t, {type: 'submit', text: 'Send the login form'}); if (!r.ok || r.stop) return r;
+    // still the same form with its password field, a few seconds later: turned down
+    const still_ = () => inject({target: {tabId: t.tabId, allFrames: true}, func: () => [...document.querySelectorAll('input[type=password]')].filter(e => e.getBoundingClientRect().width > 3 && !/new-password/.test(e.autocomplete)).length}).then(l => l.reduce((n, x) => n + (x.result || 0), 0), () => 0);
+    for (let i = 0; i < 12; i++) { await sleep(i < 4 ? 250 : 500); const now = await chrome.tabs.get(t.tabId); if (now.status !== 'loading' && !await still_()) return r; if (hostOf(now.url) !== host) return r; }
+    t.refused[tried] = true; return refused;
   } finally { t.timeout = quick; for (const c of ['credentials', 'submit']) if (!had.has(c)) t.allowed.delete(c); }
 }
 
