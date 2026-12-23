@@ -794,7 +794,7 @@ async function login(t) {
     if (!p.ok) { await pageStep(t, {type: 'submit', text: 'Go on to the password'}); await settle(t.tabId, 300); t.timeout = quick;
       p = await pageStep(t, {type: 'type', a: 'type', value: pass.value, vk: 'password', target: null, text: 'Type the password'}, {secret: true}); }
     if (!p.ok) return {ok: false, why: 'No password field was found on ' + host};
-    return pageStep(t, {type: 'submit', text: 'Send the login form'});
+    return await pageStep(t, {type: 'submit', text: 'Send the login form'});
   } finally { t.timeout = quick; for (const c of ['credentials', 'submit']) if (!had.has(c)) t.allowed.delete(c); }
 }
 

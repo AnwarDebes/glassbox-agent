@@ -102,7 +102,7 @@ async def main():
         done = []
         for f in ("external_test.html", "test_onepage.html", "test_signup.html"):
             page, panel = await open_pair((HERE / f).as_uri())
-            r = await run(panel, "Fill in the form")
+            r = await run(panel, "Answer the survey")
             done.append((r["status"], (await page.inner_text("body"))[:16]))
             await close(page, panel)
         check("the three hand-written pages are filled in and submitted", all(s == "done" and "All done" in b for s, b in done), done)
@@ -119,7 +119,7 @@ async def main():
 
         # ---- 3. permissions
         page, panel = await open_pair((HERE / "external_test.html").as_uri())
-        await start(panel, "Fill in the form", perm="careful")
+        await start(panel, "Answer the survey", perm="careful")
         t = await until(panel, lambda t: t["ask"] or ended(t))
         asked = t["ask"] or ""
         n_before = t["count"]
@@ -185,18 +185,18 @@ async def main():
 
         other = [{"id": "x1", "key": "password", "value": SECRET, "site": "example.com", "secret": True, "keep": "always"}]
         page, panel = await open_pair(base + "/login.html", other)
-        r = await run(panel, "Type my password into Password")
+        r = await run(panel, "Type my password into Password", perm="careful")
         check("a secret saved for another site is not typed here", r["status"] == "failed" and "only used on the site it was saved for" in r["why"] and "f_pass" not in await state(), (r["status"], r["why"]))
         await close(page, panel)
 
         login = [{"id": "b1", "key": "username", "value": "demo", "site": "127.0.0.1", "secret": False, "keep": "always"},
                  {"id": "b2", "key": "password", "value": SECRET, "site": "127.0.0.1", "secret": True, "keep": "always"}]
         page, panel = await open_pair(base + "/login.html", login)
-        await start(panel, "Log in", perm="careful")
+        await start(panel, "Log in", perm="ask")
         t = await until(panel, lambda t: t["ask"] or ended(t))
         await panel.dispatch_event("#tasks .ask [data-act=deny]", "click")
         t2 = await until(panel, ended)
-        check("careful: using a saved login needs approval first", "Log in on 127.0.0.1" in (t["ask"] or "") and t2["status"] == "stopped" and "login" not in await state(), (t["ask"], t2["status"]))
+        check("ask me first: using a saved login needs approval first", "Log in on 127.0.0.1" in (t["ask"] or "") and t2["status"] == "stopped" and "login" not in await state(), (t["ask"], t2["status"]))
         await close(page, panel)
 
         # ---- 5. several tasks at once, each in its own tab
@@ -243,14 +243,14 @@ async def main():
         check("a cookie question in the way is answered as chosen, and the second result is opened, not the ad", r["status"] == "done" and page.url.endswith("welcome_neste.html") and "Reject all" in json.dumps(r["log"]), (r["status"], r["why"], page.url))
         await close(page, panel)
         page, panel = await open_pair((PAGES / "results.html").as_uri())
-        await start(panel, "Open the first result", perm="bypass", interactive=True)
+        await start(panel, "Open the first result", perm="", interactive=True)
         t = await until(panel, lambda t: t["status"] == "needs-you" or ended(t))
         await panel.dispatch_event("#tasks [data-act=choose] >> nth=1", "click")
         t2 = await until(panel, ended)
         check("without a choice in Settings the person is asked about cookies, then the task goes on", t["status"] == "needs-you" and t2["status"] == "done" and page.url.endswith("fix_text.html"), (t["status"], t2["status"], t2["why"], page.url))
         await close(page, panel)
         page, panel = await open_pair(base + "/index.html")
-        await start(panel, "Click Load everything", perm="bypass", interactive=True, timeout=1)
+        await start(panel, "Click Load everything", perm="careful", interactive=True, timeout=1)
         t = await until(panel, lambda t: t["status"] == "needs-you" or ended(t))
         await asyncio.sleep(0.4)  # the panel draws the question a moment later
         opts = await panel.eval_on_selector_all("#tasks [data-act=choose]", "els => els.map(e => e.textContent)")
