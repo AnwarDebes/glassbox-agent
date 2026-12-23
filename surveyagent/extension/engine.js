@@ -319,6 +319,19 @@ const landed = (tabId, frameId) => Promise.race([inject({target: {tabId, frameId
 // Is it still the very same page? A site may answer a search by loading the address it already had.
 const sameDoc = async (t, url) => { const tab = await chrome.tabs.get(t.tabId); if (tab.url !== url || tab.status === 'loading') return false;
   return inject({target: {tabId: t.tabId}, func: () => !!window.__gbxHere}).then(x => x[0].result).catch(() => false); };
+// A click made by script may not open a window: Chrome wants a person's own click for that. The address it asked for is kept,
+// and the agent opens the tab itself.
+const keepOpens = (t, frameId) => inject({target: {tabId: t.tabId, frameIds: [frameId || 0]}, world: 'MAIN', func: () => {
+  if (window.__opensKept) return; window.__opensKept = true;
+  const was = window.open, keep = u => { try { document.documentElement.dataset.gbxOpen = new URL(u, document.baseURI).href; } catch (e) {} };
+  window.open = function (u) { const w = was.apply(this, arguments); if (w) return w; if (u && u !== 'about:blank') keep(u);
+    return {closed: false, focus() {}, close() {}, blur() {}, postMessage() {}, document: {write() {}, close() {}}, get location() { return {set href(v) { keep(v); }, assign: keep, replace: keep}; }, set location(v) { keep(v); }}; };
+}}, 3000).catch(() => {});
+async function openKept(t, frameId) {
+  const [r] = await inject({target: {tabId: t.tabId, frameIds: [frameId || 0]}, func: () => { const d = document.documentElement.dataset, u = d.gbxOpen; delete d.gbxOpen; return u || ''; }}, 3000).catch(() => [{}]);
+  if (!r || !/^(https?|file):/.test(r.result || '')) return false;
+  const tab = await ownTab(t, r.result, t.mode !== 'fast' && !t.auto); E.log(t, {t: 'note', text: 'The button opens a new tab; the task follows it.'}); await settle(tab.id, 100); return true;
+}
 async function realDo(t, step, r) {
   const id = t.tabId, d = r.real, inPage = (func, args) => inject({target: {tabId: id, frameIds: [r.frameId || 0]}, func, args}).then(x => x[0].result);
   if (d.do === 'hover') return realMouse(id, d.x, d.y, false);
@@ -410,6 +423,7 @@ async function pageStep(t, step, o = {}) {
     if (o.mustGo) await inject({target: {tabId: t.tabId}, func: () => { window.__gbxHere = 1; }}).catch(() => {});
     if (e.submit) { t.sending = {what: describe(e), url: tab.url, at: Date.now()}; await E.saveRun(t, true); }
     const wasTab = t.tabId, wasUrl = (await chrome.tabs.get(t.tabId)).url;
+    const mayOpen = !real && ['click', 'pick', 'submit', 'press'].includes(step.type); if (mayOpen) await keepOpens(t, good.frameId);
     const [r] = await callPage(t, step, {...opts, real}, [good.frameId]).catch(err => [{ok: false, why: String(err.message || err)}]);
     if (!r || !r.ok) { if (r && r.retry && Date.now() < deadline) { await sleep(200); continue; } return {ok: false, why: (r && r.why) || 'The page changed before the action could be done'}; }
     if (r.real) {
@@ -421,6 +435,7 @@ async function pageStep(t, step, o = {}) {
     if (r.openTab) {  // a link meant for a new tab: opened here, and the task goes with it
       const tab = await ownTab(t, r.openTab, t.mode !== 'fast' && !t.auto);
       E.log(t, {t: 'note', text: 'The link opens a new tab; the task follows it.'}); await settle(tab.id, 100); }
+    else if (mayOpen && t.tabId === wasTab) await openKept(t, good.frameId);
     if (r.goHere) { await visit(t, r.goHere); }
     if (step.type === 'pick' && r.href && t.tabId === wasTab) {  // a page that swallowed the click is opened by its address
       for (let i = 0; i < 25 && (await chrome.tabs.get(t.tabId)).url === wasUrl; i++) await sleep(100);
@@ -786,9 +801,11 @@ async function fill(t) {
 
 // ---------------------------------------------------------------- the browser around the tasks
 // A link that opens a new tab is followed; a closed tab is noticed.
-chrome.tabs.onCreated.addListener(tab => { const t = E.tasks.find(x => !x.ended && x.started && x.tabId === tab.openerTabId);
-  if (t && tab.id !== t.tabId) { t.tabId = tab.id; t.own.push(tab.id); E.log(t, {t: 'note', text: 'The page opened a new tab; the task follows it.'}); }
+// Which page opened it is told by webNavigation; the opener that chrome.tabs gives is only the tab in front, which may be another task's.
+chrome.webNavigation.onCreatedNavigationTarget.addListener(d => { const t = E.tasks.find(x => !x.ended && x.started && x.tabId === d.sourceTabId);
+  if (t && d.tabId !== t.tabId) { t.tabId = d.tabId; t.own.push(d.tabId); chrome.tabs.update(d.tabId, {autoDiscardable: false}).catch(() => {}); E.log(t, {t: 'note', text: 'The page opened a new tab; the task follows it.'}); }
   E.changed(); });
+chrome.tabs.onCreated.addListener(() => E.changed());
 chrome.tabs.onRemoved.addListener(async id => { for (const t of E.tasks.filter(x => !x.ended && x.started && x.tabId === id)) {
     if (t.auto) { await ownTab(t, t.lastUrl || 'about:blank', false).catch(() => {}); E.log(t, {t: 'note', text: 'The task\u2019s tab was closed, so it was opened again.'}); continue; }
     const next = await activeTab().catch(() => null);
