@@ -1,0 +1,20 @@
+// Words, money and risk in many languages: node tests/world_test.cjs
+const path = require('path'), X = path.join(__dirname, '../extension/core/');
+require(X + 'world_words.js'); require(X + 'world.js');
+let bad = 0, n = 0; const is = (what, got, want) => { n++; if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log('FAIL', what, '\n   got ', JSON.stringify(got), '\n   want', JSON.stringify(want)); } };
+const says = (t, c, l, w) => is(t + ' says ' + c, gbxSays(t, c, [l]), w);
+says('Jetzt kaufen', 'buy', 'de', 3); says('In den Warenkorb', 'add_cart', 'de', 3); says('カートに入れる', 'add_cart', 'ja', 3); says('حذف', 'remove', 'ar', 3); says('Отправить', 'send', 'ru', 3);
+says('Ajouter au panier', 'add_cart', 'fr', 3); says('Alle Cookies akzeptieren', 'accept_all', 'de', 3); says('Tout refuser', 'reject_all', 'fr', 3); says('SEPETE EKLE', 'add_cart', 'tr', 3); says('Vorname *', 'first_name', 'de', 3);
+says('Bitte geben Sie Ihren Vornamen ein', 'first_name', 'de', 0); says('Send', 'send', 'no', 3); says('Legg i handlekurv', 'add_cart', 'nb', 0); says('Legg i handlekurv', 'add_cart', 'no', 3); says('立即购买', 'buy', 'zh', 3); says('Thêm vào giỏ hàng', 'add_cart', 'vi', 3);
+const risk = (t, l, o, w) => is('risk of ' + t, gbxRisk(t, {langs: [l], ...o}), w);
+risk('Pay €12.50', 'en', {submit: true}, 'buy'); risk('Zahlungspflichtig bestellen', 'de', {submit: true}, 'buy'); risk('注文を確定する', 'ja', {}, 'buy'); risk('Add to cart', 'en', {submit: true}, ''); risk('Delete account', 'en', {}, 'remove'); risk('Löschen', 'de', {}, 'remove');
+risk('Cancel my subscription', 'en', {}, 'remove'); risk('Cancel', 'en', {}, ''); risk('Next', 'en', {submit: true}, ''); risk('Weiter', 'de', {submit: true}, ''); risk('Search', 'en', {submit: true}, ''); risk('Go', 'en', {submit: true, form: {search: true}}, ''); risk('Send message', 'en', {submit: true}, 'submit');
+risk('Enviar', 'es', {submit: true}, 'submit'); risk('Publish', 'en', {}, 'submit'); risk('Create account', 'en', {submit: true, form: {password: 1}}, 'account'); risk('Sign up', 'en', {link: true}, ''); risk('Log in', 'en', {submit: true, form: {login: true, password: 1}}, ''); risk('Remove filter', 'en', {}, ''); risk('Save changes', 'en', {submit: true}, 'submit');
+risk('How to buy a house in Norway: the full guide', 'en', {link: true}, ''); risk('Unsubscribe', 'en', {}, 'remove'); risk('Submit', 'en', {submit: true}, 'submit'); risk('Continue to payment', 'en', {submit: true}, '');
+const money = (t, l, w) => { const a = gbxAmount(t, l); is('money in ' + t, a && [a.n, a.cur], w); };
+money('ab 1.299,00 €', 'de', [1299, 'EUR']); money('$1,299.00', 'en', [1299, 'USD']); money('kr 499,-', 'no', [499, 'NOK']); money('1 299 kr', 'sv', [1299, 'SEK']); money('¥12,800', 'ja', [12800, 'JPY']); money('12 800 ₽', 'ru', [12800, 'RUB']); money('₹1,29,999', 'hi', [129999, 'INR']); money('USD 45', 'en', [45, 'USD']); money('45 CHF', 'de', [45, 'CHF']); money('R$ 1.234,56', 'pt', [1234.56, 'BRL']);
+money('£9.99', 'en', [9.99, 'GBP']); money('١٢٣ درهم', 'ar', [123, 'AED']); money('5 rooms', 'en', null); money('100 euros', 'en', [100, 'EUR']); money('2 499:-', 'sv', [2499, '']); money('Ft 12 990', 'hu', [12990, 'HUF']); money('9 990 Ft', 'hu', [9990, 'HUF']); money('1 200 000 ₫', 'vi', [1200000, 'VND']); money('3 890 円', 'ja', [3890, 'JPY']); money('199 zł', 'pl', [199, 'PLN']);
+is('0.5', gbxNumber('0.5'), 0.5); is('1.234', gbxNumber('1.234'), 1234); is('12,5', gbxNumber('12,5'), 12.5); is('1.234.567,89', gbxNumber('1.234.567,89'), 1234567.89);
+is('guess de', (gbxGuessLang(['Suchen', 'Anmelden', 'Warenkorb', 'Hilfe', 'Newsletter']) || [])[0], 'de'); is('guess pl', (gbxGuessLang(['Szukaj', 'Koszyk', 'Zaloguj się', 'Pomoc']) || [])[0], 'pl'); is('guess en', gbxGuessLang(['Search', 'Sign in', 'Cart', 'Help']), null); is('guess ja', (gbxGuessLang(['検索', 'ログイン', 'カート']) || [])[0], 'ja');
+is('nb', gbxLangCode('nb-NO'), 'no'); is('word', gbxWord('send', 'fr-CA'), 'envoyer');
+console.log(bad ? bad + ' of ' + n + ' failed' : 'all ' + n + ' passed'); process.exit(bad ? 1 : 0);
