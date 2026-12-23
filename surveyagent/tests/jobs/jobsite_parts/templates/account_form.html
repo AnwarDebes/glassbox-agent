@@ -1,0 +1,20 @@
+<h1 style="font-size:22px;margin-top:0">{{Søknad||Application}}: %%title%%</h1>
+<p>%%employer%%</p>
+%%summary%%
+<form method="post" action="%%action%%" enctype="multipart/form-data" novalidate>
+  <div class="group%%ec:fornavn%%"><label for="p1">{{Fornavn||First name}} *</label><input type="text" id="p1" name="fornavn" value="%%v:fornavn%%">%%e:fornavn%%</div>
+  <div class="group%%ec:etternavn%%"><label for="p2">{{Etternavn||Last name}} *</label><input type="text" id="p2" name="etternavn" value="%%v:etternavn%%">%%e:etternavn%%</div>
+  <div class="group%%ec:epost%%"><label for="p3">{{E-post||E-mail}} *</label><input type="email" id="p3" name="epost" value="%%v:epost%%" readonly>%%e:epost%%</div>
+  <div class="group%%ec:telefon%%"><label for="p4">{{Telefonnummer||Telephone number}} *</label><input type="tel" id="p4" name="telefon" value="%%v:telefon%%">%%e:telefon%%</div>
+  <div class="group"><label for="p5">{{Arbeidsgiver i dag||Present employer}}</label><input type="text" id="p5" name="arbeidsgiver" value="%%v:arbeidsgiver%%"></div>
+  <div class="group"><label for="p6">{{Tittel||Title}}</label><input type="text" id="p6" name="tittel" value="%%v:tittel%%"></div>
+  <div class="group%%ec:soknadstekst%%"><label for="p7">{{Søknadstekst||Statement of motivation}} * <span class="count" id="tegn"></span></label><textarea id="p7" name="soknadstekst" rows="9" maxlength="6000" oninput="document.getElementById('tegn').textContent=this.value.length+' / 6000'">%%v:soknadstekst%%</textarea>%%e:soknadstekst%%</div>
+  <div class="group%%ec:cv%%"><label for="p8">CV *</label>%%cv_kept%%<input type="file" id="p8" name="cv">%%e:cv%%</div>
+  <div class="group%%ec:vitnemal%%"><label for="p9">{{Vitnemål og attester||Diplomas and certificates}}</label><input type="file" id="p9" name="vitnemal" multiple>%%e:vitnemal%%</div>
+  <div class="group"><span class="lead" id="pl">{{Jeg ønsker å unntas fra offentlig søkerliste||I wish to be left off the public list of applicants}}</span>
+    <input type="radio" id="u0" name="unntatt" value="nei" aria-describedby="pl" %%ch:unntatt=nei%%><label for="u0"> {{Nei||No}}</label><br>
+    <input type="radio" id="u1" name="unntatt" value="ja" aria-describedby="pl" %%ch:unntatt=ja%%><label for="u1"> {{Ja, og jeg begrunner det under||Yes, for the reason given below}}</label></div>
+  <div class="group%%ec:unntatt_grunn%%"><label for="p10">{{Begrunnelse||Reason}}</label><textarea id="p10" name="unntatt_grunn" rows="2">%%v:unntatt_grunn%%</textarea>%%e:unntatt_grunn%%</div>
+  <div class="group%%ec:bekreft%%"><label style="font-weight:normal"><input type="checkbox" name="bekreft" value="1" %%ch:bekreft=1%%> {{Jeg har gjort meg kjent med hvordan søknaden behandles||I have made myself familiar with how my application is handled}} *</label>%%e:bekreft%%</div>
+  <button class="primary" type="submit">{{Send søknaden||Submit application}}</button>
+</form>

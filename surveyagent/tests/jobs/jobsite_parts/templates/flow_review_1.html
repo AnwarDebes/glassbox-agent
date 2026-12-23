@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{Søknad, steg 1 av 2||Application, step 1 of 2}}</title>
+<style>
+body{font-family:Garamond,"Times New Roman",serif;font-size:18px;margin:0;background:#fbfaf6;color:#26221c}
+#ark{max-width:780px;margin:0 auto;padding:34px 24px 80px}
+dl.rv{margin:0}dl.rv dt{margin-top:18px;font-style:italic}dl.rv dd{margin:4px 0 0}
+dl.rv input[type=text],dl.rv input[type=email],dl.rv input[type=tel],dl.rv textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #26221c;background:transparent;font:inherit;padding:6px 2px}
+dl.rv textarea{border:1px solid #26221c;padding:8px}dl.rv .kort{width:220px!important}
+.rv-feil{color:#9b1c1c;font-size:16px}.rv-rod{color:#9b1c1c}
+.rv-knapp{font:20px Garamond,serif;background:#26221c;color:#fff;border:0;padding:12px 40px;margin-top:30px;cursor:pointer}
+.rv-topp{border:1px solid #9b1c1c;color:#9b1c1c;padding:10px 16px}
+</style>
+</head>
+<body>
+<div id="ark">
+<p><a href="%%ad_url%%">%%employer%%</a> &rsaquo; {{Søknad||Application}} &rsaquo; <b>{{1. Fyll ut||1. Fill in}}</b> &rsaquo; {{2. Se over||2. Look it over}}</p>
+<h1>%%title%%</h1>
+%%summary%%
+<form action="%%action%%" method="post" enctype="multipart/form-data">
+<input type="hidden" name="_draft" value="%%draft%%" />
+<dl class="rv">
+  <dt class="%%ec:fulltnavn%%"><label for="d1">{{Navn (fornavn og etternavn)||Name (first and last)}} *</label></dt><dd><input type="text" id="d1" name="fulltnavn" value="%%v:fulltnavn%%" /></dd>%%e:fulltnavn%%
+  <dt class="%%ec:epost%%"><label for="d2">{{E-postadresse||E-mail address}} *</label></dt><dd><input type="text" id="d2" name="epost" value="%%v:epost%%" /></dd>%%e:epost%%
+  <dt class="%%ec:mobil%%"><label for="d3">{{Mobilnummer||Mobile number}} *</label></dt><dd><input type="tel" id="d3" name="mobil" value="%%v:mobil%%" /></dd>%%e:mobil%%
+  <dt><label for="d4">{{Adresse||Address}}</label></dt><dd><input type="text" id="d4" name="adresse" value="%%v:adresse%%" /></dd>
+  <dt><label for="d5">{{Postnummer||Postcode}}</label> / <label for="d6">{{Sted||Town}}</label></dt><dd><input type="text" id="d5" name="postnr" class="kort" style="width:100px!important" value="%%v:postnr%%" /> <input type="text" id="d6" name="sted" class="kort" value="%%v:sted%%" /></dd>
+  <dt><label for="d7">{{Hvor jobber du nå?||Where do you work now?}}</label></dt><dd><input type="text" id="d7" name="arbeidsgiver" value="%%v:arbeidsgiver%%" /></dd>
+  <dt><label for="d8">{{Som hva?||As what?}}</label></dt><dd><input type="text" id="d8" name="stilling" value="%%v:stilling%%" /></dd>
+  <dt id="om">{{Ønsket stillingsomfang||Preferred working hours}}</dt>
+  <dd role="radiogroup" aria-labelledby="om"><label><input type="radio" name="omfang" value="heltid" %%ch:omfang=heltid%% /> {{Heltid||Full-time}}</label> &nbsp; <label><input type="radio" name="omfang" value="deltid" %%ch:omfang=deltid%% /> {{Deltid||Part-time}}</label> &nbsp; <label><input type="radio" name="omfang" value="begge" %%ch:omfang=begge%% /> {{Begge deler er aktuelt||Either is fine}}</label></dd>
+  <dt class="%%ec:tiltredelse%%"><label for="d9">{{Ønsket tiltredelse||Preferred starting date}}</label></dt><dd><input type="date" id="d9" name="tiltredelse" value="%%v:tiltredelse%%" /></dd>%%e:tiltredelse%%
+  <dt class="%%ec:arslonn%%"><label for="d10">{{Lønnsforventninger||Salary expectations}}</label></dt><dd><input type="text" id="d10" name="arslonn" class="kort" value="%%v:arslonn%%" /> {{kr per år||NOK per year}}</dd>%%e:arslonn%%
+  <dt class="%%ec:soknad%%"><label for="d11">{{Søknad||Application letter}} *</label></dt><dd><textarea id="d11" name="soknad" rows="9">%%v:soknad%%</textarea></dd>%%e:soknad%%
+  <dt class="%%ec:cv%%"><label for="d12">CV *</label></dt><dd>%%cv_kept%%<input type="file" id="d12" name="cv" /></dd>%%e:cv%%
+  <dt><label for="d13">{{Er du tipset av en som jobber hos oss? Skriv navnet||Did one of our employees tip you off? Write their name}}</label></dt><dd><input type="text" id="d13" name="nettverk" value="%%v:nettverk%%" /></dd>
+</dl>
+<button class="rv-knapp" type="submit">{{Gå videre||Go on}}</button>
+</form>
+</div>
+</body>
+</html>

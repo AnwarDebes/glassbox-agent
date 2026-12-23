@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Application for employment: Support Worker</title>
+<style>
+body{font:15px Arial,sans-serif;margin:20px;color:#000}table{border-collapse:collapse;width:100%;max-width:900px;margin-bottom:18px}
+th,td{border:1px solid #000;padding:6px 8px;text-align:left;vertical-align:top}th{background:#e8e8f5;width:30%;font-weight:normal}
+caption{background:#40407a;color:#fff;text-align:left;padding:6px 8px;font-weight:bold}
+input[type=text],textarea{width:96%;border:1px solid #888;font:15px Arial;padding:3px}.s{width:120px!important}
+</style>
+</head>
+<body>
+<h1>Osierbrook Supported Living</h1>
+<p>Please complete ALL sections in BLOCK CAPITALS or type. Rows marked (M) are mandatory.</p>
+<form action="#" method="post">
+<table><caption>A. Applicant</caption>
+<tr><th scope="row">Surname (M)</th><td><input type="text" name="A1"></td></tr>
+<tr><th scope="row">Forenames (M)</th><td><input type="text" name="A2"></td></tr>
+<tr><th scope="row">Any former names</th><td><input type="text" name="A3"></td></tr>
+<tr><th scope="row">Home address incl. flat number (M)</th><td><input type="text" name="A4"></td></tr>
+<tr><th scope="row">Postal town and code (M)</th><td><input type="text" name="A5a" title="Town"> <input type="text" class="s" name="A5b" title="Code"></td></tr>
+<tr><th scope="row">Daytime tel. (M)</th><td><input type="text" name="A6"></td></tr>
+<tr><th scope="row">Evening tel.</th><td><input type="text" name="A7"></td></tr>
+<tr><th scope="row">E-mail</th><td><input type="text" name="A8"></td></tr>
+<tr><th scope="row">National identity number (only needed if you are offered the post)</th><td><input type="text" class="s" name="A9"></td></tr>
+</table>
+<table><caption>B. Present or last post</caption>
+<tr><th scope="row">Employer</th><td><input type="text" name="B1"></td></tr>
+<tr><th scope="row">Post held</th><td><input type="text" name="B2"></td></tr>
+<tr><th scope="row">Dates from / to</th><td><input type="text" class="s" name="B3a" title="From"> / <input type="text" class="s" name="B3b" title="To"></td></tr>
+<tr><th scope="row">Reason for leaving</th><td><input type="text" name="B4"></td></tr>
+<tr><th scope="row">Please account for any gaps in employment longer than three months</th><td><textarea name="B5" rows="3"></textarea></td></tr>
+</table>
+<table><caption>C. The post</caption>
+<tr><th scope="row">Contract sought (M)</th><td><label><input type="radio" name="C1" value="FT"> Full time 35.5 h</label><br><label><input type="radio" name="C1" value="PT"> Part time</label><br><label><input type="radio" name="C1" value="BK"> Bank/relief only</label></td></tr>
+<tr><th scope="row">Shifts you can cover (M)</th><td><label><input type="checkbox" name="C2" value="E"> Earlies</label> <label><input type="checkbox" name="C2" value="L"> Lates</label> <label><input type="checkbox" name="C2" value="N"> Waking nights</label> <label><input type="checkbox" name="C2" value="S"> Sleep-ins</label></td></tr>
+<tr><th scope="row">Is your police certificate less than 3 months old? (M)</th><td><label><input type="radio" name="C3" value="Y"> Yes</label> <label><input type="radio" name="C3" value="N"> No</label></td></tr>
+<tr><th scope="row">Do you hold a car driving licence?</th><td><label><input type="radio" name="C4" value="Y"> Yes</label> <label><input type="radio" name="C4" value="N"> No</label></td></tr>
+<tr><th scope="row">Relevant training (moving and handling, first aid, medication)</th><td><textarea name="C5" rows="3"></textarea></td></tr>
+<tr><th scope="row">Statement in support of your application (M)</th><td><textarea name="C6" rows="8"></textarea></td></tr>
+</table>
+<table><caption>D. Referees</caption>
+<tr><th scope="row">1st referee: name, position, telephone (M)</th><td><input type="text" name="D1"></td></tr>
+<tr><th scope="row">2nd referee: name, position, telephone</th><td><input type="text" name="D2"></td></tr>
+<tr><th scope="row">May we contact them before interview?</th><td><label><input type="radio" name="D3" value="Y"> Yes</label> <label><input type="radio" name="D3" value="N"> No</label></td></tr>
+</table>
+<p><input type="checkbox" name="E1" value="1" id="E1"><label for="E1">I consent to Osierbrook holding the information on this form (M)</label></p>
+<p><input type="submit" value="SUBMIT FORM"></p>
+</form>
+</body>
+</html>

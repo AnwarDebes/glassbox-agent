@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{no||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%title%% · %%employer%%</title>
+<style>
+body{margin:0;min-height:100vh;background:#f7f9fc;font-family:"Segoe UI",Roboto,sans-serif;color:#1b2540;display:grid;place-items:center}
+.box{background:#fff;border-radius:18px;padding:44px 48px;max-width:520px;box-shadow:0 12px 40px rgba(27,37,64,.1);text-align:center}
+.box h1{font-size:26px;margin:0 0 6px}.box p{color:#5a6684}
+.velg{display:inline-block;margin:22px 0 6px;border:2px solid #3d5af1;color:#3d5af1;border-radius:10px;padding:13px 26px;font-weight:600;cursor:pointer}
+.velg:focus-within{outline:3px solid #b9c4ff}
+.velg input{position:absolute;width:1px;height:1px;opacity:0}
+.navn{min-height:24px;font-size:14px}
+.neste{background:#3d5af1;color:#fff;border:0;border-radius:10px;font:600 16px "Segoe UI",sans-serif;padding:14px 34px;cursor:pointer}
+.fl-err{color:#c2183c;margin:8px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <p>%%employer%%</p>
+  <h1>{{La CV-en gjøre jobben||Let your CV do the work}}</h1>
+  <p>{{Last opp CV-en, så fyller vi ut det vi klarer å lese. Du får sjekke alt etterpå.||Upload your CV and we fill in what we manage to read. You can check everything afterwards.}}</p>
+  %%alert%%
+  <form method="post" action="%%action%%" enctype="multipart/form-data">
+    <label class="velg">{{Velg fil||Choose file}}
+      <input type="file" name="resume" id="resume" accept=".pdf,.doc,.docx,.odt,.rtf,.txt" aria-label="{{CV-en din||Your CV}}" onchange="document.getElementById('valgt').textContent=this.files.length?this.files[0].name:''">
+    </label>
+    <div class="navn" id="valgt" aria-live="polite"></div>
+    %%e:resume%%
+    <button class="neste" type="submit">{{Fortsett||Continue}}</button>
+  </form>
+  <p style="font-size:13px">{{PDF, Word eller ren tekst, inntil 8 MB||PDF, Word or plain text, up to 8 MB}}</p>
+</div>
+</body>
+</html>

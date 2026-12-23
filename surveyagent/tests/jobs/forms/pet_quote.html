@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet cover: get a price - Bramblewag Pet Cover</title>
+<style>
+body{margin:0;font:19px/1.4 Arial,sans-serif;color:#0b0c0c}.bar{background:#472183;color:#fff;padding:12px 30px;font-weight:700}
+.w{max-width:640px;margin:0 auto;padding:30px}fieldset{border:0;padding:0;margin:0 0 30px}legend,.lab{font-size:24px;font-weight:700;display:block;margin-bottom:6px;padding:0}
+.hint{color:#505a5f;margin-bottom:8px}.in{border:2px solid #0b0c0c;height:40px;padding:5px;font:inherit;box-sizing:border-box;width:100%}.d{display:flex;gap:16px}.d div{width:70px}.d div:last-child{width:100px}.d label{font-size:17px}
+.fgx{margin-bottom:30px}.rd{margin:8px 0}.b{background:#472183;color:#fff;border:0;padding:12px 18px;font:inherit}
+</style>
+</head>
+<body>
+<div class="bar">Bramblewag Pet Cover</div>
+<div class="w">
+<h1>Get a price for your pet</h1>
+<p>Please answer everything that isn't marked optional.</p>
+<form action="#" method="post" novalidate>
+<div class="fgx"><label class="lab" for="pet-name">What's your pet called?</label><input class="in" id="pet-name" name="petName" aria-required="true"></div>
+<fieldset><legend>Which kind of animal is it?</legend><div class="rd"><input type="radio" id="sp1" name="species" value="dog"> <label for="sp1">Dog</label></div><div class="rd"><input type="radio" id="sp2" name="species" value="cat"> <label for="sp2">Cat</label></div><div class="rd"><input type="radio" id="sp3" name="species" value="rabbit"> <label for="sp3">Rabbit</label></div></fieldset>
+<div class="fgx"><label class="lab" for="breed">Breed (optional)</label><div class="hint" id="breed-hint">Write “mix” if you don't know</div><input class="in" id="breed" name="breed" aria-describedby="breed-hint"></div>
+<div class="fgx"><label class="lab" for="born">Roughly when was your pet born?</label><input class="in" type="month" id="born" name="petBorn" aria-required="true"></div>
+<div class="fgx"><label class="lab" for="cost">How much did you pay for your pet? (optional)</label><div class="hint">In pounds</div><input class="in" type="number" id="cost" name="petCost" min="0" step="1"></div>
+<fieldset><legend>In the past 12 months, has a vet treated your pet for an illness?</legend><div class="rd"><input type="radio" id="il1" name="ill" value="yes"> <label for="il1">Yes</label></div><div class="rd"><input type="radio" id="il2" name="ill" value="no"> <label for="il2">No</label></div></fieldset>
+<h2>Now about you</h2>
+<div class="fgx"><label class="lab" for="yt">Title (optional)</label><input class="in" id="yt" name="ownerTitle" autocomplete="honorific-prefix" style="width:90px"></div>
+<div class="fgx"><label class="lab" for="yf">First name</label><input class="in" id="yf" name="ownerFirst" autocomplete="given-name" aria-required="true"></div>
+<div class="fgx"><label class="lab" for="yl">Last name</label><input class="in" id="yl" name="ownerLast" autocomplete="family-name" aria-required="true"></div>
+<fieldset><legend>Your own date of birth</legend><div class="hint">For example, 31 3 1980</div><div class="d"><div><label for="dob-d">Day</label><input class="in" id="dob-d" name="dob-day" inputmode="numeric" aria-required="true"></div><div><label for="dob-m">Month</label><input class="in" id="dob-m" name="dob-month" inputmode="numeric" aria-required="true"></div><div><label for="dob-y">Year</label><input class="in" id="dob-y" name="dob-year" inputmode="numeric" aria-required="true"></div></div></fieldset>
+<div class="fgx"><label class="lab" for="pc">Postcode where your pet lives</label><input class="in" id="pc" name="postcode" autocomplete="postal-code" aria-required="true"></div>
+<div class="fgx"><label class="lab" for="em">Email address for the quote</label><input class="in" type="email" id="em" name="email" autocomplete="email" aria-required="true"></div>
+<div class="fgx"><label class="lab" for="ph">Phone number (optional)</label><input class="in" type="tel" id="ph" name="phone" autocomplete="tel"></div>
+<div class="fgx"><label class="lab" for="cs">Start the cover on</label><input class="in" type="date" id="cs" name="coverStart" aria-required="true"></div>
+<fieldset><legend>We'd like to send you offers now and then</legend><div class="hint">Tick how we may do that, or leave all of them empty.</div><div class="rd"><input type="checkbox" id="mk1" name="contactBy" value="email"> <label for="mk1">By email</label></div><div class="rd"><input type="checkbox" id="mk2" name="contactBy" value="text"> <label for="mk2">By text message</label></div><div class="rd"><input type="checkbox" id="mk3" name="contactBy" value="post"> <label for="mk3">By post</label></div></fieldset>
+<div class="fgx rd"><input type="checkbox" id="pv" name="privacyOk" value="1" aria-required="true"> <label for="pv">I understand that Bramblewag Pet Cover uses these answers to work out a price</label></div>
+<button class="b">Show my price</button>
+</form>
+</div>
+</body>
+</html>

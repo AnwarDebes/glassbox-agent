@@ -1,0 +1,37 @@
+<div id="hurtig-holder"></div>
+<script>
+document.addEventListener('click', function (ev) {
+  var opener = ev.target.closest('[data-hurtig]');
+  if (!opener) return;
+  ev.preventDefault();
+  fetch(opener.dataset.hurtig).then(function (r) { return r.text(); }).then(function (html) {
+    var holder = document.getElementById('hurtig-holder');
+    holder.innerHTML = html;
+    var box = holder.querySelector('[role=dialog]'), form = holder.querySelector('form');
+    document.body.style.overflow = 'hidden';
+    box.querySelector('input:not([type=hidden])').focus();
+    function close() { holder.innerHTML = ''; document.body.style.overflow = ''; opener.focus(); }
+    holder.querySelector('.hs-lukk').addEventListener('click', close);
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var send = form.querySelector('[type=submit]');
+      send.disabled = true; send.textContent = '{{Sender …||Sending …}}';
+      fetch(form.action, { method: 'POST', body: new FormData(form) }).then(function (r) { return r.json(); }).then(function (d) {
+        send.disabled = false; send.textContent = '{{Send||Send}}';
+        form.querySelectorAll('.hs-feil').forEach(function (n) { n.textContent = ''; });
+        if (d.ok) {
+          box.innerHTML = '<h2 id="hs-tittel">{{Takk, vi har fått søknaden din!||Thank you, we got your application!}}</h2><p>{{Referansenummer||Reference number}}: <strong>' + d.ref + '</strong></p><button type="button" class="hs-lukk">{{Lukk||Close}}</button>';
+          box.querySelector('.hs-lukk').addEventListener('click', close);
+          return;
+        }
+        form.querySelector('.hs-melding').textContent = d.message || '';
+        Object.keys(d.errors || {}).forEach(function (k) {
+          var spot = form.querySelector('[data-for="' + k + '"]');
+          if (spot) spot.textContent = d.errors[k];
+        });
+      });
+    });
+  });
+});
+</script>

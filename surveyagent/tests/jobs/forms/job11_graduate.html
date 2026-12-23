@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduate Scheme Application Form | Umberwick Energy</title>
+<style>
+:root{--k:#00594c}body{margin:0;font:15px/1.5 Verdana,sans-serif;color:#23302d}
+.banner{background:var(--k);color:#fff;padding:28px 6%}.grid{max-width:980px;margin:0 auto;padding:24px 6%}
+.sec{margin-top:34px}.sec h2{font-size:20px;color:var(--k);margin:0 0 6px}
+.fgrp{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}.fgrp>div>label,.lb{display:block;margin-bottom:4px}
+.ctl{width:100%;box-sizing:border-box;padding:9px;border:1px solid #8fa8a2;font:inherit}
+.r{color:#b3261e}.tiny{font-size:12px;color:#5a6b67}
+.eo{background:#eef4f2;padding:18px 22px}
+@media(max-width:700px){.fgrp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="banner"><h1>Graduate Scheme 2027</h1><p>Two years, four placements, one permanent job at the end of it.</p></div>
+<div class="grid">
+<form action="#" method="post" enctype="multipart/form-data" id="gradForm">
+<div class="sec"><h2>Personal information</h2>
+ <div class="fgrp">
+  <div><label for="q101">Forename <span class="r">*</span></label><input class="ctl" id="q101" name="q101" required></div>
+  <div><label for="q102">Surname <span class="r">*</span></label><input class="ctl" id="q102" name="q102" required></div>
+  <div><label for="q103">What name would you like us to use when we speak to you?</label><input class="ctl" id="q103" name="q103"></div>
+  <div><label for="q104">Personal email (not your university address) <span class="r">*</span></label><input class="ctl" type="email" id="q104" name="q104" required></div>
+  <div><label for="q105">Confirm email <span class="r">*</span></label><input class="ctl" type="email" id="q105" name="q105" required></div>
+  <div><label for="q106">Contact number <span class="r">*</span></label><input class="ctl" type="tel" id="q106" name="q106" required></div>
+  <div><label for="q107">Term-time address</label><input class="ctl" id="q107" name="q107"></div>
+  <div><label for="q108">Post code</label><input class="ctl" id="q108" name="q108"></div>
+  <div><label for="q109">County or region</label><input class="ctl" id="q109" name="q109"></div>
+ </div></div>
+<div class="sec"><h2>Eligibility</h2>
+ <div class="fgrp">
+  <div><label for="q201">Do you require sponsorship to work in the country of the placement? <span class="r">*</span></label><select class="ctl" id="q201" name="q201" required><option value="">- None -</option><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></div>
+  <div><span class="lb">Are you prepared to move between placements? <span class="r">*</span></span><label><input type="radio" name="q202" value="1" required> Yes</label> <label><input type="radio" name="q202" value="2"> Yes, within reason</label> <label><input type="radio" name="q202" value="3"> No</label></div>
+  <div><label for="q203">Full UK or EEA car licence</label><select class="ctl" id="q203" name="q203"><option value="">- None -</option><option>Yes</option><option>Provisional</option><option>No</option></select></div>
+ </div></div>
+<div class="sec"><h2>University</h2>
+ <div class="fgrp">
+  <div><label for="q301">University <span class="r">*</span></label><input class="ctl" id="q301" name="q301" required></div>
+  <div><label for="q302">Course title <span class="r">*</span></label><input class="ctl" id="q302" name="q302" required></div>
+  <div><label for="q303">Achieved or predicted result <span class="r">*</span></label><select class="ctl" id="q303" name="q303" required><option value="">- None -</option><option>1st</option><option>2:1</option><option>2:2</option><option>3rd</option><option>Distinction</option><option>Merit</option><option>Pass</option><option>Other</option></select></div>
+  <div><label for="q304">Year of graduation <span class="r">*</span></label><select class="ctl" id="q304" name="q304" required><option value="">- None -</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option></select></div>
+ </div></div>
+<div class="sec"><h2>Your application</h2>
+  <p><label for="q401">Programmes you are applying for (hold Ctrl to choose up to two) <span class="r">*</span></label><select class="ctl" id="q401" name="q401[]" multiple size="5" required><option>Engineering</option><option>Finance</option><option>Geoscience</option><option>IT and data</option><option>People</option></select></p>
+  <p><label for="q402">Give an example of a time you changed your mind because of new information. (250 words) <span class="r">*</span></label><textarea class="ctl" id="q402" name="q402" rows="6" required></textarea></p>
+  <p><label for="q403">Describe a group project that did not go to plan. (250 words)</label><textarea class="ctl" id="q403" name="q403" rows="6"></textarea></p>
+  <p><label for="q404">CV, two pages maximum <span class="r">*</span></label><input type="file" id="q404" name="q404" required></p>
+  <p><label for="q407">LinkedIn page</label><input class="ctl" type="url" id="q407" name="q407"></p>
+  <p><label for="q408">GitHub username (only if you chose IT and data)</label><input class="ctl" id="q408" name="q408"></p>
+  <p><label for="q405">How did you first hear about the scheme?</label><select class="ctl" id="q405" name="q405"><option value="">- None -</option><option>Careers service</option><option>Fair</option><option>Online advert</option><option>Umberwick employee</option><option>Lecturer</option></select></p>
+  <p><label for="q406">Referral code</label><input class="ctl" id="q406" name="q406" style="width:160px"> <span class="tiny">From the employee who told you about us</span></p>
+</div>
+<div class="sec eo"><h2>Equal opportunities monitoring</h2><p class="tiny">This page is separated from your application before anyone reads it. You do not have to answer.</p>
+ <div class="fgrp">
+  <div><label for="eo1">Gender identity</label><select class="ctl" id="eo1" name="eo1"><option value="">- None -</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>I describe myself another way</option><option>Prefer not to say</option></select></div>
+  <div><label for="eo2">Ethnic background</label><select class="ctl" id="eo2" name="eo2"><option value="">- None -</option><option>Asian</option><option>Black</option><option>Mixed</option><option>White</option><option>Another background</option><option>Prefer not to say</option></select></div>
+  <div><label for="eo3">Age band</label><select class="ctl" id="eo3" name="eo3"><option value="">- None -</option><option>Under 21</option><option>21-24</option><option>25-34</option><option>35+</option><option>Prefer not to say</option></select></div>
+  <div><label for="eo4">Do you consider yourself disabled?</label><select class="ctl" id="eo4" name="eo4"><option value="">- None -</option><option>Yes</option><option>No</option><option>Prefer not to say</option></select></div>
+ </div></div>
+<p><label><input type="checkbox" name="q501" value="1" required> I have read the candidate privacy notice and consent to my data being processed <span class="r">*</span></label></p>
+<p><label><input type="checkbox" name="q502" value="1"> Tell me about insight days, webinars and other vacancies</label></p>
+<input type="submit" value="Submit">
+</form>
+</div>
+</body>
+</html>

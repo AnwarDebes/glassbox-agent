@@ -1,0 +1,14 @@
+<h1>{{Ledige jobber fra nord til sør||Jobs from north to south}}</h1>
+%%search%%
+<h2>{{Populære fagfelt||Popular fields}}</h2>
+<ul class="felter">%%fields%%</ul>
+<h2>{{Sist lagt ut||Latest vacancies}}</h2>
+<ul class="liste">%%latest%%</ul>
+<p><a href="/stillinger">{{Se alle %%count%% stillinger||See all %%count%% vacancies}}</a></p>
+<section class="varsel" aria-labelledby="varsel-h">
+  <h2 id="varsel-h">{{Få nye jobber på e-post||Get new jobs by e-mail}}</h2>
+  <form action="/varsel" method="post">
+    <input type="email" name="varsel_epost" aria-label="{{E-post for jobbvarsel||E-mail for job alerts}}" placeholder="{{navn@epost.example||name@mail.example}}">
+    <button type="submit">{{Start varsel||Start alert}}</button>
+  </form>
+</section>

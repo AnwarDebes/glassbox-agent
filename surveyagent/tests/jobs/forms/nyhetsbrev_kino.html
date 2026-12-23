@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik ble filmsommeren – Lerretet kino</title>
+<style>
+body{margin:0;background:#141414;color:#ddd;font:17px/1.6 "Segoe UI",sans-serif}
+.linje{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#000}.linje input{background:#222;border:0;color:#fff;padding:8px 14px;border-radius:20px}
+article{max-width:680px;margin:0 auto;padding:30px 20px}.brev{background:#f7c948;color:#141414;border-radius:12px;padding:24px 28px;margin:36px 0}
+.brev .inn{display:flex;gap:8px;flex-wrap:wrap}.brev .inn input{flex:1 1 180px;border:0;padding:13px;font:inherit}.brev button{background:#141414;color:#f7c948;border:0;padding:13px 26px;font:inherit}
+.usynlig{opacity:0;position:absolute;top:0;left:0;height:0;width:0;z-index:-1}
+</style>
+</head>
+<body>
+<div class="linje"><b>LERRETET</b><form action="#sok" method="get"><input type="search" name="q" placeholder="Finn en film"></form></div>
+<article>
+<h1>Regnet reddet sommeren</h1>
+<p>Vi hadde bestilt sol, men fikk 41 dager med regn. For en kino med lekk markise var det nesten for mye av det gode. Likevel ble juli den beste måneden siden vi åpnet dørene.</p>
+<p>Mest sett var en stillferdig film om en fyrvokter og en geit. Den gikk i ni uker, og geita kom innom to ganger.</p>
+<div class="brev">
+<h2>Programmet rett i innboksen</h2>
+<p>Hver torsdag klokka ni. Du melder deg av når du vil.</p>
+<form action="#brev" method="post">
+<div class="inn"><input type="text" name="FNAME" placeholder="Fornavn (frivillig)"><input type="email" name="EMAIL" placeholder="E-postadressen din *" required><button type="submit">Meld meg på</button></div>
+<p>Jeg vil helst høre om
+<label><input type="checkbox" name="group[7][1]" value="1"> familiefilm</label> <label><input type="checkbox" name="group[7][2]" value="1"> dokumentar</label> <label><input type="checkbox" name="group[7][4]" value="1"> skrekk</label></p>
+<input class="usynlig" type="text" name="b_4c1d_77" tabindex="-1" autocomplete="off" value="" aria-hidden="true">
+<p><label><input type="checkbox" name="gdpr[1]" value="Y" required> Ja, Lerretet kan sende meg ukeprogrammet på e-post *</label></p>
+</form>
+</div>
+<p>I høst får vi nye stoler. De gamle selges i foajeen lørdag, førstemann til mølla.</p>
+</article>
+</body>
+</html>

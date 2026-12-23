@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="%%ad_lang%%">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%title%% – {{spørsmål til deg||questions for you}}</title>
+<style>
+body{margin:0;background:#fff;color:#202124;font:17px/1.5 "Franklin Gothic Medium","Arial Narrow",Arial,sans-serif}
+.kol{max-width:680px;margin:0 auto;padding:34px 20px 80px}
+.sp{border-left:6px solid #e0a526;background:#fffaf0;padding:16px 22px;margin:0 0 18px}.mangler{border-left-color:#c62828;background:#fff1f0}
+.sp h3{margin:0 0 10px;font-size:18px;font-weight:600}
+.svar{display:block;padding:5px 0;cursor:pointer}
+.knapper{display:flex;flex-wrap:wrap;gap:8px}
+.knapper input{position:absolute;opacity:0;width:1px;height:1px}
+.knapper label{border:2px solid #e0a526;border-radius:30px;padding:9px 20px;cursor:pointer;background:#fff}
+.knapper input:checked+label{background:#e0a526;color:#fff}.knapper input:focus+label{outline:3px solid #202124}
+.sp input[type=text],.sp input[type=email],.sp input[type=tel],.sp textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #bbb}
+.svarfeil{color:#c62828;display:block;font-style:normal;margin-top:6px}
+.ferdig{background:#202124;color:#fff;border:0;font:inherit;padding:15px 44px;cursor:pointer}
+.oppsum{color:#c62828;font-size:18px}
+</style>
+</head>
+<body>
+<div class="kol">
+<p><a href="%%ad_url%%">%%employer%%</a></p>
+<h1>%%title%%</h1>
+<p>{{Svar på spørsmålene, så vet både du og vi om dette kan passe. Stjerne betyr at du må svare.||Answer the questions so that both you and we know whether this could be a match. A star means you must answer.}}</p>
+%%summary%%
+<form method="post" action="%%action%%" enctype="multipart/form-data">
+%%questions%%
+<div class="sp%%ec:navn%%"><h3 id="q_navn">{{Fullt navn||Full name}} *</h3><input type="text" name="navn" aria-labelledby="q_navn" value="%%v:navn%%">%%e:navn%%</div>
+<div class="sp%%ec:epost%%"><h3 id="q_epost">{{E-post||E-mail}} *</h3><input type="email" name="epost" aria-labelledby="q_epost" value="%%v:epost%%">%%e:epost%%</div>
+<div class="sp%%ec:telefon%%"><h3 id="q_tlf">{{Telefon||Telephone}} *</h3><input type="tel" name="telefon" aria-labelledby="q_tlf" value="%%v:telefon%%">%%e:telefon%%</div>
+<div style="display:none"><h3>{{Hjemmeside||Homepage}}</h3><input type="text" name="hjemmeside" value=""></div>
+<div class="sp%%ec:cv%%"><h3 id="q_cv">{{Legg ved CV||Attach your CV}} *</h3><input type="file" name="cv" aria-labelledby="q_cv">%%e:cv%%</div>
+<div class="sp%%ec:tillegg%%"><h3 id="q_till">{{Er det noe mer vi bør vite?||Is there anything else we should know?}}</h3><textarea name="tillegg" rows="4" aria-labelledby="q_till">%%v:tillegg%%</textarea>%%e:tillegg%%</div>
+<div class="sp%%ec:personvern%%"><label class="svar"><input type="checkbox" name="personvern" value="1" %%ch:personvern=1%%> {{Jeg gir samtykke til at søknaden lagres til stillingen er besatt||I consent to my application being stored until the position is filled}} *</label>%%e:personvern%%</div>
+<button class="ferdig" type="submit">{{Ferdig, send inn||Done, send it}}</button>
+</form>
+</div>
+</body>
+</html>

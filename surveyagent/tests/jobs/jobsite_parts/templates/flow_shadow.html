@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%title%% | %%employer%%</title>
+<style>body{margin:0;background:#fffdf7;color:#1c1c28;font-family:Optima,Candara,sans-serif}jx-page:not(:defined){visibility:hidden}</style>
+</head>
+<body>
+<jx-page heading="%%title%%" sub="%%employer%%" back="%%ad_url%%">
+  <jx-apply endpoint="%%action%%"></jx-apply>
+</jx-page>
+<script>
+(function () {
+  var BASE = '<style>:host{display:block;margin:0 0 20px;font:16px/1.45 Optima,Candara,sans-serif}label,.cap{display:block;font-weight:600;margin-bottom:5px}.opt{font-weight:400;color:#777}input,textarea,select{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #c9bfa6;border-radius:4px;background:#fff}.err{color:#a4161a;font-size:14px;min-height:0}:host([bad]) input,:host([bad]) textarea,:host([bad]) select{border-color:#a4161a}</style>';
+  var OPTIONAL = '{{valgfritt||optional}}';
+
+  class Field extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      var root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = BASE + this.markup() + '<div class="err" role="alert"></div>';
+      this.ready && this.ready(root);
+    }
+    cap() { return this.getAttribute('label') + (this.hasAttribute('required') ? ' *' : ' <span class="opt">(' + OPTIONAL + ')</span>'); }
+    get name() { return this.getAttribute('name'); }
+    get control() { return this.shadowRoot.querySelector('input,textarea,select'); }
+    put(fd) { if (this.control.value) fd.append(this.name, this.control.value); }
+    set error(t) { this.shadowRoot.querySelector('.err').textContent = t || ''; this.toggleAttribute('bad', !!t); }
+  }
+  customElements.define('jx-text', class extends Field {
+    markup() { return '<label for="c">' + this.cap() + '</label><input id="c" type="' + (this.getAttribute('type') || 'text') + '"' + (this.getAttribute('hint') ? ' placeholder="' + this.getAttribute('hint') + '"' : '') + '>'; }
+  });
+  customElements.define('jx-area', class extends Field {
+    markup() { return '<label for="c">' + this.cap() + '</label><textarea id="c" rows="5"></textarea>'; }
+  });
+  customElements.define('jx-choice', class extends Field {
+    markup() { return '<label for="c">' + this.cap() + '</label><select id="c"><option value=""></option></select>'; }
+    ready(root) {
+      var sel = root.querySelector('select');
+      this.querySelectorAll('jx-option').forEach(function (o) { sel.add(new Option(o.textContent, o.getAttribute('value'))); });
+    }
+  });
+  customElements.define('jx-tick', class extends Field {
+    markup() { return '<style>label{font-weight:400;display:flex;gap:10px;align-items:flex-start}input{width:auto;margin-top:4px}</style><label><input type="checkbox" value="yes"><span><slot></slot>' + (this.hasAttribute('required') ? ' *' : '') + '</span></label>'; }
+    put(fd) { if (this.control.checked) fd.append(this.name, 'yes'); }
+  });
+  customElements.define('jx-switch', class extends Field {
+    markup() { return '<style>button{width:52px;height:28px;border-radius:14px;border:0;background:#c9bfa6;position:relative;vertical-align:middle;cursor:pointer}button::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}button[aria-checked=true]{background:#386641}button[aria-checked=true]::after{left:27px}span{margin-left:10px}</style><button type="button" role="switch" aria-checked="false" aria-labelledby="t"></button><span id="t"><slot></slot></span>'; }
+    ready(root) { var b = root.querySelector('button'); b.addEventListener('click', function () { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); }); }
+    put(fd) { if (this.shadowRoot.querySelector('button').getAttribute('aria-checked') === 'true') fd.append(this.name, 'yes'); }
+  });
+  customElements.define('jx-file', class extends Field {
+    markup() { return '<style>.b{display:inline-block;border:2px dashed #386641;border-radius:4px;padding:12px 20px;cursor:pointer;font-weight:400}input{display:none}</style><div class="cap">' + this.cap() + '</div><label class="b"><input type="file" accept=".pdf,.doc,.docx,.odt,.rtf,.txt"><span class="n">{{Bla gjennom||Browse}}</span></label>'; }
+    ready(root) { var i = root.querySelector('input'); i.addEventListener('change', function () { root.querySelector('.n').textContent = i.files.length ? i.files[0].name : '{{Bla gjennom||Browse}}'; }); }
+    put(fd) { var f = this.shadowRoot.querySelector('input').files; if (f.length) fd.append(this.name, f[0], f[0].name); }
+  });
+  customElements.define('jx-page', class extends HTMLElement {
+    connectedCallback() {
+      var r = this.attachShadow({ mode: 'open' });
+      r.innerHTML = '<style>.h{background:#386641;color:#fff;padding:30px 24px}.h a{color:#fff}.h h1{margin:6px 0 0;font-weight:500}.m{max-width:600px;margin:0 auto;padding:28px 20px 70px}</style><div class="h"><a></a><h1></h1><p></p></div><div class="m"><slot></slot></div>';
+      r.querySelector('a').textContent = '{{← Til annonsen||← To the ad}}'; r.querySelector('a').href = this.getAttribute('back');
+      r.querySelector('h1').textContent = this.getAttribute('heading'); r.querySelector('p').textContent = this.getAttribute('sub');
+    }
+  });
+  customElements.define('jx-apply', class extends HTMLElement {
+    connectedCallback() {
+      var self = this, r = this.attachShadow({ mode: 'open' });
+      r.innerHTML = '<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.send{background:#bc4749;color:#fff;border:0;border-radius:4px;padding:14px 40px;font:600 17px Optima,Candara,sans-serif;cursor:pointer}.top{color:#a4161a;font-weight:600}</style><div class="body">' +
+        '<div class="top" role="alert"></div>' +
+        '<div class="two"><jx-text name="given_name" label="{{Fornavn||First name}}" required></jx-text><jx-text name="family_name" label="{{Etternavn||Last name}}" required></jx-text></div>' +
+        '<jx-text name="mail" type="email" label="{{E-post||E-mail}}" required></jx-text>' +
+        '<jx-text name="phone" type="tel" label="{{Telefon||Phone}}" required></jx-text>' +
+        '<jx-text name="current_role" label="{{Hva gjør du nå?||What do you do at the moment?}}" hint="{{Stilling eller studium||Job or studies}}"></jx-text>' +
+        '<jx-text name="available_from" label="{{Ledig fra||Available from}}" hint="{{f.eks. 1. mars||e.g. 1 March}}"></jx-text>' +
+        '<jx-switch name="relocate">{{Jeg kan flytte||I am able to relocate}}</jx-switch>' +
+        '<jx-area name="why" label="{{Hvorfor vil du jobbe her?||Why do you want to work here?}}"></jx-area>' +
+        '<jx-file name="resume" label="{{Last opp CV||Upload your CV}}" required></jx-file>' +
+        '<jx-choice name="heard" label="{{Hvordan fant du oss?||How did you find us?}}"><jx-option value="search">{{Søkte på nettet||Searched the web}}</jx-option><jx-option value="board">{{Jobbportal||Job board}}</jx-option><jx-option value="friend">{{Tips fra en venn||Tip from a friend}}</jx-option><jx-option value="event">{{Messe eller arrangement||Fair or event}}</jx-option></jx-choice>' +
+        '<jx-tick name="privacy" required>{{Jeg har lest og godtar personvernvilkårene||I have read and accept the privacy terms}}</jx-tick>' +
+        '<jx-tick name="updates">{{Hold meg oppdatert om nye stillinger og arrangementer||Keep me posted about new jobs and events}}</jx-tick>' +
+        '<button class="send" type="button">{{Send søknaden min||Send my application}}</button></div>';
+      var fields = [].slice.call(r.querySelectorAll('[name]')), send = r.querySelector('.send'), top = r.querySelector('.top');
+      send.addEventListener('click', function () {
+        var fd = new FormData();
+        fields.forEach(function (f) { f.error = ''; f.put(fd); });
+        send.disabled = true; top.textContent = '';
+        fetch(self.getAttribute('endpoint'), { method: 'POST', body: fd }).then(function (x) { return x.json(); }).then(function (d) {
+          send.disabled = false;
+          if (d.ok) {
+            r.querySelector('.body').innerHTML = '<h2>{{Søknaden er sendt||Your application is on its way}}</h2><p>{{Ta vare på dette nummeret||Keep this number}}: <b class="ref">' + d.ref + '</b></p>';
+            return;
+          }
+          top.textContent = d.message || '';
+          fields.forEach(function (f) { if (d.errors && d.errors[f.name]) f.error = d.errors[f.name]; });
+          r.querySelector('.body').scrollIntoView();
+        });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

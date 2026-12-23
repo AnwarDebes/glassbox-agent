@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{no||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Registrer kandidat||Register candidate}}</title>
+<style>
+body{margin:0;background:#dfe7dd;font:16px/1.5 "Century Gothic",Verdana,sans-serif;color:#13301f}
+form{background:#fff;max-width:760px;margin:30px auto;padding:30px 40px;border-radius:4px}
+.linje{display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:start;padding:10px 0}
+.linje>label,.linje>.lab{padding-top:9px;text-align:right;font-size:15px}
+.linje input[type=text],.linje input[type=email],.linje input[type=tel],.linje select{width:100%;box-sizing:border-box;padding:9px;font:inherit;border:0;border-bottom:2px solid #7fa08a;background:#f3f7f3}
+.tlf{display:flex;gap:8px}.tlf select{flex:0 0 190px;width:190px!important}
+.feil input,.feil select{border-bottom-color:#c1121f}.melding-feil{color:#c1121f;display:block}
+.topp-feil{background:#c1121f;color:#fff;padding:10px 14px}
+.kr{border:1px solid #13301f;background:#13301f;color:#fff;padding:13px 40px;font:inherit;cursor:pointer}
+.dekk{opacity:0;position:absolute;pointer-events:none;height:0}
+@media(max-width:640px){.linje{grid-template-columns:1fr}.linje>label,.linje>.lab{text-align:left}}
+</style>
+</head>
+<body>
+<form action="%%action%%" method="post" enctype="multipart/form-data">
+  <p><a href="%%ad_url%%">{{Avbryt og gå tilbake||Cancel and go back}}</a></p>
+  <h1 style="font-weight:400">{{Søk jobb som||Apply to work as}} %%title%%</h1>
+  <p>%%employer%%</p>
+  %%summary%%
+  <div class="linje%%ec:kandidat[fornavn]%%"><label for="kandidat_fornavn">{{Fornavn(e)||First name(s)}} ({{påkrevd||required}})</label><div><input type="text" id="kandidat_fornavn" name="kandidat[fornavn]" value="%%v:kandidat[fornavn]%%">%%e:kandidat[fornavn]%%</div></div>
+  <div class="dekk" aria-hidden="true"><label for="kandidat_mn2">{{Mellomnavn 2||Middle name 2}}</label><input type="text" id="kandidat_mn2" name="kandidat[mellomnavn2]" tabindex="-1" autocomplete="off"></div>
+  <div class="linje%%ec:kandidat[etternavn]%%"><label for="kandidat_etternavn">{{Etternavn||Surname}} ({{påkrevd||required}})</label><div><input type="text" id="kandidat_etternavn" name="kandidat[etternavn]" value="%%v:kandidat[etternavn]%%">%%e:kandidat[etternavn]%%</div></div>
+  <div class="linje%%ec:kandidat[epost]%%"><label for="kandidat_epost">{{E-postadresse||Email address}} ({{påkrevd||required}})</label><div><input type="text" id="kandidat_epost" name="kandidat[epost]" value="%%v:kandidat[epost]%%">%%e:kandidat[epost]%%</div></div>
+  <div class="linje%%ec:kandidat[telefon]%%%%ec:kandidat[landkode]%%"><label for="kandidat_telefon">{{Telefonnummer (uten landkode)||Phone number (without country code)}} ({{påkrevd||required}})</label>
+    <div><div class="tlf"><select name="kandidat[landkode]" aria-label="{{Landkode||Country code}}"><option value="">{{Landkode …||Country code …}}</option>%%opts:kandidat[landkode]%%</select><input type="tel" id="kandidat_telefon" name="kandidat[telefon]" value="%%v:kandidat[telefon]%%"></div>%%e:kandidat[landkode]%%%%e:kandidat[telefon]%%</div></div>
+  <div class="linje%%ec:kandidat[nasjonalitet]%%"><label for="kandidat_nasj">{{Statsborgerskap||Citizenship}} ({{påkrevd||required}})</label><div><select id="kandidat_nasj" name="kandidat[nasjonalitet]"><option value="">{{Velg …||Select …}}</option>%%opts:kandidat[nasjonalitet]%%</select>%%e:kandidat[nasjonalitet]%%</div></div>
+  <div class="linje%%ec:kandidat[tillatelse]%%"><label for="kandidat_till">{{Oppholds- og arbeidstillatelse||Residence and work permit}} ({{påkrevd||required}})</label><div><select id="kandidat_till" name="kandidat[tillatelse]"><option value="">{{Velg …||Select …}}</option>%%opts:kandidat[tillatelse]%%</select>%%e:kandidat[tillatelse]%%</div></div>
+  <div class="linje"><label for="kandidat_kjonn">{{Kjønn (frivillig, bare til statistikk)||Gender (voluntary, for statistics only)}}</label><div><select id="kandidat_kjonn" name="kandidat[kjonn]"><option value=""></option>%%opts:kandidat[kjonn]%%</select></div></div>
+  <div class="linje"><label for="kandidat_sert">{{Høyeste førerkortklasse||Highest driving licence class}}</label><div><select id="kandidat_sert" name="kandidat[sertifikat]"><option value="">{{Velg …||Select …}}</option>%%opts:kandidat[sertifikat]%%</select></div></div>
+  <div class="linje"><label for="kandidat_start">{{Kan starte||Can start}}</label><div><select id="kandidat_start" name="kandidat[start]"><option value="">{{Velg …||Select …}}</option>%%opts:kandidat[start]%%</select></div></div>
+  <div class="linje"><span class="lab">{{Trenger du hjelp til å finne bolig?||Do you need help finding a place to live?}}</span><div style="padding-top:9px"><input type="radio" id="bolig1" name="kandidat[bolig]" value="1" %%ch:kandidat[bolig]=1%%><label for="bolig1"> {{Ja||Yes}} </label> &nbsp; <input type="radio" id="bolig0" name="kandidat[bolig]" value="0" %%ch:kandidat[bolig]=0%%><label for="bolig0"> {{Nei||No}}</label></div></div>
+  <div class="linje%%ec:cv_fil%%"><label for="cv_fil">{{CV på norsk eller engelsk||CV in Norwegian or English}} ({{påkrevd||required}})</label><div><input type="file" id="cv_fil" name="cv_fil">%%e:cv_fil%%</div></div>
+  <div class="linje"><label for="brev_fil">{{Søknad||Letter of application}}</label><div><input type="file" id="brev_fil" name="brev_fil">%%e:brev_fil%%</div></div>
+  <div class="linje%%ec:samtykke%%"><span></span><div><input type="checkbox" id="samtykke" name="samtykke" value="ja" %%ch:samtykke=ja%%> <label for="samtykke">{{Jeg godtar at opplysningene deles med arbeidsgiveren i annonsen||I agree that my details are shared with the employer in the ad}} ({{påkrevd||required}})</label>%%e:samtykke%%</div></div>
+  <div class="linje"><span></span><div><input type="checkbox" id="sms" name="sms" value="ja" %%ch:sms=ja%%> <label for="sms">{{Ja takk til SMS om andre oppdrag||Yes please to text messages about other assignments}}</label></div></div>
+  <div class="linje"><span></span><div><button class="kr" type="submit">{{Registrer||Register}}</button></div></div>
+</form>
+</body>
+</html>

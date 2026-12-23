@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an appointment | Gravelwick Family Dentistry</title>
+<style>
+body{margin:0;background:#eaf6f6;font:15px/1.5 "Lucida Grande",Lucida,sans-serif;color:#2b2d42}
+.frm{list-style:none;max-width:752px;margin:20px auto;background:#fff;padding:30px 38px;border-radius:3px}.frm li{padding:12px 0;clear:both}
+.lt{display:block;font-weight:700;margin-bottom:9px}.sub{display:inline-block;vertical-align:top;margin-right:10px}.sub label{display:block;font-size:11px;color:#57647e;margin-top:4px}
+.frm input[type=text],.frm input[type=email],.frm input[type=date],.frm select,.frm textarea{border:1px solid #b8bdc9;border-radius:4px;padding:8px;font:inherit}.rq{color:#f23a3c;margin-left:4px}
+.frm button{background:#18bd5b;color:#fff;border:0;border-radius:4px;padding:10px 40px;font:inherit}
+</style>
+</head>
+<body>
+<form action="#" method="post">
+<ul class="frm">
+<li><h1>Request an appointment</h1>This is a request. The visit is booked when we call you back.</li>
+<li><span class="lt" id="label_3">Have you been to our office before?<span class="rq">*</span></span><div role="radiogroup" aria-labelledby="label_3"><input type="radio" id="input_3_0" name="q3_before" value="Yes"><label for="input_3_0"> Yes</label> <input type="radio" id="input_3_1" name="q3_before" value="No"><label for="input_3_1"> No, first time</label></div></li>
+<li><span class="lt" id="label_4">Patient name</span><div><span class="sub"><input type="text" id="first_4" name="q4_name[first]" aria-required="true"><label for="first_4">First<span class="rq">*</span></label></span><span class="sub"><input type="text" id="middle_4" name="q4_name[middle]" size="6"><label for="middle_4">Middle</label></span><span class="sub"><input type="text" id="last_4" name="q4_name[last]" aria-required="true"><label for="last_4">Last<span class="rq">*</span></label></span></div></li>
+<li><label class="lt" for="input_5">What do you like to be called?</label><input type="text" id="input_5" name="q5_called"></li>
+<li><label class="lt" for="input_6">Patient's date of birth<span class="rq">*</span></label><input type="text" id="input_6" name="q6_dob" placeholder="MM/DD/YYYY" aria-required="true"></li>
+<li><span class="lt" id="label_7">Phone number<span class="rq">*</span></span><div><span class="sub">( <input type="text" id="input_7_area" name="q7_phone[area]" size="3" maxlength="3" aria-required="true"> ) <label for="input_7_area">Area code</label></span><span class="sub"><input type="text" id="input_7_phone" name="q7_phone[phone]" size="8" maxlength="8" aria-required="true"><label for="input_7_phone">Number</label></span></div></li>
+<li><label class="lt" for="input_8">E-mail</label><input type="email" id="input_8" name="q8_email" size="30"></li>
+<li><label class="lt" for="input_9">First choice of day<span class="rq">*</span></label><input type="date" id="input_9" name="q9_day1" aria-required="true"></li>
+<li><label class="lt" for="input_10">Another day that would do</label><input type="date" id="input_10" name="q10_day2"></li>
+<li><span class="lt" id="label_11">Times that work for you</span><div role="group" aria-labelledby="label_11"><input type="checkbox" id="input_11_0" name="q11_times[]" value="Early"><label for="input_11_0"> Before 10</label> <input type="checkbox" id="input_11_1" name="q11_times[]" value="Mid"><label for="input_11_1"> 10 to 2</label> <input type="checkbox" id="input_11_2" name="q11_times[]" value="Late"><label for="input_11_2"> After 2</label></div></li>
+<li><label class="lt" for="input_12">Reason for the visit<span class="rq">*</span></label><select id="input_12" name="q12_reason" aria-required="true"><option value="">Choose one</option><option>Check-up and cleaning</option><option>Toothache</option><option>Broken tooth</option><option>Second opinion</option></select></li>
+<li><label class="lt" for="input_13">Anything you want the dentist to know</label><textarea id="input_13" name="q13_more" cols="40" rows="4"></textarea></li>
+<li><span class="lt" id="label_14">Are you taking blood thinners?<span class="rq">*</span></span><div role="radiogroup" aria-labelledby="label_14"><input type="radio" id="input_14_0" name="q14_thin" value="Yes"><label for="input_14_0"> Yes</label> <input type="radio" id="input_14_1" name="q14_thin" value="No"><label for="input_14_1"> No</label></div></li>
+<li><label class="lt" for="input_15">Dental insurance company</label><input type="text" id="input_15" name="q15_ins" size="30"></li>
+<li><label class="lt" for="input_16">Member ID on the insurance card</label><input type="text" id="input_16" name="q16_member"></li>
+<li><input type="checkbox" id="input_17" name="q17_remind" value="1"><label for="input_17"> Remind me by text message the day before</label></li>
+<li><input type="checkbox" id="input_18" name="q18_hipaa" value="1" aria-required="true"><label for="input_18"> The practice may keep the health information I have given here<span class="rq">*</span></label></li>
+<li style="display:none">Leave empty: <input type="text" name="website" value=""></li>
+<li><button type="submit">Send request</button></li>
+</ul>
+</form>
+</body>
+</html>

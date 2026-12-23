@@ -1,0 +1,11 @@
+<h1 style="font-size:22px;margin-top:0">{{Opprett bruker||Create an account}}</h1>
+%%alert%%
+<form method="post" action="/konto/ny" novalidate>
+  <input type="hidden" name="neste" value="%%next%%">
+  <div class="group%%ec:reg_navn%%"><label for="rn">{{Fullt navn||Full name}} *</label><input type="text" id="rn" name="reg_navn" value="%%v:reg_navn%%" autocomplete="name">%%e:reg_navn%%</div>
+  <div class="group%%ec:reg_epost%%"><label for="re">{{E-post (blir brukernavnet ditt)||E-mail (this will be your user name)}} *</label><input type="email" id="re" name="reg_epost" value="%%v:reg_epost%%" autocomplete="email">%%e:reg_epost%%</div>
+  <div class="group%%ec:reg_passord%%"><label for="rp">{{Velg et passord||Choose a password}} *</label><input type="password" id="rp" name="reg_passord" autocomplete="new-password"><small>{{Minst 10 tegn, med både bokstaver og tall||At least 10 characters, with both letters and digits}}</small>%%e:reg_passord%%</div>
+  <div class="group%%ec:reg_passord2%%"><label for="rp2">{{Gjenta passordet||Repeat the password}} *</label><input type="password" id="rp2" name="reg_passord2" autocomplete="new-password">%%e:reg_passord2%%</div>
+  <div class="group%%ec:reg_vilkar%%"><label style="font-weight:normal"><input type="checkbox" name="reg_vilkar" value="1" %%ch:reg_vilkar=1%%> {{Jeg godtar brukervilkårene for portalen||I accept the terms of use for the portal}} *</label>%%e:reg_vilkar%%</div>
+  <button class="primary" type="submit">{{Opprett||Create}}</button>
+</form>

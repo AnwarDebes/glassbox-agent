@@ -1,0 +1,384 @@
+{
+ "en01_designer.txt": {
+  "basics": {"name": "Caoimhe Larkspur", "label": "Product designer", "email": "caoimhe@larkspur.example", "phone": "+47 680 51 466", "url": "www.larkspur.example/work", "summary": "Product designer with ten years in retail, banking and public transport. I draw less than I used to and watch more: most of my best work began with somebody getting stuck.", "location": {"address": "Lindemygata 6", "postalCode": "0551", "city": "Oslo", "country": ""}, "profiles": [{"network": "LinkedIn", "url": "linkedin.com/in/caoimhelarkspur"}]},
+  "work": [
+   {"name": "Kettle & Crane Furniture", "position": "Lead product designer", "startDate": "2023-01", "endDate": "", "summary": "", "highlights": ["Responsible for checkout and returns in a web shop with 1.2 million visits a month", "Cut the number of calls about returns by a third", "Mentor for two junior designers"]},
+   {"name": "Moonpenny Bank", "position": "Product designer", "startDate": "2018-09", "endDate": "2022-12", "summary": "", "highlights": ["Redesigned the mortgage application, from 14 screens to 6", "Started the first design system the bank ever had"]},
+   {"name": "Halfmoon Transit", "position": "Junior designer", "startDate": "2016-06", "endDate": "2018-08", "summary": "", "highlights": ["Timetables and signs for 90 bus stops"]}
+  ],
+  "education": [
+   {"institution": "Saltmarsh College of Art", "area": "Visual Communication", "studyType": "BA", "startDate": "2012", "endDate": "2016"}
+  ],
+  "skills": ["Interface design", "Prototyping", "Usability testing", "Design systems", "HTML and CSS", "Workshop facilitation"],
+  "languages": [{"language": "English", "fluency": "native"}, {"language": "Irish", "fluency": "fluent"}, {"language": "Norwegian", "fluency": "B2"}],
+  "certificates": ["Accessibility for designers"]
+ },
+ "en02_teacher.txt": {
+  "basics": {"name": "Gwilym Ashenhurst-Pryce", "label": "Teacher of English and Drama", "email": "gwilym.ashenhurst@post.example", "phone": "+47 68 05 26 35", "url": "", "summary": "I have taught English for twelve years, first in west Wales and since 2019 at an international school in Norway. My lessons are noisy, my marking is not. I have a permanent residence permit in Norway.", "location": {"address": "Flat 3, Kirkebakkgata 20", "postalCode": "4012", "city": "Stavanger", "country": "Norway"}, "profiles": []},
+  "work": [
+   {"name": "Skagenfjord International School", "position": "Head of English", "startDate": "2022-08", "endDate": "", "summary": "", "highlights": ["Lead a department of five and wrote the reading plan for Years 7 to 11", "Exam results in English Literature above the world average three years running"]},
+   {"name": "Skagenfjord International School", "position": "Teacher of English", "startDate": "2019-08", "endDate": "2022-07", "summary": "", "highlights": ["Taught English both as a first and as an additional language"]},
+   {"name": "Penmarrow Comprehensive School", "position": "Teacher of English and Drama", "startDate": "2014-09", "endDate": "2019-07", "summary": "", "highlights": ["Directed the yearly school play, once with 70 pupils and a borrowed tractor"]}
+  ],
+  "education": [
+   {"institution": "Carreg Wen University", "area": "Secondary English", "studyType": "PGCE", "startDate": "2013", "endDate": "2014"},
+   {"institution": "Carreg Wen University", "area": "English Literature and Theatre", "studyType": "BA (Hons)", "startDate": "2010", "endDate": "2013"}
+  ],
+  "skills": ["Curriculum design", "exam marking", "coaching of new teachers", "stage lighting"],
+  "languages": [{"language": "English", "fluency": "from childhood"}, {"language": "Welsh", "fluency": "from childhood"}, {"language": "Norwegian", "fluency": "B2"}],
+  "certificates": ["Safeguarding of children, level 3", "First aid at work"],
+  "references": [
+   {"name": "Dr Philippa Nantcarrow", "reference": "Head of School, Skagenfjord International School, p.nantcarrow@skagenfjord.example, +47 68 05 26 01"},
+   {"name": "Emrys Tolliver", "reference": "former Head of Drama, Penmarrow Comprehensive School, emrys.tolliver@post.example, +44 7700 900 264"}
+  ]
+ },
+ "en03_sales.txt": {
+  "basics": {"name": "Rosalind Quaverley", "label": "Regional Sales Manager", "email": "r.quaverley@post.example", "phone": "(+44) 7700 900 562", "url": "", "summary": "Sales manager who started behind the counter and still likes to meet the customers. Eighteen years in kitchens, office supplies and lamps, the last eight with a team of my own.", "location": {"address": "3 Tannery Mews", "postalCode": "NR9 9ZZ", "city": "Norwich", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Dunmoor Kitchens Ltd", "position": "Regional Sales Manager", "startDate": "2018-04", "endDate": "", "summary": "", "highlights": ["Leads nine sales people across East Anglia", "Took yearly sales from £3.1m to £5.4m in five years", "Rewrote the bonus scheme so that it also counts returned goods"]},
+   {"name": "Pellworth Office Supplies", "position": "Key Account Manager", "startDate": "2012-01", "endDate": "2018-03", "summary": "", "highlights": ["Looked after 40 public sector customers", "Won the county council contract twice in a row"]},
+   {"name": "The Lamp Cupboard", "position": "Sales Assistant, then Assistant Manager", "startDate": "2008", "endDate": "2011-12", "summary": "", "highlights": ["Ran the shop when the owner was away"]}
+  ],
+  "education": [
+   {"institution": "Fenside College", "area": "Business and Marketing", "studyType": "Higher National Diploma", "startDate": "2006", "endDate": "2008"},
+   {"institution": "Larkmere Sixth Form", "area": "French, History and Economics", "studyType": "A-levels", "startDate": "2004", "endDate": "2006"}
+  ],
+  "skills": ["Negotiation", "coaching", "tender writing", "sales forecasting", "customer databases"],
+  "languages": [{"language": "English", "fluency": "native"}, {"language": "French", "fluency": "conversational"}],
+  "certificates": ["Full, clean UK driving licence", "Certificate in Coaching at Work"],
+  "references": [
+   {"name": "Harriet Ormsley", "reference": "Sales Director, Dunmoor Kitchens, 020 7946 0417"},
+   {"name": "Desmond Pikestaff", "reference": "former owner of The Lamp Cupboard, 07700 900 118"}
+  ]
+ },
+ "en03_sales.docx": {
+  "same_as": "en03_sales.txt",
+  "basics": {"name": "Rosalind Quaverley", "label": "Regional Sales Manager", "email": "r.quaverley@post.example", "phone": "(+44) 7700 900 562", "url": "", "summary": "Sales manager who started behind the counter and still likes to meet the customers. Eighteen years in kitchens, office supplies and lamps, the last eight with a team of my own.", "location": {"address": "3 Tannery Mews", "postalCode": "NR9 9ZZ", "city": "Norwich", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Dunmoor Kitchens Ltd", "position": "Regional Sales Manager", "startDate": "2018-04", "endDate": "", "summary": "", "highlights": ["Leads nine sales people across East Anglia", "Took yearly sales from £3.1m to £5.4m in five years", "Rewrote the bonus scheme so that it also counts returned goods"]},
+   {"name": "Pellworth Office Supplies", "position": "Key Account Manager", "startDate": "2012-01", "endDate": "2018-03", "summary": "", "highlights": ["Looked after 40 public sector customers", "Won the county council contract twice in a row"]},
+   {"name": "The Lamp Cupboard", "position": "Sales Assistant, then Assistant Manager", "startDate": "2008", "endDate": "2011-12", "summary": "", "highlights": ["Ran the shop when the owner was away"]}
+  ],
+  "education": [
+   {"institution": "Fenside College", "area": "Business and Marketing", "studyType": "Higher National Diploma", "startDate": "2006", "endDate": "2008"},
+   {"institution": "Larkmere Sixth Form", "area": "French, History and Economics", "studyType": "A-levels", "startDate": "2004", "endDate": "2006"}
+  ],
+  "skills": ["Negotiation", "coaching", "tender writing", "sales forecasting", "customer databases"],
+  "languages": [{"language": "English", "fluency": "native"}, {"language": "French", "fluency": "conversational"}],
+  "certificates": ["Full, clean UK driving licence", "Certificate in Coaching at Work"],
+  "references": [
+   {"name": "Harriet Ormsley", "reference": "Sales Director, Dunmoor Kitchens, 020 7946 0417"},
+   {"name": "Desmond Pikestaff", "reference": "former owner of The Lamp Cupboard, 07700 900 118"}
+  ]
+ },
+ "en04_cleaner.txt": {
+  "basics": {"name": "Ilinca Cireșoiu", "label": "cleaner or housekeeper", "email": "ilinca.ciresoiu@post.example", "phone": "0047 680 52 118", "url": "", "summary": "I work fast and I do not forget the corners. I like to begin early. I have a driving licence, class B, and a car.", "location": {"address": "Dronningbakken 17", "postalCode": "9008", "city": "Tromsø", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Skurefrid Renhold", "position": "Office cleaner", "startDate": "2022-03", "endDate": "", "summary": "Three offices every morning before the people come.", "highlights": []},
+   {"name": "Hotell Morgenkanten", "position": "Room attendant", "startDate": "2015-05", "endDate": "2019-07", "summary": "16 rooms in a day. The last year I also trained the new people.", "highlights": []},
+   {"name": "Soapwort House Cleaning", "position": "Cleaner", "startDate": "2011", "endDate": "2015", "summary": "Cleaner in private houses.", "highlights": []}
+  ],
+  "education": [],
+  "skills": [],
+  "languages": [{"language": "Romanian", "fluency": "mother tongue"}, {"language": "English", "fluency": "good"}, {"language": "Norwegian", "fluency": "I understand most and speak simple"}],
+  "certificates": ["Safe use of chemicals", "Floor machines", "driving licence, class B"],
+  "references": [
+   {"name": "Bjørn-Tore Kvitfjelldal", "reference": "My leader at Skurefrid, telephone 680 52 190"}
+  ],
+  "extra": {"not_work": [{"text": "At home with two small children", "startDate": "2019-08", "endDate": "2022-02"}]}
+ },
+ "en05_engineer.txt": {
+  "basics": {"name": "Marisol T. Ekwueme-Hart", "label": "Licensed mechanical engineer", "email": "marisol.ekwuemehart@mail.example", "phone": "(360) 555-0147", "url": "", "summary": "Licensed mechanical engineer with 13 years in pumps and boilers. Comfortable on the shop floor and in front of a customer. U.S. citizen, willing to relocate to Scandinavia.", "location": {"address": "2200 Gasket Row, Apt. 5", "postalCode": "98000", "city": "Harrow Falls", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Tidecrest Pump Works", "position": "Senior Mechanical Engineer", "startDate": "2019-06", "endDate": "", "summary": "", "highlights": ["Led the redesign of a seawater pump line; field failures dropped by 41%", "Own the tolerance analysis and the design reviews for a team of six", "Moved 1,100 drawings from 2D to 3D CAD without stopping production"]},
+   {"name": "Tidecrest Pump Works", "position": "Mechanical Engineer", "startDate": "2016-08", "endDate": "2019-05", "summary": "", "highlights": ["Ran vibration and fatigue testing"]},
+   {"name": "Copperwhistle Boiler Co.", "position": "Design Engineer", "startDate": "2013-07", "endDate": "2016-07", "summary": "", "highlights": ["Calculated pressure vessels to code and followed them through the welding shop", "Answered questions from 30 field technicians"]}
+  ],
+  "education": [
+   {"institution": "Cascara State University", "area": "Mechanical Engineering", "studyType": "M.S.", "startDate": "", "endDate": "2013"},
+   {"institution": "Cascara State University", "area": "Mechanical Engineering", "studyType": "B.S.", "startDate": "", "endDate": "2011"}
+  ],
+  "skills": ["3D CAD", "finite element analysis", "geometric tolerancing", "pressure vessel design", "root cause analysis", "technical writing"],
+  "languages": [{"language": "English", "fluency": ""}, {"language": "Spanish", "fluency": "professional"}, {"language": "Norwegian", "fluency": "beginner"}],
+  "certificates": ["Professional Engineer, State of Washington"]
+ },
+ "en06_data.txt": {
+  "basics": {"name": "Inês Morgado Fennimore", "label": "Data scientist", "email": "ines@fennimore.example", "phone": "+353 89 011 0274", "url": "fennimore.example/ines", "summary": "Statistician who writes code that other people dare to change. Five years in weather and logistics after a research career in fisheries data. I say so when the data cannot answer the question.", "location": {"address": "", "postalCode": "", "city": "Tromsø", "country": ""}, "profiles": [{"network": "GitHub", "url": "github.com/ines-fennimore-sample"}, {"network": "LinkedIn", "url": "linkedin.com/in/ines-fennimore-sample"}]},
+  "work": [
+   {"name": "Cloudberry Forecasts", "position": "Senior data scientist", "startDate": "2024-10", "endDate": "", "summary": "", "highlights": ["Owns the models behind a storm warning service with 300,000 users", "Brought the forecast error for wind down by 12 per cent", "Set up the weekly review where models are switched off"]},
+   {"name": "Ledger & Loom Logistics", "position": "Data scientist", "startDate": "2021-03", "endDate": "2024-09", "summary": "", "highlights": ["Predicted parcel volumes for 14 depots, one week ahead", "Ran 40 controlled experiments on delivery times"]},
+   {"name": "Skerrymoor University", "position": "Postdoctoral researcher", "startDate": "2018", "endDate": "2021", "summary": "Estimated cod stocks from noisy catch reports.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Skerrymoor University", "area": "applied statistics", "studyType": "PhD", "startDate": "2014", "endDate": "2018"},
+   {"institution": "Universidade de Marévora", "area": "mathematics", "studyType": "MSc", "startDate": "2012", "endDate": "2014"},
+   {"institution": "Universidade de Marévora", "area": "mathematics", "studyType": "BSc", "startDate": "2009", "endDate": "2012"}
+  ],
+  "skills": ["Python", "R", "SQL", "Julia", "Bayesian modelling", "time series", "experiment design", "Git", "Linux", "workflow schedulers"],
+  "languages": [{"language": "Portuguese", "fluency": "native"}, {"language": "English", "fluency": "fluent"}, {"language": "Norwegian", "fluency": "B1"}],
+  "certificates": ["Reproducible Research, advanced level"]
+ },
+ "en06_data.pdf": {
+  "same_as": "en06_data.txt",
+  "basics": {"name": "Inês Morgado Fennimore", "label": "Data scientist", "email": "ines@fennimore.example", "phone": "+353 89 011 0274", "url": "fennimore.example/ines", "summary": "Statistician who writes code that other people dare to change. Five years in weather and logistics after a research career in fisheries data. I say so when the data cannot answer the question.", "location": {"address": "", "postalCode": "", "city": "Tromsø", "country": ""}, "profiles": [{"network": "GitHub", "url": "github.com/ines-fennimore-sample"}, {"network": "LinkedIn", "url": "linkedin.com/in/ines-fennimore-sample"}]},
+  "work": [
+   {"name": "Cloudberry Forecasts", "position": "Senior data scientist", "startDate": "2024-10", "endDate": "", "summary": "", "highlights": ["Owns the models behind a storm warning service with 300,000 users", "Brought the forecast error for wind down by 12 per cent", "Set up the weekly review where models are switched off"]},
+   {"name": "Ledger & Loom Logistics", "position": "Data scientist", "startDate": "2021-03", "endDate": "2024-09", "summary": "", "highlights": ["Predicted parcel volumes for 14 depots, one week ahead", "Ran 40 controlled experiments on delivery times"]},
+   {"name": "Skerrymoor University", "position": "Postdoctoral researcher", "startDate": "2018", "endDate": "2021", "summary": "Estimated cod stocks from noisy catch reports.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Skerrymoor University", "area": "applied statistics", "studyType": "PhD", "startDate": "2014", "endDate": "2018"},
+   {"institution": "Universidade de Marévora", "area": "mathematics", "studyType": "MSc", "startDate": "2012", "endDate": "2014"},
+   {"institution": "Universidade de Marévora", "area": "mathematics", "studyType": "BSc", "startDate": "2009", "endDate": "2012"}
+  ],
+  "skills": ["Python", "R", "SQL", "Julia", "Bayesian modelling", "time series", "experiment design", "Git", "Linux", "workflow schedulers"],
+  "languages": [{"language": "Portuguese", "fluency": "native"}, {"language": "English", "fluency": "fluent"}, {"language": "Norwegian", "fluency": "B1"}],
+  "certificates": ["Reproducible Research, advanced level"]
+ },
+ "en07_warehouse.txt": {
+  "basics": {"name": "Ken Ollerthwaite", "label": "Warehouse and forklift", "email": "", "phone": "07700 900733", "url": "", "summary": "", "location": {"address": "8 Ropewalk Cottages", "postalCode": "HU9 9ZZ", "city": "Hull", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Pebblewick Parcels", "position": "Night warehouse operative", "startDate": "2022", "endDate": "", "summary": "Loads eleven lorries a night.", "highlights": []},
+   {"name": "Thimble & Crate", "position": "Warehouse operative", "startDate": "2010", "endDate": "2021", "summary": "", "highlights": []},
+   {"name": "Bellmouth Cold Store", "position": "Forklift driver", "startDate": "1991", "endDate": "2009", "summary": "Shift leader for fourteen people from 2003.", "highlights": []},
+   {"name": "Saltergate Quays", "position": "Dock hand", "startDate": "1984", "endDate": "1991", "summary": "", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Quillgate High School", "area": "", "studyType": "four O-levels", "startDate": "", "endDate": "1984"}
+  ],
+  "skills": ["Hand-held scanners", "loading plans", "stock counts", "cold stores"],
+  "languages": [],
+  "certificates": ["Counterbalance and reach truck licences"],
+  "extra": {"not_work": [{"text": "Made redundant", "startDate": "2009", "endDate": "2010"}]}
+ },
+ "en08_support.txt": {
+  "basics": {"name": "Annegret Wiesenbökel", "label": "", "email": "annegret.wiesenboekel@post.example", "phone": "+49 (0)30 23125-417", "url": "", "summary": "", "location": {"address": "Lindenkolk 12", "postalCode": "10999", "city": "Berlin", "country": "Germany"}, "profiles": []},
+  "work": [
+   {"name": "Kastanienblatt Versand GmbH", "position": "Customer support specialist (German and English)", "startDate": "2023-02", "endDate": "", "summary": "Answers about 60 written enquiries a day. Keeps the help pages in both languages up to date.", "highlights": []},
+   {"name": "Flusslicht Energie GmbH", "position": "Support agent, first level", "startDate": "2019-09", "endDate": "2023-01", "summary": "Telephone support for private customers. Trained six new colleagues.", "highlights": []},
+   {"name": "Dental practice at Kiebitzgrund", "position": "Office assistant", "startDate": "2017-10", "endDate": "2019-08", "summary": "Appointments, invoices and nervous patients.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Kiebitzgrund Vocational School", "area": "office administrator", "studyType": "Vocational training", "startDate": "2014-08", "endDate": "2017-07"},
+   {"institution": "Rohrdommel Gymnasium", "area": "", "studyType": "Abitur", "startDate": "2004-08", "endDate": "2013-06"}
+  ],
+  "skills": ["Ticket systems", "knowledge bases", "complaint handling", "spreadsheets", "touch typing"],
+  "languages": [{"language": "German", "fluency": "native"}, {"language": "English", "fluency": "C1"}, {"language": "Dutch", "fluency": "A2"}],
+  "certificates": [],
+  "extra": {"born": "1994-02-14", "nationality": "German"}
+ },
+ "no01_utvikler.txt": {
+  "basics": {"name": "Ylva Tindeskar", "label": "Systemutvikler", "email": "ylva@tindeskar.example", "phone": "+47 680 50 213", "url": "tindeskar.example", "summary": "Backend-utvikler som trives best nær databasen. Jeg har bygget booking og betaling som folk bruker uten å tenke over det, og rydder heller i gammel kode enn å skrive den på nytt.", "location": {"address": "Rosenlundhaugen 8", "postalCode": "7046", "city": "Trondheim", "country": ""}, "profiles": [{"network": "GitHub", "url": "github.com/ylvatindeskar"}]},
+  "work": [
+   {"name": "Flåtten Reiseteknikk AS", "position": "Seniorutvikler", "startDate": "2021-03", "endDate": "", "summary": "", "highlights": ["Faglig leder for fire utviklere som drifter bestillingsløsningen til 60 hurtigbåter", "Delte en ti år gammel kodebase i sju tjenester uten nedetid", "Innførte vaktordning og halverte antallet nattlige alarmer"]},
+   {"name": "Kvitveisen Betaling AS", "position": "Systemutvikler", "startDate": "2016-08", "endDate": "2021-02", "summary": "", "highlights": ["Skrev avstemmingen mot tre banker i Kotlin", "Fadder for sommerstudentene tre år på rad"]},
+   {"name": "Studentsamvirket Huldra", "position": "Utvikler", "startDate": "2014", "endDate": "2016", "summary": "Holdt romreservasjon og medlemsregister i live ved siden av studiene.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Fjellvåk universitet", "area": "datateknologi", "studyType": "Master", "startDate": "2014", "endDate": "2016"},
+   {"institution": "Fjellvåk universitet", "area": "informatikk", "studyType": "Bachelor", "startDate": "2011", "endDate": "2014"}
+  ],
+  "skills": ["Kotlin", "Go", "SQL", "Linux", "Hendelsesdrevne systemer", "Ytelsesmåling"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Engelsk", "fluency": "flytende"}, {"language": "Tysk", "fluency": "litt"}],
+  "certificates": ["Sikker utvikling i praksis", "Sertifisert systemarkitekt, nivå 1"]
+ },
+ "no01_utvikler.pdf": {
+  "same_as": "no01_utvikler.txt",
+  "basics": {"name": "Ylva Tindeskar", "label": "Systemutvikler", "email": "ylva@tindeskar.example", "phone": "+47 680 50 213", "url": "tindeskar.example", "summary": "Backend-utvikler som trives best nær databasen. Jeg har bygget booking og betaling som folk bruker uten å tenke over det, og rydder heller i gammel kode enn å skrive den på nytt.", "location": {"address": "Rosenlundhaugen 8", "postalCode": "7046", "city": "Trondheim", "country": ""}, "profiles": [{"network": "GitHub", "url": "github.com/ylvatindeskar"}]},
+  "work": [
+   {"name": "Flåtten Reiseteknikk AS", "position": "Seniorutvikler", "startDate": "2021-03", "endDate": "", "summary": "", "highlights": ["Faglig leder for fire utviklere som drifter bestillingsløsningen til 60 hurtigbåter", "Delte en ti år gammel kodebase i sju tjenester uten nedetid", "Innførte vaktordning og halverte antallet nattlige alarmer"]},
+   {"name": "Kvitveisen Betaling AS", "position": "Systemutvikler", "startDate": "2016-08", "endDate": "2021-02", "summary": "", "highlights": ["Skrev avstemmingen mot tre banker i Kotlin", "Fadder for sommerstudentene tre år på rad"]},
+   {"name": "Studentsamvirket Huldra", "position": "Utvikler", "startDate": "2014", "endDate": "2016", "summary": "Holdt romreservasjon og medlemsregister i live ved siden av studiene.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Fjellvåk universitet", "area": "datateknologi", "studyType": "Master", "startDate": "2014", "endDate": "2016"},
+   {"institution": "Fjellvåk universitet", "area": "informatikk", "studyType": "Bachelor", "startDate": "2011", "endDate": "2014"}
+  ],
+  "skills": ["Kotlin", "Go", "SQL", "Linux", "Hendelsesdrevne systemer", "Ytelsesmåling"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Engelsk", "fluency": "flytende"}, {"language": "Tysk", "fluency": "litt"}],
+  "certificates": ["Sikker utvikling i praksis", "Sertifisert systemarkitekt, nivå 1"]
+ },
+ "no02_sjukepleiar.txt": {
+  "basics": {"name": "Anbjørg Røyrvatn", "label": "Sjukepleiar med vidareutdanning i geriatri", "email": "anbjorg.royrvatn@epost.example", "phone": "680 53 107", "url": "", "summary": "Sjukepleiar med meir enn tjue års erfaring frå sjukehus, sjukeheim og heimeteneste. Eg er roleg når det hastar, og er van med å rettleie både studentar og nytilsette. Likar best arbeid der eg rekk å bli kjend med folk.", "location": {"address": "Øvre Elvebakken 3", "postalCode": "6800", "city": "Førde", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Elveglytt sjukeheim", "position": "Avdelingssjukepleiar", "startDate": "2019-08", "endDate": "", "summary": "Fag- og personalansvar for 24 tilsette ved ei avdeling for menneske med demens. Set opp turnus, følgjer opp avvik og har ansvar for medisinrommet.", "highlights": []},
+   {"name": "Sunnanåsen sjukehus", "position": "Sjukepleiar", "startDate": "2012-03", "endDate": "2019-07", "summary": "Tredelt turnus. Kontaktsjukepleiar for pasientar med hjartesvikt. Ansvarleg for opplæringa då posten fekk nytt journalsystem.", "highlights": []},
+   {"name": "Naustvika kommune", "position": "Sjukepleiar", "startDate": "2010-08", "endDate": "2012-02", "summary": "Sårstell, medisinering og kreftomsorg i heimen.", "highlights": []},
+   {"name": "Straumsneset bu- og behandlingssenter", "position": "Sjukepleiar", "startDate": "2003-06", "endDate": "2008-05", "summary": "Kvelds- og nattevakter. Rettleia studentar i praksis.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Høgskulen Vesterfjorden", "area": "geriatri", "studyType": "Vidareutdanning", "startDate": "2016", "endDate": "2018"},
+   {"institution": "Høgskulen Vesterfjorden", "area": "sjukepleie", "studyType": "Bachelor", "startDate": "2000", "endDate": "2003"},
+   {"institution": "Solstranda vidaregåande skule", "area": "Allmennfag", "studyType": "", "startDate": "1995", "endDate": "1998"}
+  ],
+  "skills": ["Elektronisk pasientjournal", "turnusplanlegging", "avvikshandtering", "sårstell"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Engelsk", "fluency": "godt"}, {"language": "Tysk", "fluency": "skulekunnskapar"}],
+  "certificates": ["Autorisert sjukepleiar", "Avansert hjarte- og lungeredning", "Lindrande behandling, grunnkurs", "Kurs for praksisrettleiarar"],
+  "references": [
+   {"name": "Oddny Kvalshaugen", "reference": "einingsleiar, Elveglytt sjukeheim, tlf. 680 53 120"},
+   {"name": "Leif-Arne Storegjerde", "reference": "overlege, Sunnanåsen sjukehus, tlf. 680 53 244"}
+  ],
+  "extra": {"born": "1979-09-17"}
+ },
+ "no02_sjukepleiar.pdf": {
+  "same_as": "no02_sjukepleiar.txt",
+  "basics": {"name": "Anbjørg Røyrvatn", "label": "Sjukepleiar med vidareutdanning i geriatri", "email": "anbjorg.royrvatn@epost.example", "phone": "680 53 107", "url": "", "summary": "Sjukepleiar med meir enn tjue års erfaring frå sjukehus, sjukeheim og heimeteneste. Eg er roleg når det hastar, og er van med å rettleie både studentar og nytilsette. Likar best arbeid der eg rekk å bli kjend med folk.", "location": {"address": "Øvre Elvebakken 3", "postalCode": "6800", "city": "Førde", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Elveglytt sjukeheim", "position": "Avdelingssjukepleiar", "startDate": "2019-08", "endDate": "", "summary": "Fag- og personalansvar for 24 tilsette ved ei avdeling for menneske med demens. Set opp turnus, følgjer opp avvik og har ansvar for medisinrommet.", "highlights": []},
+   {"name": "Sunnanåsen sjukehus", "position": "Sjukepleiar", "startDate": "2012-03", "endDate": "2019-07", "summary": "Tredelt turnus. Kontaktsjukepleiar for pasientar med hjartesvikt. Ansvarleg for opplæringa då posten fekk nytt journalsystem.", "highlights": []},
+   {"name": "Naustvika kommune", "position": "Sjukepleiar", "startDate": "2010-08", "endDate": "2012-02", "summary": "Sårstell, medisinering og kreftomsorg i heimen.", "highlights": []},
+   {"name": "Straumsneset bu- og behandlingssenter", "position": "Sjukepleiar", "startDate": "2003-06", "endDate": "2008-05", "summary": "Kvelds- og nattevakter. Rettleia studentar i praksis.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Høgskulen Vesterfjorden", "area": "geriatri", "studyType": "Vidareutdanning", "startDate": "2016", "endDate": "2018"},
+   {"institution": "Høgskulen Vesterfjorden", "area": "sjukepleie", "studyType": "Bachelor", "startDate": "2000", "endDate": "2003"},
+   {"institution": "Solstranda vidaregåande skule", "area": "Allmennfag", "studyType": "", "startDate": "1995", "endDate": "1998"}
+  ],
+  "skills": ["Elektronisk pasientjournal", "turnusplanlegging", "avvikshandtering", "sårstell"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Engelsk", "fluency": "godt"}, {"language": "Tysk", "fluency": "skulekunnskapar"}],
+  "certificates": ["Autorisert sjukepleiar", "Avansert hjarte- og lungeredning", "Lindrande behandling, grunnkurs", "Kurs for praksisrettleiarar"],
+  "references": [
+   {"name": "Oddny Kvalshaugen", "reference": "einingsleiar, Elveglytt sjukeheim, tlf. 680 53 120"},
+   {"name": "Leif-Arne Storegjerde", "reference": "overlege, Sunnanåsen sjukehus, tlf. 680 53 244"}
+  ],
+  "extra": {"born": "1979-09-17"}
+ },
+ "no03_kokk.txt": {
+  "basics": {"name": "Terje Kvernhusvik", "label": "Kokk", "email": "kvernhusvik.t@epost.example", "phone": "68 05 44 10", "url": "", "summary": "", "location": {"address": "Sjøtangen 41", "postalCode": "8006", "city": "Bodø", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Havskum Spiseri", "position": "Kjøkkensjef", "startDate": "2019", "endDate": "", "summary": "Ansvar for meny, innkjøp og seks ansatte. Fikk varekostnaden ned fra 34 til 28 prosent det første året.", "highlights": []},
+   {"name": "Hotell Brattvær", "position": "Kokk", "startDate": "2014", "endDate": "2019", "summary": "Varmkjøkken og selskaper på inntil 180 gjester.", "highlights": []},
+   {"name": "Hotell Brattvær", "position": "Lærling", "startDate": "2012", "endDate": "2014", "summary": "", "highlights": []},
+   {"name": "Kafé Lodden", "position": "Oppvaskhjelp", "startDate": "2010", "endDate": "2011", "summary": "", "highlights": []}
+  ],
+  "education": [
+   {"institution": "", "area": "kokk", "studyType": "Fagbrev", "startDate": "", "endDate": "2014"},
+   {"institution": "Saltværing videregående skole", "area": "Restaurant- og matfag", "studyType": "", "startDate": "2009", "endDate": "2012"}
+  ],
+  "skills": ["Råvarer fra havet", "røyking og graving", "menyplanlegging", "internkontroll", "opplæring av lærlinger"],
+  "languages": [{"language": "Norsk", "fluency": ""}, {"language": "engelsk", "fluency": ""}, {"language": "spansk", "fluency": "litt"}],
+  "certificates": ["Førerkort klasse B", "Hygienekurs"]
+ },
+ "no03_kokk.docx": {
+  "same_as": "no03_kokk.txt",
+  "basics": {"name": "Terje Kvernhusvik", "label": "Kokk", "email": "kvernhusvik.t@epost.example", "phone": "68 05 44 10", "url": "", "summary": "", "location": {"address": "Sjøtangen 41", "postalCode": "8006", "city": "Bodø", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Havskum Spiseri", "position": "Kjøkkensjef", "startDate": "2019", "endDate": "", "summary": "Ansvar for meny, innkjøp og seks ansatte. Fikk varekostnaden ned fra 34 til 28 prosent det første året.", "highlights": []},
+   {"name": "Hotell Brattvær", "position": "Kokk", "startDate": "2014", "endDate": "2019", "summary": "Varmkjøkken og selskaper på inntil 180 gjester.", "highlights": []},
+   {"name": "Hotell Brattvær", "position": "Lærling", "startDate": "2012", "endDate": "2014", "summary": "", "highlights": []},
+   {"name": "Kafé Lodden", "position": "Oppvaskhjelp", "startDate": "2010", "endDate": "2011", "summary": "", "highlights": []}
+  ],
+  "education": [
+   {"institution": "", "area": "kokk", "studyType": "Fagbrev", "startDate": "", "endDate": "2014"},
+   {"institution": "Saltværing videregående skole", "area": "Restaurant- og matfag", "studyType": "", "startDate": "2009", "endDate": "2012"}
+  ],
+  "skills": ["Råvarer fra havet", "røyking og graving", "menyplanlegging", "internkontroll", "opplæring av lærlinger"],
+  "languages": [{"language": "Norsk", "fluency": ""}, {"language": "engelsk", "fluency": ""}, {"language": "spansk", "fluency": "litt"}],
+  "certificates": ["Førerkort klasse B", "Hygienekurs"]
+ },
+ "no04_laerer.txt": {
+  "basics": {"name": "Solvor Elise Hjulstad", "label": "Lærer i norsk, samfunnsfag og musikk", "email": "solvor.hjulstad@epost.example", "phone": "68 05 72 19", "url": "", "summary": "Jeg har undervist på barne- og ungdomstrinnet siden 2006 og liker best å følge de samme elevene over flere år. Kolleger kaller meg strukturert. Skrivebordet mitt sier noe annet.", "location": {"address": "Granstubben 22 B", "postalCode": "3028", "city": "Drammen", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Tistelbakken skole", "position": "Kontaktlærer på mellomtrinnet", "startDate": "2017-08", "endDate": "", "summary": "Har 26 elever og er fagansvarlig for norsk. Startet skolekoret, som nå har 40 sangere.", "highlights": []},
+   {"name": "Nedre Kvernåsen ungdomsskole", "position": "Lærer", "startDate": "2012-08", "endDate": "2017-06", "summary": "Norsk og samfunnsfag på 8.–10. trinn.", "highlights": []},
+   {"name": "Soltunveien skole", "position": "Lærer", "startDate": "2006-08", "endDate": "2011-06", "summary": "Musikk og norsk på 5.–7. trinn. Kontaktlærer fra andre året.", "highlights": []},
+   {"name": "Soltunveien skole", "position": "Tilkallingsvikar", "startDate": "2005", "endDate": "2006", "summary": "", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Høgskolen i Østmarka", "area": "norsk som andrespråk", "studyType": "Videreutdanning", "startDate": "2019", "endDate": "2020"},
+   {"institution": "Høgskolen i Østmarka", "area": "", "studyType": "Allmennlærerutdanning", "startDate": "2002", "endDate": "2006"},
+   {"institution": "Ekorndalen videregående skole", "area": "Musikk, dans og drama", "studyType": "", "startDate": "1999", "endDate": "2002"}
+  ],
+  "skills": ["Klasseledelse", "elevsamtaler", "tverrfaglige prosjekter", "digitale læringsplattformer", "piano", "gitar"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "engelsk", "fluency": "C1"}, {"language": "tegnspråk", "fluency": "grunnleggende"}],
+  "certificates": ["Førerkort klasse B"],
+  "references": [
+   {"name": "Yngvild Brusletten", "reference": "rektor ved Tistelbakken skole, 68 05 72 90"}
+  ],
+  "extra": {"not_work": [{"text": "Hjemme med barn", "startDate": "2011-07", "endDate": "2012-07"}]}
+ },
+ "no05_ekstrahjelp.txt": {
+  "basics": {"name": "Mathea Skorpebakk", "label": "", "email": "mathea.skorpebakk@epost.example", "phone": "680 57 340", "url": "", "summary": "Jeg er 17 år og går siste året på videregående. Jeg ser etter en jobb jeg kan ha ved siden av skolen, og som kan bli fulltid til sommeren. Jeg er vant til å stå opp tidlig og til å snakke med folk jeg ikke kjenner.", "location": {"address": "Skrubbekollen 7", "postalCode": "3257", "city": "Larvik", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Skarpsnø Sport", "position": "Ekstrahjelp", "startDate": "2025-10", "endDate": "", "summary": "Hver lørdag og i feriene. Kasse, varepåfylling og skiutleie.", "highlights": []},
+   {"name": "Vrengen Camping", "position": "Sommerjobb", "startDate": "2025", "endDate": "2025", "summary": "Kiosk, vask av hytter og innsjekking. Mange av gjestene var tyske.", "highlights": []},
+   {"name": "Fergeposten", "position": "Avisbud", "startDate": "2022", "endDate": "2024", "summary": "Samme rute hver onsdag, 96 postkasser.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Tverrdalsåsen videregående skole", "area": "Studiespesialisering med realfag", "studyType": "", "startDate": "2024", "endDate": "2027"},
+   {"institution": "Fergelia ungdomsskole", "area": "", "studyType": "", "startDate": "2021", "endDate": "2024"}
+  ],
+  "skills": ["hoderegning", "regneark", "videoredigering på mobil"],
+  "languages": [{"language": "norsk", "fluency": ""}, {"language": "engelsk", "fluency": ""}, {"language": "tysk", "fluency": "nok til å selge en is"}],
+  "certificates": ["førstehjelp", "Førerkort for moped (AM146)"],
+  "references": [
+   {"name": "Jørn-Inge Veslebråten", "reference": "Sjefen min på Skarpsnø, 680 57 399, jorn-inge@skarpsno.example"}
+  ],
+  "extra": {"age": 17}
+ },
+ "no06_regnskap.txt": {
+  "basics": {"name": "Gunvor Eikeflåten", "label": "Regnskapssjef", "email": "gunvor.eikeflaaten@epost.example", "phone": "(+47) 68 05 60 92", "url": "", "summary": "Regnskapssjef med over tretti års praksis fra næringsmiddelindustri, byggevarer og regnskapskontor. Har lagt om lønns- og økonomisystemet tre ganger uten at noen har fått lønna for sent.", "location": {"address": "Kirkesvingen 5", "postalCode": "2615", "city": "Lillehammer", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Gudbrandsfryd Meieri SA", "position": "Regnskapssjef", "startDate": "2008", "endDate": "", "summary": "Årsregnskap, merverdiavgift og likviditet for fire selskaper. Leder tre medarbeidere.", "highlights": []},
+   {"name": "Lågenbredden Byggevarer AS", "position": "Økonomikonsulent", "startDate": "2001", "endDate": "2008", "summary": "Faktura, purring og månedsrapporter til styret.", "highlights": []},
+   {"name": "Regnskapskontoret Pluss og Minus", "position": "Regnskapsmedarbeider", "startDate": "1991", "endDate": "2001", "summary": "Førte bøkene for rundt førti småbedrifter.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Mjøsvangen distriktshøgskole", "area": "Økonomi og administrasjon", "studyType": "", "startDate": "1988", "endDate": "1991"},
+   {"institution": "Mjøsvangen videregående skole", "area": "Handel og kontor", "studyType": "", "startDate": "1984", "endDate": "1987"}
+  ],
+  "skills": ["Årsoppgjør", "Konsolidering", "Lønn", "Budsjett", "Regneark på høyt nivå"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Engelsk", "fluency": "godt, både skriftlig og muntlig"}],
+  "certificates": ["Autorisert regnskapsfører", "Bærekraftsrapportering for mellomstore selskaper"],
+  "extra": {"born": "1968-05-03"}
+ },
+ "no06_regnskap.docx": {
+  "same_as": "no06_regnskap.txt",
+  "basics": {"name": "Gunvor Eikeflåten", "label": "Regnskapssjef", "email": "gunvor.eikeflaaten@epost.example", "phone": "(+47) 68 05 60 92", "url": "", "summary": "Regnskapssjef med over tretti års praksis fra næringsmiddelindustri, byggevarer og regnskapskontor. Har lagt om lønns- og økonomisystemet tre ganger uten at noen har fått lønna for sent.", "location": {"address": "Kirkesvingen 5", "postalCode": "2615", "city": "Lillehammer", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Gudbrandsfryd Meieri SA", "position": "Regnskapssjef", "startDate": "2008", "endDate": "", "summary": "Årsregnskap, merverdiavgift og likviditet for fire selskaper. Leder tre medarbeidere.", "highlights": []},
+   {"name": "Lågenbredden Byggevarer AS", "position": "Økonomikonsulent", "startDate": "2001", "endDate": "2008", "summary": "Faktura, purring og månedsrapporter til styret.", "highlights": []},
+   {"name": "Regnskapskontoret Pluss og Minus", "position": "Regnskapsmedarbeider", "startDate": "1991", "endDate": "2001", "summary": "Førte bøkene for rundt førti småbedrifter.", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Mjøsvangen distriktshøgskole", "area": "Økonomi og administrasjon", "studyType": "", "startDate": "1988", "endDate": "1991"},
+   {"institution": "Mjøsvangen videregående skole", "area": "Handel og kontor", "studyType": "", "startDate": "1984", "endDate": "1987"}
+  ],
+  "skills": ["Årsoppgjør", "Konsolidering", "Lønn", "Budsjett", "Regneark på høyt nivå"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Engelsk", "fluency": "godt, både skriftlig og muntlig"}],
+  "certificates": ["Autorisert regnskapsfører", "Bærekraftsrapportering for mellomstore selskaper"],
+  "extra": {"born": "1968-05-03"}
+ },
+ "no07_elektriker.txt": {
+  "basics": {"name": "Odd-Geir Skarvatun", "label": "", "email": "odd-geir@skarvatun.example", "phone": "68051388", "url": "", "summary": "", "location": {"address": "Skutestøa 14", "postalCode": "8622", "city": "Mo i Rana", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Strandflata Vannkraft", "position": "Driftselektriker", "startDate": "2016", "endDate": "", "summary": "Drift og vedlikehold av to kraftstasjoner. Beredskapsvakt hver fjerde uke. Ansvar for lærlingene.", "highlights": []},
+   {"name": "Fasefast Elektro", "position": "Elektromontør", "startDate": "2003", "endDate": "2015", "summary": "Boliger, næringsbygg og skip. Bas på de tre siste prosjektene.", "highlights": []},
+   {"name": "Koblingsboksen Installasjon", "position": "Elektriker", "startDate": "1994", "endDate": "2002", "summary": "", "highlights": []},
+   {"name": "Koblingsboksen Installasjon", "position": "Lærling", "startDate": "1991", "endDate": "1994", "summary": "", "highlights": []}
+  ],
+  "education": [
+   {"institution": "Knappenfjellet videregående skole", "area": "Elektrofag", "studyType": "", "startDate": "1987", "endDate": "1990"}
+  ],
+  "skills": ["Feilsøking", "styringstavler", "PLS-programmering", "termografering", "HMS-arbeid"],
+  "languages": [{"language": "Norsk", "fluency": ""}, {"language": "engelsk", "fluency": ""}, {"language": "russisk", "fluency": "litt"}],
+  "certificates": ["Fagbrev som elektriker gruppe L", "Sikkerhetskurs lavspenning", "Arbeid i høyden", "Varme arbeider", "Førerkort klasse B og BE"],
+  "extra": {"born": "1971-04-12", "not_work": [{"text": "Førstegangstjeneste", "startDate": "1990", "endDate": "1991"}]}
+ },
+ "no08_ingenior.txt": {
+  "basics": {"name": "Rahwa Kidanemar Sletteng", "label": "Nyutdannet byggingeniør, vann og miljø", "email": "rahwa.sletteng@epost.example", "phone": "680 58 816", "url": "", "summary": "Jeg ble ferdig ingeniør i juni 2026 og ser etter den første faste jobben. Helst en der jeg får være med ut og se på det jeg har tegnet. Jeg kan flytte.", "location": {"address": "Kornblomsten 9 C", "postalCode": "2317", "city": "Hamar", "country": ""}, "profiles": []},
+  "work": [
+   {"name": "Kåtind Vannverk", "position": "Sommervikar i driftsavdelingen", "startDate": "2025-06", "endDate": "2025-08", "summary": "", "highlights": ["Oppdaterte ledningskartet etter 140 kontroller i felt", "Fant to lekkasjer med lytteutstyr"]},
+   {"name": "Hjørnebua Dagligvare", "position": "Butikkmedarbeider", "startDate": "2024-01", "endDate": "2026-05", "summary": "", "highlights": ["Kasse, bestilling av varer og opplæring av nye"]},
+   {"name": "Nordre Skjeggtun gård", "position": "Sesongarbeider", "startDate": "2020", "endDate": "2022", "summary": "", "highlights": ["Jordbær i juli, poteter i september"]}
+  ],
+  "education": [
+   {"institution": "Teknisk høgskole Mjøsborg", "area": "byggingeniørfag, vann og miljø", "studyType": "Bachelor", "startDate": "2023-08", "endDate": "2026-06"},
+   {"institution": "Skreiafjellet videregående skole", "area": "Studiespesialisering med realfag", "studyType": "", "startDate": "2020-08", "endDate": "2023-06"}
+  ],
+  "skills": ["CAD", "Geografiske informasjonssystemer (GIS)", "Hydraulisk modellering", "Regneark", "Python"],
+  "languages": [{"language": "Norsk", "fluency": "morsmål"}, {"language": "Tigrinja", "fluency": "flytende muntlig"}, {"language": "Engelsk", "fluency": "godt"}],
+  "certificates": ["Rørleggerkurs for grøft og ledning", "Førerkort klasse B"],
+  "extra": {"volunteer": [{"organization": "Linjeforeningen Kumlokket", "position": "Økonomiansvarlig", "startDate": "2025-01", "endDate": "2025-12"}]}
+ }
+}

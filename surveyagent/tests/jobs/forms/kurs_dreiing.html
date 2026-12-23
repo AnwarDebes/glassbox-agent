@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurspåmelding – Leirkrukka kulturverkstad</title>
+<style>
+body{margin:0;background:#f3e9dc;color:#5e3023;font:17px/1.5 "Goudy Old Style",Garamond,serif}
+.blad{max-width:680px;margin:0 auto;padding:30px 26px;background:#fffaf3}
+table.skjema{width:100%;border-spacing:0 10px}table.skjema td:first-child{width:42%;vertical-align:top;padding-right:14px}table.skjema input:not([type=radio]):not([type=checkbox]),table.skjema select,table.skjema textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #c08552;background:#fff}
+.naud{font-variant:small-caps;color:#a4303f}button{background:#895737;color:#fffaf3;border:0;padding:12px 28px;font:inherit}
+</style>
+</head>
+<body>
+<div class="blad">
+<h1>Meld deg på kurs</h1>
+<p>Vi startar opp att veke 5. Spørsmål merkte <span class="naud">naudsynt</span> må du svare på.</p>
+<form action="#" method="post">
+<table class="skjema" role="presentation">
+<tr><td><label for="kurs">Kurs</label> <span class="naud">naudsynt</span></td><td><select id="kurs" name="kurs" required><option value="">Vel eitt</option><option>Dreiing for nybyrjarar, måndagar</option><option>Dreiing vidare, onsdagar</option><option>Glasur på ei helg</option><option>Leire for born, laurdagar</option></select></td></tr>
+<tr><td><label for="plassar">Kor mange plassar?</label> <span class="naud">naudsynt</span></td><td><input id="plassar" type="number" name="plassar" min="1" max="4" required></td></tr>
+<tr><td><label for="deltakar">Namnet på den som skal vere med</label> <span class="naud">naudsynt</span></td><td><input id="deltakar" name="deltakar" required></td></tr>
+<tr><td><label for="alder">Alder, om det gjeld eit barn</label></td><td><input id="alder" name="alder" inputmode="numeric"></td></tr>
+<tr><td><label for="epost">E-post</label> <span class="naud">naudsynt</span></td><td><input id="epost" type="email" name="epost" required></td></tr>
+<tr><td><label for="tlf">Telefonnummer</label> <span class="naud">naudsynt</span></td><td><input id="tlf" type="tel" name="tlf" required></td></tr>
+<tr><td><label for="fakt">Kvar skal vi sende rekninga?</label></td><td><input id="fakt" name="fakt" placeholder="Gate eller gard"></td></tr>
+<tr><td><label for="fpost">Postnummer</label></td><td><input id="fpost" name="fpost" maxlength="4"></td></tr>
+<tr><td><label for="fstad">Poststad</label></td><td><input id="fstad" name="fstad"></td></tr>
+<tr><td id="nivaa">Kor mykje har du dreia før?</td><td role="radiogroup" aria-labelledby="nivaa"><label><input type="radio" name="nivaa" value="0"> Aldri</label><br><label><input type="radio" name="nivaa" value="1"> Eit par gonger</label><br><label><input type="radio" name="nivaa" value="2"> Mange gonger</label></td></tr>
+<tr><td><label for="mal">Kva drøymer du om å lage?</label></td><td><textarea id="mal" name="mal" rows="2"></textarea></td></tr>
+<tr><td><label for="korleis">Korleis fekk du greie på kursa våre?</label></td><td><input id="korleis" name="korleis"></td></tr>
+<tr><td><label for="hjelp">Treng du hjelp til trappa, høyrsel, syn eller anna?</label></td><td><textarea id="hjelp" name="hjelp" rows="2"></textarea></td></tr>
+<tr><td></td><td><label><input type="checkbox" name="avbest" value="1" required> Eg veit at eg må betale om eg melder meg av seinare enn to veker før</label> <span class="naud">naudsynt</span></td></tr>
+<tr><td></td><td><label><input type="checkbox" name="lagre" value="1" required> Verkstaden kan ta vare på namn og adresse til kurset er slutt</label> <span class="naud">naudsynt</span></td></tr>
+<tr><td></td><td><label><input type="checkbox" name="katalog" value="1"> Eg vil ha kurskatalogen i posten kvar haust</label></td></tr>
+</table>
+<button type="submit">Meld på</button>
+</form>
+</div>
+</body>
+</html>

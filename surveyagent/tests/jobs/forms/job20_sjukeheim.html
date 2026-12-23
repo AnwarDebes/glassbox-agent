@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nn-NO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Søknad: sjukepleiar ved Vesleskjer sjukeheim</title>
+<style>
+body{font:17px/1.5 Optima,Candara,sans-serif;margin:0;color:#1f2f2c;background:#f2f5ee}
+main{max-width:720px;margin:0 auto;padding:30px 24px 70px}section{background:#fff;border-top:5px solid #7a9e7e;padding:8px 24px 20px;margin-bottom:20px}
+.skjema-linje{margin:16px 0}.skjema-linje label{font-weight:600}.skjema-linje input:not([type=radio]):not([type=checkbox]):not([type=file]),.skjema-linje select,.skjema-linje textarea{display:block;margin-top:4px;font:inherit;padding:8px;border:1px solid #7a9e7e;width:100%;max-width:420px;box-sizing:border-box}
+.oblig{font-size:14px;color:#8a1c1c;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+<h1>Sjukepleiar, 80–100 % fast</h1>
+<form method="post" action="#" enctype="multipart/form-data">
+<section><h2>Om deg</h2>
+<div class="skjema-linje"><label>Heile namnet ditt <span class="oblig">(må fyllast ut)</span><input name="namn" required></label></div>
+<div class="skjema-linje"><label>Telefon på dagtid <span class="oblig">(må fyllast ut)</span><input name="telefon" type="tel" required></label></div>
+<div class="skjema-linje"><label>E-post <span class="oblig">(må fyllast ut)</span><input name="e_post" type="email" required></label></div>
+<div class="skjema-linje"><label>Kvar bur du?<input name="bustad" placeholder="Bygd eller by"></label></div>
+</section>
+<section><h2>Bakgrunnen din</h2>
+<div class="skjema-linje"><label>HPR-nummer<input name="hpr" inputmode="numeric" maxlength="9"></label></div>
+<div class="skjema-linje"><label>Kvar arbeider du no?<input name="arbeidsstad"></label></div>
+<div class="skjema-linje"><label>Kva stilling har du der?<input name="stilling_no"></label></div>
+<div class="skjema-linje"><label>Kor lang oppseiingstid har du?<select name="oppseiing"><option value="">Vel frå lista</option><option>Inga</option><option>Ein månad</option><option>Tre månader</option></select></label></div>
+<div class="skjema-linje"><label for="kompetanse">Vidareutdanning og kurs</label><textarea id="kompetanse" name="kompetanse" rows="3"></textarea></div>
+</section>
+<section><h2>Om jobben</h2>
+<div class="skjema-linje" role="radiogroup" aria-labelledby="pst"><b id="pst">Kor stor stilling ønskjer du?</b> <span class="oblig">(må fyllast ut)</span><br><label><input type="radio" name="prosent" value="100" required> Heil</label> <label><input type="radio" name="prosent" value="80"> 80 %</label> <label><input type="radio" name="prosent" value="mindre"> Mindre enn 80 %</label></div>
+<div class="skjema-linje" role="radiogroup" aria-labelledby="natt"><b id="natt">Kan du ta nattevakter?</b><br><label><input type="radio" name="natt" value="ja"> Ja</label> <label><input type="radio" name="natt" value="nei"> Nei</label></div>
+<div class="skjema-linje" role="radiogroup" aria-labelledby="kort"><b id="kort">Har du førarkort for bil?</b><br><label><input type="radio" name="forarkort" value="ja"> Ja</label> <label><input type="radio" name="forarkort" value="nei"> Nei</label></div>
+<div class="skjema-linje"><label>Ønskt oppstart<input name="oppstart"></label></div>
+<div class="skjema-linje"><label>Kvar såg du utlysinga?<select name="kjelde"><option value="">Vel frå lista</option><option>Lokalavisa</option><option>Jobbside på nettet</option><option>Oppslagstavla på butikken</option><option>Nokon tipsa meg</option></select></label></div>
+</section>
+<section><h2>Vedlegg og løyve</h2>
+<div class="skjema-linje"><label>Søknadsbrev <input type="file" name="fil_brev"></label></div>
+<div class="skjema-linje"><label>CV <span class="oblig">(må leggjast ved)</span> <input type="file" name="fil_cv" required></label></div>
+<div class="skjema-linje"><label>Autorisasjon og vitnemål <input type="file" name="fil_vitnemal" multiple></label></div>
+<div class="skjema-linje"><label for="ref1">Kven kan vi ringje til? Namn og nummer på to som kjenner arbeidet ditt</label><textarea id="ref1" name="ref1" rows="3"></textarea></div>
+<div class="skjema-linje"><label><input type="checkbox" name="unntak" value="1"> Eg vil ikkje stå på den offentlege søkjarlista</label></div>
+<div class="skjema-linje"><label><input type="checkbox" name="loyve" value="1" required> Eg gir sjukeheimen løyve til å lagre søknaden <span class="oblig">(må kryssast av)</span></label></div>
+</section>
+<button type="submit">Send inn</button>
+</form>
+</main>
+</body>
+</html>

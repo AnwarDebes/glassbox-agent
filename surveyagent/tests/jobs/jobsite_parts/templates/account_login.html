@@ -1,0 +1,10 @@
+<h1 style="font-size:22px;margin-top:0">{{Logg inn for å søke||Sign in to apply}}</h1>
+<p>{{Du må ha en bruker for å søke på||You need an account to apply for}} <strong>%%title%%</strong> {{hos||at}} %%employer%%.</p>
+%%alert%%
+<form method="post" action="/konto/logg-inn">
+  <input type="hidden" name="neste" value="%%next%%">
+  <div class="group"><label for="bruker">{{E-post||E-mail}}</label><input type="email" id="bruker" name="bruker" value="%%v:bruker%%" autocomplete="username"></div>
+  <div class="group"><label for="passord">{{Passord||Password}}</label><input type="password" id="passord" name="passord" autocomplete="current-password"></div>
+  <button class="primary" type="submit">{{Logg inn||Sign in}}</button>
+</form>
+<p style="margin-top:22px"><a href="/konto/ny?%%query%%">{{Opprett ny bruker||Create a new account}}</a> &nbsp;·&nbsp; <a href="/konto/glemt?%%query%%">{{Glemt passord?||Forgot your password?}}</a></p>

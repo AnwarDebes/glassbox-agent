@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utvikler – Hodelykt Systemer</title>
+<style>
+body{margin:0;background:#0d1117;color:#c9d1d9;font:15px/1.6 Consolas,Menlo,monospace}
+.term{max-width:700px;margin:40px auto;border:1px solid #30363d;border-radius:8px;overflow:hidden}.term>header{background:#161b22;padding:10px 16px}
+.body{padding:20px 24px}.l{display:flex;gap:10px;align-items:center;margin:8px 0}.l i{color:#3fb950;font-style:normal}
+.l input,.l select{flex:1;background:#0d1117;color:#c9d1d9;border:0;border-bottom:1px solid #30363d;font:inherit;padding:6px 0}
+[contenteditable]{border:1px solid #30363d;border-radius:4px;min-height:130px;padding:10px}[contenteditable]:empty::before{content:attr(data-tekst);color:#6e7681}
+.kjor{background:#238636;border:0;color:#fff;font:inherit;padding:10px 22px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="term"><header>~/jobb/backend-utvikler</header><div class="body">
+<form id="f" action="#" method="post" enctype="multipart/form-data">
+  <div class="l"><i>$</i><input name="user[first]" aria-label="Fornavn" placeholder="fornavn" required></div>
+  <div class="l"><i>$</i><input name="user[last]" aria-label="Etternavn" placeholder="etternavn" required></div>
+  <div class="l"><i>$</i><input name="user[mail]" type="email" aria-label="E-post" placeholder="deg@domene.example" required></div>
+  <div class="l"><i>$</i><input name="user[tel]" type="tel" aria-label="Telefon" placeholder="tlf"></div>
+  <div class="l"><i>#</i><input name="user[gh]" aria-label="GitHub-brukernavn" placeholder="github.com/…"></div>
+  <div class="l"><i>#</i><input name="user[ln]" aria-label="LinkedIn-profil" placeholder="linkedin.com/in/…"></div>
+  <div class="l"><i>#</i><input name="user[www]" aria-label="Egen nettside eller blogg" placeholder="https://"></div>
+  <div class="l"><i>&gt;</i><input name="job[now]" aria-label="Hvor jobber du i dag?" placeholder="firma"></div>
+  <div class="l"><i>&gt;</i><input name="job[role]" aria-label="Rollen din der" placeholder="rolle"></div>
+  <div class="l"><i>&gt;</i><input name="job[years]" type="number" aria-label="År som betalt utvikler" placeholder="år med koding på lønningslista"></div>
+  <div class="l"><i>&gt;</i><input name="job[stack]" aria-label="Språk og verktøy du er trygg på, med komma mellom" placeholder="go, postgres, bash …"></div>
+  <div class="l"><i>&gt;</i><select name="job[home]" aria-label="Hjemmekontor"><option value="">hjemmekontor?</option><option value="0">helst ikke</option><option value="2">et par dager i uka</option><option value="5">så mye som mulig</option></select></div>
+  <div class="l"><i>&gt;</i><input name="job[pay]" aria-label="Hva vil du tjene i året?" placeholder="lønn, brutto"></div>
+  <div class="l"><i>&gt;</i><input name="job[notice]" aria-label="Hvor lang oppsigelsestid har du?" placeholder="oppsigelsestid"></div>
+  <div class="l"><i>&gt;</i><select name="job[visa]" aria-label="Trenger du at vi søker om oppholdstillatelse for deg?"><option value="">visum?</option><option value="n">trengs ikke</option><option value="j">ja, dere må søke for meg</option></select></div>
+  <p id="kort">Skriv til oss. Hva er det siste du lærte deg, og hvorfor?</p>
+  <div id="brev" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="kort" data-tekst="…"></div>
+  <input type="hidden" name="brev" id="brev-verdi">
+  <div class="l"><i>+</i><input type="file" name="cv" aria-label="CV" required></div>
+  <div class="l"><label><input type="checkbox" name="ok" required> --godta-personvern (vi sletter alt etter 90 dager)</label></div>
+  <button class="kjor">kjør</button>
+</form>
+</div></div>
+<script>
+document.getElementById('f').addEventListener('submit', function () { document.getElementById('brev-verdi').value = document.getElementById('brev').innerText; });
+</script>
+</body>
+</html>

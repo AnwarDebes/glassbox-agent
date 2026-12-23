@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching staff application – Quillmere International School</title>
+<style>
+body{margin:0;font:16px/1.5 "Book Antiqua",Palatino,serif;color:#2a2233;background:#fff}
+.mast{background:#efe9f4;padding:26px 8%;border-bottom:1px solid #c7b8d6}.cols{max-width:900px;margin:0 auto;padding:20px 8% 60px}
+.fieldset{margin:28px 0}.fieldset>.h{font-size:22px;border-bottom:1px dotted #7d5ba6;margin-bottom:10px}
+.x-item{margin-bottom:16px}.x-item__label{display:block;font-size:14px;color:#5a4a6e}.x-input__box{height:38px;border:1px solid #c7b8d6;border-radius:3px;padding:0 10px;width:100%;max-width:380px;font:inherit;box-sizing:border-box}
+.is-required>.x-item__label::before{content:"* ";color:#c0392b}.inline{display:flex;gap:14px;flex-wrap:wrap}.inline .x-item{flex:1;min-width:150px}
+</style>
+</head>
+<body>
+<div class="mast"><h1>Teach at Quillmere</h1>Asterisks mark what we must have.</div>
+<div class="cols">
+<form action="#" method="post" enctype="multipart/form-data">
+<div class="fieldset"><div class="h">Name and contact</div>
+ <div class="inline">
+  <div class="x-item" style="flex:0 0 110px;min-width:0"><label class="x-item__label" for="x-id-1">Title</label><select class="x-input__box" id="x-id-1" name="title"><option></option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Mx</option><option>Dr</option></select></div>
+  <div class="x-item is-required"><label class="x-item__label" for="x-id-2">Legal first name</label><input class="x-input__box" id="x-id-2" name="legal_first" aria-required="true"></div>
+  <div class="x-item is-required"><label class="x-item__label" for="x-id-3">Legal last name</label><input class="x-input__box" id="x-id-3" name="legal_last" aria-required="true"></div>
+ </div>
+ <div class="x-item"><label class="x-item__label" for="x-id-4">Name your pupils would use, if another</label><input class="x-input__box" id="x-id-4" name="used_name"></div>
+ <div class="x-item is-required"><label class="x-item__label" for="x-id-5">E-mail we can use during the holidays</label><input class="x-input__box" type="email" id="x-id-5" name="email" aria-required="true"></div>
+ <div class="x-item is-required"><label class="x-item__label" for="x-id-6">Phone (and messaging) number</label><input class="x-input__box" type="tel" id="x-id-6" name="phone" aria-required="true"></div>
+ <div class="x-item is-required"><label class="x-item__label" for="x-id-7">Country of residence</label><select class="x-input__box" id="x-id-7" name="country" aria-required="true"><option></option><option>Canada</option><option>Denmark</option><option>India</option><option>Ireland</option><option>Kenya</option><option>Norway</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Somewhere else</option></select></div>
+ <div class="x-item is-required"><span class="x-item__label" id="lbl-visa">Would the school have to sponsor a visa for you?</span><div role="radiogroup" aria-labelledby="lbl-visa" aria-required="true"><label><input type="radio" name="visa" value="1"> Yes</label> <label><input type="radio" name="visa" value="0"> No</label></div></div>
+</div>
+<div class="fieldset"><div class="h">Present or latest school</div>
+ <div class="x-item"><label class="x-item__label" for="x-id-8">School and town</label><input class="x-input__box" id="x-id-8" name="current_school"></div>
+ <div class="x-item"><label class="x-item__label" for="x-id-9">Position held</label><input class="x-input__box" id="x-id-9" name="current_position"></div>
+ <div class="inline">
+  <div class="x-item"><label class="x-item__label" for="x-id-10">Started there</label><input class="x-input__box" type="month" id="x-id-10" name="from"></div>
+  <div class="x-item"><label class="x-item__label" for="x-id-11">Left (blank if you are still there)</label><input class="x-input__box" type="month" id="x-id-11" name="until"></div>
+ </div>
+</div>
+<div class="fieldset"><div class="h">Teaching</div>
+ <div class="x-item is-required"><span class="x-item__label" id="lbl-sub">Subjects you are qualified to teach</span><div role="group" aria-labelledby="lbl-sub"><label><input type="checkbox" name="subject" value="mat"> Maths</label> <label><input type="checkbox" name="subject" value="sci"> Science</label> <label><input type="checkbox" name="subject" value="eng"> English</label> <label><input type="checkbox" name="subject" value="his"> History</label> <label><input type="checkbox" name="subject" value="art"> Art</label> <label><input type="checkbox" name="subject" value="pe"> PE</label></div></div>
+ <div class="x-item"><label class="x-item__label" for="x-id-12">Other languages you could give lessons in</label><input class="x-input__box" id="x-id-12" name="teach_lang"></div>
+ <div class="x-item is-required"><label class="x-item__label" for="x-id-13">Whole years of classroom experience after qualifying</label><input class="x-input__box" type="number" id="x-id-13" name="years" min="0" aria-required="true"></div>
+ <div class="x-item"><label class="x-item__label" for="x-id-14">Country that issued your teaching licence</label><input class="x-input__box" id="x-id-14" name="licence_country"></div>
+ <div class="x-item is-required"><span class="x-item__label" id="lbl-con">Contract you would accept</span><div role="group" aria-labelledby="lbl-con"><label><input type="checkbox" name="contract" value="perm"> Permanent</label> <label><input type="checkbox" name="contract" value="year"> One school year</label> <label><input type="checkbox" name="contract" value="sub"> Substitute</label></div></div>
+ <div class="x-item"><label class="x-item__label" for="x-id-15">Available for a trial lesson on</label><input class="x-input__box" type="date" id="x-id-15" name="trial"></div>
+</div>
+<div class="fieldset"><div class="h">Attachments and small print</div>
+ <div class="x-item is-required"><label class="x-item__label" for="x-id-16">Letter to the headteacher</label><input type="file" id="x-id-16" name="letter" aria-required="true"></div>
+ <div class="x-item is-required"><label class="x-item__label" for="x-id-17">CV without photo</label><input type="file" id="x-id-17" name="cv" aria-required="true"></div>
+ <div class="x-item"><label class="x-item__label" for="x-id-18">Has a child-protection authority ever raised a concern about you?</label><select class="x-input__box" id="x-id-18" name="concern"><option></option><option>No</option><option>Yes, I will explain in the interview</option></select></div>
+ <div class="x-item is-required"><label><input type="checkbox" name="agree"> The school may keep and check what I have written here</label><span style="color:#c0392b"> *</span></div>
+</div>
+<button type="submit">Hand in</button>
+</form>
+</div>
+</body>
+</html>

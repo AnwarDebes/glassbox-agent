@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hva koster bilforsikring? | Trillebår Forsikring</title>
+<style>
+body{margin:0;font:16px/1.5 Montserrat,"Segoe UI",sans-serif;background:#fff;color:#122}.p{max-width:680px;margin:0 auto;padding:36px 20px}
+.fg{margin:0 0 22px}.fg>label,.fg>.l{display:block;font-weight:600;margin-bottom:6px}.ig{display:flex;max-width:340px}.ig input{flex:1;min-width:0}.ig span{background:#dff3ee;border:1px solid #1b998b;border-left:0;padding:10px 12px}
+.fg input:not([type=radio]):not([type=checkbox]),.fg select{padding:10px;border:1px solid #1b998b;font:inherit;max-width:340px;width:100%;box-sizing:border-box}.hj{font-size:14px;color:#566}
+.kn label{border:1px solid #1b998b;padding:9px 16px;display:inline-block;margin:0 6px 6px 0}.pris{background:#1b998b;border:0;color:#fff;padding:16px 40px;font:700 17px Montserrat,sans-serif}
+</style>
+</head>
+<body>
+<div class="p">
+<h1>Regn ut prisen på bilforsikring</h1>
+<p>Alt må fylles ut, bortsett fra det vi har merket med «frivillig».</p>
+<form action="#" method="post">
+<div class="fg"><label for="regnr">Bilens kjennemerke</label><input id="regnr" name="Bil.Regnr" placeholder="AB 12345" maxlength="8"></div>
+<div class="fg"><label for="fnr">Fødselsnummeret til den som eier bilen</label><input id="fnr" name="Eier.Fnr" inputmode="numeric" maxlength="11"><div class="hj">11 siffer. Vi trenger det for å hente bonusen din.</div></div>
+<div class="fg"><label for="km">Omtrent hvor langt kjører du i året?</label><div class="ig"><input id="km" name="Bil.KmAar" inputmode="numeric"><span>km</span></div></div>
+<div class="fg"><span class="l" id="park">Hvor står bilen om natta?</span><div class="kn" role="radiogroup" aria-labelledby="park"><label><input type="radio" name="Bil.Natt" value="1"> I garasje</label><label><input type="radio" name="Bil.Natt" value="2"> I gårdsplassen</label><label><input type="radio" name="Bil.Natt" value="3"> På gata</label></div></div>
+<div class="fg"><span class="l" id="ung">Skal noen under 23 år kjøre den?</span><div class="kn" role="radiogroup" aria-labelledby="ung"><label><input type="radio" name="Sjafor.Ung" value="true"> Ja</label><label><input type="radio" name="Sjafor.Ung" value="false"> Nei</label></div></div>
+<div class="fg"><label for="skader">Skader du har meldt de siste tre årene (skriv 0 hvis ingen)</label><input id="skader" type="number" name="Eier.Skader" min="0" max="20"></div>
+<div class="fg"><label for="dekning">Dekning</label><select id="dekning" name="Dekning"><option value="">Velg</option><option value="A">Bare ansvar</option><option value="D">Delkasko</option><option value="K">Kasko</option><option value="KP">Kasko med leiebil</option></select></div>
+<div class="fg"><label for="fra">Når skal den gjelde fra?</label><input id="fra" type="date" name="GjelderFra"></div>
+<div class="fg"><label for="nvn">Navnet ditt</label><input id="nvn" name="Kunde.Navn" autocomplete="name"></div>
+<div class="fg"><label for="pnr">Postnummeret der du bor</label><input id="pnr" name="Kunde.Postnr" autocomplete="postal-code" maxlength="4"></div>
+<div class="fg"><label for="ep">E-post (hit sender vi tilbudet)</label><input id="ep" type="email" name="Kunde.Epost" autocomplete="email"></div>
+<div class="fg"><label for="tlf">Telefonnummer – frivillig</label><input id="tlf" type="tel" name="Kunde.Tlf" autocomplete="tel"></div>
+<div class="fg"><label for="yrke">Hva jobber du med? – frivillig</label><input id="yrke" name="Kunde.Yrke" autocomplete="organization-title"><div class="hj">Noen yrker gir rabatt</div></div>
+<div class="fg"><label for="verve">Har noen vervet deg? Skriv kundenummeret – frivillig</label><input id="verve" name="Verver"></div>
+<div class="fg"><label><input type="checkbox" name="Kreditt" value="1"> Dere kan sjekke kredittverdigheten min</label></div>
+<div class="fg"><label><input type="checkbox" name="Samtykke" value="1"> Jeg har lest hvordan Trillebår bruker personopplysninger, og sier ja til det</label></div>
+<div class="fg"><label><input type="checkbox" name="Ringe" value="1"> Ring meg gjerne om andre forsikringer også – frivillig</label></div>
+<button class="pris">Se pris</button>
+</form>
+</div>
+</body>
+</html>

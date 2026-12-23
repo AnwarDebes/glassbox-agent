@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+<meta charset="utf-8">
+<title>Søknad – prosessingeniør, Skummelbukt Prosess</title>
+<style>
+body{font:14px/1.4 "Segoe UI",Tahoma,sans-serif;margin:0;background:#dde3e8}
+.dialog{background:#fff;width:820px;margin:18px auto;border:1px solid #8a99a8}.tittel{background:#1f3a5f;color:#fff;padding:8px 14px;font-weight:600}
+table{width:100%;border-collapse:collapse}th{text-align:right;font-weight:400;padding:7px 12px;width:300px;background:#f3f6f9;border-bottom:1px solid #fff}td{padding:5px 12px;border-bottom:1px solid #eef}
+td input[type=text],td select{width:300px;font:inherit;padding:3px 5px}.kort{width:90px!important}.oblig{color:#c00}
+.bunn{padding:12px 14px;text-align:right;background:#f3f6f9}
+</style>
+</head>
+<body>
+<div class="dialog">
+<div class="tittel">Søknad på stilling 26-0418: Prosessingeniør</div>
+<form action="#" method="post" enctype="multipart/form-data">
+<table>
+<tr><th scope="row" id="h1">Navn (etternavn, fornavn)<span class="oblig">*</span></th><td><input type="text" name="KandNavn" aria-labelledby="h1" aria-required="true"></td></tr>
+<tr><th scope="row" id="h2">E-post, privat<span class="oblig">*</span></th><td><input type="text" name="KandEpost" aria-labelledby="h2" aria-required="true"></td></tr>
+<tr><th scope="row" id="h3">Mobil<span class="oblig">*</span></th><td><input type="text" name="KandMobil" aria-labelledby="h3" class="kort" aria-required="true"></td></tr>
+<tr><th scope="row" id="h4">Bostedskommune</th><td><input type="text" name="KandKommune" aria-labelledby="h4"></td></tr>
+<tr><th scope="row" id="h22">Lenke til LinkedIn-profil</th><td><input type="text" name="KandProfil" aria-labelledby="h22"></td></tr>
+<tr><th scope="row" id="h5">Gradsnivå<span class="oblig">*</span></th><td><select name="UtdNivaa" aria-labelledby="h5" aria-required="true"><option value="0">(velg)</option><option value="1">Fagskoleingeniør</option><option value="2">Bachelor</option><option value="3">Master/sivilingeniør</option><option value="4">Ph.d.</option></select></td></tr>
+<tr><th scope="row" id="h6">Lærested</th><td><input type="text" name="UtdSted" aria-labelledby="h6"></td></tr>
+<tr><th scope="row" id="h7">Studieprogram</th><td><input type="text" name="UtdProgram" aria-labelledby="h7"></td></tr>
+<tr><th scope="row" id="h8">Karaktersnitt</th><td><input type="text" name="UtdSnitt" aria-labelledby="h8" class="kort" placeholder="A–F"></td></tr>
+<tr><th scope="row" id="h9">Uteksaminert år</th><td><input type="text" name="UtdAar" aria-labelledby="h9" class="kort"></td></tr>
+<tr><th scope="row" id="h10">Relevant erfaring, antall hele år<span class="oblig">*</span></th><td><input type="text" name="ErfAar" aria-labelledby="h10" class="kort" aria-required="true"></td></tr>
+<tr><th scope="row" id="h11">Sertifikater og kurs (f.eks. grunnkurs offshore)</th><td><input type="text" name="ErfKurs" aria-labelledby="h11"></td></tr>
+<tr><th scope="row" id="h12">Nåværende årslønn (kr)</th><td><input type="text" name="LonnNaa" aria-labelledby="h12" class="kort"></td></tr>
+<tr><th scope="row" id="h13">Ønsket årslønn (kr)<span class="oblig">*</span></th><td><input type="text" name="LonnOnsket" aria-labelledby="h13" class="kort" aria-required="true"></td></tr>
+<tr><th scope="row" id="h14">Oppsigelsestid</th><td><select name="Oppsigelse" aria-labelledby="h14"><option value="">(velg)</option><option>Ingen</option><option>1 mnd</option><option>2 mnd</option><option>3 mnd</option><option>6 mnd</option></select></td></tr>
+<tr><th scope="row" id="h15">Aktuell for flytting til Nordmøre</th><td><select name="Flytting" aria-labelledby="h15"><option value="">(velg)</option><option>Ja</option><option>Kanskje</option><option>Nei, vil pendle</option></select></td></tr>
+<tr><th scope="row" id="h16">EØS-borger eller gyldig arbeidstillatelse<span class="oblig">*</span></th><td><input type="radio" name="Tillatelse" value="J" id="tj"><label for="tj">Ja</label> <input type="radio" name="Tillatelse" value="N" id="tn"><label for="tn">Nei</label></td></tr>
+<tr><th scope="row" id="h17">Kan sikkerhetsklareres for HEMMELIG</th><td><input type="radio" name="Klarering" value="J" id="kj"><label for="kj">Ja</label> <input type="radio" name="Klarering" value="N" id="kn"><label for="kn">Nei</label> <input type="radio" name="Klarering" value="V" id="kv"><label for="kv">Vet ikke</label></td></tr>
+<tr><th scope="row" id="h18">Reisedøgn per måned du kan godta</th><td><select name="Reise" aria-labelledby="h18"><option value="">(velg)</option><option>0</option><option>1–5</option><option>6–10</option><option>over 10</option></select></td></tr>
+<tr><th scope="row" id="h19">CV<span class="oblig">*</span></th><td><input type="file" name="FilCv" aria-labelledby="h19" aria-required="true"></td></tr>
+<tr><th scope="row" id="h20">Søknadsbrev<span class="oblig">*</span></th><td><input type="file" name="FilBrev" aria-labelledby="h20" aria-required="true"></td></tr>
+<tr><th scope="row" id="h21">Vitnemål m/karakterutskrift</th><td><input type="file" name="FilVitnemaal" aria-labelledby="h21"></td></tr>
+<tr><th scope="row">&nbsp;</th><td><input type="checkbox" name="Gdpr" id="gdpr" aria-required="true"><label for="gdpr">Jeg har lest og forstått personverninformasjonen for jobbsøkere<span class="oblig">*</span></label></td></tr>
+<tr><th scope="row">&nbsp;</th><td><input type="checkbox" name="Base" id="base"><label for="base">Lagre meg i kandidatbasen for andre prosjekter</label></td></tr>
+</table>
+<div class="bunn"><span class="oblig">*</span> = obligatorisk &nbsp; <input type="button" value="Avbryt"> <input type="submit" value="Send inn"></div>
+</form>
+</div>
+</body>
+</html>

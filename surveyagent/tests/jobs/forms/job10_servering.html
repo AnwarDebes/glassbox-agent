@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bli med på laget – Løkringen Mat &amp; Vin</title>
+<style>
+body{margin:0;background:#5b1a18;font:16px/1.5 "Hoefler Text","Times New Roman",serif}
+.meny{background:#fbf3e4;max-width:480px;margin:40px auto;padding:34px 38px;border:1px solid #c9a86a;outline:6px solid #fbf3e4}
+h1{text-align:center;font-weight:400;font-variant:small-caps}
+.f{position:relative;margin:26px 0}
+.f input,.f select,.f textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #5b1a18;background:transparent;font:inherit;padding:8px 0}
+.f label{position:absolute;left:0;top:-16px;font-size:13px;color:#5b1a18}
+.dager label{display:inline-block;width:52px}
+.bestill{display:block;margin:30px auto 0;background:#5b1a18;color:#fbf3e4;border:0;padding:14px 40px;font:18px "Hoefler Text",serif}
+</style>
+</head>
+<body>
+<div class="meny">
+<h1>Bli med på laget</h1>
+<p style="text-align:center">Vi trenger folk i sal og på kjøkken til våren.</p>
+<form action="#" method="post" enctype="multipart/form-data">
+  <div class="f"><input id="fn" name="fn" required><label for="fn">Fornavnet ditt</label></div>
+  <div class="f"><input id="en" name="en" required><label for="en">Etternavnet ditt</label></div>
+  <div class="f"><input id="al" name="al" type="number" min="16" max="99" required><label for="al">Alder (du må ha fylt 16)</label></div>
+  <div class="f"><input id="mo" name="mo" type="tel" required><label for="mo">Mobil, vi sender helst en melding</label></div>
+  <div class="f"><input id="ep" name="ep" type="email"><label for="ep">E-post, om du har</label></div>
+  <div class="f"><select id="jobb" name="jobb" required><option value=""></option><option>Servitør</option><option>Kokkelærling</option><option>Oppvask</option><option>Litt av alt</option></select><label for="jobb">Hva vil du gjøre hos oss?</label></div>
+  <div class="f"><input id="timer" name="timer" type="number" min="4" max="38"><label for="timer">Timer i uka som passer deg</label></div>
+  <div class="dager"><p>Dager du kan jobbe</p><label><input type="checkbox" name="dag" value="on"> ons</label><label><input type="checkbox" name="dag" value="to"> tor</label><label><input type="checkbox" name="dag" value="fr"> fre</label><label><input type="checkbox" name="dag" value="lo"> lør</label><label><input type="checkbox" name="dag" value="so"> søn</label></div>
+  <div class="f"><input id="fra" name="fra" type="date"><label for="fra">Første dag</label></div>
+  <p>Har du bestått kunnskapsprøven om alkoholservering? <label><input type="radio" name="prove" value="1"> Ja</label> <label><input type="radio" name="prove" value="0"> Nei</label></p>
+  <div class="f"><textarea id="fun" name="fun" rows="2"></textarea><label for="fun">Hva er det beste du har spist i år? (ikke obligatorisk)</label></div>
+  <p><label>CV-en din <input type="file" name="cvfil" required></label></p>
+  <p><label>Bilde av deg, bare hvis du vil <input type="file" name="bilde" accept="image/*"></label></p>
+  <p><label><input type="checkbox" name="meny" checked> Ja, jeg vil gjerne ha ukemenyen på e-post</label></p>
+  <p style="font-size:13px">Når du trykker på knappen, godtar du at vi tar vare på svarene dine i tre måneder.</p>
+  <button class="bestill">Send</button>
+</form>
+</div>
+</body>
+</html>

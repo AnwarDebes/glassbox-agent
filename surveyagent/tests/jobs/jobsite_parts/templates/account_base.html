@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%page_title%% - {{Søkerportalen||Applicant portal}}</title>
+<style>
+body{margin:0;background:#e9edf3;font:15px/1.55 Arial,Helvetica,sans-serif;color:#1c2733}
+.navbar{background:#103a5c;color:#fff;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:56px}.navbar a{color:#cfe3f3;margin-left:18px}
+.container{max-width:720px;margin:28px auto;padding:0 16px}.container.narrow{max-width:420px}
+.card{background:#fff;border:1px solid #c9d2dc;padding:24px 28px}
+.group{margin-bottom:16px}.group>label,.group>.lead{display:block;font-weight:bold;margin-bottom:4px}
+.group input[type=text],.group input[type=email],.group input[type=password],.group input[type=tel],.group textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #9aa9b8;font:inherit}
+.group input[readonly]{background:#eef1f5;color:#556}
+.invalid input,.invalid textarea{border-color:#b30000}.alert-inline{color:#b30000}.alert{background:#fdeaea;border:1px solid #b30000;padding:10px 14px;margin-bottom:16px}.info{background:#e6f2fb;border:1px solid #7fb2d9;padding:10px 14px;margin-bottom:16px}
+.primary{background:#103a5c;color:#fff;border:0;padding:11px 26px;font:bold 15px Arial;cursor:pointer}
+.count{float:right;color:#667;font-weight:normal}
+</style>
+</head>
+<body>
+<div class="navbar"><strong>{{Søkerportalen||Applicant portal}}</strong><span>%%who%%</span></div>
+<div class="container %%width%%"><div class="card">
+%%content%%
+</div></div>
+</body>
+</html>

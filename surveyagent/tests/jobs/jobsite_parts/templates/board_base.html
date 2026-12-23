@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%page_title%%</title>
+<style>
+:root{--hav:#0f4c5c;--sand:#f6f1e7;--rust:#b5532a;--blek:#5d6b70}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",Verdana,sans-serif;color:#1d2a2e;background:var(--sand)}
+a{color:var(--hav)}
+.hopp{position:absolute;left:-999px}.hopp:focus{left:8px;top:8px;background:#fff;padding:6px 10px}
+.topp{display:flex;align-items:center;gap:28px;background:var(--hav);padding:12px 28px}
+.topp a{color:#fff;text-decoration:none}.topp .logo{font-weight:800;font-size:22px;letter-spacing:.3px}
+.topp nav{display:flex;gap:20px;flex:1}
+main{max-width:1020px;margin:0 auto;padding:26px 20px 60px}
+.sok{background:#fff;border:1px solid #dcd3c1;border-radius:10px;padding:18px;display:grid;grid-template-columns:2fr 1.4fr auto;gap:14px;align-items:end}
+.sok label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.sok input,.sok select{width:100%;font:inherit;padding:9px 10px;border:1px solid #9aa7aa;border-radius:6px;background:#fff}
+.sok button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:6px;background:var(--rust);color:#fff;cursor:pointer}
+.sok .liten{grid-column:1/-1;display:flex;gap:18px;font-size:14px;align-items:center}.sok .liten select{width:auto;padding:5px 8px}
+.liste{list-style:none;margin:18px 0;padding:0;display:grid;gap:12px}
+.liste li{background:#fff;border:1px solid #e3dccd;border-radius:10px;padding:16px 20px}
+.liste h2,.liste h3{margin:0 0 4px;font-size:19px}
+.meta{margin:0;color:var(--blek)}.utdrag{margin:8px 0 6px}.frist{margin:0;font-size:14px}
+.reklame{border-style:dashed!important;background:#fffaf0!important}
+.sider{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.sider a,.sider span{padding:6px 12px;border:1px solid #cfc5b0;border-radius:6px;background:#fff;text-decoration:none}
+.sider [aria-current]{background:var(--hav);color:#fff}
+.felter{display:flex;gap:10px;flex-wrap:wrap;padding:0;list-style:none}.felter a{display:block;background:#fff;border:1px solid #dcd3c1;padding:8px 14px;border-radius:20px;text-decoration:none}
+.varsel{margin-top:36px;padding:16px 20px;background:#e6efef;border-radius:10px}
+.varsel input{font:inherit;padding:8px;border:1px solid #9aa7aa;border-radius:6px;width:260px;max-width:100%}
+.varsel button{font:inherit;padding:8px 14px}
+footer{padding:26px 28px;background:#e9e1d0;font-size:14px;color:#4a5559}
+.kaker{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--rust);padding:14px 28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.kaker p{margin:0;flex:1 1 320px}.kaker button{font:inherit;padding:8px 14px;border:1px solid var(--hav);background:#fff;border-radius:6px;cursor:pointer}
+@media(max-width:700px){.sok{grid-template-columns:1fr}.topp{flex-wrap:wrap;gap:12px}}
+</style>
+</head>
+<body>
+<a class="hopp" href="#innhold">{{Hopp til innholdet||Skip to content}}</a>
+<header class="topp">
+  <a class="logo" href="/">Jobbnaustet</a>
+  <nav aria-label="{{Hovedmeny||Main menu}}">
+    <a href="/stillinger">{{Finn jobb||Find a job}}</a>
+    <a href="/arbeidsgivere">{{For arbeidsgivere||For employers}}</a>
+    <a href="/om">{{Om oss||About}}</a>
+  </nav>
+  <a href="%%other_url%%" hreflang="{{en||nb}}">{{English||Norsk}}</a>
+</header>
+<main id="innhold">
+%%content%%
+</main>
+<footer>
+  <p>Jobbnaustet · {{Brygga 4, 0000 Ingensteds||4 The Quay, 0000 Nowhere}} · <a href="/personvern">{{Personvern||Privacy}}</a> · <a href="/om">{{Kontakt||Contact}}</a></p>
+</footer>
+%%cookies%%
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get in touch – Mossy Paw Veterinary Practice</title>
+<style>
+body{font:17px/1.6 Lora,Georgia,serif;margin:0;color:#24331f;background:#fbfdf8}
+.hero{background:#a8c686;padding:40px 8%}.content{display:grid;grid-template-columns:2fr 1fr;gap:40px;padding:30px 8%}
+input[type=text],input[type=email],input[type=tel],textarea{padding:8px;border:1px solid #87a06a;font:inherit;max-width:100%;box-sizing:border-box}
+aside{border-left:3px solid #a8c686;padding-left:20px;font-size:15px}.cform input[type=submit]{background:#4b6b2f;color:#fff;border:0;padding:12px 32px;font:inherit}
+@media(max-width:700px){.content{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Get in touch</h1></div>
+<div class="content">
+<div class="cform" id="contact">
+<form action="#contact" method="post" novalidate>
+<p><label> Your name (required)<br>
+    <input type="text" name="your-name" size="40" aria-required="true"> </label></p>
+<p><label> Your email (required)<br>
+    <input type="email" name="your-email" size="40" aria-required="true"> </label></p>
+<p><label> Telephone, if you'd rather we rang you back<br>
+    <input type="tel" name="your-tel" size="40"> </label></p>
+<p><label> Subject<br>
+    <input type="text" name="your-subject" size="40"> </label></p>
+<p><label> Your message<br>
+    <textarea name="your-message" cols="40" rows="10"></textarea> </label></p>
+<p><label> To keep the robots out: which animal says miaow? (required)<br>
+    <input type="text" name="quiz-5" size="10" autocomplete="off" aria-required="true"> </label></p>
+<p><label><input type="checkbox" name="acceptance-1" value="1" aria-required="true"> I've read the privacy notice and it's fine that you keep my message (required)</label></p>
+<p><input type="submit" value="Send"></p>
+</form>
+</div>
+<aside><h2>Is it urgent?</h2><p>Don't write, ring: 020 7946 0142, day and night.</p><h2>Opening hours</h2><p>Weekdays 8.30 to 18.30<br>Saturdays 9 to 12</p></aside>
+</div>
+</body>
+</html>

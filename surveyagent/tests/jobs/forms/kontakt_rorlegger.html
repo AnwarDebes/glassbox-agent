@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dryppfri Rør - be om befaring</title>
+<style>
+body{margin:0;font:16px/1.5 "Trebuchet MS",Verdana,sans-serif;color:#0b2239}
+.topp{background:#0b5fa5;color:#fff;padding:16px 6%;display:flex;justify-content:space-between}
+.flex-row{display:flex;flex-wrap:wrap;margin:0 -8px}.felt{padding:0 8px 16px;box-sizing:border-box;width:100%}.halv{width:50%}
+.felt>label{display:block;font-weight:600;margin-bottom:5px}.felt input:not([type=radio]):not([type=file]),.felt select,.felt textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #9db4c9;border-radius:4px;font:inherit}
+.felt input[type=radio]+label{display:inline;font-weight:400}.fl-x{position:absolute!important;left:-5000px;height:1px;overflow:hidden}main{max-width:780px;margin:30px auto;padding:0 20px}
+.stj{color:#d33}.sendknapp{background:#ef7d00;color:#fff;border:0;border-radius:4px;padding:14px 36px;font:600 17px "Trebuchet MS",sans-serif}
+</style>
+</head>
+<body>
+<div class="topp"><b>Dryppfri Rør</b><span>Vakttelefon 68 05 21 70</span></div>
+<main>
+<h1>Få en rørlegger på døra</h1>
+<p>Vi svarer innen én arbeidsdag. Renner det vann akkurat nå, må du ringe.</p>
+<form method="post" action="#" enctype="multipart/form-data">
+ <div class="flex-row">
+  <div class="felt halv"><label for="form-field-navn">Navn<span class="stj">*</span></label><input type="text" name="form_fields[navn]" id="form-field-navn" required></div>
+  <div class="felt halv"><label for="form-field-field_1">Mobil<span class="stj">*</span></label><input type="tel" name="form_fields[field_1]" id="form-field-field_1" pattern="[0-9 +]*" required></div>
+  <div class="felt"><label for="form-field-field_2">E-post</label><input type="email" name="form_fields[field_2]" id="form-field-field_2"></div>
+  <div class="felt"><label for="form-field-field_3">Hvor skal jobben gjøres? Gate og husnummer<span class="stj">*</span></label><input type="text" name="form_fields[field_3]" id="form-field-field_3" required></div>
+  <div class="felt fl-x"><label for="form-field-faks">Ikke skriv noe i dette feltet</label><input type="text" name="form_fields[faks]" id="form-field-faks" tabindex="-1" autocomplete="off"></div>
+  <div class="felt halv"><label for="form-field-field_4">Hva gjelder det?<span class="stj">*</span></label><select name="form_fields[field_4]" id="form-field-field_4" required><option value="">Velg det som ligner mest</option><option>Lekkasje</option><option>Tett avløp</option><option>Nytt bad</option><option>Varmtvannsbereder</option><option>Noe annet</option></select></div>
+  <div class="felt halv"><label>Hvor mye haster det?</label>
+    <input type="radio" name="form_fields[field_5]" id="form-field-field_5-0" value="Denne uka"> <label for="form-field-field_5-0">Denne uka</label><br>
+    <input type="radio" name="form_fields[field_5]" id="form-field-field_5-1" value="Denne måneden"> <label for="form-field-field_5-1">Denne måneden</label><br>
+    <input type="radio" name="form_fields[field_5]" id="form-field-field_5-2" value="Ingen hast"> <label for="form-field-field_5-2">Ingen hast</label></div>
+  <div class="felt"><label for="form-field-field_6">Fortell hva som har skjedd<span class="stj">*</span></label><textarea name="form_fields[field_6]" id="form-field-field_6" rows="5" required></textarea></div>
+  <div class="felt"><label for="form-field-field_7">Bilder, hvis du har</label><input type="file" name="form_fields[field_7][]" id="form-field-field_7" accept="image/*" multiple></div>
+  <div class="felt"><button type="submit" class="sendknapp">Be om befaring</button></div>
+ </div>
+</form>
+<p><small>Når du sender skjemaet, lagrer vi opplysningene så lenge vi jobber for deg.</small></p>
+</main>
+</body>
+</html>

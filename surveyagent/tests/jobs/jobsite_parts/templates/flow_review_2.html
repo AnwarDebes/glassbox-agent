@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{Søknad, steg 2 av 2||Application, step 2 of 2}}</title>
+<style>
+body{font-family:Garamond,"Times New Roman",serif;font-size:18px;margin:0;background:#fbfaf6;color:#26221c}
+#ark{max-width:780px;margin:0 auto;padding:34px 24px 80px}
+table.rv2{width:100%;border-collapse:collapse}table.rv2 td{border-bottom:1px solid #d8d1c2;padding:8px 4px;vertical-align:top}table.rv2 td:first-child{width:38%;font-style:italic}
+.rv-knapp{font:20px Garamond,serif;background:#26221c;color:#fff;border:0;padding:12px 40px;cursor:pointer}
+.rv-topp,.rv-feil{color:#9b1c1c}dd.rv-feil{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="ark">
+<p>%%employer%% &rsaquo; {{Søknad||Application}} &rsaquo; {{1. Fyll ut||1. Fill in}} &rsaquo; <b>{{2. Se over||2. Look it over}}</b></p>
+<h1>{{Stemmer alt?||Is everything right?}}</h1>
+<p>{{Søknaden er ikke sendt ennå. Les gjennom og trykk på knappen nederst.||Your application has not been sent yet. Read it through and press the button at the bottom.}}</p>
+%%summary%%
+<table class="rv2"><tbody>%%rows%%</tbody></table>
+<p><a href="%%edit_url%%">{{Endre noe||Change something}}</a></p>
+<form action="%%confirm_url%%" method="post">
+<input type="hidden" name="_draft" value="%%draft%%" />
+<p><label><input type="checkbox" name="riktig" value="1" %%ch:riktig=1%% /> {{Opplysningene over er riktige||The information above is correct}} *</label></p>%%e:riktig%%
+<p><label><input type="checkbox" name="personvern" value="1" %%ch:personvern=1%% /> {{Jeg samtykker til behandling av personopplysninger i forbindelse med ansettelsen||I consent to the processing of personal data in connection with the hiring process}} *</label></p>%%e:personvern%%
+<p><label><input type="checkbox" name="oppdateringer" value="1" %%ch:oppdateringer=1%% /> {{Send meg gjerne informasjon om fagkvelder og kampanjer||Please send me information about events and offers}}</label></p>
+<button class="rv-knapp" type="submit">{{Send søknaden nå||Send the application now}}</button>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting list – Crumbly Lane Allotment Society</title>
+<style>
+body{font:17px/1.55 Rockwell,"Courier New",serif;color:#2e2a1f;background:#f4efe1;margin:0;padding:24px}
+form{max-width:720px;margin:auto;background:#fffef8;border:1px solid #c5b88f;padding:20px 30px}
+.line{display:flex;align-items:center;gap:12px;margin:9px 0}.line input,.line textarea{flex:0 0 330px;order:1;font:inherit;border:0;border-bottom:1px dotted #2e2a1f;background:none;padding:4px 0}.line label{order:2;font-size:15px}
+h2{font-size:18px;margin:24px 0 4px;color:#5d7a2c}sup{color:#a33}
+</style>
+</head>
+<body>
+<form action="#" method="post">
+<h1>Join the waiting list</h1>
+<p>You wait about two years for a plot. Lines with a small <sup>r</sup> are required.</p>
+<h2>Who</h2>
+<div class="line"><label for="wl1">Your name<sup>r</sup></label><input id="wl1" name="wl1"></div>
+<div class="line"><label for="wl2">Second name on the tenancy, if two of you will share</label><input id="wl2" name="wl2"></div>
+<div class="line"><label for="wl3">Postal address, without the postcode<sup>r</sup></label><textarea id="wl3" name="wl3" rows="3"></textarea></div>
+<div class="line"><label for="wl4">Postcode<sup>r</sup></label><input id="wl4" name="wl4"></div>
+<div class="line"><label for="wl5">Landline</label><input id="wl5" name="wl5"></div>
+<div class="line"><label for="wl6">Mobile<sup>r</sup></label><input id="wl6" name="wl6"></div>
+<div class="line"><label for="wl7">Email, or write “none”<sup>r</sup></label><input id="wl7" name="wl7"></div>
+<h2>What</h2>
+<p>Size of plot<sup>r</sup>: <input type="radio" name="wl8" id="wl8a" value="5"><label for="wl8a"> half (5 rods)</label> <input type="radio" name="wl8" id="wl8b" value="10"><label for="wl8b"> full (10 rods)</label> <input type="radio" name="wl8" id="wl8c" value="0"><label for="wl8c"> whichever comes first</label></p>
+<p>Would you take on a plot full of brambles? <input type="radio" name="wl9" id="wl9y" value="y"><label for="wl9y"> yes</label> <input type="radio" name="wl9" id="wl9n" value="n"><label for="wl9n"> no</label></p>
+<p>Do you live inside the parish boundary?<sup>r</sup> <input type="radio" name="wl10" id="wl10y" value="y"><label for="wl10y"> yes</label> <input type="radio" name="wl10" id="wl10n" value="n"><label for="wl10n"> no</label></p>
+<p><label for="wl11">What have you grown before? “Nothing” is a fine answer.</label><br><textarea id="wl11" name="wl11" rows="4" cols="60"></textarea></p>
+<h2>If you fall off a ladder</h2>
+<div class="line"><label for="wl12">Person we should ring</label><input id="wl12" name="wl12"></div>
+<div class="line"><label for="wl13">Their number</label><input id="wl13" name="wl13"></div>
+<h2>Sign here</h2>
+<p><input type="checkbox" name="wl14" id="wl14" value="1"> <label for="wl14">The society may keep these details for as long as I am on the list<sup>r</sup></label></p>
+<div class="line"><label for="wl15">Type your name as a signature<sup>r</sup></label><input id="wl15" name="wl15"></div>
+<div class="line"><label for="wl16">Today's date<sup>r</sup></label><input id="wl16" name="wl16" placeholder="dd/mm/yyyy"></div>
+<p><button>Put me on the list</button></p>
+</form>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%employer%%</title>
+<style>
+.min-h-full{min-height:100vh}.bg-stone{background:#f5f2ee}.flex{display:flex}.grid{display:grid}.gap-4{gap:16px}.gap-2{gap:8px}.cols-2{grid-template-columns:1fr 1fr}.span-2{grid-column:span 2}
+.max-w-xl{max-width:640px}.mx-auto{margin-left:auto;margin-right:auto}.p-8{padding:32px}.px-4{padding-left:16px;padding-right:16px}.py-3{padding-top:12px;padding-bottom:12px}.mt-6{margin-top:24px}.mb-2{margin-bottom:8px}
+.rounded-xl{border-radius:14px}.rounded{border-radius:8px}.bg-white{background:#fff}.shadow{box-shadow:0 6px 30px rgba(60,40,20,.08)}.text-3xl{font-size:30px;line-height:1.2}.text-sm{font-size:14px}.text-red{color:#b42318}.font-bold{font-weight:700}
+.border{border:1px solid #cfc7bd}.w-full{width:100%}.box{box-sizing:border-box}.bg-ink{background:#2f2a25;color:#fff;border:0}.cursor{cursor:pointer}.font{font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif;font-size:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.invisible{visibility:hidden;position:absolute}
+.ring:focus-within{outline:2px solid #2f2a25}
+</style>
+</head>
+<body class="bg-stone min-h-full font" style="margin:0">
+<div class="max-w-xl mx-auto p-8">
+  <div class="text-sm mb-2">%%employer%%</div>
+  <div class="text-3xl font-bold">%%title%%</div>
+  <div class="bg-white rounded-xl shadow p-8 mt-6">
+    <div class="text-red mb-2">%%summary%%</div>
+    <form action="%%action%%" method="post" enctype="multipart/form-data" class="grid cols-2 gap-4">
+      <div class="span-2"><input required class="w-full box border rounded px-4 py-3 font" name="name" value="%%v:name%%" placeholder="{{Fornavn og etternavn*||First and last name*}}">%%e:name%%</div>
+      <div><input required type="email" class="w-full box border rounded px-4 py-3 font" name="mail" value="%%v:mail%%" placeholder="{{E-postadresse*||Email address*}}">%%e:mail%%</div>
+      <div><input required type="tel" class="w-full box border rounded px-4 py-3 font" name="tel" value="%%v:tel%%" placeholder="{{Mobilnummer*||Mobile number*}}">%%e:tel%%</div>
+      <div class="invisible"><input name="nickname" placeholder="{{Kallenavn||Nickname}}" tabindex="-1" autocomplete="off"></div>
+      <div class="span-2"><input class="w-full box border rounded px-4 py-3 font" name="url" value="%%v:url%%" aria-label="{{Lenke til portefølje eller nettside||Link to portfolio or website}}" placeholder="https://"></div>
+      <div class="span-2"><input class="w-full box border rounded px-4 py-3 font" name="availability" value="%%v:availability%%" aria-label="{{Når er du ledig?||When are you available?}}" placeholder="{{Når er du ledig?||When are you available?}}"></div>
+      <div class="span-2"><textarea class="w-full box border rounded px-4 py-3 font" name="message" rows="5" placeholder="{{Si hei og fortell hvorfor akkurat du||Say hello and tell us why you}}">%%v:message%%</textarea>%%e:message%%</div>
+      <div class="span-2 flex gap-2">
+        <label class="border rounded px-4 py-3 cursor ring"><span data-t>{{Legg til CV*||Add your CV*}}</span><input class="sr-only" type="file" name="cv" accept=".pdf,.doc,.docx,.odt,.rtf,.txt"></label>
+        <label class="border rounded px-4 py-3 cursor ring"><span data-t>{{Legg til søknad||Add a cover letter}}</span><input class="sr-only" type="file" name="letter"></label>
+      </div>
+      <div class="span-2">%%e:cv%%%%e:letter%%</div>
+      <label class="span-2 text-sm"><input required type="checkbox" name="agree" value="yes" %%ch:agree=yes%%> {{Jeg samtykker til at dere behandler opplysningene mine||I agree to you processing my information}}*</label>
+      <div class="span-2">%%e:agree%%</div>
+      <label class="span-2 text-sm"><input type="checkbox" name="keep" value="yes" %%ch:keep=yes%%> {{Behold søknaden min til senere muligheter||Keep my application for future opportunities}}</label>
+      <button class="span-2 bg-ink rounded px-4 py-3 font font-bold cursor">{{Send til oss||Send it over}} →</button>
+    </form>
+  </div>
+</div>
+<script>
+document.querySelectorAll('input[type=file]').forEach(function (i) {
+  i.addEventListener('change', function () { if (i.files.length) i.parentNode.querySelector('[data-t]').textContent = i.files[0].name; });
+});
+</script>
+</body>
+</html>

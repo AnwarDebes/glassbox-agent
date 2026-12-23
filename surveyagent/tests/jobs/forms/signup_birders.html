@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account · Dawn Chorus Forum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1f2933;font:15px/1.5 "Noto Sans",Arial,sans-serif}
+.card{background:#fff;width:440px;max-width:100%;border-radius:10px;padding:32px;margin:30px 0}.f{margin-bottom:14px}.f label{font-weight:600;display:flex;justify-content:space-between}.f label i{font-weight:400;font-style:normal;color:#7b8794}
+.f input:not([type=file]),.f select,.f textarea{width:100%;height:40px;border:1px solid #9aa5b1;border-radius:6px;padding:0 12px;font:inherit}.f textarea{height:70px;padding:8px 12px}.pw{position:relative}.pw button{position:absolute;right:6px;top:7px;border:0;background:none;color:#0967d2}
+.do{width:100%;height:46px;background:#0967d2;color:#fff;border:0;border-radius:6px;font:600 16px inherit}.robot{border:1px solid #cbd2d9;background:#f5f7fa;padding:16px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Create your account</h1>
+<form action="#" method="post" enctype="multipart/form-data" autocomplete="on">
+<div class="f"><label for="u">Username</label><input id="u" name="user_login" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
+<div class="f"><label for="e1">Email</label><input id="e1" type="email" name="user_email" autocomplete="email" required></div>
+<div class="f"><label for="e2">Email once more</label><input id="e2" type="email" name="user_email_check" required></div>
+<div class="f"><label for="p1">Password <i>at least 10 characters</i></label><div class="pw"><input id="p1" type="password" name="pass1" autocomplete="new-password" minlength="10" required><button type="button" onclick="p1.type=p1.type=='password'?'text':'password'">Show</button></div></div>
+<div class="f"><label for="p2">Repeat password</label><input id="p2" type="password" name="pass2" autocomplete="new-password" required></div>
+<div class="f"><label for="b">Date of birth</label><input id="b" name="dob" placeholder="YYYY-MM-DD" autocomplete="bday" required></div>
+<div class="f"><label for="c">Country <i>optional</i></label><select id="c" name="country"><option value=""></option><option>Australia</option><option>Finland</option><option>Netherlands</option><option>Norway</option><option>United Kingdom</option></select></div>
+<div class="f"><label for="tz">Time zone <i>optional</i></label><select id="tz" name="tz"><option selected>UTC</option><option>UTC+1</option><option>UTC+2</option><option>UTC+10</option></select></div>
+<div class="f"><label for="av">Profile picture <i>optional</i></label><input id="av" type="file" name="avatar" accept="image/png,image/jpeg"></div>
+<div class="f"><label for="bio">About you <i>optional, 200 characters</i></label><textarea id="bio" name="bio" maxlength="200"></textarea></div>
+<div class="f"><label for="site">Your website <i>optional</i></label><input id="site" type="url" name="url" placeholder="https://"></div>
+<div class="f"><label for="inv">Invited by <i>username, optional</i></label><input id="inv" name="invited_by"></div>
+<div class="f robot"><label style="justify-content:flex-start;gap:12px;font-weight:400"><input type="checkbox" name="human" value="1" style="width:24px;height:24px" required> I am a human being</label></div>
+<p><label><input type="checkbox" name="tos" value="1" required> I accept the forum rules and the privacy policy</label></p>
+<p><label><input type="checkbox" name="digest" value="1" checked> Send me the best sightings every Sunday</label></p>
+<button class="do">Create account</button>
+</form>
+<p>Already a member? <a href="#login">Log in</a></p>
+</div>
+</body>
+</html>

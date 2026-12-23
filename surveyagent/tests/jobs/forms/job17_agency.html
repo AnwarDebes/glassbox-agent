@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse work – apply in five minutes | Early Lark Staffing</title>
+<style>
+body{margin:0;background:linear-gradient(135deg,#ffecd2,#fcb69f);font:16px/1.5 "Lucida Grande","Lucida Sans Unicode",sans-serif;color:#33211c;min-height:100vh}
+.sheet{background:#fff;max-width:580px;margin:0 auto;padding:34px 38px;min-height:100vh;box-sizing:border-box}
+.float{position:relative;margin-bottom:20px}.float input,.float select,.float textarea{width:100%;box-sizing:border-box;padding:24px 12px 8px;border:1px solid #d6b8ad;border-radius:6px;font:inherit}
+.float label{position:absolute;left:13px;top:6px;font-size:12px;color:#8a5a4a}
+.pair{display:flex;gap:10px}.pair .float:first-child{flex:0 0 170px}.pair .float{flex:1}
+.seg{display:flex;margin:6px 0 20px}.seg input{position:absolute;opacity:0}.seg label{flex:1;text-align:center;border:1px solid #d6b8ad;padding:10px;cursor:pointer}.seg input:checked+label{background:#e2725b;color:#fff}
+.cta{background:#e2725b;color:#fff;width:100%;border:0;border-radius:6px;padding:16px;font:700 17px inherit}.optional::after{content:" (optional)"}
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Start on Monday</h1>
+<form action="#" method="post">
+  <div class="float"><input id="first_name" name="first_name" autocomplete="given-name" required><label for="first_name">First name</label></div>
+  <div class="float"><input id="last_name" name="last_name" autocomplete="family-name" required><label for="last_name">Last name</label></div>
+  <div class="pair">
+    <div class="float"><select id="cc" name="phone_cc" autocomplete="tel-country-code" required><option value="">Choose</option><option value="370">Lithuania +370</option><option value="47">Norway +47</option><option value="48">Poland +48</option><option value="40">Romania +40</option><option value="46">Sweden +46</option><option value="44">UK +44</option></select><label for="cc">Country code</label></div>
+    <div class="float"><input id="nn" name="phone_national" type="tel" autocomplete="tel-national" required><label for="nn">Phone number</label></div>
+  </div>
+  <div class="float"><input id="em" name="contact_email" type="email" autocomplete="email"><label for="em" class="optional">E-mail</label></div>
+  <div class="float"><textarea id="cvp" name="cv_paste" rows="7" required></textarea><label for="cvp">Paste your CV, or just list your last jobs</label></div>
+  <div class="float"><textarea id="note" name="cover_note" rows="3"></textarea><label for="note" class="optional">A line or two about why you want this</label></div>
+  <div id="wp">When do you prefer to work?</div>
+  <div class="seg" role="radiogroup" aria-labelledby="wp"><input type="radio" id="w1" name="pattern" value="day" required><label for="w1">Days</label><input type="radio" id="w2" name="pattern" value="night"><label for="w2">Nights</label><input type="radio" id="w3" name="pattern" value="either"><label for="w3">Either</label></div>
+  <div id="rw">Do you have the right to work in Norway?</div>
+  <div class="seg" role="radiogroup" aria-labelledby="rw"><input type="radio" id="r1" name="rtw" value="yes" required><label for="r1">Yes</label><input type="radio" id="r2" name="rtw" value="no"><label for="r2">No</label></div>
+  <div id="dl">Can you drive a car, and do you have the licence to prove it?</div>
+  <div class="seg" role="radiogroup" aria-labelledby="dl"><input type="radio" id="d1" name="car_licence" value="yes"><label for="d1">Yes</label><input type="radio" id="d2" name="car_licence" value="no"><label for="d2">No</label></div>
+  <div class="float"><input id="km" name="travel_km" type="number" min="0" max="200"><label for="km" class="optional">Longest daily commute, in km each way</label></div>
+  <div id="mk">May we text you about other jobs?</div>
+  <div class="seg" role="radiogroup" aria-labelledby="mk"><input type="radio" id="m1" name="texts" value="yes"><label for="m1">Yes</label><input type="radio" id="m2" name="texts" value="no"><label for="m2">No</label></div>
+  <p><label><input type="checkbox" name="terms" value="1" required> I'm happy for Early Lark to keep my details and share them with the warehouse</label></p>
+  <button class="cta">I'm in</button>
+</form>
+</div>
+</body>
+</html>

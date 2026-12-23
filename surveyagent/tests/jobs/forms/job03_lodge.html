@@ -1,0 +1,38 @@
+<html>
+<head>
+<title>Employment App. | Three Otters Lodge</title>
+<meta charset="utf-8">
+<style>
+body{font-family:Tahoma,Geneva,sans-serif;font-size:13px;background:#efe8d8}
+#app{width:720px;margin:20px auto;background:#fffdf6;border:1px solid #b9a67a;padding:18px 26px}
+.ln{margin:7px 0}.ln label{margin-right:12px;white-space:nowrap}
+input[type=text],select{font-size:13px;padding:2px 4px;border:1px solid #998}h3{background:#6b4f2a;color:#fff;padding:4px 8px;font-size:14px}
+.rq{color:red}
+</style>
+</head>
+<body>
+<div id="app">
+<h2>Three Otters Lodge - Employment App.</h2>
+<p><span class="rq">*</span> = req'd</p>
+<form name="frmApp" method="post" action="#">
+<h3>Contact</h3>
+<div class="ln"><label>First<span class="rq">*</span> <input type="text" name="cntctFrst" size="16"></label><label>MI <input type="text" name="cntctMi" size="2" maxlength="2"></label><label>Last<span class="rq">*</span> <input type="text" name="cntctLst" size="20"></label></div>
+<div class="ln"><label>Addr. line 1<span class="rq">*</span> <input type="text" name="cntctAddr1" size="40"></label></div>
+<div class="ln"><label>Addr. line 2 <input type="text" name="cntctAddr2" size="40"></label></div>
+<div class="ln"><label>City<span class="rq">*</span> <input type="text" name="cntctCty" size="18"></label><label>St./Prov. <input type="text" name="cntctSt" size="6"></label><label>ZIP/Postal<span class="rq">*</span> <input type="text" name="cntctZip" size="8"></label><label>Ctry <select name="cntctCtry"><option></option><option>Canada</option><option>Norway</option><option>Sweden</option><option>UK</option><option>USA</option><option>Other</option></select></label></div>
+<div class="ln"><label>Tel. (day)<span class="rq">*</span> <input type="text" name="cntctPhDay" size="16"></label><label>Email addr. <input type="text" name="cntctEml" size="26"></label></div>
+<h3>Position</h3>
+<div class="ln"><label>Pos. applied for<span class="rq">*</span> <select name="posApl"><option></option><option>Front desk</option><option>Housekeeping</option><option>Kitchen</option><option>Trail crew</option></select></label><label>Avail. from<span class="rq">*</span> <input type="text" name="avlDt" size="10"></label><label>Desired pay (per hr) <input type="text" name="dsrPay" size="6"></label></div>
+<div class="ln">Shift pref.: <label><input type="radio" name="shft" value="D"> Days</label><label><input type="radio" name="shft" value="N"> Nights</label><label><input type="radio" name="shft" value="A"> Any</label></div>
+<div class="ln">18 or over?<span class="rq">*</span> <label><input type="radio" name="ovr18" value="Y"> Y</label><label><input type="radio" name="ovr18" value="N"> N</label></div>
+<div class="ln">Can you lift 25 kg w/out help?<span class="rq">*</span> <label><input type="radio" name="lft" value="Y"> Y</label><label><input type="radio" name="lft" value="N"> N</label></div>
+<div class="ln">Worked for us before? <label><input type="radio" name="prvEmp" value="Y"> Y</label><label><input type="radio" name="prvEmp" value="N"> N</label> <label>If Y, when? <input type="text" name="prvEmpWhn" size="14"></label></div>
+<div class="ln"><label>Ref'd by (employee name) <input type="text" name="rfdBy" size="24"></label></div>
+<h3>Sign</h3>
+<div class="ln"><label><input type="checkbox" name="crtfy" value="1"> I certify that the above is true<span class="rq">*</span></label></div>
+<div class="ln"><label>Signature: type your full name<span class="rq">*</span> <input type="text" name="sgn" size="30"></label><label>Date signed <input type="text" name="sgnDt" size="10" placeholder="mm/dd/yyyy"></label></div>
+<input type="submit" value="Submit app.">
+</form>
+</div>
+</body>
+</html>

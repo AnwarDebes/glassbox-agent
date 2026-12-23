@@ -1,0 +1,33 @@
+<html>
+<head>
+<title>{{Jobbsøknad||Job application}}</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+</head>
+<body bgcolor="#ffffff" text="#000000" link="#003399">
+<center>
+<table width="700" cellpadding="6" cellspacing="0" border="0">
+<tr><td bgcolor="#003399"><font face="Arial" color="#ffffff" size="4"><b>%%employer%%</b></font></td></tr>
+<tr><td><font face="Arial" size="2">{{Søknad på jobb som||Application for the job as}} <b>%%title%%</b>. <a href="%%ad_url%%">{{Les annonsen på nytt||Read the ad again}}</a>.<br>{{Felt med rød stjerne må du fylle ut. Du trenger ingen fil.||Fields with a red star must be filled in. You do not need a file.}}</font></td></tr>
+<tr><td><font face="Arial" size="2" color="#cc0000"><b>%%summary%%</b></font></td></tr>
+<tr><td>
+<form method="POST" action="%%action%%" name="soknad">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" bgcolor="#cccccc">
+<tr bgcolor="#eeeeee"><td width="190"><font face="Arial" size="2">{{Navn||Name}} <font color="#cc0000">*</font></font></td><td><input name="NAVN" size="40" value="%%v:NAVN%%"> %%e:NAVN%%</td></tr>
+<tr bgcolor="#eeeeee"><td><font face="Arial" size="2">{{Bosted||Place of residence}}</font></td><td><input name="BOSTED" size="40" value="%%v:BOSTED%%"></td></tr>
+<tr bgcolor="#eeeeee"><td><font face="Arial" size="2">{{E-post||E-mail}} <font color="#cc0000">*</font></font></td><td><input name="EPOST" size="40" value="%%v:EPOST%%"> %%e:EPOST%%</td></tr>
+<tr bgcolor="#eeeeee"><td><font face="Arial" size="2">{{Tlf.||Tel.}} <font color="#cc0000">*</font></font></td><td><input name="TLF" size="20" value="%%v:TLF%%"> %%e:TLF%%</td></tr>
+<tr style="display:none"><td>{{Web||Web}}</td><td><input name="WEB" size="40" value=""></td></tr>
+<tr bgcolor="#eeeeee"><td><font face="Arial" size="2">{{Alder||Age}}</font></td><td><input name="ALDER" size="4" value="%%v:ALDER%%"> %%e:ALDER%%</td></tr>
+<tr bgcolor="#eeeeee"><td><font face="Arial" size="2">{{Hvor godt snakker du norsk?||How well do you speak Norwegian?}}</font></td><td><select name="NORSK"><option value=""></option>%%opts:NORSK%%</select></td></tr>
+<tr bgcolor="#eeeeee"><td valign="top"><font face="Arial" size="2">{{Lim inn CV-en din her||Paste your CV here}} <font color="#cc0000">*</font></font></td><td><textarea name="CVTEKST" cols="62" rows="14" wrap="soft">%%v:CVTEKST%%</textarea><br>%%e:CVTEKST%%</td></tr>
+<tr bgcolor="#eeeeee"><td valign="top"><font face="Arial" size="2">{{Søknadstekst (kan stå tom)||Cover letter (may be left empty)}}</font></td><td><textarea name="SOKNAD" cols="62" rows="6">%%v:SOKNAD%%</textarea></td></tr>
+<tr bgcolor="#eeeeee"><td valign="top"><font face="Arial" size="2">{{Referanser||References}}</font></td><td><textarea name="REF" cols="62" rows="3">%%v:REF%%</textarea></td></tr>
+<tr bgcolor="#eeeeee"><td>&nbsp;</td><td><input type="checkbox" name="OK" value="J" %%ch:OK=J%%> <font face="Arial" size="2">{{Ja, dere kan lagre det jeg har skrevet||Yes, you may store what I have written}} <font color="#cc0000">*</font></font> %%e:OK%%</td></tr>
+<tr bgcolor="#eeeeee"><td>&nbsp;</td><td><input type="submit" name="B1" value="{{Send||Send}}"> <input type="reset" value="{{Tøm skjemaet||Clear the form}}"></td></tr>
+</table>
+</form>
+</td></tr>
+</table>
+</center>
+</body>
+</html>

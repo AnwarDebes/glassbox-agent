@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%employer%% | {{send oss søknaden din||send us your application}}</title>
+<style>
+body{margin:0;background:#1d1b26;color:#eceaf4;font:16px/1.55 Futura,"Trebuchet MS",sans-serif}
+.dz-page{max-width:720px;margin:0 auto;padding:46px 22px 90px}
+.dz-page a{color:#8fd3c8}
+.dz-area{border:2px dashed #8fd3c8;border-radius:16px;padding:38px 20px;text-align:center;cursor:pointer;background:#262433}.dz-area.over{background:#34314a}
+.dz-area b{color:#8fd3c8;text-decoration:underline}
+.dz-list{list-style:none;margin:14px 0 0;padding:0}.dz-list li{display:flex;gap:12px;align-items:center;background:#262433;border-radius:10px;padding:10px 14px;margin-bottom:8px;flex-wrap:wrap}
+.dz-list .n{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis}.dz-list button{background:none;border:0;color:#ff9d9d;cursor:pointer;font:inherit}
+.dz-block{margin-top:26px}.dz-block label{display:block;margin-bottom:6px}
+.dz-in,.dz-list select{background:#fff;color:#1d1b26;border:0;border-radius:10px;padding:12px 14px;font:inherit}.dz-in{width:100%;box-sizing:border-box}
+.dz-msg{color:#ffb0b0;margin-top:6px}.dz-invalid .dz-in{outline:2px solid #ff7b7b}
+.dz-go{margin-top:30px;background:#8fd3c8;color:#1d1b26;border:0;border-radius:40px;padding:16px 46px;font:700 17px Futura,"Trebuchet MS",sans-serif;cursor:pointer}
+.dz-alert{background:#5a2230;border-radius:10px;padding:12px 16px}
+</style>
+</head>
+<body>
+<div class="dz-page">
+  <a href="%%ad_url%%">%%employer%%</a>
+  <h1>%%title%%</h1>
+  %%summary%%
+  <form method="post" action="%%action%%" id="dz-form">
+    <div class="dz-block%%ec:documents%%">
+      <div class="dz-area" id="dz-area">
+        <div>{{Slipp filene dine her, eller <b>velg fra maskinen</b>||Drop your files here, or <b>pick them from your device</b>}}</div>
+        <small>{{CV-en må være med. Legg gjerne ved søknad, attester og arbeidsprøver.||Your CV must be included. Feel free to add a letter, certificates and samples.}}</small>
+        <input type="file" id="dz-input" multiple hidden>
+      </div>
+      %%e:documents%%
+      <ul class="dz-list" id="dz-list" aria-label="{{Dokumenter||Documents}}"></ul>
+      %%e:document_type%%
+    </div>
+    <div class="dz-block%%ec:candidate_name%%"><label for="cn">{{Ditt navn||Your full name}} <span title="{{obligatorisk||mandatory}}">•</span></label><input class="dz-in" id="cn" name="candidate_name" value="%%v:candidate_name%%">%%e:candidate_name%%</div>
+    <div class="dz-block%%ec:candidate_email%%"><label for="ce">{{Din e-post||Your email}} <span title="{{obligatorisk||mandatory}}">•</span></label><input class="dz-in" id="ce" name="candidate_email" value="%%v:candidate_email%%">%%e:candidate_email%%</div>
+    <div class="dz-block%%ec:candidate_phone%%"><label for="cp">{{Ditt telefonnummer||Your phone number}} <span title="{{obligatorisk||mandatory}}">•</span></label><input class="dz-in" id="cp" name="candidate_phone" value="%%v:candidate_phone%%">%%e:candidate_phone%%</div>
+    <div class="dz-block"><label for="cc">{{Hvor holder du til?||Where are you based?}}</label><input class="dz-in" id="cc" name="candidate_city" value="%%v:candidate_city%%"></div>
+    <div class="dz-block"><label for="cu">{{Lenke til nettside eller tidligere arbeider||Link to a website or earlier work}}</label><input class="dz-in" id="cu" name="portfolio_url" value="%%v:portfolio_url%%"></div>
+    <div class="dz-block"><label for="cs">{{Kan tiltre||Can take up the post}}</label><input class="dz-in" id="cs" name="earliest" value="%%v:earliest%%" placeholder="{{dato eller «etter avtale»||a date, or “by agreement”}}"></div>
+    <div class="dz-block%%ec:pitch%%"><label for="ci">{{Skriv noen ord til oss||Write us a few words}}</label><textarea class="dz-in" id="ci" name="pitch" rows="5">%%v:pitch%%</textarea>%%e:pitch%%</div>
+    <div class="dz-block"><label><input type="checkbox" name="terms" value="1" %%ch:terms=1%%> {{Jeg samtykker til lagring av dokumentene mine i inntil seks måneder||I consent to my documents being stored for up to six months}} <span title="{{obligatorisk||mandatory}}">•</span></label>%%e:terms%%
+      <label><input type="checkbox" name="newsletter" value="1" %%ch:newsletter=1%%> {{Meld meg på nyhetsbrevet||Sign me up for the newsletter}}</label></div>
+    <button class="dz-go" type="submit">{{Lever søknaden||Hand in application}}</button>
+  </form>
+</div>
+<script>
+(function () {
+  var area = document.getElementById('dz-area'), input = document.getElementById('dz-input'), list = document.getElementById('dz-list');
+  var types = %%types%%, kept = %%kept%%;
+  function row(f) {
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="n"></span><select name="type_' + f.token + '" aria-label="{{Dokumenttype||Document type}}"><option value="">{{Hva slags dokument er dette?||What kind of document is this?}}</option></select><button type="button">{{Fjern||Remove}}</button><input type="hidden" name="file_token" value="' + f.token + '">';
+    li.querySelector('.n').textContent = f.name + ' (' + Math.max(1, Math.round(f.size / 1024)) + ' kB)';
+    var s = li.querySelector('select');
+    types.forEach(function (t) { s.add(new Option(t[1], t[0], false, t[0] === f.type)); });
+    li.querySelector('button').onclick = function () { li.remove(); };
+    list.appendChild(li);
+  }
+  function upload(files) {
+    [].forEach.call(files, function (file) {
+      var fd = new FormData(); fd.append('file', file, file.name);
+      var wait = document.createElement('li'); wait.textContent = file.name + ' … {{laster opp||uploading}}'; list.appendChild(wait);
+      fetch('%%action%%/fil', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (d) {
+        wait.remove();
+        if (d.token) row(d); else { var m = document.createElement('li'); m.className = 'dz-msg'; m.textContent = file.name + ': ' + d.error; list.appendChild(m); }
+      });
+    });
+  }
+  area.addEventListener('click', function (e) { if (e.target !== input) input.click(); });
+  input.addEventListener('change', function () { upload(input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (n) { area.addEventListener(n, function (e) { e.preventDefault(); area.classList.add('over'); }); });
+  area.addEventListener('dragleave', function () { area.classList.remove('over'); });
+  area.addEventListener('drop', function (e) { e.preventDefault(); area.classList.remove('over'); upload(e.dataTransfer.files); });
+  kept.forEach(row);
+})();
+</script>
+</body>
+</html>

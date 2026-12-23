@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Søknad på stilling - Skardnes kommune</title>
+<style>
+body{font:16px/1.5 Arial,sans-serif;color:#1a1a1a;margin:0}
+.header{border-bottom:4px solid #005b46;padding:14px 5%}.wrap{max-width:760px;margin:0 auto;padding:20px}
+fieldset{border:1px solid #c8c8c8;margin:0 0 24px;padding:12px 20px 18px}legend{font-weight:bold;font-size:18px;padding:0 8px}
+.felt{margin:12px 0}.felt label,.felt .sporsmal{display:block;font-weight:bold}.felt .info{font-size:14px;color:#555;margin:2px 0}
+.felt input[type=text],.felt input[type=email],.felt input[type=tel],.felt input[type=number],.felt select{padding:6px;width:320px;font:inherit}
+.krav{font-weight:normal;color:#a00000}.valg label{display:inline;font-weight:normal;margin-right:16px}
+button{background:#005b46;color:#fff;border:0;padding:12px 30px;font:bold 16px Arial}
+</style>
+</head>
+<body>
+<div class="header"><strong>Skardnes kommune</strong> &nbsp; Ledige stillinger</div>
+<div class="wrap">
+<h1>Elektronisk søknadsskjema</h1>
+<p>Stilling: Vernepleier, Tuftemyra bofellesskap (saksnr. 26/1187)</p>
+<form action="#" method="post" enctype="multipart/form-data" name="soknadsskjema">
+<fieldset><legend>1. Personopplysninger</legend>
+  <div class="felt"><label for="fornavn">Fornavn <span class="krav">(må fylles ut)</span></label><input type="text" id="fornavn" name="fornavn" autocomplete="given-name" required></div>
+  <div class="felt"><label for="mellomnavn">Mellomnavn</label><input type="text" id="mellomnavn" name="mellomnavn" autocomplete="additional-name"></div>
+  <div class="felt"><label for="etternavn">Etternavn <span class="krav">(må fylles ut)</span></label><input type="text" id="etternavn" name="etternavn" autocomplete="family-name" required></div>
+  <div class="felt"><label for="fdato">Fødselsdato <span class="krav">(må fylles ut)</span></label><p class="info" id="fdato-info">Skriv dag, måned og år slik: 24.12.1985</p><input type="text" id="fdato" name="fdato" aria-describedby="fdato-info" required></div>
+  <div class="felt"><label for="statsb">Statsborgerskap</label><select id="statsb" name="statsb"><option value="">Velg</option><option>Norsk</option><option>Annet nordisk</option><option>EU/EØS</option><option>Annet</option></select></div>
+  <div class="felt"><label for="adr">Folkeregistrert adresse</label><input type="text" id="adr" name="adr"></div>
+  <div class="felt"><label for="pnr">Postnummer</label><input type="text" id="pnr" name="pnr" maxlength="4" style="width:80px"></div>
+  <div class="felt"><label for="psted">Poststed</label><input type="text" id="psted" name="psted"></div>
+  <div class="felt"><label for="tlfpriv">Telefon privat</label><input type="tel" id="tlfpriv" name="tlfpriv"></div>
+  <div class="felt"><label for="epost">E-postadresse <span class="krav">(må fylles ut)</span></label><p class="info">Alle svar fra oss sendes hit.</p><input type="email" id="epost" name="epost" autocomplete="email" required></div>
+</fieldset>
+<fieldset><legend>2. Utdanning og praksis</legend>
+  <div class="felt"><label for="utd">Høyeste avsluttede utdanning <span class="krav">(må fylles ut)</span></label><select id="utd" name="utd" required><option value="">Velg</option><option>Grunnskole</option><option>Videregående skole</option><option>Fag- eller svennebrev</option><option>Fagskole</option><option>Høyskole/universitet, inntil 4 år</option><option>Høyskole/universitet, mer enn 4 år</option></select></div>
+  <div class="felt"><label for="studiested">Studiested</label><input type="text" id="studiested" name="studiested"></div>
+  <div class="felt"><label for="retning">Fagområde/linje</label><input type="text" id="retning" name="retning"></div>
+  <div class="felt"><label for="utdaar">Fullført (år)</label><input type="text" id="utdaar" name="utdaar" maxlength="4" style="width:80px"></div>
+  <div class="felt"><label for="arbg">Nåværende arbeidsgiver</label><input type="text" id="arbg" name="arbg"></div>
+  <div class="felt"><label for="still">Nåværende stilling</label><input type="text" id="still" name="still"></div>
+  <div class="felt"><label for="praksis">Samlet yrkespraksis (antall år)</label><input type="number" id="praksis" name="praksis" min="0" max="60" style="width:80px"></div>
+  <div class="felt valg"><span class="sporsmal" id="spr">Språk du behersker i tillegg til norsk</span>
+    <span role="group" aria-labelledby="spr"><input type="checkbox" id="s1" name="spraak[]" value="samisk"><label for="s1">Samisk</label><input type="checkbox" id="s2" name="spraak[]" value="kvensk"><label for="s2">Kvensk</label><input type="checkbox" id="s3" name="spraak[]" value="tegn"><label for="s3">Norsk tegnspråk</label><input type="checkbox" id="s4" name="spraak[]" value="eng"><label for="s4">Engelsk</label></span></div>
+</fieldset>
+<fieldset><legend>3. Tilleggsopplysninger</legend>
+  <div class="felt valg"><span class="sporsmal">Kan du legge fram politiattest som ikke er eldre enn tre måneder? <span class="krav">(må fylles ut)</span></span>
+    <input type="radio" id="pa_j" name="politiattest" value="J" required><label for="pa_j">Ja</label><input type="radio" id="pa_n" name="politiattest" value="N"><label for="pa_n">Nei</label></div>
+  <div class="felt valg"><span class="sporsmal">Søknaden min bes unntatt fra offentlig søkerliste</span>
+    <input type="radio" id="uo_j" name="unntatt" value="J"><label for="uo_j">Ja</label><input type="radio" id="uo_n" name="unntatt" value="N"><label for="uo_n">Nei</label></div>
+  <div class="felt"><label for="uo_grunn">Hvis ja, hvorfor?</label><input type="text" id="uo_grunn" name="uo_grunn"></div>
+  <div class="felt valg"><span class="sporsmal">Frivillig: Kryss av hvis noe av dette gjelder deg</span><p class="info">Kommunen innkaller minst én kvalifisert søker i hver gruppe til intervju.</p>
+    <input type="checkbox" id="m1" name="mangfold" value="1"><label for="m1">Funksjonsnedsettelse</label><input type="checkbox" id="m2" name="mangfold" value="2"><label for="m2">Innvandrerbakgrunn</label><input type="checkbox" id="m3" name="mangfold" value="3"><label for="m3">Hull i CV-en</label></div>
+</fieldset>
+<fieldset><legend>4. Vedlegg</legend>
+  <div class="felt"><label for="v_cv">CV <span class="krav">(må legges ved)</span></label><input type="file" id="v_cv" name="v_cv" required></div>
+  <div class="felt"><label for="v_brev">Søknadsbrev</label><input type="file" id="v_brev" name="v_brev"></div>
+  <div class="felt"><label for="v_att">Vitnemål og attester samlet i én fil</label><input type="file" id="v_att" name="v_att"></div>
+</fieldset>
+<p><input type="checkbox" id="samtykke" name="samtykke" value="1" required> <label for="samtykke">Jeg er kjent med at opplysningene lagres i kommunens arkiv, og samtykker til det <span class="krav">(må krysses av)</span></label></p>
+<button type="submit">Send søknad</button>
+</form>
+</div>
+</body>
+</html>

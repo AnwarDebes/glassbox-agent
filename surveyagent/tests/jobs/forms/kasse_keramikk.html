@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse – Blåskår Keramikk</title>
+<style>
+body{margin:0;font:15px/1.45 Inter,"Segoe UI",sans-serif;color:#1c2430}
+.to{display:grid;grid-template-columns:1.3fr 1fr;min-height:100vh}.v{padding:40px 8%}.h{background:#f1f5f9;padding:40px 8%}
+.boks{position:relative;margin-bottom:12px}.boks input,.boks select{width:100%;box-sizing:border-box;height:50px;border:1px solid #cbd5e1;border-radius:6px;padding:18px 12px 4px;font:inherit;background:#fff}
+.boks label{position:absolute;left:13px;top:6px;font-size:11px;color:#64748b}.rad{display:flex;gap:10px}.rad .boks{flex:1}
+.kortfelt{border:1px solid #cbd5e1;border-radius:6px;padding:14px;background:#f8fafc}
+.lev label{display:flex;gap:10px;border:1px solid #cbd5e1;padding:12px;margin-top:-1px}.lev b{margin-left:auto}
+.betal{width:100%;height:56px;background:#1d4ed8;color:#fff;border:0;border-radius:6px;font:600 17px Inter,sans-serif}.vare{display:flex;gap:12px;align-items:center}.vare input{width:52px;padding:6px}
+@media(max-width:800px){.to{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<form action="#" method="post" id="kasse">
+<div class="to">
+<div class="v">
+ <h1>Blåskår Keramikk</h1>
+ <h2>Kontakt</h2>
+ <div class="boks"><input type="email" id="k-epost" name="checkout[epost]" autocomplete="email" required><label for="k-epost">E-post til kvitteringen</label></div>
+ <p><label><input type="checkbox" name="checkout[nyhetsbrev]" value="1" checked> Send meg nyheter og tilbud på e-post</label></p>
+ <h2>Hvor skal pakken?</h2>
+ <div class="boks"><select id="k-land" name="checkout[adr][land]" autocomplete="shipping country" required><option value="NO" selected>Norge</option><option value="SE">Sverige</option><option value="DK">Danmark</option><option value="FI">Finland</option><option value="IS">Island</option></select><label for="k-land">Land</label></div>
+ <div class="rad"><div class="boks"><input id="k-fn" name="checkout[adr][fornavn]" autocomplete="shipping given-name" required><label for="k-fn">Fornavn</label></div><div class="boks"><input id="k-en" name="checkout[adr][etternavn]" autocomplete="shipping family-name" required><label for="k-en">Etternavn</label></div></div>
+ <div class="boks"><input id="k-a1" name="checkout[adr][linje1]" autocomplete="shipping address-line1" required><label for="k-a1">Gate og nummer</label></div>
+ <div class="boks"><input id="k-a2" name="checkout[adr][linje2]" autocomplete="shipping address-line2"><label for="k-a2">Leilighet, etasje, c/o (frivillig)</label></div>
+ <div class="rad"><div class="boks"><input id="k-pn" name="checkout[adr][postnr]" autocomplete="shipping postal-code" inputmode="numeric" maxlength="4" required><label for="k-pn">Postnr.</label></div><div class="boks"><input id="k-ps" name="checkout[adr][poststed]" autocomplete="shipping address-level2" required><label for="k-ps">Poststed</label></div></div>
+ <div class="boks"><input type="tel" id="k-mob" name="checkout[adr][mobil]" autocomplete="shipping tel" required><label for="k-mob">Mobil, så budet får tak i deg</label></div>
+ <h2 id="lev-h">Leveringsmåte</h2>
+ <div class="lev" role="radiogroup" aria-labelledby="lev-h"><label><input type="radio" name="checkout[frakt]" value="hent" required> Hentested i nærheten <b>49 kr</b></label><label><input type="radio" name="checkout[frakt]" value="hjem"> Hjem på kvelden <b>119 kr</b></label><label><input type="radio" name="checkout[frakt]" value="butikk"> Jeg henter i verkstedet <b>0 kr</b></label></div>
+ <h2>Betaling</h2>
+ <div class="kortfelt">
+  <div class="boks"><input id="k-knr" name="checkout[kort][nr]" autocomplete="cc-number" inputmode="numeric" required><label for="k-knr">Kortnummer</label></div>
+  <div class="rad"><div class="boks"><input id="k-kut" name="checkout[kort][utl]" autocomplete="cc-exp" placeholder="MM / ÅÅ" required><label for="k-kut">Utløper</label></div><div class="boks"><input id="k-kcv" name="checkout[kort][kode]" autocomplete="cc-csc" inputmode="numeric" maxlength="4" required><label for="k-kcv">Kode på baksiden</label></div></div>
+  <div class="boks"><input id="k-kna" name="checkout[kort][navn]" autocomplete="cc-name" required><label for="k-kna">Navnet som står på kortet</label></div>
+ </div>
+ <p><label><input type="checkbox" name="checkout[vilkar]" value="1" required> Jeg godtar kjøpsvilkårene og har lest personvernerklæringen</label></p>
+ <button class="betal">Betal 847 kr</button>
+</div>
+<div class="h">
+ <div class="vare"><span>🏺</span><span>Melkemugge, blå glasur</span><input type="number" name="kurv[1184][antall]" value="1" min="0" aria-label="Antall melkemugger"><b>399 kr</b></div>
+ <hr>
+ <div class="rad"><div class="boks"><input id="k-kode" name="rabatt"><label for="k-kode">Rabattkode eller gavekort</label></div><button type="button">Bruk</button></div>
+ <p><label><input type="checkbox" name="gave" value="1"> Pakk det inn som gave</label></p>
+ <p><label for="k-hils">Hilsen på kortet i pakken</label><br><textarea id="k-hils" name="hilsen" rows="3" maxlength="200" style="width:100%"></textarea></p>
+</div>
+</div>
+</form>
+</body>
+</html>

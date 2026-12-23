@@ -1,0 +1,14 @@
+<div class="kaker" role="region" aria-label="{{Informasjonskapsler||Cookies}}" id="kaker">
+  <p>{{Vi bruker noen få informasjonskapsler for å få søket til å virke. Vil du hjelpe oss med statistikk også?||We use a few cookies to make the search work. Would you like to help us with statistics too?}}</p>
+  <button type="button" data-valg="need">{{Bare det nødvendige||Only what is needed}}</button>
+  <button type="button" data-valg="all">{{Greit, ta alt||Fine, take everything}}</button>
+</div>
+<script>
+document.querySelectorAll('#kaker button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.cookie = 'jn_kaker=' + b.dataset.valg + ';path=/;max-age=8640000';
+    fetch('/kaker', { method: 'POST', body: b.dataset.valg });
+    document.getElementById('kaker').remove();
+  });
+});
+</script>

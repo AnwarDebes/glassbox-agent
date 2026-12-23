@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer roster — Paper Cormorant Studio</title>
+<style>
+body{margin:0;background:#fff;font:18px/1.4 "Gill Sans","Gill Sans MT",sans-serif;color:#111}
+.wrap{max-width:900px;margin:0 auto;padding:60px 24px}h1{font-size:60px;line-height:1;font-weight:300}
+label.item{display:flex;border-top:1px solid #111;padding:14px 0;gap:20px;align-items:baseline}label.item span{flex:0 0 300px}label.item input,label.item textarea{flex:1;border:0;font:inherit;background:none;min-width:0}
+label.item input:focus,label.item textarea:focus{outline:2px solid #ff6f61}.send{margin-top:30px;background:#ff6f61;border:0;color:#fff;font:26px "Gill Sans",sans-serif;padding:16px 50px}
+.cap{display:flex;gap:20px;align-items:center;border-top:1px solid #111;padding:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Get on the roster</h1>
+<p>Illustrators, animators, copywriters. All lines except the ones in brackets, please.</p>
+<form action="#" method="post" enctype="multipart/form-data">
+<label class="item"><span>You are</span><input name="who" placeholder="your own name" required></label>
+<label class="item"><span>(You trade as)</span><input name="tradename" placeholder="name of your business"></label>
+<label class="item"><span>Write to you at</span><input type="email" name="where" placeholder="e-mail" required></label>
+<label class="item"><span>You are based in</span><input name="base" placeholder="town" required></label>
+<label class="item"><span>Your best work lives at</span><input type="url" name="folio" placeholder="https://" required></label>
+<label class="item"><span>(A second link)</span><input type="url" name="folio2" placeholder="https://"></label>
+<label class="item"><span>What you do</span><input name="does" placeholder="storyboards, lettering, 2D animation" required></label>
+<label class="item"><span>Your day rate before VAT</span><input name="rate" inputmode="decimal" required></label>
+<label class="item"><span>Free from</span><input type="date" name="free" required></label>
+<label class="item"><span>A project you would do differently today</span><textarea name="regret" rows="4" required></textarea></label>
+<label class="item"><span>(Samples, three files at most)</span><input type="file" name="samples" multiple></label>
+<div class="cap"><svg width="150" height="50" role="img" aria-label="Distorted letters"><rect width="150" height="50" fill="#eee"/><g font-family="Georgia" font-size="28" fill="#444"><text x="12" y="36" transform="rotate(-9 12 36)">k</text><text x="38" y="32" transform="rotate(12 38 32)">7</text><text x="62" y="38" transform="rotate(-4 62 38)">R</text><text x="92" y="33" transform="rotate(15 92 33)">m</text><text x="122" y="37" transform="rotate(-12 122 37)">2</text></g><path d="M5 30Q40 5 75 28T146 18" stroke="#888" fill="none" stroke-width="2"/></svg>
+  <label>Type the characters you see <input name="chk" autocomplete="off" size="8" required></label></div>
+<p><label><input type="checkbox" name="store" required> Paper Cormorant may keep my details on its roster until I ask to be removed</label></p>
+<button class="send">Hello!</button>
+</form>
+</div>
+</body>
+</html>

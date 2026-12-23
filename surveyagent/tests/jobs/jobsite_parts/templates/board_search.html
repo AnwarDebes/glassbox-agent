@@ -1,0 +1,8 @@
+<form class="sok" action="/stillinger" method="get" role="search">
+  <div><label for="sok-q">{{Hva vil du jobbe med?||What would you like to do?}}</label>
+    <input id="sok-q" name="q" type="search" value="%%q%%" placeholder="{{Yrke, arbeidsgiver eller stikkord||Job title, employer or keyword}}" autocomplete="off"></div>
+  <div><label for="sok-sted">{{Hvor?||Where?}}</label>
+    <input id="sok-sted" name="sted" type="text" value="%%sted%%" placeholder="{{Sted, fylke eller «fjernarbeid»||Town, county or “remote”}}"></div>
+  <button type="submit">{{Søk||Search}}</button>
+  %%sort%%
+</form>

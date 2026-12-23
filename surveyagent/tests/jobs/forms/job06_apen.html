@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Åpen søknad | Halmtak Arkitekter</title>
+<style>
+body{margin:0;font:18px/1.5 "Avenir Next",Avenir,Corbel,sans-serif;background:#f3efe9;color:#2d2a26}
+.midt{max-width:620px;margin:0 auto;padding:50px 20px}
+.kort{background:#fff;border-radius:16px;padding:24px 28px;margin-bottom:18px}
+.q{font-size:20px;font-weight:600;margin-bottom:4px}.sub{color:#837b70;font-size:15px;margin-bottom:10px}
+.kort input[type=text],.kort input[type=email],.kort input[type=tel],.kort textarea{width:100%;box-sizing:border-box;border:0;border-bottom:2px solid #cbbfae;font:inherit;padding:8px 0;margin-bottom:8px;background:none}
+.chip{display:inline-block;margin:4px 6px 4px 0}.chip input{position:absolute;opacity:0}.chip span{display:inline-block;border:2px solid #cbbfae;border-radius:30px;padding:6px 16px;cursor:pointer}.chip input:checked+span{background:#2d2a26;color:#fff;border-color:#2d2a26}
+.knapp{background:#d9480f;color:#fff;border:0;border-radius:30px;padding:14px 34px;font:600 18px Corbel,sans-serif}
+</style>
+</head>
+<body>
+<div class="midt">
+<h1>Ingen ledig stilling? Skriv likevel.</h1>
+<form action="#" method="post" enctype="multipart/form-data">
+  <div class="kort"><div class="q">Hei, hva heter du?</div><input type="text" name="svar[1]"></div>
+  <div class="kort"><div class="q">Hvor får vi tak i deg?</div><div class="sub">Vi trenger minst e-posten</div><input type="email" name="svar[2a]" placeholder="E-post"><input type="tel" name="svar[2b]" placeholder="Mobil (om du vil)"></div>
+  <div class="kort"><div class="q">Hva driver du med?</div><div class="sub">Velg så mange du vil</div>
+    <label class="chip"><input type="checkbox" name="svar[3][]" value="ark"><span>Arkitektur</span></label><label class="chip"><input type="checkbox" name="svar[3][]" value="int"><span>Interiør</span></label><label class="chip"><input type="checkbox" name="svar[3][]" value="land"><span>Landskap</span></label><label class="chip"><input type="checkbox" name="svar[3][]" value="bim"><span>Modellering</span></label></div>
+  <div class="kort"><div class="q">Hvor mye vil du jobbe?</div>
+    <label class="chip"><input type="radio" name="svar[4]" value="hel"><span>Full tid</span></label><label class="chip"><input type="radio" name="svar[4]" value="del"><span>Redusert</span></label><label class="chip"><input type="radio" name="svar[4]" value="sommer"><span>Bare sommeren</span></label></div>
+  <div class="kort"><div class="q">Fortell litt om deg selv</div><div class="sub">Fem linjer holder. Hva har du gjort, og hva liker du?</div><textarea name="svar[5]" rows="4"></textarea></div>
+  <div class="kort"><div class="q">CV eller portefølje</div><div class="sub">PDF, helst under 10 MB</div><input type="file" name="svar[6]"></div>
+  <div class="kort"><div class="q">Når passer det å begynne?</div><input type="text" name="svar[7]"></div>
+  <div class="kort"><div class="q">Noe vi glemte å spørre om?</div><div class="sub">Valgfritt</div><textarea name="svar[8]" rows="2"></textarea></div>
+  <div class="kort">
+    <label><input type="checkbox" name="ok1" value="1"> Dere får lese og ta vare på det jeg har skrevet (vi må ha et ja her)</label><br>
+    <label><input type="checkbox" name="ok2" value="1"> Si fra til meg når dere lyser ut noe</label>
+  </div>
+  <button class="knapp">Send hilsen</button>
+</form>
+</div>
+</body>
+</html>

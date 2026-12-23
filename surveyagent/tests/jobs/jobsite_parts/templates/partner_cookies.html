@@ -1,0 +1,18 @@
+<div class="kk-veil" id="kk"><div class="kk-box" role="dialog" aria-modal="true" aria-labelledby="kk-h">
+  <h2 id="kk-h" style="margin-top:0">{{Du bestemmer over dataene dine||Your data, your choice}}</h2>
+  <p>{{Vi og 14 samarbeidspartnere ønsker å lagre informasjon på enheten din for statistikk og markedsføring. Nødvendige informasjonskapsler er alltid på.||We and 14 partners would like to store information on your device for statistics and marketing. Necessary cookies are always on.}}</p>
+  <div class="kk-row">
+    <button type="button" class="k-btn" data-kk="all">{{Tillat alle||Allow all}}</button>
+    <button type="button" class="k-btn k-btn--ghost" data-kk="none">{{Avslå||Decline}}</button>
+    <a href="/personvern" style="align-self:center">{{Les mer||Read more}}</a>
+  </div>
+</div></div>
+<script>
+document.querySelectorAll('[data-kk]').forEach(function (b) {
+  b.onclick = function () {
+    document.cookie = 'kk_valg=' + b.dataset.kk + ';path=/;max-age=8640000';
+    fetch('/kaker', { method: 'POST', body: b.dataset.kk });
+    document.getElementById('kk').remove();
+  };
+});
+</script>

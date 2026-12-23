@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{no||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Sjekk opplysningene||Check your details}} · %%employer%%</title>
+<style>
+body{margin:0;background:#f7f9fc;font-family:"Segoe UI",Roboto,sans-serif;color:#1b2540}
+.sheet{max-width:640px;margin:40px auto;background:#fff;border-radius:18px;padding:36px 44px;box-shadow:0 12px 40px rgba(27,37,64,.08)}
+.fl{position:relative;margin:22px 0 0}
+.fl input,.fl select,.fl textarea{width:100%;box-sizing:border-box;border:1px solid #bcc5dd;border-radius:8px;padding:22px 14px 8px;font:inherit;background:#fff}
+.fl textarea{min-height:120px}
+.fl label{position:absolute;left:15px;top:15px;color:#5a6684;pointer-events:none;transition:.12s}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl select+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:5px;font-size:12px}
+.fl-bad input,.fl-bad select,.fl-bad textarea{border-color:#c2183c}.fl-err{color:#c2183c;font-size:13px;margin-top:4px}
+.fil{background:#eef1ff;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between}
+.check{display:flex;gap:10px;margin-top:26px;align-items:flex-start}
+.go{margin-top:26px;background:#3d5af1;color:#fff;border:0;border-radius:10px;font:600 16px "Segoe UI",sans-serif;padding:14px 34px;cursor:pointer}
+.zz{height:0;overflow:hidden;opacity:0}
+.note{background:#fff8e5;border-radius:8px;padding:10px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>%%title%%</h1>
+  <p class="fil"><span>📄 %%file_name%%</span><a href="%%restart%%">{{Bytt fil||Replace}}</a></p>
+  <p class="note">%%read_note%%</p>
+  %%alert%%
+  <form method="post" action="%%action%%">
+    <input type="hidden" name="_draft" value="%%draft%%">
+    <div class="fl%%ec:full_name%%"><input id="fn" name="full_name" placeholder=" " value="%%v:full_name%%"><label for="fn">{{Navn||Full name}} *</label>%%e:full_name%%</div>
+    <div class="fl%%ec:email%%"><input id="em" name="email" type="text" inputmode="email" placeholder=" " value="%%v:email%%"><label for="em">{{E-post||E-mail}} *</label>%%e:email%%</div>
+    <div class="fl%%ec:phone%%"><input id="ph" name="phone" type="tel" placeholder=" " value="%%v:phone%%"><label for="ph">{{Telefon||Phone}} *</label>%%e:phone%%</div>
+    <div class="zz" aria-hidden="true"><input name="url_confirm" id="uc" tabindex="-1" autocomplete="nope"><label for="uc">{{La dette feltet være tomt||Keep this field blank}}</label></div>
+    <div class="fl"><input id="lo" name="location" placeholder=" " value="%%v:location%%"><label for="lo">{{Hvor bor du?||Where do you live?}}</label></div>
+    <div class="fl"><input id="he" name="headline" placeholder=" " value="%%v:headline%%"><label for="he">{{Hva jobber du som nå?||What is your current role?}}</label></div>
+    <h2 style="margin:34px 0 0;font-size:18px">{{Lenker||Links}}</h2>
+    <div class="fl"><input id="l1" name="links[in]" placeholder=" " value="%%v:links[in]%%"><label for="l1">LinkedIn</label></div>
+    <div class="fl"><input id="l2" name="links[code]" placeholder=" " value="%%v:links[code]%%"><label for="l2">GitHub</label></div>
+    <div class="fl"><input id="l3" name="links[site]" placeholder=" " value="%%v:links[site]%%"><label for="l3">{{Nettside eller portefølje||Website or portfolio}}</label></div>
+    <h2 style="margin:34px 0 0;font-size:18px">{{Litt til||A bit more}}</h2>
+    <div class="fl%%ec:sponsor%%"><select id="sp" name="sponsor"><option value=""></option>%%opts:sponsor%%</select><label for="sp">{{Må vi søke om oppholds- eller arbeidstillatelse for deg?||Will you need us to sponsor a visa or permit, now or later?}} *</label>%%e:sponsor%%</div>
+    <div class="fl"><select id="wf" name="wfh"><option value=""></option>%%opts:wfh%%</select><label for="wf">{{Hvor ofte vil du helst jobbe hjemmefra?||How often would you like to work from home?}}</label></div>
+    <div class="fl%%ec:cover%%"><textarea id="co" name="cover" placeholder=" ">%%v:cover%%</textarea><label for="co">{{Hvorfor søker du?||Why are you applying?}} ({{valgfritt||optional}})</label>%%e:cover%%</div>
+    <div class="check"><input type="checkbox" id="gd" name="gdpr" value="yes" %%ch:gdpr=yes%%><label for="gd">{{Det er greit at dere lagrer og bruker opplysningene mine til å vurdere søknaden||I'm OK with you storing and using my details to assess my application}} (<a href="/personvern">{{les mer||read more}}</a>) *</label></div>%%e:gdpr%%
+    <button class="go" type="submit">{{Send inn||Submit}}</button>
+  </form>
+</div>
+</body>
+</html>

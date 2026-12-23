@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Søk jobb i Tyttebærtunet barnehage</title>
+<style>
+body{background:#fff6e0;font:17px/1.5 "Comic Neue","Trebuchet MS",sans-serif;color:#3b2a1a;margin:0}
+.ark{max-width:640px;margin:24px auto;background:#fff;border:3px solid #e2574c;border-radius:20px;padding:26px 32px}
+.par{display:flex;align-items:baseline;gap:14px;margin:12px 0}.par span.t{flex:0 0 200px}.par input,.par select{flex:1;font:inherit;padding:6px 10px;border:2px solid #e9c46a;border-radius:10px;min-width:0}
+textarea{width:100%;box-sizing:border-box;font:inherit;border:2px solid #e9c46a;border-radius:10px;padding:8px}
+.st{color:#e2574c}
+</style>
+</head>
+<body>
+<div class="ark">
+<h1>Vil du arbeide hos oss?</h1>
+<p>Vi søkjer pedagogisk leiar frå august. Alt med <b class="st">!</b> må vere med.</p>
+<form action="#" method="post" enctype="multipart/form-data">
+  <div class="par"><span class="t" id="t1">Førenamn <b class="st">!</b></span><input name="fornamn" aria-labelledby="t1" required></div>
+  <div class="par"><span class="t" id="t2">Etternamn <b class="st">!</b></span><input name="etternamn" aria-labelledby="t2" required></div>
+  <div class="par"><span class="t" id="t3">Fødd</span><input name="fodd" aria-labelledby="t3" placeholder="dag.månad.år"></div>
+  <div class="par"><span class="t" id="t4">Gateadresse</span><input name="gate" aria-labelledby="t4"></div>
+  <div class="par"><span class="t" id="t5">Postnr. / poststad</span><input name="postnr" aria-labelledby="t5" style="flex:0 0 70px"><input name="poststad" aria-label="Poststad"></div>
+  <div class="par"><span class="t" id="t6">Mobilnummeret ditt <b class="st">!</b></span><input type="tel" name="mobil" aria-labelledby="t6" required></div>
+  <div class="par"><span class="t" id="t7">E-postadressa di <b class="st">!</b></span><input type="email" name="epost" aria-labelledby="t7" required></div>
+  <div class="par"><span class="t" id="t8">Utdanninga di</span><select name="utdanning" aria-labelledby="t8"><option value="">Vel</option><option>Barnehagelærar</option><option>Fagarbeidar</option><option>Anna pedagogisk utdanning</option><option>Ikkje fullført utdanning</option></select></div>
+  <div class="par"><span class="t" id="t9">Kor mange år har du arbeidd med barn?</span><input name="aar" aria-labelledby="t9" inputmode="numeric"></div>
+  <p>Kva alderssteg vil du helst vere på?<br>
+    <label><input type="radio" name="alder_barn" value="1-2"> 1–2 år</label> <label><input type="radio" name="alder_barn" value="3-5"> 3–5 år</label> <label><input type="radio" name="alder_barn" value="same"> Same kva</label></p>
+  <p>Kan du teikn til tale?<br>
+    <label><input type="radio" name="teikn" value="ja"> Ja</label> <label><input type="radio" name="teikn" value="litt"> Litt</label> <label><input type="radio" name="teikn" value="nei"> Nei</label></p>
+  <p><label for="byrje">Når kan du byrje?</label> <input id="byrje" name="byrje" type="date"></p>
+  <p><label for="brev">Kvifor vil du arbeide i Tyttebærtunet? <b class="st">!</b></label><textarea id="brev" name="brev" rows="7" required></textarea></p>
+  <p><label for="refs">Referansar, gjerne to (namn og telefon)</label><textarea id="refs" name="refs" rows="3"></textarea></p>
+  <p><label>Legg ved CV <b class="st">!</b> <input type="file" name="cv" required></label></p>
+  <p><label>Attestar <input type="file" name="attestar" multiple></label></p>
+  <p><label><input type="checkbox" name="samtykke" required> Barnehagen får ta vare på søknaden min fram til stillinga er sett til <b class="st">!</b></label></p>
+  <button type="submit">Send søknaden</button>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How was your visit? The Museum of Single Gloves</title>
+<style>
+body{margin:0;background:#264653;font:17px/1.5 "Gill Sans","Trebuchet MS",sans-serif;color:#264653}
+.sheet{background:#fff;max-width:680px;margin:0 auto;padding:36px 40px}.blk{border:0;margin:0 0 30px;padding:0}.blk>legend,.blk>.q{font-size:20px;font-weight:700;padding:0}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end}.stars input{position:absolute;opacity:0;width:1px}.stars label{font-size:42px;color:#cfd8dc;cursor:pointer}.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#e9c46a}
+table{border-collapse:collapse;width:100%}th,td{padding:8px;text-align:center;border-bottom:1px solid #e0e0e0}th:first-child{text-align:left;font-weight:400}
+input[type=text],input[type=email],input[type=date],input[type=number],textarea{font:inherit;border:1px solid #90a4ae;padding:8px;box-sizing:border-box}textarea,.full{width:100%}input[type=range]{width:100%}
+.ok{background:#e76f51;color:#fff;border:0;padding:14px 38px;font:inherit}
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>How was your visit?</h1>
+<p>Only the stars are compulsory. The rest is up to you.</p>
+<form action="#" method="post">
+<fieldset class="blk"><legend>Give us some stars</legend><div class="stars"><input type="radio" id="st5" name="stars" value="5" required><label for="st5" aria-label="5 stars">★</label><input type="radio" id="st4" name="stars" value="4"><label for="st4" aria-label="4 stars">★</label><input type="radio" id="st3" name="stars" value="3"><label for="st3" aria-label="3 stars">★</label><input type="radio" id="st2" name="stars" value="2"><label for="st2" aria-label="2 stars">★</label><input type="radio" id="st1" name="stars" value="1"><label for="st1" aria-label="1 star">★</label></div></fieldset>
+<div class="blk"><label class="q" for="friend">Would you send a friend here? 0 is “never”, 10 is “already did”</label><input type="range" id="friend" name="friend" min="0" max="10" step="1" value="5"></div>
+<div class="blk"><div class="q" id="mx">And in detail</div>
+<table role="grid" aria-labelledby="mx"><thead><tr><td></td><th scope="col">Poor</th><th scope="col">Fine</th><th scope="col">Great</th></tr></thead><tbody>
+<tr><th scope="row">The people at the desk</th><td><input type="radio" name="m[desk]" value="1" aria-label="The people at the desk: poor"></td><td><input type="radio" name="m[desk]" value="2" aria-label="The people at the desk: fine"></td><td><input type="radio" name="m[desk]" value="3" aria-label="The people at the desk: great"></td></tr>
+<tr><th scope="row">Signs and texts</th><td><input type="radio" name="m[text]" value="1" aria-label="Signs and texts: poor"></td><td><input type="radio" name="m[text]" value="2" aria-label="Signs and texts: fine"></td><td><input type="radio" name="m[text]" value="3" aria-label="Signs and texts: great"></td></tr>
+<tr><th scope="row">The café</th><td><input type="radio" name="m[cafe]" value="1" aria-label="The café: poor"></td><td><input type="radio" name="m[cafe]" value="2" aria-label="The café: fine"></td><td><input type="radio" name="m[cafe]" value="3" aria-label="The café: great"></td></tr>
+</tbody></table></div>
+<div class="blk"><label class="q" for="best">What will you still remember next year?</label><input class="full" type="text" id="best" name="best"></div>
+<div class="blk"><label class="q" for="fix">Anything else you would like to tell us?</label><textarea id="fix" name="fix" rows="4"></textarea></div>
+<div class="blk"><label class="q" for="when">When were you here?</label><br><input type="date" id="when" name="when"></div>
+<div class="blk"><label class="q" for="many">How many came along, you included?</label><br><input type="number" id="many" name="many" min="1" max="60"></div>
+<fieldset class="blk"><legend>May we hang your words on the wall in the café?</legend><label><input type="radio" name="wall" value="yes"> Yes</label> <label><input type="radio" name="wall" value="no"> Rather not</label></fieldset>
+<div class="blk"><label class="q" for="nm">Your name, if you like</label><input class="full" type="text" id="nm" name="nm"></div>
+<div class="blk"><label class="q" for="ml">Your email, but only if you want an answer</label><input class="full" type="email" id="ml" name="ml"></div>
+<div class="blk"><label class="q" for="pc">First half of your postcode</label><br><input type="text" id="pc" name="pc" size="6"></div>
+<button class="ok">Drop it in the box</button>
+</form>
+</div>
+</body>
+</html>

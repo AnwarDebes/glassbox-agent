@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>
+	{{Søknad||Application}}
+</title>
+<meta charset="utf-8" />
+<style type="text/css">
+body{font-family:Tahoma,Arial,sans-serif;font-size:13px;margin:10px 14px;color:#333}
+.form-row{display:flex;padding:6px 0;border-bottom:1px solid #eee;align-items:center;flex-wrap:wrap}
+.form-row .lbl{width:220px;padding-right:12px}.form-row .ctl{flex:1;min-width:240px}
+.txt,.ddl{width:260px;padding:4px;border:1px solid #a0a0a0;font:13px Tahoma,Arial,sans-serif}
+.btn{padding:6px 26px;font:bold 13px Tahoma}.topmsg{color:#c00;font-weight:bold}
+</style></head>
+<body>
+<form method="post" action="%%action%%" id="aspnetForm" enctype="multipart/form-data">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="%%viewstate%%" />
+</div>
+<div id="ctl00_Main_pnlSkjema">
+	<div class="topmsg">%%summary%%</div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblFornavn">{{Fornavn||First name}}</span> <span style="color:red">*</span></div><div class="ctl"><input name="ctl00$Main$txtFornavn" type="text" id="ctl00_Main_txtFornavn" class="txt" value="%%v:ctl00$Main$txtFornavn%%" /> %%e:ctl00$Main$txtFornavn%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblEtternavn">{{Etternavn||Last name}}</span> <span style="color:red">*</span></div><div class="ctl"><input name="ctl00$Main$txtEtternavn" type="text" id="ctl00_Main_txtEtternavn" class="txt" value="%%v:ctl00$Main$txtEtternavn%%" /> %%e:ctl00$Main$txtEtternavn%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblEpost">{{E-post||E-mail}}</span> <span style="color:red">*</span></div><div class="ctl"><input name="ctl00$Main$txtEpost" type="text" id="ctl00_Main_txtEpost" class="txt" value="%%v:ctl00$Main$txtEpost%%" /> %%e:ctl00$Main$txtEpost%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblMobil">{{Mobilnr.||Mobile no.}}</span> <span style="color:red">*</span></div><div class="ctl"><input name="ctl00$Main$txtMobil" type="text" id="ctl00_Main_txtMobil" class="txt" value="%%v:ctl00$Main$txtMobil%%" /> %%e:ctl00$Main$txtMobil%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblFylke">{{Bostedsfylke||County of residence}}</span></div><div class="ctl"><select name="ctl00$Main$ddlFylke" id="ctl00_Main_ddlFylke" class="ddl"><option value="">&nbsp;</option>%%opts:ctl00$Main$ddlFylke%%</select></div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblTittel">{{Nåværende stilling||Current position}}</span></div><div class="ctl"><input name="ctl00$Main$txtTittel" type="text" id="ctl00_Main_txtTittel" class="txt" value="%%v:ctl00$Main$txtTittel%%" /></div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblLonn">{{Lønnskrav (kr/år)||Salary requirement (NOK/year)}}</span> <span style="color:red">*</span></div><div class="ctl"><input name="ctl00$Main$txtLonn" type="text" id="ctl00_Main_txtLonn" class="txt" style="width:110px" value="%%v:ctl00$Main$txtLonn%%" /> %%e:ctl00$Main$txtLonn%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblSted">{{Hvilket av kontorene våre vil du helst jobbe ved?||Which of our offices would you prefer to work at?}}</span> <span style="color:red">*</span></div><div class="ctl"><select name="ctl00$Main$ddlSted" id="ctl00_Main_ddlSted" class="ddl"><option value="">-- {{Velg||Select}} --</option>%%opts:ctl00$Main$ddlSted%%</select> %%e:ctl00$Main$ddlSted%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblKilde">{{Hvor hørte du om oss?||How did you hear about us?}}</span></div><div class="ctl"><select name="ctl00$Main$ddlKilde" id="ctl00_Main_ddlKilde" class="ddl"><option value="">-- {{Velg||Select}} --</option>%%opts:ctl00$Main$ddlKilde%%</select></div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblCv">CV</span> <span style="color:red">*</span></div><div class="ctl"><input type="file" name="ctl00$Main$fuCv" id="ctl00_Main_fuCv" /> %%e:ctl00$Main$fuCv%%</div></div>
+	<div class="form-row"><div class="lbl"><span id="ctl00_Main_lblBrev">{{Søknadsbrev||Cover letter}}</span></div><div class="ctl"><input type="file" name="ctl00$Main$fuBrev" id="ctl00_Main_fuBrev" /> %%e:ctl00$Main$fuBrev%%</div></div>
+	<div class="form-row"><div class="ctl"><input id="ctl00_Main_chkPersonvern" type="checkbox" name="ctl00$Main$chkPersonvern" value="on" %%ch:ctl00$Main$chkPersonvern=on%% /><label for="ctl00_Main_chkPersonvern">{{Jeg samtykker i behandling av personopplysninger||I consent to the processing of personal data}}</label> <span style="color:red">*</span> %%e:ctl00$Main$chkPersonvern%%<br />
+	<input id="ctl00_Main_chkTips" type="checkbox" name="ctl00$Main$chkTips" value="on" %%ch:ctl00$Main$chkTips=on%% /><label for="ctl00_Main_chkTips">{{Send meg jobbtips på e-post||Send me job tips by e-mail}}</label></div></div>
+	<p><input type="submit" name="ctl00$Main$btnSend" value="{{Send søknad||Send application}}" id="ctl00_Main_btnSend" class="btn" /></p>
+</div>
+</form>
+</body>
+</html>

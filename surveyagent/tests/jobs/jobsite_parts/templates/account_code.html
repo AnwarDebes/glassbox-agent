@@ -1,0 +1,8 @@
+<h1 style="font-size:22px;margin-top:0">{{Sjekk e-posten din||Check your e-mail}}</h1>
+<p>{{Vi har sendt en kode med seks siffer til||We have sent a six-digit code to}} <strong>%%mail%%</strong>. {{Skriv den inn for å fullføre registreringen.||Enter it here to finish the registration.}}</p>
+%%alert%%
+<form method="post" action="/konto/kode">
+  <input type="hidden" name="neste" value="%%next%%"><input type="hidden" name="bruker" value="%%mail%%">
+  <div class="group"><label for="kode">{{Kode||Code}}</label><input type="text" id="kode" name="kode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:140px;letter-spacing:4px"></div>
+  <button class="primary" type="submit">{{Bekreft||Confirm}}</button>
+</form>

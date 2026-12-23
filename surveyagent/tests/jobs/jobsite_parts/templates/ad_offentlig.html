@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="%%ad_lang%%" xml:lang="%%ad_lang%%">
+<head>
+<meta charset="utf-8" />
+<title>%%employer%% - %%title%%</title>
+%%ld%%
+<style>
+body{font:15px/1.5 "Liberation Sans",Arial,sans-serif;color:#000;margin:0;background:#fff}
+#topp{background:#e3e7ee;border-bottom:1px solid #9fa9ba;padding:10px 20px}
+#side{padding:16px 20px;max-width:900px}
+table.stilling{border-collapse:collapse;width:100%}
+table.stilling th{text-align:left;vertical-align:top;width:210px;background:#f3f5f9;border:1px solid #c9cfdb;padding:9px 10px;font-weight:bold}
+table.stilling td{border:1px solid #c9cfdb;padding:9px 12px;vertical-align:top}
+table.stilling ul{margin:0;padding-left:18px}
+input.sokknapp{font:bold 15px Arial,sans-serif;padding:8px 22px;background:#1d3b73;color:#fff;border:1px solid #0d1f42;cursor:pointer}
+.merk{font-size:13px;color:#333}.utgatt{color:#a00;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="topp"><b>%%employer%%</b> | <a href="%%back%%">{{Ledige stillinger||Vacant positions}}</a></div>
+<div id="side">
+<h2>%%title%%</h2>
+%%notice%%
+%%intro%%
+<table class="stilling" summary="{{Om stillingen||About the position}}">
+%%facts%%
+%%sections%%
+<tr><th scope="row">{{Kontaktperson||Contact person}}</th><td>%%contact%%</td></tr>
+</table>
+<div class="merk">%%outro%%</div>
+%%apply%%
+%%extra%%
+</div>
+</body>
+</html>

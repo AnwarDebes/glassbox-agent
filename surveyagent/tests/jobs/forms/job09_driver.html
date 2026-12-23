@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive for Slate Road Haulage</title>
+<style>
+body{font:16px/1.5 "Arial Narrow",Arial,sans-serif;background:#2b2b2b;margin:0;color:#222}
+form{background:#fff;max-width:680px;margin:0 auto;padding:10px 34px 50px}
+fieldset{border:0;border-left:8px solid #f5b700;margin:26px 0;padding:0 0 0 20px}legend{font-weight:bold;font-size:21px}
+p{margin:12px 0}label.b{display:block;font-weight:bold}input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date]{font:inherit;padding:8px;border:2px solid #222;width:290px;max-width:100%}
+.w{width:90px!important}button{background:#f5b700;border:0;font:bold 18px "Arial Narrow",Arial;padding:14px 40px}
+em{color:#c00;font-style:normal}
+</style>
+</head>
+<body>
+<form method="post" action="#" enctype="multipart/form-data">
+<h1>Drivers wanted, long and short haul</h1>
+<fieldset>
+<legend>About you</legend>
+<p><label class="b" for="legalName">Full legal name <em>required</em></label><input type="text" id="legalName" name="legalName" required></p>
+<p><label class="b" for="mob">Mobile, so that dispatch can call you <em>required</em></label><input type="tel" id="mob" name="mob" required></p>
+<p><label class="b" for="mail">Email</label><input type="email" id="mail" name="mail"></p>
+<p><label class="b" for="home">Where do you live? The town is enough</label><input type="text" id="home" name="home"></p>
+</fieldset>
+<fieldset>
+<legend>Licence classes you hold</legend>
+<p><label><input type="checkbox" name="cls" value="B"> B</label> <label><input type="checkbox" name="cls" value="BE"> BE</label> <label><input type="checkbox" name="cls" value="C1"> C1</label> <label><input type="checkbox" name="cls" value="C"> C</label> <label><input type="checkbox" name="cls" value="CE"> CE</label> <label><input type="checkbox" name="cls" value="D"> D</label></p>
+<p><label class="b" for="since">Held the highest class since (year)</label><input class="w" type="text" id="since" name="since" maxlength="4"></p>
+<p><label class="b" for="tacho">Driver card for the tachograph expires on</label><input type="date" id="tacho" name="tacho"></p>
+<p><label class="b" for="points">Penalty points at the moment (0 if none) <em>required</em></label><input class="w" type="number" id="points" name="points" min="0" max="8" required></p>
+</fieldset>
+<fieldset>
+<legend>Have you driven with dangerous goods (ADR)?</legend>
+<p><label><input type="radio" name="adr" value="1"> Yes, my certificate is valid</label><br><label><input type="radio" name="adr" value="2"> Yes, but it has expired</label><br><label><input type="radio" name="adr" value="3"> No</label></p>
+</fieldset>
+<fieldset>
+<legend>The job</legend>
+<p><label class="b" for="exp">Years behind the wheel for a living</label><input class="w" type="number" id="exp" name="exp" min="0"></p>
+<p><span id="eea">Are you free to work anywhere in the EEA?</span> <em>required</em><br><span role="radiogroup" aria-labelledby="eea"><label><input type="radio" name="eea" value="y" required> yes</label> <label><input type="radio" name="eea" value="n"> no</label></span></p>
+<p><label class="b" for="notice">Weeks of notice you must give</label><input class="w" type="number" id="notice" name="notice" min="0"></p>
+<p><label class="b" for="rate">Hourly rate you have in mind (NOK)</label><input class="w" type="text" id="rate" name="rate"></p>
+<p><span id="away">Nights away from home</span><br><span role="radiogroup" aria-labelledby="away"><label><input type="radio" name="away" value="none"> None</label> <label><input type="radio" name="away" value="some"> One or two a week</label> <label><input type="radio" name="away" value="any"> As many as it takes</label></span></p>
+</fieldset>
+<fieldset>
+<legend>Papers</legend>
+<p><label class="b" for="cvf">Your CV, if you have one</label><input type="file" id="cvf" name="cvf"></p>
+<p><label class="b" for="lic">Copy of your licence, both sides <em>required</em></label><input type="file" id="lic" name="lic" accept="image/*,.pdf" multiple required></p>
+</fieldset>
+<p><label><input type="checkbox" name="priv" required> Slate Road may store this form and check my licence with the road authority <em>required</em></label></p>
+<p><label><input type="checkbox" name="news" checked> Send me the quarterly drivers' newsletter</label></p>
+<button>Apply</button>
+</form>
+</body>
+</html>

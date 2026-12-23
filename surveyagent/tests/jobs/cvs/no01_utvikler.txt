@@ -1,0 +1,56 @@
+Ylva
+Tindeskar
+Systemutvikler
+KONTAKT
+Rosenlundhaugen 8
+7046 Trondheim
++47 680 50 213
+ylva@tindeskar.example
+tindeskar.example
+github.com/ylvatindeskar
+FERDIGHETER
+Kotlin
+Go
+SQL
+Linux
+Hendelsesdrevne systemer
+Ytelsesmåling
+SPRÅK
+Norsk – morsmål
+Engelsk – flytende
+Tysk – litt
+FRITID
+Skiorientering og gamle radioer
+PROFIL
+Backend-utvikler som trives best nær databasen. Jeg har bygget booking og
+betaling som folk bruker uten å tenke over det, og rydder heller i gammel kode
+enn å skrive den på nytt.
+ARBEIDSERFARING
+Seniorutvikler
+mars 2021 – nå
+Flåtten Reiseteknikk AS, Trondheim
+Faglig leder for fire utviklere som drifter bestillingsløsningen til 60 hurtigbåter
+Delte en ti år gammel kodebase i sju tjenester uten nedetid
+Innførte vaktordning og halverte antallet nattlige alarmer
+Systemutvikler
+aug. 2016 – feb. 2021
+Kvitveisen Betaling AS, Trondheim
+Skrev avstemmingen mot tre banker i Kotlin
+Fadder for sommerstudentene tre år på rad
+Utvikler, deltid
+2014 – 2016
+Studentsamvirket Huldra, Trondheim
+Holdt romreservasjon og medlemsregister i live ved siden av studiene.
+UTDANNING
+Master i datateknologi
+2014 – 2016
+Fjellvåk universitet
+Oppgave: Låsing i distribuerte databaser
+Bachelor i informatikk
+2011 – 2014
+Fjellvåk universitet
+KURS
+Sikker utvikling i praksis (2023)
+Sertifisert systemarkitekt, nivå 1 (2022)
+REFERANSER
+Oppgis gjerne når vi har snakket sammen.

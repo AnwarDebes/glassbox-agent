@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%title%%</title>
+<style>
+body{margin:0;background:#15202b;color:#f1f5f9;font:16px/1.55 "DejaVu Sans",Verdana,sans-serif}
+section{max-width:560px;margin:0 auto;padding:36px 18px 80px}a{color:#7cc4ff}
+p>span:first-child{display:block;margin-bottom:4px}
+p input:not([type=checkbox]):not([type=file]),p textarea{width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid #475569;background:#0b141d;color:#f1f5f9;border-radius:3px}
+.mf{color:#ff9b9b;margin-top:-8px}.mf-felt input,.mf-felt textarea{border-color:#ff9b9b!important}
+button{font:700 16px Verdana,sans-serif;padding:13px 32px;border:0;background:#7cc4ff;color:#0b141d;border-radius:3px;cursor:pointer}
+</style>
+</head>
+<body>
+<section>
+<p><a href="%%ad_url%%">{{Annonsen||The ad}}</a></p>
+<h1>%%title%%</h1><div>%%employer%%</div>
+%%summary%%
+<form method="post" action="%%action%%/send" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_sjekk" value="%%token%%">
+  <p class="%%ec:fulltnavn%%"><span id="s1">{{Fullt navn||Full name}} ({{må fylles ut||required}})</span><input name="fulltnavn" aria-labelledby="s1" value="%%v:fulltnavn%%"></p>%%e:fulltnavn%%
+  <p class="%%ec:epostadresse%%"><span id="s2">{{E-post||E-mail}} ({{må fylles ut||required}})</span><input name="epostadresse" aria-labelledby="s2" value="%%v:epostadresse%%"></p>%%e:epostadresse%%
+  <p class="%%ec:mobilnr%%"><span id="s3">{{Mobil||Mobile}} ({{må fylles ut||required}})</span><input name="mobilnr" aria-labelledby="s3" value="%%v:mobilnr%%"></p>%%e:mobilnr%%
+  <p><span id="s4">{{Førerkort||Driving licence}}</span><input name="sertifikat" aria-labelledby="s4" value="%%v:sertifikat%%" placeholder="{{Hvilke klasser?||Which classes?}}"></p>
+  <p class="%%ec:melding%%"><span id="s5">{{Melding til oss||Message to us}}</span><textarea name="melding" rows="5" aria-labelledby="s5">%%v:melding%%</textarea></p>%%e:melding%%
+  <p class="%%ec:cv%%"><span id="s6">CV ({{må legges ved||must be attached}})</span><input type="file" name="cv" aria-labelledby="s6"></p>%%e:cv%%
+  <p><label><input type="checkbox" name="bakgrunn" value="ok" %%ch:bakgrunn=ok%%> {{Jeg samtykker til bakgrunnssjekk og til at opplysningene lagres||I agree to a background check and to my details being stored}} ({{må krysses av||must be ticked}})</label></p>%%e:bakgrunn%%
+  <button type="submit">{{Send inn søknad||Submit}}</button>
+</form>
+</section>
+</body>
+</html>

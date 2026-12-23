@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%title%% {{hos||at}} %%employer%%</title>
+<style>
+:root{color-scheme:light}body{margin:0;background:#fff;color:#111827;font:15px/1.6 system-ui,sans-serif}
+.App_shell__x81a{max-width:1040px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:320px 1fr;gap:56px}
+.App_side__0qpL h1{font-size:28px;line-height:1.2;margin:0 0 10px}.App_side__0qpL{position:sticky;top:30px;align-self:start}
+.Field_root__9Zt2{margin-bottom:22px}.Field_label__Yw3{display:block;font-weight:500;margin-bottom:6px}.Field_note__k0E{color:#6b7280;font-size:13px}
+.Field_ctl__mm4{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:8px;padding:10px 12px;font:inherit;background:#fff}.Field_ctl__mm4[aria-invalid=true]{border-color:#dc2626}
+.Field_err__T5s{color:#dc2626;font-size:13px}
+.Tag_wrap__a1{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.Tag_item__b2{background:#eef2ff;border-radius:6px;padding:3px 8px}.Tag_item__b2 button{border:0;background:none;cursor:pointer}
+.Btn_primary__Qw8{background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:12px 26px;font:600 15px system-ui;cursor:pointer}.Btn_primary__Qw8:disabled{background:#c7d2fe;cursor:not-allowed}
+.Upload_btn__p3{border:1px solid #d1d5db;border-radius:8px;padding:10px 16px;background:#f9fafb;cursor:pointer;display:inline-block}
+@media(max-width:820px){.App_shell__x81a{grid-template-columns:1fr}.App_side__0qpL{position:static}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var state = { firstName: '', lastName: '', email: '', phone: '', yearsOfExperience: '', skills: [], motivation: '', salary: '', agree: false, talentPool: false };
+  var touched = {}, resume = null, server = {}, busy = false;
+  var root = document.getElementById('root');
+  var L = {
+    firstName: '{{Fornavn||First name}}', lastName: '{{Etternavn||Last name}}', email: '{{E-post||Email}}', phone: '{{Telefon||Phone}}',
+    yearsOfExperience: '{{Antall år med relevant erfaring||Years of relevant experience}}', motivation: '{{Hva er det som frister med denne jobben?||What attracts you to this job?}}',
+    salary: '{{Lønnsforventning (valgfritt)||Salary expectation (optional)}}'
+  };
+  var RULES = {
+    firstName: function (v) { return v.trim() ? '' : '{{Fornavn mangler||First name is missing}}'; },
+    lastName: function (v) { return v.trim() ? '' : '{{Etternavn mangler||Last name is missing}}'; },
+    email: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v.trim()) ? '' : '{{Skriv en gyldig e-postadresse||Enter a valid email}}'; },
+    phone: function (v) { return v.replace(/\D/g, '').length >= 8 ? '' : '{{Skriv et telefonnummer||Enter a phone number}}'; },
+    yearsOfExperience: function (v) { return v !== '' && +v >= 0 && +v <= 60 ? '' : '{{Skriv et tall, 0 er også greit||Enter a number, 0 is fine}}'; },
+    motivation: function (v) { return v.trim().length >= 40 ? '' : '{{Minst 40 tegn||At least 40 characters}}'; }
+  };
+  function el(tag, props) {
+    var n = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) { if (k in n && k !== 'list') n[k] = props[k]; else n.setAttribute(k, props[k]); });
+    [].slice.call(arguments, 2).forEach(function (c) { if (c) n.append(c); });
+    return n;
+  }
+  var inputs = {}, errs = {};
+  function field(name, type, note) {
+    var id = ':r' + Object.keys(inputs).length.toString(36) + ':';
+    var ctl = el(type === 'textarea' ? 'textarea' : 'input', { id: id, className: 'Field_ctl__mm4', name: name });
+    if (type === 'textarea') ctl.rows = 5; else ctl.type = type;
+    ctl.addEventListener('input', function () { state[name] = ctl.value; render(); });
+    ctl.addEventListener('blur', function () { touched[name] = true; render(); });
+    inputs[name] = ctl; errs[name] = el('div', { className: 'Field_err__T5s', role: 'alert' });
+    return el('div', { className: 'Field_root__9Zt2' }, el('label', { className: 'Field_label__Yw3', htmlFor: id }, L[name]), ctl, note ? el('div', { className: 'Field_note__k0E' }, note) : null, errs[name]);
+  }
+  var tags = el('div', { className: 'Tag_wrap__a1' });
+  var tagInput = el('input', { className: 'Field_ctl__mm4', id: 'skill-entry', type: 'text', placeholder: '{{Skriv en ferdighet og trykk Enter||Type a skill and press Enter}}' });
+  tagInput.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ',') return;
+    e.preventDefault(); var v = tagInput.value.trim();
+    if (v && state.skills.indexOf(v) < 0) state.skills.push(v);
+    tagInput.value = ''; render();
+  });
+  var fileInput = el('input', { type: 'file', name: 'resume', id: 'resume-upload', accept: '.pdf,.doc,.docx,.odt,.rtf,.txt' });
+  fileInput.style.display = 'none';
+  var fileName = el('span', { className: 'Field_note__k0E' }), fileErr = el('div', { className: 'Field_err__T5s', role: 'alert' });
+  fileInput.addEventListener('change', function () { resume = fileInput.files[0] || null; render(); });
+  function tick(name) {
+    var c = el('input', { type: 'checkbox', name: name, id: 'chk-' + name });
+    c.addEventListener('change', function () { state[name] = c.checked; render(); });
+    inputs[name] = c; return c;
+  }
+  var button = el('button', { type: 'button', className: 'Btn_primary__Qw8', disabled: true }, '{{Send søknad||Submit application}}');
+  var notice = el('p', { className: 'Field_err__T5s', role: 'alert' });
+  function ok() { return Object.keys(RULES).every(function (k) { return !RULES[k](String(state[k])); }) && resume && state.agree; }
+  function render() {
+    Object.keys(inputs).forEach(function (k) {
+      var n = inputs[k];
+      if (n.type === 'checkbox') { n.checked = state[k]; return; }
+      if (n.value !== String(state[k])) n.value = state[k];
+      var msg = server[k] || (touched[k] && RULES[k] ? RULES[k](String(state[k])) : '');
+      errs[k].textContent = msg; n.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    });
+    tags.textContent = '';
+    state.skills.forEach(function (s, i) {
+      var x = el('button', { type: 'button', 'aria-label': '{{Fjern||Remove}} ' + s }, '×');
+      x.onclick = function () { state.skills.splice(i, 1); render(); };
+      tags.append(el('span', { className: 'Tag_item__b2' }, s, x));
+    });
+    fileName.textContent = resume ? ' ' + resume.name : ' {{Ingen fil valgt||No file chosen}}';
+    fileErr.textContent = server.resume || '';
+    button.disabled = busy || !ok();
+  }
+  button.addEventListener('click', function () {
+    var fd = new FormData();
+    Object.keys(state).forEach(function (k) {
+      if (k === 'skills') fd.append('skills', state.skills.join(', ')); else if (typeof state[k] === 'boolean') { if (state[k]) fd.append(k, 'true'); } else fd.append(k, state[k]);
+    });
+    fd.append('resume', resume, resume.name);
+    busy = true; server = {}; notice.textContent = ''; render();
+    fetch('%%action%%', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (d) {
+      busy = false;
+      if (d.ok) {
+        root.innerHTML = '<div class="App_shell__x81a" style="display:block"><h1>{{Søknaden er sendt inn||Application submitted}}</h1><p>{{Din referanse||Your reference}}: <code id="ref"></code></p></div>';
+        document.getElementById('ref').textContent = d.ref; return;
+      }
+      server = d.errors || {}; notice.textContent = d.message || ''; render();
+    });
+  });
+  root.append(el('div', { className: 'App_shell__x81a' },
+    el('div', { className: 'App_side__0qpL' }, el('a', { href: '%%ad_url%%' }, '← {{Annonsen||Job ad}}'), el('h1', {}, %%title_js%%), el('div', {}, %%employer_js%%)),
+    el('div', {},
+      el('h2', {}, '{{Søk på stillingen||Apply for this position}}'), el('p', { className: 'Field_note__k0E' }, '{{Alt må fylles ut, bortsett fra det som er merket valgfritt.||Everything is required except what is marked optional.}}'),
+      field('firstName', 'text'), field('lastName', 'text'), field('email', 'email'), field('phone', 'tel'),
+      field('yearsOfExperience', 'number'),
+      el('div', { className: 'Field_root__9Zt2' }, el('label', { className: 'Field_label__Yw3', htmlFor: 'skill-entry' }, '{{Ferdigheter (valgfritt)||Skills (optional)}}'), tags, tagInput),
+      field('motivation', 'textarea', '{{40 til 1000 tegn||40 to 1000 characters}}'),
+      field('salary', 'text'),
+      el('div', { className: 'Field_root__9Zt2' }, el('span', { className: 'Field_label__Yw3' }, '{{CV||Resume}}'), el('label', { className: 'Upload_btn__p3', htmlFor: 'resume-upload' }, '{{Velg fil||Choose file}}'), fileInput, fileName, fileErr),
+      el('div', { className: 'Field_root__9Zt2' }, tick('agree'), el('label', { htmlFor: 'chk-agree' }, ' {{Jeg godtar personvernerklæringen||I accept the privacy statement}}')),
+      el('div', { className: 'Field_root__9Zt2' }, tick('talentPool'), el('label', { htmlFor: 'chk-talentPool' }, ' {{Dere kan kontakte meg om framtidige stillinger||You may contact me about future openings}}')),
+      notice, button)));
+  render();
+})();
+</script>
+</body>
+</html>

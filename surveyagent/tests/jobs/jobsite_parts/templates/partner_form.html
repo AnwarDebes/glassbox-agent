@@ -1,0 +1,30 @@
+<h1>{{Søk på||Apply for}} %%title%%</h1>
+%%alert%%
+<form method="post" action="%%action%%" enctype="multipart/form-data" novalidate>
+  <div class="k-pair">
+    <div class="k-line%%ec:cand_first%%"><label class="k-req" for="cand_first">{{Fornavn||Forename}}</label><input id="cand_first" name="cand_first" value="%%v:cand_first%%" aria-required="true">%%e:cand_first%%</div>
+    <div class="k-line%%ec:cand_last%%"><label class="k-req" for="cand_last">{{Etternavn||Surname}}</label><input id="cand_last" name="cand_last" value="%%v:cand_last%%" aria-required="true">%%e:cand_last%%</div>
+    <div class="k-line%%ec:cand_mail%%"><label class="k-req" for="cand_mail">{{E-postadresse||E-mail address}}</label><input id="cand_mail" name="cand_mail" type="email" value="%%v:cand_mail%%" aria-required="true">%%e:cand_mail%%</div>
+    <div class="k-line%%ec:cand_mail_again%%"><label class="k-req" for="cand_mail_again">{{Bekreft e-postadresse||Confirm e-mail address}}</label><input id="cand_mail_again" name="cand_mail_again" type="email" value="%%v:cand_mail_again%%" aria-required="true" onpaste="return false">%%e:cand_mail_again%%</div>
+    <div class="k-line%%ec:cand_tel%%"><label class="k-req" for="cand_tel">{{Telefon dagtid||Daytime phone}}</label><input id="cand_tel" name="cand_tel" type="tel" value="%%v:cand_tel%%" aria-required="true">%%e:cand_tel%%</div>
+    <div class="k-line"><label for="cand_city">{{Bosted||Home town}}</label><input id="cand_city" name="cand_city" value="%%v:cand_city%%"></div>
+    <div class="k-line"><label for="cand_in">{{Lenke til LinkedIn||Link to LinkedIn}}</label><input id="cand_in" name="cand_in" value="%%v:cand_in%%"></div>
+    <div class="k-line"><label for="cand_salary">{{Lønnsforventning||Salary expectation}}</label><input id="cand_salary" name="cand_salary" value="%%v:cand_salary%%"></div>
+    <div class="k-line"><label for="cand_notice">{{Oppsigelsestid i nåværende jobb||Notice period in your current job}}</label><input id="cand_notice" name="cand_notice" value="%%v:cand_notice%%"></div>
+    <div class="k-trap" aria-hidden="true"><label for="cand_company_site">{{Firmanettsted||Company website}}</label><input id="cand_company_site" name="cand_company_site" tabindex="-1" autocomplete="off"></div>
+  </div>
+  <div class="k-line%%ec:cand_auth%%"><label class="k-req" for="cand_auth">{{Har du gyldig arbeidstillatelse i Norge?||Are you legally entitled to work in Norway?}}</label><select id="cand_auth" name="cand_auth"><option value="">{{Velg||Please select}}</option>%%opts:cand_auth%%</select>%%e:cand_auth%%</div>
+  <div class="k-line%%ec:cand_visa%%"><label class="k-req" for="cand_visa">{{Vil du trenge at vi sponser et visum, nå eller i framtiden?||Will you require visa sponsorship now or in the future?}}</label><select id="cand_visa" name="cand_visa"><option value="">{{Velg||Please select}}</option>%%opts:cand_visa%%</select>%%e:cand_visa%%</div>
+  <div class="k-line%%ec:cand_cv%%"><label class="k-req" for="cand_cv">CV</label><input id="cand_cv" type="file" name="cand_cv">%%e:cand_cv%%</div>
+  <div class="k-line%%ec:cand_letter%%"><label for="cand_letter">{{Søknadsbrev||Cover letter}}</label><input id="cand_letter" type="file" name="cand_letter">%%e:cand_letter%%</div>
+  <div class="k-vol">
+    <h2>{{Frivillige opplysninger om mangfold||Voluntary diversity information}}</h2>
+    <p>{{Svarene lagres uten navn og påvirker ikke søknaden din. Du kan la dem stå tomme.||Your answers are stored without your name and do not affect your application. You may leave them blank.}}</p>
+    <div class="k-line"><label for="vol_gender">{{Kjønnsidentitet||Gender identity}}</label><select id="vol_gender" name="vol_gender"><option value=""></option>%%opts:vol_gender%%</select></div>
+    <div class="k-line k-inline"><div id="vd">{{Har du en funksjonsnedsettelse?||Do you have a disability?}}</div>
+      <label><input type="radio" name="vol_disability" value="ja" aria-describedby="vd" %%ch:vol_disability=ja%%> {{Ja||Yes}}</label><label><input type="radio" name="vol_disability" value="nei" aria-describedby="vd" %%ch:vol_disability=nei%%> {{Nei||No}}</label><label><input type="radio" name="vol_disability" value="vil_ikke" aria-describedby="vd" %%ch:vol_disability=vil_ikke%%> {{Vil ikke svare||I do not wish to answer}}</label></div>
+  </div>
+  <div class="k-line k-inline%%ec:cand_terms%%"><input type="checkbox" id="cand_terms" name="cand_terms" value="1" %%ch:cand_terms=1%%> <label class="k-req" for="cand_terms">{{Jeg godtar vilkårene og personvernerklæringen||I accept the terms and the privacy policy}}</label>%%e:cand_terms%%</div>
+  <div class="k-line k-inline"><input type="checkbox" id="cand_pool" name="cand_pool" value="1" %%ch:cand_pool=1%%> <label for="cand_pool">{{Legg profilen min i talentbanken slik at rekrutterere kan kontakte meg||Add my profile to the talent pool so that recruiters may contact me}}</label></div>
+  <button class="k-btn" type="submit">{{Send søknad||Submit application}}</button>
+</form>

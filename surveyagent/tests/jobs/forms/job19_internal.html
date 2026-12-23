@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Internal move request</title>
+<style>
+body{font:15px/1.5 Cambria,Georgia,serif;background:#fafafa;color:#222;margin:0}
+.intranet{background:#5c6bc0;color:#fff;padding:8px 20px;font:13px Arial,sans-serif;display:flex;justify-content:space-between}
+.content{max-width:700px;margin:0 auto;padding:20px}.content p b{display:block}.content input[type=text],.content input[type=email],.content input[type=date],.content select,.content textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #bbb}
+</style>
+</head>
+<body>
+<div class="intranet"><span>The Harbour – staff pages</span><form action="#s"><label for="s" style="position:absolute;clip:rect(0 0 0 0);height:1px;overflow:hidden">Find people and pages</label><input type="search" id="s" name="s" placeholder="Search"></form></div>
+<div class="content">
+<h1>Apply for an internal vacancy</h1>
+<p>Only for people who already work here. HR treats this in confidence, but sooner or later your manager has to know.</p>
+<form action="#" method="post" enctype="multipart/form-data">
+<p><b>Vacancy number *</b><input type="text" name="vac" placeholder="INT-0000"></p>
+<p><b>Employee number *</b><input type="text" name="empno" autocomplete="off"></p>
+<p><b>First and last name *</b><input type="text" name="nm"></p>
+<p><b>Work e-mail *</b><input type="email" name="wmail"></p>
+<p><b>Department you are in now</b><select name="dept"><option></option><option>Sales</option><option>Quayside operations</option><option>Finance</option><option>Technical</option></select></p>
+<p><b>Your present position</b><input type="text" name="pos"></p>
+<p><b>Which skills from this job would you bring along?</b><textarea name="skl" rows="3"></textarea></p>
+<p><b>Why do you want to change jobs? *</b><textarea name="why" rows="6"></textarea></p>
+<p><b>When could your present department let you go?</b><input type="date" name="release"></p>
+<p><b>Have you told your manager? *</b><label><input type="radio" name="told" value="1"> Yes</label> <label><input type="radio" name="told" value="2"> Not yet</label> <label><input type="radio" name="told" value="3"> I'd rather HR did it</label></p>
+<p><b>How many days a week would you want to work from home in the new job?</b><select name="wfh"><option></option><option>0</option><option>1</option><option>2</option><option>3 or more</option></select></p>
+<p><b>Language you want to be interviewed in</b><label><input type="radio" name="ilang" value="en"> English</label> <label><input type="radio" name="ilang" value="no"> Norwegian</label></p>
+<p><b>Newer CV than the one we have? Attach it here</b><input type="file" name="cv"></p>
+<p><b>Anything HR should be aware of</b><textarea name="misc" rows="2"></textarea></p>
+<p><button type="submit">Send to HR</button> <button type="reset">Start over</button></p>
+</form>
+</div>
+</body>
+</html>

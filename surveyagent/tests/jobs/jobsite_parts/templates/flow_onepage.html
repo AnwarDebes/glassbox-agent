@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Søknad||Application}}: %%title%%</title>
+<style>
+body{font:16px/1.5 Verdana,Geneva,sans-serif;background:#f4f4f1;color:#222;margin:0}
+.topplinje{background:#264653;color:#fff;padding:12px 24px;font-size:14px}.topplinje a{color:#fff}
+.skjemaark{background:#fff;max-width:820px;margin:24px auto;padding:28px 36px;border:1px solid #ddd}
+fieldset{border:0;border-top:3px solid #264653;margin:28px 0 0;padding:14px 0 0}
+legend{font-weight:bold;font-size:19px;padding-right:12px}
+.rad{margin:0 0 16px}.rad>label,.rad>.ledetekst{display:block;font-weight:bold;font-size:14px;margin-bottom:4px}
+.rad input[type=text],.rad input[type=tel],.rad input[type=email],.rad select,.rad textarea{width:100%;max-width:460px;font:inherit;padding:7px 8px;border:1px solid #888}
+.rad textarea{max-width:100%;min-height:110px}.smal input{max-width:120px!important}
+.to{display:flex;gap:20px}.to .rad{flex:1}.to .smal{flex:0 0 130px}
+abbr{color:#a3201d;text-decoration:none}.hjelp{font-size:13px;color:#555;margin:3px 0 0}
+.feil{color:#a3201d;font-size:14px;margin:4px 0 0}.har-feil input,.har-feil select,.har-feil textarea{border-color:#a3201d;background:#fff4f3}
+.oppsummering{border:2px solid #a3201d;padding:12px 18px;margin:18px 0}
+.valg label{font-weight:normal;margin-right:18px;display:inline-block}
+.send{background:#264653;color:#fff;border:0;padding:12px 34px;font:bold 16px Verdana,sans-serif;cursor:pointer}
+.faksfelt{position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="topplinje"><a href="%%ad_url%%">{{Tilbake til annonsen||Back to the advertisement}}</a> &nbsp;|&nbsp; %%employer%%</div>
+<div class="skjemaark">
+<h1>{{Søknadsskjema||Application form}}</h1>
+<p>{{Stilling||Position}}: <strong>%%title%%</strong></p>
+<p>{{Felt merket med||Fields marked}} <abbr title="{{må fylles ut||required}}">*</abbr> {{må fylles ut. Skjemaet lagres ikke underveis.||are required. The form is not saved along the way.}}</p>
+%%summary%%
+<form action="%%action%%" method="post" enctype="multipart/form-data" novalidate autocomplete="on">
+<fieldset>
+  <legend>{{Personalia||Personal details}}</legend>
+  <div class="to">
+    <div class="rad%%ec:Fornavn%%"><label for="f_fornavn">{{Fornavn||First name}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+      <input type="text" id="f_fornavn" name="Fornavn" value="%%v:Fornavn%%" maxlength="60" autocomplete="given-name" %%ai:Fornavn%%>%%e:Fornavn%%</div>
+    <div class="rad%%ec:Etternavn%%"><label for="f_etternavn">{{Etternavn||Surname}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+      <input type="text" id="f_etternavn" name="Etternavn" value="%%v:Etternavn%%" maxlength="60" autocomplete="family-name" %%ai:Etternavn%%>%%e:Etternavn%%</div>
+  </div>
+  <div class="rad%%ec:Adresse%%"><label for="f_adresse">{{Gateadresse||Street address}}</label>
+    <input type="text" id="f_adresse" name="Adresse" value="%%v:Adresse%%" autocomplete="street-address">%%e:Adresse%%</div>
+  <div class="to">
+    <div class="rad smal%%ec:Postnr%%"><label for="f_postnr">{{Postnr.||Postcode}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+      <input type="text" id="f_postnr" name="Postnr" value="%%v:Postnr%%" inputmode="numeric" maxlength="8" autocomplete="postal-code" %%ai:Postnr%%>%%e:Postnr%%</div>
+    <div class="rad%%ec:Poststed%%"><label for="f_poststed">{{Poststed||Town/city}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+      <input type="text" id="f_poststed" name="Poststed" value="%%v:Poststed%%" autocomplete="address-level2" %%ai:Poststed%%>%%e:Poststed%%</div>
+  </div>
+  <div class="rad%%ec:Land%%"><label for="f_land">{{Land||Country}}</label>
+    <select id="f_land" name="Land" autocomplete="country">%%opts:Land%%</select>%%e:Land%%</div>
+  <div class="rad%%ec:Mobil%%"><label for="f_mobil">{{Mobiltelefon||Mobile phone}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+    <input type="tel" id="f_mobil" name="Mobil" value="%%v:Mobil%%" autocomplete="tel" aria-describedby="h_mobil" %%ai:Mobil%%>
+    <p class="hjelp" id="h_mobil">{{Åtte siffer. Utenlandske nummer skrives med landkode, for eksempel +46.||Eight digits. Write foreign numbers with the country code, for example +46.}}</p>%%e:Mobil%%</div>
+  <div class="rad%%ec:Epost%%"><label for="f_epost">{{E-postadresse||E-mail address}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+    <input type="email" id="f_epost" name="Epost" value="%%v:Epost%%" autocomplete="email" %%ai:Epost%%>%%e:Epost%%</div>
+  <div class="rad%%ec:Epost2%%"><label for="f_epost2">{{Gjenta e-postadressen||Repeat e-mail address}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+    <input type="email" id="f_epost2" name="Epost2" value="%%v:Epost2%%" autocomplete="off" %%ai:Epost2%%>%%e:Epost2%%</div>
+  <div class="rad"><label for="f_li">{{LinkedIn-profil||LinkedIn profile}}</label>
+    <input type="text" id="f_li" name="Linkedin" value="%%v:Linkedin%%" placeholder="https://"></div>
+  <div class="faksfelt" aria-hidden="true"><label for="f_faks">{{Faks (skal stå tomt)||Fax (leave empty)}}</label><input type="text" id="f_faks" name="Faks" tabindex="-1" autocomplete="off"></div>
+</fieldset>
+<fieldset>
+  <legend>{{Arbeid og utdanning||Work and education}}</legend>
+  <div class="rad"><label for="f_ag">{{Nåværende eller siste arbeidsgiver||Current or most recent employer}}</label>
+    <input type="text" id="f_ag" name="SisteArbeidsgiver" value="%%v:SisteArbeidsgiver%%" autocomplete="organization"></div>
+  <div class="rad"><label for="f_st">{{Stillingen din der||Your position there}}</label>
+    <input type="text" id="f_st" name="SisteStilling" value="%%v:SisteStilling%%"></div>
+  <div class="rad%%ec:Erfaring%%"><label for="f_erf">{{Hvor mange års relevant erfaring har du?||How many years of relevant experience do you have?}}</label>
+    <select id="f_erf" name="Erfaring"><option value="">{{– velg –||– select –}}</option>%%opts:Erfaring%%</select>%%e:Erfaring%%</div>
+  <div class="rad%%ec:Utdanning%%"><label for="f_utd">{{Høyeste fullførte utdanning||Highest completed education}} <abbr title="{{må fylles ut||required}}">*</abbr></label>
+    <select id="f_utd" name="Utdanning" %%ai:Utdanning%%><option value="">{{– velg –||– select –}}</option>%%opts:Utdanning%%</select>%%e:Utdanning%%</div>
+  <div class="rad"><label for="f_skole">{{Lærested||School or university}}</label><input type="text" id="f_skole" name="Skole" value="%%v:Skole%%"></div>
+  <div class="to">
+    <div class="rad"><label for="f_fag">{{Fagretning||Subject}}</label><input type="text" id="f_fag" name="Fagretning" value="%%v:Fagretning%%"></div>
+    <div class="rad smal%%ec:Avsluttet%%"><label for="f_avs">{{Avsluttet (årstall)||Completed (year)}}</label><input type="text" id="f_avs" name="Avsluttet" value="%%v:Avsluttet%%" maxlength="4">%%e:Avsluttet%%</div>
+  </div>
+</fieldset>
+<fieldset>
+  <legend>{{Om stillingen||About the position}}</legend>
+  <div class="rad%%ec:Lonn%%"><label for="f_lonn">{{Lønnsønske, brutto per år||Desired salary, gross per year}}</label>
+    <input type="text" id="f_lonn" name="Lonn" value="%%v:Lonn%%" inputmode="numeric">%%e:Lonn%%</div>
+  <div class="rad%%ec:Oppsigelse%%"><label for="f_opp">{{Oppsigelsestid||Period of notice}}</label>
+    <select id="f_opp" name="Oppsigelse"><option value="">{{– velg –||– select –}}</option>%%opts:Oppsigelse%%</select>%%e:Oppsigelse%%</div>
+  <div class="rad"><label for="f_start">{{Når kan du tidligst begynne?||When could you start at the earliest?}}</label>
+    <input type="text" id="f_start" name="Oppstart" value="%%v:Oppstart%%"></div>
+  <div class="rad valg%%ec:Arbeidstillatelse%%" role="radiogroup" aria-labelledby="l_at"><span class="ledetekst" id="l_at">{{Har du gyldig arbeidstillatelse i Norge?||Do you have a valid permit to work in Norway?}} <abbr title="{{må fylles ut||required}}">*</abbr></span>
+    <label><input type="radio" name="Arbeidstillatelse" value="ja" %%ch:Arbeidstillatelse=ja%%> {{Ja, jeg er norsk/nordisk/EØS-borger eller har tillatelse||Yes, I am a Nordic/EEA citizen or hold a permit}}</label><br>
+    <label><input type="radio" name="Arbeidstillatelse" value="sokt" %%ch:Arbeidstillatelse=sokt%%> {{Søknad er under behandling||My application is being processed}}</label><br>
+    <label><input type="radio" name="Arbeidstillatelse" value="nei" %%ch:Arbeidstillatelse=nei%%> {{Nei||No}}</label>%%e:Arbeidstillatelse%%</div>
+  <div class="rad valg" role="group" aria-labelledby="l_fk"><span class="ledetekst" id="l_fk">{{Førerkort (kryss av for alle klasser du har)||Driving licence (tick every class you hold)}}</span>
+    <label><input type="checkbox" name="Forerkort" value="B" %%ch:Forerkort=B%%> B</label>
+    <label><input type="checkbox" name="Forerkort" value="BE" %%ch:Forerkort=BE%%> BE</label>
+    <label><input type="checkbox" name="Forerkort" value="C1" %%ch:Forerkort=C1%%> C1</label>
+    <label><input type="checkbox" name="Forerkort" value="C" %%ch:Forerkort=C%%> C</label>
+    <label><input type="checkbox" name="Forerkort" value="CE" %%ch:Forerkort=CE%%> CE</label>
+    <label><input type="checkbox" name="Forerkort" value="D" %%ch:Forerkort=D%%> D</label>
+    <label><input type="checkbox" name="Forerkort" value="T" %%ch:Forerkort=T%%> T</label></div>
+  <div class="rad valg" role="radiogroup" aria-labelledby="l_fl"><span class="ledetekst" id="l_fl">{{Er du villig til å flytte for jobben?||Are you willing to move for this job?}}</span>
+    <label><input type="radio" name="Flytte" value="ja" %%ch:Flytte=ja%%> {{Ja||Yes}}</label>
+    <label><input type="radio" name="Flytte" value="nei" %%ch:Flytte=nei%%> {{Nei||No}}</label>
+    <label><input type="radio" name="Flytte" value="ikkeaktuelt" %%ch:Flytte=ikkeaktuelt%%> {{Bor allerede i nærheten||I already live nearby}}</label></div>
+  <div class="rad"><label for="f_kilde">{{Hvor så du annonsen?||Where did you see the advertisement?}}</label>
+    <select id="f_kilde" name="Kilde" onchange="document.getElementById('annet').style.display=this.value=='annet'?'block':'none'"><option value="">{{– velg –||– select –}}</option>%%opts:Kilde%%</select></div>
+  <div class="rad" id="annet" style="display:none"><label for="f_kilde2">{{Hvis annet, hvor?||If other, where?}}</label><input type="text" id="f_kilde2" name="KildeAnnet" value="%%v:KildeAnnet%%"></div>
+</fieldset>
+<fieldset>
+  <legend>{{Søknad og vedlegg||Letter and attachments}}</legend>
+  <div class="rad%%ec:Brev%%"><label for="f_brev">{{Søknadstekst||Application letter}}</label>
+    <textarea id="f_brev" name="Brev" rows="8" aria-describedby="h_brev">%%v:Brev%%</textarea>
+    <p class="hjelp" id="h_brev">{{Du kan også legge søknaden ved som fil sammen med attestene. Maks 4000 tegn.||You may also attach the letter as a file together with your references. 4000 characters at most.}}</p>%%e:Brev%%</div>
+  <div class="rad%%ec:CV%%"><label for="f_cv">CV (PDF, DOC {{eller||or}} DOCX, {{maks||max}} 5 MB) <abbr title="{{må fylles ut||required}}">*</abbr></label>
+    <input type="file" id="f_cv" name="CV" accept=".pdf,.doc,.docx" %%ai:CV%%>%%e:CV%%</div>
+  <div class="rad%%ec:Attester%%"><label for="f_att">{{Attester og vitnemål||References and diplomas}}</label>
+    <input type="file" id="f_att" name="Attester" multiple>%%e:Attester%%</div>
+  <div class="rad"><label for="f_ref">{{Referanser (navn, relasjon og telefon)||References (name, relation and phone)}}</label>
+    <textarea id="f_ref" name="Referanser" rows="3">%%v:Referanser%%</textarea></div>
+</fieldset>
+<fieldset>
+  <legend>{{Samtykke||Consent}}</legend>
+  <div class="rad valg%%ec:Personvern%%"><label><input type="checkbox" name="Personvern" value="1" %%ch:Personvern=1%% %%ai:Personvern%%> {{Jeg har lest <a href="/personvern" target="_blank">personvernerklæringen</a> og samtykker til at opplysningene mine behandles i denne ansettelsessaken||I have read the <a href="/personvern" target="_blank">privacy notice</a> and agree that my details are processed for this recruitment}} <abbr title="{{må fylles ut||required}}">*</abbr></label>%%e:Personvern%%</div>
+  <div class="rad valg"><label><input type="checkbox" name="Kandidatbase" value="1" %%ch:Kandidatbase=1%%> {{Dere kan lagre søknaden min i 24 måneder og tipse meg om andre ledige stillinger||You may keep my application for 24 months and tell me about other vacancies}}</label></div>
+</fieldset>
+<p><button class="send" type="submit">{{Send søknaden||Submit application}}</button></p>
+</form>
+</div>
+</body>
+</html>

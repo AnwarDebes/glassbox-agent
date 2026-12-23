@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tjenestedesigner – Kråkebolle Byrå</title>
+<style>
+body{margin:0;background:#fdfcf9;font:17px/1.5 "Century Gothic",Futura,sans-serif;color:#30243c}
+.side{max-width:640px;margin:0 auto;padding:44px 20px}.under{margin:26px 0}.under input,.under textarea{width:100%;box-sizing:border-box;font:inherit;padding:14px;border:2px solid #30243c;border-radius:0;background:#fff}
+.under small{display:block;margin-top:4px}.velg{position:relative;border:2px solid #30243c;padding:14px;cursor:pointer;background:#fff}.velg ul{position:absolute;left:-2px;right:-2px;top:100%;margin:0;padding:0;list-style:none;background:#fff;border:2px solid #30243c;z-index:5}.velg li{padding:10px 14px}.velg li:hover{background:#ffe45c}
+.bryter{width:58px;height:30px;border:2px solid #30243c;border-radius:20px;background:#fff;position:relative;vertical-align:middle}.bryter::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:#30243c;border-radius:50%}.bryter[aria-checked=true]{background:#ffe45c}.bryter[aria-checked=true]::after{left:31px}
+.send{background:#ffe45c;border:2px solid #30243c;font:700 19px "Century Gothic",sans-serif;padding:16px 40px}
+</style>
+</head>
+<body>
+<div class="side">
+<h1>Søk jobb hos Kråkebolle</h1>
+<p>Vi leser alt selv. Stjerne = må med.</p>
+<form action="#" method="post" enctype="multipart/form-data" id="kb">
+<div class="under"><input name="a" id="a"><small><label for="a">Navn, slik du vil ha det på døra*</label></small></div>
+<div class="under"><input name="b" id="b"><small><label for="b">Hvordan uttales det?</label></small></div>
+<div class="under"><input name="c" id="c" type="email"><small><label for="c">E-post*</label></small></div>
+<div class="under"><input name="d" id="d" type="tel"><small><label for="d">Telefon*</label></small></div>
+<div class="under"><div class="velg" id="kontor" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="kontor-l"><span class="v">Velg …</span><ul role="listbox" hidden><li role="option" data-v="osl">Oslo</li><li role="option" data-v="brg">Bergen</li><li role="option" data-v="alt">Samme for meg</li></ul></div><input type="hidden" name="kontor"><small id="kontor-l">Hvilket kontor vil du sitte på?*</small></div>
+<div class="under"><button type="button" class="bryter" role="switch" aria-checked="false" id="flytt" aria-labelledby="flytt-l"></button><input type="hidden" name="flytt" value="0"> <span id="flytt-l">Jeg må flytte for å ta jobben, og det er greit</span></div>
+<div class="under"><input name="e" id="e" type="url"><small><label for="e">Lenke til et prosjekt du vil vise fram*</label></small></div>
+<div class="under"><input name="f" id="f"><small><label for="f">Månedslønn du ser for deg</label></small></div>
+<div class="under"><select name="g" id="g" style="font:inherit;padding:12px;border:2px solid #30243c;background:#fff"><option value="">–</option><option>Kvinne</option><option>Mann</option><option>Noe annet</option><option>Vil ikke si</option></select><small><label for="g">Kjønn, fordi vi prøver å få en jevnere bukett</label></small></div>
+<div class="under"><textarea name="h" id="h" rows="7"></textarea><small><label for="h">Brev til oss, maks en side: hvorfor hit, og hvorfor nå?*</label></small></div>
+<div class="under"><input name="i" id="i" type="file"><small><label for="i">CV*</label></small></div>
+<div class="under"><label><input type="checkbox" name="j" style="width:auto"> Kråkebolle kan lagre dette til stillingen er besatt*</label></div>
+<button class="send">Klar!</button>
+</form>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('kontor'), list = box.querySelector('ul'), hidden = box.parentNode.querySelector('input');
+  function show(on) { list.hidden = !on; box.setAttribute('aria-expanded', on); }
+  box.addEventListener('click', function (e) {
+    var li = e.target.closest('li');
+    if (li) { hidden.value = li.dataset.v; box.querySelector('.v').textContent = li.textContent; show(false); } else show(list.hidden);
+  });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(list.hidden); } });
+  var sw = document.getElementById('flytt');
+  sw.addEventListener('click', function () { var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on); sw.nextElementSibling.value = on ? '1' : '0'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bli medlem i Rimtind idrettslag</title>
+<style>
+body{margin:0;font:16px/1.5 "DejaVu Sans",Verdana,sans-serif;background:#c1121f;color:#1b1b1b}
+.kortet{background:#fff;max-width:700px;margin:24px auto;padding:26px 34px;border-radius:4px}
+fieldset{border:2px solid #003049;margin:0 0 20px;padding:14px 18px}legend{background:#003049;color:#fff;padding:3px 12px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.g>label{grid-column:span 3}.g>label.s2{grid-column:span 2}.g>label.s4{grid-column:span 4}.g>label.s6{grid-column:span 6}
+.g input,.g select{display:block;width:100%;box-sizing:border-box;padding:7px;font:inherit;border:1px solid #003049}.o::after{content:" (*)";color:#c1121f}legend.o::after{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="kortet">
+<h1>Bli medlem i Rimtind IL</h1>
+<p>Felt merket (*) må vi ha.</p>
+<form method="post" action="#">
+<fieldset><legend class="o">Type medlemskap</legend>
+<label><input type="radio" name="mtype" value="barn" required> Barn (0–12), 300 kr</label><br><label><input type="radio" name="mtype" value="ung"> Ungdom (13–19), 450 kr</label><br><label><input type="radio" name="mtype" value="voksen"> Voksen, 600 kr</label><br><label><input type="radio" name="mtype" value="fam"> Hele familien, 1 200 kr</label></fieldset>
+<fieldset><legend>Den som skal bli medlem</legend><div class="g">
+<label><span class="o">Fornavn</span><input name="m_fornavn" required></label>
+<label><span class="o">Etternavn</span><input name="m_etternavn" required></label>
+<label><span class="o">Født</span><input type="date" name="m_fodt" required></label>
+<label><span class="o">Kjønn i folkeregisteret</span><select name="m_kjonn" required><option value="" disabled selected hidden>Velg …</option><option value="K">Kvinne</option><option value="M">Mann</option></select></label>
+<label class="s6"><span class="o">Veiadresse</span><input name="m_adresse" required></label>
+<label class="s2"><span class="o">Postnr</span><input name="m_postnr" size="4" required></label>
+<label class="s4"><span class="o">Sted</span><input name="m_sted" required></label>
+<label><span class="o">E-post (en voksens hvis medlemmet er under 15)</span><input type="email" name="m_epost" required></label>
+<label><span class="o">Mobil</span><input type="tel" name="m_mobil" required></label>
+</div></fieldset>
+<fieldset><legend>For barn og ungdom</legend><div class="g">
+<label><span>Mor, far eller verge</span><input name="v_navn"></label>
+<label><span>Mobilen deres</span><input type="tel" name="v_mobil"></label>
+</div></fieldset>
+<fieldset><legend>Hva vil du være med på?</legend>
+<label><input type="checkbox" name="gren" value="ski"> Langrenn</label> <label><input type="checkbox" name="gren" value="hopp"> Hopp</label> <label><input type="checkbox" name="gren" value="ball"> Fotball</label> <label><input type="checkbox" name="gren" value="trim"> Trim for voksne</label></fieldset>
+<fieldset><legend class="o">Kan vi legge ut bilder der medlemmet er med?</legend><label><input type="radio" name="bilde" value="ja" required> Ja</label> <label><input type="radio" name="bilde" value="nei"> Nei</label></fieldset>
+<fieldset><legend>Til slutt</legend><div class="g">
+<label class="s6"><span>Var du medlem i et annet lag i fjor? Skriv hvilket</span><input name="lag_for"></label>
+<label class="s6"><span>Kontonummer, hvis kontingent skal betales tilbake</span><input name="konto" inputmode="numeric" maxlength="13"></label></div>
+<p><label><input type="checkbox" name="pv" value="1" required> <span class="o">Idrettslaget får behandle opplysningene over for å føre medlemsliste</span></label></p>
+<p><label><input type="checkbox" name="blad" value="1"> Jeg vil ha medlemsbladet på e-post</label></p></fieldset>
+<input type="submit" value="Meld inn">
+</form>
+</div>
+</body>
+</html>

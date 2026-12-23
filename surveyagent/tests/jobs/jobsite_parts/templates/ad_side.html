@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="%%ad_lang%%">
+<head>
+<meta charset="utf-8">
+<title>%%title%% – %%employer%%</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Calibri,"Segoe UI",sans-serif;background:#eef1f4;color:#20303c}
+header{background:#fff;border-bottom:4px solid #2e7d6b;padding:18px 32px;display:flex;justify-content:space-between}
+header strong{font-size:20px;color:#2e7d6b}
+.two{display:flex;gap:32px;max-width:1060px;margin:28px auto;padding:0 20px;align-items:flex-start}
+.two>article{flex:1;background:#fff;padding:28px 34px;border-radius:6px}
+aside{width:290px;background:#fff;border-radius:6px;padding:22px}
+aside dt{font-weight:700;font-size:13px;color:#6a7a86;text-transform:uppercase;letter-spacing:.5px}aside dd{margin:0 0 14px}
+.apply{display:block;text-align:center;background:#2e7d6b;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:30px;border:0;width:100%;font-size:16px;cursor:pointer}
+.apply[disabled]{background:#b9c4c0}
+.off{border:2px solid #c98a00;background:#fff7e0;padding:12px;border-radius:6px}
+h3{color:#2e7d6b;margin-bottom:6px}
+@media(max-width:800px){.two{flex-direction:column}aside{width:100%}}
+</style>
+%%ld%%
+</head>
+<body>
+<header><strong>%%employer%%</strong><a href="%%back%%">{{Flere stillinger||More vacancies}}</a></header>
+<div class="two">
+  <article>
+    <h1>%%title%%</h1>
+    %%notice%%
+    %%intro%%
+    %%sections%%
+    %%outro%%
+    %%extra%%
+  </article>
+  <aside aria-label="{{Kort om stillingen||Key facts}}">
+    %%apply%%
+    <dl>%%facts%%</dl>
+    <h4>{{Spørsmål om jobben?||Questions about the job?}}</h4>
+    %%contact%%
+  </aside>
+</div>
+</body>
+</html>

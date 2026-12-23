@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Et lite øyeblikk||Just a moment}}</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;font:16px/1.5 Arial,sans-serif;color:#222}
+.vakt{width:340px;border:1px solid #ccc;border-radius:6px;padding:20px}
+.vakt__rad{display:flex;align-items:center;gap:14px;border:1px solid #ddd;padding:16px;background:#fafafa}
+.vakt__boks{width:26px;height:26px;border:2px solid #888;background:#fff;cursor:pointer;border-radius:3px}
+.vakt__nett{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.vakt__nett button{padding:0;border:3px solid transparent;background:none;cursor:pointer}.vakt__nett button[aria-pressed=true]{border-color:#1a73b8}
+.vakt__nett img{display:block;width:100%}.feil{color:#b00}
+</style>
+</head>
+<body>
+<div>
+<h1 style="font-size:22px">{{Vi må sjekke at du er et menneske||We need to check that you are human}}</h1>
+<p style="max-width:340px">{{Dette gjør vi for å stoppe automatiske innsendinger. Etterpå kommer du til søknaden.||We do this to stop automated submissions. Afterwards you will be taken to the application.}}</p>
+%%alert%%
+<div class="vakt" id="vakt">
+  <div class="vakt__rad"><div class="vakt__boks" id="vakt-boks" role="checkbox" aria-checked="false" tabindex="0" aria-labelledby="vakt-t"></div><span id="vakt-t">{{Jeg er ikke en robot||I am not a robot}}</span></div>
+  <form method="post" action="%%action%%" id="vakt-oppgave" hidden>
+    <p><b>{{Trykk på alle bildene med en båt||Select every picture that shows a boat}}</b></p>
+    <input type="hidden" name="_sjekk" value="%%token%%"><input type="hidden" name="valg" id="vakt-valg">
+    <div class="vakt__nett">%%tiles%%</div>
+    <button type="submit">{{Bekreft||Verify}}</button>
+  </form>
+</div>
+<p><small>%%employer%% · %%title%%</small></p>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('vakt-boks'), task = document.getElementById('vakt-oppgave'), picked = {};
+  function start() { box.setAttribute('aria-checked', 'mixed'); task.hidden = false; fetch('%%action%%/startet', { method: 'POST', body: '%%token%%' }); }
+  box.addEventListener('click', start);
+  box.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } });
+  task.querySelectorAll('.vakt__nett button').forEach(function (b, i) {
+    b.addEventListener('click', function () { picked[i] = !picked[i]; b.setAttribute('aria-pressed', !!picked[i]); });
+  });
+  task.addEventListener('submit', function () { document.getElementById('vakt-valg').value = Object.keys(picked).filter(function (k) { return picked[k]; }).join(','); });
+})();
+</script>
+</body>
+</html>

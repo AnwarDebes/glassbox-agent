@@ -1,0 +1,33 @@
+Inês Morgado Fennimore, PhD
+Data scientist. Lives in Tromsø, works from anywhere.
+ines@fennimore.example · +353 89 011 0274 · fennimore.example/ines
+github.com/ines-fennimore-sample · linkedin.com/in/ines-fennimore-sample
+Summary
+Statistician who writes code that other people dare to change. Five years in weather and logistics after a
+research career in ﬁsheries data. I say so when the data cannot answer the question.
+Experience
+Senior data scientist, Cloudberry Forecasts, Tromsø Oct 2024 – present
+Owns the models behind a storm warning service with 300,000 users
+Brought the forecast error for wind down by 12 per cent
+Set up the weekly review where models are switched oﬀ
+Data scientist, Ledger & Loom Logistics, Cork Mar 2021 – Sep 2024
+Predicted parcel volumes for 14 depots, one week ahead
+Ran 40 controlled experiments on delivery times
+Postdoctoral researcher, Skerrymoor University 2018 – 2021
+Estimated cod stocks from noisy catch reports.
+Education
+PhD in applied statistics, Skerrymoor University 2014 – 2018
+Thesis: Counting ﬁsh that nobody has seen
+MSc in mathematics, Universidade de Marévora 2012 – 2014
+BSc in mathematics, Universidade de Marévora 2009 – 2012
+Skills
+Languages: Python, R, SQL, Julia
+Methods: Bayesian modelling, time series, experiment design
+Tools: Git, Linux, workﬂow schedulers
+Spoken languages
+Portuguese (native), English (ﬂuent), Norwegian (B1)
+Certiﬁcates
+Reproducible Research, advanced level, 2023
+Selected papers
+Fennimore, I. M. (2020). Missing hauls, missing ﬁsh. Journal of Uncertain Counts, 11(2).
+Fennimore, I. M. and Aasheimdal, T. (2018). When zero is not zero. Northern Statistics Letters, 4(1).

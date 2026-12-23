@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%page_title%% | {{Karriere hos||Careers at}} %%employer%%</title>
+<style>
+*,*::before{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Helvetica Neue",Helvetica,sans-serif;color:#2b2b2b;background:#fff}
+.k-head{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #eee}.k-head b{font-size:22px;color:#7a1f3d}
+.k-body{max-width:860px;margin:0 auto;padding:34px 5vw 90px}
+.k-body h1{font-size:34px;color:#7a1f3d;margin-top:0}
+.k-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}.k-card{border:1px solid #ddd;border-radius:8px;padding:22px}
+.k-btn{display:inline-block;background:#7a1f3d;color:#fff;border:1px solid #7a1f3d;border-radius:50px;padding:12px 30px;font:600 16px Helvetica,sans-serif;text-decoration:none;cursor:pointer}
+.k-btn--ghost{background:#fff;color:#7a1f3d}
+.k-line{margin-bottom:20px}.k-line label{display:block;font-size:14px;margin-bottom:4px}
+.k-line input:not([type=checkbox]):not([type=radio]):not([type=file]),.k-line select{width:100%;height:46px;padding:0 14px;border:1px solid #bbb;border-radius:6px;font:inherit;background:#fff}
+.k-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.k-req::after{content:" *";color:#c0392b}
+.k-error{display:block;color:#c0392b;font-size:14px;margin-top:4px}.k-has-error input,.k-has-error select{border-color:#c0392b!important}
+.k-alert{background:#fbeaea;border-radius:6px;padding:14px 18px;margin-bottom:24px;color:#8e2015}
+.k-vol{background:#f6f3f4;border-radius:8px;padding:18px 24px;margin:30px 0}
+.k-trap{position:absolute!important;left:-10000px}
+.k-inline label{display:inline;margin-right:18px}
+.kk-veil{position:fixed;inset:0;background:rgba(30,10,18,.62);z-index:100;display:flex;align-items:center;justify-content:center}
+.kk-box{background:#fff;max-width:540px;border-radius:10px;padding:30px 34px}.kk-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:700px){.k-cards,.k-pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="k-head"><b>%%employer%%</b><span>{{Ledige stillinger||Vacancies}} &nbsp; {{Livet hos oss||Life with us}} &nbsp; {{Vanlige spørsmål||FAQ}}</span></div>
+<div class="k-body">
+%%content%%
+</div>
+%%cookies%%
+</body>
+</html>

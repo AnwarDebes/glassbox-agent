@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhD fellowship in cold-water ecology - application</title>
+<style>
+body{font-family:"Palatino Linotype",Palatino,serif;margin:0;color:#222;line-height:1.5}
+header{background:#3a0d2e;color:#fff;padding:18px 40px;display:flex;justify-content:space-between}
+header input{padding:4px 8px}#c{max-width:860px;margin:0 auto;padding:24px 40px}
+.form-group{margin-bottom:18px}.form-group>label{display:block;font-weight:bold}.help-block{color:#666;font-size:14px;margin:2px 0}
+.form-control{width:100%;max-width:520px;padding:7px;border:1px solid #999;font:inherit}
+.row{display:flex;gap:24px;flex-wrap:wrap}.row .form-group{flex:1;min-width:240px}
+h2{color:#3a0d2e;margin-top:36px}.mandatory::after{content:"*";color:#b00;margin-left:3px}
+</style>
+</head>
+<body>
+<header><span>Hvalbukt University</span><form action="#search" role="search"><input type="search" name="query" aria-label="Search this website"></form></header>
+<div id="c">
+<h1>PhD fellowship in cold-water ecology</h1>
+<p>Reference 2027/014. Fields marked * are mandatory.</p>
+<form id="applicationForm" action="#" method="post" enctype="multipart/form-data">
+<h2>Applicant</h2>
+<div class="row">
+  <div class="form-group"><label class="mandatory" for="appl_given">Given name(s)</label><input class="form-control" id="appl_given" name="applicant.given" required></div>
+  <div class="form-group"><label class="mandatory" for="appl_family">Family name</label><input class="form-control" id="appl_family" name="applicant.family" required></div>
+</div>
+<div class="form-group"><label for="appl_title">Academic title, if any</label><select class="form-control" id="appl_title" name="applicant.title"><option value="">None</option><option>Dr</option><option>Prof.</option></select></div>
+<div class="form-group"><label class="mandatory" for="appl_mail">E-mail address that will still work a year from now</label><input class="form-control" type="email" id="appl_mail" name="applicant.mail" required></div>
+<div class="form-group"><label class="mandatory" for="appl_cit">Citizenship(s)</label><input class="form-control" id="appl_cit" name="applicant.citizenship" required><p class="help-block">If you hold more than one, list them all.</p></div>
+<div class="form-group"><label for="appl_permit">Would you need a residence permit in order to take up work in Norway?</label><select class="form-control" id="appl_permit" name="applicant.permit"><option value="">Please select</option><option value="N">No</option><option value="Y">Yes</option><option value="H">I already hold one</option></select></div>
+<h2>Education</h2>
+<div class="form-group"><label class="mandatory" for="deg_level">Highest degree, obtained or expected</label><select class="form-control" id="deg_level" name="degree.level" required><option value="">Please select</option><option>Bachelor</option><option>Master, 60 ECTS thesis</option><option>Master, 30 ECTS thesis</option><option>PhD</option></select></div>
+<div class="form-group"><label class="mandatory" for="deg_inst">Awarding institution</label><input class="form-control" id="deg_inst" name="degree.institution" required></div>
+<div class="form-group"><label for="deg_disc">Discipline</label><input class="form-control" id="deg_disc" name="degree.discipline"></div>
+<div class="row">
+  <div class="form-group"><label for="deg_when">Month the degree was or will be awarded</label><input class="form-control" type="month" id="deg_when" name="degree.awarded"></div>
+  <div class="form-group"><label class="mandatory" for="deg_grade">Final grade or GPA, and the scale used</label><input class="form-control" id="deg_grade" name="degree.grade" placeholder="e.g. 4.3 of 5.0" required></div>
+</div>
+<div class="form-group"><label for="deg_thesis">Title of your master's thesis</label><input class="form-control" id="deg_thesis" name="degree.thesis"></div>
+<div class="form-group"><label for="lang_en">Proficiency in English</label><select class="form-control" id="lang_en" name="language.en"><option value="">Please select</option><option>Native speaker</option><option>C1/C2, documented</option><option>B2, documented</option><option>Not documented</option></select></div>
+<h2>Referees</h2>
+<p>We may write to them without telling you first.</p>
+<div class="row">
+  <div class="form-group"><label class="mandatory" for="ref1n">Referee 1, name and affiliation</label><input class="form-control" id="ref1n" name="referee[0].name" required></div>
+  <div class="form-group"><label class="mandatory" for="ref1m">Referee 1, e-mail</label><input class="form-control" type="email" id="ref1m" name="referee[0].mail" required></div>
+</div>
+<div class="row">
+  <div class="form-group"><label for="ref2n">Referee 2, name and affiliation</label><input class="form-control" id="ref2n" name="referee[1].name"></div>
+  <div class="form-group"><label for="ref2m">Referee 2, e-mail</label><input class="form-control" type="email" id="ref2m" name="referee[1].mail"></div>
+</div>
+<h2>Documents</h2>
+<div class="form-group"><label class="mandatory" for="d_let">Letter of motivation</label><input type="file" id="d_let" name="doc.letter" required></div>
+<div class="form-group"><label class="mandatory" for="d_cv">Academic CV with list of publications</label><input type="file" id="d_cv" name="doc.cv" required></div>
+<div class="form-group"><label class="mandatory" for="d_plan">Research statement</label><input type="file" id="d_plan" name="doc.statement" required><p class="help-block">Three pages at the most, references not included.</p></div>
+<div class="form-group"><label class="mandatory" for="d_tr">Transcripts of grades</label><input type="file" id="d_tr" name="doc.transcripts" multiple required></div>
+<div class="form-group"><label for="startd">Earliest possible starting date</label><input class="form-control" type="date" id="startd" name="start"></div>
+<div class="form-group"><input type="checkbox" id="decl" name="declaration" value="true" required> <label class="mandatory" for="decl" style="display:inline;font-weight:normal">I declare that the enclosed work is my own and that I have not left out a previous PhD position</label></div>
+<div class="form-group"><input type="checkbox" id="dataproc" name="dataProcessing" value="true" required> <label class="mandatory" for="dataproc" style="display:inline;font-weight:normal">I accept that the documents are passed on to the evaluation committee and stored according to the archive act</label></div>
+<button type="submit">Submit application</button>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestill time på verkstedet</title>
+<style>
+body{margin:0;background:#26413c;font:16px/1.5 "Fira Sans","Segoe UI",sans-serif;color:#26413c}
+.lapp{background:#fff;max-width:560px;margin:30px auto;padding:28px 32px;border-top:12px solid #f4a259}
+.sp{margin-bottom:16px}.sp b{display:block}.sp input:not([type=radio]):not([type=checkbox]),.sp select,.sp textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px;border:1px solid #8cb369;background:#fcfdf8}
+.to{display:flex;gap:14px}.to .sp{flex:1}.bestill{background:#f4a259;border:0;padding:14px 30px;font:600 17px "Fira Sans",sans-serif}
+</style>
+</head>
+<body>
+<div class="lapp">
+<h1>Skranglekassa sykkelverksted</h1>
+<p>Bestill tid her, så slipper du kø. Vi må vite alt som har stjerne.</p>
+<form action="#" method="post" name="bestilling">
+<div class="to">
+<div class="sp"><b>Hvilken dag? *</b><input type="date" name="dag" title="Dag du leverer sykkelen"></div>
+<div class="sp"><b>Når på dagen? *</b><select name="tid" title="Tidspunkt"><option value="">Velg</option><option>08.00</option><option>10.00</option><option>12.30</option><option>15.00</option></select></div>
+</div>
+<div class="sp"><b>Hva skal vi gjøre? *</b><select name="jobb"><option value="">Velg</option><option>Vårsjekk</option><option>Bytte bremser</option><option>Fikse gir</option><option>Vet ikke, men den lager lyd</option></select></div>
+<div class="sp"><b>Sykkelen din (merke, farge, elektrisk eller ikke)</b><input type="text" name="sykkel"></div>
+<div class="sp"><b>Rammenummer</b><input type="text" name="ramme" placeholder="Står under krankhuset"></div>
+<div class="sp"><b>Vi kan bruke inntil … kroner uten å ringe deg først</b><input type="number" name="tak" step="100" min="0"></div>
+<div class="sp"><b>Vil du låne en sykkel imens? *</b><label><input type="radio" name="laan" value="j"> Ja takk</label> &nbsp; <label><input type="radio" name="laan" value="n"> Nei, jeg går</label></div>
+<div class="sp"><b>Hvem er du? *</b><input type="text" name="hvem" placeholder="Fornavn og etternavn"></div>
+<div class="to">
+<div class="sp"><b>Mobil (får SMS når den er ferdig) *</b><input type="tel" name="mob"></div>
+<div class="sp"><b>E-post</b><input type="email" name="post"></div>
+</div>
+<div class="sp"><b>Beskjed til mekanikeren</b><textarea name="beskjed" rows="3"></textarea></div>
+<div class="sp"><label><input type="checkbox" name="paaminn" value="1"> Mas på meg når det er tid for ny service</label></div>
+<button class="bestill">Bestill</button>
+</form>
+</div>
+</body>
+</html>

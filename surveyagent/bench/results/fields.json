@@ -1,46 +1,46 @@
 {
  "key": {
-  "facts": 324,
-  "kinds": 72,
-  "examples": 66312,
-  "test_examples": 9694,
+  "facts": 397,
+  "kinds": 74,
+  "examples": 81629,
+  "test_examples": 12307,
   "tm": {
-   "accuracy": 0.9835,
-   "clauses": 4054
+   "accuracy": 0.9534,
+   "clauses": 4165
   },
   "nn": {
-   "accuracy": 0.989
+   "accuracy": 0.9736
   },
   "hardest": [
    [
-    0.571,
-    "company",
-    28
+    0.62,
+    "applied_role",
+    79
    ],
    [
-    0.75,
-    "languages",
-    84
+    0.726,
+    "other",
+    190
    ],
    [
-    0.835,
+    0.752,
     "date",
-    85
+    145
    ],
    [
-    0.84,
-    "captcha",
-    50
+    0.764,
+    "question_choice",
+    377
    ],
    [
-    0.856,
-    "full_name",
-    181
+    0.822,
+    "question_text",
+    326
    ],
    [
-    0.904,
-    "subject",
-    73
+    0.842,
+    "question_yesno",
+    469
    ]
   ]
  }

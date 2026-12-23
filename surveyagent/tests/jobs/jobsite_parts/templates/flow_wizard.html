@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="{{nb-NO||en-GB}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Søk på||Apply for}} %%title%%</title>
+<style>
+body{margin:0;background:#edf0f2;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#22303a}
+.wz-top{background:#fff;padding:14px 30px;border-bottom:1px solid #d5dbe0;display:flex;justify-content:space-between}
+.wz-main{max-width:760px;margin:26px auto;background:#fff;padding:26px 34px 34px;border:1px solid #d5dbe0}
+.wz-steps{list-style:none;display:flex;margin:0 0 24px;padding:0;counter-reset:s}
+.wz-steps li{flex:1;font-size:12px;color:#7a8790;border-top:4px solid #ccd4da;padding-top:6px}.wz-steps li[aria-current]{border-color:#005a8d;color:#005a8d;font-weight:600}.wz-steps li.done{border-color:#6fa8c7}
+.wz-field{margin:0 0 18px}.wz-field>label,.wz-group>legend{display:block;margin-bottom:5px;font-weight:600;padding:0}
+.wz-field input[type=text],.wz-field input[type=email],.wz-field input[type=tel],.wz-field select,.wz-field textarea{width:100%;max-width:420px;box-sizing:border-box;padding:8px;border:1px solid #8d9aa3;border-radius:2px;font:inherit}
+.wz-field textarea{max-width:100%;min-height:90px}
+.wz-group{border:0;margin:0 0 18px;padding:0}.wz-group label{margin-right:20px}
+.wz-star{color:#b3261e}.wz-err{color:#b3261e;margin-top:4px}.wz-tip{color:#5b6972;font-size:13px}
+.wz-field.bad input,.wz-field.bad select,.wz-field.bad textarea{border:2px solid #b3261e}
+.wz-row{border:1px solid #d5dbe0;padding:16px 18px 2px;margin-bottom:14px;position:relative}.wz-row h4{margin:0 0 10px}
+.wz-row .drop{position:absolute;right:12px;top:12px}
+.wz-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wz-nav{display:flex;justify-content:space-between;margin-top:26px;border-top:1px solid #d5dbe0;padding-top:18px}
+.wz-nav button,.wz-pick{font:600 15px "Segoe UI",Arial,sans-serif;padding:10px 24px;border-radius:2px;cursor:pointer;border:1px solid #005a8d;background:#fff;color:#005a8d}
+.wz-nav .next{background:#005a8d;color:#fff}.wz-nav button:disabled{opacity:.5}
+.wz-banner{background:#fdecea;border:1px solid #b3261e;padding:10px 14px;margin-bottom:18px}
+.wz-off{clip:rect(0 0 0 0);position:absolute;height:1px;width:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wz-top"><span>%%employer%%</span><a href="%%ad_url%%">{{Avbryt||Cancel}}</a></div>
+<div class="wz-main">
+  <h1 style="font-size:22px;margin-top:0">%%title%%</h1>
+  <ol class="wz-steps" aria-label="{{Framdrift||Progress}}">
+    <li>1. {{Kontakt||Contact}}</li><li>2. {{Erfaring||Experience}}</li><li>3. {{Utdanning||Education}}</li><li>4. {{Spørsmål||Questions}}</li><li>5. {{Vedlegg||Documents}}</li>
+  </ol>
+  <div id="wz-alert" role="alert"></div>
+  <div id="wz-host"></div>
+  <div class="wz-nav" id="wz-nav"><button type="button" class="back">{{Tilbake||Back}}</button><button type="button" class="next">{{Neste||Next}}</button></div>
+</div>
+
+<template id="step1">
+  <h2 tabindex="-1">{{Kontaktinformasjon||Contact information}}</h2>
+  <div class="wz-two">
+    <div class="wz-field" data-f="applicant.givenName"><label>{{Fornavn||Given name}}<span class="wz-star">*</span></label><input type="text" name="applicant.givenName"></div>
+    <div class="wz-field" data-f="applicant.familyName"><label>{{Etternavn||Family name}}<span class="wz-star">*</span></label><input type="text" name="applicant.familyName"></div>
+  </div>
+  <div class="wz-field" data-f="applicant.preferredName"><label>{{Navnet du vil bli kalt||Name you like to be called}}</label><input type="text" name="applicant.preferredName"><div class="wz-tip">{{Bare hvis det er et annet enn fornavnet||Only if different from your given name}}</div></div>
+  <div class="wz-off" aria-hidden="true"><label>{{Faksnummer||Fax number}}</label><input type="text" name="applicant.fax" tabindex="-1" autocomplete="off"></div>
+  <div class="wz-field" data-f="applicant.email"><label>{{Privat e-post||Personal e-mail}}<span class="wz-star">*</span></label><input type="email" name="applicant.email"></div>
+  <div class="wz-field" data-f="applicant.mobile"><label>{{Mobil||Mobile}}<span class="wz-star">*</span></label><input type="tel" name="applicant.mobile"></div>
+  <div class="wz-two">
+    <div class="wz-field" data-f="applicant.postal"><label>{{Postnummer||Postal code}}</label><input type="text" name="applicant.postal"></div>
+    <div class="wz-field" data-f="applicant.town"><label>{{By eller tettsted||City or village}}</label><input type="text" name="applicant.town"></div>
+  </div>
+</template>
+
+<template id="step2">
+  <h2 tabindex="-1">{{Arbeidserfaring||Work experience}}</h2>
+  <p>{{Begynn med den siste jobben din. Legg til så mange du vil.||Start with your most recent job. Add as many as you like.}}</p>
+  <div class="wz-field" data-f="nowork"><label style="font-weight:400"><input type="checkbox" name="nowork" value="Y"> {{Jeg har ikke hatt noen jobb ennå||I have not had a job yet}}</label></div>
+  <div id="wz-rows"></div>
+  <button type="button" class="wz-pick" id="wz-add">+ {{Legg til en jobb||Add another job}}</button>
+</template>
+<template id="workrow">
+  <div class="wz-row"><h4>{{Jobb||Job}} <span class="nr"></span></h4>
+    <button type="button" class="drop" aria-label="{{Fjern denne jobben||Remove this job}}">🗑</button>
+    <div class="wz-two">
+      <div class="wz-field" data-f="work[#].title"><label>{{Stillingstittel||Job title}}<span class="wz-star">*</span></label><input type="text" name="work[#].title"></div>
+      <div class="wz-field" data-f="work[#].company"><label>{{Arbeidsgiver||Company}}<span class="wz-star">*</span></label><input type="text" name="work[#].company"></div>
+      <div class="wz-field" data-f="work[#].from"><label>{{Fra||From}}<span class="wz-star">*</span></label><input type="text" name="work[#].from" placeholder="{{MM.ÅÅÅÅ||MM.YYYY}}"></div>
+      <div class="wz-field" data-f="work[#].to"><label>{{Til||To}}</label><input type="text" name="work[#].to" placeholder="{{MM.ÅÅÅÅ||MM.YYYY}}"></div>
+    </div>
+    <div class="wz-field" data-f="work[#].current"><label style="font-weight:400"><input type="checkbox" name="work[#].current" value="Y"> {{Jeg jobber her fortsatt||I still work here}}</label></div>
+    <div class="wz-field" data-f="work[#].tasks"><label>{{Hva gjorde du?||What did you do?}}</label><textarea name="work[#].tasks"></textarea></div>
+  </div>
+</template>
+
+<template id="step3">
+  <h2 tabindex="-1">{{Utdanning og språk||Education and languages}}</h2>
+  <div class="wz-field" data-f="edu.level"><label>{{Utdanningsnivå||Level of education}}<span class="wz-star">*</span></label><select name="edu.level"><option value="">{{Velg en verdi||Select a value}}</option>%%opts:edu.level%%</select></div>
+  <div class="wz-field" data-f="edu.school"><label>{{Skole eller universitet||Institution}}</label><input type="text" name="edu.school"></div>
+  <div class="wz-two">
+    <div class="wz-field" data-f="edu.subject"><label>{{Studieretning||Main subject}}</label><input type="text" name="edu.subject"></div>
+    <div class="wz-field" data-f="edu.year"><label>{{Fullført år||Year of completion}}</label><input type="text" name="edu.year" maxlength="4"></div>
+  </div>
+  <h3>{{Språkkunnskaper||Language skills}}</h3>
+  <div class="wz-two">
+    <div class="wz-field" data-f="lang.no"><label>{{Norsk||Norwegian}}<span class="wz-star">*</span></label><select name="lang.no"><option value="">{{Velg en verdi||Select a value}}</option>%%opts:lang.no%%</select></div>
+    <div class="wz-field" data-f="lang.en"><label>{{Engelsk||English}}<span class="wz-star">*</span></label><select name="lang.en"><option value="">{{Velg en verdi||Select a value}}</option>%%opts:lang.en%%</select></div>
+  </div>
+</template>
+
+<template id="step4">
+  <h2 tabindex="-1">{{Spørsmål fra oss||Questions from us}}</h2>
+  <div class="wz-field" data-f="q.salary"><label>{{Forventet årslønn i kroner||Expected annual salary in NOK}}</label><input type="text" name="q.salary" inputmode="numeric"></div>
+  <div class="wz-field" data-f="q.notice"><label>{{Hvor lang oppsigelse har du?||How much notice do you have to give?}}<span class="wz-star">*</span></label><select name="q.notice"><option value="">{{Velg en verdi||Select a value}}</option>%%opts:q.notice%%</select></div>
+  <fieldset class="wz-group" data-f="q.permit"><legend>{{Har du lov til å arbeide i Norge uten at vi søker om tillatelse?||Are you allowed to work in Norway without us applying for a permit?}}<span class="wz-star">*</span></legend>
+    <label><input type="radio" name="q.permit" value="Y"> {{Ja||Yes}}</label><label><input type="radio" name="q.permit" value="N"> {{Nei||No}}</label></fieldset>
+  <fieldset class="wz-group" data-f="q.licence"><legend>{{Har du førerkort for personbil?||Do you have a licence to drive a car?}}</legend>
+    <label><input type="radio" name="q.licence" value="Y"> {{Ja||Yes}}</label><label><input type="radio" name="q.licence" value="N"> {{Nei||No}}</label></fieldset>
+  <fieldset class="wz-group" data-f="q.relative"><legend>{{Er du i nær familie med noen som arbeider hos oss i dag?||Is anyone in your close family working for us today?}}<span class="wz-star">*</span></legend>
+    <label><input type="radio" name="q.relative" value="Y"> {{Ja||Yes}}</label><label><input type="radio" name="q.relative" value="N"> {{Nei||No}}</label></fieldset>
+  <div class="wz-field" data-f="q.relative_who" id="wz-who" hidden><label>{{Hvem er det?||Who is it?}}<span class="wz-star">*</span></label><input type="text" name="q.relative_who"></div>
+  <div class="wz-field" data-f="q.proud"><label>{{Fortell om noe du har fått til på jobb som du er stolt av (valgfritt)||Tell us about something you have achieved at work that you are proud of (optional)}}</label><textarea name="q.proud"></textarea></div>
+</template>
+
+<template id="step5">
+  <h2 tabindex="-1">{{Vedlegg og samtykke||Attachments and consent}}</h2>
+  <div class="wz-field" data-f="doc.cv"><label>{{CV||Résumé/CV}}<span class="wz-star">*</span></label><button type="button" class="wz-pick" data-pick>{{Velg fil …||Select file …}}</button> <span class="wz-tip" data-name>{{Ingen fil valgt||No file selected}}</span><input type="file" name="doc.cv" style="display:none"></div>
+  <div class="wz-field" data-f="doc.letter"><label>{{Søknadsbrev||Cover letter}}</label><button type="button" class="wz-pick" data-pick>{{Velg fil …||Select file …}}</button> <span class="wz-tip" data-name>{{Ingen fil valgt||No file selected}}</span><input type="file" name="doc.letter" style="display:none"></div>
+  <div class="wz-field" data-f="doc.other"><label>{{Andre dokumenter||Other documents}}</label><button type="button" class="wz-pick" data-pick>{{Velg filer …||Select files …}}</button> <span class="wz-tip" data-name>{{Ingen fil valgt||No file selected}}</span><input type="file" name="doc.other" multiple style="display:none"></div>
+  <div class="wz-field" data-f="consent.process"><label style="font-weight:400"><input type="checkbox" name="consent.process" value="Y"> {{Jeg godtar vilkårene for behandling av personopplysninger||I accept the terms for processing of personal data}}<span class="wz-star">*</span></label></div>
+  <div class="wz-field" data-f="consent.pool"><label style="font-weight:400"><input type="checkbox" name="consent.pool" value="Y"> {{Jeg vil gjerne bli med i talentnettverket og få e-post om nyheter og jobber||I would like to join the talent network and receive e-mail about news and jobs}}</label></div>
+</template>
+
+<script>
+(function () {
+  var base = '%%action%%', step = 1, last = 5, seq = 10, rows = 1, store = {};
+  var host = document.getElementById('wz-host'), alertBox = document.getElementById('wz-alert');
+  var nav = document.getElementById('wz-nav'), back = nav.querySelector('.back'), next = nav.querySelector('.next');
+
+  function remember() {
+    host.querySelectorAll('[name]').forEach(function (el) {
+      if (el.type === 'radio') { if (el.checked) store[el.name] = el.value; }
+      else if (el.type === 'checkbox') { if (el.checked) store[el.name] = el.value; else delete store[el.name]; }
+      else if (el.type === 'file') { if (el.files.length) store[el.name] = [].slice.call(el.files); }
+      else store[el.name] = el.value;
+    });
+  }
+  function recall() {
+    host.querySelectorAll('[name]').forEach(function (el) {
+      var v = store[el.name];
+      if (el.type === 'file') { if (v) el.parentNode.querySelector('[data-name]').textContent = v.map(function (f) { return f.name; }).join(', '); return; }
+      if (v === undefined) return;
+      if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === v; else el.value = v;
+    });
+  }
+  function wire() {
+    host.querySelectorAll('.wz-field').forEach(function (box) {
+      var lab = box.querySelector('label'), ctl = box.querySelector('input:not([type=checkbox]),select,textarea');
+      if (lab && ctl) { ctl.id = 'input-' + (++seq); lab.htmlFor = ctl.id; }
+    });
+    host.querySelectorAll('[data-pick]').forEach(function (b) {
+      var input = b.parentNode.querySelector('input[type=file]');
+      b.addEventListener('click', function () { input.click(); });
+      input.addEventListener('change', function () { store[input.name] = [].slice.call(input.files); recall(); });
+    });
+    host.querySelectorAll('[name="q.relative"]').forEach(function (r) {
+      r.addEventListener('change', function () { document.getElementById('wz-who').hidden = r.value !== 'Y'; });
+    });
+    var add = document.getElementById('wz-add');
+    if (add) add.addEventListener('click', function () { remember(); rows++; draw(); });
+    host.querySelectorAll('.drop').forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        remember();
+        ['title', 'company', 'from', 'to', 'current', 'tasks'].forEach(function (k) {
+          for (var n = i; n < rows; n++) {
+            var v = store['work[' + (n + 1) + '].' + k];
+            if (v === undefined || n === rows - 1) delete store['work[' + n + '].' + k]; else store['work[' + n + '].' + k] = v;
+          }
+        });
+        rows = Math.max(1, rows - 1); draw();
+      });
+    });
+  }
+  function draw() {
+    host.innerHTML = '';
+    host.appendChild(document.getElementById('step' + step).content.cloneNode(true));
+    if (step === 2) {
+      var holder = document.getElementById('wz-rows'), tpl = document.getElementById('workrow').innerHTML;
+      for (var i = 0; i < rows; i++) {
+        var d = document.createElement('div');
+        d.innerHTML = tpl.replace(/work\[#\]/g, 'work[' + i + ']');
+        d.querySelector('.nr').textContent = i + 1;
+        holder.appendChild(d.firstElementChild);
+      }
+    }
+    recall(); wire();
+    if (step === 4) document.getElementById('wz-who').hidden = store['q.relative'] !== 'Y';
+    [].forEach.call(document.querySelectorAll('.wz-steps li'), function (li, i) {
+      li.className = i + 1 < step ? 'done' : ''; if (i + 1 === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    back.style.visibility = step === 1 ? 'hidden' : 'visible';
+    next.textContent = step === last ? '{{Send inn||Submit}}' : '{{Neste||Next}}';
+  }
+  function show(d) {
+    host.querySelectorAll('.wz-err').forEach(function (n) { n.remove(); });
+    host.querySelectorAll('.bad').forEach(function (n) { n.classList.remove('bad'); });
+    alertBox.innerHTML = d && d.message ? '<div class="wz-banner"></div>' : '';
+    if (!d) return;
+    if (d.message) alertBox.firstChild.textContent = d.message;
+    Object.keys(d.errors || {}).forEach(function (k) {
+      var box = host.querySelector('[data-f="' + k + '"]');
+      if (!box) return;
+      var e = document.createElement('div'); e.className = 'wz-err'; e.textContent = d.errors[k];
+      box.classList.add('bad'); box.appendChild(e);
+    });
+  }
+  function pack() {
+    var fd = new FormData();
+    Object.keys(store).forEach(function (k) {
+      if (Array.isArray(store[k])) store[k].forEach(function (f) { fd.append(k, f, f.name); }); else fd.append(k, store[k]);
+    });
+    return fd;
+  }
+  next.addEventListener('click', function () {
+    remember(); next.disabled = back.disabled = true;
+    fetch(base + (step === last ? '/send' : '/step/' + step), { method: 'POST', body: pack() }).then(function (r) { return r.json(); }).then(function (d) {
+      setTimeout(function () {
+        next.disabled = back.disabled = false;
+        if (!d.ok) { show(d); return; }
+        show(null);
+        if (step === last) {
+          nav.remove(); document.querySelector('.wz-steps').remove();
+          host.innerHTML = '<h2 tabindex="-1">{{Søknaden er mottatt||Application received}}</h2><p>{{Søknads-ID||Application ID}}: <b id="wz-ref"></b></p><p>{{Vi sender deg en bekreftelse på e-post.||We will send you a confirmation by e-mail.}}</p>';
+          document.getElementById('wz-ref').textContent = d.ref; return;
+        }
+        step++; draw(); host.querySelector('h2').focus(); window.scrollTo(0, 0);
+      }, 120);
+    });
+  });
+  back.addEventListener('click', function () { remember(); show(null); step--; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

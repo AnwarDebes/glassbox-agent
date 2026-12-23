@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrer CV hos Stikkord Bemanning</title>
+<style>
+body{margin:0;background:#eef2f7;font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f2d3d}
+.panel{max-width:800px;margin:30px auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}.panel-heading{background:#0a6ebd;color:#fff;padding:14px 22px;font-size:19px}.panel-body{padding:20px 22px}
+.form-horizontal .form-group{display:flex;margin-bottom:12px}.control-label{flex:0 0 220px;text-align:right;padding:8px 16px 0 0}.col{flex:1}
+.input{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #b9c6d3;border-radius:4px;font:inherit}
+.help{color:#7a8a99;font-size:13px}.asteriskField{color:#d0021b}
+.tlf{display:flex;gap:8px}.tlf select{width:120px}
+</style>
+</head>
+<body>
+<div class="panel"><div class="panel-heading">Legg inn CV-en din og få tilbud om oppdrag</div><div class="panel-body">
+<form class="form-horizontal" action="#" method="post" enctype="multipart/form-data">
+  <div class="form-group"><label class="control-label" for="id_username">Brukernavn<span class="asteriskField">*</span></label><div class="col"><input class="input" type="text" name="username" id="id_username" maxlength="30" required><div class="help">Bokstaver og tall, ingen mellomrom</div></div></div>
+  <div class="form-group"><label class="control-label" for="id_password1">Velg passord<span class="asteriskField">*</span></label><div class="col"><input class="input" type="password" name="password1" id="id_password1" required></div></div>
+  <div class="form-group"><label class="control-label" for="id_password2">Skriv passordet en gang til<span class="asteriskField">*</span></label><div class="col"><input class="input" type="password" name="password2" id="id_password2" required></div></div>
+  <hr>
+  <div class="form-group"><label class="control-label" for="id_fornavn">Fornavn og ev. mellomnavn<span class="asteriskField">*</span></label><div class="col"><input class="input" type="text" name="fornavn" id="id_fornavn" required></div></div>
+  <div class="form-group"><label class="control-label" for="id_etternavn">Etternavn<span class="asteriskField">*</span></label><div class="col"><input class="input" type="text" name="etternavn" id="id_etternavn" required></div></div>
+  <div class="form-group"><label class="control-label" for="id_epost">Din e-post<span class="asteriskField">*</span></label><div class="col"><input class="input" type="email" name="epost" id="id_epost" required></div></div>
+  <div class="form-group"><label class="control-label" for="id_mobil">Mobilnr.<span class="asteriskField">*</span></label><div class="col"><div class="tlf"><select class="input" name="landkode" id="id_landkode" aria-label="Landskode"><option>+47</option><option>+46</option><option>+45</option><option>+48</option><option>+370</option><option>+371</option></select><input class="input" type="tel" name="mobil" id="id_mobil" required></div></div></div>
+  <div class="form-group"><label class="control-label" for="id_fylke">Hvilket fylke bor du i?</label><div class="col"><select class="input" name="fylke" id="id_fylke"><option value="">---------</option><option>Agder</option><option>Akershus</option><option>Buskerud</option><option>Finnmark</option><option>Innlandet</option><option>Møre og Romsdal</option><option>Nordland</option><option>Oslo</option><option>Rogaland</option><option>Telemark</option><option>Troms</option><option>Trøndelag</option><option>Vestfold</option><option>Vestland</option><option>Østfold</option></select></div></div>
+  <div class="form-group"><div class="control-label">Bransjer som frister</div><div class="col"><select class="input" name="bransjer" id="id_bransjer" multiple size="4"><option>Bygg og anlegg</option><option>Helse</option><option>Industri</option><option>Kontor</option><option>Lager</option><option>Renhold</option></select></div></div>
+  <div class="form-group"><div class="control-label">Jeg ser etter</div><div class="col"><label><input type="checkbox" name="type" value="fast"> fast jobb</label> &nbsp; <label><input type="checkbox" name="type" value="vik"> vikariat</label> &nbsp; <label><input type="checkbox" name="type" value="del"> deltid ved siden av skolen</label></div></div>
+  <div class="form-group"><label class="control-label" for="id_cv">CV som fil</label><div class="col"><input type="file" name="cv" id="id_cv"></div></div>
+  <div class="form-group"><label class="control-label" for="id_cvtekst">… eller lim inn CV-teksten</label><div class="col"><textarea class="input" name="cvtekst" id="id_cvtekst" rows="6"></textarea></div></div>
+  <div class="form-group"><label class="control-label" for="id_verver">Vervet av (mobilnummer)</label><div class="col"><input class="input" type="text" name="verver" id="id_verver"><div class="help">Dere får en kinobillett hver.</div></div></div>
+  <div class="form-group" style="display:none"><label class="control-label" for="id_url">La feltet stå tomt</label><div class="col"><input type="text" name="url" id="id_url"></div></div>
+  <div class="form-group"><div class="control-label"></div><div class="col"><label><input type="checkbox" name="vilkar" required> Jeg godtar vilkårene for registrering og lagring av CV<span class="asteriskField">*</span></label><br><label><input type="checkbox" name="sms"> Send meg SMS med ledige oppdrag og tilbud fra partnere</label></div></div>
+  <div class="form-group"><div class="control-label"></div><div class="col"><button type="submit">Opprett profil</button></div></div>
+</form>
+</div></div>
+</body>
+</html>

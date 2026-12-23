@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Registrering||Registration}} - %%title%%</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#e8f3f8,#fff 420px);font:16px/1.5 "Gill Sans","Gill Sans MT",Calibri,sans-serif;color:#14323f}
+.panel{max-width:640px;margin:34px auto;padding:0 20px}
+.field{margin-bottom:22px}.field__label{display:block;font-weight:700;margin-bottom:6px}
+.field__input{padding:11px;border:1px solid #6d94a5;border-radius:5px;font:inherit;width:100%}
+.field__input--short{width:170px}
+.hint{display:block;font-size:14px;color:#55707b;margin-top:4px}.hint--bad{color:#b3001b;font-weight:700}
+.is-bad .field__input{border-color:#b3001b;box-shadow:0 0 0 1px #b3001b}
+.row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.cal{position:relative;display:inline-block}
+.cal__pop{position:absolute;top:100%;left:0;z-index:9;background:#fff;border:1px solid #6d94a5;border-radius:6px;padding:10px;width:280px;box-shadow:0 8px 22px rgba(0,40,60,.2)}
+.cal__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal__day{border:0;background:none;padding:7px 0;cursor:pointer;font:inherit;border-radius:4px}.cal__day:hover:not([disabled]){background:#d5eaf3}.cal__day[disabled]{color:#bbb;cursor:default}
+.ok{background:#0b6e8f;color:#fff;border:0;border-radius:5px;padding:14px 42px;font:700 17px "Gill Sans",Calibri,sans-serif;cursor:pointer}
+.alarm{border-left:5px solid #b3001b;background:#fff;padding:12px 16px;margin-bottom:22px}
+</style>
+</head>
+<body>
+<div class="panel">
+<p><a href="%%ad_url%%">&laquo; %%employer%%</a></p>
+<h1>%%title%%</h1>
+%%summary%%
+<form action="%%action%%" method="post" enctype="multipart/form-data" novalidate>
+  <div class="field%%ec:name%%"><label class="field__label" for="name">{{Navn||Name}}<sup>*</sup></label><input class="field__input" id="name" name="name" value="%%v:name%%" autocomplete="name" aria-describedby="name-err">%%e:name%%</div>
+  <div class="field%%ec:dob%%"><label class="field__label" for="dob">{{Fødselsdato||Date of birth}}<sup>*</sup></label><input class="field__input field__input--short" id="dob" name="dob" value="%%v:dob%%" inputmode="numeric" placeholder="{{dd.mm.åååå||dd.mm.yyyy}}" maxlength="10" data-mask>
+    <span class="hint">{{Punktum settes inn av seg selv||The dots are added for you}}</span>%%e:dob%%</div>
+  <div class="field%%ec:email%%"><label class="field__label" for="email">{{E-post||Email}}<sup>*</sup></label><input class="field__input" id="email" type="email" name="email" value="%%v:email%%" autocomplete="email">%%e:email%%</div>
+  <div class="field%%ec:mobile%%"><label class="field__label" for="mobile">{{Mobiltelefon||Mobile number}}<sup>*</sup></label><input class="field__input" id="mobile" type="tel" name="mobile" value="%%v:mobile%%" autocomplete="tel">%%e:mobile%%</div>
+  <div class="field%%ec:available%%"><label class="field__label" for="available">{{Tidligste oppstartsdato||Earliest start date}}<sup>*</sup></label><input class="field__input field__input--short" id="available" type="date" name="available" value="%%v:available%%">%%e:available%%</div>
+  <div class="field"><span class="field__label" id="grad-l">{{Når avsluttet du siste utdanning?||When did you finish your last education?}}</span>
+    <div class="row"><select class="field__input field__input--short" name="grad_month" aria-label="{{Måned||Month}}" aria-describedby="grad-l"><option value="">{{Måned||Month}}</option>%%opts:grad_month%%</select>
+    <select class="field__input field__input--short" name="grad_year" aria-label="{{År||Year}}" aria-describedby="grad-l"><option value="">{{År||Year}}</option>%%opts:grad_year%%</select></div></div>
+  <div class="field%%ec:away_from%%%%ec:away_to%%"><label class="field__label" for="away_from">{{Planlagt ferie eller fravær fra||Planned holiday or absence from}}</label>
+    <div class="row"><input class="field__input field__input--short" id="away_from" name="away_from" value="%%v:away_from%%" placeholder="{{dd.mm.åååå||dd.mm.yyyy}}"><label for="away_to">{{til||to}}</label><input class="field__input field__input--short" id="away_to" name="away_to" value="%%v:away_to%%" placeholder="{{dd.mm.åååå||dd.mm.yyyy}}"></div>
+    <span class="hint">{{Kan stå tomt||May be left blank}}</span>%%e:away_from%%%%e:away_to%%</div>
+  <div class="field"><span class="field__label" id="int-l">{{Ønsket dag for intervju||Preferred day for an interview}}</span>
+    <span class="cal"><input class="field__input field__input--short" id="interview_show" readonly aria-labelledby="int-l" placeholder="{{Velg i kalenderen||Pick from calendar}}"><input type="hidden" name="interview" id="interview" value="%%v:interview%%"></span>
+    <span class="hint">{{Valgfritt. Vi har intervjuer mandag til torsdag.||Optional. We hold interviews Monday to Thursday.}}</span></div>
+  <div class="field%%ec:cv%%"><label class="field__label" for="cv">CV<sup>*</sup></label><input id="cv" type="file" name="cv">%%e:cv%%</div>
+  <div class="field"><label class="field__label" for="showreel">{{Lenke til arbeider på nettet||Link to work online}}</label><input class="field__input" id="showreel" name="showreel" value="%%v:showreel%%"><span class="hint">{{Valgfritt||Optional}}</span></div>
+  <div class="field%%ec:privacy%%"><label><input type="checkbox" name="privacy" value="on" %%ch:privacy=on%%> {{Jeg er kjent med og godtar personvernreglene||I am aware of and accept the data protection rules}}<sup>*</sup></label>%%e:privacy%%</div>
+  <button class="ok">{{Fullfør||Finish}}</button>
+</form>
+</div>
+<script>
+(function () {
+  var mask = document.querySelector('[data-mask]');
+  mask.addEventListener('input', function (e) {
+    if (e.inputType && e.inputType.indexOf('delete') === 0) return;
+    var d = mask.value.replace(/\D/g, '').slice(0, 8), out = d.slice(0, 2);
+    if (d.length >= 2) out += '.'; out += d.slice(2, 4);
+    if (d.length >= 4) out += '.'; out += d.slice(4);
+    mask.value = out;
+  });
+  var show = document.getElementById('interview_show'), value = document.getElementById('interview'), cal = show.parentNode, pop = null;
+  var names = '{{januar februar mars april mai juni juli august september oktober november desember||January February March April May June July August September October November December}}'.split(' ');
+  var days = '{{ma ti on to fr lø sø||Mo Tu We Th Fr Sa Su}}'.split(' ');
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var view = new Date(today.getFullYear(), today.getMonth(), 1);
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function shut() { if (pop) { pop.remove(); pop = null; } }
+  function draw() {
+    if (!pop) { pop = document.createElement('div'); pop.className = 'cal__pop'; cal.appendChild(pop); }
+    var html = '<div class="cal__head"><button type="button" data-s="-1" aria-label="{{Forrige måned||Previous month}}">‹</button><b>' + names[view.getMonth()] + ' ' + view.getFullYear() + '</b><button type="button" data-s="1" aria-label="{{Neste måned||Next month}}">›</button></div><div class="cal__grid">';
+    days.forEach(function (d) { html += '<span>' + d + '</span>'; });
+    for (var i = 0; i < (view.getDay() + 6) % 7; i++) html += '<span></span>';
+    var last = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (var n = 1; n <= last; n++) {
+      var d = new Date(view.getFullYear(), view.getMonth(), n), w = d.getDay();
+      html += '<button type="button" class="cal__day" data-d="' + n + '"' + (d <= today || w === 0 || w > 4 ? ' disabled' : '') + '>' + n + '</button>';
+    }
+    pop.innerHTML = html + '</div>';
+    pop.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); view.setMonth(view.getMonth() + +b.dataset.s); draw(); }; });
+    pop.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () {
+      value.value = view.getFullYear() + '-' + two(view.getMonth() + 1) + '-' + two(+b.dataset.d);
+      show.value = two(+b.dataset.d) + '.' + two(view.getMonth() + 1) + '.' + view.getFullYear(); shut();
+    }; });
+  }
+  show.addEventListener('click', draw); show.addEventListener('focus', draw);
+  document.addEventListener('mousedown', function (e) { if (pop && !cal.contains(e.target)) shut(); });
+  if (value.value) { var p = value.value.split('-'); show.value = p[2] + '.' + p[1] + '.' + p[0]; }
+})();
+</script>
+</body>
+</html>

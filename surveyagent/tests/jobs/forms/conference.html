@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Small Islands, Big Data 2027</title>
+<style>
+body{margin:0;font:16px/1.5 "Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;background:#0f3d3e;color:#0f3d3e}
+main{background:#f7f4ea;max-width:760px;margin:0 auto;padding:36px 44px}ol.form{list-style:none;margin:0;padding:0}ol.form>li{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid #d9d2bd}
+li>label small,li>span small{display:block;font:13px Arial,sans-serif;color:#6b6a5c}input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea{font:inherit;padding:6px;border:1px solid #0f3d3e;border-radius:0;width:100%;box-sizing:border-box;background:#fff}
+ol.form>li.wide{display:block}button{background:#e2703a;color:#fff;border:0;font:inherit;font-size:20px;padding:14px 34px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>Small Islands, Big Data</h1>
+<p>14–16 June 2027, on Skjærholmen. We need an answer to everything below that is not called optional.</p>
+<form action="#" method="post" enctype="multipart/form-data">
+<ol class="form">
+<li><label for="reg_fname">First name</label><input id="reg_fname" name="reg[fname]"></li>
+<li><label for="reg_sname">Surname</label><input id="reg_sname" name="reg[sname]"></li>
+<li><label for="reg_badge">What should it say on your badge? <small>Optional. We print first name and surname if you leave it open.</small></label><input id="reg_badge" name="reg[badge]"></li>
+<li><label for="reg_org">Organisation or university</label><input id="reg_org" name="reg[org]"></li>
+<li><label for="reg_ctry">Country</label><input id="reg_ctry" name="reg[ctry]" list="ctrys"><datalist id="ctrys"><option>Canada</option><option>Chile</option><option>Faroe Islands</option><option>Greece</option><option>Iceland</option><option>Japan</option><option>New Zealand</option><option>Norway</option><option>Scotland</option></datalist></li>
+<li><label for="reg_mail">Email</label><input type="email" id="reg_mail" name="reg[mail]"></li>
+<li><label for="reg_mob">Mobile <small>Optional, for changes to the ferry times</small></label><div style="display:flex;gap:6px"><select name="reg[cc]" aria-label="Country calling code (optional)" style="width:110px"><option value="">Code</option><option>+1</option><option>+30</option><option>+44</option><option>+47</option><option>+56</option><option>+64</option><option>+81</option><option>+298</option><option>+354</option></select><input type="tel" id="reg_mob" name="reg[mob]"></div></li>
+<li><span id="tk">Ticket</span><div role="radiogroup" aria-labelledby="tk"><label><input type="radio" name="reg[ticket]" value="full"> All three days, 4 200 kr</label><br><label><input type="radio" name="reg[ticket]" value="day"> One day, 1 700 kr</label><br><label><input type="radio" name="reg[ticket]" value="stud"> Student, 900 kr</label><br><label><input type="radio" name="reg[ticket]" value="net"> Online, free</label></div></li>
+<li><label for="reg_n">Number of tickets</label><input type="number" id="reg_n" name="reg[n]" min="1" max="10"></li>
+<li><label for="reg_more">Names of the people you are bringing <small>Optional, one per line</small></label><textarea id="reg_more" name="reg[more]" rows="3"></textarea></li>
+<li><label for="reg_arr">Arriving on the island</label><input type="date" id="reg_arr" name="reg[arr]" min="2027-06-10" max="2027-06-20"></li>
+<li><label for="reg_dep">Leaving again</label><input type="date" id="reg_dep" name="reg[dep]" min="2027-06-10" max="2027-06-20"></li>
+<li><span id="pr">Will you present something?</span><div role="radiogroup" aria-labelledby="pr"><label><input type="radio" name="reg[pres]" value="1"> Yes</label> <label><input type="radio" name="reg[pres]" value="0"> No</label></div></li>
+<li><label for="reg_ttl">Working title of the talk or poster <small>Optional</small></label><input id="reg_ttl" name="reg[ttl]"></li>
+<li><label for="reg_pdf">Poster as PDF <small>Optional, can be sent until 1 June</small></label><input type="file" id="reg_pdf" name="reg[pdf]" accept=".pdf"></li>
+<li><label for="reg_food">Food you do not eat <small>Optional</small></label><input id="reg_food" name="reg[food]"></li>
+<li><label for="reg_acc">Is there anything we can do to make it easier for you to take part? <small>Optional: step-free access, sign language, quiet room …</small></label><textarea id="reg_acc" name="reg[acc]" rows="3"></textarea></li>
+<li><label for="reg_vat">VAT number for the invoice <small>Optional</small></label><input id="reg_vat" name="reg[vat]"></li>
+<li class="wide"><label><input type="checkbox" name="reg[coc]" value="1"> I will follow the code of conduct</label></li>
+<li class="wide"><label><input type="checkbox" name="reg[gdpr]" value="1"> You may keep my details and give them to the ferry and the guest house</label></li>
+<li class="wide"><label><input type="checkbox" name="reg[next]" value="1"> Tell me when next year's conference opens (optional)</label></li>
+</ol>
+<button>Register</button>
+</form>
+</main>
+</body>
+</html>

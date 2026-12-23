@@ -1,0 +1,28 @@
+<div class="hs-lag" style="position:fixed;inset:0;background:rgba(20,16,10,.55);z-index:900;display:flex;align-items:center;justify-content:center">
+<style>
+.hs-boks{background:#fff;color:#2a2118;width:min(480px,94vw);max-height:92vh;overflow:auto;border-radius:14px;padding:26px 30px;font:16px/1.45 "Trebuchet MS",Verdana,sans-serif;position:relative}
+.hs-boks h2{margin:0 0 4px;font-size:22px}.hs-lukk{position:absolute;right:14px;top:12px;border:0;background:none;font-size:22px;cursor:pointer}
+.hs-boks p{margin:12px 0 0}.hs-boks input[type=text],.hs-boks input[type=email],.hs-boks input[type=tel],.hs-boks textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #b9ab98;border-radius:8px;font:inherit}
+.hs-feil,.hs-melding{color:#b0271b;font-size:14px;display:block}
+.hs-send{margin-top:16px;width:100%;background:#1f7a4d;color:#fff;border:0;border-radius:10px;padding:13px;font:700 17px "Trebuchet MS",sans-serif;cursor:pointer}
+.hs-skjult{display:none}
+</style>
+<div class="hs-boks" role="dialog" aria-modal="true" aria-labelledby="hs-tittel">
+  <button type="button" class="hs-lukk" aria-label="{{Lukk vinduet||Close dialog}}">×</button>
+  <h2 id="hs-tittel">{{Hurtigsøknad||Quick application}}</h2>
+  <div>%%title%%, %%employer%%</div>
+  <form action="%%action%%" method="post" enctype="multipart/form-data" novalidate>
+    <b class="hs-melding" role="alert"></b>
+    <p><label>{{Hva heter du?||What's your name?}}<input type="text" name="navn" autocomplete="name"></label><span class="hs-feil" data-for="navn"></span></p>
+    <p><label>{{E-posten din||Your e-mail}}<input type="email" name="epost"></label><span class="hs-feil" data-for="epost"></span></p>
+    <p class="hs-skjult"><label>{{Firma||Company}}<input type="text" name="firma" tabindex="-1" autocomplete="off"></label></p>
+    <p><label>{{Nummeret ditt||Your number}}<input type="tel" name="tlf"></label><span class="hs-feil" data-for="tlf"></span></p>
+    <p><label>{{Når kan du begynne?||When can you start?}} <i>({{ikke nødvendig||not required}})</i><input type="text" name="start"></label></p>
+    <p><label>{{Litt om deg||A bit about you}} <i>({{ikke nødvendig, maks 600 tegn||not required, 600 characters max}})</i><textarea name="litt_om_deg" rows="3"></textarea></label><span class="hs-feil" data-for="litt_om_deg"></span></p>
+    <p><label>CV <input type="file" name="cv"></label><span class="hs-feil" data-for="cv"></span></p>
+    <p><label><input type="checkbox" name="personvern" value="ja"> {{Greit at dere bruker opplysningene til å behandle søknaden||Fine, use my details to handle this application}}</label><span class="hs-feil" data-for="personvern"></span></p>
+    <p><label><input type="checkbox" name="husk_meg" value="ja"> {{Husk meg og send meg en e-post neste gang dere ansetter||Remember me and e-mail me next time you are hiring}}</label></p>
+    <button class="hs-send" type="submit">{{Send||Send}}</button>
+  </form>
+</div>
+</div>

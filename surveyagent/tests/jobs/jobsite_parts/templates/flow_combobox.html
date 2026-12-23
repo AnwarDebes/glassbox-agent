@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="{{nb||en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Ny søknad||New application}} – %%title%%</title>
+<style>
+body{margin:0;background:#fafafa;color:#23232f;font:16px/1.5 Corbel,"Lucida Grande",sans-serif}
+.cx-hode{background:#23232f;color:#fff;padding:20px 28px}.cx-hode a{color:#ffd479}
+.cx-kropp{max-width:700px;margin:0 auto;padding:26px 20px 80px}
+.cx-felt{margin:0 0 20px}.cx-ledetekst{display:block;font-size:14px;color:#555;margin-bottom:5px}
+.cx-felt input.cx-t{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #aaa;border-radius:6px;font:inherit;background:#fff}
+.cx-velger{display:flex;justify-content:space-between;align-items:center;border:1px solid #aaa;border-radius:6px;background:#fff;padding:11px 12px;cursor:pointer}
+.cx-velger:focus{outline:3px solid #ffd479}.cx-velger.tom .cx-verdi{color:#999}.cx-pil{font-size:11px}
+.cx-pop{position:absolute;z-index:50;background:#fff;border:1px solid #888;border-radius:6px;max-height:230px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cx-valg{padding:9px 14px;cursor:pointer}.cx-valg:hover,.cx-valg.aktiv{background:#fff1cf}.cx-valg[aria-selected=true]{font-weight:700}
+.cx-tomt{padding:9px 14px;color:#888}
+.cx-flere{border:1px solid #aaa;border-radius:6px;background:#fff;padding:7px;display:flex;flex-wrap:wrap;gap:6px}.cx-flere input{border:0;outline:0;font:inherit;flex:1;min-width:140px;padding:5px}
+.cx-brikke{background:#e7e4f5;border-radius:4px;padding:4px 6px 4px 10px;display:inline-flex;gap:6px;align-items:center}.cx-brikke button{border:0;background:none;cursor:pointer;font-size:15px}
+.cx-feil{color:#b00020;font-size:14px;margin-top:4px}.cx-ugyldig input.cx-t,.cx-ugyldig .cx-velger{border-color:#b00020}
+.cx-to{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cx-send{background:#23232f;color:#fff;border:0;border-radius:6px;padding:14px 36px;font:700 16px Corbel,sans-serif;cursor:pointer}
+.cx-melding{background:#ffe9ec;border-radius:6px;padding:12px 16px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="cx-hode"><a href="%%ad_url%%">%%employer%%</a><h1 style="margin:6px 0 0;font-size:26px">%%title%%</h1></div>
+<div class="cx-kropp">
+%%summary%%
+<form id="cx" action="%%action%%" method="post" enctype="multipart/form-data" autocomplete="off" novalidate>
+  <div class="cx-to">
+    <div class="cx-felt%%ec:fornavn%%"><label class="cx-ledetekst" for="a1">{{Fornavn||Given name}} *</label><input class="cx-t" id="a1" name="fornavn" value="%%v:fornavn%%">%%e:fornavn%%</div>
+    <div class="cx-felt%%ec:etternavn%%"><label class="cx-ledetekst" for="a2">{{Etternavn||Family name}} *</label><input class="cx-t" id="a2" name="etternavn" value="%%v:etternavn%%">%%e:etternavn%%</div>
+  </div>
+  <div class="cx-to">
+    <div class="cx-felt%%ec:epost%%"><label class="cx-ledetekst" for="a3">{{E-post||E-mail}} *</label><input class="cx-t" id="a3" name="epost" value="%%v:epost%%">%%e:epost%%</div>
+    <div class="cx-felt%%ec:mobil%%"><label class="cx-ledetekst" for="a4">{{Mobil||Mobile}} *</label><input class="cx-t" id="a4" name="mobil" value="%%v:mobil%%">%%e:mobil%%</div>
+  </div>
+  <div class="cx-felt%%ec:land%%">
+    <span class="cx-ledetekst" id="l-land">{{Hvilket land bor du i?||Which country do you live in?}} *</span>
+    <input class="cx-t" id="land-sok" type="text" role="combobox" aria-labelledby="l-land" aria-autocomplete="list" aria-expanded="false" aria-controls="pop-land" placeholder="{{Skriv for å søke …||Type to search …}}">
+    <input type="hidden" name="land" value="%%v:land%%">%%e:land%%
+  </div>
+  <div class="cx-felt%%ec:utdanning%%">
+    <span class="cx-ledetekst" id="l-utd">{{Høyeste utdanning||Highest level of education}} *</span>
+    <div class="cx-velger" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-utd v-utd" data-navn="utdanning"><span class="cx-verdi" id="v-utd">{{Velg||Choose}}</span><span class="cx-pil" aria-hidden="true">▼</span></div>
+    <input type="hidden" name="utdanning" value="%%v:utdanning%%">%%e:utdanning%%
+  </div>
+  <div class="cx-felt">
+    <span class="cx-ledetekst" id="l-sprak">{{Språk du snakker||Languages you speak}}</span>
+    <div class="cx-flere" id="flere"><input type="text" role="combobox" aria-labelledby="l-sprak" aria-expanded="false" aria-controls="pop-sprak" placeholder="{{Legg til språk||Add a language}}"></div>
+  </div>
+  <div class="cx-felt%%ec:oppsigelse%%">
+    <span class="cx-ledetekst" id="l-opp">{{Oppsigelsestid||Notice period}} *</span>
+    <div class="cx-velger" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-opp v-opp" data-navn="oppsigelse"><span class="cx-verdi" id="v-opp">{{Velg||Choose}}</span><span class="cx-pil" aria-hidden="true">▼</span></div>
+    <input type="hidden" name="oppsigelse" value="%%v:oppsigelse%%">%%e:oppsigelse%%
+  </div>
+  <div class="cx-felt"><label class="cx-ledetekst" for="a5">{{Hva forventer du i lønn?||What are your salary expectations?}}</label><input class="cx-t" id="a5" name="lonn" value="%%v:lonn%%"></div>
+  <div class="cx-felt">
+    <span class="cx-ledetekst" id="l-kilde">{{Hvor fikk du vite om stillingen?||Where did you learn about this vacancy?}}</span>
+    <div class="cx-velger" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-kilde v-kilde" data-navn="kilde"><span class="cx-verdi" id="v-kilde">{{Velg||Choose}}</span><span class="cx-pil" aria-hidden="true">▼</span></div>
+    <input type="hidden" name="kilde" value="%%v:kilde%%">
+  </div>
+  <div class="cx-felt%%ec:cv%%"><label class="cx-ledetekst" for="a6">CV *</label><input id="a6" type="file" name="cv">%%e:cv%%</div>
+  <div class="cx-felt%%ec:vilkar%%"><label><input type="checkbox" name="vilkar" value="1" %%ch:vilkar=1%%> {{Jeg bekrefter at jeg har lest hvordan personopplysningene mine brukes||I confirm that I have read how my personal data is used}} *</label>%%e:vilkar%%</div>
+  <div class="cx-felt"><label><input type="checkbox" name="jobbvarsel" value="1" %%ch:jobbvarsel=1%%> {{Opprett jobbvarsel for lignende stillinger||Create a job alert for similar vacancies}}</label></div>
+  <button class="cx-send" type="submit">{{Send||Send}}</button>
+</form>
+</div>
+<script>
+(function () {
+  var LISTS = %%lists%%, KEPT = %%kept%%, form = document.getElementById('cx'), open = null;
+
+  function hidden(name) { return form.querySelector('input[type=hidden][name="' + name + '"]'); }
+  function shut() { if (open) { open.pop.remove(); open.owner.setAttribute('aria-expanded', 'false'); open.owner.removeAttribute('aria-activedescendant'); open = null; } }
+  function show(owner, id, items, pick, chosen) {
+    shut();
+    var pop = document.createElement('div'), r = owner.getBoundingClientRect();
+    pop.className = 'cx-pop'; pop.id = id; pop.setAttribute('role', 'listbox');
+    pop.style.left = r.left + window.scrollX + 'px'; pop.style.top = r.bottom + window.scrollY + 3 + 'px'; pop.style.width = r.width + 'px';
+    items.forEach(function (it, i) {
+      var o = document.createElement('div');
+      o.className = 'cx-valg'; o.id = id + '-' + i; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', String(it.v === chosen)); o.textContent = it.t;
+      o.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      o.addEventListener('click', function () { pick(it); shut(); });
+      pop.appendChild(o);
+    });
+    if (!items.length) pop.innerHTML = '<div class="cx-tomt">{{Ingen treff||No matches}}</div>';
+    document.body.appendChild(pop);
+    owner.setAttribute('aria-expanded', 'true');
+    open = { pop: pop, owner: owner, at: -1 };
+  }
+  function move(step) {
+    if (!open) return;
+    var all = open.pop.querySelectorAll('.cx-valg'); if (!all.length) return;
+    open.at = (open.at + step + all.length) % all.length;
+    all.forEach(function (o, i) { o.classList.toggle('aktiv', i === open.at); });
+    all[open.at].scrollIntoView({ block: 'nearest' });
+    open.owner.setAttribute('aria-activedescendant', all[open.at].id);
+  }
+  function keys(e, opener) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!open) opener(); else move(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Enter') { if (open && open.at >= 0) { e.preventDefault(); open.pop.querySelectorAll('.cx-valg')[open.at].click(); } else if (e.target.tagName !== 'INPUT') { e.preventDefault(); opener(); } else e.preventDefault(); }
+    else if (e.key === ' ' && e.target.tagName !== 'INPUT') { e.preventDefault(); opener(); }
+    else if (e.key === 'Escape') shut();
+  }
+  document.addEventListener('mousedown', function (e) { if (open && !open.pop.contains(e.target) && !open.owner.contains(e.target)) shut(); });
+
+  document.querySelectorAll('.cx-velger').forEach(function (v) {
+    var name = v.dataset.navn, box = hidden(name), text = v.querySelector('.cx-verdi');
+    function set(it) { box.value = it.v; text.textContent = it.t; v.classList.remove('tom'); }
+    v.classList.add('tom');
+    LISTS[name].forEach(function (it) { if (it.v === box.value) set(it); });
+    function opener() { show(v, 'pop-' + name, LISTS[name], set, box.value); }
+    v.addEventListener('click', function () { if (open && open.owner === v) shut(); else opener(); });
+    v.addEventListener('keydown', function (e) { keys(e, opener); });
+  });
+
+  (function () {
+    var input = document.getElementById('land-sok'), box = hidden('land'), timer, shown = '';
+    if (KEPT.land_tekst) { input.value = shown = KEPT.land_tekst; }
+    function set(it) { box.value = it.v; input.value = shown = it.t; }
+    function look() {
+      fetch('/liste/land?sp={{nb||en}}&q=' + encodeURIComponent(input.value)).then(function (r) { return r.json(); }).then(function (items) {
+        if (document.activeElement === input) show(input, 'pop-land', items, set, box.value);
+      });
+    }
+    input.addEventListener('input', function () { box.value = ''; clearTimeout(timer); timer = setTimeout(look, 180); });
+    input.addEventListener('focus', function () { input.select(); });
+    input.addEventListener('keydown', function (e) { keys(e, look); });
+    input.addEventListener('blur', function () { setTimeout(function () { if (open && open.owner === input) shut(); if (!box.value) input.value = ''; else input.value = shown; }, 150); });
+  })();
+
+  (function () {
+    var wrap = document.getElementById('flere'), input = wrap.querySelector('input'), chosen = [];
+    function chip(it) {
+      if (chosen.indexOf(it.v) >= 0) return;
+      chosen.push(it.v);
+      var c = document.createElement('span'); c.className = 'cx-brikke'; c.textContent = it.t;
+      var h = document.createElement('input'); h.type = 'hidden'; h.name = 'sprak'; h.value = it.v; c.appendChild(h);
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '{{Fjern||Remove}} ' + it.t);
+      x.addEventListener('click', function () { chosen.splice(chosen.indexOf(it.v), 1); c.remove(); });
+      c.appendChild(x); wrap.insertBefore(c, input); input.value = '';
+    }
+    function opener() {
+      var t = input.value.toLowerCase();
+      show(input, 'pop-sprak', LISTS.sprak.filter(function (it) { return chosen.indexOf(it.v) < 0 && it.t.toLowerCase().indexOf(t) >= 0; }), chip);
+    }
+    LISTS.sprak.forEach(function (it) { if ((KEPT.sprak || []).indexOf(it.v) >= 0) chip(it); });
+    input.addEventListener('focus', opener); input.addEventListener('input', opener);
+    input.addEventListener('keydown', function (e) { keys(e, opener); });
+    input.addEventListener('blur', function () { setTimeout(function () { if (open && open.owner === input) shut(); input.value = ''; }, 150); });
+  })();
+})();
+</script>
+</body>
+</html>
