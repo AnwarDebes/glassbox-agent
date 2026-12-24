@@ -1,0 +1,39 @@
+// How is this site searched? Read from the page itself, without pressing anything.
+// await gbxSearchDoor() -> {how: 'action'|'opensearch'|'form'|'platform'|'', url: 'https://.../search?q=%s', all: [...]}   (%s = the words)
+//   action      schema.org SearchAction in the page's own JSON-LD or microdata (made for Google's site search box)
+//   opensearch  <link rel=search>, the description file is fetched (same site)
+//   form        a form sent by GET with one search field: its address and field name, hidden fields kept
+//   formhere    the same without an address of its own: often the page's script does the work, and the address does nothing (3 of 3 failed in the test)
+//   platform    the shop or wiki software is known by its marks, and has the same search address everywhere (trust it least)
+// gbxSearchWorked(words) -> true when the page that opened shows results for these words (else go to the search field of the site)
+globalThis.gbxSearchDoor = async (opts = {}) => {
+  const out = [], put = (how, url) => { try { const u = new URL(url.replace(/%s/g, 'GBXWORDS'), document.baseURI); if (/^https?:$/.test(u.protocol) && /GBXWORDS/.test(u.href)) out.push({how, url: u.href.replace(/GBXWORDS/g, '%s')}); } catch (e) {} };
+  const slot = t => String(t || '').replace(/&amp;/g, '&').replace(/%7B/gi, '{').replace(/%7D/gi, '}').replace(/%3F(?=\})/gi, '?');
+  const readAction = a => { if (!a || typeof a !== 'object') return; const type = [].concat(a['@type'] || []); if (!type.includes('SearchAction')) return;
+    const name = (() => { const q = a['query-input'] || a.query; const s = typeof q === 'string' ? q : q && (q.valueName || (q.name)); const m = /name\s*=\s*([\w-]+)/.exec(s || ''); return m ? m[1] : typeof q === 'object' && q ? q.valueName || '' : ''; })();
+    for (const t of [].concat(a.target || [])) { const u = slot(typeof t === 'string' ? t : t && (t.urlTemplate || t.url)); if (!u) continue; const v = name && u.includes('{' + name + '}') ? u.replace('{' + name + '}', '%s') : u.replace(/\{[^}?&]+\}/, '%s'); if (v.includes('%s')) put('action', v.replace(/\{[^}]*\}/g, '')); } };
+  const walk = (x, d = 0) => { if (!x || typeof x !== 'object' || d > 8) return; if (Array.isArray(x)) return x.forEach(y => walk(y, d + 1)); if (x.potentialAction) [].concat(x.potentialAction).forEach(readAction); readAction(x); for (const k in x) if (typeof x[k] === 'object') walk(x[k], d + 1); };
+  for (const s of document.querySelectorAll('script[type="application/ld+json"]')) { let t = s.textContent.trim().replace(/^<!--|-->$|^\/\/<!\[CDATA\[|\/\/\]\]>$/g, ''); try { walk(JSON.parse(t)); } catch (e) { try { walk(JSON.parse(t.replace(/[\u0000-\u001f]+/g, ' ').replace(/,\s*([}\]])/g, '$1'))); } catch (e2) {} } }
+  for (const m of document.querySelectorAll('[itemtype$="SearchAction"]')) { const t = m.querySelector('[itemprop=target]'); const u = t && (t.content || t.getAttribute('href') || t.textContent); if (u) put('action', slot(u).replace(/\{[^}?&]+\}/, '%s').replace(/\{[^}]*\}/g, '')); }
+  const link = document.querySelector('link[rel~=search][type*="opensearch" i]');
+  if (link && !opts.nofetch) { try { const r = await fetch(link.href, {signal: AbortSignal.timeout(4000)}); const x = new DOMParser().parseFromString(await r.text(), 'text/xml');
+    const u = [...x.getElementsByTagName('*')].filter(e => e.localName === 'Url' && /html/.test(e.getAttribute('type') || 'text/html') && !/suggest/.test(e.getAttribute('rel') || '')).find(e => /get/i.test(e.getAttribute('method') || 'get'));
+    if (u) { let t = slot(u.getAttribute('template')); const ps = [...u.children].filter(e => e.localName === 'Param').map(e => e.getAttribute('name') + '=' + e.getAttribute('value')); if (ps.length) t += (t.includes('?') ? '&' : '?') + ps.join('&'); put('opensearch', t.replace(/\{searchTerms\??\}/g, '%s').replace(/\{[^}]*\}/g, '')); } } catch (e) { out.failed = 'opensearch'; } }
+  const WORD = /search|query|keyword|(?:^|[^a-z])(?:q|s|k|w|kw|st|ss|wd|text|term|sok|find|sq|qs|nh|p)(?:$|[^a-z])|s\u00f8k|s\u00f6k|such|busc|recherch|cerca|ricerc|zoek|szuk|hled|hleda|keres|caut|\u043f\u043e\u0438\u0441\u043a|\u043f\u043e\u0448\u0443\u043a|\u03b1\u03bd\u03b1\u03b6|ara\b|\u691c\u7d22|\u641c|\uac80\uc0c9|\u0628\u062d\u062b|\u062c\u0633\u062a|cari|t\u00ecm|\u0916\u094b\u091c|haku|hae\b|otsi|paie|iesko|trazi|pretra/i;
+  const roots = [document]; for (let i = 0; i < roots.length && i < 400; i++) for (const e of roots[i].querySelectorAll('*')) if (e.shadowRoot) roots.push(e.shadowRoot);
+  for (const root of roots) for (const f of root.querySelectorAll('form')) { if ((f.getAttribute('method') || 'get').toLowerCase() !== 'get') continue;
+    const text = [...f.elements].filter(e => (e.tagName === 'INPUT' && /^(text|search|)$/.test(e.getAttribute('type') || '')) || e.tagName === 'TEXTAREA'); if (!text.length || text.length > 3) continue;
+    const mark = [f.id, f.className, f.getAttribute('role'), f.getAttribute('action'), f.getAttribute('aria-label')].join(' ');
+    const q = text.find(e => e.name && (e.type === 'search' || WORD.test([e.name, e.id, e.placeholder, e.getAttribute('aria-label'), e.title].join(' ')))) || (WORD.test(mark) && text.find(e => e.name)); if (!q) continue;
+    try { const u = new URL(f.getAttribute('action') || location.href, document.baseURI); u.hash = ''; if (!f.getAttribute('action')) u.search = ''; if (f.getAttribute('action')) u.search = '';
+      for (const e of f.elements) if (e.name && e !== q && e.type === 'hidden' && e.value && e.value.length < 40 && !/token|csrf|nonce|session/i.test(e.name)) u.searchParams.append(e.name, e.value);
+      put(f.getAttribute('action') ? 'form' : 'formhere', u.href + (u.search ? '&' : '?') + encodeURIComponent(q.name) + '=%s'); } catch (e) {} }
+  const h = document.documentElement.innerHTML.slice(0, 200000), gen = (document.querySelector('meta[name=generator]') || {}).content || '';
+  if (/cdn\.shopify\.com|Shopify\.theme/.test(h)) put('platform', '/search?q=%s'); else if (/woocommerce/i.test(h + gen)) put('platform', '/?s=%s&post_type=product'); else if (/^WordPress/i.test(gen) || document.querySelector('link[rel="https://api.w.org/"]')) put('platform', '/?s=%s');
+  else if (/MediaWiki/i.test(gen)) put('platform', (globalThis.mw && mw.config ? mw.config.get('wgScript') : '/index.php') + '?search=%s'); else if (/Discourse/i.test(gen)) put('platform', '/search?q=%s'); else if (/Drupal/i.test(gen)) put('platform', '/search/node?keys=%s'); else if (/Magento|Mage\.Cookies|mage\/cookies/i.test(h)) put('platform', '/catalogsearch/result/?q=%s'); else if (/PrestaShop/i.test(gen + h)) put('platform', '/search?controller=search&s=%s');
+  const rank = {action: 0, opensearch: 1, form: 2, platform: 3, formhere: 4}, here = location.hostname.replace(/^www\./, '').split('.').slice(-2).join('.');
+  const seen = new Set(), all = out.filter(x => !seen.has(x.url) && seen.add(x.url)).sort((a, b) => rank[a.how] - rank[b.how] || a.url.length - b.url.length), own = all.filter(x => new URL(x.url.replace(/%s/g, 'x')).hostname.endsWith(here)), best = own[0] || all[0];
+  return {how: best ? best.how : '', url: best ? best.url : '', all}; };
+globalThis.gbxSearchWorked = words => { const w = String(words).toLowerCase().trim(), low = s => String(s || '').toLowerCase(), text = low(document.body ? document.body.innerText : ''); if (text.length < 200) return false;
+  if ([...document.querySelectorAll('input,textarea')].some(i => low(i.value).trim() === w) || low([document.title, ...[...document.querySelectorAll('h1,h2')].slice(0, 12).map(x => x.innerText)].join(' ')).includes(w)) return true;
+  for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) if (/["\u201c\u201d\u00ab\u00bb\u201e'\u2018\u2019\u300c]\s*$/.test(text.slice(Math.max(0, i - 3), i)) && /^\s*["\u201c\u201d\u00ab\u00bb'\u2018\u2019\u300d]/.test(text.slice(i + w.length, i + w.length + 3))) return true; return false; };

@@ -35,9 +35,8 @@ const theirs = (f, v) => Array.isArray(v) ? v.map(x => theirs(f, x)) : f.their &
 // An account of one's own on a site: the login that is saved for it, or a new one with a password nobody has to think of.
 function accountFor(host, c, form) {
   const have = E.factFor('password', host), user = E.factFor(['username', 'email'], host), mail = c.p.basics.email || ''; if (have) return {password: have.value, username: user ? user.value : mail};
-  const most = Math.min(20, ...form.fields.filter(f => f.type === 'password' && f.max > 5).map(f => f.max)), n = Math.max(8, Math.min(16, most)), sets = ['abcdefghijkmnpqrstuvwxyz', 'ABCDEFGHJKLMNPQRSTUVWXYZ', '23456789', '!-_.#'], pick = s => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length];
-  const l = [...sets.map(pick), ...Array.from({length: n - 4}, () => pick(sets.join('')))]; for (let i = l.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [l[i], l[j]] = [l[j], l[i]]; }
-  return {password: l.join(''), username: mail || (c.p.basics.full_name || 'user').toLowerCase().replace(/[^a-z0-9]+/g, '.') + pick(sets[2]) + pick(sets[2]), fresh: true};
+  const asks = form.fields.filter(f => f.type === 'password'), pick = s => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length], sets = [, , '23456789'], limits_ = asks.map(f => f.max).filter(n => n > 5);
+  return {password: gbxPassword({host, max: Math.min(20, ...limits_), min: Math.max(0, ...asks.map(f => f.min || 0)), rules: (asks.find(f => f.rules) || {}).rules || ''}), username: mail || (c.p.basics.full_name || 'user').toLowerCase().replace(/[^a-z0-9]+/g, '.') + pick(sets[2]) + pick(sets[2]), fresh: true};
 }
 const fitsAccept = (accept, f) => { const l = String(accept || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean), ext = '.' + f.name.split('.').pop().toLowerCase(); return !l.length || l.some(x => x === ext || x === f.type || x === '*/*' || (x.endsWith('/*') && f.type.startsWith(x.slice(0, -1)))); };
 // The papers of one application are made once and kept with it: what the person looked at is what is sent.
@@ -91,7 +90,7 @@ async function lookForm(t, a, c, mem) {
   const rs = (await inject({target: {tabId: t.tabId, allFrames: true}, func: () => typeof gbxForm === 'function' ? {form: gbxForm(), way: gbxWayToApply(), lang: document.documentElement.lang || ''} : null}, 15000).catch(() => [])).filter(r => r.result && r.result.form && r.result.form.ok).map(r => ({...r.result, frameId: r.frameId}));
   const obs = await callPage(t, {type: 'observe'}, {}).catch(() => []), top = obs.find(r => r.frameId === 0) || {};
   for (const r of rs) { r.langs = langsOf({lang: r.lang, names: [...r.form.buttons.map(b => b.text), ...r.form.fields.map(f => f.label)].filter(x => x && x.length < 40).slice(0, 90)}); r.form = inEnglish(r.form, r.langs);
-    r.keys = r.form.fields.map((f, i) => gbxFieldKey(f, r.form.fields, i).key); r.rate = r.keys.filter(k => !IDLE.has(k)).length + (r.keys.some(k => PAPERS.has(k)) ? 10 : 0) + (r.frameId === 0 ? 0.5 : 0) + (r.form.dialog ? 3 : 0) + (r.form.done ? 6 : 0); }
+    r.keys = gbxFieldKeys(r.form.fields).map(k => k.key); r.rate = r.keys.filter(k => !IDLE.has(k)).length + (r.keys.some(k => PAPERS.has(k)) ? 10 : 0) + (r.frameId === 0 ? 0.5 : 0) + (r.form.dialog ? 3 : 0) + (r.form.done ? 6 : 0); }
   const main = rs.sort((x, y) => y.rate - x.rate)[0]; if (!main) return {see: {loading: true}, url: tab.url}; const {form, keys, langs} = main, wayR = job && [main, ...rs].find(r => r.way), way = wayR ? {...wayR.way, frameId: wayR.frameId} : null, b = gbxApplyButtons(form);
   // the fields for a card often stand in frames of their own, one for each
   for (const r of rs) if (r !== main) r.form.fields.forEach((f, i) => { if (r.keys[i] === 'card' && !form.fields.some(y => y.at === f.key && y.frame === r.frameId)) { form.fields.push({...f, at: f.key, key: f.key + '@' + r.frameId, frame: r.frameId, need: true}); keys.push('card'); } });

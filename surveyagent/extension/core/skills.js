@@ -120,14 +120,11 @@
       return {ok: true, entry: entry(s.act, 'player', document.title)};
     },
     cookies(s, o) {
-      const yes = /^(?:accept|allow|agree|i agree|i accept|yes|ok|got it|godta|aksepter|tillat|jeg godtar|jeg samtykker|enig|samtykk)/i;
-      const no = /^(?:reject|decline|refuse|deny|only necessary|necessary|essential|continue without|no,? thanks|avvis|avsl\u00e5|kun n\u00f8dvendige|bare n\u00f8dvendige|nei|fortsett uten)/i;
-      const box = [...document.querySelectorAll('[role=dialog],dialog,[id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i],[id*=gdpr i],[id*=cmp i],[class*=cmp i]')].filter(shown);
-      if (/^consent\./.test(location.hostname) || (window !== top && /cookie|informasjonskaps|consent/i.test(document.body.innerText))) box.push(document.body);
-      for (const b of box) { const list = buttons(b).filter(x => (s.yes ? yes : no).test(name(x))), x = list.find(y => /\b(?:all|alle)\b/i.test(name(y))) || list[0] || (s.yes ? null  // no one-press "reject": go into the choices, then save them
-            : buttons(b).find(y => /avvis|reject|decline|customi[sz]e|tilpass|manage|innstillinger|options|valg/i.test(name(y)) && name(y).length < 40) || buttons(b).find(y => /^(?:save|lagre|confirm|bekreft)/i.test(name(y))));
-        if (x) return press(x, entry('click', 'button', name(x)), o); }
-      return {ok: false, retry: true, why: 'There is no cookie question on this page'};
+      const c = gbxCookieBox(); if (!c) return {ok: false, retry: true, why: 'There is no cookie question on this page'};
+      // no one-press "reject": go into the choices, take out the ticks that are set, and save them
+      const b = s.yes ? c.accept || c.save : c.reject || (s.k ? c.save || c.settings : c.settings || c.save); if (!b) return {ok: false, why: c.pay ? 'Here a refusal costs money (\u201c' + c.pay.text + '\u201d)' : 'The cookie question has no such button'};
+      if (!s.yes && b === c.save && !o.dry) for (const x of c.el.querySelectorAll('input[type=checkbox]:checked:not(:disabled),[role=switch][aria-checked=true]:not([aria-disabled=true]),[role=checkbox][aria-checked=true]:not([aria-disabled=true])')) x.click();
+      return press(b.el, entry('click', 'button', b.text), o);
     },
     closepopup(s, o) {
       const box = [...document.querySelectorAll('dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true],[class*=modal i],[class*=popup i],[class*=overlay i],[id*=popup i]')].filter(shown);

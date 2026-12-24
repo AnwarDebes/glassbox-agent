@@ -69,12 +69,11 @@
     addEventListener('mousedown', e => { if (__gbxLand && __gbxLand.t === t && e.isTrusted && e.composedPath().includes(t)) __gbxLand.hit = true; }, {capture: true, once: true}); };
   globalThis.gbxLanded = () => { const l = globalThis.__gbxLand; globalThis.__gbxLand = null; if (!l || l.hit || !l.t.isConnected) return true; l.t.click(); return false; };
   // Is a cookie question lying over this control? The person decides that before the agent goes on.
-  const COOKIE = /cookie|informasjonskaps|consent|samtykke|personvern/i;
   globalThis.gbxWall = t => { if (gbxSpot(t)) return ''; const r = t.getBoundingClientRect(); if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) return '';
     let e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     if (!e || t.contains(e)) return '';
-    const boxes = [...document.querySelectorAll('[role=dialog],dialog,[aria-modal=true],iframe,[id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i]')].filter(b => { const q = b.getBoundingClientRect(); return q.width > 200 && q.height > 60 && getComputedStyle(b).visibility !== 'hidden' && q.bottom > 0 && q.top < innerHeight; });
-    return boxes.some(b => !b.contains(t) && COOKIE.test(b.tagName === 'IFRAME' ? b.src + ' ' + b.title + ' ' + b.id : (b.innerText || '').slice(0, 1500))) ? 'cookies' : ''; };
+    if (e.tagName === 'IFRAME' && /cookie|consent|gdpr|cmp|privacy|trustarc|sourcepoint/i.test(e.src + ' ' + e.title + ' ' + e.id)) return 'cookies';
+    const c = gbxCookieBox(); return c && !c.el.contains(t) ? 'cookies' : ''; };
   // Before real typing: the field has the cursor and what it holds is selected, so typing replaces it.
   globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; const el = r.el;
     if (document.activeElement !== el) el.focus({preventScroll: true});
@@ -105,8 +104,9 @@
     if (step.type === 'waitfor') return {ok: has(step.phrase), why: 'The page does not say \u201c' + step.phrase + '\u201d yet', retry: true, entry: {what: 'saw', kind: 'text', label: step.phrase}};
     if (step.type === 'press') {
       const el = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body, k = step.key;
-      if (!o.dry) {
-        if (k === 'Enter') enter(el);
+      if (!o.dry) { const parts = k.split(/\+(?=.)/), last = parts.pop();
+        if (parts.length) { const m = {ctrlKey: parts.includes('Control'), altKey: parts.includes('Alt'), metaKey: parts.includes('Meta'), shiftKey: parts.includes('Shift')}; for (const type of ['keydown', 'keyup']) el.dispatchEvent(new KeyboardEvent(type, {key: last, code: /^[a-z]$/i.test(last) ? 'Key' + last.toUpperCase() : last, bubbles: true, composed: true, cancelable: true, ...m})); if ((m.ctrlKey || m.metaKey) && /^a$/i.test(last)) { if (el.select) el.select(); else document.execCommand('selectAll'); } }
+        else if (k === 'Enter') enter(el);
         else { const go = key(el, k, 'keydown'); key(el, k, 'keyup');
           if (go) { const s = scrollable();
             if (k === 'PageDown' || k === ' ') s.scrollBy(0, innerHeight * 0.85); else if (k === 'PageUp') s.scrollBy(0, -innerHeight * 0.85);

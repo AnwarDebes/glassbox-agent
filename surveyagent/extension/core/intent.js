@@ -12,7 +12,8 @@
   const POLITE = /^(?:please|kindly|now|then|and|also|next|first|finally|after that|afterwards|can you|could you|would you|will you|i want you to|i need you to|i would like you to|i'd like you to|you should|vennligst|deretter|s\u00e5)[,\s]+/i;
   const VERBS = 'play|watch|pause|resume|like|subscribe|skip|accept|reject|show|buy|translate|summarize|spill|finn|vis|click|press|tap|hit|push|type|write|enter|input|paste|put|set|change|select|choose|pick|check|tick|uncheck|untick|enable|disable|open|go|navigate|visit|scroll|wait|pause|submit|send|close|switch|search|google|read|extract|copy|get|grab|hover|fill|complete|log|sign|reload|refresh|find|locate|highlight|take|capture|bookmark|zoom|clear|empty|remember|forget|stop|answer|download|mute|unmute|pin|unpin|duplicate|list|klikk|trykk|skriv|velg|\u00e5pne|g\u00e5|s\u00f8k|lukk|bytt|vent|les|logg|apply(?= (?:to|for|on|there|here|now))|(?:make|create|lag|lage|opprett)(?= (?:a|an|my|the|me|en|et|min|meg)\\b)|fyll(?= ut)|remind(?= me)|minn(?= meg)|tell(?= me (?:when|if|as))|si(?= fra)';
 
-  // ---- sentences
+  // ---- sentences; a full stop after "Dr", "No", "St", one letter or the day in "5. Mai" ends none
+  const SHORT = /(?<![\p{L}\p{N}])(?:dr|mr|mrs|ms|prof|st|ave|blvd|rd|mt|ft|no|nos|nr|vs|etc|approx|ca|inc|ltd|co|corp|jr|sr|e\.g|i\.e|a\.m|p\.m|fig|vol|dept|est|min|max|bl\.a|f\.eks|z\.b|str|tel|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|okt|nov|dec|dez|des|\p{Lu}|\d{1,2}(?=$))$/iu;
   globalThis.gbxSplit = text => {
     const parts = [];
     for (const line of String(text || '').split(/\r?\n/)) {
@@ -20,8 +21,9 @@
       const push = () => { const s = cur.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/, '').trim(); if (/[\p{L}\p{N}]/u.test(s)) parts.push(s); cur = ''; };
       for (let i = 0; i < line.length; i++) { const ch = line[i], rest = line.slice(i);
         if (ch === '"') quote = !quote; else if (ch === '\u201c') quote = true; else if (ch === '\u201d') quote = false;
+        else if (ch === "'" && quote !== true && /(?:^|[\s(,:])$/.test(line.slice(0, i)) && /^'[^\s'][^']*(?:'(?=\p{L})[^']*)*'(?![\p{L}\p{N}])/u.test(rest)) quote = "'"; else if (ch === "'" && quote === "'" && !/^'\p{L}/u.test(rest)) quote = false;
         if (!quote) {
-          if (ch === ';' || ((ch === '.' || ch === '!') && /\s/.test(line[i + 1] || ' '))) { push(); continue; }
+          if (ch === ';' || ((ch === '.' || ch === '!') && /\s/.test(line[i + 1] || ' ') && !(ch === '.' && SHORT.test(cur) && /^\.\s+\S/.test(rest)))) { push(); continue; }
           let m = /^,?\s+(?:and\s+)?(?:then|after that|afterwards|deretter|s\u00e5)[,\s]+/i.exec(rest) ||
                   new RegExp('^,?\\s+(?:and|og)\\s+(?=(?:then\\s+)?(?:' + VERBS + ')(?=\\s|$))', 'i').exec(rest) ||
                   (/^(?:if|when|whenever|for|on|in|at|into|hvis|n\u00e5r|i)\b/i.test(cur.trim()) ? null : new RegExp('^,\\s+(?=(?:' + VERBS + ')(?=\\s|$))', 'i').exec(rest));  // "For gender, choose X" is one rule
@@ -169,7 +171,9 @@
         if (r) return {a: 'select', value: txt(r[2]), target: tgt(r[1])};
         r = /^(?:select|choose|pick|velg)\s+(?:the option\s+|option\s+)?(.+)$/i.exec(m.s);
         return r ? {a: 'select', value: txt(r[1]), target: null} : null;
-      case 'press': { const l = m.s.toLowerCase().replace(/\b(?:the|key|button)\b/g, ' ').replace(/\s+/g, ' ');
+      case 'press': { const ch = /(?<![\p{L}\d])((?:(?:ctrl|control|strg|cmd|command|meta|win|alt|option|shift)\s*[+ -]\s*)+)(f\d{1,2}|[a-z0-9]|enter|return|tab|escape|esc|delete|backspace|space|home|end|page ?up|page ?down|(?:arrow )?(?:up|down|left|right))(?![\p{L}\d])/iu.exec(m.s);
+        if (ch) return {key: [...new Set(ch[1].toLowerCase().split(/[\s+-]+/).filter(Boolean).map(x => /^(?:ctrl|control|strg)$/.test(x) ? 'Control' : /^(?:alt|option)$/.test(x) ? 'Alt' : x === 'shift' ? 'Shift' : 'Meta'))].concat(KEYS[ch[2].toLowerCase()] || (ch[2].length > 1 ? ch[2].toUpperCase() : ch[2].toLowerCase())).join('+')};
+        const l = m.s.toLowerCase().replace(/\b(?:the|key|button)\b/g, ' ').replace(/\s+/g, ' ');
         const k = Object.keys(KEYS).sort((a, b) => b.length - a.length).find(k => wordIn(l, k)); if (!k) return null;
         // "press Delete" is a key, "click Delete post" is a button
         const left = l.replace(k, ' ').replace(/\b(?:please|now|then|press|hit|push|tap|strike|use|trykk|p\u00e5|on|once|twice|again|times?|\d+|tast(?:en)?|keyboard|arrow|down|up|my|and|og|to|submit|send|search|confirm|in|it|that|field|box)\b/g, ' ').trim();
@@ -276,9 +280,11 @@
   })[s.type]();
   const STANDING = ['stopif', 'never', 'skip', 'answer', 'prefer'];
 
+  // A reading stands only when the sentence says nothing that this kind of step has no place for (core/refuse.js).
+  const may = (L, src) => L && L.length && (!globalThis.gbxRefuse || L.every(x => !gbxRefuse(x, src))) ? L : null;
   // One sentence → one step. The model's best supported class whose details can be read wins.
   globalThis.gbxParseStep = src => {
-    const g = globalThis.gbxGoal && gbxGoal(src);
+    const g = globalThis.gbxGoal && may(gbxGoal(src), src);
     if (g) return g[0];
     const m = mask(src), feats = gbxIntentFeatures(src), model = GBX_AGENT.intent, sc = gbxBrain('intent', feats);
     const order = sc.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]).slice(0, 6);
@@ -288,7 +294,7 @@
       if (type === 'unknown') continue;
       const d = details(type, m);
       if (!d) continue;
-      const step = {type, ...d, src};
+      const step = {type, ...d, src}; if (!may([step], src)) break;
       if (step.a === 'scrollto') step.type = 'scroll';
       step.standing = STANDING.includes(step.type);
       step.rule = gbxBrainName() === 'tm' ? gbxExplain(model, feats, k) : '';
@@ -310,7 +316,7 @@
     return out.map((s, i) => ({...s, id: 's' + (i + 1)})); };
   const parse = text => {
     let host = '';  // the site this task has gone to: "search for" then means that site's own search
-    return gbxSplit(text).flatMap(src => (globalThis.gbxTalk && gbxTalk(src)) || (globalThis.gbxGoal && gbxGoal(src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [gbxGuessGoal(src) || x] : [x])(gbxParseStep(src))).map((s, i) => {
+    return gbxSplit(text).flatMap(src => (globalThis.gbxTalk && may(gbxTalk(src), src)) || (globalThis.gbxGoal && may(gbxGoal(src), src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [(may([gbxGuessGoal(src)].filter(Boolean), src) || [])[0] || x] : [x])(gbxParseStep(src))).map((s, i) => {
       if (s.type === 'search' && host && !s.web && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) { s.here = host; s.text = 'Search for ' + q(s.q) + ' on ' + host; }
       if (s.type === 'open' && s.url) { try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) {} } else if (s.type === 'sitesearch' || (s.type === 'goal' && s.host)) host = (s.site || s.host).replace(/^www\./, '');
       else if (['search', 'switchtab', 'newtab', 'back'].includes(s.type) && !s.here) host = '';

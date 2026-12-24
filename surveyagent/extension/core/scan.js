@@ -69,7 +69,7 @@ globalThis.gbxScan = opts => {
   const regionOf = el => el.closest(DLG) || banner(el) ? 'dialog' : el.closest('nav,[role=navigation]') ? 'nav' : el.closest('header,[role=banner]') ? 'header'
     : el.closest('footer,[role=contentinfo]') ? 'footer' : el.closest('aside') ? 'aside' : el.closest('form') ? 'form' : 'main';
 
-  const found = [], seen = new Set();
+  const found = [], seen = new Set(), rows = new Set(), tip = e => e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-tooltip') || '';
   let budget = 12000;
   const walk = root => {
     for (const el of root.querySelectorAll('*')) {
@@ -79,8 +79,11 @@ globalThis.gbxScan = opts => {
       // something that only looks clickable: a pointer cursor on an element that is not inside a real control
       if (/^(DIV|SPAN|LI|IMG|svg|TD|P|I|LABEL)$/.test(el.tagName) && found.length < 1500 && el.childElementCount <= 4) {
         const cs = getComputedStyle(el);
-        if (cs.cursor === 'pointer' && !el.closest(SEL) && !(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer') &&
-            !(el.tagName === 'LABEL' && (el.control || el.querySelector('input,select,textarea')))) found.push(el);
+        if (cs.cursor === 'pointer' && !el.closest(SEL) && !(el.tagName === 'LABEL' && (el.control || el.querySelector('input,select,textarea')))) {
+          // several icons side by side, each with a name of its own, are several controls and not one
+          if (!(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer')) { if (!tip(el) && [...el.children].filter(k => tip(k) && !k.matches(SEL)).length > 1) rows.add(el); else found.push(el); }
+          else if (rows.has(el.parentElement) && (tip(el) || txt(el, 60))) found.push(el);
+        }
       }
     }
   };
@@ -97,7 +100,7 @@ globalThis.gbxScan = opts => {
       target = el.labels && [...el.labels].find(shown);
       if (!target) continue;
     }
-    if (kind === 'other') { const up = el.parentElement && el.parentElement.closest('a[href],button,[role=button],[role=link]'); if (up) continue; }
+    if (kind === 'other') { const up = el.parentElement && el.parentElement.closest('a[href],button,[role=button],[role=link]'); if (up) continue; if (!tip(el) && el.childElementCount && !txt(el, 60)) { const k = [...el.querySelectorAll('[aria-label],[title]')].filter(shown); if (k.length === 1) target = k[0]; } }
     if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT' && el.tagName !== 'TEXTAREA' && ['checkbox', 'radio', 'switch', 'combo'].includes(kind) && el.querySelector('input,select')) continue;
     const r = target.getBoundingClientRect(), box = wantCtx || kind === 'radio' || kind === 'option' ? el.closest(BOX) : null, label = nameOf(el, kind);
     const boxText = box ? txt(box, 400) : '';

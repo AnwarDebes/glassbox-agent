@@ -5,7 +5,7 @@
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
 const CORE = ['core/model.js', 'core/page.js', 'core/features.js', 'core/tm.js', 'core/step.js', 'core/overlay.js',
-              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/eyes.js', 'core/act.js', 'core/skills.js'];
+              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/eyes.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const readable = u => /^(https?|file):/.test(u || '');
@@ -271,13 +271,14 @@ async function cookieWall(t) {
     else if (/myself/.test(said)) return true; else how = t.cookies = said.toLowerCase(); }
   const gone = async () => { for (const until = Date.now() + 4000; Date.now() < until;) { await sleep(250); const tab = await settle(t.tabId); if (/^consent\./.test(hostOf(tab.url))) continue;
     const rs = await callPage(t, {type: 'observe'}, {}).catch(() => []); if (rs.length && !rs.some(x => x.cookie_wall)) return true; } return false; };
-  for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
+  for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', k, text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
   if (how !== 'pass' && await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue', async () => !(await callPage(t, {type: 'observe'}, {})).some(x => x.cookie_wall))) return true;
   E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); t.wallsDone = true;
   return true;
 }
 // After an action: wait for a new page, or for a page that rebuilds itself in place, before looking again.
 async function calm(t, was) {
+  if (gbxWatched(t.tabId)) { let r = await gbxRest(t.tabId, {cap: 800, since: t.pressAt || 0}); if (!r.changed && r.mine) r = await gbxRest(t.tabId, {cap: 2000, since: t.pressAt}); t.rest = r; if (r.why !== 'closed') return settle(t.tabId); }
   if (was !== undefined) for (let i = 0; i < 10; i++) { const tab = await chrome.tabs.get(t.tabId); if (tab.url !== was || tab.status === 'loading') break; await sleep(25); }
   const tab = await settle(t.tabId);
   if (!readable(tab.url)) return tab;
@@ -345,29 +346,33 @@ async function moved(tabId, before) {
 }
 // ---------------------------------------------------------------- real mouse and keyboard
 // Clicks and keys go through chrome.debugger, so the page gets the same input as from a person's own mouse and
-// keyboard. Chrome shows a bar while it is on; its Cancel button stops the tasks. It needs a tab that is in front:
-// in a background tab, or where Chrome refuses, the control is used by script as before and the log says so once.
+// keyboard. Chrome shows a bar while it is on; its Cancel button stops the tasks. A tab that is not in front, or in a
+// minimised window, is told that it is looked at (focus emulation and a tiny picture stream), so the input arrives there too.
+// Where Chrome refuses, the control is used by script and the log says so once.
 const wired = new Map();  // tab id -> the promise of being connected
-const cdp = (tabId, method, args = {}) => Promise.race([chrome.debugger.sendCommand({tabId}, method, args),
-  sleep(3000).then(() => { throw new Error('the browser did not take the input in time'); })]);
+const unseen = new Set();  // tabs that nobody looks at
+const cdp = (tabId, method, args = {}) => late(chrome.debugger.sendCommand({tabId}, method, args), unseen.has(tabId) ? 10000 : 3000, 'the browser did not take the input in time');
 async function realOn(t) {
   if (!E.set.real || !chrome.debugger) return false;
   const say = why => { if (!t.saidScript && !t.auto) { t.saidScript = true; E.log(t, {t: 'note', text: 'Working by script, without the real mouse: ' + why}); } return false; };
   const tab = await chrome.tabs.get(t.tabId), win = await chrome.windows.get(tab.windowId);
-  if (!tab.active || win.state === 'minimized') return say('the tab is in the background.');
+  const away = !tab.active || win.state === 'minimized';
   if (!wired.has(tab.id)) wired.set(tab.id, (async () => { await chrome.debugger.attach({tabId: tab.id}, '1.3');
     await cdp(tab.id, 'Page.enable').catch(() => {}); await cdp(tab.id, 'Page.setInterceptFileChooserDialog', {enabled: true}).catch(() => {});
-    await cdp(tab.id, 'Emulation.setFocusEmulationEnabled', {enabled: true}); await sleep(350); })());  // the bar moves the page down
-  try { await wired.get(tab.id); (t.wires = t.wires || new Set()).add(tab.id); return true; }
+    await cdp(tab.id, 'Emulation.setFocusEmulationEnabled', {enabled: true}); await gbxWatch(tab.id).catch(() => {}); if (!away) await sleep(350); })());  // the bar moves the page down
+  try { await wired.get(tab.id); (t.wires = t.wires || new Set()).add(tab.id);
+    if (away !== unseen.has(tab.id)) { if (away) { unseen.add(tab.id); await cdp(tab.id, 'Page.startScreencast', {format: 'jpeg', quality: 1, maxWidth: 16, maxHeight: 16, everyNthFrame: 1000}).catch(() => {}); } else { unseen.delete(tab.id); cdp(tab.id, 'Page.stopScreencast').catch(() => {}); } }
+    return true; }
   catch (e) { wired.delete(tab.id); return say(String(e.message || e)); }
 }
 function unwire(t) { for (const id of t.wires || []) { if (E.tasks.some(x => x !== t && !x.ended && x.wires && x.wires.has(id))) continue;
-  wired.delete(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
-if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { wired.delete(src.tabId);
+  wired.delete(id); unseen.delete(id); gbxUnwatch(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
+if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { wired.delete(src.tabId); unseen.delete(src.tabId); gbxUnwatch(src.tabId);
   if (reason === 'canceled_by_user') E.tasks.filter(t => !t.ended && t.wires && t.wires.has(src.tabId)).forEach(t => { t.why = 'Stopped by you from the browser\u2019s bar'; E.stop(t); }); });
 // A message box of the page stops the page and everything that waits for it. While the agent holds the tab it answers the box itself: a
 // message is taken note of, "Are you sure?" and "Leave this page?" get a yes when nobody is waited for, a question for text gets what stood there.
 if (chrome.debugger) chrome.debugger.onEvent.addListener((src, what, p) => {
+  if (what === 'Page.screencastFrame') return void chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.screencastFrameAck', {sessionId: p.sessionId}).catch(() => {});
   if (what !== 'Page.javascriptDialogOpening') return; const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (!t) return;
   const yes = p.type === 'alert' || p.type === 'beforeunload' || !mayAsk(t);
   chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: p.defaultPrompt || ''} : {})}).catch(() => {});
@@ -379,9 +384,10 @@ async function realMouse(tabId, x, y, press = true) {
   await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button: 'left', clickCount: 1}).catch(() => {});  // the click may already have closed the page
 }
 const VK = {Enter: 13, Escape: 27, Tab: 9, ' ': 32, Backspace: 8, Delete: 46, PageDown: 34, PageUp: 33, Home: 36, End: 35, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39};
-async function realKey(tabId, key) {
-  const text = key === 'Enter' ? '\r' : key.length === 1 ? key : '', up = key.toUpperCase();
-  const k = {key, windowsVirtualKeyCode: VK[key] || (/^[A-Z0-9]$/.test(up) ? up.charCodeAt(0) : 0), code: key === ' ' ? 'Space' : /^[a-z]$/i.test(key) ? 'Key' + up : /^\d$/.test(key) ? 'Digit' + key : key.length > 1 ? key : ''};
+async function realKey(tabId, keys) {  // 'Enter', 'a', 'Control+a', 'Control+Shift+k'
+  const parts = keys.split(/\+(?=.)/), key = parts.pop(), modifiers = parts.reduce((a, p) => a | ({Alt: 1, Control: 2, Meta: 4, Shift: 8}[p] || 0), 0);
+  const text = modifiers & 7 ? '' : key === 'Enter' ? '\r' : key.length === 1 ? key : '', up = key.toUpperCase(), does = modifiers & 6 ? {a: 'selectAll', c: 'copy', x: 'cut', v: 'paste', z: 'undo', y: 'redo'}[key.toLowerCase()] : '';
+  const k = {key, windowsVirtualKeyCode: VK[key] || (/^[A-Z0-9]$/.test(up) ? up.charCodeAt(0) : 0), code: key === ' ' ? 'Space' : /^[a-z]$/i.test(key) ? 'Key' + up : /^\d$/.test(key) ? 'Digit' + key : key.length > 1 ? key : '', ...(modifiers ? {modifiers} : {}), ...(does ? {commands: [does]} : {})};
   await cdp(tabId, 'Input.dispatchKeyEvent', {type: text ? 'keyDown' : 'rawKeyDown', ...k, ...(text ? {text} : {})});
   await cdp(tabId, 'Input.dispatchKeyEvent', {type: 'keyUp', ...k}).catch(() => {});
 }
@@ -422,9 +428,11 @@ async function realDo(t, step, r) {
   await realKey(id, 'Backspace');
   if (d.do === 'clear') return;
   const v = String(step.value == null ? '' : step.value);
+  const keys = async () => { for (const ch of v) { if (t.stopAsked) throw STOP; await realKey(id, ch); if (t.mode === 'human') await sleep(35); } }, holds = () => inPage((i, x) => gbxHolds(i, x), [d.id, v]).catch(() => true);
   if (v.length > 200 || /[\n\r]/.test(v)) await cdp(id, 'Input.insertText', {text: v});
-  else for (const ch of v) { if (t.stopAsked) throw STOP; await realKey(id, ch); if (t.mode === 'human') await sleep(35); }
-  if (!await inPage((i, x) => gbxHolds(i, x), [d.id, v]).catch(() => true)) r.entry.note = 'The field changed what was typed.';
+  else if (t.mode !== 'fast' || v.length < 4) await keys();
+  else { await cdp(id, 'Input.insertText', {text: v.slice(0, -1)}); await realKey(id, v.slice(-1)); if (!await holds() && await inPage(i => gbxSelectIn(i), [d.id])) { await realKey(id, 'Backspace'); await keys(); } }
+  if (!await holds()) r.entry.note = 'The field changed what was typed.';
   if (step.enter) await realKey(id, 'Enter');
 }
 async function overlay(t, state, text) {
@@ -521,7 +529,7 @@ async function pageStep(t, step, o = {}) {
     if (real && step.type === 'press') { await realKey(t.tabId, step.key); act(t, {...good.entry, by: 'mouse'}); await settle(t.tabId, pace.after); return good; }
     if (o.mustGo) await inject({target: {tabId: t.tabId}, func: () => { window.__gbxHere = 1; }}).catch(() => {});
     if (risk) { t.sending = {what: describe(e), url: tab.url, at: Date.now()}; await E.saveRun(t, true); }
-    const wasTab = t.tabId, wasUrl = (await chrome.tabs.get(t.tabId)).url;
+    const wasTab = t.tabId, wasUrl = (await chrome.tabs.get(t.tabId)).url; if (real) await gbxWatch(wasTab).catch(() => {}); t.pressAt = performance.now(); t.rest = null;
     const mayOpen = !real && presses;
     const [r] = await callPage(t, step, {...opts, real}, [good.frameId]).catch(err => [{ok: false, why: String(err.message || err)}]);
     if (!r || !r.ok) { if (r && r.retry && Date.now() < deadline) { await sleep(200); continue; } return {ok: false, why: (r && r.why) || 'The page changed before the action could be done'}; }
