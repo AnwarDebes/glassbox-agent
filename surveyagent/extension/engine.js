@@ -156,14 +156,18 @@ const E = globalThis.E = {
     else { if (p === 'bypass' && s.perm !== 'bypass') s.before = now(); const l = gbxPreset(p); if (p !== 'bypass') { const was = s.perm === 'bypass' && s.before ? s.before.guard : s.guard; l.guard.away = [...was.away]; l.guard.cur = was.cur; s.before = null; } Object.assign(s, l); }
     E.relimit(); return E.save();
   },
-  // The limits hold for work that is going on as well: a question that need not be asked any more is answered by them.
-  relimit() { for (const t of E.tasks) if (!t.ended && t.ask) { const go = gbxMay(lim(t), t.ask.cat, t.ask.o).go; if (go === 'allow') t.ask.done('once'); else if (go === 'deny') t.ask.done('no'); } E.changed(); },
+  // The limits hold for work that is going on as well: a question that need not be asked any more is answered by them, or withdrawn.
+  relimit() { for (const t of E.tasks) { if (t.ended) continue; if (t.ask) { const go = gbxMay(lim(t), t.ask.cat, t.ask.o).go; if (go === 'allow') t.ask.done('once'); else if (go === 'deny') t.ask.done('no'); }
+    if (t.choice && !mayAsk(t)) t.choice.done(undefined); if (t.need && !mayWait(t) && t.resume) t.resume(); } E.changed(); },
   remove(t) { if (t.resumable) E.clearRun(t); E.tasks = E.tasks.filter(x => x !== t); E.saveTasks(); E.changed(); },
   task(id) { return E.tasks.find(t => t.id === id) || null; },
 };
 
-// A task keeps to the limits in Settings as they are now, unless it was given its own.
-const lim = t => t.limits || E.set;
+// A task keeps to the limits in Settings as they are now, unless it was given its own. No limits is for everything: also for work that
+// was planned or begun before it was switched on.
+const lim = t => E.set.perm === 'bypass' ? E.set : t.limits || E.set;
+// Does this task ask about what nobody has told it? Does it wait for what only a person can do?
+const mayAsk = t => lim(t).guard.unknown === 'ask', mayWait = t => lim(t).guard.wall === 'ask';
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 E.sentToday = () => E.tally.day === today() ? E.tally.n : 0;
 const sentOne = () => { E.tally = {day: today(), n: E.sentToday() + 1}; return E.write({tally: E.tally}); };
@@ -172,7 +176,8 @@ const keepOut = (t, url) => { const x = barred(t, url); if (x) throw new Error('
 // The most actions a task may take, when the person has set such a limit: then it waits, and may go on for as many again.
 async function within(t) {
   const most = lim(t).guard.actions; if (!most || t.count < most * (t.more || 1)) return;
-  await needYou(t, 'it has done ' + t.count + ' actions, the most you allow in one task. Press Continue to let it go on'); t.more = Math.floor(t.count / most) + 1;
+  if (await needYou(t, 'it has done ' + t.count + ' actions, the most you allow in one task. Press Continue to let it go on')) { t.more = Math.floor(t.count / most) + 1; return; }
+  if (lim(t).guard.actions) throw new Error('It has done ' + t.count + ' actions, the most you allow in one task');
 }
 
 // The tab the person is looking at. The agent's own page (the panel as a full tab) is never meant: then it is the page used before it.
@@ -211,12 +216,27 @@ async function gate(t) {
   if (t.paused) { t.status = 'paused'; E.changed(); await new Promise(res => { t.resume = res; }); t.resume = null; t.status = 'running'; E.changed(); }
   if (t.stopAsked) throw STOP;
 }
-async function needYou(t, why) {
+// Something only a person can do: true when it is done. When the limits say that nobody is waited for it gives false at once, and the
+// task goes on without it. done() is looked at every other second: what was done on the page needs no Continue.
+async function needYou(t, why, done) {
+  if (!mayWait(t)) return false;
   t.need = why; t.status = 'needs-you'; E.log(t, {t: 'note', text: 'Waiting for you: ' + why});
-  overlay(t, 'waiting', 'Tsetlin agent needs you: ' + why);
-  await new Promise(res => { t.resume = res; }); t.resume = null; t.need = ''; t.status = 'running'; E.changed();
+  overlay(t, 'waiting', 'Tsetlin agent needs you: ' + why); let ok = false;
+  const look = done ? setInterval(async () => { if (t.resume && !ok && await done().catch(() => false)) { ok = true; if (t.resume) t.resume(); } }, 2000) : 0;
+  await new Promise(res => { t.resume = res; }); clearInterval(look); t.resume = null; t.need = ''; t.status = 'running'; E.changed();
   if (t.stopAsked) throw STOP;
+  return ok || mayWait(t);
 }
+// A page that wants to see a human. The agent never answers such a check. Many of them open by themselves in a few seconds, so it looks a
+// few times first; then the person is asked, or the task goes on without this page (false).
+async function humanWall(t) {
+  const sorry = u => /google\.[a-z.]+\/sorry\//.test(u), shut = async () => { const tab = await chrome.tabs.get(t.tabId); if (sorry(tab.url) || tab.status !== 'complete') return true; const l = await callPage(t, {type: 'walls'}, {}).catch(() => []); return !l.length || l.some(r => r.human || r.verify); };
+  const host = hostOf((await chrome.tabs.get(t.tabId)).url).replace(/^www\./, '');
+  if (!sorry((await chrome.tabs.get(t.tabId)).url)) for (let i = 0; i < 6; i++) { if (t.stopAsked) throw STOP; t.beat = Date.now(); await sleep(600); if (!await shut()) return true; }
+  if (await needYou(t, 'this page wants to know that you are human. Do it on the page, then press Continue', async () => !await shut())) return true;
+  E.log(t, {t: 'note', text: host + ' wants to see a human, so I go on without it.'}); t.shut = [...new Set([...(t.shut || []), host])]; return false;
+}
+const shutOut = async t => ({ok: false, human: true, why: hostOf((await chrome.tabs.get(t.tabId)).url).replace(/^www\./, '') + ' wants to see a human first'});
 // Nothing on the page is called quite that: the closest names are offered instead of guessing. Returns a name, or null.
 async function whichOne(t, title, options) {
   t.status = 'needs-you'; overlay(t, 'waiting', 'Tsetlin agent has a question');
@@ -229,14 +249,13 @@ async function whichOne(t, title, options) {
 async function cookieWall(t) {
   const set = lim(t).guard.cookies; let how = t.cookies || (set !== 'ask' ? set : '');
   if (!how && t.interactive) { const said = await whichOne(t, 'This site asks about cookies. What should I answer?', ['Reject', 'Accept', 'I answered it myself']);
-    if (!said) return false;
-    if (/myself/.test(said)) return true;
-    how = t.cookies = said.toLowerCase(); }
+    if (!said) { how = lim(t).guard.cookies; if (how === 'ask') return false; }
+    else if (/myself/.test(said)) return true; else how = t.cookies = said.toLowerCase(); }
   const gone = async () => { for (const until = Date.now() + 4000; Date.now() < until;) { await sleep(250); const tab = await settle(t.tabId); if (/^consent\./.test(hostOf(tab.url))) continue;
     const rs = await callPage(t, {type: 'observe'}, {}).catch(() => []); if (rs.length && !rs.some(x => x.cookie_wall)) return true; } return false; };
   for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
-  if (how === 'pass') { E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); t.wallsDone = true; return true; }
-  await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue');
+  if (how !== 'pass' && await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue', async () => !(await callPage(t, {type: 'observe'}, {})).some(x => x.cookie_wall))) return true;
+  E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); t.wallsDone = true;
   return true;
 }
 // After an action: wait for a new page, or for a page that rebuilds itself in place, before looking again.
@@ -399,7 +418,7 @@ async function callPage(t, step, o, frameIds) {
 }
 const avoidOf = t => standing(t).filter(r => r.type === 'avoid').flatMap(r => r.q);
 function standing(t) {  // the rules that hold for the whole task: its own, then the person's standing rules
-  const own = t.steps.filter(s => s.standing), all = E.rules ? gbxParseTask(E.rules).filter(s => s.standing) : [];
+  const own = t.steps.filter(s => s.standing), all = E.rules ? gbxParseTask(E.rules).filter(s => s.standing && (lim(t).guard.rules || !['never', 'stopif'].includes(s.type))) : [];
   return own.concat(all.map(s => ({...s, id: 'g' + s.id}))).map(s => ({id: s.id, type: s.type === 'never' ? 'avoid' : s.type === 'stopif' ? 'stop' : s.type, q: s.q, v: s.v, say: s.say, src: s.src, text: s.text, on: true}));
 }
 async function stopRules(t) {
@@ -430,17 +449,17 @@ async function pageStep(t, step, o = {}) {
   for (;;) {
     if (t.stopAsked) throw STOP;
     const tab = await settle(t.tabId);
-    if (/^consent\./.test(hostOf(tab.url)) && step.type !== 'cookies') { if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
+    if (/^consent\./.test(hostOf(tab.url)) && step.type !== 'cookies') { if ((t.consents = (t.consents || 0) + 1) > 6) return {ok: false, why: hostOf(tab.url) + ' does not let me past its cookie question'}; if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
     if (!readable(tab.url)) return {ok: false, why: 'The agent cannot read this kind of page (' + (tab.url || 'empty tab').slice(0, 40) + '). Open a web page first'};
     { const x = barred(t, tab.url); if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
     const opts = {avoid: avoidOf(t), secret: !!o.secret, human: t.mode === 'human'};
     const rs = await callPage(t, step, {...opts, dry: !passive}).catch(e => [{ok: false, why: String(e.message || e)}]);
-    if (rs.some(r => r.verify) || /google\.[a-z.]+\/sorry\//.test(tab.url)) { await needYou(t, 'the page asks for human verification. Do it yourself, then press Continue'); deadline = Date.now() + t.timeout * 1000; continue; }
+    if (rs.some(r => r.verify) || /google\.[a-z.]+\/sorry\//.test(tab.url)) { if (!await humanWall(t)) return shutOut(t); deadline = Date.now() + t.timeout * 1000; continue; }
     const good = rs.filter(r => r.ok).sort((a, b) => ((b.entry || {}).score || 0) - ((a.entry || {}).score || 0))[0];
     if (!good) {
       if (Date.now() < deadline && !rs.some(r => r.retry === undefined && r.why)) { await sleep(200); continue; }
       const bad = rs.find(r => r.why) || {}, seen = [...new Set(rs.flatMap(r => r.seen || []))].slice(0, 5);
-      if (t.interactive && seen.length && step.target && step.target.text && !o.noAsk && lim(t).guard.unknown === 'ask') { const name = await whichOne(t, 'I can\u2019t find \u201c' + step.target.text + '\u201d. Did you mean one of these?', seen);
+      if (t.interactive && seen.length && step.target && step.target.text && !o.noAsk && mayAsk(t)) { const name = await whichOne(t, 'I can\u2019t find \u201c' + step.target.text + '\u201d. Did you mean one of these?', seen); if (!name && !mayAsk(t)) continue;  // switched off while the question stood
         if (name) { E.log(t, {t: 'note', text: 'You chose \u201c' + name + '\u201d.'}); step = {...step, target: {text: name, role: '', ord: 0, near: ''}}; deadline = Date.now() + t.timeout * 1000; continue; }
         return {ok: false, stop: true}; }
       return {ok: false, why: bad.why || 'The page did not answer', seen, missing: !!(step.target && step.target.text && bad.retry)};
@@ -454,7 +473,9 @@ async function pageStep(t, step, o = {}) {
     if (good.wall === 'cookies' && (t.walls || 0) < 4) { t.walls = (t.walls || 0) + 1; if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
     const e = good.entry, risk = e.submit = riskOf(step, good), cat = risk || (o.numbers ? 'numbers' : o.secret || (e.secretField && step.a === 'type') ? 'credentials' : CAT_OF[step.type] || 'interact');
     { const x = e.href && ['click', 'pick'].includes(step.type) ? barred(t, e.href) : ''; if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
-    if (risk && risk !== 'remove' && good.box) { await needYou(t, 'the page wants to know that you are human before this can be sent. Tick its box, then press Continue'); deadline = Date.now() + t.timeout * 1000; continue; }
+    if (risk && risk !== 'remove' && good.box && t.boxAt !== tab.url) {  // a box to tick for humans: the person's to tick. Nobody there: it is pressed as it is, and the site decides
+      if (await needYou(t, 'the page wants to know that you are human before this can be sent. Tick its box, then press Continue')) { deadline = Date.now() + t.timeout * 1000; continue; }
+      t.boxAt = tab.url; E.log(t, {t: 'note', text: hostOf(tab.url) + ' has a box that only a human may tick. I leave it as it is and go on.'}); }
     const may = async (cat, text) => { if (pace.glide && gbxMay(lim(t), cat).go !== 'allow') await cursor(t, good, 220);
       return permit(t, cat, text, async () => { const tb = await chrome.tabs.get(t.tabId); return readable(tb.url) ? '' : 'gone'; }, cat === 'buy' ? {amount: await costOf(t, e.label)} : {}); };
     const ok = await may(cat, describe(e));
@@ -600,7 +621,7 @@ async function pursue(t, s, g) {
     else if (a === 'other_source') { await elsewhere(t, g); r = {ok: true}; }
     else if (a === 'read_out') r = await pageStep(t, {type: 'results', about: g.goal === 'answer' ? g.q : '', text});
     else if (a === 'cookies') { const ok = await cookieWall(t); r = {ok, stop: !ok}; if (ok) t.wallsDone = true; }
-    else if (a === 'ask_person') { await needYou(t, 'this page wants to know that you are human, or needs an answer only you can give. Do it on the page, then press Continue'); r = {ok: true}; }
+    else if (a === 'ask_person') { if (await humanWall(t)) r = {ok: true}; else if (!g.only && !mem.did.other_source) { await elsewhere(t, g); mem.did.other_source = 1; r = {ok: true}; } else return shutOut(t); }
     else r = {ok: false, why: 'The planner chose \u201c' + a + '\u201d, which does not fit here'};
     if (r.stop) return r;
     const tally = r.ok ? mem.did : mem.fail; tally[a] = (tally[a] || 0) + 1;
@@ -632,7 +653,7 @@ async function reach(t, step, o = {}) {
     else if (a === 'scroll_on') { k = await pageStep(t, {type: 'scroll', dir: 'down', times: 1, text}, {timeout: 1}); await sleep(350); }
     else if (a === 'reload') { if (dry.some(x => x.typed)) k = {ok: false, why: 'Loading the page again would lose what was typed'}; else { await chrome.tabs.reload(t.tabId); await sleep(150); await settle(t.tabId); await calm(t); k = {ok: true}; } }
     else if (a === 'cookies') { const ok = await cookieWall(t); k = {ok, stop: !ok}; if (ok) t.wallsDone = true; }
-    else if (a === 'ask_person') { await needYou(t, 'the page asks for human verification. Do it yourself, then press Continue'); k = {ok: true}; }
+    else if (a === 'ask_person') { if (!await humanWall(t)) return shutOut(t); k = {ok: true}; }
     else k = {ok: false, why: 'does not fit here'};
     if (k.stop) return k;
     const tally = k.ok ? mem.did : mem.fail; tally[a] = (tally[a] || 0) + 1;
@@ -833,7 +854,7 @@ async function fill(t) {
     lastUrl = tab.url;
     const peek = await one(true);
     if (peek.done) {
-      if (peek.reason === 'verification') { await needYou(t, 'the page asks for human verification. Do it yourself, then press Continue'); continue; }
+      if (peek.reason === 'verification') { if (!await humanWall(t)) return shutOut(t); continue; }
       if ((peek.reason === 'unconfirmed' || peek.unread || tab.status !== 'complete') && waits < 8 && peek.reason !== 'rule') { waits++; await sleep(600); continue; }
       if (peek.reason === 'completed' || (n > 0 && peek.reason === 'unconfirmed')) { E.log(t, {t: 'note', text: peek.why + '. ' + n + (n === 1 ? ' action' : ' actions') + ' on the form.'}); return {ok: true}; }
       if (peek.reason === 'rule') { t.why = peek.why; return {ok: false, stop: true}; }

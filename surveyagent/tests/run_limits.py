@@ -231,14 +231,14 @@ async def main():
 
         @test("numbers")
         async def _():
-            await begin("bypass", ME + CARD, None, {"numbers": "never"})
+            await begin("bypass", ME + CARD, None, {"numbers": "never", "unknown": "ask", "wall": "ask"})
             r = await run("checkout.html", FILL)
             q = (r["asked"] or [{}])[0]
             ok("card numbers on never: they are left to the person", "card" in json.dumps(q) and not await got("checkout"), r["asked"])
             on = await r["page"].evaluate("document.querySelector('[name=number]').value + document.querySelector('[name=name]').value")
             ok("and the rest is filled in", on == "Aiko Tanaka", on)
             await stop(r)
-            await begin("bypass", ME)
+            await begin("bypass", ME, None, {"unknown": "ask", "wall": "ask"})
             r = await run("checkout.html", FILL)
             q = (r["asked"] or [{}])[0]
             ok("a card that is not in Memory is asked for, as a secret", len(q.get("fields", [])) >= 3, r["asked"])
@@ -269,10 +269,13 @@ async def main():
 
         @test("actions")
         async def _():
-            await begin("bypass", ME, None, {"actions": 2})
+            await begin("bypass", ME, None, {"actions": 2, "wall": "ask"})
             r = await run("contact.html", 'Fill in the contact form with the message "Hi" and send it')
             ok("the most actions in a task: it stops there and asks", "most you allow" in json.dumps(r["asked"]) and not await got("contact"), [r["asked"], await got()])
             await stop(r)
+            await begin("bypass", ME, None, {"actions": 2})
+            r = await run("contact.html", 'Fill in the contact form with the message "Hi" and send it')
+            ok("and when it may not wait for me, it ends there and says so", not r["asked"] and r["status"] == "failed" and "most you allow" in r["why"] and not await got("contact"), [r["asked"], r["status"], r["why"], await got()])
 
         @test("away")
         async def _():

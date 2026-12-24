@@ -2,7 +2,8 @@
 //   acts     what it may do: 'allow', 'ask' (it waits for a yes) or 'deny'
 //   guards   how far it may go
 // A preset sets them all. 'bypass' is "No limits": no questions, no caps, no pauses, nothing held back.
-// It is about this agent only. A lock on somebody else's door stays theirs: a website that wants to see a human gets a human.
+// It is about this agent only. A lock on somebody else's door stays theirs: a website's own check for humans is never answered by the
+// agent. With No limits it does not wait for the person either: it goes on another way, and says so at the end.
 // The same file is used by the engine (which keeps to it) and by the panel (which shows it).
 //   gbxMay(limits, act, o)   {go: 'allow' | 'ask' | 'deny', why}   the one place where it is decided
 //   gbxPreset(name)          the settings of a preset               gbxPresetOf(grid, guard)   which preset these are, or 'custom'
@@ -24,21 +25,24 @@ const GBX_GUARDS = {
   unknown: {name: 'A question I have no answer for', pick: {ask: 'Ask me', skip: 'Leave it open and go on', decide: 'Choose an answer itself, and tell me which'}},
   numbers: {name: 'Card, bank and ID numbers saved in Memory', pick: {never: 'Never type them', ask: 'Ask me each time', use: 'Use them'}},
   passwords: {name: 'A saved password', pick: {own: 'Only on the site it belongs to', any: 'On any site I say'}},
+  wall: {name: 'What only a person can do, such as a website\u2019s human check', pick: {ask: 'Wait for me', go: 'Go on without me, and tell me afterwards'}},
+  codes: {name: 'A code sent by e-mail', pick: {ask: 'Ask me for it', mail: 'Look for it in my open mailbox'}},
   cookies: {name: 'Cookie questions', pick: {ask: 'Ask me', pass: 'Reject, or accept when that is the only way on', reject: 'Always reject', accept: 'Always accept'}},
   spend: {name: 'Ask me before it pays more than', number: true, none: 'any amount', cur: true},
   sends: {name: 'Most things it may send or buy in one day', number: true, none: 'no limit'},
   actions: {name: 'Most actions in one task', number: true, none: 'no limit'},
   gentle: {name: 'Go easy on websites', check: 'Pause between pages, and leave a site alone for a while when it refuses'},
+  rules: {name: 'My standing rules', check: 'Keep to what I wrote under Rules with \u201cnever\u201d and \u201cstop when\u201d'},
   away: {name: 'Sites to stay away from', list: true},
 };
 const every = v => Object.fromEntries(Object.keys(GBX_ACTS).map(a => [a, v]));
 const GBX_PRESETS = {
   ask: {name: 'Ask me first', text: 'It asks before everything it does.',
-    grid: every('ask'), guard: {unknown: 'ask', numbers: 'ask', passwords: 'own', cookies: 'ask', spend: 0, sends: 0, actions: 0, gentle: true}},
+    grid: every('ask'), guard: {unknown: 'ask', numbers: 'ask', passwords: 'own', wall: 'ask', codes: 'ask', cookies: 'ask', spend: 0, sends: 0, actions: 0, gentle: true, rules: true}},
   careful: {name: 'Careful', text: 'It works alone, and asks before it sends, buys, deletes or makes an account.',
-    grid: {...every('allow'), submit: 'ask', buy: 'ask', remove: 'ask', account: 'ask'}, guard: {unknown: 'ask', numbers: 'ask', passwords: 'own', cookies: 'pass', spend: 0, sends: 0, actions: 0, gentle: true}},
-  bypass: {name: 'No limits', text: 'It never asks and never holds back. Every limit is off.',
-    grid: every('allow'), guard: {unknown: 'decide', numbers: 'use', passwords: 'any', cookies: 'pass', spend: 0, sends: 0, actions: 0, gentle: false}},
+    grid: {...every('allow'), submit: 'ask', buy: 'ask', remove: 'ask', account: 'ask'}, guard: {unknown: 'ask', numbers: 'ask', passwords: 'own', wall: 'ask', codes: 'ask', cookies: 'pass', spend: 0, sends: 0, actions: 0, gentle: true, rules: true}},
+  bypass: {name: 'No limits', text: 'Every limit is off. It never asks, never waits for you and never holds back.',
+    grid: every('allow'), guard: {unknown: 'decide', numbers: 'use', passwords: 'any', wall: 'go', codes: 'mail', cookies: 'pass', spend: 0, sends: 0, actions: 0, gentle: false, rules: false}},
 };
 const gbxPreset = p => ({perm: p, grid: {...GBX_PRESETS[p].grid}, guard: {...GBX_PRESETS[p].guard, cur: '', away: []}});
 // Sites to stay away from are the person's own list and belong to no preset, but No limits means that there is none.

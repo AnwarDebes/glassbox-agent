@@ -56,7 +56,7 @@ async function pursueLong(t, s) {
     if (a === 'give_up') return {ok: false, why: st.why ? 'Nothing could be noted: ' + st.why : 'There was nothing to note'};
     if (a === 'wait') { st.waits++; await sleep(Math.min(2500, 250 * st.waits)); continue; }
     if (a === 'cookies') { const ok = await cookieWall(t); if (!ok) return {ok: false, stop: true}; st.cookies = true; good(); continue; }
-    if (a === 'ask_person') { await needYou(t, 'this page wants to know that you are human. Do it on the page, then press Continue'); good(); continue; }
+    if (a === 'ask_person') { if (await humanWall(t)) { good(); continue; } if (st.on && (st.pile.length || st.notes.length)) { st.skipped.push({href: st.on.href || st.on.url || st.on.host || '', why: 'it wants to see a human'}); st.on = null; st.noted = false; good(); continue; } return shutOut(t); }
     if (a === 'gather') {
       r = s.goal === 'research' ? await findSources(t, s) : await again(5, async () => { const x = await probe(t, {type: 'gather', what: s.what}); if (!x.ok && st.page > 1) await goTo(t, st.list); return x; });  // an empty list page is loaded again
       if (r.ok) { const fresh = r.links.filter(l => !seenSet.has(l.href)); fresh.forEach(l => { seenSet.add(l.href); st.seen.push(l.href); });

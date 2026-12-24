@@ -141,7 +141,8 @@ function revive(t) {
 // After a crash or a restart: everything that was running runs again. What keeps breaking at one place is left for the person.
 function comeBack(t) {
   t.backs = (t.backs || []).filter(x => Date.now() - x.at < 2 * HOUR);
-  if (t.backs.filter(x => x.count === t.count).length >= 4) { E.tell({key: 'task:' + t.id, kind: 'trouble', title: 'Put down: ' + t.name, text: 'It was cut off four times at the same place, so it waits for you to continue it.', taskId: t.id}); return; }
+  if (t.backs.filter(x => x.count === t.count).length >= 4 && !mayWait(t) && t.i < t.steps.length - 1) { const s = t.steps[t.i]; s.state = 'failed'; t.i++; t.backs = []; E.log(t, {t: 'note', text: 'It was cut off four times at \u201c' + s.text + '\u201d, so I go on with the next step.'}); }
+  else if (t.backs.filter(x => x.count === t.count).length >= 4) { E.tell({key: 'task:' + t.id, kind: 'trouble', title: 'Put down: ' + t.name, text: 'It was cut off four times at the same place, so it waits for you to continue it.', taskId: t.id}); return; }
   t.backs.push({at: Date.now(), count: t.count});
   E.takeUp(t).catch(e => E.trouble('coming back', e));
 }
