@@ -291,7 +291,7 @@
     for (const [v, k] of order) {
       const type = model.classes[k];
       if (v <= 0) break;
-      if (type === 'unknown') continue;
+      if (type === 'unknown') { const nx = order[order.findIndex(o => o[1] === k) + 1]; if (!nx || v - Math.max(0, nx[0]) > 200) break; continue; }  // "none of these" was learned like every other answer, and is obeyed when it is clear
       const d = details(type, m);
       if (!d) continue;
       const step = {type, ...d, src}; if (!may([step], src)) break;

@@ -5,9 +5,9 @@
 globalThis.gbxScan = opts => {
   const wantCtx = !opts || opts.ctx !== false;  // the text around each control is slow to read on a long page; only some steps need it
   const SEL = 'a[href],button,input,textarea,select,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[role=radio],' +
-    '[role=switch],[role=option],[role=combobox],[role=textbox],[role=searchbox],[contenteditable=""],[contenteditable=true],[onclick],[tabindex]';
+    '[role=switch],[role=option],[role=combobox],[role=textbox],[role=searchbox],[contenteditable=""],[contenteditable=true],[role=menuitemcheckbox],[role=menuitemradio],[role=treeitem],[role=slider],[role=spinbutton],[role=gridcell][tabindex],[draggable=true]:not(a):not(img),[onclick],[tabindex]:not([tabindex="-1"])';
   const ROLEKIND = {button: 'button', link: 'link', tab: 'tab', menuitem: 'menuitem', checkbox: 'checkbox', radio: 'radio', switch: 'switch',
-    option: 'option', combobox: 'combo', textbox: 'text', searchbox: 'text'};
+    option: 'option', combobox: 'combo', textbox: 'text', searchbox: 'text', menuitemcheckbox: 'menuitem', menuitemradio: 'menuitem', treeitem: 'menuitem'};
   const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) : s; };
   const txt = (el, n = 120) => el ? clip(el.innerText || el.textContent, n) : '';
   const shown = el => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
@@ -17,7 +17,8 @@ globalThis.gbxScan = opts => {
   const kindOf = el => {
     const tag = el.tagName, type = (el.getAttribute('type') || '').toLowerCase(), role = (el.getAttribute('role') || '').toLowerCase();
     if (tag === 'INPUT') {
-      if (type === 'hidden' || type === 'file') return null;
+      if (type === 'hidden') return null;
+      if (type === 'file') return 'file';
       if (type === 'checkbox' || type === 'radio') return role === 'switch' ? 'switch' : type;
       if (['submit', 'button', 'reset', 'image'].includes(type)) return 'button';
       if (type === 'password') return 'password';
@@ -31,6 +32,40 @@ globalThis.gbxScan = opts => {
     if (el.isContentEditable) return 'textarea';
     return 'other';
   };
+  // the words that say what a drawn control is for: the first line beside it in its row, or right above it
+  const lead = (el, both) => { const r = el.getBoundingClientRect();
+    for (let a = el, k = 0; a && a !== document.body && k < 5; a = a.parentElement, k++) for (const s of both ? [a.previousElementSibling, a.nextElementSibling] : [a.previousElementSibling]) {
+      if (!s || !shown(s) || s.matches(SEL) || s.querySelector('input,select,textarea,button')) continue;
+      const q = s.getBoundingClientRect(); if (!(q.top < r.bottom + 4 && q.bottom > r.top - 4) && !(q.bottom <= r.top + 6 && r.top - q.bottom < 46)) continue;
+      const t = String(s.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (t && t.length < 120) return clip(t, 120); }
+    return ''; };
+  // A list that is only drawn: it shows the value of now beside an arrow, and words in front of it say what it is.
+  const ARROW = /\s*[\u25BE\u25BC\u2304\u02C5\u23F7\uFE40\u{1F53D}\u{1F783}\u2193\u25BF]\s*$/u;
+  const drop = el => {
+    if (/^(INPUT|SELECT|TEXTAREA|A|LI|TR|TD|TH)$/.test(el.tagName) || /^(tab|option|menuitem|link|switch|checkbox|radio)$/.test(el.getAttribute('role') || '') || el.getAttribute('aria-haspopup') === 'menu') return null;
+    const own = clip(el.innerText, 90), r = el.getBoundingClientRect(); if (own.length > 80 || r.height > 70 || r.width < 40 || el.closest('nav,[role=navigation]')) return null;
+    const cls = (el.getAttribute('class') || '') + ' ' + (el.parentElement && el.parentElement.children.length < 4 ? el.parentElement.getAttribute('class') || '' : ''), arrow = ARROW.test(own) || !!el.querySelector('[class*=chevron i],[class*=caret i],[class*=arrow i],[class*=angle i],[data-icon*=chevron i],[data-lucide*=chevron i]');
+    if (!arrow && !/drop-?down|select(?!ed|able|ion)|combo-?box|picker/i.test(cls) && el.getAttribute('aria-haspopup') !== 'listbox') return null;
+    if (el.querySelector('input:not([type=hidden]),select')) return null;
+    const value = own.replace(ARROW, '').trim(), empty = /^(?:select|choose|pick|velg|w\u00e4hlen|bitte|choisir|elegir|seleccion\w*|selezion\w*|none|--?|\u2014|\u2013)(?![\p{L}\p{N}]).{0,40}$/iu.test(value) && !/^none$/i.test(value) || !value, name = lead(el) || (empty ? value : '');
+    return name && low(name) !== low(value) || (empty && value) ? {name: name || value, value: empty ? '' : value, place: empty ? value : ''} : null; };
+  const low = s => String(s).toLowerCase();
+  // A switch that is only drawn: a small pill with a round knob in it. On when the page says so, when the knob lies to the right, or when the pill has a colour.
+  const pill = el => {
+    if (!/^(DIV|SPAN|BUTTON|LABEL|I)$/.test(el.tagName) || /^(checkbox|radio|tab|option|menuitem|link)$/.test(el.getAttribute('role') || '')) return null;
+    const r = el.getBoundingClientRect(); if (r.width < 22 || r.width > 80 || r.height < 11 || r.height > 42 || r.width < r.height * 1.3 || r.width > r.height * 3.2) return null;
+    if ((el.textContent || '').trim().length > 3) return null;
+    const cls = el.getAttribute('class') || '', named = /toggle|switch/i.test(cls + ' ' + (el.id || '')), kids = [...el.querySelectorAll('*')], half = r.height * 0.4, css = getComputedStyle(el), round = (s, size) => /%/.test(s) ? parseFloat(s) >= 40 : parseFloat(s) >= size;
+    if (kids.length > 6) return null;
+    const knob = kids.find(k => { const q = k.getBoundingClientRect(); return q.width > 5 && q.width < r.width * 0.75 && Math.abs(q.width - q.height) < 4 && round(getComputedStyle(k).borderRadius, q.width * 0.4); });
+    if (!(round(css.borderRadius, half) && (knob || named)) && !(named && knob)) return null;
+    const said = el.getAttribute('aria-checked') || el.getAttribute('aria-pressed') || el.getAttribute('data-state') || el.getAttribute('data-checked');
+    if (said) return {on: /^(true|on|checked|1)$/i.test(said)};
+    const word = new RegExp('(?:^|[\\s_-])(active|on|checked|enabled|selected|toggled)(?=$|[\\s_-])', 'i');
+    if (word.test(cls.replace(/toggle|switch/gi, ' '))) return {on: true};
+    if (knob) { const q = knob.getBoundingClientRect(), mid = q.left + q.width / 2 - r.left - r.width / 2; if (Math.abs(mid) > 2) return {on: getComputedStyle(el).direction === 'rtl' ? mid < 0 : mid > 0}; }
+    const m = (css.backgroundColor.match(/[\d.]+/g) || []).map(Number); return {on: m.length > 2 && Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) > 50};
+  };
   const before = el => {  // the words that stand in front of a field that has no label of its own
     for (let a = el, hops = 0; a && a !== document.body && hops < 3; a = a.parentElement, hops++) {
       const p = a.previousElementSibling;
@@ -42,10 +77,12 @@ globalThis.gbxScan = opts => {
     const lby = el.getAttribute('aria-labelledby'), al = el.getAttribute('aria-label');
     if (lby && byId(lby)) return byId(lby);
     if (al) return clip(al, 120);
+    if (kind === 'switch' && el.tagName !== 'INPUT') {  // the first line of what stands beside it
+      return lead(el, true) || el.title || ''; }
     const tag = el.tagName, field = ['text', 'password', 'textarea', 'select', 'combo', 'checkbox', 'radio', 'switch'].includes(kind) && tag !== 'BUTTON';
     if (field && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) {
-      const lb = el.labels && [...el.labels].map(l => { const c = l.cloneNode(true); c.querySelectorAll('select,textarea,input,button').forEach(x => x.remove()); return txt(c); }).find(Boolean);
-      if (lb) return lb;
+      const lb = el.labels && [...new Set([...el.labels].map(l => { const c = l.cloneNode(true); c.querySelectorAll('select,textarea,input,button').forEach(x => x.remove()); return txt(c); }).filter(Boolean))].join(' ');
+      if (lb) return clip(lb, 120);
       if (kind === 'checkbox' || kind === 'radio' || kind === 'switch') {  // loose text right after the box
         let s = el.nextSibling, acc = '';
         while (s && !(s.nodeType === 1 && /^(INPUT|BR|SELECT|TEXTAREA|BUTTON|DIV|P|LI|TR)$/.test(s.tagName))) { acc += s.textContent; s = s.nextSibling; }
@@ -55,10 +92,13 @@ globalThis.gbxScan = opts => {
     }
     if (tag === 'INPUT') return el.value || (el.type === 'submit' ? 'Submit' : el.type === 'reset' ? 'Reset' : '') || el.alt || el.title || '';
     const own = txt(el);
-    if (own) return own;
+    if (/\p{L}/u.test(own)) return own;
     const pic = el.querySelector('img[alt],[aria-label],[title]'), svgT = el.querySelector('svg title');
-    return clip((pic && (pic.getAttribute('alt') || pic.getAttribute('aria-label') || pic.getAttribute('title'))) || (svgT && txt(svgT)) || el.title || el.getAttribute('alt') || '', 120);
+    const said = (pic && (pic.getAttribute('alt') || pic.getAttribute('aria-label') || pic.getAttribute('title'))) || (svgT && txt(svgT)) || el.title || el.getAttribute('alt') || drawn(el);
+    return clip(own && said && !said.includes(own) ? said + ' ' + own : own || said || '', 120);
   };
+  // words that only the style sheet writes, before or after an element; the letters of icon fonts are none
+  const drawn = el => { for (const p of ['::before', '::after']) { const m = /^"(.*)"$/.exec(getComputedStyle(el, p).content || ''); if (m && /\p{L}{2}/u.test(m[1]) && !/[\uE000-\uF8FF]/.test(m[1])) return m[1]; } return ''; };
   const hint = el => clip([el.id, el.getAttribute('name'), el.getAttribute('data-testid'), el.getAttribute('data-action'),
     (el.getAttribute('class') || '').split(/\s+/).filter(c => /search|menu|close|next|prev|back|cart|login|user|account|settings|submit|send|play|share|like|edit|delete|add|remove/i.test(c)).join(' ')]
     .filter(Boolean).join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' '), 80);
@@ -69,19 +109,23 @@ globalThis.gbxScan = opts => {
   const regionOf = el => el.closest(DLG) || banner(el) ? 'dialog' : el.closest('nav,[role=navigation]') ? 'nav' : el.closest('header,[role=banner]') ? 'header'
     : el.closest('footer,[role=contentinfo]') ? 'footer' : el.closest('aside') ? 'aside' : el.closest('form') ? 'form' : 'main';
 
-  const found = [], seen = new Set(), rows = new Set(), tip = e => e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-tooltip') || '';
+  const found = [], seen = new Set(), rows = new Set(), lists = new Set(), LOOKS = /^(?:DIV|SPAN|LI|IMG|svg|TD|TH|TR|P|I|B|EM|STRONG|SMALL|LABEL|A|H[1-6]|ARTICLE|SECTION|DD|DT|FIGURE|VIDEO|CANVAS|UL|OL|NAV|MENU|TABLE|TBODY|DL|HEADER|SUP|MARK|TIME|CODE)$/, tip = e => e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-tooltip') || '';
   let budget = 12000;
   const walk = root => {
     for (const el of root.querySelectorAll('*')) {
       if (budget-- < 0) return;
-      if (el.shadowRoot) walk(el.shadowRoot);
-      if (el.matches(SEL)) { if (el.tagName !== 'INPUT' || el.type !== 'hidden') found.push(el); continue; }
+      const inner = el.shadowRoot || (el.tagName.includes('-') && globalThis.chrome && chrome.dom && chrome.dom.openOrClosedShadowRoot ? chrome.dom.openOrClosedShadowRoot(el) : null);
+      if (inner) walk(inner);
+      if (el.matches(SEL) || (globalThis.gbxHears && gbxHears.has(el) && !el.closest(SEL))) { if (el.tagName !== 'INPUT' || el.type !== 'hidden') found.push(el); continue; }
       // something that only looks clickable: a pointer cursor on an element that is not inside a real control
-      if (/^(DIV|SPAN|LI|IMG|svg|TD|P|I|LABEL)$/.test(el.tagName) && found.length < 1500 && el.childElementCount <= 4) {
+      if ((LOOKS.test(el.tagName) || el.tagName.includes('-')) && found.length < 1500 && el.childElementCount <= 30) {
         const cs = getComputedStyle(el);
+        // a list with a hand over all of it: its entries are the controls
+        if (/^(UL|OL|NAV|MENU|TABLE|TBODY|DL)$/.test(el.tagName)) { if (cs.cursor === 'pointer') lists.add(el); continue; }
         if (cs.cursor === 'pointer' && !el.closest(SEL) && !(el.tagName === 'LABEL' && (el.control || el.querySelector('input,select,textarea')))) {
           // several icons side by side, each with a name of its own, are several controls and not one
-          if (!(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer')) { if (!tip(el) && [...el.children].filter(k => tip(k) && !k.matches(SEL)).length > 1) rows.add(el); else found.push(el); }
+          if (el.childElementCount > 4 && el.offsetHeight > innerHeight * 0.7) continue;
+          if (!(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer') || lists.has(el.parentElement)) { if (!tip(el) && [...el.children].filter(k => tip(k) && !k.matches(SEL)).length > 1) rows.add(el); else found.push(el); }
           else if (rows.has(el.parentElement) && (tip(el) || txt(el, 60))) found.push(el);
         }
       }
@@ -89,19 +133,23 @@ globalThis.gbxScan = opts => {
   };
   walk(document);
   const dialogOpen = [...document.querySelectorAll(DLG)].some(shown);
-  const cands = [], els = {};
+  const cands = [], els = {}, drops = globalThis.__gbxDrops = new Map();
   for (const el of found) {
     if (seen.has(el)) continue; seen.add(el);
-    const kind = kindOf(el);
+    let kind = kindOf(el);
     if (!kind) continue;
+    const drawnOn = kind === 'other' || kind === 'button' || kind === 'switch' ? pill(el) : null;
+    if (drawnOn) kind = 'switch';
+    const list = !drawnOn && (kind === 'other' || kind === 'button') ? drop(el) : null;
+    if (list) kind = 'combo';
     let target = el;
     if (!shown(el)) {  // a real box hidden behind a drawn one: its label is what gets clicked
-      if (kind !== 'checkbox' && kind !== 'radio' && kind !== 'switch') continue;
+      if (kind !== 'checkbox' && kind !== 'radio' && kind !== 'switch' && kind !== 'file') continue;
       target = el.labels && [...el.labels].find(shown);
       if (!target) continue;
     }
     if (kind === 'other') { const up = el.parentElement && el.parentElement.closest('a[href],button,[role=button],[role=link]'); if (up) continue; if (!tip(el) && el.childElementCount && !txt(el, 60)) { const k = [...el.querySelectorAll('[aria-label],[title]')].filter(shown); if (k.length === 1) target = k[0]; } }
-    if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT' && el.tagName !== 'TEXTAREA' && ['checkbox', 'radio', 'switch', 'combo'].includes(kind) && el.querySelector('input,select')) continue;
+    if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT' && el.tagName !== 'TEXTAREA' && ['checkbox', 'radio', 'switch', 'combo'].includes(kind) && [...el.querySelectorAll('input,select')].some(i => i.type !== 'hidden' && (shown(i) || (kind !== 'combo' && i.labels && [...i.labels].some(shown))))) continue;
     const r = target.getBoundingClientRect(), box = wantCtx || kind === 'radio' || kind === 'option' ? el.closest(BOX) : null, label = nameOf(el, kind);
     const boxText = box ? txt(box, 400) : '';
     const c = {id: cands.length, kind, label, itype: el.tagName === 'INPUT' ? (el.type || 'text') : '', auto: el.getAttribute('autocomplete') || '',
@@ -109,7 +157,7 @@ globalThis.gbxScan = opts => {
         .map(a => clip(a, 80)).filter(a => a && a !== label),
       ctx: boxText && boxText.length <= 300 ? boxText : '', region: regionOf(el),
       inView: r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw, disabled: !!el.disabled || el.getAttribute('aria-disabled') === 'true',
-      checked: el.tagName === 'INPUT' ? !!el.checked : /^true$/.test(el.getAttribute('aria-checked') || el.getAttribute('aria-selected') || ''),
+      checked: drawnOn ? drawnOn.on : el.tagName === 'INPUT' ? !!el.checked : /^true$/.test(el.getAttribute('aria-checked') || el.getAttribute('aria-selected') || ''),
       value: kind === 'select' ? clip(el.selectedOptions && el.selectedOptions[0] && !/^\s*(-+|select|choose|please|velg)/i.test(el.selectedOptions[0].text) && el.value ? el.selectedOptions[0].text : '', 80)
         : ['text', 'password', 'textarea', 'combo'].includes(kind) ? clip(el.value !== undefined ? el.value : el.textContent, 200) : '',
       options: kind === 'select' ? [...el.options].map(o => clip(o.text, 80)) : null,
@@ -117,6 +165,7 @@ globalThis.gbxScan = opts => {
       focused: document.activeElement === el, dlg: false, href: kind === 'link' ? el.href || '' : ''};
     c.dlg = c.region === 'dialog';
     if (c.kind === 'password') c.value = c.value ? '\u2022' : '';  // a typed password never leaves the page
+    if (list) { if (c.label && c.label !== list.name && low(c.label) !== low(list.value)) c.alts.push(c.label); c.label = list.name; c.value = list.value; c.drawn = 1; if (list.place) c.place = list.place; drops.set(el, list); }
     els[c.id] = {el, target};
     cands.push(c);
   }

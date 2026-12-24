@@ -26,7 +26,7 @@
     if (h('popup') && !out('close_popup')) return 'close_popup';
     if (h('login')) return h('has_login') && !out('log_in') ? 'log_in' : 'ask_person';
     if (h('page:form')) {
-      if (h('files') && !out('attach')) return 'attach'; if (h('known') && !out('fill')) return 'fill';
+      if (h('files')) return out('attach') ? 'ask_person' : 'attach'; if (h('known') && !out('fill')) return 'fill';
       if (h('errors') && !h('unknown')) return h('fixed_before') || out('fix') ? 'ask_person' : 'fix';
       if (h('unknown')) return 'ask_answers'; if (h('person')) return 'ask_person';
       if (h('button:next') && !out('next')) return 'next'; if (h('button:send')) return out('send') ? 'ask_person' : h('may') ? 'send' : 'put_aside';
@@ -39,7 +39,7 @@
   globalThis.gbxApplyNext = (facts, s, m) => {
     const sc = globalThis.GBX_APPLY ? gbxScores(GBX_APPLY.next, facts) : null, teacher = () => gbxApplyTeacher(facts); if (!sc) return {action: teacher(), rule: '', at: 0};
     let b = 0; for (let i = 1; i < sc.length; i++) if (sc[i] > sc[b]) b = i; const a = ACTIONS[b];
-    return gbxApplyAllowed(a, s, m) && (m.fail[a] || 0) < 3 ? {action: a, rule: gbxExplain(GBX_APPLY.next, facts, b), own: true} : {action: teacher(), rule: '', own: false, was: a}; };
+    return gbxApplyAllowed(a, s, m) && (m.fail[a] || 0) < 3 ? {action: a, rule: gbxExplain(GBX_APPLY.next, facts, b), own: true} : (() => { const b = teacher(); return {action: gbxApplyAllowed(b, s, m) ? b : 'ask_person', rule: '', own: false, was: a}; })(); };
   globalThis.gbxApplySay = a => ({cookies: 'answer the cookie question', close_popup: 'close what is in the way', ask_person: 'ask you', log_in: 'log in with your saved login', wait: 'wait for the page', open_apply: 'open the application form', attach: 'attach the files', fill: 'fill in what I know', fix: 'put right what the page did not accept', ask_answers: 'ask you what I do not know', next: 'go on to the next page', send: 'send the application', confirm: 'confirm that it may be sent', hand_over: 'write the papers for you', put_aside: 'keep it ready for your yes', done: 'finished', give_up: 'leave this one'})[a];
 
   // ---- buttons, by what stands on them
