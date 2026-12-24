@@ -35,7 +35,7 @@ globalThis.gbxScan = opts => {
   // the words that say what a drawn control is for: the first line beside it in its row, or right above it
   const lead = (el, both) => { const r = el.getBoundingClientRect();
     for (let a = el, k = 0; a && a !== document.body && k < 5; a = a.parentElement, k++) for (const s of both ? [a.previousElementSibling, a.nextElementSibling] : [a.previousElementSibling]) {
-      if (!s || !shown(s) || s.matches(SEL) || s.querySelector('input,select,textarea,button')) continue;
+      if (!s || !shown(s) || s.matches(SEL) || s.querySelector('input,select,textarea,button')) continue; if (k && el.classList && el.classList.length && s.querySelector('.' + CSS.escape(el.classList[0]))) continue;
       const q = s.getBoundingClientRect(); if (!(q.top < r.bottom + 4 && q.bottom > r.top - 4) && !(q.bottom <= r.top + 6 && r.top - q.bottom < 46)) continue;
       const t = String(s.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (t && t.length < 120) return clip(t, 120); }
     return ''; };
@@ -43,11 +43,12 @@ globalThis.gbxScan = opts => {
   const ARROW = /\s*[\u25BE\u25BC\u2304\u02C5\u23F7\uFE40\u{1F53D}\u{1F783}\u2193\u25BF]\s*$/u;
   const drop = el => {
     if (/^(INPUT|SELECT|TEXTAREA|A|LI|TR|TD|TH)$/.test(el.tagName) || /^(tab|option|menuitem|link|switch|checkbox|radio)$/.test(el.getAttribute('role') || '') || el.getAttribute('aria-haspopup') === 'menu') return null;
-    const own = clip(el.innerText, 90), r = el.getBoundingClientRect(); if (own.length > 80 || r.height > 70 || r.width < 40 || el.closest('nav,[role=navigation]')) return null;
+    const own = clip(el.innerText, 90), r = el.getBoundingClientRect(); if (own.length > 80 || r.height > 70 || r.width < 40 || el.closest('nav,[role=navigation]')) return null; const mine = el.getAttribute('class') || ''; if (/accordion|expand|collaps|(?:^|[\s_-])(?:header|heading|section|panel|disclosure)(?:$|[\s_-])/i.test(mine + ' ' + (el.getAttribute('data-action') || '')) && !/drop-?down|select|combo/i.test(mine)) return null;
     const cls = (el.getAttribute('class') || '') + ' ' + (el.parentElement && el.parentElement.children.length < 4 ? el.parentElement.getAttribute('class') || '' : ''), arrow = ARROW.test(own) || !!el.querySelector('[class*=chevron i],[class*=caret i],[class*=arrow i],[class*=angle i],[data-icon*=chevron i],[data-lucide*=chevron i]');
-    if (!arrow && !/drop-?down|select(?!ed|able|ion)|combo-?box|picker/i.test(cls) && el.getAttribute('aria-haspopup') !== 'listbox') return null;
+    if (/(?:item|option|entry|choice|row)(?:$|[\s_-])/i.test(el.getAttribute('class') || '') && !arrow) return null; if (!arrow && !/drop-?down(?!-?(?:item|menu|option|list|content|panel))|select(?!ed|able|ion|-?(?:item|menu|option|list|content))|combo-?box|picker/i.test(cls) && el.getAttribute('aria-haspopup') !== 'listbox') return null;
     if (el.querySelector('input:not([type=hidden]),select')) return null;
-    const value = own.replace(ARROW, '').trim(), empty = /^(?:select|choose|pick|velg|w\u00e4hlen|bitte|choisir|elegir|seleccion\w*|selezion\w*|none|--?|\u2014|\u2013)(?![\p{L}\p{N}]).{0,40}$/iu.test(value) && !/^none$/i.test(value) || !value, name = lead(el) || (empty ? value : '');
+    const value = own.replace(ARROW, '').trim(); if (/^(?:(?:bulk |more |quick )?actions?|more|options?|menu|manage|tools|(?:add|create|insert)(?: new)?|new|export|import|share|view|edit|file|format|help|download)$/i.test(value)) return {menu: true};
+    const empty = /^(?:select|choose|pick|velg|w\u00e4hlen|bitte|choisir|elegir|seleccion\w*|selezion\w*|none|--?|\u2014|\u2013)(?![\p{L}\p{N}]).{0,40}$/iu.test(value) && !/^none$/i.test(value) || !value, name = lead(el) || (empty ? value : '');
     return name && low(name) !== low(value) || (empty && value) ? {name: name || value, value: empty ? '' : value, place: empty ? value : ''} : null; };
   const low = s => String(s).toLowerCase();
   // A switch that is only drawn: a small pill with a round knob in it. On when the page says so, when the knob lies to the right, or when the pill has a colour.
@@ -127,6 +128,8 @@ globalThis.gbxScan = opts => {
           if (el.childElementCount > 4 && el.offsetHeight > innerHeight * 0.7) continue;
           if (!(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer') || lists.has(el.parentElement)) { if (!tip(el) && [...el.children].filter(k => tip(k) && !k.matches(SEL)).length > 1) rows.add(el); else found.push(el); }
           else if (rows.has(el.parentElement) && (tip(el) || txt(el, 60))) found.push(el);
+          // a link, or something with an order of its own, inside a row that can be pressed as well
+          else if ((el.tagName === 'A' || el.hasAttribute('data-action') || el.hasAttribute('onclick')) && el.parentElement && (el.textContent || '').trim() !== (el.closest('tr,li,article') || el.parentElement).textContent.trim()) found.push(el);
         }
       }
     }
@@ -141,7 +144,7 @@ globalThis.gbxScan = opts => {
     const drawnOn = kind === 'other' || kind === 'button' || kind === 'switch' ? pill(el) : null;
     if (drawnOn) kind = 'switch';
     const list = !drawnOn && (kind === 'other' || kind === 'button') ? drop(el) : null;
-    if (list) kind = 'combo';
+    if (list && list.menu) { kind = 'button'; } else if (list) kind = 'combo';
     let target = el;
     if (!shown(el)) {  // a real box hidden behind a drawn one: its label is what gets clicked
       if (kind !== 'checkbox' && kind !== 'radio' && kind !== 'switch' && kind !== 'file') continue;
@@ -165,7 +168,7 @@ globalThis.gbxScan = opts => {
       focused: document.activeElement === el, dlg: false, href: kind === 'link' ? el.href || '' : ''};
     c.dlg = c.region === 'dialog';
     if (c.kind === 'password') c.value = c.value ? '\u2022' : '';  // a typed password never leaves the page
-    if (list) { if (c.label && c.label !== list.name && low(c.label) !== low(list.value)) c.alts.push(c.label); c.label = list.name; c.value = list.value; c.drawn = 1; if (list.place) c.place = list.place; drops.set(el, list); }
+    if (list && list.menu) c.pop = 1; else if (list) { if (c.label && c.label !== list.name && low(c.label) !== low(list.value)) c.alts.push(c.label); c.label = list.name; c.value = list.value; c.drawn = 1; if (list.place) c.place = list.place; drops.set(el, list); }
     els[c.id] = {el, target};
     cands.push(c);
   }

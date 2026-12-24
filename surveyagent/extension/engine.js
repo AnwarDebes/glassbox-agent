@@ -17,7 +17,7 @@ const newId = p => p + Date.now().toString(36) + Math.floor(Math.random() * 4665
 
 const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', goal: 'navigate', long: 'navigate', openmenu: 'interact', lookfor: 'navigate', channelvideos: 'navigate', translate: 'navigate', pick: 'interact', media: 'interact', cookies: 'interact', closepopup: 'interact', back: 'navigate', forward: 'navigate', reload: 'navigate', newtab: 'tabs', newwindow: 'tabs',
   switchtab: 'tabs', duptab: 'tabs', pintab: 'tabs', unpintab: 'tabs', mutetab: 'tabs', unmutetab: 'tabs', closetab: 'close', closeothers: 'close',
-  click: 'interact', type: 'interact', select: 'interact', check: 'interact', uncheck: 'interact', clear: 'interact', press: 'interact', fill: 'interact',
+  click: 'interact', type: 'interact', select: 'interact', check: 'interact', uncheck: 'interact', clear: 'interact', press: 'interact', fill: 'interact', doubleclick: 'interact', rightclick: 'interact', drag: 'interact',
   submit: 'submit', login: 'credentials', bookmark: 'browser', zoomin: 'browser', zoomout: 'browser', zoomreset: 'browser', download: 'browser'};
 const PACE = {fast: {gap: 0, glide: 0, after: 60}, human: {gap: 650, glide: 450, after: 350}, step: {gap: 0, glide: 220, after: 120}};
 
@@ -132,7 +132,7 @@ const E = globalThis.E = {
         await stopRules(t);
         s.state = 'doing'; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
         await E.saveRun(t);
-        let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; }
+        let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; if (globalThis.GBX_TRACE) t.stack = String(e && e.stack || '').slice(0, 600); }
         if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
@@ -377,11 +377,19 @@ if (chrome.debugger) chrome.debugger.onEvent.addListener((src, what, p) => {
   const yes = p.type === 'alert' || p.type === 'beforeunload' || !mayAsk(t);
   chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: p.defaultPrompt || ''} : {})}).catch(() => {});
   E.log(t, {t: 'note', text: 'The page said \u201c' + String(p.message).slice(0, 200) + '\u201d. I answered ' + (yes ? 'yes' : 'no') + '.'}); });
-async function realMouse(tabId, x, y, press = true) {
+async function realMouse(tabId, x, y, press = true, how = '') {
   await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseMoved', x, y});
-  if (!press) return;
-  await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1});
-  await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button: 'left', clickCount: 1}).catch(() => {});  // the click may already have closed the page
+  if (!press) return; const button = how === 'rightclick' ? 'right' : 'left', buttons = how === 'rightclick' ? 2 : 1;
+  for (let n = 1; n <= (how === 'doubleclick' ? 2 : 1); n++) {
+    await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mousePressed', x, y, button, buttons, clickCount: n});
+    await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button, clickCount: n}).catch(() => {}); }  // the click may already have closed the page
+}
+// Take hold of something, carry it to another spot in small steps, let go.
+async function realDrag(tabId, a, b, slow) {
+  const ev = (type, x, y, o = {}) => cdp(tabId, 'Input.dispatchMouseEvent', {type, x, y, ...o}), n = slow ? 24 : 12;
+  await ev('mouseMoved', a.x, a.y); await ev('mousePressed', a.x, a.y, {button: 'left', buttons: 1, clickCount: 1}); await sleep(60);
+  for (let i = 1; i <= n; i++) { await ev('mouseMoved', a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n, {button: 'left', buttons: 1}); await sleep(slow ? 25 : 8); }
+  await ev('mouseMoved', b.x, b.y, {button: 'left', buttons: 1}); await sleep(60); await ev('mouseReleased', b.x, b.y, {button: 'left', clickCount: 1}).catch(() => {});
 }
 const VK = {Enter: 13, Escape: 27, Tab: 9, ' ': 32, Backspace: 8, Delete: 46, PageDown: 34, PageUp: 33, Home: 36, End: 35, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39};
 async function realKey(tabId, keys) {  // 'Enter', 'a', 'Control+a', 'Control+Shift+k'
@@ -419,7 +427,8 @@ async function openKept(t, frameId) {
 async function realDo(t, step, r) {
   const id = t.tabId, d = r.real, inPage = (func, args) => inject({target: {tabId: id, frameIds: [r.frameId || 0]}, func, args}).then(x => x[0].result);
   if (d.do === 'hover') return realMouse(id, d.x, d.y, false);
-  await realMouse(id, d.x, d.y);
+  if (d.do === 'drag') return realDrag(id, d, d.to, t.mode !== 'fast');
+  await realMouse(id, d.x, d.y, true, d.do); if (d.do === 'rightclick') return;
   if (!await landed(id, r.frameId)) r.entry.note = 'The page moved under the mouse, so this was pressed by script.';
   if (d.pick) { let spot = null; for (let i = 0; i < 8 && !spot; i++) { await sleep(150); spot = await inPage(v => gbxOption(v), [step.value]); }
     if (!spot) throw new Error('the opened list has no option \u201c' + step.value + '\u201d'); return realMouse(id, spot.x, spot.y); }
@@ -524,8 +533,8 @@ async function pageStep(t, step, o = {}) {
     if (ok !== true) return {ok: false, stop: true};
     if (pace.glide) await cursor(t, good, pace.glide);
     if (t.mode !== 'fast') overlay(t, 'working', 'Tsetlin agent: ' + step.text.slice(0, 60));
-    const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu'].includes(step.type) && await realOn(t);
-    const presses = ['click', 'pick', 'submit', 'press', 'check', 'uncheck'].includes(step.type), sure = !!risk || step.sure; if (presses) await keepOpens(t, good.frameId, sure);
+    const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu', 'doubleclick', 'rightclick', 'drag'].includes(step.type) && await realOn(t);
+    const presses = ['click', 'pick', 'submit', 'press', 'check', 'uncheck', 'doubleclick'].includes(step.type), sure = !!risk || step.sure; if (presses) await keepOpens(t, good.frameId, sure);
     if (real && step.type === 'press') { await realKey(t.tabId, step.key); act(t, {...good.entry, by: 'mouse'}); await settle(t.tabId, pace.after); return good; }
     if (o.mustGo) await inject({target: {tabId: t.tabId}, func: () => { window.__gbxHere = 1; }}).catch(() => {});
     if (risk) { t.sending = {what: describe(e), url: tab.url, at: Date.now()}; await E.saveRun(t, true); }
