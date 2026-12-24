@@ -5,7 +5,7 @@
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
 const CORE = ['core/model.js', 'core/page.js', 'core/features.js', 'core/tm.js', 'core/step.js', 'core/overlay.js',
-              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/act.js', 'core/skills.js'];
+              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/eyes.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const readable = u => /^(https?|file):/.test(u || '');
@@ -91,7 +91,7 @@ const E = globalThis.E = {
 
   // ------------------------------------------------------------ tasks
   create(text, o = {}) {
-    const steps = gbxParseTask(text).map(s => ({...s, state: s.type === 'unknown' ? 'skip' : s.standing ? 'rule' : 'todo'}));
+    const steps = (o.mission ? [{type: 'mission', src: text, text: text.replace(/\s+/g, ' ').slice(0, 160), rule: ''}] : gbxParseTask(text)).map(s => ({...s, state: s.type === 'unknown' ? 'skip' : s.standing ? 'rule' : 'todo'}));
     // a secret written into an instruction goes to memory at once and is taken out of the text that is kept
     let kept = text;
     for (const s of steps) if (s.type === 'remember' && s.secret) { kept = kept.replace(gbxSplit(text).find(x => gbxParseStep(x).src === s.src) || '\u0000', s.src); }
@@ -119,8 +119,9 @@ const E = globalThis.E = {
         const tab = await ownTab(t, 'about:blank', false); if (t.at) await visit(t, t.at);
         if (t.where !== 'new') E.log(t, {t: 'note', text: 'Another task is using this tab, so this one works in a new tab.'});
       } else t.tabId = front.id;
-      for (; t.i < t.steps.length; t.i++) {
-        const s = t.steps[t.i];
+      for (let to = t.steps.length;;) {
+      for (; t.i < to; t.i++) {
+        const s = t.steps[t.i]; if (s.state === 'later') continue;
         if (s.state === 'rule' || (goingOn && s.state === 'done' && s.type !== 'repeat')) continue;
         if (s.type === 'repeat') { s.round = (s.round || 1) + 1; s.progress = {round: Math.min(s.round, s.times), times: s.times};
           if (s.round <= s.times) { goingOn = false; t.steps.slice(0, t.i).forEach(x => { if (x.state !== 'rule' && x.type !== 'remember') { x.state = 'todo'; x.st = null; x.subs = null; } }); t.i = -1; await E.saveRun(t); continue; }
@@ -131,13 +132,20 @@ const E = globalThis.E = {
         await stopRules(t);
         s.state = 'doing'; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
         await E.saveRun(t);
-        const r = await exec(t, s);
+        let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; }
+        if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
         if (PACE[t.mode].gap) await sleep(PACE[t.mode].gap);
-        if (t.mode === 'step' && t.steps.slice(t.i + 1).some(x => x.state === 'todo')) t.paused = true;
+        if (t.mode === 'step' && mayWait(t) && t.steps.slice(t.i + 1).some(x => x.state === 'todo')) t.paused = true;
       }
-      end(t, 'done', t.steps.some(s => s.state === 'done') ? 'Finished' : 'Nothing to do: no instruction was understood');
+      if (t.now !== undefined) { const x = t.later[t.now]; if (t.steps.slice(x.i, x.to + 1).every(y => y.state !== 'later')) x.done = true; t.now = undefined; }
+      const k = (t.later || []).findIndex(x => !x.done && x.n < retryAfter().length && x.at <= Date.now() + 200); if (k < 0 || !goesOn(t)) break;
+      // what was set aside is tried again when its time has come; until then the task has ended with its report, and the clock (service.js) takes it up
+      const x = t.later[k]; x.n++; t.now = k; t.i = x.i; to = x.to + 1; for (const y of t.steps.slice(x.i, to)) y.state = 'todo'; E.log(t, {t: 'note', text: 'Once more: ' + t.steps[x.i].text}); if (x.url) await visit(t, x.url).catch(() => {}); }
+      const left = (t.later || []).filter(x => !x.done), did = t.steps.some(s => s.state === 'done');
+      t.outputs = t.outputs.filter(o => o.title !== 'Not done'); if (left.length) t.outputs.push({title: 'Not done', text: left.map(x => '\u2022 ' + t.steps.slice(x.i, x.to + 1).map(y => y.text).join(', then ') + '\n   ' + x.why).join('\n')});
+      end(t, left.length && !did ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' : 'Nothing to do: no instruction was understood');
     } catch (e) {
       if (e === STOP) end(t, 'stopped', t.why || 'Stopped by you');
       else end(t, 'failed', String(e && e.message ? e.message : e));
@@ -168,16 +176,25 @@ const E = globalThis.E = {
 const lim = t => E.set.perm === 'bypass' ? E.set : t.limits || E.set;
 // Does this task ask about what nobody has told it? Does it wait for what only a person can do?
 const mayAsk = t => lim(t).guard.unknown === 'ask', mayWait = t => lim(t).guard.wall === 'ask';
+// With No limits a task ends at the end of its list and nowhere else. A part that cannot be done now is set aside with the reason, the
+// next step that stands on its own begins, and what was set aside is tried again later from the page where it stood.
+const goesOn = t => !mayWait(t), retryAfter = () => E.again || [2 * 60000, 10 * 60000, 30 * 60000];
+const ALONE = new Set(['open', 'search', 'sitesearch', 'newtab', 'switchtab', 'goal', 'long', 'lookfor', 'findjobs', 'remind', 'watch', 'listtabs', 'closetab', 'closeothers', 'makecv', 'remember', 'forget', 'mission', 'repeat', 'unknown']);
+async function setAside(t, why, final) {
+  const tab = await chrome.tabs.get(t.tabId).catch(() => null), i = t.i, x = t.now !== undefined ? t.later[t.now] : null; let to = i; while (to + 1 < t.steps.length && !ALONE.has(t.steps[to + 1].type)) to++;
+  for (const s of t.steps.slice(i, to + 1)) if (s.state !== 'rule') s.state = 'later';
+  const url = tab && readable(tab.url) ? tab.url : ''; if (x) Object.assign(x, {i, why, url, at: Date.now() + (retryAfter()[x.n] || 0)}); else (t.later = t.later || []).push({i, to, why, url, n: final || /You told me to stay away|Memory holds no|Under Limits/i.test(why) ? 99 : 0, at: Date.now() + retryAfter()[0]});
+  E.log(t, {t: 'note', text: 'Set aside: ' + t.steps[i].text + (to > i ? ' and the ' + (to - i) + ' after it' : '') + '. ' + why}); t.i = to; await E.saveRun(t, true); }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 E.sentToday = () => E.tally.day === today() ? E.tally.n : 0;
 const sentOne = () => { E.tally = {day: today(), n: E.sentToday() + 1}; return E.write({tally: E.tally}); };
 const barred = (t, url) => { const h = hostOf(url); return h && (lim(t).guard.away || []).map(x => String(x).toLowerCase().replace(/^\w+:\/\//, '').replace(/^www\./, '').replace(/[\/:?#].*$/, '').trim()).find(x => x && (h === x || h.endsWith('.' + x))) || ''; };
-const keepOut = (t, url) => { const x = barred(t, url); if (x) throw new Error('You told me to stay away from ' + x); };
+const keepOut = (t, url) => { const x = barred(t, url); if (x) throw Object.assign(new Error('You told me to stay away from ' + x), {final: true}); };
 // The most actions a task may take, when the person has set such a limit: then it waits, and may go on for as many again.
 async function within(t) {
   const most = lim(t).guard.actions; if (!most || t.count < most * (t.more || 1)) return;
   if (await needYou(t, 'it has done ' + t.count + ' actions, the most you allow in one task. Press Continue to let it go on')) { t.more = Math.floor(t.count / most) + 1; return; }
-  if (lim(t).guard.actions) throw new Error('It has done ' + t.count + ' actions, the most you allow in one task');
+  if (lim(t).guard.actions) throw Object.assign(new Error('It has done ' + t.count + ' actions, the most you allow in one task'), {cap: true});
 }
 
 // The tab the person is looking at. The agent's own page (the panel as a full tab) is never meant: then it is the page used before it.
@@ -201,7 +218,8 @@ async function group(t, tabId) {
 }
 function end(t, status, why) {
   if (t.gone) return;  // cut loose by the watchdog: its place has been taken by a fresh copy
-  unwire(t); t.begun = 0; if (status === 'done' || status === 'failed' || !t.steps.some(s => s.st || s.type === 'repeat')) E.clearRun(t); else { t.resumable = true; E.saveRun(t, true); }
+  unwire(t); t.begun = 0; const more = goesOn(t) && status !== 'stopped' ? (t.later || []).filter(x => !x.done && x.n < retryAfter().length) : []; t.again = more.length ? Math.min(...more.map(x => x.at)) : 0;
+  if (t.again) E.saveRun(t, true); else if (status === 'done' || status === 'failed' || !t.steps.some(s => s.st || s.type === 'repeat')) E.clearRun(t); else { t.resumable = true; E.saveRun(t, true); }
   t.status = status; t.why = why; t.ended = Date.now(); t.ask = null; t.choice = null; t.need = '';
   E.log(t, {t: 'end', text: why, cls: status === 'done' ? 'ok' : status === 'stopped' ? 'idle' : 'bad'});
   if (t.tabId && t.mode !== 'fast') overlay(t, status === 'done' ? 'done' : 'stopped', 'Tsetlin agent: ' + why.split('.')[0].toLowerCase());
@@ -299,8 +317,13 @@ async function settle(tabId, first = 0) {
 }
 // Go to an address and be there. The browser can drop such a request, or leave a tab with no process behind it (it happens
 // when several tabs are opened at one moment): it is asked again, then the tab is loaded anew, then a fresh tab is used.
+// A site that cannot be reached: Chrome puts a page of its own there, keeps the address, and lets no code run in it.
+const NET = new Map(), SAYS = {NAME_NOT_RESOLVED: 'there is no site with this name', INTERNET_DISCONNECTED: 'this computer is not on the network', CONNECTION_REFUSED: 'it takes no connections', TIMED_OUT: 'it does not answer', CONNECTION_TIMED_OUT: 'it does not answer'};
+chrome.webNavigation.onErrorOccurred.addListener(d => { if (!d.frameId) NET.set(d.tabId, String(d.error).replace(/^net::ERR_/, '')); });
+async function noAnswer(tabId, url) { const e = await chrome.scripting.executeScript({target: {tabId}, func: () => 1}).then(() => '', x => String(x.message)); if (!/error page/i.test(e)) return ''; const n = NET.get(tabId) || ''; NET.delete(tabId); return hostOf(url).replace(/^www\./, '') + ' could not be opened: ' + (SAYS[n] || n.toLowerCase().replace(/_/g, ' ') || 'it does not answer'); }
 async function visit(t, url) {
   keepOut(t, url); const was = (await chrome.tabs.get(t.tabId)).url; if (/^https?:/.test(was)) await leaveFreely(t);
+  if (/^https?:/.test(was)) await realOn(t).catch(() => {});  // the tab is held before the page comes, so that a message box while it loads can be answered
   for (let k = 0; k < 4; k++) {
     if (k < 2) await chrome.tabs.update(t.tabId, {url}); else if (k === 2) await chrome.tabs.reload(t.tabId).catch(() => {});
     else { const old = t.tabId, mine = t.own.includes(old); await ownTab(t, url, (await chrome.tabs.get(old)).active && !t.auto); if (mine) chrome.tabs.remove(old).catch(() => {}); }
@@ -333,6 +356,7 @@ async function realOn(t) {
   const tab = await chrome.tabs.get(t.tabId), win = await chrome.windows.get(tab.windowId);
   if (!tab.active || win.state === 'minimized') return say('the tab is in the background.');
   if (!wired.has(tab.id)) wired.set(tab.id, (async () => { await chrome.debugger.attach({tabId: tab.id}, '1.3');
+    await cdp(tab.id, 'Page.enable').catch(() => {}); await cdp(tab.id, 'Page.setInterceptFileChooserDialog', {enabled: true}).catch(() => {});
     await cdp(tab.id, 'Emulation.setFocusEmulationEnabled', {enabled: true}); await sleep(350); })());  // the bar moves the page down
   try { await wired.get(tab.id); (t.wires = t.wires || new Set()).add(tab.id); return true; }
   catch (e) { wired.delete(tab.id); return say(String(e.message || e)); }
@@ -341,6 +365,13 @@ function unwire(t) { for (const id of t.wires || []) { if (E.tasks.some(x => x !
   wired.delete(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
 if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { wired.delete(src.tabId);
   if (reason === 'canceled_by_user') E.tasks.filter(t => !t.ended && t.wires && t.wires.has(src.tabId)).forEach(t => { t.why = 'Stopped by you from the browser\u2019s bar'; E.stop(t); }); });
+// A message box of the page stops the page and everything that waits for it. While the agent holds the tab it answers the box itself: a
+// message is taken note of, "Are you sure?" and "Leave this page?" get a yes when nobody is waited for, a question for text gets what stood there.
+if (chrome.debugger) chrome.debugger.onEvent.addListener((src, what, p) => {
+  if (what !== 'Page.javascriptDialogOpening') return; const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (!t) return;
+  const yes = p.type === 'alert' || p.type === 'beforeunload' || !mayAsk(t);
+  chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: p.defaultPrompt || ''} : {})}).catch(() => {});
+  E.log(t, {t: 'note', text: 'The page said \u201c' + String(p.message).slice(0, 200) + '\u201d. I answered ' + (yes ? 'yes' : 'no') + '.'}); });
 async function realMouse(tabId, x, y, press = true) {
   await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseMoved', x, y});
   if (!press) return;
@@ -403,7 +434,7 @@ async function overlay(t, state, text) {
 // ---------------------------------------------------------------- pages
 // Run gbxAct in every frame of the task's tab (loading the core where it is missing) and return what each frame said.
 async function callPage(t, step, o, frameIds) {
-  t.beat = Date.now();
+  t.beat = Date.now(); if (step.at && !frameIds) frameIds = [step.at.frame || 0];
   const fn = (s, o, brain) => { if (typeof globalThis.gbxAct !== 'function' || (brain === 'nn' && !globalThis.GBX_NN)) return '__need'; globalThis.GBX_BRAIN = brain; return gbxAct(s, o); };
   const run = (target, ms) => inject({target, func: fn, args: [step, o, t.brain]}, ms);
   let res;
@@ -458,11 +489,13 @@ async function pageStep(t, step, o = {}) {
     const good = rs.filter(r => r.ok).sort((a, b) => ((b.entry || {}).score || 0) - ((a.entry || {}).score || 0))[0];
     if (!good) {
       if (Date.now() < deadline && !rs.some(r => r.retry === undefined && r.why)) { await sleep(200); continue; }
+      if (t.from && step.target && step.target.text && await chrome.tabs.get(t.from).catch(() => null)) { const here = t.tabId, back = t.from; t.tabId = back; t.from = 0;
+        if ((await callPage(t, step, {...opts, dry: true}).catch(() => [])).some(r => r.ok)) { E.log(t, {t: 'note', text: 'What I need is on the page that opened this one, so I go back to it.'}); deadline = Date.now() + t.timeout * 1000; continue; } t.tabId = here; t.from = back; }
       const bad = rs.find(r => r.why) || {}, seen = [...new Set(rs.flatMap(r => r.seen || []))].slice(0, 5);
       if (t.interactive && seen.length && step.target && step.target.text && !o.noAsk && mayAsk(t)) { const name = await whichOne(t, 'I can\u2019t find \u201c' + step.target.text + '\u201d. Did you mean one of these?', seen); if (!name && !mayAsk(t)) continue;  // switched off while the question stood
         if (name) { E.log(t, {t: 'note', text: 'You chose \u201c' + name + '\u201d.'}); step = {...step, target: {text: name, role: '', ord: 0, near: ''}}; deadline = Date.now() + t.timeout * 1000; continue; }
         return {ok: false, stop: true}; }
-      return {ok: false, why: bad.why || 'The page did not answer', seen, missing: !!(step.target && step.target.text && bad.retry)};
+      return {ok: false, gone: !!bad.gone, why: bad.why || 'The page did not answer', seen, missing: !!(step.target && step.target.text && bad.retry)};
     }
     if (passive) {
       if (['read', 'results', 'summary'].includes(step.type)) { const out = rs.filter(r => r.ok && r.out && (r.frameId === 0 || step.what === 'target' || step.what === 'selection')).map(r => r.out).join('\n'); t.outputs.push({title: step.text, text: out}); E.log(t, {t: 'out', title: step.text, text: out.slice(0, 400)}); }
@@ -680,7 +713,7 @@ async function exec(t, s) {
       if (!(await ask())) return {ok: false, stop: true};
       if (s.newtab) await ownTab(t, s.url, !t.auto && (t.mode !== 'fast' || !t.own.length && !t.fixedTab));
       else await visit(t, s.url);
-      await settle(t.tabId); t.went = true;
+      await settle(t.tabId); t.went = true; const dead = await noAnswer(t.tabId, s.url); if (dead) return {ok: false, why: dead};
       return browser('open', s.url); }
     case 'long': { if (!(await ask())) return {ok: false, stop: true}; return pursueLong(t, s); }
     case 'goal': case 'sitesearch': {
@@ -888,10 +921,11 @@ async function fill(t) {
 // A link that opens a new tab is followed; a closed tab is noticed.
 // Which page opened it is told by webNavigation; the opener that chrome.tabs gives is only the tab in front, which may be another task's.
 chrome.webNavigation.onCreatedNavigationTarget.addListener(d => { const t = E.tasks.find(x => !x.ended && x.started && x.tabId === d.sourceTabId);
-  if (t && d.tabId !== t.tabId) { t.tabId = d.tabId; t.own.push(d.tabId); chrome.tabs.update(d.tabId, {autoDiscardable: false}).catch(() => {}); E.log(t, {t: 'note', text: 'The page opened a new tab; the task follows it.'}); }
+  if (t && d.tabId !== t.tabId) { t.from = t.tabId; t.tabId = d.tabId; t.own.push(d.tabId); chrome.tabs.update(d.tabId, {autoDiscardable: false}).catch(() => {}); E.log(t, {t: 'note', text: 'The page opened a new tab; the task follows it.'}); }
   E.changed(); });
 chrome.tabs.onCreated.addListener(() => E.changed());
 chrome.tabs.onRemoved.addListener(async id => { for (const t of E.tasks.filter(x => !x.ended && x.started && x.tabId === id)) {
+    if (t.from && t.from !== id && await chrome.tabs.get(t.from).catch(() => null)) { t.tabId = t.from; t.from = 0; E.log(t, {t: 'note', text: 'That window closed, so the task goes on with the page that opened it.'}); continue; }
     if (t.auto) { await ownTab(t, t.lastUrl || 'about:blank', false).catch(() => {}); E.log(t, {t: 'note', text: 'The task\u2019s tab was closed, so it was opened again.'}); continue; }
     const next = await activeTab().catch(() => null);
     if (next) { t.tabId = next.id; E.log(t, {t: 'note', text: 'The task\u2019s tab was closed; it continues in \u201c' + tabName(next) + '\u201d.'}); } else E.stop(t); }

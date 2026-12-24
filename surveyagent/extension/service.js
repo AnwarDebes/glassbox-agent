@@ -111,6 +111,8 @@ async function tick() {
     if (liveTasks().length) chrome.runtime.getPlatformInfo(() => void chrome.runtime.lastError);  // keeps the worker from being put to sleep in the middle of something
     const due = E.plans.filter(p => p.on && p.next && p.next <= now).sort((a, b) => a.next - b.next);
     if (due.length && navigator.onLine !== false) for (const p of due) { if (E.tasks.filter(t => t.auto && !t.ended).length >= AT_ONCE) break; E.runPlan(p, now - p.next); }
+    // parts of a task that could not be done then: their next try is due
+    if (navigator.onLine !== false) for (const t of [...E.tasks]) if (t.ended && t.again && t.again <= now && !t.stopAsked) { t.again = 0; t.i = t.steps.length; E.takeUp(t).catch(e => E.trouble('second try', e)); }
     for (const t of liveTasks()) if (t.status === 'running' && t.begun && now - Math.max(t.beat || 0, t.begun) > 5 * MIN) revive(t);
     for (const f of HOOKS.tick) await f(now);
     if (now - (E._tidied || 0) > 6 * HOUR) { E._tidied = now; tidy(now); }
@@ -119,7 +121,7 @@ async function tick() {
 }
 function alarms() {  // a wake-up twice a minute while there is work, once an hour otherwise, and one at the time of the next plan
   if (!chrome.alarms) return;
-  const every = liveTasks().length ? 0.5 : 60, next = Math.min(...E.plans.filter(p => p.on && p.next).map(p => p.next), Infinity);
+  const every = liveTasks().length ? 0.5 : 60, next = Math.min(...E.plans.filter(p => p.on && p.next).map(p => p.next), ...E.tasks.filter(t => t.ended && t.again).map(t => t.again), Infinity);
   if (alarms.every !== every) { alarms.every = every; chrome.alarms.create('beat', {periodInMinutes: every, delayInMinutes: every}); }
   if (next < Infinity) chrome.alarms.create('plan', {when: Math.max(Date.now() + 1000, next)}); else chrome.alarms.clear('plan');
 }

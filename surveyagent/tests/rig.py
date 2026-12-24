@@ -24,7 +24,7 @@ class Rig:
         self.pw, self.folder, self.shown, self.size = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size
 
     async def start(self):
-        self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]},
+        self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]}, timezone_id=os.environ.get("TSETLIN_TZ") or None,
             args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]))
         for _ in range(100):
             if self.ctx.service_workers:

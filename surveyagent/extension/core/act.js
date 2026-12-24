@@ -161,11 +161,13 @@
     if (k) return k;
     const d = direct(step, o);
     if (d) return d;
-    const page = gbxScan({ctx: !!(step.target && step.target.near) || step.a === 'select' || step.type === 'select'});
+    // a control that has already been chosen (mission.js looked at the page with core/eyes.js): nothing is searched for
+    const aim = step.at ? globalThis.gbxEyesEl && gbxEyesEl(step.at) : null; if (step.at && !aim) return {ok: false, gone: true, why: 'This control is no longer on the page'};
+    const page = aim ? {cands: [aim.c], modal: false} : gbxScan({ctx: !!(step.target && step.target.near) || step.a === 'select' || step.type === 'select'}); if (aim) globalThis.__gbxScanEls = {[aim.c.id]: {el: aim.el, target: aim.target}};
     const avoid = (o.avoid || []).map(gbxWords).filter(w => w.length);
     const banned = c => avoid.some(w => gbxLevel(w, c.label) >= 4 || (c.alts || []).some(a => gbxLevel(w, a) >= 5));
     const cands = page.cands.filter(c => !banned(c));
-    if (!cands.length) return {ok: false, why: 'This page has no controls the agent may use', retry: true};
+    if (!cands.length) return aim ? {ok: false, why: 'You said never to use \u201c' + aim.c.label + '\u201d'} : {ok: false, why: 'This page has no controls the agent may use', retry: true};
     const a = step.type === 'submit' ? 'click' : step.type === 'download' ? 'click' : step.a || step.type;
     const g = {a, target: step.type === 'submit' ? {text: 'submit'} : step.target, value: step.value, vk: step.vk || ''};
     let respelt = '';
@@ -174,10 +176,10 @@
         const other = (globalThis.gbxSame ? gbxSame(g.target.text) : []).find(x => cands.some(c => gbxLevel(gbxWords(x), c.label) >= 4));
         const fixed = other || respell(g.target.text, cands);
         if (fixed !== w.join(' ')) { respelt = 'Read \u201c' + g.target.text + '\u201d as \u201c' + fixed + '\u201d. '; g.target = {...g.target, text: fixed}; } } }
-    const feats = gbxGroundFeatures(g, cands, page);
+    const feats = aim ? [[]] : gbxGroundFeatures(g, cands, page);
     let best = -1, bs = -Infinity;
-    const score = feats.map(f => { const s = gbxBrain('ground', f); return s[1] - s[0]; });
-    if (step.type === 'submit') {  // the button that hands the form in: the one in the form being worked on, else what the model finds
+    const score = aim ? [10] : feats.map(f => { const s = gbxBrain('ground', f); return s[1] - s[0]; });
+    if (step.type === 'submit' && !aim) {  // the button that hands the form in: the one in the form being worked on, else what the model finds
       const subs = cands.map((c, i) => i).filter(i => cands[i].submit && !cands[i].disabled);
       const here = document.activeElement && document.activeElement.form;
       best = subs.find(i => here && __gbxScanEls[cands[i].id].el.form === here);
@@ -218,7 +220,7 @@
     const c = cands[best], {el, target} = __gbxScanEls[c.id], isSel = c.kind === 'select';
     const shownValue = o.secret ? '\u2022\u2022\u2022\u2022\u2022\u2022' : g.value;
     const entry = {what: a === 'type' && isSel ? 'select' : a, kind: c.kind, label: (c.label || c.alts[0] || c.kind).slice(0, 90), text: a === 'type' || a === 'select' ? String(shownValue == null ? '' : shownValue).slice(0, 140) : '',
-      rule: gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
+      rule: aim ? step.rule || '' : gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
       secretField: c.kind === 'password', href: c.href || ''};
     if (guard || respelt) entry.guard = (respelt + guard).trim();
     // sending a search is not handing in a form
