@@ -198,11 +198,18 @@ async def main():
             await rig.js("() => { E.addFact({key: 'card number', value: '4242 4242 4242 4242', secret: true}); E.addFact({key: 'card date', value: '12/29', secret: true}); E.addFact({key: 'card code', value: '123', secret: true}); return E.save(); }")
             await rig.js("""([text, tid]) => { const t = E.create(text, {tabId: tid, interactive: true}); E.start(t); }""", ["Wait 2 seconds\nFill in the form and send it", tid])
             await asyncio.sleep(1.2)
-            await rig.kill()
-            await rig.js("() => E.ready")
-            await rig.until("() => E.tasks.length && E.tasks.every(t => t.ended)", 60)
-            now = await rig.js("() => [E.set.perm, E.set.grid, E.set.guard, E.tasks.map(t => [t.status, t.why])]")
-            ok("after a restart it is still on, and the work is finished", now[0] == "bypass" and all(v == "allow" for v in now[1].values()) and now[2]["wall"] == "go" and now[2]["unknown"] == "decide" and await got("checkout"), [now, await got()])
+            await rig.kill()  # nobody opens the panel and nothing happens in the browser: the alarm alone has to bring it back
+            for _ in range(75):
+                if await got("checkout") is not None:
+                    break
+                await asyncio.sleep(1)
+            eye = await rig.ctx.new_page()  # the driver does not see a worker that was started again, so what it keeps is read from a page of the extension
+            await eye.goto(f"chrome-extension://{rig.id}/sidepanel.html")
+            now = await eye.evaluate("async () => (s => [s.perm, s.grid, s.guard])((await chrome.storage.local.get('gbx2')).gbx2.set)")
+            ok("thrown out in the middle, it comes back by itself, No limits is still on, and the work is finished", now[0] == "bypass" and all(v == "allow" for v in now[1].values()) and now[2]["wall"] == "go" and now[2]["unknown"] == "decide" and await got("checkout") is not None, [now, await got()])
+            await rig.stop()
+            rig.dead = []
+            await rig.start()
 
         @test("back")
         async def _():

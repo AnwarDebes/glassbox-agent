@@ -124,6 +124,7 @@ function alarms() {  // a wake-up twice a minute while there is work, once an ho
   if (next < Infinity) chrome.alarms.create('plan', {when: Math.max(Date.now() + 1000, next)}); else chrome.alarms.clear('plan');
 }
 if (chrome.alarms) chrome.alarms.onAlarm.addListener(() => { E.ready.then(tick); });
+E.onStart = () => { if (E.up) alarms(); };  // from its first second a task has somebody who wakes the worker, should that be thrown out in the middle
 setInterval(() => { if (E.up) tick(); }, 20000);
 chrome.runtime.onStartup.addListener(() => {});  // being listened for is what starts this file together with the browser
 chrome.runtime.onInstalled.addListener(() => {});

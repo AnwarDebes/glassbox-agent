@@ -110,7 +110,7 @@ const E = globalThis.E = {
   log(t, e) { e.time = t.beat = Date.now(); t.log.push(e); if (t.log.length > 700) t.log.splice(20, 300, {t: 'note', time: e.time, text: '(earlier lines are left out)'}); E.changed(); return e; },
   async start(t, goingOn) {
     if (t.begun) return t; t.begun = Date.now(); t.stopAsked = false;  // one worker per task
-    t.status = 'running'; if (!goingOn) t.started = Date.now(); E._busy = t.steps.some(s => s.type === 'long' || s.type === 'repeat'); E.changed();
+    t.status = 'running'; if (!goingOn) t.started = Date.now(); E._busy = t.steps.some(s => s.type === 'long' || s.type === 'repeat'); E.changed(); E.onStart && E.onStart(t);
     try {
       const front = t.fixedTab ? null : await activeTab();
       if (goingOn) { /* its tab is known */ }

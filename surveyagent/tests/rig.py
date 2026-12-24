@@ -20,6 +20,7 @@ def serve(folder):
 class Rig:
     """One browser with the extension. js() runs in the background worker, also right after it was killed."""
     def __init__(self, pw, folder=None, shown=False, size=(1280, 900)):
+        self.dead = []  # workers that were killed: the driver may go on listing them, and they never answer again
         self.pw, self.folder, self.shown, self.size = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size
 
     async def start(self):
@@ -34,10 +35,11 @@ class Rig:
         return self
 
     async def js(self, what, arg=None, patient=True):
-        for k in range(200):
+        for k in range(900 if self.dead else 200):  # after a crash it is the alarm of the extension that wakes it, within half a minute
             try:
-                if self.ctx.service_workers:
-                    return await self.ctx.service_workers[-1].evaluate(what, arg)
+                alive = [w for w in self.ctx.service_workers if w not in self.dead]
+                if alive:
+                    return await alive[-1].evaluate(what, arg)
             except Exception as e:  # noqa: BLE001
                 if not patient or not any(x in str(e) for x in ("closed", "destroyed", "Target", "not defined", "crashed")):
                     raise
@@ -48,6 +50,7 @@ class Rig:
         """The worker goes away in the middle of whatever it is doing, as in a crash."""
         cdp = await self.ctx.new_cdp_session(self.ctx.pages[0])
         n = 0
+        self.dead += [w for w in self.ctx.service_workers if w not in self.dead]
         for t in (await cdp.send("Target.getTargets"))["targetInfos"]:
             if t["type"] == "service_worker" and self.id in t["url"]:
                 await cdp.send("Target.closeTarget", {"targetId": t["targetId"]})
