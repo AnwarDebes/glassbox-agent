@@ -146,7 +146,7 @@ const E = globalThis.E = {
       const x = t.later[k]; x.n++; t.now = k; t.i = x.i; to = x.to + 1; for (const y of t.steps.slice(x.i, to)) y.state = 'todo'; E.log(t, {t: 'note', text: 'Once more: ' + t.steps[x.i].text}); if (x.url) await visit(t, x.url).catch(() => {}); }
       const left = (t.later || []).filter(x => !x.done), did = t.steps.some(s => s.state === 'done');
       t.outputs = t.outputs.filter(o => o.title !== 'Not done'); if (left.length) t.outputs.push({title: 'Not done', text: left.map(x => '\u2022 ' + t.steps.slice(x.i, x.to + 1).map(y => y.text).join(', then ') + '\n   ' + x.why).join('\n')});
-      end(t, left.length && !did ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' : 'Nothing to do: no instruction was understood');
+      end(t, !did && (left.length || !t.steps.some(s => s.state === 'rule')) ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' : t.steps.some(s => s.state === 'rule') ? 'Your rule is noted, but there is no task yet to use it in' : 'I did not understand what to do');
     } catch (e) {
       if (e === STOP) end(t, 'stopped', t.why || 'Stopped by you');
       else end(t, 'failed', String(e && e.message ? e.message : e));

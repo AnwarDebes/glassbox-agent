@@ -1,5 +1,5 @@
 """What the browser tests share: the extension in a real browser, a site on this computer, and the agent in the background."""
-import asyncio, functools, http.server, os, shlex, tempfile, threading
+import asyncio, functools, http.server, os, shlex, shutil, tempfile, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -21,7 +21,7 @@ class Rig:
     """One browser with the extension. js() runs in the background worker, also right after it was killed."""
     def __init__(self, pw, folder=None, shown=False, size=(1280, 900)):
         self.dead = []  # workers that were killed: the driver may go on listing them, and they never answer again
-        self.pw, self.folder, self.shown, self.size = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size
+        self.pw, self.folder, self.shown, self.size, self.mine = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size, not folder
 
     async def start(self):
         self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]}, timezone_id=os.environ.get("TSETLIN_TZ") or None,
@@ -33,6 +33,16 @@ class Rig:
         self.id = self.ctx.service_workers[0].url.split("/")[2]
         await self.js("() => E.ready")
         return self
+
+    async def stop(self):
+        """Close the browser; a profile that was made for this run goes with it."""
+        await self.ctx.close()
+        if self.mine:
+            for _ in range(20):
+                shutil.rmtree(self.folder, ignore_errors=True)
+                if not os.path.exists(self.folder):
+                    break
+                await asyncio.sleep(0.2)
 
     async def js(self, what, arg=None, patient=True):
         for k in range(900 if self.dead else 200):  # after a crash it is the alarm of the extension that wakes it, within half a minute
@@ -83,9 +93,6 @@ class Rig:
                 return r
             await asyncio.sleep(0.1)
         return r
-
-    async def stop(self):
-        await self.ctx.close()
 
 
 class Checks:

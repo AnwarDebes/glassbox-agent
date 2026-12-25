@@ -60,12 +60,13 @@
     if (f.search && o.submit && !is('buy remove send post', 3)) return '';
     if (is('buy') && !is('add_cart') && !is('orders help details about', 3) && !(o.link && !o.submit)) return 'buy';
     if (o.submit && f.card && !is('back cancel close search', 3)) return 'buy';
-    if (CANCELS.test(label) || is('unsubscribe')) return 'remove';
+    if (is('donate bet transfer deposit withdraw upgrade', 3) && !(o.link && !o.submit)) return 'buy';  // money moves, or a paid plan begins
+    if (CANCELS.test(label) || is('unsubscribe') || (is('block leave_group disconnect deactivate wipe', 3) && !(o.link && !o.submit))) return 'remove';
     if (is('remove') && !is('filter cart search sort')) return 'remove';
     if (o.link && !o.submit) return '';  // it only opens another page
     if (is('signup') || (o.submit && f.password > 1)) return o.submit || f.password ? 'account' : '';
     if (f.login && o.submit) return '';
-    if (is('send post reply', 2) || is('confirm', 2) || /^(?:finish|complete|tweet|i agree|agree|fullf\u00f8r)\b/i.test(plain(label))) return 'submit';
+    if (is('send post reply', 2) || is('confirm', 2) || is('invite approve reject vote merge make_public report sign connect book', 3) || /^(?:finish|complete|tweet|i agree|agree|fullf\u00f8r)\b/i.test(plain(label))) return 'submit';
     if (HARMLESS.split(' ').some(c => m[c] >= 2)) return '';
     return o.submit ? 'submit' : ''; };
 

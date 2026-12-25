@@ -77,6 +77,7 @@ def main():
                 if x and "<" not in x and len(x) < 40:
                     world[c].setdefault(SHORT.get(lang, lang), []).append(plain(x))
                     browser.add((c, SHORT.get(lang, lang), plain(x)))
+    twice = set()
     for line in (HERE / "world_words.txt").read_text("utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
@@ -89,7 +90,8 @@ def main():
             words = [plain(w) for w in words.split(",")]
             browser -= {(c, lang.strip(), w) for w in words}
             have = world.setdefault(c, {}).get(lang.strip(), [])
-            world[c][lang.strip()] = words + have  # what was written by hand comes first
+            world[c][lang.strip()] = have + words if (c, lang.strip()) in twice else words + have  # what was written by hand comes first, and of two lines the first
+            twice.add((c, lang.strip()))
     n, first = 0, {}
     hand = {(c, l, w) for c in world for l in world[c] for w in world[c][l]} - {(c, l, w) for (c, l, w) in browser}
     for c in world:
