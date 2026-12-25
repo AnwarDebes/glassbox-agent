@@ -1,6 +1,6 @@
 // Eyes for the general agent: every control a person could use on this page, with the name a person would call it by.
 // gbxScan() returns {cands, title, url, dialog}; the elements are kept in globalThis.__gbxScanEls by id.
-// Unlike page.js (which keeps to the survey and leaves out menus and footers) this lists the whole page,
+// Unlike the form reader (form.js) this lists the whole page,
 // open shadow roots included. Frames are scanned one by one by the engine.
 globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const wantCtx = !opts || opts.ctx !== false;  // the text around each control is slow to read on a long page; only some steps need it

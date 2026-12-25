@@ -6,6 +6,7 @@
 //   gbxNewWay(way, pairs, now)    -> the steps with the new values, or null when something that is different is not found in any step
 //   gbxStepSay(step)              -> one step in words
 //   gbxCutWay(steps)              -> the steps without the detours: what led away and came back to the same place
+//   gbxShortWay(steps)            -> without looking around: a control that was in sight from the start is pressed at once (steps still hold what was in sight: sees, url, front)
 (() => {
   const low = s => gbxPlain(String(s || '')).trim();
   // a day or a clock is typed in many ways: the new one is written the way the old one was
@@ -38,12 +39,17 @@
     return p.old !== p.new && rx.test(s) ? s.replace(rx, () => p.new) : null; };
   globalThis.gbxNewWay = (w, pairs, at = Date.now()) => { const now = {then: new Date(w.made || at), now: new Date(at)}, steps = w.steps.map(s => ({...s})); const later = [], hold = v => '\uE000' + String.fromCharCode(0xE100 + later.push(v) - 1) + '\uE001';
     // a new value is put in behind a mark first, so that "Ada" -> "Tom" never touches what "ada@example.com" has become
-    const put = p => { let used = false; for (const s of steps) for (const k of ['value', 'item', 'label', 'k']) { if (s.secret || s.fact || !s[k]) continue; let x = swap(s[k], p, now); if (x !== null) { if (k === 'value' && p.clock && /^\d\d:\d\d$/.test(s[k]) && /^\d:/.test(x)) x = '0' + x; const rest = p.new && x.includes(p.new) && !s[k].includes(p.new) ? x.split(p.new).join(hold(p.new)) : hold(x); s[k] = rest; used = true; } } return used; };
+    const put = p => { let used = false; for (const s of steps) for (const k of ['value', 'item', 'label', 'k']) { if (s.secret || s.fact || !s[k]) continue; let x = swap(s[k], p, now); if (x !== null) { if (k === 'label' && !s.row && !['type', 'choose', 'file'].includes(s.do)) steps.other = true; if (k === 'value' && p.clock && /^\d\d:\d\d$/.test(s[k]) && /^\d:/.test(x)) x = '0' + x; const rest = p.new && x.includes(p.new) && !s[k].includes(p.new) ? x.split(p.new).join(hold(p.new)) : hold(x); s[k] = rest; used = true; } } return used; };
     for (const p of [...pairs].sort((a, b) => b.old.length - a.old.length)) if (!put(p) && !(p.parts && [...p.parts].sort((a, b) => b.old.length - a.old.length).every(put))) return null;
     for (const s of steps) for (const k of ['value', 'item', 'label', 'k']) if (s[k]) s[k] = String(s[k]).replace(/\uE000([\uE100-\uF8FE])\uE001/g, (_, c) => later[c.charCodeAt(0) - 0xE100]); return steps; };
 
   globalThis.gbxStepSay = s => { const at = s.item && low(s.item) !== low(s.label) ? ' at \u201c' + s.item + '\u201d' : '', n = '\u201c' + (s.label || s.place || 'the field') + '\u201d', v = s.secret ? 'my ' + s.secret : s.fact ? 'my ' + s.fact : '\u201c' + (s.value || '') + '\u201d';
     switch (s.do) { case 'open': return 'Open ' + s.value; case 'type': return (s.value === '' && !s.secret && !s.fact ? 'Empty ' + n : 'Type ' + v + ' into ' + n) + at + (s.enter ? ' and press Enter' : ''); case 'choose': return 'Choose ' + v + ' in ' + n + at; case 'on': return 'Turn on ' + n + at; case 'off': return 'Turn off ' + n + at; case 'key': return 'Press ' + s.value; case 'file': return 'Give the file ' + v + ' to ' + n; case 'double': return 'Double-click ' + n + at; case 'menu': return 'Right-click ' + n + at; default: return 'Click ' + n + at; } };
+
+  // From the end to the start: the control of a step was already in sight some steps earlier, and all that happened in between was looking around
+  // (the menu of the website, a tab, a box closed again): the way goes straight there. What was typed, chosen, switched or pressed on the page itself stays.
+  globalThis.gbxShortWay = steps => { const name = s => s.k + '#' + (s.n || 0) + '|' + low(s.item || ''), moved = i => { const a = steps[i]; return a.do === 'key' ? /^esc/i.test(a.value) : a.do === 'click' && (!!a.look || a.kind === 'tab'); };
+    const out = []; let i = steps.length - 1; while (i >= 0) { const s = steps[i]; out.unshift(s); let j = i; if (s.do !== 'open' && s.do !== 'key') for (let k = i - 1; k >= 0 && moved(k); k--) if (steps[k].sees && steps[k].sees.has(name(s)) && (steps[k].front === s.front)) j = k; i = j - 1; } return out; };
 
   // The page is exactly as it was some steps ago (at: address, texts and the state of every control): the way there and back is left out
   globalThis.gbxCutWay = steps => { const out = []; for (const s of steps) { const back = s.at ? out.findIndex((x, i) => x.at === s.at && out.slice(i + 1).some(y => y.at !== s.at) && (/^=/.test(s.at) || out.slice(i).every(y => ['click', 'menu', 'double', 'open'].includes(y.do) && !y.done))) : -1; if (back >= 0) out.length = back; const last = out[out.length - 1]; if (last && last.do === 'type' && s.do === 'type' && last.k === s.k && last.n === s.n && last.item === s.item && last.f === s.f && last.label === s.label) out.pop(); out.push(s); } return out; };

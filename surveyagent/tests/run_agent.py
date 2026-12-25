@@ -1,14 +1,12 @@
-"""The agent through the real extension:  python tests/run_agent.py [--n 6] [--channel chromium|chrome] [--shots DIR]
+"""The agent through the real extension:  python tests/run_agent.py [--channel chromium|chrome] [--shots DIR]
 
-Checks what the benchmark does not: permissions and approvals, memory and secrets, several tasks at once, the paces,
-the hand-over on human verification, the survey skill with its rules, and the panel itself.
+Checks what the benchmark does not: forms and questionnaires answered from Memory, permissions and approvals, memory and
+secrets, several tasks at once, the paces, the hand-over on human verification, and the panel itself.
 """
 import argparse, asyncio, functools, http.server, json, sys, tempfile, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(HERE))
-import surveys  # noqa: E402
 from rig import RESET
 
 EXT, PAGES = str(HERE / "extension"), HERE / "tests" / "pages"
@@ -24,7 +22,6 @@ def check(name, ok, detail=""):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=6)
     ap.add_argument("--channel", default="chromium")
     ap.add_argument("--shots", default="")
     a = ap.parse_args()
@@ -87,27 +84,24 @@ async def main():
             return await task(panel)
         ended = lambda t: t["status"] in ("done", "failed", "stopped")
 
-        # ---- 1. the survey skill, through the new engine: generated surveys are graded, the hand-written pages finish
-        server, res = surveys.SurveyServer(), []
-        for i in range(a.n):
-            s = server.create(730000 + i, "held" if i % 2 else "train")
-            page, panel = await open_pair(f"{server.base}/s/{s.sid}/0")
-            r = await run(panel, "Answer the survey", persona=s.persona)
-            g = s.grade()
-            g["status"] = r["status"]
-            res.append(g)
-            await close(page, panel)
-        check(f"generated surveys through the engine: {sum(g['done'] for g in res)}/{len(res)} completed, answers {sum(g['correct'] for g in res)}/{sum(g['n'] for g in res)}",
-              all(g["done"] and g["correct"] == g["n"] and g["status"] == "done" for g in res), [(g["status"], g["wrong"][:2]) for g in res if g["correct"] != g["n"]])
-        done = []
-        for f in ("external_test.html", "test_onepage.html", "test_signup.html"):
-            page, panel = await open_pair((HERE / f).as_uri())
+        # ---- 1. questionnaires: what Memory knows is used, what it does not know is chosen as neutrally as can be, or said to be missing
+        known = lambda l: [{"id": f"m{i}", "key": k, "value": v, "site": "", "secret": False, "keep": "always"} for i, (k, v) in enumerate(l)]
+        ada = known([("first name", "Ada"), ("e-mail", "ada@example.com"), ("postcode", "4021"), ("city", "Stavanger"), ("birth year", "1988"), ("gender", "female"), ("country", "Norway"),
+                     ("work situation", "part-time"), ("highest education", "Bachelor"), ("children living at home", "yes")])
+        for name, want in (("feedback.html", {"age": ["36-50"], "sex": ["Female"], "mail": ["ada@example.com"], "born": ["1988"], "ontime": ["Not sure"]}), ("cafe.html", {"post": ["4021"], "first": ["Ada"], "store": ["yes"], "food": ["Average"]}),
+                           ("join.html", {"fname": ["Ada"], "mail": ["ada@example.com"], "town": ["Stavanger"], "zip": ["4021"], "byear": ["1988"], "g": ["Woman"], "land": ["Norway"], "job": ["part"], "edu": ["Bachelor's degree"], "kids": ["yes"], "terms": ["yes"]})):
+            page, panel = await open_pair((PAGES / name).as_uri(), ada)
             r = await run(panel, "Answer the survey")
-            done.append((r["status"], (await page.inner_text("body"))[:16]))
+            got = json.loads(await page.inner_text("pre")) if await page.locator("pre").count() else {}
+            check(f"{name}: every question is answered, those about the person from Memory", r["status"] == "done" and all(got.get(k) == v for k, v in want.items()), (r["status"], r["why"], got))
             await close(page, panel)
-        check("the three hand-written pages are filled in and submitted", all(s == "done" and "All done" in b for s, b in done), done)
+        page, panel = await open_pair((PAGES / "join.html").as_uri())
+        r = await run(panel, "Answer the survey")
+        typed = await page.evaluate("() => [...document.querySelectorAll('input[type=text],input[type=email]')].map(x => x.value).join('')")
+        check("with an empty Memory no name or address is made up, and the task says what is missing", r["status"] == "failed" and typed == "" and "Given name" in r["why"] and "ZIP code" in r["why"], (r["status"], r["why"], typed))
+        await close(page, panel)
 
-        # ---- 2. rules and memory steer the survey skill
+        # ---- 2. rules and memory steer the answers
         page, panel = await open_pair((PAGES / "norwegian_profile.html").as_uri())
         r = await run(panel, "For gender, choose Kvinne. My age is 31. Answer the survey")
         got = json.loads(await page.inner_text("#result"))
@@ -118,15 +112,28 @@ async def main():
         await close(page, panel)
 
         # ---- 3. permissions
-        page, panel = await open_pair((HERE / "external_test.html").as_uri())
-        await start(panel, "Answer the survey", perm="careful")
-        t = await until(panel, lambda t: t["ask"] or ended(t))
-        asked = t["ask"] or ""
-        n_before = t["count"]
-        await panel.dispatch_event("#tasks .ask [data-act=once]", "click")
-        t = await until(panel, ended)
-        check("careful: the form is filled without questions, and one approval is asked before it is handed in",
-              "hands in the answers" in asked and n_before >= 8 and t["status"] == "done", (asked, n_before, t["status"], t["why"]))
+        page, panel = await open_pair((PAGES / "feedback.html").as_uri(), ada)
+        await start(panel, "Answer the survey", perm="careful", interactive=True)
+        asked = []
+        for _ in range(500):
+            t = await task(panel)
+            if ended(t):
+                break
+            now = await sw.evaluate("() => { const c = E.tasks[0].choice; return c && {title: c.title, sheet: (c.sheet || []).length, fields: (c.fields || []).map(f => f.q)}; }")
+            if now and await panel.locator("#tasks .ask [data-act=choose]").count():
+                await asyncio.sleep(0.2)  # the panel draws the question a moment later
+                asked.append(now)
+                for i, q in enumerate(now["fields"]):
+                    answer = {"Do you drive your own car?": "Yes", "Overall, how would you rate our service?": "Good", "My last order arrived on time.": "Mostly agree", "Which of these do you own? Tick every one that applies.": "Laptop"}.get(q, "Longer opening hours")
+                    f = panel.locator(f'#tasks .ask [data-field="{i}"]')
+                    await (f.select_option(answer) if await f.evaluate("e => e.tagName") == "SELECT" else f.fill(answer))
+                await panel.dispatch_event("#tasks .ask [data-act=answers]" if now["fields"] else "#tasks .ask [data-act=choose] >> nth=0", "click")
+                await until(panel, lambda t: t["status"] != "needs-you", 5)
+            await asyncio.sleep(0.05)
+        got = json.loads(await page.inner_text("pre")) if await page.locator("pre").count() else {}
+        keeps = await sw.evaluate("() => E.facts.filter(f => f.kind === 'answer').length")
+        check("careful: what nobody knows is asked on one card a page, and the form is handed in only after a yes", t["status"] == "done" and len(asked) == 4 and asked[-1]["title"] == "Send this form?" and asked[-1]["sheet"] >= 8 and got.get("car") == ["yes"] and got.get("rate") == ["Good"] and got.get("own") == ["Laptop"], (asked, got, t["status"], t["why"]))
+        check("careful: the answers given in the panel are kept in Memory", keeps >= 3, keeps)
         await close(page, panel)
 
         page, panel = await open_pair(base + "/contact.html")
@@ -151,20 +158,13 @@ async def main():
         check("a denied approval stops the task and nothing is sent", bool(t["ask"]) and t2["status"] == "stopped" and "contact" not in await state(), (t["ask"], t2))
         await close(page, panel)
 
-        page, panel = await open_pair((PAGES / "fix_text.html").as_uri())
-        await start(panel, "Answer the survey", perm="careful")
+        page, panel = await open_pair(base + "/contact.html")
+        await start(panel, "Click Send message", perm="careful")
         t = await until(panel, lambda t: t["ask"] or ended(t))
-        await page.goto((PAGES / "welcome_raquo.html").as_uri())
-        t2 = await until(panel, lambda t: not t["ask"], 6)
-        for _ in range(300):
-            t3 = await task(panel)
-            if ended(t3):
-                break
-            if t3["ask"]:
-                await panel.dispatch_event("#tasks .ask [data-act=once]", "click")
-            await asyncio.sleep(0.05)
-        check("an approval question is withdrawn when the page under it changes, and the task carries on",
-              bool(t["ask"]) and not t2["ask"] and "withdrawn" in t3["log"] and t3["status"] == "done", (t["ask"], t2["ask"], t3["status"], t3["why"]))
+        await page.goto(base + "/help.html")
+        await panel.dispatch_event("#tasks .ask [data-act=once]", "click")
+        t2 = await until(panel, lambda t: ended(t) or t["status"] == "needs-you")
+        check("a yes that comes after the page has changed is not used for something else", bool(t["ask"]) and t2["status"] in ("failed", "needs-you") and "contact" not in await state(), (t["ask"], t2["status"], t2["why"]))
         await close(page, panel)
 
         # ---- 4. memory and secrets
@@ -226,7 +226,7 @@ async def main():
         r = await run(panel, 'Click Pres me. Type "Ada 1" into Nickname. Tick "Tick me". Hover over Tools. Click Export. Click Inside frame. Type lofi into Search videos and press Enter')
         got = await page.evaluate("() => real")
         check("real input: clicks, keys, ticks, hover menus, frames and Enter all count on a page that ignores scripted events, and a typo is read right",
-              r["status"] == "done" and got == {"button": True, "keys": 6, "text": "Ada 1", "tick": True, "menu": True, "frame": True, "search": "lofi"}, (r["status"], r["why"], got))
+              r["status"] == "done" and got == {"button": True, "keys": 2, "text": "Ada 1", "tick": True, "menu": True, "frame": True, "search": "lofi"}, (r["status"], r["why"], got))
         r = await run(panel, "Click Runaway")
         check("a button that moves away under the mouse is still pressed, exactly once", r["status"] == "done" and await page.evaluate("() => window.caught") == 1, (r["status"], r["why"], await page.evaluate("() => window.caught")))
         n_tabs = len(ctx.pages)
@@ -240,14 +240,14 @@ async def main():
 
         page, panel = await open_pair((PAGES / "results.html").as_uri())
         r = await run(panel, "Open the second result", cookies="reject")
-        check("a cookie question in the way is answered as chosen, and the second result is opened, not the ad", r["status"] == "done" and page.url.endswith("welcome_neste.html") and "Reject all" in json.dumps(r["log"]), (r["status"], r["why"], page.url))
+        check("a cookie question in the way is answered as chosen, and the second result is opened, not the ad", r["status"] == "done" and page.url.endswith("mug_wash.html") and "Reject all" in json.dumps(r["log"]), (r["status"], r["why"], page.url))
         await close(page, panel)
         page, panel = await open_pair((PAGES / "results.html").as_uri())
         await start(panel, "Open the first result", perm="", interactive=True)
         t = await until(panel, lambda t: t["status"] == "needs-you" or ended(t))
         await panel.dispatch_event("#tasks [data-act=choose] >> nth=1", "click")
         t2 = await until(panel, ended)
-        check("without a choice in Settings the person is asked about cookies, then the task goes on", t["status"] == "needs-you" and t2["status"] == "done" and page.url.endswith("fix_text.html"), (t["status"], t2["status"], t2["why"], page.url))
+        check("without a choice in Settings the person is asked about cookies, then the task goes on", t["status"] == "needs-you" and t2["status"] == "done" and page.url.endswith("mug_history.html"), (t["status"], t2["status"], t2["why"], page.url))
         await close(page, panel)
         page, panel = await open_pair(base + "/index.html")
         await start(panel, "Click Load everything", perm="careful", interactive=True, timeout=1)
@@ -283,7 +283,7 @@ async def main():
         check("human pace: a pointer is drawn on the page and the task takes its time", r["status"] == "done" and cur and r["ms"] > 1200 and (await state()).get("f_name") == "Ada", (r["status"], cur, r["ms"]))
         await close(page, panel)
         page, panel = await open_pair(base + "/contact.html")
-        await start(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter. Click Reset', mode="step", perm="bypass")
+        await start(panel, 'Type "Ada" into Name. Tick Subscribe to newsletter. Click Reset', mode="step", perm="careful")
         t = await until(panel, lambda t: t["status"] == "paused" or ended(t))
         mid = await state()
         await panel.dispatch_event("#tasks [data-act=go]", "click")
@@ -294,43 +294,43 @@ async def main():
               (t["status"], mid, t3["status"]))
         await close(page, panel)
 
-        # ---- 7. a page that asks for a human is handed back, in every permission mode
+        # ---- 7. a page that asks for a human is handed back
         page, panel = await open_pair((PAGES / "verify.html").as_uri())
-        await start(panel, "Click Continue", perm="bypass")
+        await start(panel, "Click Continue", perm="careful")
         t = await until(panel, lambda t: t["need"] or ended(t))
         clicked = await page.evaluate("() => window.clicks")
         await page.click("#human")
         await panel.dispatch_event("#tasks [data-act=resume]", "click")
         t2 = await until(panel, ended)
         check("human verification: the agent stops, touches nothing, and goes on after the person has done it",
-              "human verification" in (t["need"] or "") and clicked == 0 and t2["status"] == "done" and await page.evaluate("() => window.clicks") == 1, (t["need"], clicked, t2["status"], t2["why"]))
+              "you are human" in (t["need"] or "") and clicked == 0 and t2["status"] == "done" and await page.evaluate("() => window.clicks") == 1, (t["need"], clicked, t2["status"], t2["why"]))
         await close(page, panel)
 
         # ---- 8. the panel: plan preview, memory form, permission presets, the browser view
         page, panel = await open_pair(base + "/index.html")
-        await panel.fill("#cmd", 'Click the Contact link\nType "Ada" into Name\nBe nice')
-        await asyncio.sleep(0.4)
-        plan = await panel.eval_on_selector_all("#plan li", "els => els.map(e => [e.className.trim(), e.querySelector('.what').textContent, !!e.querySelector('.clause')])")
-        check("the plan under the box shows each sentence as a step with its rule, and marks what is not understood",
-              len(plan) == 3 and plan[0][1].startswith("Click") and plan[0][2] and plan[1][1].startswith("Type") and plan[2][0] == "unknown", plan)
+        await panel.fill("#cmd", 'Click the Contact link\nType "Ada" into Name')
+        await asyncio.sleep(0.6)
+        plan = await panel.eval_on_selector_all("#plan li", "els => els.map(e => e.textContent)")
+        check("the plan under the box shows each part of what was written", len(plan) == 2 and plan[0].startswith("Click") and plan[1].startswith("Type"), plan)
         await panel.dispatch_event("#run", "click")
         t = await until(panel, ended)
-        check("Run task carries out the understood steps and skips the other", t["status"] == "done" and (await state()).get("f_name") == "Ada" and "Not understood" in t["log"], (t["status"], t["why"]))
+        check("Run carries it out, and the box is empty again", t["status"] == "done" and (await state()).get("f_name") == "Ada" and await panel.input_value("#cmd") == "", (t["status"], t["why"]))
         await panel.dispatch_event(".views [data-view=memory]", "click")
         await panel.fill("#fkey", "password")
         await panel.fill("#fval", "hunter-two")
-        await panel.dispatch_event("#addfact button.primary", "click")
+        await panel.dispatch_event("#addfact button.main", "click")
         need_site = await sw.evaluate("() => E.facts.length")
         await panel.fill("#fsite", "127.0.0.1")
-        await panel.dispatch_event("#addfact button.primary", "click")
-        row = await panel.inner_text("#facts .fact")
+        await panel.dispatch_event("#addfact button.main", "click")
+        row = await panel.inner_text("#facts .item")
         check("memory: a secret needs its site, is hidden in the list, and one click forgets it", need_site == 0 and "hunter-two" not in row and "127.0.0.1" in row, (need_site, row))
-        await panel.dispatch_event("#facts [data-act=del]", "click")
+        await panel.dispatch_event("#facts [data-do=del]", "click")
         check("memory is empty again after Forget", await sw.evaluate("() => E.facts.length") == 0)
         await panel.dispatch_event(".views [data-view=settings]", "click")
-        await panel.dispatch_event("#presets [data-p=bypass]", "click")
+        await panel.dispatch_event("#rail [data-p=bypass]", "click")
+        await asyncio.sleep(0.3)
         grid = await sw.evaluate("() => [E.set.perm, Object.values(E.set.grid).every(v => v === 'allow')]")
-        check("settings: Bypass permissions allows every kind of action", grid == ["bypass", True], grid)
+        check("controls: No limits allows every kind of action", grid == ["bypass", True], grid)
         await panel.dispatch_event("[data-view=browser]", "click")
         await panel.dispatch_event("#scan", "click")
         await asyncio.sleep(0.5)

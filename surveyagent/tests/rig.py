@@ -4,7 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 EXT = os.environ.get("TSETLIN_EXT") or str(HERE / "extension")  # another copy can be tested while this one is being worked on
-RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; E.troubles = []; E.docs = []; E.apps = []; E.likes = []; taste = null;
+RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; E.ways = []; E.troubles = []; E.docs = []; E.apps = []; E.likes = []; taste = null;
   Object.assign(E.set, {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', real: true, timeout: 6, notify: false}); E.set.guard.cookies = 'ask'; E.tally = {day: '', n: 0}; E.changed(); }"""
 
 

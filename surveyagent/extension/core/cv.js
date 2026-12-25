@@ -11,7 +11,7 @@
     ['first_name', /(first|given|fore?) ?name|fornavn/], ['middle_name', /middle ?name|mellomnavn/], ['last_name', /(last|family|sur) ?name|etternavn|slektsnavn/], ['preferred_name', /nick ?name|preferred name|kallenavn/],
     ['username', /user ?name|brukernavn|log ?in/], ['password', /pass ?word|passord/],
     ['postcode', /post ?(code|al|nummer|nr)|zip/], ['city', /city|town|by\b|poststed|sted\b/], ['country', /country|\bland\b/], ['region', /county|region|state\b|fylke/], ['address', /address|street|adresse|gate\b/],
-    ['birthdate', /birth ?da|date of birth|f\u00f8dselsdato|f\u00f8dt|born/], ['age', /\bage\b|\balder\b/], ['gender', /gender|\bsex\b|kj\u00f8nn/], ['nationality', /national|citizen|statsborger/],
+    ['birthdate', /birth ?(?:da|year)|(?:date|year) of birth|f\u00f8dsels(?:dato|\u00e5r)|f\u00f8dt|born/], ['age', /\bage\b|\balder\b/], ['gender', /gender|\bsex\b|kj\u00f8nn/], ['nationality', /national|citizen|statsborger/],
     ['notice_period', /notice|oppsigelse/], ['start_date', /start ?da|start\b|available|availability|begynne|tiltred|ledig fra/], ['salary_expectation', /salary|\bpay\b|l\u00f8nn/],
     ['visa_sponsorship', /visa|sponsor/], ['work_permit', /work (permit|permission|authori)|permit|arbeidstillatelse|oppholdstillatelse/], ['relocation', /relocat|flytte/], ['remote_preference', /remote|home office|hjemmekontor|hybrid/],
     ['drivers_license', /driv|licen[sc]e|f\u00f8rerkort|sertifikat klasse/], ['employment_type', /employment type|full.?time|part.?time|stillingsprosent|heltid|deltid/], ['years_experience', /years.*experience|experience.*years|\u00e5rs? erfaring/],
@@ -31,7 +31,7 @@
     for (const f of facts) { if (f.secret || (f.site && !f.kind)) continue;
       const list = {work: 'work', education: 'education', skill: 'skills', language: 'languages', certificate: 'certificates', project: 'projects', volunteer: 'volunteer', reference: 'references', interest: 'interests', answer: 'answers'}[f.kind];
       if (list) { p[list].push({...f.data, id: f.id}); continue; }
-      const k = f.kind === 'summary' ? 'summary' : gbxFactKey(f.key); if (k === 'summary') p.summary = f.value; else if (k && !b[k]) b[k] = f.value; }
+      const k = f.kind === 'summary' ? 'summary' : gbxFactKey(f.key); if (k === 'summary') p.summary = f.value; else if (k && !b[k]) b[k] = f.value; else if (!k && !f.kind && f.key && f.value) p.answers.push({q: f.key, a: f.value, id: f.id, name: true}); }  // a fact with a name of its own answers the question that holds its name
     if (!b.full_name && (b.first_name || b.last_name)) b.full_name = [b.first_name, b.middle_name, b.last_name].filter(Boolean).join(' ');
     if (b.full_name) { const w = b.full_name.trim().split(/\s+/); if (!b.first_name) b.first_name = w.length > 2 ? w.slice(0, -1).join(' ') : w[0]; if (!b.last_name && w.length > 1) b.last_name = w[w.length - 1]; }
     const key = x => String(x.to || '9999') + '|' + String(x.from || '');  // what still goes on comes first, then the latest

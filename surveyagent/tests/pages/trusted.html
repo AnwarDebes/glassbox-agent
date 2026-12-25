@@ -2,7 +2,7 @@
 <style>#sub{display:none}#menu:hover #sub{display:block}</style></head><body><h1>Only real input counts here</h1>
 <button id="b">Press me</button> <input id="t" aria-label="Nickname"> <label><input type="checkbox" id="c"> Tick me</label>
 <div id="menu" tabindex="0" style="width:200px"><span>Tools</span><div id="sub"><button id="s">Export</button></div></div>
-<form id="f" role="search"><input id="q" type="search" aria-label="Search videos"></form><a href="fix_text.html" target="_blank">Open the other page</a>
+<form id="f" role="search"><input id="q" type="search" aria-label="Search videos"></form><a href="mug_history.html" target="_blank">Open the other page</a>
 <button id="mv" style="position:absolute;left:600px;top:60px">Runaway</button><iframe id="fr" style="width:300px;height:70px;margin-top:900px" srcdoc="<button onclick='parent.got(event,`frame`)'>Inside frame</button>"></iframe>
 <script>mv.onclick = () => { window.caught = (window.caught || 0) + 1; }; mv.onmouseenter = () => { if (!window.ran) { window.ran = 1; mv.style.top = '300px'; } };
 window.real = {}; window.got = (e, k, v) => { if (e.isTrusted) real[k] = v === undefined ? true : v; else real.fake = (real.fake || 0) + 1; };

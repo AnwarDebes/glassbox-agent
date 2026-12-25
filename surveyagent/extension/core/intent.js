@@ -14,6 +14,8 @@
 
   // ---- sentences; a full stop after "Dr", "No", "St", one letter or the day in "5. Mai" ends none
   const SHORT = /(?<![\p{L}\p{N}])(?:dr|mr|mrs|ms|prof|st|ave|blvd|rd|mt|ft|no|nos|nr|vs|etc|approx|ca|inc|ltd|co|corp|jr|sr|e\.g|i\.e|a\.m|p\.m|fig|vol|dept|est|min|max|bl\.a|f\.eks|z\.b|str|tel|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|okt|nov|dec|dez|des|\p{Lu}|\d{1,2}(?=$))$/iu;
+  // "My age is 31. Answer the survey" are two sentences; "on the 31. December" is one
+  const ANEW = new RegExp('^\\.\\s+(?:(?:i|my|please|then|also|use|jeg|min|mitt|mine)(?!\\p{L})|(?:' + VERBS + ')(?=\\s|$))', 'iu');
   globalThis.gbxSplit = text => {
     const parts = [];
     for (const line of String(text || '').split(/\r?\n/)) {
@@ -23,7 +25,7 @@
         if (ch === '"') quote = !quote; else if (ch === '\u201c') quote = true; else if (ch === '\u201d') quote = false;
         else if (ch === "'" && quote !== true && /(?:^|[\s(,:])$/.test(line.slice(0, i)) && /^'[^\s'][^']*(?:'(?=\p{L})[^']*)*'(?![\p{L}\p{N}])/u.test(rest)) quote = "'"; else if (ch === "'" && quote === "'" && !/^'\p{L}/u.test(rest)) quote = false;
         if (!quote) {
-          if (ch === ';' || ((ch === '.' || ch === '!') && /\s/.test(line[i + 1] || ' ') && !(ch === '.' && SHORT.test(cur) && /^\.\s+\S/.test(rest)))) { push(); continue; }
+          if (ch === ';' || ((ch === '.' || ch === '!') && /\s/.test(line[i + 1] || ' ') && !(ch === '.' && SHORT.test(cur) && /^\.\s+\S/.test(rest) && !(/\d$/.test(cur) && /^\.\s+\p{Lu}/u.test(rest) && ANEW.test(rest))))) { push(); continue; }
           let m = /^,?\s+(?:and\s+)?(?:then|after that|afterwards|deretter|s\u00e5)[,\s]+/i.exec(rest) ||
                   new RegExp('^,?\\s+(?:and|og)\\s+(?=(?:then\\s+)?(?:' + VERBS + ')(?=\\s|$))', 'i').exec(rest) ||
                   (/^(?:if|when|whenever|for|on|in|at|into|hvis|n\u00e5r|i)\b/i.test(cur.trim()) ? null : new RegExp('^,\\s+(?=(?:' + VERBS + ')(?=\\s|$))', 'i').exec(rest));  // "For gender, choose X" is one rule
@@ -283,7 +285,12 @@
   // A reading stands only when the sentence says nothing that this kind of step has no place for (core/refuse.js).
   const may = (L, src) => L && L.length && (!globalThis.gbxRefuse || L.every(x => !gbxRefuse(x, src))) ? L : null;
   // One sentence → one step. The model's best supported class whose details can be read wins.
+  // what somebody says about themself is something to remember: "I was born in 1988", "I am 31 years old", "I live in Bergen"
+  const ME = [[/^(?:i|jeg) (?:was|am|er|ble|vart) (?:born|f\u00f8dt) (?:on |in |the |i |den )*(.*\d.*)$/i, 'birth date'], [/^(?:i am|i'm|i\u2019m|jeg er) (\d{1,3})(?: years?(?: old| of age)?| \u00e5r(?: gammel| gamal)?)?$/i, 'age'],
+    [/^(?:i live|i am living|i'm living|i\u2019m living|jeg bor) (?:in|i|p\u00e5) ([\p{Lu}\p{Lt}][^,.;]{1,40})$/u, 'city'], [/^(?:i am|i'm|i\u2019m|jeg er) (?:an? |en |ei )?((?:fe)?male|(?:wo)?man|kvinne|mann|dame)$/i, 'gender'], [/^(?:my name is|i am called|jeg heter) (\p{Lu}[^,;]{1,60})$/u, 'full name']];
+  const aboutMe = src => { const s = String(src || '').trim().replace(/[.!]+$/, ''); for (const [rx, key] of ME) { const m = rx.exec(s) || rx.exec(s.replace(/^./, x => x.toLowerCase())); if (m) return {type: 'remember', key, value: m[1].trim(), site: '', secret: false, src, standing: false, rule: '', score: 1, text: gbxDescribe({type: 'remember', key, value: m[1].trim(), site: ''})}; } return null; };
   globalThis.gbxParseStep = src => {
+    const me = aboutMe(src); if (me) return me;
     const g = globalThis.gbxGoal && may(gbxGoal(src), src);
     if (g) return g[0];
     const m = mask(src), feats = gbxIntentFeatures(src), model = GBX_AGENT.intent, sc = gbxBrain('intent', feats);
@@ -316,7 +323,7 @@
     return out.map((s, i) => ({...s, id: 's' + (i + 1)})); };
   const parse = text => {
     let host = '';  // the site this task has gone to: "search for" then means that site's own search
-    return gbxSplit(text).flatMap(src => (globalThis.gbxTalk && may(gbxTalk(src), src)) || (globalThis.gbxGoal && may(gbxGoal(src), src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [(may([gbxGuessGoal(src)].filter(Boolean), src) || [])[0] || x] : [x])(gbxParseStep(src))).map((s, i) => {
+    return gbxSplit(text).flatMap(src => (x => x && [x])(aboutMe(src)) || (globalThis.gbxTalk && may(gbxTalk(src), src)) || (globalThis.gbxGoal && may(gbxGoal(src), src)) || (x => x.type === 'unknown' && globalThis.gbxGuessGoal ? [(may([gbxGuessGoal(src)].filter(Boolean), src) || [])[0] || x] : [x])(gbxParseStep(src))).map((s, i) => {
       if (s.type === 'search' && host && !s.web && !/google|\bweb\b|internet|online|nettet/i.test(s.src)) { s.here = host; s.text = 'Search for ' + q(s.q) + ' on ' + host; }
       if (s.type === 'open' && s.url) { try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) {} } else if (s.type === 'sitesearch' || (s.type === 'goal' && s.host)) host = (s.site || s.host).replace(/^www\./, '');
       else if (['search', 'switchtab', 'newtab', 'back'].includes(s.type) && !s.here) host = '';

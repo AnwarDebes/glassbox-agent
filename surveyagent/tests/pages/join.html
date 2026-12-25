@@ -1,10 +1,10 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Join the panel</title>
+<html><head><meta charset="utf-8"><title>Join the club</title>
 <style>body{font-family:Arial,Helvetica,sans-serif;background:#eef2f6;margin:0}.box{max-width:520px;margin:34px auto;background:#fff;padding:24px 28px;border-radius:12px;box-shadow:0 2px 10px #0002}
 .f{margin:14px 0}.f>span{display:block;font-size:13px;color:#445;margin-bottom:4px}.f input[type=text],.f input[type=email],.f select{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:6px}
 .pane{display:none}.pane.show{display:block}.warn{color:#c0392b;font-size:13px;display:none}.f.miss .warn{display:block}
 .chip{display:inline-block;margin:3px 6px 3px 0}.go{background:#2d6cdf;color:#fff;border:0;padding:10px 18px;border-radius:6px;font-size:15px;cursor:pointer}.alt{background:none;border:0;color:#2d6cdf;cursor:pointer;margin-right:12px}</style></head><body>
-<div class="box"><h1>Join our test panel</h1>
+<div class="box"><h1>Join our club</h1>
 <form id="f" onsubmit="return false">
 <div class="pane show"><h3>Step 1 of 2: about you</h3>
  <div class="f" data-req="fname"><span>Given name</span><input type="text" name="fname"><div class="warn">This field is required.</div></div>
@@ -27,7 +27,7 @@
  <div class="f" data-req="edu"><span>Highest education you have finished</span><select name="edu"><option value="">Select</option><option>Primary school</option><option>Secondary school</option><option>Bachelor's degree</option><option>Master's degree</option><option>Doctorate</option></select><div class="warn">This field is required.</div></div>
  <div class="f" data-req="kids"><span>Do you have children living at home?</span><label class="chip"><input type="radio" name="kids" value="yes"> Yes</label><label class="chip"><input type="radio" name="kids" value="no"> No</label><div class="warn">This field is required.</div></div>
  <div class="f"><label><input type="checkbox" name="news" value="yes"> Send me the monthly newsletter</label></div>
- <div class="f" data-req="terms"><label><input type="checkbox" name="terms" value="yes"> I agree to the panel terms and consent to take part</label><div class="warn">This field is required.</div></div>
+ <div class="f" data-req="terms"><label><input type="checkbox" name="terms" value="yes"> I agree to the terms of the club</label><div class="warn">This field is required.</div></div>
  <button type="button" class="alt" onclick="step(-1)">Back</button><button type="button" class="go" onclick="step(1)">Create my profile</button>
 </div>
 </form></div>

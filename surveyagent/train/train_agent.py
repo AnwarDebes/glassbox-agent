@@ -16,14 +16,14 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(HERE.parent))
-from gbx.tm import TsetlinMachine  # noqa: E402
+sys.path.insert(0, str(HERE / "train"))
+from tm import TsetlinMachine  # noqa: E402
 
 
 def fastlib():
     """The C trainer (tm_fast.c). Every gcc on the PATH is tried until one builds a library this Python can load
     (a 32-bit compiler in front of a 64-bit one is common on Windows); None when there is no usable compiler."""
-    so, src = HERE / ("tm_fast.dll" if os.name == "nt" else "tm_fast.so"), HERE / "tm_fast.c"
+    so, src = HERE / "data" / ("tm_fast.dll" if os.name == "nt" else "tm_fast.so"), HERE / "train" / "tm_fast.c"
     sig = [ctypes.c_void_p] * 4 + [ctypes.c_int] * 5 + [ctypes.c_double, ctypes.c_int, ctypes.c_int, ctypes.c_uint64]
 
     def load():
@@ -54,7 +54,7 @@ def matrix(rows, F):
 
 def fastexe():
     """The C trainer as a program: the fallback when the library cannot be loaded (see tm_fast.c)."""
-    exe, src = HERE / ("tm_fast.exe" if os.name == "nt" else "tm_fast.bin"), HERE / "tm_fast.c"
+    exe, src = HERE / "data" / ("tm_fast.exe" if os.name == "nt" else "tm_fast.bin"), HERE / "train" / "tm_fast.c"
     if not exe.exists() or exe.stat().st_mtime < src.stat().st_mtime:
         cc = shutil.which("gcc") or shutil.which("cc")
         if not cc or subprocess.run([cc, "-O3", "-DTM_MAIN", str(src), "-o", str(exe)], capture_output=True).returncode:

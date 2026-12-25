@@ -4,7 +4,7 @@
 //   E.run(text, opts)   start a task and resolve when it ends          E.tasks   every task, newest first
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
-const CORE = ['core/model.js', 'core/bring.js', 'core/page.js', 'core/features.js', 'core/tm.js', 'core/step.js', 'core/overlay.js',
+const CORE = ['core/bring.js', 'core/tm.js', 'core/overlay.js',
               'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
@@ -77,18 +77,6 @@ const E = globalThis.E = {
     }
     return null;
   },
-  persona() {
-    const v = (...k) => { const f = E.factFor(k, ''); return f && !f.secret ? f.value : ''; }, yes = s => /^(y|yes|ja|true|1)/i.test(s);
-    const pick = (s, table, def) => { const l = String(s).toLowerCase(); for (const k in table) if (table[k].test(l)) return k; return def; };
-    return {age: parseInt(v('age', 'alder'), 10) || 34, gender: /^(f|female|woman|kvinne)/i.test(v('gender', 'kj\u00f8nn', 'sex')) ? 'female' : 'male', country: v('country', 'land') || 'Norway',
-      employment: pick(v('employment', 'work', 'job'), {part: /part/, self: /self|freelanc|own/, student: /student/, retired: /retire|pension/, unemployed: /unemploy|not working/}, 'full'),
-      education: pick(v('education'), {primary: /primary/, high: /high|secondary/, master: /master/, phd: /phd|doctor/}, 'bachelor'),
-      children: yes(v('children', 'kids')), car: !/^(n|no|nei|false|0)/i.test(v('car') || 'yes'), household: parseInt(v('household', 'household size'), 10) || 2,
-      interests: (v('interests') || 'Music, Travel').split(',').map(s => s.trim()).filter(Boolean), devices: (v('devices') || 'Smartphone, Laptop').split(',').map(s => s.trim()).filter(Boolean),
-      disposition: pick(v('attitude', 'disposition', 'mood'), {neu: /neu/, neg: /neg/}, 'pos'), zip: v('postcode', 'zip', 'postal code') || '0150', city: v('city', 'town') || 'Oslo',
-      name: v('first name', 'name') || 'Alex', email: v('email') || 'test.user@example.com'};
-  },
-
   // ------------------------------------------------------------ tasks
   create(text, o = {}) {
     const steps = (o.mission ? [{type: 'mission', src: text, text: text.replace(/\s+/g, ' ').slice(0, 160), rule: ''}] : gbxParseTask(text)).map(s => ({...s, state: s.type === 'unknown' ? 'skip' : s.standing ? 'rule' : 'todo'}));
@@ -98,7 +86,7 @@ const E = globalThis.E = {
     const t = {id: newId('t'), auto: !!o.auto, plan: o.plan || '', name: o.name || kept.split('\n').filter(Boolean).join(', ').slice(0, 70) || 'Task', interactive: !!o.interactive, choice: null, cookies: o.cookies || '',
       text: kept, steps, status: 'queued', i: 0, log: [], outputs: [], count: 0, why: '', mode: o.mode || E.set.mode,
       limits: o.limits || (o.perm ? gbxPreset(o.perm) : null), brain: o.brain || E.set.brain, timeout: o.timeout || E.set.timeout, allowed: new Set(), tabId: null, own: [],
-      created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, persona: o.persona || null, where: o.where || 'here', at: o.at || '', fixedTab: o.tabId || null, begun: 0};
+      created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, where: o.where || 'here', at: o.at || '', fixedTab: o.tabId || null, begun: 0};
     E.tasks.unshift(t); E.changed();
     return t;
   },
@@ -840,7 +828,7 @@ async function exec(t, s) {
         value = f.value; secret = f.secret; vk = gbxSemKey(f.key); numbers = secret && !['', 'password'].includes(gbxPrivate(f.key)); }
       return s.target && s.target.text ? reach(t, {...s, value, vk}, {secret, numbers}) : pageStep(t, {...s, value, vk}, {secret, numbers}); }
     case 'login': return login(t);
-    case 'fill': return !s.src || /survey|questionnaire|poll|quiz|unders\u00f8kelse|sp\u00f8rreskjema/i.test(s.src) || t.persona ? fill(t) : E.steps.fillform(t, s);  // a survey is answered page by page as somebody would; any other form with what is true
+    case 'fill': return E.steps.fillform(t, s);
     case 'click': { const known = s.target && gbxSite(s.target.text), r = known ? await pageStep(t, s, {noAsk: true, timeout: 2}) : await reach(t, s, {noAsk: /^(?:please |now |then )*(?:open|go to|visit)\b/i.test(s.src || '')}), w = !r.ok && !r.stop && s.target && gbxSite(s.target.text);
       if (r.ok) t.went = true;
       const name = s.target && s.target.text;
@@ -885,65 +873,6 @@ async function login(t, o = {}) {  // o.wall: met on the way to something else, 
     for (let i = 0; i < 12; i++) { await sleep(i < 4 ? 250 : 500); const now = await chrome.tabs.get(t.tabId); if (now.status !== 'loading' && !await still_()) return r; if (hostOf(now.url) !== host) return r; }
     t.refused[tried] = true; return refused;
   } finally { t.timeout = quick; for (const c of ['credentials', 'submit']) if (!had.has(c)) t.allowed.delete(c); }
-}
-
-// Fill in the form or survey on the page: the survey skill of earlier versions, one action at a time, until the page is done.
-async function fill(t) {
-  const persona = t.persona || E.persona(), rules = standing(t).filter(r => r.type !== 'stop' || true), pace = PACE[t.mode];
-  const frame = async () => {
-    const run = (target, what) => inject({target, ...what});
-    let res;
-    try { res = await run({tabId: t.tabId, allFrames: true}, {func: () => typeof globalThis.gbxStep === 'function'}); }
-    catch (e) { res = await run({tabId: t.tabId}, {func: () => typeof globalThis.gbxStep === 'function'}); }
-    for (const r of res.filter(r => !r.result)) { try { await run({tabId: t.tabId, frameIds: [r.frameId]}, {files: CORE}); } catch (e) {} }
-    let best = null;
-    for (const r of res) { try { const [c] = await run({tabId: t.tabId, frameIds: [r.frameId]}, {func: () => gbxFrameState()}); if (!c || !c.result) continue;
-      if (c.result.stop && c.result.stop.reason === 'verification') return {stop: c.result.stop};
-      if (!best || c.result.count > best.n || (c.result.count === best.n && r.frameId === 0)) best = {frameId: r.frameId, n: c.result.count}; } catch (e) {} }
-    return best || {stop: {reason: 'error', why: 'The extension could not read any frame', unread: true}};
-  };
-  const one = async (dry, quiet) => { const real = !dry && await realOn(t); const f = await frame(); if (f.stop) return {done: true, ...f.stop};
-    const [r] = await inject({target: {tabId: t.tabId, frameIds: [f.frameId]}, func: (p, m, o) => gbxStep(p, m, o), args: [persona, t.memory, {dry, real, lean: true, quiet: !!quiet, rules}]});
-    return {...(r && r.result ? r.result : {done: true, reason: 'error', why: 'The page did not answer', unread: true}), frameId: f.frameId}; };
-  let waits = 0, n = 0, lastUrl = '';
-  for (let i = 0; i < 20000; i++) {
-    if (t.stopAsked) throw STOP;
-    if (t.paused) await gate(t); await within(t);
-    const tab = await chrome.tabs.get(t.tabId).catch(() => null);
-    if (!tab) return {ok: false, why: 'The tab was closed'};
-    if (!readable(tab.url)) return {ok: false, why: 'The tab left the form for a page the agent cannot read'};
-    if (lastUrl && tab.url !== lastUrl) E.log(t, {t: 'note', text: 'Page changed: ' + tabName(tab)});
-    lastUrl = tab.url;
-    const peek = await one(true);
-    if (peek.done) {
-      if (peek.reason === 'verification') { if (!await humanWall(t)) return shutOut(t); continue; }
-      if ((peek.reason === 'unconfirmed' || peek.unread || tab.status !== 'complete') && waits < 8 && peek.reason !== 'rule') { waits++; await sleep(600); continue; }
-      if (peek.reason === 'completed' || (n > 0 && peek.reason === 'unconfirmed')) { E.log(t, {t: 'note', text: peek.why + '. ' + n + (n === 1 ? ' action' : ' actions') + ' on the form.'}); return {ok: true}; }
-      if (peek.reason === 'rule') { t.why = peek.why; return {ok: false, stop: true}; }
-      if (peek.reason === 'sensitive' && lim(t).guard.numbers !== 'never' && !t.memory['numbers ' + tab.url]) {  // a page that wants a card or an ID number: the general form engine knows how to treat those
-        t.memory['numbers ' + tab.url] = 1; const r = await E.steps.fillform(t, {text: 'Fill in this page'}); if (r.stop || !r.ok) return r; n++; continue; }
-      return {ok: false, why: peek.why};
-    }
-    const e = peek.entry, ok = await permit(t, e.submit ? 'submit' : 'interact', describe({...e, text: e.what === 'type' ? e.text : ''}) + (e.submit ? '. This hands in the answers' : ''),
-      async () => { const tb = await chrome.tabs.get(t.tabId); if (!readable(tb.url)) return 'gone'; if (tb.status !== 'complete') return ''; const now = await one(true, true); return now.done || now.key !== peek.key ? 'stale' : ''; });
-    if (ok === 'stale') { E.log(t, {t: 'note', text: 'The page changed while the agent waited for approval, so that question was withdrawn.'}); continue; }
-    if (ok === 'gone') return {ok: false, why: 'The tab left the form while the agent waited for approval'};
-    if (ok !== true) return {ok: false, stop: true};
-    if (pace.glide) await cursor(t, {at: peek.at, frameId: peek.frameId, entry: {what: e.what === 'click' ? 'click' : e.what === 'type' ? 'type' : 'set'}}, pace.glide);
-    if (t.mode !== 'fast') overlay(t, 'working', 'Tsetlin agent is working \u00b7 action ' + (t.count + 1));
-    const r = await one(false);
-    if (r.done) continue;
-    if (r.real) { await realMouse(t.tabId, r.real.x, r.real.y); await landed(t.tabId, r.frameId); r.entry.by = 'mouse'; }
-    t.memory[r.key] = (t.memory[r.key] || 0) + 1; n++; waits = 0;
-    if (r.entry.ruleId) t.hits[r.entry.ruleId] = (t.hits[r.entry.ruleId] || 0) + 1;
-    act(t, r.entry);
-    if (r.entry.error) return {ok: false, why: 'An action on the form failed: ' + r.entry.error};
-    if (t.memory[r.key] > 60) return {ok: false, why: 'The form takes the same answer again and again, and does not go on'};
-    if (r.entry.kind === 'button' || r.entry.kind === 'link') await settle(t.tabId, 250);
-    if (r.entry.what === 'open list') await sleep(350);
-    if (pace.gap) await sleep(pace.gap);
-  }
-  return {ok: false, why: 'The form has no end. Completion is unconfirmed'};
 }
 
 // ---------------------------------------------------------------- the browser around the tasks
