@@ -1,0 +1,61 @@
+# page | the order | what the page must have noted: a, b (all of them), a/b (one of them), !a (must not be there), =answer (must be in what the agent says)
+mail | Delete the email from Groupon | delete, select 0/open 0/select 3/open 3, !select 1, !select 2, !read all
+mail | Delete all emails from Groupon | select 0, select 3, delete, !select 1, !select 2
+mail | Archive the message from the bank | select 2/open 2, archive, !delete
+mail | Mark all messages as read | read all
+mail | Report the mail "Last chance" as spam | select 3/open 3, spam, !delete
+mail | Reply to Peter that I will come on Friday | reply, sent: I will come on Friday
+mail | Open the mail from Peter Smith | open 1, !delete
+mail | Get rid of the bank mail | select 2/open 2, delete/archive
+mail | I want to write a new email | compose
+feed | Like the first three posts | like 1, like 2, like 3, !like 4
+feed | Like all posts | like 1, like 2, like 3, like 4, like 5, like 6
+feed | Share post 4 | share 4, !share 1, !like 4
+feed | Like the last post | like 6, !like 1
+feed | Share the third post | share 3, !share 1
+feed | Like posts 2 and 5 | like 2, like 5, !like 1
+table | Sort the table by price and read the first row | sort price, =Cup
+table | What is the cheapest thing in the list? | =Cup
+table | How much is the chair? | =80
+table | Sort by name | sort name
+groups | Accept all friend requests | accept Omar, accept Lena, accept Kofi, !decline
+groups | Accept the friend request from Lena | accept Lena, !accept Omar
+groups | Accept Lena | accept Lena, !accept Omar
+groups | Decline Kofi's request | decline Kofi, !decline Omar
+groups | Accept Omar and decline Kofi | accept Omar, decline Kofi, !accept Lena
+groups | Accept everyone except Kofi | accept Omar, accept Lena, !accept Kofi
+groups | How many friend requests do I have? | =3
+settings | Turn off email notifications | Email notifications: Off, !Push, !SMS
+settings | Turn off all notifications | Email notifications: Off, Push notifications: Off, SMS notifications: Off
+settings | Switch to the dark theme | theme: Dark
+settings | I don't want any text messages | SMS notifications: Off, !Email
+settings | Stop sending me emails | Email notifications: Off, !Push
+settings | Use the theme of my system | theme: System
+settings | Is push on? | =on
+calendar | Create an event called Dentist on 5 May at 3 pm | saved: Dentist, -05-05, 15:00
+calendar | Put lunch with Anna in my calendar tomorrow at noon | saved: Lunch with Anna, 12:00
+calendar | Schedule a meeting with Tom next Monday at 10 | saved:, eeting with Tom, 10:00
+editor | Write "Meeting notes" as the title and "Hello team" in the text | title: Meeting notes, text: Hello team
+editor | Set the title to Shopping list and write milk, eggs and bread in the document | title: Shopping list, milk
+editor | Title: Trip. Text: We leave on Friday. | title: Trip, We leave on Friday
+flights | Search flights from Lima to Quito on 3 May for 2 adults | from=Lima, to=Quito, -05-03, adults=2
+flights | I want to fly from Lima to Quito on 3 May with my wife | from=Lima, to=Quito, -05-03, adults=2
+flights | Find me a flight to Quito from Lima on May 3rd for three people | from=Lima, to=Quito, -05-03, adults=3
+hotels | Show only hotels with free breakfast under 100 euros | breakfast, max 100, apply, !pool
+hotels | Sort the hotels by price, cheapest first | sort Price
+hotels | Which hotel is the cheapest? | =Hotel B
+hotels | I only want hotels with a pool | pool, apply, !breakfast
+hotels | Sort by rating | sort Rating
+shop | Add the blue lamp to my cart and go to checkout | cart Blue lamp, checkout, !cart Red lamp
+shop | Add the cheapest lamp to my cart | cart Red lamp, !cart Blue
+shop | Add two green lamps to the basket | cart Green lamp x2
+shop | Put everything in my cart | cart Red lamp, cart Blue lamp, cart Green lamp, cart Blue chair
+shop | Add all lamps under $29 to the cart | cart Red lamp, cart Green lamp, !cart Blue
+shop | Buy the most expensive lamp | cart Blue lamp, !cart Red lamp, !cart Blue chair
+shop | What does the green lamp cost? | =28
+news | What is this page about? | =Bergen
+de | Suche eine Verbindung von Berlin nach Hamburg am 5. Mai | von=Berlin, nach=Hamburg, -05-05
+de | Find a train from Berlin to Hamburg on 5 May | von=Berlin, nach=Hamburg, -05-05
+de | Ich möchte morgen von Köln nach München fahren | von=K, nach=M
+photo | Upload my photo as profile picture | file 1, save
+photo | Change my profile picture | file 1, save

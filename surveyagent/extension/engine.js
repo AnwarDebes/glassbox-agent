@@ -86,7 +86,7 @@ const E = globalThis.E = {
     const t = {id: newId('t'), auto: !!o.auto, plan: o.plan || '', name: o.name || kept.split('\n').filter(Boolean).join(', ').slice(0, 70) || 'Task', interactive: !!o.interactive, choice: null, cookies: o.cookies || '',
       text: kept, steps, status: 'queued', i: 0, log: [], outputs: [], count: 0, why: '', mode: o.mode || E.set.mode,
       limits: o.limits || (o.perm ? gbxPreset(o.perm) : null), brain: o.brain || E.set.brain, timeout: o.timeout || E.set.timeout, allowed: new Set(), tabId: null, own: [],
-      created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, where: o.where || 'here', at: o.at || '', fixedTab: o.tabId || null, begun: 0};
+      created: Date.now(), started: 0, ended: 0, ask: null, need: '', paused: false, hits: {}, memory: {}, where: o.where || 'here', at: o.at || '', fixedTab: o.tabId || null, begun: 0, files: o.files || []};
     E.tasks.unshift(t); E.changed();
     return t;
   },
@@ -371,6 +371,8 @@ if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { if 
 // message is taken note of, "Are you sure?" and "Leave this page?" get a yes when nobody is waited for, a question for text gets what stood there.
 if (chrome.debugger) chrome.debugger.onEvent.addListener((src, what, p) => {
   if (what === 'Page.screencastFrame') return void chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.screencastFrameAck', {sessionId: p.sessionId}).catch(() => {});
+  // a button that opens the computer's window for files: the window stays shut, and the page gets the file the order means (H.press in hands.js)
+  if (what === 'Page.fileChooserOpened') { const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (t) t.chooser = {tabId: src.tabId, node: p.backendNodeId, multiple: p.mode === 'selectMultiple'}; return; }
   if (what !== 'Page.javascriptDialogOpening') return; const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (!t) return;
   const yes = p.type === 'alert' || p.type === 'beforeunload' || !mayAsk(t);
   chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: p.defaultPrompt || ''} : {})}).catch(() => {});
@@ -744,6 +746,8 @@ async function exec(t, s) {
       return browser(s.type === 'newwindow' ? 'new window' : 'new tab', s.url || 'empty'); }
     case 'search': {
       if (!(await ask())) return {ok: false, stop: true};
+      // the page in front comes before the web: its own search, its own list
+      if (s.src && !s.inGoal && !s.here && !s.looked && E.hereFirst && await E.hereFirst(t, s)) { s.looked = 1; const was = {type: s.type, text: s.text}; Object.assign(s, {type: 'mission', text: s.src}); const r = await E.steps.mission(t, s); if (r.ok || r.stop || !/^search(?!\p{L})/iu.test(s.src.trim())) return r; Object.assign(s, was, {st: null, rest: undefined, subs: undefined}); E.log(t, {t: 'note', text: 'It is not on this page, so I search the web.'}); }
       if (s.here) return pursue(t, s, gbxGoalOf(s));  // on a site this task has gone to, "search for" means that site's own search
       try { await chrome.search.query({text: s.q, tabId: t.tabId}); } catch (e) { await visit(t, 'https://duckduckgo.com/?q=' + encodeURIComponent(s.q)); }
       await settle(t.tabId, 300); await calm(t); t.went = false; t.asked = s.q;

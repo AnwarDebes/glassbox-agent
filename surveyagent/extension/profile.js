@@ -32,6 +32,18 @@ E.addDoc = async d => { const x = {id: newId('d'), name: fileName(d.name || 'fil
   await E.write({['doc:' + x.id]: d.b64}); E.docs.push(x); if (x.kind === 'cv') { E.set.cvUse = 'own'; E.save(); } await E.saveDocs(); return x; };
 E.delDoc = async id => { E.docs = E.docs.filter(d => d.id !== id); if (!E.docs.some(d => d.kind === 'cv') && E.set.cvUse === 'own') { E.set.cvUse = 'made'; E.save(); } await chrome.storage.local.remove('doc:' + id); return E.saveDocs(); };
 E.docData = async id => { const k = 'doc:' + id; return (await chrome.storage.local.get(k))[k] || ''; };
+// The file an order means: one that was given along with it, one it names, else the newest in Memory of the kind it speaks of.
+const PICTURE = /(?<!\p{L})(?:photo\p{L}*|pictures?|images?|pics?|avatars?|logos?|portraits?|selfies?|screenshots?|banners?|thumbnails?|bilder?|fotos?)(?!\p{L})/iu, PAPER_KIND = [['cv', /(?<!\p{L})(?:cvs?|r[e\u00e9]sum[e\u00e9]s?|curriculum(?: vitae)?|lebenslauf)(?!\p{L})/iu], ['letter', /(?<!\p{L})(?:cover|motivation(?:al)?|application) letters?(?!\p{L})/iu], ['diploma', /(?<!\p{L})(?:diplomas?|certificates?|transcripts?)(?!\p{L})/iu]];
+E.fileFor = async (t, text, f = {}) => {
+  const src = String(text || ''), low = ' ' + gbxPlain(src) + ' ', fits = l => l.filter(d => fitsAccept(f.accept, d)), newest = l => [...l].sort((a, b) => b.at - a.at), many = f.multiple && /(?<!\p{L})(?:all|both|files|photos|pictures|images|documents)(?!\p{L})/iu.test(src);
+  const data = l => Promise.all((many ? l : l.slice(0, 1)).map(async d => ({name: d.name, type: d.type, b64: await E.docData(d.id)}))), none = what => { throw new Error(what + '. Add it with \u201cAdd a file\u201d under the box, or in Memory'); };
+  const given = fits(E.docs.filter(d => (t.files || []).includes(d.id))); if (given.length) return Promise.all((f.multiple ? given : given.slice(0, 1)).map(async d => ({name: d.name, type: d.type, b64: await E.docData(d.id)})));
+  const called = /[\p{L}\p{N}][\p{L}\p{N}_.()-]*\.(?:png|jpe?g|gif|webp|heic|svg|pdf|docx?|odt|rtf|txt|csv|xlsx?|pptx?|zip|mp[34]|mov|json|xml|md)(?![\p{L}\p{N}])/iu.exec(src); if (called) { const l = fits(E.docs.filter(d => d.name.toLowerCase() === called[0].toLowerCase() || d.name.toLowerCase().endsWith(called[0].toLowerCase()))); return l.length ? data(newest(l)) : none('Memory holds no file called \u201c' + called[0] + '\u201d'); }
+  const named = fits(E.docs).filter(d => { const n = gbxPlain(d.name.replace(/\.[a-z0-9]{1,5}$/i, '')).trim(); return n.length > 2 && low.includes(' ' + n + ' '); }); if (named.length) return data(newest(named));
+  for (const [kind, rx] of PAPER_KIND) if (rx.test(src)) { const l = fits(E.docs.filter(d => d.kind === kind)); if (l.length) return data(newest(l)); if (kind === 'cv' && E.profile().basics.full_name) { const p = await E.cvFor(null); if (p && fitsAccept(f.accept, p)) return [p]; } return none('Memory holds no ' + {cv: 'CV', letter: 'cover letter', diploma: 'diploma'}[kind]); }
+  if (PICTURE.test(src)) { const l = newest(fits(E.docs.filter(d => /^image\//.test(d.type)))); return l.length ? data(l) : none('Memory holds no picture'); }
+  const left = newest(fits(E.docs.filter(d => d.kind === 'other'))); return left.length ? data(left) : none('Memory holds no file for this');
+};
 // papers the agent wrote are kept as long as the task or the application they belong to
 E.keepFile = async f => { const id = newId('w'); await E.write({['file:' + id]: {name: f.name, type: f.type, b64: f.b64, at: Date.now()}}); return {id, name: f.name, type: f.type}; };
 E.fileData = async id => { const k = 'file:' + id; return (await chrome.storage.local.get(k))[k] || null; };
