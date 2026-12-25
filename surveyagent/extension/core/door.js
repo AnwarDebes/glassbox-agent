@@ -21,6 +21,9 @@
   const TWO = /\s(?:and|then|og|und|et|y|e|en)\s+(?:then\s+)?(?:e-?mail|mail|send|post|share|add|put|save|write|book|buy|order|tell|text|message|compare|note|copy|reply|call|create|make|forward|upload|download|summari[sz]e|translate|print|del|kj\u00f8p|bestill|skriv|legg)(?!\p{L})/iu;
   const AWAY = s => TWO.test(bare(s)) || !!globalThis.gbxPlacesIn && gbxPlacesIn(s).some(p => ['on', 'go', 'open', 'address'].includes(p.how) || p.said);
   const RULES = {
+    // "attach my CV to this message", "upload my cover letter here": handing over a file, not writing one
+    makecv: s => !/^(?:please\s+)?(?:attach|upload|include|insert|put|send|share|hand\s+(?:in|over)|submit|add)\s+(?:my|the|our)\s+(?:\S+\s+)?(?:cv|resume|r\u00e9sum\u00e9|curriculum)(?!\p{L})/iu.test(s),
+    makeletter: s => !/^(?:please\s+)?(?:attach|upload|include|insert|put|send|share|hand\s+(?:in|over)|submit|add)\s+(?:my|the|our)\s+(?:\S+\s+)?(?:cover\s+)?letter(?!\p{L})/iu.test(s),
     wait: s => w('wait|pause|sleep|hold on|vent|warte|espera|attends').test(s),
     forget: (s, x) => FORGET.test(s) ? !WEBBY.test(s.replace(/\bmy (?:e-?mail|mail)(?: address)?\b/i, '')) || MEM.test(s) : MEM.test(s) || (!x.all && first(s, /^(?:delete|remove|erase|slett|fjern) (?:my|min|mitt|mine) /i) && words(x.key) < 4 && !w('from|in|on|at|of|for').test(x.key) && !WEBBY.test(String(x.key).replace(/^e-?mail(?: address)?$/i, ''))),
     listtabs: s => TAB.test(s), duptab: s => TAB.test(s), closetab: s => TAB.test(s) || /^close (?:this|it)$/i.test(s.trim()), closeothers: s => TAB.test(s), pintab: s => TAB.test(s), unpintab: s => TAB.test(s), mutetab: s => TAB.test(s) || w('mute').test(s) && words(s) < 4, unmutetab: s => TAB.test(s) || w('unmute').test(s) && words(s) < 4,

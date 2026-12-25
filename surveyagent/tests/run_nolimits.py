@@ -131,7 +131,7 @@ async def main():
         async def _():
             await begin()
             r = await run("delete.html", "Click Remove the post")
-            silent("a name that is not quite right: the closest is used", r, True, await got())
+            silent("a name that is not quite right: the button that says the same is used", r, r["status"] == "done" and "delete" in str(await got()), await got())
             await begin()
             r = await run("delete.html", "Click Frobnicate")
             silent("a name that does not exist: it ends with a reason", r, r["status"] in ("failed", "done"), await got())

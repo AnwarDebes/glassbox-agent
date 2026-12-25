@@ -513,7 +513,7 @@ async function pageStep(t, step, o = {}) {
       if (t.interactive && seen.length && step.target && step.target.text && !o.noAsk && mayAsk(t)) { const name = await whichOne(t, 'I can\u2019t find \u201c' + step.target.text + '\u201d. Did you mean one of these?', seen); if (!name && !mayAsk(t)) continue;  // switched off while the question stood
         if (name) { E.log(t, {t: 'note', text: 'You chose \u201c' + name + '\u201d.'}); step = {...step, target: {text: name, role: '', ord: 0, near: ''}}; deadline = Date.now() + t.timeout * 1000; continue; }
         return {ok: false, stop: true}; }
-      return {ok: false, gone: !!bad.gone, why: bad.why || 'The page did not answer', seen, missing: !!(step.target && step.target.text && bad.retry)};
+      return {ok: false, gone: !!bad.gone, why: bad.why || 'The page did not answer', seen, names: rs.flatMap(r => r.names || []), lang: bad.lang || '', missing: !!(step.target && step.target.text && bad.retry)};
     }
     if (passive) {
       if (['read', 'results', 'summary'].includes(step.type)) { const out = rs.filter(r => r.ok && r.out && (r.frameId === 0 || step.what === 'target' || step.what === 'selection')).map(r => r.out).join('\n'); t.outputs.push({title: step.text, text: out}); E.log(t, {t: 'out', title: step.text, text: out.slice(0, 400)}); }
@@ -683,10 +683,21 @@ async function pursue(t, s, g) {
   }
   return {ok: false, why: 'Stopped after 30 looks without reaching the goal'};
 }
+// "Remove the post" is the button "Delete post", "log in" is "Sign in": the same act on the same thing in other words. One such name, and no second, or nothing.
+function twinOf(want, names, lang) {
+  const L = [...new Set(['en', gbxLangCode(lang)].filter(Boolean))];
+  const key = s => { const w = gbxPlain(s).split(' ').filter(x => x && !/^(?:the|a|an|my|this|that|button|link|please|now|on|to|of|for)$/.test(x)), out = [];
+    for (let i = 0; i < w.length;) { let n = Math.min(3, w.length - i), hit = ''; for (; n >= 1 && !hit; n--) { const m = gbxMeaning(w.slice(i, i + n).join(' '), L); hit = Object.keys(m).find(k => m[k] === 3) || ''; if (hit) break; } out.push(hit ? '=' + hit : w[i].replace(/(?<=.{3})s$/, '')); i += hit ? n : 1; }
+    return out.sort().join(' '); };
+  const k = key(want); if (!k || !k.includes('=')) return ''; const hits = names.filter(x => key(x) === k); return hits.length === 1 ? hits[0] : '';
+}
 // A control that is not in sight: the planner closes what is in the way, opens the menu, looks further down, loads the page again.
 async function reach(t, step, o = {}) {
-  let r = await pageStep(t, step, {...o, noAsk: true, timeout: o.timeout || Math.min(3, t.timeout)});
+  const whole = o.timeout || Math.min(3, t.timeout), first = Math.min(0.6, whole);
+  let r = await pageStep(t, step, {...o, noAsk: true, timeout: first}), twin = r.missing ? twinOf(step.target.text, r.names || [], r.lang) : '';
+  if (r.missing && !twin && whole > first) { r = await pageStep(t, step, {...o, noAsk: true, timeout: whole - first}); twin = r.missing ? twinOf(step.target.text, r.names || [], r.lang) : ''; }
   if (r.ok || r.stop || !r.missing) return r;
+  if (twin) { E.log(t, {t: 'note', text: '\u201c' + twin + '\u201d says the same as \u201c' + step.target.text + '\u201d.'}); return pageStep(t, {...step, target: {...step.target, text: twin}}, {...o, timeout: 1}); }
   const g = {goal: 'use', q: step.target.text}, mem = {did: {}, fail: {}}, start = (await chrome.tabs.get(t.tabId)).url;
   globalThis.GBX_BRAIN = t.brain;
   for (let n = 0; n < 12; n++) {

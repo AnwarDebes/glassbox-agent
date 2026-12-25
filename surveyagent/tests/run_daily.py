@@ -33,6 +33,7 @@ async def main():
     async with async_playwright() as pw:
         rig = await Rig(pw).start(); await rig.js("() => { E.set.notify = false; E.set.ways = false; }")
         await rig.js("async b64 => { await API.addDoc({name: 'aiko.png', type: 'image/png', kind: 'other', b64}); }", base64.b64encode(bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5f0000000049454e44ae426082")).decode())
+        await rig.js("async b64 => { for (const [name, kind] of [['statement.pdf', 'other'], ['Aiko CV.pdf', 'cv']]) await API.addDoc({name, type: 'application/pdf', kind, b64}); E.facts = [{id: 'f1', key: 'name', value: 'Aiko Tan', site: '', secret: false, keep: 'always'}, {id: 'f2', key: 'email', value: 'aiko@example.com', site: '', secret: false, keep: 'always'}]; }", base64.b64encode(b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF").decode())
         store = await rig.ctx.new_page(); await store.goto(f"{base}/orders.txt")  # reads what the pages noted, wherever the agent went
         for name, order, check in lines:
             await store.evaluate("() => localStorage.clear()"); page, tab = await rig.tab(f"{base}/{name}.html")

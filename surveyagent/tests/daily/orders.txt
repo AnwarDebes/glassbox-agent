@@ -59,3 +59,9 @@ de | Find a train from Berlin to Hamburg on 5 May | von=Berlin, nach=Hamburg, -0
 de | Ich möchte morgen von Köln nach München fahren | von=K, nach=M
 photo | Upload my photo as profile picture | file 1, save
 photo | Change my profile picture | file 1, save
+attach | Attach aiko.png to this message | file aiko.png full, !sent, !discard
+attach | Attach statement.pdf and send it | file statement.pdf full, sent
+attach | Attach my CV to this message | file Aiko CV.pdf full, !sent
+attach | Attach my CV and statement.pdf, then send it | file Aiko CV.pdf full, file statement.pdf full, sent
+visa | Upload my photo and my bank statement | photo aiko.png, bank statement.pdf, !submit
+visa | Upload my photo and my bank statement, then continue | photo aiko.png, bank statement.pdf, submit

@@ -221,7 +221,8 @@
       const want = gbxWords((g.target && g.target.text) || g.value || '');
       const seen = cands.map(c => [Math.max(gbxLevel(want, c.label), ...(c.alts || []).map(x => gbxLevel(want, x) - 0.5)), c.label || c.alts[0] || c.kind]).filter(x => x[0] > 0).sort((x, y) => y[0] - x[0]).map(x => x[1].slice(0, 60)).filter((x, i, l) => l.indexOf(x) === i).slice(0, 5);
       const what = g.target && (g.target.text || g.target.role) ? '\u201c' + (g.target.text || g.target.role) + '\u201d' : g.value ? 'a place for \u201c' + (o.secret ? '\u2022\u2022\u2022' : g.value) + '\u201d' : 'a control';
-      return {ok: false, retry: true, typed: page.cands.some(c => ['text', 'textarea', 'password'].includes(c.kind) && c.value && __gbxScanEls[c.id].el.defaultValue !== undefined && __gbxScanEls[c.id].el.value !== __gbxScanEls[c.id].el.defaultValue), why: 'Could not find ' + what + ' on this page' + (seen.length ? '. Closest: ' + seen.join(', ') : ''), seen};
+      return {ok: false, retry: true, typed: page.cands.some(c => ['text', 'textarea', 'password'].includes(c.kind) && c.value && __gbxScanEls[c.id].el.defaultValue !== undefined && __gbxScanEls[c.id].el.value !== __gbxScanEls[c.id].el.defaultValue), why: 'Could not find ' + what + ' on this page' + (seen.length ? '. Closest: ' + seen.join(', ') : ''), seen, lang: document.documentElement.lang || '',
+        names: a === 'click' ? [...new Set(cands.map(c => (c.label || c.alts[0] || '').replace(/\s+/g, ' ').trim()).filter(x => x && x.length < 61))].slice(0, 400) : []};
     }
     const c = cands[best], {el, target} = __gbxScanEls[c.id], isSel = c.kind === 'select';
     const shownValue = o.secret ? '\u2022\u2022\u2022\u2022\u2022\u2022' : g.value;
