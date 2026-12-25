@@ -5,7 +5,7 @@
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
 const CORE = ['core/model.js', 'core/page.js', 'core/features.js', 'core/tm.js', 'core/step.js', 'core/overlay.js',
-              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/eyes.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
+              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const readable = u => /^(https?|file):/.test(u || '');
