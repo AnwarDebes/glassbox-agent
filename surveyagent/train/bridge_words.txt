@@ -1,0 +1,510 @@
+# The words that carry an order, in ten languages, written by hand. make_bridge.py turns this into extension/core/bridge_words.js.
+# en | no | sv | da | de | nl | fr | es | it | pt        several words for one: a/b        a verb in two parts: verb+part ("slå+av")
+# Verbs stand in the infinitive. An irregular order form is added with "=": ta=ta, tar
+
+[verbs]
+turn on | slå+på/skru+på/aktivere/sette+på | slå+på/aktivera/sätta+på | slå+til/aktivere/tænde | ein+schalten/an+schalten/aktivieren/an+machen/ein+stellen | aan+zetten/in+schakelen/activeren | activer/allumer | activar/encender/habilitar | attivare/accendere/abilitare | ativar/ligar/habilitar
+turn off | slå+av/skru+av/deaktivere/stenge+av | stänga+av/slå+av/inaktivera/avaktivera | slå+fra/deaktivere/slukke | aus+schalten/ab+schalten/deaktivieren/aus+machen/ab+stellen | uit+zetten/uit+schakelen/deactiveren | désactiver/éteindre=éteins, éteignez | desactivar/apagar/deshabilitar | disattivare/spegnere/disabilitare | desativar/desligar/desabilitar
+change | endre/bytte/forandre/redigere/justere/korrigere/rette | ändra/byta/redigera/justera | ændre/skifte/redigere/justere/rette | ändern/wechseln/um+stellen/bearbeiten/an+passen/korrigieren | wijzigen/veranderen/bewerken/aan+passen | changer/modifier/éditer/ajuster/corriger | cambiar/modificar/editar/ajustar/corregir | cambiare/modificare/correggere | mudar/alterar/trocar/modificar/editar/corrigir
+update | oppdatere | uppdatera | opdatere | aktualisieren | bij+werken/updaten | actualiser/mettre+à jour | actualizar | aggiornare | atualizar
+set | sette/stille/stille+inn/angi | ställa+in/sätta/ange | indstille/sætte/angive=angiv | setzen/stellen/fest+legen/legen | in+stellen/zetten/stellen | régler/mettre=mets, mettez/définir/fixer | poner=pon, ponga/establecer/fijar/configurar | impostare/mettere/regolare | definir/colocar/pôr=ponha, põe/configurar
+delete | slette | radera/ta+bort | slette | löschen | verwijderen/wissen | supprimer/effacer | eliminar/borrar/suprimir | eliminare/cancellare | excluir=exclua, exclui/apagar/eliminar/deletar
+remove | fjerne/ta+bort/ta+vekk | ta+bort/avlägsna | fjerne | entfernen/heraus+nehmen/weg+nehmen=nimm | verwijderen/weg+halen | retirer/enlever/ôter | quitar/retirar/sacar | rimuovere/togliere=togli, tolga | remover/retirar/tirar
+add | legge+til=legg/føye+til=føy/tilføye | lägga+till=lägg/tillägga | tilføje/lægge+til=læg | hinzu+fügen/ergänzen/dazu+geben=gib | toe+voegen | ajouter | añadir/agregar/sumar | aggiungere | adicionar/acrescentar
+create | opprette/lage/skape | skapa/göra=gör | oprette/lave/skabe | erstellen/an+legen/erzeugen | maken/aan+maken/creëren=creëer | créer | crear/hacer=haz, haga | creare/fare=fai, faccia | criar/fazer=faça, faz
+make | gjøre=gjør | göra=gör | gøre=gør | machen | maken | rendre=rends, rendez/faire=fais, faites | hacer=haz, haga | rendere/fare=fai, faccia | tornar/fazer=faça, faz
+rename | gi+nytt navn=gi/omdøpe/døpe+om | byta+namn på=byt/döpa+om | omdøbe | um+benennen | hernoemen/een andere naam+geven=geef | renommer | renombrar | rinominare | renomear
+open | åpne/vise | öppna | åbne | öffnen/auf+machen | openen | ouvrir=ouvre, ouvrez | abrir | aprire | abrir
+close | lukke | stänga | lukke | schließen/zu+machen | sluiten | fermer | cerrar | chiudere | fechar
+save | lagre | spara | gemme | speichern/sichern | opslaan=sla op/bewaren | enregistrer/sauvegarder | guardar/grabar | salvare | salvar/guardar
+send | sende | skicka/sända | sende | senden/schicken/verschicken/ab+schicken | sturen/versturen/verzenden | envoyer | enviar/mandar | inviare/mandare/spedire | enviar/mandar
+write | skrive | skriva | skrive | schreiben | schrijven=schrijf | écrire=écris, écrivez/rédiger | escribir/redactar | scrivere | escrever
+reply | svare | svara | svare | antworten | antwoorden/beantwoorden | répondre | responder/contestar | rispondere | responder
+forward | videresende | vidarebefordra | videresende | weiter+leiten | door+sturen | transférer/faire+suivre | reenviar | inoltrare | encaminhar/reencaminhar
+archive | arkivere | arkivera | arkivere | archivieren | archiveren | archiver | archivar | archiviare | arquivar
+mark | markere/merke | markera/märka | markere/mærke | markieren/kennzeichnen | markeren | marquer | marcar | segnare/contrassegnare | marcar
+move | flytte | flytta | flytte | verschieben/bewegen | verplaatsen | déplacer/bouger | mover | spostare | mover
+copy | kopiere | kopiera | kopiere | kopieren | kopiëren=kopieer | copier | copiar | copiare | copiar
+duplicate | duplisere | duplicera | duplikere | duplizieren | dupliceren | dupliquer | duplicar | duplicare | duplicar
+assign | tildele/tilordne | tilldela | tildele | zu+weisen/zu+ordnen | toe+wijzen | assigner/attribuer/affecter | asignar | assegnare | atribuir
+invite | invitere | bjuda+in/invitera | invitere | ein+laden=lade | uit+nodigen | inviter | invitar | invitare | convidar
+search | søke/lete | söka/leta | søge | suchen | zoeken | rechercher/chercher | buscar | cercare | pesquisar/buscar/procurar
+find | finne | hitta | finde | finden | vinden | trouver | encontrar/buscar | trovare | encontrar
+show | vise | visa | vise | zeigen/an+zeigen | tonen/laten+zien=laat | afficher/montrer | mostrar | mostrare | mostrar/exibir
+hide | skjule | dölja/gömma | skjule | aus+blenden/verbergen=verbirg | verbergen | masquer/cacher | ocultar/esconder | nascondere | ocultar/esconder
+choose | velge=velg | välja=välj | vælge | wählen/aus+wählen | kiezen=kies/selecteren | choisir/sélectionner | elegir=elige, elija/seleccionar/escoger | scegliere=scegli, scelga/selezionare | escolher/selecionar
+follow | følge=følg | följa=följ | følge | folgen | volgen | suivre=suis, suivez | seguir=sigue, siga | seguire | seguir=siga, segue
+unfollow | slutte+å følge=slutt | sluta+följa | stoppe+med at følge=stop | entfolgen | ontvolgen | ne+plus suivre | dejar+de seguir=deja, deje | smettere+di seguire | deixar+de seguir=deixe, deixa
+like | like | gilla | like/synes+godt om | liken | liken/leuk+vinden | aimer/liker | dar+me gusta=da, dé | mettere+mi piace | curtir/gostar
+block | blokkere | blockera | blokere | blockieren/sperren | blokkeren | bloquer | bloquear | bloccare | bloquear
+unblock | oppheve+blokkeringen av=opphev/låse+opp | avblockera | fjerne+blokeringen af | entsperren | deblokkeren | débloquer | desbloquear | sbloccare | desbloquear
+lock | låse | låsa | låse | sperren/verriegeln | vergrendelen | verrouiller | bloquear | bloccare | bloquear/trancar
+unlock | låse+opp | låsa+upp | låse+op | entsperren/entriegeln | ontgrendelen | déverrouiller | desbloquear | sbloccare | desbloquear
+pin | feste | fästa/nåla+fast | fastgøre=fastgør | an+heften/an+pinnen | vast+maken/vast+zetten | épingler | fijar/anclar | fissare | fixar
+mute | dempe | tysta/ljuda+av | slå+lyden fra/dæmpe | stumm+schalten | dempen | couper+le son de=coupe | silenciar | silenziare | silenciar
+approve | godkjenne/godta | godkänna/godta | godkende | genehmigen/bestätigen/frei+geben=gib | goed+keuren | approuver/valider | aprobar | approvare | aprovar
+reject | avslå/avvise | avslå/avvisa/neka | afvise | ab+lehnen/zurück+weisen | af+wijzen/weigeren | refuser/rejeter | rechazar/denegar | rifiutare/respingere | rejeitar/recusar
+accept | akseptere/godta | acceptera/godta | acceptere | akzeptieren/an+nehmen=nimm | accepteren | accepter | aceptar | accettare | aceitar
+decline | avslå/takke+nei til | avböja/tacka+nej till | afslå/takke+nej til | ab+lehnen/ab+sagen | af+wijzen/af+slaan | décliner/refuser | declinar/rechazar | declinare/rifiutare | recusar
+cancel | avbestille/avlyse/kansellere/si+opp/avbryte | avboka/ställa+in bokningen/avbryta/säga+upp | annullere/aflyse/afbestille/opsige | stornieren/ab+sagen/kündigen/ab+brechen=brich | annuleren/op+zeggen/af+zeggen | annuler/résilier | cancelar/anular | annullare/disdire | cancelar
+book | bestille/booke/reservere | boka/reservera | bestille/booke/reservere | buchen/reservieren | boeken/reserveren | réserver | reservar | prenotare | reservar/agendar
+buy | kjøpe/bestille | köpa/beställa | købe | kaufen/bestellen | kopen=koop/bestellen | acheter/commander | comprar/pedir | comprare/acquistare/ordinare | comprar/encomendar
+pay | betale | betala | betale | bezahlen/zahlen/überweisen | betalen=betaal/voldoen | payer/régler | pagar | pagare | pagar
+transfer | overføre | överföra/föra+över=för | overføre | überweisen/übertragen | over+maken/over+boeken | transférer/virer | transferir | trasferire | transferir
+download | laste+ned | ladda+ner | downloade/hente | herunter+laden=lade/downloaden | downloaden | télécharger | descargar/bajar | scaricare | baixar/descarregar
+upload | laste+opp | ladda+upp | uploade | hoch+laden=lade | uploaden | téléverser/envoyer+le fichier=envoie | subir/cargar | caricare | carregar/enviar+o arquivo
+print | skrive+ut | skriva+ut | udskrive | drucken/aus+drucken | af+drukken/printen | imprimer | imprimir | stampare | imprimir
+schedule | planlegge=planlegg | schemalägga=schemalägg/planera | planlægge | planen/terminieren/an+setzen | plannen/in+plannen | planifier/programmer | programar/planificar/agendar | programmare/pianificare | agendar/programar
+log in | logge+inn/logge+på | logga+in | logge+ind/logge+på | an+melden/ein+loggen | in+loggen/aan+melden | se+connecter=connecte-toi, connectez-vous | iniciar+sesión/entrar | accedere/entrare | entrar/iniciar+sessão
+log out | logge+ut/logge+av | logga+ut | logge+ud/logge+af | ab+melden/aus+loggen | uit+loggen/af+melden | se+déconnecter=déconnecte-toi, déconnectez-vous | cerrar+sesión/salir=sal, salga | uscire=esci, esca/disconnettersi | sair=saia, sai/terminar+sessão
+subscribe to | abonnere+på/melde+på | prenumerera+på | abonnere+på/tilmelde | abonnieren | abonneren | s'abonner+à=abonne-toi à, abonnez-vous à | suscribirse+a=suscríbete a, suscríbase a | iscriversi+a=iscriviti a, si iscriva a/abbonarsi+a | inscrever-se+em=inscreva-se em/assinar/subscrever
+unsubscribe from | avmelde/melde+av/si+opp abonnementet på | avprenumerera+på/avregistrera | afmelde | ab+bestellen/kündigen | af+melden/op+zeggen | se+désabonner de=désabonne-toi de, désabonnez-vous de | darse+de baja de=date de baja de, dese de baja de/cancelar+la suscripción a | disiscriversi+da=disiscriviti da | cancelar+a inscrição em/cancelar+a assinatura de
+complete | fullføre | slutföra/fullfölja | fuldføre/færdiggøre=færdiggør | ab+schließen/fertig+stellen/erledigen | voltooien/af+ronden | terminer/achever | completar/finalizar/terminar | completare | concluir/completar/finalizar
+restore | gjenopprette | återställa | gendanne | wieder+herstellen | herstellen/terug+zetten | restaurer/rétablir | restaurar/recuperar | ripristinare | restaurar
+sort | sortere | sortera | sortere | sortieren | sorteren | trier/classer | ordenar | ordinare | ordenar/classificar
+filter | filtrere | filtrera | filtrere | filtern | filteren | filtrer | filtrar | filtrare | filtrar
+share | dele | dela | dele | teilen/frei+geben=gib | delen | partager | compartir | condividere | compartilhar/partilhar
+connect | koble+til | ansluta/koppla | tilslutte/forbinde | verbinden | verbinden/koppelen | connecter/relier | conectar | collegare/connettere | conectar/ligar
+disconnect | koble+fra | koppla+från | afbryde/frakoble | trennen | ontkoppelen/los+koppelen | déconnecter/dissocier | desconectar | scollegare/disconnettere | desconectar/desligar
+increase | øke/heve | öka/höja | øge/hæve | erhöhen | verhogen | augmenter | aumentar/subir | aumentare | aumentar
+decrease | redusere/senke | minska/sänka | reducere/sænke | verringern/senken/reduzieren | verlagen/verminderen | diminuer/réduire/baisser | reducir/disminuir/bajar | diminuire/ridurre=riduci, riduca | diminuir/reduzir
+fill in | fylle+ut/fylle+inn | fylla+i | udfylde/indtaste | aus+füllen/ein+tragen=trag/ein+geben=gib | in+vullen | remplir/compléter | rellenar/completar/llenar | compilare/riempire | preencher
+type | skrive+inn/taste+inn | skriva+in/mata+in | indtaste | ein+geben=gib/ein+tippen | typen/in+typen | saisir/taper/entrer | escribir/teclear/introducir | digitare/inserire | digitar/escrever/inserir
+click | klikke+på/trykke+på | klicka+på/trycka+på | klikke+på/trykke+på | an+klicken/klicken/drücken/tippen | aan+klikken/klikken/drukken | cliquer+sur/appuyer+sur | hacer+clic en=haz clic en, haga clic en/pulsar/presionar | fare+clic su=fai clic su, faccia clic su/premere | clicar+em/clique+em=clique em/pressionar
+go to | gå+til/navigere+til | gå+till | gå+til | gehen/navigieren/wechseln | gaan=ga/navigeren | aller+à=va à, allez à, va sur, allez sur | ir+a=ve a, vaya a | andare+a=vai a, vada a, vai su | ir+para=vá para, vai para
+read | lese | läsa | læse | lesen=lies/vor+lesen=lies | lezen=lees | lire=lis, lisez | leer | leggere | ler=leia, lê
+answer | besvare | besvara | besvare | beantworten | beantwoorden | répondre+à | responder/contestar | rispondere+a | responder
+ask | spørre=spør | fråga | spørge | fragen | vragen=vraag | demander | preguntar/pedir | chiedere | perguntar/pedir
+tell | fortelle/si | berätta/säga=säg | fortælle/sige | sagen/erzählen/mit+teilen | vertellen/zeggen=zeg | dire=dis, dites/informer | decir=di, diga/avisar/contar | dire=di', dica/dillo/avvisare | dizer=diga, diz/avisar/contar
+report | rapportere/melde | rapportera/anmäla | rapportere/anmelde | melden | rapporteren/melden | signaler | reportar/denunciar | segnalare | denunciar/reportar
+request | be+om/etterspørre | begära/be+om | anmode+om/bede+om | an+fordern/beantragen/bitten | aan+vragen/verzoeken | demander | solicitar/pedir | richiedere | solicitar/pedir
+apply | bruke | tillämpa/använda | anvende | an+wenden | toe+passen | appliquer | aplicar | applicare | aplicar
+use | bruke/benytte | använda | bruge | verwenden/benutzen/nutzen | gebruiken=gebruik | utiliser | usar/utilizar | usare/utilizzare | usar/utilizar
+convert | konvertere/veksle/gjøre+om | konvertera/växla | konvertere/omregne/veksle | um+wandeln/um+rechnen/konvertieren | converteren/om+zetten/om+rekenen | convertir | convertir | convertire | converter
+link | koble/lenke/knytte | länka/koppla | linke/knytte | verknüpfen/verlinken | koppelen/linken | lier/associer | vincular/enlazar | collegare | vincular/associar
+unlink | koble+fra | koppla+bort | fjerne+tilknytningen af/frakoble | trennen | ontkoppelen | dissocier/délier | desvincular | scollegare | desvincular
+publish | publisere | publicera | udgive=udgiv/offentliggøre=offentliggør | veröffentlichen | publiceren | publier | publicar | pubblicare | publicar
+post | legge+ut=legg/poste | lägga+upp=lägg/posta | slå+op/poste | posten | plaatsen/posten | publier/poster | publicar/postear | pubblicare/postare | postar/publicar
+comment | kommentere | kommentera | kommentere | kommentieren | reageren | commenter | comentar | commentare | comentar
+play | spille/spille+av | spela/spela+upp | afspille/spille | ab+spielen/spielen | af+spelen/spelen | jouer/lire/lancer | reproducir/poner=pon/tocar | riprodurre=riproduci/suonare | tocar/reproduzir
+stop | stoppe/avslutte/stanse | stoppa/avsluta | stoppe/afslutte | stoppen/beenden/an+halten | stoppen/beëindigen/stop+zetten | arrêter/stopper | detener=detén, detenga/parar | fermare/interrompere | parar/interromper
+start | starte/begynne | starta/börja | starte/begynde | starten/beginnen | starten/beginnen | démarrer/commencer/lancer | iniciar/empezar/comenzar | avviare/iniziare | iniciar/começar
+resolve | løse | lösa | løse | lösen/auf+lösen/beheben | op+lossen | résoudre=résous, résolvez | resolver | risolvere | resolver
+reopen | gjenåpne/åpne+igjen | öppna+igen/återöppna | genåbne/åbne+igen | wieder+öffnen/erneut+öffnen | heropenen/opnieuw+openen | rouvrir=rouvre, rouvrez | reabrir | riaprire | reabrir
+export | eksportere | exportera | eksportere | exportieren | exporteren | exporter | exportar | esportare | exportar
+import | importere | importera | importere | importieren | importeren | importer | importar | importare | importar
+remind me | minne+meg på | påminna+mig om | minde+mig om | erinnern | herinneren | rappeler+moi=rappelle-moi, rappelez-moi | recordar+me=recuérdame, recuérdeme | ricordare+mi=ricordami, mi ricordi | lembrar+me=lembre-me, lembra-me
+check | sjekke/kontrollere | kolla/kontrollera | tjekke/kontrollere | prüfen/überprüfen/kontrollieren | controleren/na+kijken | vérifier/contrôler | comprobar/verificar/revisar | controllare/verificare | verificar/conferir
+switch | bytte | byta/växla | skifte | wechseln/um+schalten | wisselen/over+schakelen | passer/basculer | cambiar | passare/cambiare | mudar/trocar
+replace | erstatte/bytte+ut | ersätta/byta+ut | erstatte/udskifte | ersetzen/aus+tauschen | vervangen=vervang | remplacer | reemplazar/sustituir | sostituire | substituir
+renew | fornye | förnya | forny | erneuern/verlängern | vernieuwen/verlengen | renouveler | renovar | rinnovare | renovar
+snooze | utsette/slumre | snooza/skjuta+upp | udsætte | zurück+stellen/schlummern | snoozen/uit+stellen | mettre+en veille/reporter | posponer/aplazar | posticipare/rimandare | adiar/soneca
+merge | slå+sammen | slå+ihop/sammanfoga | flette/slå+sammen | zusammen+führen/zusammen+legen | samen+voegen | fusionner | fusionar/combinar | unire | mesclar/unir
+clear | tømme | rensa/tömma | rydde/tømme | leeren | wissen/leeg+maken/legen | vider/effacer | vaciar/limpiar | svuotare/cancellare | limpar/esvaziar
+withdraw | ta+ut/trekke+tilbake | ta+ut/dra+tillbaka | hæve/trække+tilbage | ab+heben/zurück+ziehen | op+nemen/in+trekken | retirer | retirar | prelevare/ritirare | sacar/retirar
+visit | besøke | besöka | besøge | besuchen | bezoeken | visiter | visitar | visitare | visitar
+star | stjernemerke | stjärnmärka | stjernemarkere | mit stern+markieren | met ster+markeren | ajouter+une étoile à=ajoute une étoile à, ajoutez une étoile à | destacar | aggiungere+a speciali | marcar+com estrela
+bookmark | bokmerke | bokmärka | bogmærke | als lesezeichen+speichern | als bladwijzer+opslaan | mettre+en favori | marcar+como favorito | aggiungere+ai preferiti | favoritar
+enter | oppgi/angi | ange | angive=angiv | an+geben=gib | op+geven=geef | indiquer/entrer | indicar/introducir | inserire/indicare | informar/inserir
+let | la | låta=låt | lade=lad | lassen=lass | laten=laat | laisser | dejar=deja, deje | lasciare | deixar=deixe, deixa
+allow | tillate | tillåta | tillade | erlauben/zu+lassen=lass | toe+staan/toe+laten=laat | autoriser/permettre=permets, permettez | permitir | consentire/permettere | permitir
+
+[joints]
+to | til | till | til | zu/zum/zur/nach/ans/ins | naar/aan | à/au/aux/vers | a/al/hacia/hasta | a/al/alla/allo/ai/alle/agli/all'/verso | para/a/ao/à/aos/às
+from | fra | från | fra | von/vom/aus | uit/vanuit/vanaf | depuis | desde | da/dal/dalla/dallo/dai/dalle/dagli/dall' | desde
+of | av | av | af | des/der | van | de/du/des/d' | de/del | di/del/della/dello/dei/delle/degli/dell'/d' | de/do/da/dos/das
+on | på | på | på | auf/am/an/bei/beim | op | sur | sobre/en | su/sul/sulla/sullo/sui/sulle/sugli/sull' | sobre/em
+in | i/inn i/inne i | i/in i | i/ind i | in/im/innerhalb | in/binnen | dans/en | en/dentro de | in/nel/nella/nello/nei/nelle/negli/nell' | em/no/na/nos/nas/dentro de
+for | for/til | för/åt | for/til | für | voor | pour | para | per | para/por
+with | med | med | med | mit | met | avec | con | con/col | com
+without | uten | utan | uden | ohne | zonder | sans | sin | senza | sem
+about | om/angående | om/angående | om/angående | über/bezüglich/wegen | over/betreffende | sur/à propos de/au sujet de/concernant | sobre/acerca de | su/riguardo a/riguardo | sobre/acerca de
+as | som | som | som | als | als | comme/en tant que | como | come | como
+by | av/innen/via | av/senast/via | af/senest/via | durch/bis/bis zum/via/per | door/tegen/via/per | par/d'ici/via | por/antes del/vía/via | entro/da parte di/via/tramite | por/pelo/pela/até/via
+called | kalt/som heter/ved navn/med navnet/med navn/med tittelen/kalla | kallad/kallat/som heter/med namnet/med titeln/döpt till | kaldet/som hedder/ved navn/med navnet/med titlen | namens/mit dem namen/genannt/mit dem titel/mit namen | genaamd/met de naam/genoemd/met de titel | appelé/appelée/nommé/nommée/intitulé/intitulée/qui s'appelle/avec le nom/avec le titre | llamado/llamada/con el nombre/que se llame/que se llama/con el título/titulado/titulada | chiamato/chiamata/con il nome/di nome/intitolato/intitolata/con il titolo | chamado/chamada/com o nome/intitulado/intitulada/com o título
+under | under | under | under | unter | onder | sous | bajo/debajo de | sotto | sob/embaixo de
+over | over | över | over | über | boven | au-dessus de | encima de/por encima de | sopra/oltre | acima de
+between | mellom | mellan | mellem | zwischen | tussen | entre | entre | tra/fra | entre
+after | etter | efter | efter | nach | na | après | después de/tras | dopo | após/depois de
+before | før | före/innan | før/inden | vor/bevor | vóór/voordat | avant | antes de/antes del | prima di/prima del/prima della | antes de/antes do/antes da
+at | hos/ved/kl./klokken/klokka | hos/vid/kl./klockan | hos/ved/kl./klokken | bei/um | bij/om | chez | a las/a la | presso/alle/alle ore | às/junto a
+instead of | i stedet for/istedenfor | istället för/i stället för | i stedet for | statt/anstatt/anstelle von | in plaats van | au lieu de | en lugar de/en vez de | invece di/al posto di | em vez de/no lugar de
+and | og | och | og | und | en | et | y/e | e/ed | e
+then | så/deretter/og så/etterpå | sedan/därefter/och sedan | så/derefter/og så/bagefter | dann/danach/anschließend/und dann | dan/daarna/vervolgens/en dan | puis/ensuite/et puis/après | luego/después/y luego/y después | poi/quindi/dopo/e poi | depois/então/em seguida/e depois
+or | eller | eller | eller | oder | of | ou | o/u | o/oppure | ou
+but | men | men | men | aber/sondern | maar | mais | pero/sino | ma/però | mas
+not | ikke | inte/ej | ikke | nicht/kein/keine/keinen | niet/geen | pas/ne pas | no | non | não
+if | hvis/dersom/om | om/ifall | hvis | wenn/falls | als/indien | si/s'il | si | se | se
+only | bare/kun | bara/endast | kun/bare | nur | alleen/slechts | seulement/uniquement | solo/sólo/solamente/únicamente | solo/soltanto/solamente | só/somente/apenas
+also | også | också/även | også | auch | ook | aussi/également | también | anche | também
+the | den/det/de | den/det/de | den/det/de | der/die/das/den/dem | de/het | le/la/les/l' | el/la/los/las/lo | il/lo/la/i/gli/le/l' | o/a/os/as
+a | en/et/ei | en/ett | en/et | ein/eine/einen/einem/einer/eines | een | un/une | un/una/unos/unas | un/uno/una/un' | um/uma/uns/umas
+my | min/mitt/mi/mine | min/mitt/mina | min/mit/mine | mein/meine/meinen/meinem/meiner/meines | mijn | mon/ma/mes | mi/mis | il mio/la mia/i miei/le mie/mio/mia/miei/mie | o meu/a minha/os meus/as minhas/meu/minha/meus/minhas
+his | hans | hans | hans | sein/seine/seinen/seinem/seiner | zijn | son/sa/ses | su/sus | suo/sua/suoi/sue | seu/sua/seus/suas
+her | hennes | hennes | hendes | ihr/ihre/ihren/ihrem/ihrer | haar | - | - | - | dela
+their | deres | deras | deres | deren | hun | leur/leurs | - | loro | deles
+our | vår/vårt/våre | vår/vårt/våra | vores | unser/unsere/unseren/unserem/unserer | ons/onze | notre/nos | nuestro/nuestra/nuestros/nuestras | nostro/nostra/nostri/nostre | nosso/nossa/nossos/nossas
+this | denne/dette | den här/det här/denna/detta | denne/dette | dieser/diese/dieses/diesen/diesem | deze/dit | ce/cet/cette/ces | este/esta/estos/estas/esto | questo/questa/questi/queste | este/esta/estes/estas/esse/essa/isto
+that | at | att | at | dass/daß | dat | que/qu' | que | che | que
+it | den/det | den/det | den/det | es | het | - | - | - | -
+all | alle/alt | alla/allt | alle/alt | alle/alles/allen/sämtliche | alle/alles | tous/toutes/tout/tous les/toutes les | todos/todas/todo/toda/todos los/todas las | tutti/tutte/tutto/tutta/tutti i/tutte le/tutti gli | todos/todas/tudo/todos os/todas as
+every | hver/hvert | varje | hver/hvert | jeder/jede/jedes/jeden/jedem | elk/elke/ieder/iedere | chaque | cada | ogni | cada
+both | begge | båda | begge | beide/beiden | beide | les deux/tous les deux | ambos/ambas/los dos/las dos | entrambi/entrambe | ambos/ambas/os dois/as duas
+who | som/hvem | som/vem | som/hvem | wer | wie/die | qui | quien/que | chi/che | quem/que
+is | er | är | er | ist/sind/wird | is/zijn/wordt | est/sont | es/son/está/están | è/sono | é/são/está/estão
+was | var/ble | var/blev | var/blev | war/waren/wurde/wurden | was/waren/werd | était/étaient | era/eran/fue/fueron | era/erano/fu | era/eram/foi/foram
+has | har | har | har | hat/haben | heeft/hebben | a/ont | ha/han | ha/hanno | tem/têm
+will | vil/skal | ska/kommer att | vil/skal | werde/werden | zal/zullen | va/vont | va a/van a | sarà/saranno | vai/vão
+because | fordi/siden | eftersom/för att | fordi/da | weil/da | omdat | parce que/car | porque | perché | porque
+
+[words]
+account | konto | konto | konto | konto/konten | account/rekening/rekeningen | compte | cuenta | conto/account | conta
+address | adresse | adress | adresse | adresse | adres/adressen | adresse | dirección | indirizzo | endereço/morada
+agenda | agenda/dagsorden | agenda/dagordning | dagsorden | agenda/tagesordnung | agenda | ordre du jour | orden del día | ordine del giorno | pauta/ordem do dia
+album | album | album | album | album/alben | album | album | álbum | album | álbum
+alert | varsel/varsler/varselet/alarm | avisering/larm/varning | advarsel/alarm | warnung/alarm/warnmeldung | waarschuwing/melding | alerte | alerta | avviso/allerta | alerta
+allergy | allergi | allergi | allergi | allergie | allergie/allergieën | allergie | alergia | allergia | alergia
+amount | beløp/sum | belopp/summa | beløb/sum | betrag/summe/beträge | bedrag | montant/somme | importe/monto/cantidad | importo | valor/montante/quantia
+animation | animasjon | animation | animation | animation | animatie | animation | animación | animazione | animação
+answer | svar | svar | svar | antwort | antwoord | réponse | respuesta | risposta | resposta
+appointment | avtale/time/timeavtale | möte/tid/bokad tid | aftale/tid | termin/verabredung | afspraak/afspraken | rendez-vous | cita/turno | appuntamento | consulta/compromisso/marcação
+article | artikkel/artikler | artikel | artikel/artikler | artikel | artikel | article | artículo | articolo | artigo
+assignee | ansvarlig/tildelt | ansvarig/tilldelad | ansvarlig/tildelt | zuständige/zuständiger/zuständigen/bearbeiter | toegewezen persoon/verantwoordelijke | responsable/personne assignée | responsable/persona asignada/asignado | assegnatario/responsabile | responsável
+attachment | vedlegg | bilaga/bilagor | vedhæftning/bilag | anhang/anhänge | bijlage/bijlagen | pièce jointe/pièces jointes | adjunto/archivo adjunto | allegato | anexo
+author | forfatter | författare | forfatter | autor | auteur | auteur | autor | autore | autor
+background | bakgrunn | bakgrund | baggrund | hintergrund | achtergrond | arrière-plan/fond | fondo | sfondo | fundo/plano de fundo
+balance | saldo | saldo | saldo | saldo/guthaben/kontostand | saldo | solde | saldo | saldo | saldo
+bank | bank | bank | bank | bank | bank | banque | banco | banca | banco
+bill | regning | räkning | regning | - | rekening | - | recibo | bolletta | conta
+board | tavle | tavla | tavle | board/tafel | bord | tableau | tablero | bacheca | quadro
+book | bok/bøker/boken/boka | bok/böcker | bog/bøger | buch/bücher | boek/boeken | livre | libro | libro | livro
+booking | bestilling/booking/reservasjon | bokning/reservation | booking/reservation/bestilling | buchung/reservierung | boeking/reservering | réservation | reserva | prenotazione | reserva
+brand | merke/merkevare | märke/varumärke | mærke/brand | marke | merk | marque | marca | marca/marchio | marca
+budget | budsjett | budget | budget | budget | budget | budget | presupuesto | budget | orçamento
+button | knapp/knappen | knapp | knap/knappen | knopf/schaltfläche/taste | knop | bouton | botón | pulsante/bottone | botão
+calendar | kalender | kalender | kalender | kalender | agenda/kalender | calendrier/agenda | calendario | calendario | calendário/agenda
+call | samtale/anrop/oppringning | samtal | opkald/samtale | anruf | gesprek/oproep | appel | llamada | chiamata | chamada/ligação
+card | kort | kort | kort | karte | kaart/pas | carte | tarjeta | carta/scheda/tessera | cartão
+category | kategori | kategori | kategori | kategorie | categorie/categorieën | catégorie | categoría | categoria | categoria
+channel | kanal | kanal | kanal | kanal/kanäle | kanaal/kanalen | chaîne/canal | canal | canale | canal
+chart | diagram/graf | diagram | diagram | diagramm | grafiek | graphique | gráfico | grafico | gráfico
+chat | chat/samtale | chatt | chat | chat | chat | discussion/chat | chat | chat | chat/conversa
+city | by/sted | stad/ort | by | stadt/ort | stad/plaats | ville | ciudad | città | cidade
+class | klasse | klass | klasse | klasse | klas | classe | clase | classe | classe/turma
+client | klient/kunde | klient/kund | klient/kunde | kunde/klient/kunden | klant/cliënt | client | cliente | cliente | cliente
+color | farge | färg | farve | farbe | kleur | couleur | color | colore | cor/cores
+column | kolonne/spalte | kolumn/spalt | kolonne/spalte | spalte | kolom | colonne | columna | colonna | coluna
+comment | kommentar | kommentar | kommentar | kommentar | reactie/reacties/opmerking | commentaire | comentario | commento | comentário
+company | firma/bedrift/selskap | företag/bolag | firma/virksomhed/selskab | firma/unternehmen | bedrijf | entreprise/société | empresa/compañía | azienda/società/ditta | empresa
+contact | kontakt/kontaktperson | kontakt | kontakt/kontaktperson | kontakt/kontakte | contact/contactpersoon | contact | contacto | contatto | contato/contacto
+contract | kontrakt/avtale | kontrakt/avtal | kontrakt/aftale | vertrag/verträge | contract | contrat | contrato | contratto | contrato
+conversation | samtale/tråd | konversation/tråd/samtal | samtale/tråd | unterhaltung/konversation/gespräch | gesprek | conversation/discussion | conversación | conversazione | conversa
+country | land | land | land | land/länder | land | pays | país/países | paese | país/países
+course | kurs | kurs | kursus | kurs/kurse | cursus | cours | curso | corso | curso
+credit | kreditt | kredit | kredit | kredit/guthaben | krediet | crédit | crédito | credito | crédito
+currency | valuta | valuta | valuta | währung | valuta/munteenheid | devise/monnaie | moneda/divisa | valuta | moeda
+customer | kunde | kund | kunde | kunde/kundin | klant | client | cliente | cliente | cliente
+data | data | data | data | daten | gegevens/data | données | datos | dati | dados
+date | dato | datum | dato | datum | datum | date | fecha | data | data
+day | dag | dag | dag | tag/tage | dag | jour | día | giorno/giorni | dia
+deadline | frist/tidsfrist | deadline/tidsfrist | frist/deadline | frist/abgabetermin | deadline | échéance/date limite | fecha límite/plazo | scadenza | prazo
+delivery | levering/leveranse | leverans | levering | lieferung/zustellung | levering/bezorging | livraison | entrega/envío | consegna | entrega
+department | avdeling | avdelning | afdeling | abteilung | afdeling | service/département | departamento | reparto/dipartimento | departamento/setor
+description | beskrivelse | beskrivning | beskrivelse | beschreibung | beschrijving/omschrijving | description | descripción | descrizione | descrição
+design | design/utforming | design | design | design/gestaltung | ontwerp | design/conception | diseño | design/progettazione | design/projeto
+discount | rabatt | rabatt | rabat | rabatt | korting | remise/réduction | descuento | sconto | desconto
+doctor | lege | läkare | læge | arzt/ärztin | arts/dokter | médecin/docteur | médico/doctor | medico/dottore | médico
+document | dokument | dokument | dokument | dokument | document | document | documento | documento | documento
+dose | dose | dos | dosis | dosis | dosis | dose | dosis | dose | dose
+draft | utkast/kladd | utkast | kladde/udkast | entwurf/entwürfe | concept/klad | brouillon | borrador | bozza | rascunho
+due date | forfallsdato/frist | förfallodatum | forfaldsdato | fälligkeitsdatum/fälligkeit | vervaldatum | date d'échéance/échéance | fecha de vencimiento/vencimiento | data di scadenza/scadenza | data de vencimento/vencimento
+duration | varighet | varaktighet/längd | varighed | dauer | duur | durée | duración | durata | duração
+email | e-post/epost/e-postmelding/mail/e-posten | e-post/e-postmeddelande/mejl/mail | e-mail/mail | e-mail/mail | e-mail/mail | e-mail/mail/courriel | correo/correo electrónico/email | e-mail/email/mail/posta elettronica | e-mail/email/correio eletrônico
+employee | ansatt/medarbeider | anställd/medarbetare | medarbejder/ansat | mitarbeiter/mitarbeiterin/angestellter | medewerker/werknemer | employé/salarié | empleado | dipendente | funcionário/colaborador
+end date | sluttdato | slutdatum | slutdato | enddatum | einddatum | date de fin | fecha de fin/fecha final | data di fine | data de término/data final
+episode | episode | avsnitt | episode/afsnit | folge/episode | aflevering | épisode | episodio | episodio/puntata | episódio
+event | hendelse/arrangement/begivenhet | händelse/evenemang | begivenhed/arrangement | ereignis/veranstaltung/ereignisse/termin | evenement/gebeurtenis | événement | evento | evento | evento
+expense | utgift/utlegg | utgift/utlägg | udgift/udlæg | ausgabe/spese | uitgave/onkosten | dépense/frais | gasto | spesa | despesa
+experience | erfaring | erfarenhet | erfaring | erfahrung | ervaring | expérience | experiencia | esperienza | experiência
+favorite | favoritt | favorit | favorit | favorit | favoriet | favori | favorito | preferito | favorito
+feature | funksjon | funktion | funktion | funktion | functie | fonctionnalité/fonction | función/característica | funzionalità/funzione | recurso/funcionalidade
+field | felt | fält | felt | feld/felder | veld/velden | champ | campo | campo | campo
+file | fil | fil | fil | datei | bestand/bestanden | fichier | archivo/fichero | file | arquivo/ficheiro
+flight | fly/flyreise/flight/flyvning | flyg/flygresa | fly/flyrejse | flug/flüge | vlucht | vol | vuelo | volo | voo
+folder | mappe | mapp/mappar | mappe | ordner | map/mappen | dossier | carpeta | cartella | pasta
+font | skrifttype/skrift/font | typsnitt/teckensnitt | skrifttype | schriftart/schrift | lettertype | police/police de caractères | fuente/tipo de letra | carattere/font | fonte/tipo de letra
+font size | skriftstørrelse | teckenstorlek | skriftstørrelse | schriftgröße | lettergrootte/tekengrootte | taille de police | tamaño de fuente/tamaño de letra | dimensione carattere/dimensione del carattere | tamanho da fonte
+form | skjema | formulär | formular/skema | formular | formulier | formulaire | formulario | modulo | formulário
+format | format | format | format | format | formaat/indeling | format | formato | formato | formato
+friend | venn/venner/venninne | vän/vänner | ven/venner | freund/freundin | vriend/vriendin | ami/amie | amigo/amiga | amico/amica/amici | amigo/amiga
+game | spill/kamp | spel/match | spil/kamp | spiel | spel/wedstrijd | jeu/match | juego/partido | gioco/partita | jogo/partida
+goal | mål | mål | mål | ziel | doel | objectif/but | objetivo/meta | obiettivo | meta/objetivo
+group | gruppe | grupp | gruppe | gruppe | groep/groepen | groupe | grupo | gruppo | grupo
+guest | gjest | gäst | gæst | gast/gäste | gast | invité/voyageur | huésped/invitado | ospite | hóspede/convidado
+header | topptekst/overskrift | rubrik/sidhuvud | overskrift/sidehoved | überschrift/kopfzeile | koptekst/kop | en-tête/titre | encabezado | intestazione | cabeçalho
+height | høyde | höjd | højde | höhe | hoogte | hauteur | altura/alto | altezza | altura
+history | historikk/logg | historik | historik | verlauf/historie | geschiedenis | historique | historial | cronologia/storico | histórico
+hour | time/timer | timme/timmar | time/timer | stunde | uur | heure | hora | ora/ore | hora
+icon | ikon | ikon | ikon | symbol/icon | pictogram | icône | icono | icona | ícone
+image | bilde | bild | billede/billeder | bild/bilder | afbeelding | image | imagen | immagine | imagem
+inbox | innboks | inkorg | indbakke | posteingang | postvak in/inbox | boîte de réception | bandeja de entrada | posta in arrivo | caixa de entrada
+income | inntekt | inkomst | indkomst/indtægt | einkommen/einnahme | inkomen | revenu | ingreso | reddito/entrata | renda/receita
+insurance | forsikring | försäkring | forsikring | versicherung | verzekering | assurance | seguro | assicurazione | seguro
+integration | integrasjon | integration | integration | integration | integratie | intégration | integración | integrazione | integração
+invitation | invitasjon | inbjudan | invitation | einladung | uitnodiging | invitation | invitación | invito | convite
+invoice | faktura | faktura/fakturor | faktura | rechnung | factuur/facturen | facture | factura | fattura | fatura
+issue | sak | ärende | sag | ticket/vorgang | issue/kwestie | ticket | incidencia | segnalazione | chamado
+error | feil | fel | fejl | fehler | fout | erreur | error/fallo | errore | erro/falha
+bug | bug/programfeil | bugg | bug | bug/programmfehler | bug | bug/bogue | bug | bug | bug
+item | vare/element/punkt | artikel/objekt/vara | vare/element/punkt | artikel/element/eintrag/einträge | artikel/item/onderdeel | article/élément | artículo/elemento | articolo/elemento | item/artigo
+job | jobb/stilling | jobb/tjänst | job/stilling | stelle/job/arbeitsstelle | baan/vacature | emploi/poste/travail | trabajo/empleo/puesto | lavoro/posizione | emprego/vaga/trabalho
+key | nøkkel | nyckel | nøgle | schlüssel | sleutel | clé | clave/llave | chiave | chave
+label | etikett/merkelapp/etiketter | etikett/etiketter | etiket/label/mærkat | label/etikett/etikette | label | étiquette/libellé | etiqueta | etichetta | etiqueta/marcador/rótulo
+language | språk | språk | sprog | sprache | taal/talen | langue | idioma/lengua | lingua | idioma/língua
+layer | lag | lager | lag | ebene | laag/lagen | calque | capa | livello | camada
+letter | brev | brev | brev | brief | brief | lettre | carta | lettera | carta
+level | nivå | nivå | niveau | stufe/ebene | niveau | niveau | nivel | livello | nível/níveis
+limit | grense/tak | gräns | grænse | limit/grenze/obergrenze | limiet | limite/plafond | límite | limite | limite
+line | linje | rad/linje | linje | zeile/linie | regel/lijn | ligne | línea | riga/linea | linha
+link | lenke | länk | link | link/verknüpfung | link/koppeling | lien | enlace | link/collegamento | link/ligação
+list | liste | lista | liste | liste | lijst | liste | lista | elenco/lista | lista
+location | sted/plassering | plats | sted/placering | standort/ort | locatie | lieu/emplacement | ubicación/lugar | posizione/luogo | local/localização
+manager | leder/sjef | chef | leder/chef | manager/leiter/vorgesetzter | manager/leidinggevende | responsable/gestionnaire/directeur | gerente/jefe | responsabile/direttore | gerente
+map | kart | karta | kort | karte | kaart | carte | mapa | mappa | mapa
+medication | medisin/medikament/legemiddel | medicin/läkemedel | medicin/lægemiddel | medikament/arzneimittel | medicatie/medicijn | médicament | medicamento/medicación | farmaco/medicinale | medicamento/remédio
+meeting | møte | möte/sammanträde | møde | besprechung/treffen/meeting/termin | vergadering/bijeenkomst/afspraak | réunion | reunión | riunione | reunião
+member | medlem | medlem | medlem | mitglied | lid/leden | membre | miembro | membro | membro
+menu | meny | meny | menu | menü | menu | menu | menú | menu | menu
+message | melding/beskjed/meddelelse | meddelande | besked/meddelelse | nachricht/mitteilung | bericht/berichten | message | mensaje | messaggio | mensagem
+milestone | milepæl | milstolpe | milepæl | meilenstein | mijlpaal | jalon | hito | traguardo | marco
+minute | minutt | minut | minut | minute | minuut/minuten | minute | minuto | minuto | minuto
+mode | modus | läge | tilstand | modus | modus | mode | modo | modalità | modo
+month | måned | månad | måned | monat | maand | mois | mes/meses | mese | mês/meses
+movie | film | film | film | film | film | film | película | film | filme
+music | musikk | musik | musik | musik | muziek | musique | música | musica | música
+name | navn | namn | navn | name/namen | naam/namen | nom | nombre | nome | nome
+news | nyheter | nyheter | nyheder | nachrichten/neuigkeiten | nieuws | actualités/nouvelles | noticias | notizie | notícias
+newsletter | nyhetsbrev | nyhetsbrev | nyhedsbrev | newsletter | nieuwsbrief | newsletter/lettre d'information | boletín | newsletter | newsletter/boletim
+note | notat | anteckning/notering | note/notat | notiz/anmerkung | notitie/opmerking | note/remarque | nota | nota | nota/anotação
+notification | varsel/varsler/varsling/varslinger/notifikasjon | avisering/notis/notifikation | notifikation/meddelelse/underretning | benachrichtigung/mitteilung | melding/meldingen/notificatie | notification | notificación | notifica/notifiche | notificação
+number | nummer/tall | nummer/numret/tal | nummer/tal | nummer/zahl/anzahl | nummer/getal/aantal | numéro/nombre | número | numero | número
+offer | tilbud | erbjudande | tilbud | angebot | aanbieding | offre | oferta | offerta | oferta
+office | kontor | kontor | kontor | büro | kantoor | bureau | oficina | ufficio | escritório
+option | valg/alternativ | alternativ/val | valgmulighed/mulighed | option/auswahl | optie | option | opción | opzione | opção
+order | ordre/bestilling | order/beställning | ordre/bestilling | bestellung/auftrag/aufträge | bestelling/order | commande | pedido/orden | ordine | pedido/encomenda
+owner | eier | ägare | ejer | besitzer/eigentümer/inhaber | eigenaar | propriétaire | propietario/dueño | proprietario | proprietário/dono
+package | pakke | paket | pakke | paket | pakket | colis/paquet | paquete | pacco | pacote/encomenda
+page | side | sida | side | seite | pagina | page | página | pagina | página
+participant | deltaker | deltagare | deltager | teilnehmer | deelnemer | participant | participante | partecipante | participante
+password | passord | lösenord | adgangskode/kodeord | passwort/kennwort | wachtwoord | mot de passe | contraseña/clave | password | senha/palavra-passe
+patient | pasient | patient | patient | patient/patientin | patiënt | patient | paciente | paziente | paciente
+payment | betaling | betalning | betaling | zahlung/bezahlung | betaling | paiement | pago | pagamento | pagamento
+payment method | betalingsmåte/betalingsmetode | betalningssätt/betalningsmetod | betalingsmetode | zahlungsart/zahlungsmethode | betaalmethode/betaalwijze | mode de paiement/moyen de paiement | método de pago/forma de pago | metodo di pagamento | forma de pagamento/método de pagamento
+permission | tillatelse/tilgang | behörighet/tillstånd | tilladelse/adgang | berechtigung/erlaubnis | toestemming/machtiging | autorisation/permission | permiso | autorizzazione/permesso | permissão
+person | person | person | person | person | persoon/personen | personne | persona | persona/persone | pessoa
+phone | telefon/mobil | telefon/mobil | telefon/mobil | telefon/handy | telefoon/mobiel | téléphone/portable | teléfono/móvil | telefono/cellulare | telefone/celular/telemóvel
+phone number | telefonnummer/telefonnummeret/mobilnummer | telefonnummer/telefonnumret/mobilnummer/mobilnumret | telefonnummer/mobilnummer | telefonnummer/handynummer/rufnummer | telefoonnummer/mobiel nummer | numéro de téléphone/numéro de portable | número de teléfono/teléfono móvil | numero di telefono/numero di cellulare | número de telefone/número de celular
+photo | foto/bilde | foto/bild | foto/billede | foto/bild | foto | photo | foto | foto | foto
+place | sted/plass | plats/ställe | sted/plads | ort/platz | plaats/plek | lieu/endroit | lugar/sitio | luogo/posto | lugar
+plan | plan | plan | plan | plan/tarif | plan/abonnement | plan/forfait | plan | piano | plano
+playlist | spilleliste | spellista | afspilningsliste/playliste | playlist/wiedergabeliste | afspeellijst | playlist/liste de lecture | lista de reproducción | playlist | playlist/lista de reprodução
+post | innlegg | inlägg | opslag | beitrag/beiträge/post | bericht/post | publication/post | publicación/entrada | post | publicação/postagem
+prescription | resept | recept | recept | rezept/verschreibung | recept/voorschrift | ordonnance | receta | ricetta/prescrizione | receita/prescrição
+price | pris | pris | pris | preis/preise | prijs/prijzen | prix | precio | prezzo | preço
+priority | prioritet | prioritet | prioritet | priorität | prioriteit | priorité | prioridad | priorità | prioridade
+privacy | personvern | integritet/sekretess | privatliv/fortrolighed | datenschutz/privatsphäre | privacy | confidentialité/vie privée | privacidad | privacy | privacidade
+problem | problem | problem | problem | problem | probleem/problemen | problème | problema | problema | problema
+product | produkt/vare | produkt/vara | produkt/vare | produkt/produkte/artikel | product/producten | produit | producto | prodotto | produto
+profile | profil | profil | profil | profil | profiel | profil | perfil | profilo | perfil
+project | prosjekt | projekt | projekt | projekt | project | projet | proyecto | progetto | projeto
+question | spørsmål | fråga/frågor | spørgsmål | frage | vraag/vragen | question | pregunta | domanda | pergunta/questão
+quote | tilbud/pristilbud | offert | tilbud | angebot/kostenvoranschlag | offerte | devis | presupuesto/cotización | preventivo | orçamento/cotação
+rating | vurdering | betyg | bedømmelse | bewertung | beoordeling | note/évaluation | valoración/calificación | valutazione | avaliação
+reason | grunn/årsak | anledning/orsak/skäl | grund/årsag | grund/gründe | reden | raison/motif | motivo/razón | motivo | motivo/razão
+receipt | kvittering | kvitto/kvitton | kvittering | quittung/beleg | bon/kwitantie | reçu | recibo | ricevuta | recibo
+recipe | oppskrift | recept | opskrift | rezept | recept | recette | receta | ricetta | receita
+recipient | mottaker | mottagare | modtager | empfänger | ontvanger | destinataire | destinatario | destinatario | destinatário
+reminder | påminnelse | påminnelse | påmindelse | erinnerung | herinnering | rappel | recordatorio | promemoria/sollecito | lembrete
+report | rapport | rapport | rapport | bericht/report | rapport/verslag | rapport | informe | rapporto/report/resoconto | relatório
+request | forespørsel/anmodning | begäran/förfrågan | anmodning/forespørgsel | anfrage/antrag/anträge | verzoek/aanvraag | demande/requête | solicitud/petición | richiesta | solicitação/pedido
+restaurant | restaurant | restaurang | restaurant | restaurant | restaurant | restaurant | restaurante | ristorante | restaurante
+result | resultat | resultat | resultat | ergebnis/ergebnisse | resultaat | résultat | resultado | risultato | resultado
+review | anmeldelse/omtale | recension/omdöme | anmeldelse | bewertung/rezension | recensie/beoordeling | avis/critique | reseña/opinión | recensione | avaliação/resenha
+role | rolle | roll | rolle | rolle | rol/rollen | rôle | rol/función | ruolo | função/papel/cargo
+room | rom | rum | værelse/rum | zimmer/raum/räume | kamer | chambre/salle | habitación/sala | camera/stanza/sala | quarto/sala
+row | rad | rad | række | zeile/reihe | rij | ligne/rangée | fila | riga/fila | linha/fila
+rule | regel/regler | regel/regler | regel/regler | regel | regel | règle | regla | regola | regra
+schedule | timeplan/tidsplan | schema | tidsplan/skema | zeitplan | schema/rooster | planning/calendrier | horario/calendario | programma/orario | agenda/horário/cronograma
+school | skole | skola/skolor | skole | schule | school | école | escuela/colegio | scuola | escola
+section | seksjon/avsnitt | avsnitt/sektion | afsnit/sektion | abschnitt/bereich | sectie/gedeelte | section | sección | sezione | seção/secção
+seller | selger | säljare | sælger | verkäufer | verkoper | vendeur | vendedor | venditore | vendedor
+sender | avsender | avsändare | afsender | absender | afzender | expéditeur | remitente | mittente | remetente
+service | tjeneste | tjänst | tjeneste | dienst/dienstleistung | dienst | service | servicio | servizio | serviço
+setting | innstilling | inställning | indstilling | einstellung | instelling | paramètre/réglage | ajuste/configuración | impostazione | configuração/definição
+shipping | frakt | frakt | fragt/forsendelse | versand | verzending | expédition/livraison | envío | spedizione | envio/frete
+shop | butikk/nettbutikk | butik/affär | butik/forretning | laden/geschäft/shop | winkel | boutique/magasin | tienda | negozio | loja
+signature | signatur/underskrift | signatur/underskrift | signatur/underskrift | signatur/unterschrift | handtekening | signature | firma | firma | assinatura
+size | størrelse | storlek | størrelse | größe | grootte/maat | taille | tamaño/talla | dimensione/taglia | tamanho
+slide | lysbilde/lysark | bild/sida | dias/slide | folie | dia/slide | diapositive/diapo | diapositiva | diapositiva/slide | slide/diapositivo
+song | sang/låt | låt/sång | sang | lied/song | lied/nummer | chanson/morceau | canción | canzone/brano | música/canção
+sound | lyd | ljud | lyd | ton/sound | geluid | son | sonido | suono/audio | som
+start date | startdato | startdatum | startdato | startdatum/anfangsdatum | startdatum/begindatum | date de début | fecha de inicio | data di inizio | data de início
+status | status | status | status | status | status | statut/état | estado | stato | status/estado
+step | steg/trinn | steg | trin | schritt | stap/stappen | étape | paso | passo/passaggio | passo/etapa
+store | butikk | butik | butik | geschäft/laden | winkel | magasin | tienda | negozio | loja
+style | stil | stil | stil | stil | stijl | style | estilo | stile | estilo
+subject | emne | ämne | emne | betreff | onderwerp | objet/sujet | asunto | oggetto | assunto
+subscription | abonnement | prenumeration/abonnemang | abonnement | abonnement/abo | abonnement | abonnement | suscripción | abbonamento | assinatura/subscrição
+summary | sammendrag/oppsummering | sammanfattning | resumé/sammendrag | zusammenfassung | samenvatting | résumé | resumen | riepilogo/riassunto | resumo
+supplier | leverandør | leverantör | leverandør | lieferant | leverancier | fournisseur | proveedor | fornitore | fornecedor
+table | tabell/bord | tabell/bord | tabel/bord | tabelle/tisch | tabel/tafel | tableau/table | tabla/mesa | tabella/tavolo | tabela/mesa
+tag | tagg/emneknagg | tagg | tag | tag/schlagwort | tag | tag/étiquette | etiqueta | tag/etichetta | tag/etiqueta
+task | oppgave/gjøremål | uppgift | opgave | aufgabe | taak/taken | tâche | tarea | attività/compito | tarefa
+tax | skatt/avgift/mva | skatt/moms | skat/moms | steuer/mwst | belasting/btw | taxe/impôt/tva | impuesto/iva | imposta/tassa/iva | imposto/taxa/iva
+team | team/lag | team/lag | team/hold | team/mannschaft | team/ploeg | équipe | equipo | squadra/team | equipe/time
+template | mal/maler | mall/mallar | skabelon | vorlage | sjabloon | modèle | plantilla | modello | modelo
+text | tekst | text/texter | tekst | text/texte | tekst | texte | texto | testo | texto
+theme | tema | tema | tema | thema/design/motiv | thema | thème | tema | tema | tema
+thread | tråd | tråd | tråd | thread/unterhaltung | gesprek/thread | fil/fil de discussion | hilo | thread/discussione | conversa/tópico
+ticket | billett/sak | biljett/ärende | billet/sag | fahrkarte/ticket/karte | kaartje/ticket | billet/ticket | billete/entrada/boleto | biglietto/ticket | bilhete/ingresso/passagem
+time | tid/tidspunkt/klokkeslett | tid/tidpunkt | tid/tidspunkt/klokkeslæt | zeit/uhrzeit | tijd/tijdstip | heure/temps | hora/tiempo | ora/orario/tempo | hora/horário/tempo
+time zone | tidssone | tidszon | tidszone | zeitzone | tijdzone | fuseau horaire | zona horaria | fuso orario | fuso horário
+title | tittel/titler | titel/titlar | titel | titel | titel | titre | título | titolo | título
+topic | emne/tema | ämne | emne | thema/themen | onderwerp | sujet/thème | tema | argomento | tópico/assunto
+total | sum/totalt/total | totalt/summa | total/i alt | gesamt/summe/gesamtbetrag | totaal | total | total | totale | total
+transaction | transaksjon | transaktion | transaktion | transaktion/buchung | transactie | transaction | transacción/movimiento | transazione/movimento | transação
+trip | tur/reise | resa | tur/rejse | reise/fahrt | reis/rit | voyage/trajet | viaje | viaggio | viagem
+type | type | typ | type | typ/art | type/soort | type | tipo | tipo | tipo
+unit | enhet | enhet | enhed | einheit | eenheid | unité | unidad | unità | unidade
+update | oppdatering | uppdatering | opdatering | aktualisierung/update | update/bijwerking | mise à jour | actualización | aggiornamento | atualização
+user | bruker | användare | bruger | benutzer/nutzer/benutzerin | gebruiker | utilisateur | usuario | utente | usuário/utilizador
+value | verdi | värde | værdi | wert/werte | waarde | valeur | valor/valores | valore | valor/valores
+version | versjon | version | version | version | versie | version | versión | versione | versão
+video | video | video | video | video | video | vidéo | vídeo/video | video | vídeo
+view | visning | vy/visning | visning | ansicht | weergave | vue/affichage | vista | vista/visualizzazione | visualização/vista
+visibility | synlighet | synlighet | synlighed | sichtbarkeit | zichtbaarheid | visibilité | visibilidad | visibilità | visibilidade
+visit | besøk/konsultasjon | besök | besøg | besuch | bezoek | visite/consultation | visita/consulta | visita | visita/consulta
+volume | volum | volym | lydstyrke | lautstärke | volume | volume | volumen | volume | volume
+website | nettsted/nettside/hjemmeside | webbplats/hemsida | hjemmeside/websted | webseite/website | website | site web/site | sitio web/página web | sito web/sito | site
+week | uke/uker | vecka/veckor | uge | woche | week/weken | semaine | semana | settimana | semana
+weight | vekt/tykkelse | vikt/tjocklek | vægt/tykkelse | gewicht/schriftstärke | gewicht/dikte | poids/graisse | peso/grosor | peso | peso
+width | bredde | bredd | bredde | breite | breedte | largeur | ancho/anchura | larghezza | largura
+word | ord | ord | ord | wort/wörter | woord/woorden | mot | palabra | parola | palavra
+work | arbeid/jobb | arbete/jobb | arbejde | arbeit | werk | travail | trabajo | lavoro | trabalho
+workspace | arbeidsområde | arbetsyta | arbejdsområde | arbeitsbereich | werkruimte | espace de travail | espacio de trabajo | area di lavoro/spazio di lavoro | espaço de trabalho
+year | år/året | år | år | jahr/jahre | jaar | an/année | año | anno | ano
+dark mode | mørk modus/mørkt tema | mörkt läge/mörkt tema | mørk tilstand/mørkt tema | dunkelmodus/dunkler modus/dunkles design | donkere modus/donker thema | mode sombre/thème sombre | modo oscuro/tema oscuro | modalità scura/tema scuro | modo escuro/tema escuro
+light mode | lys modus/lyst tema | ljust läge/ljust tema | lys tilstand/lyst tema | heller modus/helles design | lichte modus/licht thema | mode clair/thème clair | modo claro/tema claro | modalità chiara/tema chiaro | modo claro/tema claro
+two-factor authentication | tofaktorautentisering/totrinnsbekreftelse/totrinnspålogging | tvåfaktorsautentisering/tvåstegsverifiering | tofaktorgodkendelse/totrinsbekræftelse | zwei-faktor-authentifizierung/bestätigung in zwei schritten | tweestapsverificatie/tweefactorauthenticatie | authentification à deux facteurs/validation en deux étapes | autenticación de dos factores/verificación en dos pasos | autenticazione a due fattori/verifica in due passaggi | autenticação de dois fatores/verificação em duas etapas
+shopping list | handleliste | inköpslista | indkøbsliste | einkaufsliste | boodschappenlijst | liste de courses | lista de la compra/lista de compras | lista della spesa | lista de compras
+order number | ordrenummer/bestillingsnummer | ordernummer | ordrenummer | bestellnummer/auftragsnummer | bestelnummer/ordernummer | numéro de commande | número de pedido | numero d'ordine | número do pedido
+lunch | lunsj | lunch | frokost | mittagessen | lunch | déjeuner | almuerzo/comida | pranzo | almoço
+dinner | middag | middag | middag/aftensmad | abendessen | diner/avondeten | dîner | cena | cena | jantar
+breakfast | frokost | frukost | morgenmad | frühstück | ontbijt | petit-déjeuner/petit déjeuner | desayuno | colazione | café da manhã/pequeno-almoço
+
+[states]
+active | aktiv/aktivt | aktiv/aktivt | aktiv/aktivt | aktiv | actief/actieve | actif/active | activo | attivo | ativo
+archived | arkivert | arkiverad/arkiverat | arkiveret | archiviert | gearchiveerd | archivé | archivado | archiviato | arquivado
+automatic | automatisk | automatisk | automatisk | automatisch | automatisch | automatique | automático | automatico | automático
+available | tilgjengelig/ledig | tillgänglig/ledig | tilgængelig/ledig | verfügbar/frei | beschikbaar/vrij | disponible | disponible | disponibile | disponível
+bold | fet/fet skrift/halvfet | fet/fetstil | fed | fett | vet/vetgedrukt | gras | negrita | grassetto | negrito
+cancelled | avlyst/kansellert/avbestilt | inställd/avbokad | aflyst/annulleret | abgesagt/storniert | geannuleerd | annulé | cancelado | annullato | cancelado
+closed | lukket/stengt | stängd/stängt | lukket | geschlossen | gesloten | fermé | cerrado | chiuso | fechado
+completed | fullført/ferdig/avsluttet | slutförd/slutfört/klar/klart/färdig | fuldført/færdig/afsluttet | abgeschlossen/erledigt/fertig | voltooid/afgerond | terminé/achevé | completado/terminado | completato | concluído
+confirmed | bekreftet | bekräftad/bekräftat | bekræftet | bestätigt | bevestigd | confirmé | confirmado | confermato | confirmado
+critical | kritisk | kritisk | kritisk | kritisch | kritiek | critique | crítico | critico | crítico
+current | nåværende/gjeldende | nuvarande/aktuell | nuværende/aktuel | aktuell | huidig/huidige | actuel/actuelle | actual | attuale | atual
+daily | daglig/hver dag | dagligen/daglig/varje dag | daglig/dagligt/hver dag | täglich/jeden tag | dagelijks/dagelijkse/elke dag | quotidien/tous les jours/chaque jour | diario/diariamente/todos los días/cada día | giornaliero/ogni giorno/quotidianamente | diário/diariamente/todos os dias
+dark | mørk/mørkt | mörk/mörkt | mørk/mørkt | dunkel | donker/donkere | sombre/foncé | oscuro | scuro | escuro
+default | standard | standard | standard | standard | standaard | par défaut | predeterminado/por defecto | predefinito | padrão/predefinido
+done | gjort/ferdig/utført | gjord/klar/färdig | gjort/færdig/udført | erledigt/fertig | klaar/gedaan/gereed | fait/terminé | hecho/listo | fatto/completato | feito/pronto
+empty | tom/tomt | tom/tomt | tom/tomt | leer | leeg/lege | vide | vacío | vuoto | vazio
+expired | utløpt | utgången | udløbet | abgelaufen | verlopen | expiré | caducado/vencido | scaduto | expirado/vencido
+external | ekstern/eksternt | extern/externt | ekstern/eksternt | extern | extern/externe | externe | externo | esterno | externo
+first | første | första | første | erste/ersten/erster/erstes | eerste | premier/première | primer/primero/primera | primo/prima | primeiro/primeira
+free | gratis/ledig | gratis/ledig | gratis/ledig | kostenlos/frei | gratis/vrij | gratuit/libre | gratis/gratuito/libre | gratis/gratuito/libero | grátis/gratuito/livre
+full | full/fullt/hele | full/hela | fuld/hele | voll/ganz/vollständig | volledig/volledige/vol | complet/entier/plein | completo/entero/lleno | completo/intero/pieno | completo/inteiro/cheio
+hidden | skjult | dold/dolt | skjult | ausgeblendet/verborgen | verborgen | masqué/caché | oculto | nascosto | oculto
+high | høy/høyt | hög/högt | høj/højt | hoch/hohe/hoher/hohen | hoog/hoge | élevé/haut/élevée/haute | alto | alto | alto
+higher | høyere | högre | højere | höher | hoger/hogere | plus élevé/supérieur | más alto/superior | più alto/superiore | mais alto/superior
+highest | høyeste/høyest | högsta/högst | højeste/højest | höchste/höchsten | hoogste | le plus élevé/plus élevé | más alto | più alto | mais alto
+important | viktig/viktige | viktig/viktigt | vigtig/vigtigt | wichtig | belangrijk/belangrijke | important | importante | importante | importante
+inactive | inaktiv | inaktiv | inaktiv | inaktiv | inactief/inactieve | inactif/inactive | inactivo | inattivo | inativo
+internal | intern/internt | intern/internt | intern/internt | intern | intern/interne | interne | interno | interno | interno
+last | siste/sist | sista/senaste | sidste | letzte/letzten/letzter/letztes | laatste/vorige | dernier/dernière | último/última | ultimo/ultima | último/última
+latest | nyeste/siste | senaste/nyaste | seneste/nyeste | neueste/neuesten/neuester/letzte | nieuwste/laatste | dernier/dernière/plus récent | más reciente/último/última | più recente/ultimo/ultima | mais recente/último/última
+large | stor/stort/store | stor/stort/stora | stor/stort/store | groß/große/großer | groot/grote | grand/grande | grande | grande | grande
+light | lys/lyst | ljus/ljust | lys/lyst | hell | licht/lichte | clair/claire | claro | chiaro | claro
+low | lav/lavt | låg/lågt | lav/lavt | niedrig/tief | laag/lage | bas/basse/faible | bajo | basso | baixo
+lowest | laveste/lavest | lägsta/lägst | laveste/lavest | niedrigste/niedrigsten | laagste | le plus bas/plus bas | más bajo | più basso | mais baixo
+medium | middels/medium | medel/medium | mellem/medium | mittel/mittlere | gemiddeld/middel/medium | moyen/moyenne | medio | medio | médio
+monthly | månedlig/hver måned | månadsvis/varje månad | månedlig/månedligt/hver måned | monatlich/jeden monat | maandelijks/maandelijkse/elke maand | mensuel/tous les mois/chaque mois | mensual/mensualmente/cada mes/todos los meses | mensile/ogni mese | mensal/mensalmente/todos os meses
+new | ny/nytt/nye | ny/nytt/nya | ny/nyt/nye | neu/neue/neuen/neuer/neues | nieuw/nieuwe | nouveau/nouvelle/nouveaux/nouvelles/nouvel | nuevo | nuovo | novo/nova/novos/novas
+next | neste | nästa | næste | nächste/nächsten/nächster/nächstes | volgende | prochain/prochaine/suivant/suivante | próximo/siguiente | prossimo/successivo | próximo/seguinte
+none | ingen | ingen/inga | ingen | keine/keiner/keins | geen | aucun/aucune | ninguno/ninguna | nessuno/nessuna | nenhum/nenhuma
+normal | normal/vanlig | normal/vanlig | normal/almindelig | normal | normaal/normale | normal/normale | normal | normale | normal
+off | av | av | fra/slukket | aus | uit | désactivé/éteint | desactivado/apagado | disattivato/spento | desativado/desligado
+on | på | på | til/tændt | an/ein | aan | activé/allumé | activado/encendido | attivato/acceso | ativado/ligado
+old | gammel/gammelt/gamle | gammal/gammalt/gamla | gammel/gammelt/gamle | alt/alte/alten/alter | oud/oude | ancien/ancienne/vieux | antiguo/viejo | vecchio/vecchia | antigo/velho
+open | åpen/åpent/åpne | öppen/öppet/öppna | åben/åbent/åbne | offen/offene/offenen | open/openstaand/openstaande | ouvert/ouverte | abierto | aperto | aberto
+overdue | forfalt/forfalte | förfallen/förfallna | forfalden/forfaldne | überfällig/überfällige | achterstallig/achterstallige | en retard | vencido/atrasado | scaduto/in ritardo | vencido/atrasado
+paid | betalt/betalte | betald/betalt/betalda | betalt/betalte | bezahlt/bezahlte | betaald/betaalde | payé/payée | pagado/pagada | pagato/pagata | pago/paga
+pending | ventende/venter | väntande/väntar | afventende/afventer | ausstehend/ausstehende | in behandeling/openstaand | en attente | pendiente | in sospeso/in attesa | pendente
+previous | forrige | föregående/förra | forrige | vorherige/vorherigen/vorige | vorige | précédent/précédente | anterior | precedente | anterior
+private | privat | privat | privat | privat/private | privé/besloten | privé/privée | privado | privato | privado
+public | offentlig | offentlig/offentligt | offentlig/offentligt | öffentlich/öffentliche | openbaar/openbare | public/publique | público | pubblico | público
+read | lest/leste | läst/lästa | læst/læste | gelesen | gelezen | lu/lue/lus | leído/leída | letto/letta | lido/lida
+unread | ulest/uleste | oläst/olästa | ulæst/ulæste | ungelesen/ungelesene | ongelezen | non lu/non lue/non lus | no leído/no leída/sin leer | non letto/non letta/da leggere | não lido/não lida
+recurring | gjentakende | återkommande | tilbagevendende/gentagen | wiederkehrend/wiederkehrende | terugkerend/terugkerende/herhalend | récurrent/récurrente | recurrente/periódico | ricorrente | recorrente
+required | påkrevd/obligatorisk | obligatorisk | påkrævet/obligatorisk | erforderlich/pflicht | verplicht | obligatoire/requis | obligatorio/requerido | obbligatorio/richiesto | obrigatório
+resolved | løst | löst | løst | gelöst/behoben | opgelost | résolu | resuelto | risolto | resolvido
+same | samme | samma | samme | gleiche/gleichen/selbe/selben | zelfde/dezelfde | même | mismo/misma | stesso/stessa | mesmo/mesma
+second | andre | andra | anden/andet | zweite/zweiten/zweiter | tweede | deuxième/second/seconde | segundo/segunda | secondo/seconda | segundo/segunda
+sent | sendt/sendte | skickad/skickat/skickade | sendt/sendte | gesendet/verschickt | verzonden/verstuurd | envoyé/envoyée | enviado/enviada | inviato/inviata | enviado/enviada
+small | liten/lite/lille/små | liten/litet/små | lille/små | klein/kleine/kleiner | klein/kleine | petit/petite | pequeño | piccolo/piccola | pequeno
+spam | søppelpost/spam/søppel | skräppost/spam | spam/uønsket | spam | spam/ongewenst | spam/indésirable | spam/correo no deseado | spam/posta indesiderata | spam
+third | tredje | tredje | tredje | dritte/dritten/dritter | derde | troisième | tercer/tercero/tercera | terzo/terza | terceiro/terceira
+trash | papirkurv/papirkurven/søppel | papperskorg/papperskorgen | papirkurv/papirkurven | papierkorb | prullenbak/prullenmand | corbeille | papelera | cestino | lixeira/lixo
+unpaid | ubetalt/ubetalte | obetald/obetalda | ubetalt/ubetalte | unbezahlt/unbezahlte/offen | onbetaald/onbetaalde | impayé/impayée/non payé | impagado/impagada/sin pagar | non pagato/non pagata | não pago/não paga
+upcoming | kommende | kommande | kommende | bevorstehend/bevorstehende/anstehende/kommende | aankomend/aankomende | à venir/prochain | próximo/futuro | in arrivo/prossimo | próximo/futuro
+urgent | haster/haste/presserende | brådskande/akut | haster/presserende | dringend/eilig | dringend/spoed | urgent/urgente | urgente | urgente | urgente
+visible | synlig | synlig/synligt | synlig/synligt | sichtbar | zichtbaar | visible | visible | visibile | visível
+weekly | ukentlig/hver uke | veckovis/varje vecka | ugentlig/ugentligt/hver uge | wöchentlich/jede woche | wekelijks/wekelijkse/elke week | hebdomadaire/toutes les semaines/chaque semaine | semanal/semanalmente/cada semana/todas las semanas | settimanale/ogni settimana | semanal/semanalmente/todas as semanas
+yearly | årlig/hvert år | årligen/varje år | årlig/årligt/hvert år | jährlich/jedes jahr | jaarlijks/jaarlijkse/elk jaar | annuel/tous les ans/chaque année | anual/anualmente/cada año | annuale/ogni anno | anual/anualmente/todos os anos
+yes | ja | ja | ja | ja | ja | oui | sí | sì | sim
+no | nei | nej | nej | nein | nee | non | no | no | não
+today | i dag | idag/i dag | i dag | heute | vandaag | aujourd'hui | hoy | oggi | hoje
+tomorrow | i morgen | imorgon/i morgon | i morgen | morgen | morgen | demain | mañana | domani | amanhã
+yesterday | i går | igår/i går | i går | gestern | gisteren | hier | ayer | ieri | ontem
+now | nå | nu | nu | jetzt | nu | maintenant | ahora | adesso/ora | agora
+left | venstre | vänster | venstre | links/linke | links/linker | gauche/à gauche | izquierda | sinistra | esquerda
+right | høyre | höger | højre | rechts/rechte | rechts/rechter | droite/à droite | derecha | destra | direita
+top | øverst/topp | överst | øverst/top | oben | boven | haut/en haut | arriba/superior | in alto/alto | topo/em cima
+bottom | nederst/bunn | nederst/botten | nederst/bund | unten | onder/onderaan | bas/en bas | abajo/inferior | in basso | em baixo/fundo
+center | midten/midtstilt/sentrert | mitten/centrerad | midten/centreret | mitte/zentriert | midden/gecentreerd | centre/centré | centro/centrado | centro/centrato | centro/centralizado
+one | én/ett | ett/en | én/ét | eins | één | un | uno | uno | um
+two | to | två | to | zwei | twee | deux | dos | due | dois/duas
+three | tre | tre | tre | drei | drie | trois | tres | tre | três
+four | fire | fyra | fire | vier | vier | quatre | cuatro | quattro | quatro
+five | fem | fem | fem | fünf | vijf | cinq | cinco | cinque | cinco
+six | seks | sex | seks | sechs | zes | six | seis | sei | seis
+seven | sju/syv | sju | syv | sieben | zeven | sept | siete | sette | sete
+eight | åtte | åtta | otte | acht | acht | huit | ocho | otto | oito
+nine | ni | nio | ni | neun | negen | neuf | nueve | nove | nove
+ten | ti | tio | ti | zehn | tien | dix | diez | dieci | dez
+twelve | tolv | tolv | tolv | zwölf | twaalf | douze | doce | dodici | doze
+
+[polite]
+please | vær så snill å/vær så snill/vennligst/er du snill/takk/kan du/kunne du/jeg vil at du skal/jeg vil/jeg ønsker å/jeg trenger å/du må | snälla/var snäll och/tack/kan du/skulle du kunna/jag vill att du/jag vill/jag behöver | venligst/vær venlig at/tak/kan du/kunne du/jeg vil gerne have at du/jeg vil gerne/jeg vil | bitte/danke/kannst du/können sie/könntest du/könnten sie/ich möchte/ich will/ich möchte dass du/würdest du | alsjeblieft/alstublieft/graag/kun je/kunt u/zou je/ik wil dat je/ik wil/wil je/bedankt | s'il te plaît/s'il vous plaît/merci de/merci/peux-tu/pouvez-vous/pourrais-tu/pourriez-vous/je veux que tu/je veux/je voudrais/veuillez/est-ce que tu peux | por favor/puedes/puede/podrías/podría/quiero que/quiero/quisiera/me gustaría/necesito/gracias | per favore/per piacere/puoi/può/potresti/potrebbe/voglio che tu/voglio/vorrei/ho bisogno di/grazie | por favor/você pode/pode/podes/poderia/quero que/quero/gostaria de/preciso/obrigado/obrigada
+
+[first]
+# a word with several meanings: the one that is taken, the others count as the same thing when a page is compared
+no | varsel=notification, varsler=notification, vise=show, sted=location, tid=time, sak=issue, lag=team, sum=total, ferdig=done, siste=last, bruke=use, emne=subject, tema=theme, bilde=image, butikk=store
+sv | avisering=notification, möte=meeting, tid=time, tjänst=service, plats=location, färdig=done, klar=done, senaste=latest, ta+bort=remove, använda=use, ämne=subject, bild=image, sida=page, butik=store, summa=total
+da | tid=time, skema=schedule, kort=card, sted=location, meddelelse=message, butik=store, emne=subject, færdig=done, aftale=appointment, indtaste=enter
+de | überweisen=transfer, termin=appointment, ein+geben=enter, summe=total, ort=location, geschäft=store, thema=topic, erledigt=done, fertig=done, letzte=last, bewertung=review, zeile=row, kündigen=cancel, tag=day, laden=store, wechseln=change
+nl | agenda=calendar, melding=notification, regel=rule, vorige=previous, nummer=number, onderwerp=subject, winkel=store, laatste=last, plaats=location, verwijderen=remove, abonnement=subscription, maken=create
+fr | service=service, heure=time, échéance=due date, terminé=done, critique=critical, titre=title, note=note, lieu=location, dernier=last, dernière=last, entrer=enter, magasin=store, sujet=subject, demander=request, ligne=line, nouvelles=new, livraison=delivery
+es | hora=time, pedir=request, poner=set, clave=password, envío=shipping, tienda=store, último=last, última=last, próximo=next, tema=theme, alto=high, lugar=location, función=feature, presupuesto=budget, introducir=enter, vencido=overdue
+it | ora=time, ordinare=sort, scadenza=due date, posizione=location, alto=high, ultimo=last, ultima=last, prossimo=next, negozio=store, completato=done, orario=time, inserire=enter, luogo=location, scaduto=overdue, responsabile=assignee
+pt | hora=time, agenda=calendar, valor=amount, consulta=appointment, fundo=background, música=song, horário=time, último=last, última=last, próximo=next, loja=store, assunto=subject, inserir=enter, ligar=turn on, desligar=turn off, assinatura=subscription, receita=recipe, vencido=overdue, conversa=conversation, projeto=project
