@@ -12,6 +12,8 @@ globalThis.gbxScan = opts => {
   const txt = (el, n = 120) => el ? clip(el.innerText || el.textContent, n) : '';
   const shown = el => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
     const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
+  // drawn only while the mouse is over its row: the control has no colour yet, but it is there and can be hit
+  const faint = el => { const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return false; let clear = false; for (let e = el, n = 0; e && e !== document.body && n < 7; e = e.parentElement, n++) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || (!n && s.pointerEvents === 'none')) return false; if (s.opacity === '0') clear = true; } if (!clear) return false; const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x > 0 && y > 0 && x < innerWidth && y < innerHeight) { const h = document.elementFromPoint(x, y); return !!h && (el === h || el.contains(h)); } return !!el.closest('li,tr,[class*=row i],[class*=item i],[class*=card i],[class*=field i]'); };
   const vw = innerWidth, vh = innerHeight;
   const byId = ids => clip(ids.split(/\s+/).map(i => txt(document.getElementById(i))).join(' '), 120);
   const kindOf = el => {
@@ -145,8 +147,9 @@ globalThis.gbxScan = opts => {
     if (drawnOn) kind = 'switch';
     const list = !drawnOn && (kind === 'other' || kind === 'button') ? drop(el) : null;
     if (list && list.menu) { kind = 'button'; } else if (list) kind = 'combo';
-    let target = el;
-    if (!shown(el)) {  // a real box hidden behind a drawn one: its label is what gets clicked
+    let target = el, dim = 0; const veiled = el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true});
+    if (veiled && /^(?:button|link|menuitem|other|tab|option|combo)$/.test(kind)) { if (!faint(el)) continue; dim = 1; }
+    else if (!shown(el)) {  // a real box hidden behind a drawn one: its label is what gets clicked
       if (kind !== 'checkbox' && kind !== 'radio' && kind !== 'switch' && kind !== 'file') continue;
       target = el.labels && [...el.labels].find(shown);
       if (!target) continue;
@@ -166,7 +169,7 @@ globalThis.gbxScan = opts => {
       options: kind === 'select' ? [...el.options].map(o => clip(o.text, 80)) : null,
       submit: (el.tagName === 'INPUT' && el.type === 'submit') || (el.tagName === 'BUTTON' && el.type !== 'button' && el.type !== 'reset' && !!el.form),
       focused: document.activeElement === el, dlg: false, href: kind === 'link' ? el.href || '' : ''};
-    c.dlg = c.region === 'dialog';
+    c.dlg = c.region === 'dialog'; if (dim) c.dim = 1;
     if (c.kind === 'password') c.value = c.value ? '\u2022' : '';  // a typed password never leaves the page
     if (list && list.menu) c.pop = 1; else if (list) { if (c.label && c.label !== list.name && low(c.label) !== low(list.value)) c.alts.push(c.label); c.label = list.name; c.value = list.value; c.drawn = 1; if (list.place) c.place = list.place; drops.set(el, list); }
     els[c.id] = {el, target};
