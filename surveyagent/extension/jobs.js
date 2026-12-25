@@ -57,9 +57,9 @@ function jobSites(named) {
   const own = named && named.length ? named : String(E.set.jobSites || '').split(/[\s,]+/).filter(x => /\./.test(x) || /^https?:/.test(x)); if (!own.length) return SOURCES;
   return own.map(x => { const plain = x.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, ''), known = SOURCES.find(s => plain.toLowerCase() === s.host || plain.toLowerCase() === s.host.replace(/^arbeidsplassen\./, '')); if (known) return known; const url = /^https?:/.test(x) ? x : 'https://' + x; return {host: hostOf(url).replace(/^www\./, ''), name: hostOf(url).replace(/^www\./, ''), search: !/\{q\}/.test(x) && !/\/./.test(plain), url: q => url.replace('{q}', q)}; });
 }
-E.readAd = async t => { let best = null;
-  for (let k = 0; k < 6; k++) { await calm(t); await eyes(t); const rs = (await inject({target: {tabId: t.tabId, allFrames: true}, func: () => typeof gbxJobAd === 'function' ? gbxJobAd() : null}, 15000).catch(() => [])).filter(r => r.result && r.result.ok), rate = r => r.result.sure + (r.result.words > 120 ? 3 : 0) + (r.frameId === 0 ? 1 : 0);
-    const top = rs.sort((a, b) => rate(b) - rate(a))[0]; if (top) best = {...top.result, foundOn: hostOf(top.result.url), frameId: top.frameId}; if (best && (best.words > 60 || best.closed)) break; await sleep(350 + 250 * k); }
+E.readAd = async (t, {looks = 6} = {}) => { let best = null;
+  for (let k = 0; k < looks; k++) { await calm(t); await eyes(t); const rs = (await inject({target: {tabId: t.tabId, allFrames: true}, func: () => typeof gbxJobAd === 'function' ? gbxJobAd() : null}, 15000).catch(() => [])).filter(r => r.result && r.result.ok), rate = r => r.result.sure + (r.result.words > 120 ? 3 : 0) + (r.frameId === 0 ? 1 : 0);
+    const top = rs.sort((a, b) => rate(b) - rate(a))[0]; if (top) best = {...top.result, foundOn: hostOf(top.result.url), frameId: top.frameId}; if ((best && (best.words > 60 || best.closed)) || k + 1 === looks) break; await sleep(350 + 250 * k); }
   return best || {ok: false, why: 'This page could not be read'}; };
 async function cardsOf(t) { let r = null;
   for (let k = 0; k < 6; k++) { await calm(t); const w = await probe(t, {type: 'walls'}); if (w.human) return {ok: false, human: true, why: 'it wants to know that you are human'}; await eyes(t);

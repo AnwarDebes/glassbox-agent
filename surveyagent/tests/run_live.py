@@ -61,7 +61,7 @@ async def worker(pw, tasks, headed, out, shot="", cookies="reject"):
             await page.goto(start, wait_until="domcontentloaded")
             tid = await sw.evaluate("async u => (await chrome.tabs.query({})).filter(t => t.url === u).pop().id", page.url)
             async with ctx.expect_page() as w:
-                await sw.evaluate("u => chrome.windows.create({url: u, focused: false})", f"chrome-extension://{eid}/sidepanel.html?tab={tid}")
+                await sw.evaluate("u => chrome.windows.create({url: u, focused: false})", f"chrome-extension://{eid}/panel/panel.html?tab={tid}")
             panel = await w.value
             while not await panel.evaluate("() => globalThis.gbxReady === true"):
                 await asyncio.sleep(0.05)

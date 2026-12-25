@@ -204,7 +204,7 @@ async def main():
                     break
                 await asyncio.sleep(1)
             eye = await rig.ctx.new_page()  # the driver does not see a worker that was started again, so what it keeps is read from a page of the extension
-            await eye.goto(f"chrome-extension://{rig.id}/sidepanel.html")
+            await eye.goto(f"chrome-extension://{rig.id}/panel/panel.html")
             now = await eye.evaluate("async () => (s => [s.perm, s.grid, s.guard])((await chrome.storage.local.get('gbx2')).gbx2.set)")
             ok("thrown out in the middle, it comes back by itself, No limits is still on, and the work is finished", now[0] == "bypass" and all(v == "allow" for v in now[1].values()) and now[2]["wall"] == "go" and now[2]["unknown"] == "decide" and await got("checkout") is not None, [now, await got()])
             await rig.stop()

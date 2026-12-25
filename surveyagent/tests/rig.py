@@ -77,7 +77,7 @@ class Rig:
     async def panel(self, tid=None, width=400, height=900):
         p = await self.ctx.new_page()
         await p.set_viewport_size({"width": width, "height": height})
-        await p.goto(f"chrome-extension://{self.id}/sidepanel.html" + (f"?tab={tid}" if tid else ""))
+        await p.goto(f"chrome-extension://{self.id}/panel/panel.html" + (f"?tab={tid}" if tid else ""))
         for _ in range(200):
             if await p.evaluate("() => globalThis.gbxReady === true"):
                 return p

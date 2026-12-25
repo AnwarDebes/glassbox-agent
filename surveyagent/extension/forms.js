@@ -86,6 +86,8 @@ function onlyOneForm(form, keys, langs, about) {
   const [g] = [...of].sort((x, y) => rate(y) - rate(x))[0], keep = i => (form.fields[i].g || 0) === g || form.fields[i].frame !== undefined; for (let i = form.fields.length - 1; i >= 0; i--) if (!keep(i)) { form.fields.splice(i, 1); keys.splice(i, 1); }
   form.buttons = form.buttons.filter(b => !b.submit || !b.g || b.g === g || !g);
 }
+const stuckIn = async (t, w) => t.tabId === w.tab ? await inFrame(t, w.frameId, () => { const f = gbxForm(); return f.ok ? f.fields.filter(x => x.held).map(x => ({key: x.key, q: x.label || x.name, why: x.held, value: !!x.value})) : []; }).catch(() => []) || [] : [];
+const insists = l => 'Not sent: the page insists on ' + l.slice(0, 4).map(x => '\u201c' + x.q.slice(0, 60) + '\u201d (' + x.why.replace(/[.\s]+$/, '') + ')').join(', ') + '.';
 async function lookForm(t, a, c, mem) {
   const tab = await settle(t.tabId); if (!readable(tab.url)) return {see: {loading: true}, url: tab.url}; await eyes(t); const job = !!a && !a.temp, guard = lim(t).guard;
   const rs = (await inject({target: {tabId: t.tabId, allFrames: true}, func: () => typeof gbxForm === 'function' ? {form: gbxForm(), way: gbxWayToApply(), lang: document.documentElement.lang || ''} : null}, 15000).catch(() => [])).filter(r => r.result && r.result.form && r.result.form.ok).map(r => ({...r.result, frameId: r.frameId}));
@@ -96,6 +98,7 @@ async function lookForm(t, a, c, mem) {
   // the fields for a card often stand in frames of their own, one for each
   for (const r of rs) if (r !== main) r.form.fields.forEach((f, i) => { if (r.keys[i] === 'card' && !form.fields.some(y => y.at === f.key && y.frame === r.frameId)) { form.fields.push({...f, at: f.key, key: f.key + '@' + r.frameId, frame: r.frameId, need: true}); keys.push('card'); } });
   // is this a stage of the application, or a page that only talks about it? A box for a newsletter beside an "Apply" button is no form.
+  if (mem.held) { for (const f of form.fields) if (f.held && mem.held.includes(f.key) && !f.error) f.error = f.held; }
   if (!job) onlyOneForm(form, keys, langs, a && a.about); if (b.send === null && !b.next || !job) Object.assign(b, gbxFormButtons(form, langs));
   const real = form.fields.filter((f, i) => !IDLE.has(keys[i])), papers = keys.some(k => PAPERS.has(k)), person_ = keys.includes('email') && keys.some(k => NAMES.has(k)), fresh = mem.started ? real.filter(f => !mem.adKeys || !mem.adKeys.has(f.key)) : [];
   let isForm = papers || (person_ && (real.length > 2 || !way)) || !!mem.any && form.fields.length > 0, adLike = false; if (!isForm && mem.started && !form.done && job) { if (way) { const ad = await inFrame(t, way.frameId, () => gbxJobAd()).catch(() => null); adLike = !!ad && ad.sure >= 4 && ad.words > 120; } isForm = fresh.length > 0 ? !(way && adLike) : (!!b.next || !!b.send) && !(way && (adLike || !/submit|send|lever/i.test(way.text || ''))); }
@@ -238,7 +241,10 @@ async function workForm(t, a, o = {}) {
       return forYou(why[0].toUpperCase() + why.slice(1) + '.'); }
 
     if (k === 'next') { if (w.joins) { if ((mayI(t, 'account').go === 'ask' && !there()) || await permit(t, 'account', 'Make an account on ' + await host()) !== true) return forYou('It wants you to make an account at ' + hostOf(w.url) + ' first.'); await sentOne(); }  // an account on the way to something else
-      mem.before = new Set(w.form.errors); mem.saidWas = new Set(lines(w.form.said)); mem.presses++; mem.pending = {what: k, sig: w.sig, tab: t.tabId, until: Date.now() + 5000}; const r = await pressOn(t, w.frameId, w.b.next, {rule: next.rule}); if (r.ok) ok(); else { mem.pending = null; bad(r.why); } await E.saveApp(a); continue; }
+      mem.before = new Set(w.form.errors); mem.saidWas = new Set(lines(w.form.said)); mem.presses++; mem.pending = {what: k, sig: w.sig, tab: t.tabId, until: Date.now() + 5000}; const r = await pressOn(t, w.frameId, w.b.next, {rule: next.rule}); if (r.ok) ok(); else { mem.pending = null; bad(r.why); }
+      // the browser goes nowhere while a field is not as the page wants it: that is known at once, there is nothing to wait for
+      const stuck = r.ok ? await stuckIn(t, w) : []; if (stuck.length) { mem.pending = null; mem.held = stuck.map(x => x.key); mem.heldFor = (mem.heldFor || 0) + 1; if (mem.heldFor > 3) { mem.left = [...(mem.left || []).filter(x => !stuck.some(y => y.q === x.q)), ...stuck]; return forYou(insists(stuck)); } }
+      await E.saveApp(a); continue; }
     if (k === 'put_aside') return finish('ready', o.send === false ? 'Not sent, as you said.' : yes && changed.length ? 'The form has changed since you looked: ' + changed.slice(0, 3).map(r => r.q).join(', ') + '. Look at it once more.' : mem.later ? 'Not sent. You wanted to keep it.' : may.why ? may.why + '.' : may.go === 'deny' ? 'Not sent: under Limits, \u201c' + nameOf(last || 'submit') + '\u201d is set to never.' : '', {last});
     if (k === 'send') { const [title, press] = job ? ['Send this application?', 'Send it'] : LAST[last], sheet = JSON.stringify(rec.map(x => [x.q, x.v]));
       if (!yes && !mem.agreed && may.go !== 'allow') { await leaveNothingBehind(t, a, mem); const r = await askCard(t, {title, about: job ? who(a) : await host(), detail: may.why ? may.why + '.' : amount ? 'It costs ' + amount.n + (amount.cur ? ' ' + amount.cur : '') + '.' : '', sheet: rec, files: a.files, act: last, options: [press, 'Keep it for later', ...(job ? ['Not this job'] : [])]}, patience); later();
@@ -248,8 +254,10 @@ async function workForm(t, a, o = {}) {
       a.form = rec; a.byAgent = true; await set('sending', ''); t.sending = {what: job ? 'send the application' : LAST[last][2], url: w.url, at: Date.now()}; await E.saveRun(t, true); mem.before = new Set(w.form.errors); mem.saidWas = new Set(lines(w.form.said)); mem.presses++;
       if (w.one) { act(t, {what: 'click', kind: 'button', label: w.way.text, rule: next.rule}); await inFrame(t, w.way.frameId, () => gbxPressApply()).catch(() => {}); await calm(t); } else { const r = await pressOn(t, w.frameId, w.b.send, {rule: next.rule, sure: true}); if (!r.ok) { t.sending = null; await set('preparing', ''); bad(r.why); continue; }
         // the browser sends nothing while a field is not as the page wants it; the page itself may not say a word about it
-        const stuck = t.tabId === w.tab ? await inFrame(t, w.frameId, () => { const f = gbxForm(); return f.ok ? f.fields.filter(x => x.held).map(x => ({q: x.label || x.name, why: x.held})) : []; }).catch(() => []) || [] : [];
-        if (stuck.length) { t.sending = null; mem.presses--; mem.left = [...(mem.left || []).filter(x => !stuck.some(y => y.q === x.q)), ...stuck]; await set('preparing', ''); return forYou('Not sent: the page insists on ' + stuck.slice(0, 4).map(x => '\u201c' + x.q.slice(0, 60) + '\u201d (' + x.why.replace(/[.\s]+$/, '') + ')').join(', ') + '.'); } }
+        const stuck = await stuckIn(t, w);
+        if (stuck.length) { t.sending = null; await set('preparing', ''); mem.held = stuck.map(x => x.key); mem.heldFor = (mem.heldFor || 0) + 1;
+          if (mem.heldFor < 3 && stuck.some(x => x.value)) continue;  // what was filled in is not as the page wants it: another form of it is tried
+          mem.presses--; mem.left = [...(mem.left || []).filter(x => !stuck.some(y => y.q === x.q)), ...stuck]; return forYou(insists(stuck)); } }
       t.sending = null; a.last = last; await sentOne(); mem.pressed = true; mem.waits = 0; mem.did.send = 1; continue; }
     if (k === 'confirm') { const r = await pressOn(t, w.frameId, w.b.confirm, {rule: next.rule, sure: true}); if (r.ok) ok(); else bad(r.why); mem.waits = 0; continue; }
 
@@ -265,7 +273,7 @@ async function workForm(t, a, o = {}) {
 E.steps.fillform = async (t, s) => {
   if (await permit(t, 'interact', s.text) !== true) return {ok: false, stop: true}; const tab = await chrome.tabs.get(t.tabId); if (!readable(tab.url)) return {ok: false, why: 'Open the page with the form first'};
   const given = s.given || []; if (!given.length && !E.facts.length && lim(t).guard.unknown === 'ask' && !t.interactive) return {ok: false, why: 'I know nothing about you yet. Add your name, e-mail and so on under Memory'};
-  const ad = await E.readAd(t).catch(() => null), a = {id: '', temp: true, title: tab.title || '', company: '', url: tab.url, status: 'found', note: '', form: [], asks: [], given: given.map(g => ({key: '', ...g})), files: {}, about: s.about || '', wants: gbxWants(s.src || '').filter(w => w.field || w.role), ad: ad && ad.ok && ad.sure >= 4 ? ad : {text: ''}};
+  const ad = await E.readAd(t, {looks: 1}).catch(() => null), a = {id: '', temp: true, title: tab.title || '', company: '', url: tab.url, status: 'found', note: '', form: [], asks: [], given: given.map(g => ({key: '', ...g})), files: {}, about: s.about || '', wants: gbxWants(s.src || '').filter(w => w.field || w.role), ad: ad && ad.ok && ad.sure >= 4 ? ad : {text: ''}};
   await workForm(t, a, {send: s.send}); if (a.status === 'none') return {ok: false, why: 'There is no form on this page'};
   const list = l => l.map(r => '\u2022 ' + r.q + ': ' + r.v.slice(0, 160)).join('\n'), known = a.form.filter(r => !r.guess), guesses = a.form.filter(r => r.guess), n = a.form.length;
   const head = {sent: {submit: 'Sent', buy: 'Ordered', account: 'Account made'}[a.last] || 'Sent', unsure: 'Sent, but without a receipt', ready: 'Filled in, not sent'}[a.status] || (n ? 'Filled in ' + n + (n === 1 ? ' field' : ' fields') : 'Nothing filled in');

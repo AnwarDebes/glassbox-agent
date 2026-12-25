@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Tsetlin Agent",
-  "version": "4.0.0",
-  "description": "A browser agent you can read: it carries out your instructions in tabs and pages, and every choice is made by a Tsetlin Machine and shown with its rule.",
+  "name": "Glassbox Agent",
+  "version": "5.0.0",
+  "description": "Does what you ask in your browser, in milliseconds. Every choice is a rule you can read, and nothing leaves your computer.",
   "minimum_chrome_version": "120",
   "permissions": [
     "sidePanel",
@@ -29,10 +29,10 @@
     "service_worker": "background.js"
   },
   "side_panel": {
-    "default_path": "sidepanel.html"
+    "default_path": "panel/panel.html"
   },
   "action": {
-    "default_title": "Open the Tsetlin Agent",
+    "default_title": "Open Glassbox Agent",
     "default_icon": {
       "16": "icons/16.png",
       "48": "icons/48.png",
@@ -43,5 +43,12 @@
     "16": "icons/16.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      }
+    }
   }
 }

@@ -119,7 +119,7 @@ async def main():
             await page.goto(f"{base}/{start}", wait_until="domcontentloaded")
             tab_id = await sw.evaluate("async u => { const ts = await chrome.tabs.query({}); const t = ts.find(t => t.url === u); return t && t.id; }", page.url)
             panel = await ctx.new_page()
-            await panel.goto(f"chrome-extension://{ext_id}/sidepanel.html?tab={tab_id}")
+            await panel.goto(f"chrome-extension://{ext_id}/panel/panel.html?tab={tab_id}")
             for _ in range(100):
                 if await panel.evaluate("() => globalThis.gbxReady === true"):
                     break
@@ -158,7 +158,7 @@ async def main():
                     print(f"  FAIL [{brain}] {r['task'][:70]} -> {r['status']}: {r['why'][:150]}")
         # how long one decision takes, measured in the extension page itself
         panel = await ctx.new_page()
-        await panel.goto(f"chrome-extension://{ext_id}/sidepanel.html")
+        await panel.goto(f"chrome-extension://{ext_id}/panel/panel.html")
         speed = await panel.evaluate("""() => { const s = 'Type "red lamp" into the search box and press Enter', f = gbxIntentFeatures(s), out = {};
             const cands = Array.from({length: 40}, (_, i) => ({kind: i % 3 ? 'button' : 'link', label: 'Item ' + i + (i === 7 ? ' Add to cart' : ''), alts: [], ctx: '', region: 'main', inView: true}));
             const g = gbxGroundFeatures({a: 'click', target: {text: 'add to cart'}}, cands, {});

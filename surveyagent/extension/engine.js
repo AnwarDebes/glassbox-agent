@@ -1,6 +1,6 @@
 // The engine: tasks, permissions and memory. It runs in the extension's service worker (background.js), so work goes on with
 // the panel closed, and drives tabs through chrome.* APIs; everything that touches a page is done by core/*.js inside that page.
-// sidepanel.js only draws what is here; service.js answers it, and brings unfinished work back after a restart.
+// The panel only draws what is here; service.js answers it, and brings unfinished work back after a restart.
 //   E.run(text, opts)   start a task and resolve when it ends          E.tasks   every task, newest first
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
@@ -23,7 +23,7 @@ const PACE = {fast: {gap: 0, glide: 0, after: 60}, human: {gap: 650, glide: 450,
 
 const E = globalThis.E = {
   tasks: [], facts: [], rules: '', autos: [], rev: {}, steps: {},  // steps: what other files add to exec(), by type
-  set: {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', showRules: false, group: true, real: true, timeout: 6},  // perm, grid and guard: see limits.js
+  set: {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', showRules: true, group: true, real: true, timeout: 6, sites: {}},  // perm, grid and guard: see limits.js
   tally: {day: '', n: 0},  // how many things went out today
   listeners: new Set(),
   touch(part) { E.rev[part] = (E.rev[part] || 0) + 1; E.changed(); },  // the panel asks again for a part whose number has moved
@@ -32,7 +32,7 @@ const E = globalThis.E = {
   // ------------------------------------------------------------ storage
   async load() {
     const {gbx2, gbx2tasks, tally} = await chrome.storage.local.get(['gbx2', 'gbx2tasks', 'tally']);
-    if (gbx2) { E.facts = gbx2.facts || []; E.rules = gbx2.rules || ''; E.autos = gbx2.autos || []; Object.assign(E.set, gbx2.set || {}, gbxLimitsFrom(gbx2.set || {})); delete E.set.cookies; delete E.set.capDay; }
+    if (gbx2) { E.facts = gbx2.facts || []; E.rules = gbx2.rules || ''; E.autos = gbx2.autos || []; Object.assign(E.set, gbx2.set || {}, gbxLimitsFrom(gbx2.set || {})); if (!(gbx2.v >= 5)) E.set.showRules = true; delete E.set.cookies; delete E.set.capDay; }
     if (tally && tally.day) E.tally = tally;
     try { const {gbx2s} = await chrome.storage.session.get('gbx2s'); if (gbx2s) E.facts.push(...gbx2s); } catch (e) {}
     if (Array.isArray(gbx2tasks)) E.tasks = gbx2tasks.map(t => ({...t, old: true, allowed: new Set()}));

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glassbox Agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="top">
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="box" d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19V5A1.5 1.5 0 0 1 4 3.5z"/><path class="in" d="M6 10h3v4H6zM10.5 10h3v4h-3z"/><path class="on" d="M15 8h3v8h-3z"/></svg>
+  <nav class="views" role="tablist" aria-label="Parts of the agent">
+    <button role="tab" data-view="tasks" aria-selected="true">Agent</button>
+    <button role="tab" data-view="inbox" aria-selected="false">Inbox<b id="news" hidden></b></button>
+    <button role="tab" data-view="saved" aria-selected="false">Saved</button>
+    <button role="tab" data-view="memory" aria-selected="false">Memory</button>
+    <button role="tab" data-view="settings" aria-selected="false">Controls</button>
+  </nav>
+</header>
+
+<main>
+<section id="view-tasks" class="view">
+  <form class="composer" id="composer">
+    <textarea id="cmd" rows="2" spellcheck="false" aria-label="What should I do?" placeholder="What should I do?"></textarea>
+    <ol id="plan" aria-live="polite"></ol>
+    <ul id="given" aria-label="Files for this task"></ul>
+    <div class="row">
+      <button type="button" class="plain" id="addfile" title="Give the agent a file to use">Add a file</button>
+      <input type="file" id="file" multiple hidden>
+      <select id="mode" aria-label="Speed"><option value="fast">Fast</option><option value="human">Slow</option><option value="step">Step by step</option></select>
+      <select id="where" aria-label="Where to work"><option value="here">In this tab</option><option value="new">In a new tab</option></select>
+      <span class="push"></span>
+      <button type="button" class="plain" id="saveauto" title="Keep this task to run it again later">Save</button>
+      <button id="run" class="main">Run</button>
+    </div>
+  </form>
+  <div id="rail" class="rail"></div>
+  <div id="examples"></div>
+  <div id="tasks" aria-live="polite"></div>
+</section>
+
+<section id="view-inbox" class="view" hidden></section>
+<section id="view-saved" class="view" hidden></section>
+
+<section id="view-memory" class="view" hidden>
+  <h2>What I know about you</h2>
+  <p class="hint">This list is all I know. Forget a line and it is gone from everything I do from then on.</p>
+  <div id="facts"></div>
+  <form id="addfact" class="sheet" autocomplete="off">
+    <div class="pair"><input id="fkey" list="fkeys" placeholder="What, for example email" required aria-label="What"><input id="fval" placeholder="Value" required aria-label="Value"></div>
+    <datalist id="fkeys"><option>email</option><option>username</option><option>password</option><option>name</option><option>first name</option><option>last name</option><option>phone</option><option>address</option><option>city</option><option>postcode</option><option>country</option><option>date of birth</option><option>card number</option></datalist>
+    <input id="fsite" placeholder="Only for this website (optional)" aria-label="Only for this website">
+    <label class="check"><input type="checkbox" id="fsecret"> <span>Secret. It is shown as dots and used only where it belongs</span></label>
+    <label class="check"><input type="checkbox" id="fsession"> <span>Forget it when the browser closes</span></label>
+    <button class="main">Remember this</button>
+  </form>
+  <h2>Files</h2>
+  <div id="docs"></div>
+  <h2>Work, school and skills</h2>
+  <div id="bio"></div>
+  <h2>Rules I always follow</h2>
+  <textarea id="rules" rows="3" spellcheck="false" aria-label="Rules" placeholder="Never click Delete
+Stop if the page says payment"></textarea>
+  <ol id="rulelist" class="lines"></ol>
+  <h2>What I have learned</h2>
+  <div id="learned"></div>
+  <div class="row"><button id="forgetall" class="danger">Forget everything</button></div>
+</section>
+
+<section id="view-settings" class="view" hidden>
+  <input id="findset" type="search" placeholder="Find a control" aria-label="Find a control">
+  <div id="controls"></div>
+</section>
+
+<section id="view-browser" class="view" hidden>
+  <button class="plain" data-view="settings">Back to Controls</button>
+  <h2>Open tabs</h2>
+  <div id="tabs"></div>
+  <h2>This page, as the agent sees it</h2>
+  <div class="row"><button id="scan">Look at this page</button><input id="scanq" type="search" placeholder="Filter" aria-label="Filter"></div>
+  <div id="seen"></div>
+</section>
+</main>
+<script src="../limits.js"></script>
+<script src="remote.js"></script>
+<script src="say.js"></script>
+<script src="panel.js"></script>
+<script src="views.js"></script>
+</body>
+</html>

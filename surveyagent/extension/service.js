@@ -51,7 +51,7 @@ function questions() {
 }
 async function openPanel() {
   const w = await chrome.windows.getLastFocused().catch(() => null);
-  try { await chrome.sidePanel.open({windowId: w.id}); } catch (e) { chrome.tabs.create({url: chrome.runtime.getURL('sidepanel.html')}).catch(() => chrome.windows.create({url: chrome.runtime.getURL('sidepanel.html')})); }
+  try { await chrome.sidePanel.open({windowId: w.id}); } catch (e) { chrome.tabs.create({url: chrome.runtime.getURL('panel/panel.html')}).catch(() => chrome.windows.create({url: chrome.runtime.getURL('panel/panel.html')})); }
 }
 if (chrome.notifications) {
   chrome.notifications.onClicked.addListener(id => { openPanel(); chrome.notifications.clear(id); });
@@ -163,9 +163,9 @@ async function tidy(now) {
 const ports = new Set();
 const viewStep = ({st, ...s}) => s.secret ? {...s, value: ''} : s;
 E.view = t => ({id: t.id, name: t.name, text: t.text, status: t.status, why: t.why, started: t.started, ended: t.ended, old: !!t.old, auto: !!t.auto, plan: t.plan, count: t.count, mode: t.mode, perm: lim(t).perm, resumable: !!t.resumable, tabId: t.tabId, need: t.need,
-  ask: t.ask ? {cat: t.ask.cat, text: t.ask.text, label: t.ask.label, why: t.ask.why, detail: t.ask.detail} : null, choice: t.choice ? {title: t.choice.title, options: t.choice.options} : null, rowsN: (t.rows || []).length,
+  ask: t.ask ? {cat: t.ask.cat, text: t.ask.text, label: t.ask.label, why: t.ask.why, detail: t.ask.detail} : null, choice: t.choice ? (({done, ...c}) => c)(t.choice) : null, rowsN: (t.rows || []).length,
   steps: t.steps.map(viewStep), outputs: t.outputs.map((o, i) => o.img ? {title: o.title, img: i + 1} : {title: o.title, text: String(o.text).slice(0, 8000), file: o.file, note: o.note}), log: t.log.slice(-150)});
-const PARTS = {set: () => E.set, rules: () => E.rules, autos: () => E.autos, plans: () => E.plans.map(({mem, history, ...p}) => ({...p, history: history.slice(0, 5)})), inbox: () => E.inbox, troubles: () => E.troubles,
+const PARTS = {set: () => E.set, rules: () => E.rules, autos: () => E.autos, plans: () => E.plans.map(({mem, history, ...p}) => ({...p, say: gbxWhenSay(p.when), history: history.slice(0, 5)})), inbox: () => E.inbox, troubles: () => E.troubles,
   facts: () => E.facts.map(f => f.secret ? {...f, value: ''} : f)};
 const BIG = {};  // parts that are only sent when their number in E.rev has moved, because comparing them would cost more than sending
 E.part = (name, f, big) => { (big ? BIG : PARTS)[name] = f; };
@@ -193,6 +193,8 @@ chrome.runtime.onConnect.addListener(port => {
 });
 const onTask = f => (id, ...a) => { const t = E.task(id); return t ? f(t, ...a) : null; };
 const API = globalThis.API = {
+  // what the agent makes of a text, in plain words; the panel shows it under the box while one writes. rules: it is the list of standing rules
+  read(text, rules) { const w = rules ? null : gbxWhen(text), parts = []; for (const s of gbxParseTask(w ? w.rest : text)) if (s.type === 'mission') parts.push(...gbxOrders(s.src || s.text).map(o => ({say: o.text}))); else parts.push({say: s.type === 'unknown' ? s.src : s.text, rule: !!s.standing}); return {when: w ? w.say : '', parts}; },
   // what is written in the box: a time in it makes it planned work
   async run(text, o = {}) { const w = o.now ? null : gbxWhen(text), rest = w ? w.rest : text, eye = !o.now && gbxParseTask(rest).filter(s => s.type === 'watch' && !s.url), tab = !o.now && (eye.length || (w && /\b(?:this|here|current|denne|dette|her)\b/i.test(rest))) ? await activeTab() : null, url = tab && readable(tab.url) ? tab.url : '';
     if (eye && eye.length && !url) throw new Error('Open the page I should keep an eye on, or write its address');

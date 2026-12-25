@@ -60,7 +60,7 @@ async def main():
             await page.goto(url, wait_until="domcontentloaded")
             tab_id = await sw.evaluate("async u => { const ts = await chrome.tabs.query({}); const t = ts.find(t => t.url === u); return t && t.id; }", page.url)
             panel = await ctx.new_page()
-            await panel.goto(f"chrome-extension://{ext_id}/sidepanel.html?tab={tab_id}")
+            await panel.goto(f"chrome-extension://{ext_id}/panel/panel.html?tab={tab_id}")
             for _ in range(100):
                 if await panel.evaluate("() => globalThis.gbxReady === true"):
                     break
