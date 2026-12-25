@@ -12,7 +12,7 @@ const readable = u => /^(https?|file):/.test(u || '');
 const STOP = Symbol('stop');
 // Nothing is waited for without an end: a page with an open message box, or a frame that never loads, would hold a task for ever.
 const late = (p, ms, why) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(why)), ms); })]).finally(() => clearTimeout(t)); };
-const inject = (o, ms = 20000) => late(chrome.scripting.executeScript(o), ms, 'The page does not answer');
+const MIN_ = 60000, inject = (o, ms = 20000) => late(chrome.scripting.executeScript(o), ms, 'The page does not answer');
 const newId = p => p + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36).padStart(3, '0');
 
 const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', goal: 'navigate', long: 'navigate', openmenu: 'interact', lookfor: 'navigate', channelvideos: 'navigate', translate: 'navigate', pick: 'interact', media: 'interact', cookies: 'interact', closepopup: 'interact', back: 'navigate', forward: 'navigate', reload: 'navigate', newtab: 'tabs', newwindow: 'tabs',
@@ -138,7 +138,7 @@ const E = globalThis.E = {
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
         if (PACE[t.mode].gap) await sleep(PACE[t.mode].gap);
-        if (t.mode === 'step' && mayWait(t) && t.steps.slice(t.i + 1).some(x => x.state === 'todo')) t.paused = true;
+        if (t.mode === 'step' && mayWait(t) && t.steps.slice(t.i + 1).some(x => x.state === 'todo')) t.paused = 'step';
       }
       if (t.now !== undefined) { const x = t.later[t.now]; if (t.steps.slice(x.i, x.to + 1).every(y => y.state !== 'later')) x.done = true; t.now = undefined; }
       const k = (t.later || []).findIndex(x => !x.done && x.n < retryAfter().length && x.at <= Date.now() + 200); if (k < 0 || !goesOn(t)) break;
@@ -167,7 +167,7 @@ const E = globalThis.E = {
   },
   // The limits hold for work that is going on as well: a question that need not be asked any more is answered by them, or withdrawn.
   relimit() { for (const t of E.tasks) { if (t.ended) continue; if (t.ask) { const go = gbxMay(lim(t), t.ask.cat, t.ask.o).go; if (go === 'allow') t.ask.done('once'); else if (go === 'deny') t.ask.done('no'); }
-    if (t.choice && !mayAsk(t)) t.choice.done(undefined); if (t.need && !mayWait(t) && t.resume) t.resume(); } E.changed(); },
+    if (t.choice && !mayAsk(t)) t.choice.done(undefined); if (t.paused === 'step' && !mayWait(t)) t.paused = false; if (((t.need && !mayWait(t)) || (!t.need && !t.paused)) && t.resume) t.resume(); } E.changed(); },
   remove(t) { if (t.resumable) E.clearRun(t); E.tasks = E.tasks.filter(x => x !== t); E.saveTasks(); E.changed(); },
   task(id) { return E.tasks.find(t => t.id === id) || null; },
 };
@@ -189,6 +189,7 @@ async function setAside(t, why, final) {
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 E.sentToday = () => E.tally.day === today() ? E.tally.n : 0;
 const sentOne = () => { E.tally = {day: today(), n: E.sentToday() + 1}; return E.write({tally: E.tally}); };
+const often = (t, what, host) => { const k = what + '|' + host; t.often = t.often || {}; return (t.often[k] = (t.often[k] || 0) + 1); }, noWall = (t, host) => (t.noWall || []).includes(host), leaveWall = (t, host) => { t.noWall = [...new Set([...(t.noWall || []), host])]; };  // a cookie question without a way round it is only that website's
 const barred = (t, url) => { const h = hostOf(url); return h && (lim(t).guard.away || []).map(x => String(x).toLowerCase().replace(/^\w+:\/\//, '').replace(/^www\./, '').replace(/[\/:?#].*$/, '').trim()).find(x => x && (h === x || h.endsWith('.' + x))) || ''; };
 const keepOut = (t, url) => { const x = barred(t, url); if (x) throw Object.assign(new Error('You told me to stay away from ' + x), {final: true}); };
 // The most actions a task may take, when the person has set such a limit: then it waits, and may go on for as many again.
@@ -274,7 +275,7 @@ async function cookieWall(t) {
     const rs = await callPage(t, {type: 'observe'}, {}).catch(() => []); if (rs.length && !rs.some(x => x.cookie_wall)) return true; } return false; };
   for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', k, text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
   if (how !== 'pass' && await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue', async () => !(await callPage(t, {type: 'observe'}, {})).some(x => x.cookie_wall))) return true;
-  E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); t.wallsDone = true;
+  E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); leaveWall(t, hostOf((await chrome.tabs.get(t.tabId)).url));
   return true;
 }
 // After an action: wait for a new page, or for a page that rebuilds itself in place, before looking again.
@@ -354,7 +355,7 @@ const wired = new Map();  // tab id -> the promise of being connected
 const unseen = new Set();  // tabs that nobody looks at
 const cdp = (tabId, method, args = {}) => late(chrome.debugger.sendCommand({tabId}, method, args), unseen.has(tabId) ? 10000 : 3000, 'the browser did not take the input in time');
 async function realOn(t) {
-  if (!E.set.real || !chrome.debugger) return false;
+  if (!E.set.real || !chrome.debugger) return false; if (t.noReal) { if (Date.now() - t.noReal < 60000) return false; t.noReal = 0; }
   const say = why => { if (!t.saidScript && !t.auto) { t.saidScript = true; E.log(t, {t: 'note', text: 'Working by script, without the real mouse: ' + why}); } return false; };
   const tab = await chrome.tabs.get(t.tabId), win = await chrome.windows.get(tab.windowId);
   const away = !tab.active || win.state === 'minimized';
@@ -451,13 +452,14 @@ async function overlay(t, state, text) {
 
 // ---------------------------------------------------------------- pages
 // Run gbxAct in every frame of the task's tab (loading the core where it is missing) and return what each frame said.
+const LAME = new Map();  // tabs with a frame that does not answer: for a minute only the page itself is asked
 async function callPage(t, step, o, frameIds) {
-  t.beat = Date.now(); if (step.at && !frameIds) frameIds = [step.at.frame || 0];
+  t.beat = Date.now(); if (step.at && !frameIds) frameIds = [step.at.frame || 0]; const lame = !frameIds && LAME.get(t.tabId) > Date.now();
   const fn = (s, o, brain) => { if (typeof globalThis.gbxAct !== 'function' || (brain === 'nn' && !globalThis.GBX_NN)) return '__need'; globalThis.GBX_BRAIN = brain; return gbxAct(s, o); };
   const run = (target, ms) => inject({target, func: fn, args: [step, o, t.brain]}, ms);
   let res;
-  try { res = await run(frameIds ? {tabId: t.tabId, frameIds} : {tabId: t.tabId, allFrames: true}, frameIds ? 20000 : 8000); }
-  catch (e) { res = await run({tabId: t.tabId}, 20000); }
+  try { res = await run(frameIds ? {tabId: t.tabId, frameIds} : lame ? {tabId: t.tabId} : {tabId: t.tabId, allFrames: true}, frameIds || lame ? 20000 : 2500); }
+  catch (e) { res = await run({tabId: t.tabId}, 20000); if (!frameIds && !lame && /does not answer/.test(String(e.message))) LAME.set(t.tabId, Date.now() + MIN_); }
   const need = res.filter(r => r.result === '__need').map(r => r.frameId);
   for (const frameId of need) {
     try { await inject({target: {tabId: t.tabId, frameIds: [frameId]}, files: t.brain === 'nn' ? [...CORE, 'core/nn_model.js'] : CORE});
@@ -498,7 +500,7 @@ async function pageStep(t, step, o = {}) {
   for (;;) {
     if (t.stopAsked) throw STOP;
     const tab = await settle(t.tabId);
-    if (/^consent\./.test(hostOf(tab.url)) && step.type !== 'cookies') { if ((t.consents = (t.consents || 0) + 1) > 6) return {ok: false, why: hostOf(tab.url) + ' does not let me past its cookie question'}; if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
+    if (/^consent\./.test(hostOf(tab.url)) && step.type !== 'cookies') { if (often(t, 'consent', hostOf(tab.url)) > 5) return {ok: false, why: hostOf(tab.url) + ' does not let me past its cookie question'}; if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
     if (!readable(tab.url)) return {ok: false, why: 'The agent cannot read this kind of page (' + (tab.url || 'empty tab').slice(0, 40) + '). Open a web page first'};
     { const x = barred(t, tab.url); if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
     const opts = {avoid: avoidOf(t), secret: !!o.secret, human: t.mode === 'human'};
@@ -521,7 +523,7 @@ async function pageStep(t, step, o = {}) {
       act(t, good.entry);
       return good;
     }
-    if (good.wall === 'cookies' && (t.walls || 0) < 4) { t.walls = (t.walls || 0) + 1; if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
+    if (good.wall === 'cookies' && often(t, 'cookies', hostOf(tab.url)) < 4) { if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
     const e = good.entry, risk = e.submit = riskOf(step, good), cat = risk || (o.numbers ? 'numbers' : o.secret || (e.secretField && step.a === 'type') ? 'credentials' : CAT_OF[step.type] || 'interact');
     { const x = e.href && ['click', 'pick'].includes(step.type) ? barred(t, e.href) : ''; if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
     if (risk && risk !== 'remove' && good.box && t.boxAt !== tab.url) {  // a box to tick for humans: the person's to tick. Nobody there: it is pressed as it is, and the site decides
@@ -545,7 +547,7 @@ async function pageStep(t, step, o = {}) {
     if (!r || !r.ok) { if (r && r.retry && Date.now() < deadline) { await sleep(200); continue; } return {ok: false, why: (r && r.why) || 'The page changed before the action could be done'}; }
     if (r.real) {
       try { await realDo(t, step, r); r.entry.by = 'mouse'; }
-      catch (err) { if (err === STOP) throw err; return {ok: false, why: 'The real mouse or keyboard failed: ' + String(err.message || err)}; }
+      catch (err) { if (err === STOP) throw err; const now = await chrome.tabs.get(t.tabId).catch(() => null); if (!now) return {ok: false, why: 'The tab was closed'}; if (now.url !== wasUrl) act(t, r.entry); else if (!t.noReal) { t.noReal = Date.now(); wired.delete(t.tabId); E.log(t, {t: 'note', text: 'The real mouse did not answer, so I do it by script.'}); continue; } else return {ok: false, why: 'The real mouse or keyboard failed: ' + String(err.message || err)}; return r; }
       act(t, r.entry);
       if (r.real.blank) for (let i = 0; i < 20 && t.tabId === wasTab; i++) await sleep(50);  // the new tab is on its way; the task follows it
     } else act(t, r.entry);
@@ -618,7 +620,7 @@ async function look(t, g, mem) {
   const rs = await callPage(t, {type: 'observe', what: ['latest', 'play', 'channel'].includes(g.goal) ? 'video' : ''}, {}).catch(() => []), top = rs.find(r => r.frameId === 0 && r.ok);
   if (rs.some(r => r.verify)) seen.human_wall = true;
   if (top) for (const k of ['sees_item', 'sees_channel', 'sees_box', 'cookie_wall', 'popup', 'menu', 'more_below', 'sees_result']) seen[k] = seen[k] || top[k];
-  if (t.wallsDone) seen.cookie_wall = seen.cookie_wall && /^consent\./.test(host);
+  if (noWall(t, host)) seen.cookie_wall = seen.cookie_wall && /^consent\./.test(host);
   return seen;
 }
 // A source that refuses is left, never argued with: Wikipedia for a question, another search engine for the rest.
@@ -671,7 +673,7 @@ async function pursue(t, s, g) {
     else if (a === 'open_result') r = await pageStep(t, {type: 'pick', what: 'result', ord: 1, about: g.q, text});
     else if (a === 'other_source') { await elsewhere(t, g); r = {ok: true}; }
     else if (a === 'read_out') r = await pageStep(t, {type: 'results', about: g.goal === 'answer' ? g.q : '', text});
-    else if (a === 'cookies') { const ok = await cookieWall(t); r = {ok, stop: !ok}; if (ok) t.wallsDone = true; }
+    else if (a === 'cookies') { const ok = await cookieWall(t); r = {ok, stop: !ok}; if (ok) leaveWall(t, hostOf((await chrome.tabs.get(t.tabId)).url)); }
     else if (a === 'ask_person') { if (await humanWall(t)) r = {ok: true}; else if (!g.only && !mem.did.other_source) { await elsewhere(t, g); mem.did.other_source = 1; r = {ok: true}; } else return shutOut(t); }
     else r = {ok: false, why: 'The planner chose \u201c' + a + '\u201d, which does not fit here'};
     if (r.stop) return r;
@@ -703,7 +705,7 @@ async function reach(t, step, o = {}) {
     else if (a === 'open_menu') k = await pageStep(t, {type: 'openmenu', text}, {timeout: 0.5});
     else if (a === 'scroll_on') { k = await pageStep(t, {type: 'scroll', dir: 'down', times: 1, text}, {timeout: 1}); await sleep(350); }
     else if (a === 'reload') { if (dry.some(x => x.typed)) k = {ok: false, why: 'Loading the page again would lose what was typed'}; else { await chrome.tabs.reload(t.tabId); await sleep(150); await settle(t.tabId); await calm(t); k = {ok: true}; } }
-    else if (a === 'cookies') { const ok = await cookieWall(t); k = {ok, stop: !ok}; if (ok) t.wallsDone = true; }
+    else if (a === 'cookies') { const ok = await cookieWall(t); k = {ok, stop: !ok}; if (ok) leaveWall(t, hostOf((await chrome.tabs.get(t.tabId)).url)); }
     else if (a === 'ask_person') { if (!await humanWall(t)) return shutOut(t); k = {ok: true}; }
     else k = {ok: false, why: 'does not fit here'};
     if (k.stop) return k;
@@ -846,9 +848,9 @@ async function exec(t, s) {
 }
 
 // Log in with the login saved for this site. Username first, then the password; a two-page login is followed.
-async function login(t) {
+async function login(t, o = {}) {  // o.wall: met on the way to something else, so the login of another site is not tried here
   const tab = await settle(t.tabId), host = hostOf(tab.url);
-  const any = lim(t).guard.passwords === 'any', pass = E.factFor('password', host, any), user = E.factFor(['username', 'email', 'login'], pass && pass.site ? pass.site : host, any);
+  const any = lim(t).guard.passwords === 'any' && !o.wall, pass = E.factFor('password', host, any), user = E.factFor(['username', 'email', 'login'], pass && pass.site ? pass.site : host, any);
   if (!pass) {  // the browser may have put its own saved login in already: then only the button is missing
     const [r] = await inject({target: {tabId: t.tabId}, func: () => { const l = [...document.querySelectorAll('input[type=password]')].filter(e => e.getBoundingClientRect().width > 3); return l.length > 0 && l.every(e => e.value || e.matches(':autofill')); }}).catch(() => []);
     if (r && r.result) { if (await permit(t, 'credentials', 'Log in on ' + host + ' with the login your browser has filled in') !== true) return {ok: false, stop: true}; return pageStep(t, {type: 'submit', text: 'Send the login form'}); }

@@ -53,6 +53,10 @@ globalThis.gbxScan = opts => {
     const empty = /^(?:select|choose|pick|velg|w\u00e4hlen|bitte|choisir|elegir|seleccion\w*|selezion\w*|none|--?|\u2014|\u2013)(?![\p{L}\p{N}]).{0,40}$/iu.test(value) && !/^none$/i.test(value) || !value, name = lead(el) || (empty ? value : '');
     return name && low(name) !== low(value) || (empty && value) ? {name: name || value, value: empty ? '' : value, place: empty ? value : ''} : null; };
   const low = s => String(s).toLowerCase();
+  // A box to tick that is only drawn: a small square or ring with checkbox or radio in its class, and words beside it.
+  const TICKED = /(?:^|[-_ ])(?:check-?box|checkmark|tick-?box|radio)(?:[-_ ]|$)|check-?box/i, MARKED = /(?:^|[-_ ])(?:is-)?(?:checked|selected|active|ticked|on)(?:[-_ ]|$)/i;
+  const tickBox = el => { if (!/^(?:DIV|SPAN|LI|LABEL|BUTTON|TR|TD)$/.test(el.tagName) || el.querySelector('input')) return null; const cls = e => e.getAttribute('class') || '', b = [el, ...el.querySelectorAll('*')].slice(0, 14).find(e => { if (!TICKED.test(cls(e))) return false; const r = e.getBoundingClientRect(); return r.width >= 10 && r.width <= 30 && Math.abs(r.width - r.height) < 6 && !/[\p{L}\p{N}]/u.test(e.textContent); }); if (!b || (el !== b && el.getBoundingClientRect().height > 90)) return null;
+    const r = b.getBoundingClientRect(), css = getComputedStyle(b), round = /%/.test(css.borderRadius) ? parseFloat(css.borderRadius) >= 45 : parseFloat(css.borderRadius) >= r.width * 0.45, no = /(?:^|[-_ ])(?:un|not-?)(?:checked|selected|active|ticked)/i; return {kind: round && /radio/i.test(cls(b)) ? 'radio' : 'checkbox', on: (MARKED.test(cls(b)) && !no.test(cls(b))) || (el !== b && MARKED.test(cls(el)) && !no.test(cls(el)))}; };
   // A switch that is only drawn: a small pill with a round knob in it. On when the page says so, when the knob lies to the right, or when the pill has a colour.
   const pill = el => {
     if (!/^(DIV|SPAN|BUTTON|LABEL|I)$/.test(el.tagName) || /^(checkbox|radio|tab|option|menuitem|link)$/.test(el.getAttribute('role') || '')) return null;
@@ -144,8 +148,8 @@ globalThis.gbxScan = opts => {
     let kind = kindOf(el);
     if (!kind) continue;
     const drawnOn = kind === 'other' || kind === 'button' || kind === 'switch' ? pill(el) : null;
-    if (drawnOn) kind = 'switch';
-    const list = !drawnOn && (kind === 'other' || kind === 'button') ? drop(el) : null;
+    if (drawnOn) kind = 'switch'; const tick = !drawnOn && (kind === 'other' || kind === 'button') ? tickBox(el) : null; if (tick) kind = tick.kind;
+    const list = !drawnOn && !tick && (kind === 'other' || kind === 'button') ? drop(el) : null;
     if (list && list.menu) { kind = 'button'; } else if (list) kind = 'combo';
     let target = el, dim = 0; const veiled = el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true});
     if (veiled && /^(?:button|link|menuitem|other|tab|option|combo)$/.test(kind)) { if (!faint(el)) continue; dim = 1; }
@@ -163,7 +167,7 @@ globalThis.gbxScan = opts => {
         .map(a => clip(a, 80)).filter(a => a && a !== label),
       ctx: boxText && boxText.length <= 300 ? boxText : '', region: regionOf(el),
       inView: r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw, disabled: !!el.disabled || el.getAttribute('aria-disabled') === 'true',
-      checked: drawnOn ? drawnOn.on : el.tagName === 'INPUT' ? !!el.checked : /^true$/.test(el.getAttribute('aria-checked') || el.getAttribute('aria-selected') || ''),
+      checked: drawnOn ? drawnOn.on : tick ? tick.on : el.tagName === 'INPUT' ? !!el.checked : /^true$/.test(el.getAttribute('aria-checked') || el.getAttribute('aria-selected') || ''),
       value: kind === 'select' ? clip(el.selectedOptions && el.selectedOptions[0] && !/^\s*(-+|select|choose|please|velg)/i.test(el.selectedOptions[0].text) && el.value ? el.selectedOptions[0].text : '', 80)
         : ['text', 'password', 'textarea', 'combo'].includes(kind) ? clip(el.value !== undefined ? el.value : el.textContent, 200) : '',
       options: kind === 'select' ? [...el.options].map(o => clip(o.text, 80)) : null,

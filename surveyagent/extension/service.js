@@ -110,7 +110,7 @@ async function tick() {
     lastTick = now;
     if (liveTasks().length) chrome.runtime.getPlatformInfo(() => void chrome.runtime.lastError);  // keeps the worker from being put to sleep in the middle of something
     const due = E.plans.filter(p => p.on && p.next && p.next <= now).sort((a, b) => a.next - b.next);
-    if (due.length && navigator.onLine !== false) for (const p of due) { if (E.tasks.filter(t => t.auto && !t.ended).length >= AT_ONCE) break; E.runPlan(p, now - p.next); }
+    if (due.length && navigator.onLine !== false) for (const p of due) { if (E.tasks.filter(t => t.auto && !t.ended && !['needs-you', 'waiting', 'paused'].includes(t.status)).length >= AT_ONCE) break; E.runPlan(p, now - p.next); }
     // parts of a task that could not be done then: their next try is due
     if (navigator.onLine !== false) for (const t of [...E.tasks]) if (t.ended && t.again && t.again <= now && !t.stopAsked) { t.again = 0; t.i = t.steps.length; E.takeUp(t).catch(e => E.trouble('second try', e)); }
     for (const t of liveTasks()) if (t.status === 'running' && t.begun && now - Math.max(t.beat || 0, t.begun) > 5 * MIN) revive(t);
@@ -145,6 +145,7 @@ function revive(t) {
 function comeBack(t) {
   t.backs = (t.backs || []).filter(x => Date.now() - x.at < 2 * HOUR);
   if (t.backs.filter(x => x.count === t.count).length >= 4 && !mayWait(t) && t.i < t.steps.length - 1) { const s = t.steps[t.i]; s.state = 'failed'; t.i++; t.backs = []; E.log(t, {t: 'note', text: 'It was cut off four times at \u201c' + s.text + '\u201d, so I go on with the next step.'}); }
+  else if (t.backs.filter(x => x.count === t.count).length >= 4 && !mayWait(t)) { t.begun = 1; const why = 'It was cut off four times at the same place: ' + ((t.steps[t.i] || {}).text || t.name); (t.steps[t.i] || {}).state = 'failed'; return endTask(t, 'failed', why); }
   else if (t.backs.filter(x => x.count === t.count).length >= 4) { E.tell({key: 'task:' + t.id, kind: 'trouble', title: 'Put down: ' + t.name, text: 'It was cut off four times at the same place, so it waits for you to continue it.', taskId: t.id}); return; }
   t.backs.push({at: Date.now(), count: t.count});
   E.takeUp(t).catch(e => E.trouble('coming back', e));
@@ -213,7 +214,7 @@ const API = globalThis.API = {
   async restore(text) { let b; try { b = JSON.parse(text); } catch (e) { throw new Error('This is not a backup of the Tsetlin Agent'); } if (!b || b.app !== 'tsetlin-agent' || !Array.isArray(b.facts)) throw new Error('This is not a backup of the Tsetlin Agent');
     const have = new Set(E.facts.map(f => f.key + '|' + (f.site || '') + '|' + f.value)); E.facts.push(...b.facts.filter(f => f && f.key && !have.has(f.key + '|' + (f.site || '') + '|' + f.value)).map(f => ({...f, id: newId('f')})));
     if (b.rules && !E.rules.includes(b.rules)) E.rules = (E.rules ? E.rules + '\n' : '') + b.rules;
-    if (b.set && typeof b.set === 'object') { const {before, ...s} = b.set; Object.assign(E.set, s, gbxLimitsFrom(s)); E.relimit(); }
+    if (b.set && typeof b.set === 'object') { const {before, ...s} = b.set, l = gbxLimitsFrom(s), free = E.set.perm === 'bypass'; if (free) { const {perm, grid, guard, ...rest} = s; Object.assign(E.set, rest, {before: l}); } else Object.assign(E.set, s, l); E.relimit(); }
     const names = new Set(E.autos.map(a => a.text)); E.autos.push(...(b.autos || []).filter(a => !names.has(a.text))); const plans = new Set(E.plans.map(p => p.text + JSON.stringify(p.when)));
     E.plans.push(...(b.plans || []).filter(p => p && p.when && !plans.has(p.text + JSON.stringify(p.when))).map(p => ({...p, id: newId('p'), history: p.history || [], mem: p.mem || {}, next: gbxNext(p.when, Date.now())})));
     for (const f of HOOKS.restore) await f(b); await E.save(); E.keep('plans'); alarms(); E.changed(); return b.facts.length; },
