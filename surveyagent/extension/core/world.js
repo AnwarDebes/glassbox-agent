@@ -59,6 +59,8 @@
   globalThis.gbxRisk = (label, o = {}) => { const m = meaning(label, o.langs), f = o.form || {}, is = (what, n = 2) => what.split(' ').some(c => m[c] >= n);
     if (f.search && o.submit && !is('buy remove send post', 3)) return '';
     if (is('buy') && !is('add_cart') && !is('orders help details about', 3) && !(o.link && !o.submit)) return 'buy';
+    // "Make payment", "Zahlung best\u00e4tigen", "Send $20": the word for paying is a noun here, or only the sum says it
+    if (!(o.link && !o.submit) && !/remind|request|receipt|method|history|details?\b|settings|terms|invoice|link\b|info|purring|erinnerung|kvittering|quittung/i.test(label) && ((is('payment', 1) && (is('confirm send', 1) || /\b(?:make|submit|complete|authori[sz]e|process|finish|approve|schedule)\b/i.test(label))) || (is('send confirm', 1) && globalThis.gbxAmounts && gbxAmounts(String(label)).some(a => a.cur || /[$\u20ac\u00a3\u00a5\u20b9]|\b(?:kr|usd|eur|nok|sek|dkk|gbp)\b/i.test(label))))) return 'buy';
     if (o.submit && f.card && !is('back cancel close search', 3)) return 'buy';
     if (is('donate bet transfer deposit withdraw upgrade', 3) && !(o.link && !o.submit)) return 'buy';  // money moves, or a paid plan begins
     if (CANCELS.test(label) || is('unsubscribe') || (is('block leave_group disconnect deactivate wipe', 3) && !(o.link && !o.submit))) return 'remove';

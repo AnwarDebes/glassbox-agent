@@ -130,10 +130,13 @@ const E = globalThis.E = {
         if (s.type === 'unknown') { E.log(t, {t: 'note', text: 'Not understood, skipped: \u201c' + s.src + '\u201d'}); continue; }
         await gate(t);
         await stopRules(t);
-        s.state = 'doing'; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
+        s.state = 'doing'; t.partAt = t.count; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
         await E.saveRun(t);
         let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; if (globalThis.GBX_TRACE) t.stack = String(e && e.stack || '').slice(0, 600); }
         if (t.grew) { to += t.grew; for (const x of t.later || []) if (x.i > t.i) { x.i += t.grew; x.to += t.grew; } t.grew = 0; }  // a step can bring further steps: one for each website it names
+        // a simple step that found nothing the short way: the part that reads the whole page looks for it once more
+        if (!r.ok && !r.stop && !r.final && !s.again && ANOTHER.has(s.type) && E.steps.mission && (s.src || s.text)) { s.again = 1; E.log(t, {t: 'note', text: (r.why ? String(r.why).replace(/\.?$/, '. ') : '') + 'I look for another way.'});
+          const m = {type: 'mission', src: s.src || s.text, text: s.src || s.text, rule: ''}, r2 = await E.steps.mission(t, m).catch(e => { if (e === STOP || e.cap) throw e; return {ok: false}; }); if (r2.ok || r2.stop) r = r2; }
         if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
@@ -146,7 +149,7 @@ const E = globalThis.E = {
       const x = t.later[k]; x.n++; t.now = k; t.i = x.i; to = x.to + 1; for (const y of t.steps.slice(x.i, to)) y.state = 'todo'; E.log(t, {t: 'note', text: 'Once more: ' + t.steps[x.i].text}); if (x.url) await visit(t, x.url).catch(() => {}); }
       const left = (t.later || []).filter(x => !x.done), did = t.steps.some(s => s.state === 'done');
       t.outputs = t.outputs.filter(o => o.title !== 'Not done'); if (left.length) t.outputs.push({title: 'Not done', text: left.map(x => '\u2022 ' + t.steps.slice(x.i, x.to + 1).map(y => y.text).join(', then ') + '\n   ' + x.why).join('\n')});
-      end(t, !did && (left.length || !t.steps.some(s => s.state === 'rule')) ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' : t.steps.some(s => s.state === 'rule') ? 'Your rule is noted, but there is no task yet to use it in' : 'I did not understand what to do');
+      end(t, !did && (left.length || !t.steps.some(s => s.state === 'rule')) ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' + ((t.check || []).length ? '. Please check: ' + t.check.slice(0, 3).map(x => x.replace(/\.?$/, '.')).join(' ') : '') : t.steps.some(s => s.state === 'rule') ? 'Your rule is noted, but there is no task yet to use it in' : 'I did not understand what to do');
     } catch (e) {
       if (e === STOP) end(t, 'stopped', t.why || 'Stopped by you');
       else end(t, 'failed', String(e && e.message ? e.message : e));
@@ -181,7 +184,10 @@ const mayAsk = t => lim(t).guard.unknown === 'ask', mayWait = t => lim(t).guard.
 // next step that stands on its own begins, and what was set aside is tried again later from the page where it stood.
 const goesOn = t => !mayWait(t), retryAfter = () => E.again || [2 * 60000, 10 * 60000, 30 * 60000];
 const ALONE = new Set(['open', 'search', 'sitesearch', 'newtab', 'switchtab', 'goal', 'long', 'lookfor', 'findjobs', 'remind', 'watch', 'listtabs', 'closetab', 'closeothers', 'makecv', 'remember', 'forget', 'mission', 'repeat', 'unknown']);
-async function setAside(t, why, final) {
+const ANOTHER = new Set(['click', 'doubleclick', 'rightclick', 'type', 'clear', 'select', 'check', 'uncheck', 'pick', 'submit', 'openmenu', 'hover', 'goal', 'sitesearch', 'fill']);
+// What was paid, sent or deleted once is not done again by itself, even when the page never said whether it took it.
+const once = t => t.log.filter(e => e.t === 'act' && e.n > (t.partAt || 0) && e.what === 'click' && gbxRisk(String(e.label || ''), {langs: [e.lang || 'en', 'en'], submit: true}) && !/^(?:search|log ?in|sign ?in|next|continue)/i.test(e.label) && ['buy', 'remove', 'submit'].includes(gbxRisk(String(e.label || ''), {langs: ['en']}))).map(e => e.label).pop() || '';
+async function setAside(t, why, final) { const did = !final && once(t); if (did) { final = true; why = String(why || '').replace(/\.?$/, '') + '. I pressed \u201c' + did + '\u201d and could not see whether it went through, so I do not do it a second time by myself'; }
   const tab = await chrome.tabs.get(t.tabId).catch(() => null), i = t.i, x = t.now !== undefined ? t.later[t.now] : null; let to = i; while (to + 1 < t.steps.length && !ALONE.has(t.steps[to + 1].type)) to++;
   for (const s of t.steps.slice(i, to + 1)) if (s.state !== 'rule') s.state = 'later';
   const url = tab && readable(tab.url) ? tab.url : ''; if (x) Object.assign(x, {i, why, url, at: Date.now() + (retryAfter()[x.n] || 0)}); else (t.later = t.later || []).push({i, to, why, url, n: final || /You told me to stay away|Memory holds no|Under Limits/i.test(why) ? 99 : 0, at: Date.now() + retryAfter()[0]});
@@ -656,6 +662,7 @@ async function pursue(t, s, g) {
   for (let n = 0; n < 30; n++) {
     if (t.stopAsked) throw STOP;
     if (t.paused) await gate(t);
+    if (g.host && (t.shut || []).some(h => h.replace(/^www\./, '') === g.host.replace(/^www\./, ''))) { mem.fail.open_site = 2; mem.fail.search_site = 2; }  // a site that wants to see a human is not tried again and again
     const now = await look(t, g, mem), facts = gbxPlanFacts(g, now, mem), next = gbxPlanNext(facts, mem, gbxPlanReached(g, now, mem)), a = next.action, text = gbxPlanSay(g, a);
     if ((a === 'done' || gbxPlanReached(g, now, mem)) && !now.cookie_wall) { s.subs = s.subs.filter(x => x.state !== 'todo'); return {ok: true}; }
     if (a === 'give_up') return {ok: false, why: 'I tried ' + (Object.keys({...mem.did, ...mem.fail}).length) + ' ways and could not finish: ' + (last || 'nothing here fits')};

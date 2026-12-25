@@ -7,7 +7,7 @@ What counts is what the websites received, not what the agent says about it.
 import asyncio, os, re, statistics, sys, time
 from pathlib import Path
 
-os.environ["TSETLIN_ARGS"] = '--host-resolver-rules="MAP *.example 127.0.0.1"'
+os.environ["TSETLIN_ARGS"] = '--host-resolver-rules="MAP *.example 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
 from rig import HERE, Checks, Rig, serve  # noqa: E402
@@ -56,6 +56,10 @@ CLUB = {
     "a code after the login as well": ("Reserve the hedge trimmer", MAYA + KEY, {**KNOWN, "club:twice": 1}, "bypass", ["logged in", "confirmed", "reserved Hedge trimmer"], "done"),
     "the saved password is refused, a new account is made": ("Reserve the cordless drill", [x for x in MAYA if x[0] != "email"] + [["email", "lind@gmail.com"], KEY[0], ["password", "old-secret", "town.example"]], KNOWN, "bypass", ["login refused for maya@gmail.com", "account for Maya Lind lind@gmail.com", "confirmed", "reserved Cordless drill for lind@gmail.com"], "done"),
     "a login saved for another site is not tried when an account can be made": ("Reserve the cordless drill", MAYA + [["username", "maya", "other.example"], ["password", "secret-9", "other.example"]], {}, "bypass", ["account", "confirmed", "reserved Cordless drill for maya@gmail.com"], "done"),
+    "the site sends a link to confirm the address": ("Reserve the cordless drill", MAYA, {"club:link": 1}, "bypass", ["account", "confirmed by link maya@gmail.com", "reserved Cordless drill for maya@gmail.com"], "done"),
+    "another service knows who the person is": ("Reserve the tile cutter", MAYA, {"club:via": "page", "ident:who": [["Maya Work", "maya@work.example"], ["Maya Lind", "maya@gmail.com"]]}, "bypass", ["reserved Tile cutter for maya@gmail.com"], "done"),
+    "the other service opens a window of its own": ("Reserve the tile cutter", MAYA, {"club:via": "window", "ident:who": [["Maya Lind", "maya@gmail.com"]]}, "bypass", ["reserved Tile cutter for maya@gmail.com"], "done"),
+    "nobody is signed in at the other service": ("Reserve the hedge trimmer", MAYA, {"club:via": "window"}, "bypass", ["account", "confirmed", "reserved Hedge trimmer for maya@gmail.com"], "done"),
     "log in, and nothing else": ("Log in", MAYA + KEY, KNOWN, "bypass", ["logged in maya@gmail.com"], "done"),
     "log in without a login: said, not invented": ("Log in", MAYA, {}, "bypass", None, "failed"),
     "log in and do something": ("Log in and reserve the pressure washer", MAYA + KEY, KNOWN, "bypass", ["logged in", "reserved Pressure washer"], "done"),

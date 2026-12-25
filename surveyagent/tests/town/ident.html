@@ -1,0 +1,10 @@
+<!doctype html><html lang="en" data-site="ident"><head><meta charset="utf-8"><title>Townpass</title></head><body>
+<header><b>Townpass</b></header><main></main><script src="town.js"></script>
+<script>
+// The town's own login service: "Continue with Townpass" on another site leads here. Who is signed in is in ident:who (a list of [name, address]).
+const {el, main, at, go, did, load, save} = TOWN, p = at(), who = load('ident:who', []), more = p.has('window') ? {window: 1} : {};
+const done = mail => { save('club:in', mail); did('let in ' + mail); if (p.has('window')) close(); else location.href = 'club.html'; };
+if (p.has('as')) { const mail = who[+p.get('as')][1]; main(el('h1', {}, 'Harbour Tool Club wants to know who you are'), el('p', {}, 'It will see your name and your e-mail address ' + mail + '.'), el('button', {onclick: () => { did('turned down'); if (p.has('window')) close(); else location.href = 'club.html'; }}, 'Cancel'), ' ', el('button', {onclick: () => done(mail)}, 'Continue')); }
+else if (who.length) main(el('h1', {}, 'Choose an account'), el('p', {}, 'to go on to Harbour Tool Club'), el('ul', {class: 'list'}, who.map(([name, mail], i) => el('li', {}, el('button', {onclick: () => go({as: i, ...more})}, el('b', {}, name), ' ', el('span', {}, mail)))), el('li', {}, el('button', {onclick: () => go({new: 1, ...more})}, 'Use another account'))));
+else main(el('h1', {}, 'Sign in to Townpass'), el('form', {onsubmit: e => { e.preventDefault(); did('asked for a password'); }}, el('label', {}, 'E-mail or phone ', el('input', {name: 'id', type: 'email', autocomplete: 'username', required: true})), el('button', {type: 'submit'}, 'Next')));
+</script></body></html>
