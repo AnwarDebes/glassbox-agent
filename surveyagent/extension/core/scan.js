@@ -2,7 +2,7 @@
 // gbxScan() returns {cands, title, url, dialog}; the elements are kept in globalThis.__gbxScanEls by id.
 // Unlike page.js (which keeps to the survey and leaves out menus and footers) this lists the whole page,
 // open shadow roots included. Frames are scanned one by one by the engine.
-globalThis.gbxScan = opts => {
+globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const wantCtx = !opts || opts.ctx !== false;  // the text around each control is slow to read on a long page; only some steps need it
   const SEL = 'a[href],button,input,textarea,select,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[role=radio],' +
     '[role=switch],[role=option],[role=combobox],[role=textbox],[role=searchbox],[contenteditable=""],[contenteditable=true],[role=menuitemcheckbox],[role=menuitemradio],[role=treeitem],[role=slider],[role=spinbutton],[role=gridcell][tabindex],[draggable=true]:not(a):not(img),[onclick],[tabindex]:not([tabindex="-1"])';

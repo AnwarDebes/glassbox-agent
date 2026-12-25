@@ -3,7 +3,7 @@
 // that it was received or until something only the person can do. What a field asks for is read by core/fields.js, what is true for this
 // person comes from core/answers.js, and what may be done without asking is said by the limits (limits.js).
 //   E.steps.fillform   the form in front             workForm(t, a, o)   the same with a record: an application (jobs.js) or a plain form
-const EYES = ['core/form.js', 'core/places.js', 'core/jobad.js'], WAIT_FOR_PERSON = 15 * MIN;  // among many forms, a question waits this long before the next one is taken up
+const EYES = ['core/bring.js', 'core/form.js', 'core/places.js', 'core/jobad.js'], WAIT_FOR_PERSON = 15 * MIN;  // among many forms, a question waits this long before the next one is taken up
 async function eyes(t) {
   const has = () => typeof globalThis.gbxForm === 'function' && typeof globalThis.gbxJobAd === 'function'; let res;
   try { res = await inject({target: {tabId: t.tabId, allFrames: true}, func: has}, 8000); } catch (e) { res = await inject({target: {tabId: t.tabId}, func: has}); }

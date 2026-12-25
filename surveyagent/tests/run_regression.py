@@ -13,7 +13,7 @@ import surveys  # noqa: E402
 CORE_DIR = HERE / "extension" / "core"
 # the same file list as run_js.py (read from it so the two cannot drift); files that do not exist are skipped
 _m = re.search(r'for f in \(([^)]*\.js"[^)]*)\)', (HERE / "tests" / "run_js.py").read_text(encoding="utf-8"))
-FILES = re.findall(r'"([\w.]+\.js)"', _m.group(1)) if _m else ["model.js", "rules.js", "page.js", "features.js", "tm.js", "step.js"]
+FILES = re.findall(r'"([\w.]+\.js)"', _m.group(1)) if _m else ["model.js", "bring.js", "page.js", "features.js", "tm.js", "step.js"]
 CORE = "\n;".join((CORE_DIR / f).read_text(encoding="utf-8") for f in FILES if (CORE_DIR / f).exists())
 PAGES = HERE / "tests" / "pages"
 

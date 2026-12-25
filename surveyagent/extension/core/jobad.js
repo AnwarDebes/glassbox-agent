@@ -38,7 +38,7 @@
     const words = document.body.innerText, m = /(?:s\u00f8knad(?:en)?(?: og cv| med cv)?|cv og s\u00f8knad|application(?:s)?(?: and cv)?|cv and (?:cover )?letter|cv|resume)[^.\n]{0,90}?(?:sendes?|to|til|p\u00e5 e-?post|by e-?mail|mailes)[^.\n]{0,60}?([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/i.exec(words);
     if (hit) { globalThis.__gbxApply = hit.e; const h = hit.e.href || ''; if (/^mailto:/i.test(h)) return {mail: decodeURIComponent(h.slice(7).split('?')[0]), subject: decodeURIComponent((/[?&]subject=([^&]+)/i.exec(h) || [])[1] || ''), text: hit.t}; return {text: hit.t, href: /^https?:|^file:/.test(h) && h.split('#')[0] !== location.href.split('#')[0] ? h : '', newTab: hit.e.target === '_blank'}; }
     return m ? {mail: m[1], subject: '', text: ''} : null; };
-  globalThis.gbxPressApply = () => { const e = globalThis.__gbxApply; if (!e || !e.isConnected) return false; e.scrollIntoView({block: 'center'}); e.click(); return true; };
+  globalThis.gbxPressApply = () => { const e = globalThis.__gbxApply; if (!e || !e.isConnected) return false; gbxBring(e); e.click(); return true; };
   globalThis.gbxJobAd = () => {
     if (!document.body) return {ok: false, why: 'The page has no content yet', retry: true};
     const h1 = [...document.querySelectorAll('h1')].filter(shown).map(h => clean(h.innerText)).filter(Boolean), root = main(), all = posts(), whole = pageText(document.body);

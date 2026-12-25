@@ -32,7 +32,7 @@
   }
   let s0 = '';
   const press = (el, entry, o, extra) => {
-    if (!o.quiet) try { el.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
+    if (!o.quiet) try { gbxBring(el); } catch (e) {}
     const r = el.getBoundingClientRect(), at = {x: r.left + Math.min(r.width / 2, 80), y: r.top + r.height / 2};
     if (o.dry) return {ok: true, entry, at, wall: s0 === 'pick' ? gbxWall(el) : '', ...extra};
     const spot = o.real && gbxSpot(el);

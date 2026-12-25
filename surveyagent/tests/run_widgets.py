@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 CORE = "\n;".join((HERE / "extension" / "core" / f).read_text(encoding="utf-8")
-                  for f in ("model.js", "page.js", "features.js", "tm.js", "step.js"))
+                  for f in ("model.js", "bring.js", "page.js", "features.js", "tm.js", "step.js"))
 PERSONA = {"age": 30, "gender": "male", "country": "Norway", "employment": "full", "education": "bachelor",
            "children": False, "car": True, "household": 2, "interests": ["music"], "devices": ["laptop"],
            "disposition": "pos", "zip": "0150", "city": "Oslo", "name": "Alex", "email": "test.user@example.com"}

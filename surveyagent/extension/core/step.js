@@ -75,7 +75,7 @@
     d && d.set ? d.set.call(el, v) : (el.value = v);
     fire(el, 'input'); fire(el, 'change'); el.blur && el.blur();
   };
-  const flash = t => { try { t.scrollIntoView({block: 'center'}); } catch (e) {}
+  const flash = t => { try { gbxBring(t); } catch (e) {}
     const o = t.style.outline, off = t.style.outlineOffset;
     t.style.outline = '3px solid #e5484d'; t.style.outlineOffset = '2px';
     setTimeout(() => { t.style.outline = o; t.style.outlineOffset = off; }, 500); };
@@ -84,7 +84,7 @@
   const SUBMIT_RX = /\b(submit|send|finish|complete|done)\b/i;
   // "this is what I am about to do": a dashed outline that stays until the next step
   const unmark = () => { const m = globalThis.__gbxMarked; if (m) { m.el.style.outline = m.o; m.el.style.outlineOffset = m.off; globalThis.__gbxMarked = null; } };
-  const mark = t => { unmark(); try { t.scrollIntoView({block: 'center'}); } catch (e) {}
+  const mark = t => { unmark(); try { gbxBring(t); } catch (e) {}
     globalThis.__gbxMarked = {el: t, o: t.style.outline, off: t.style.outlineOffset};
     t.style.outline = '3px dashed #b26a00'; t.style.outlineOffset = '3px'; };
 
@@ -250,13 +250,13 @@
       if (opts.mark) mark(t);
       if (!opts.lean) return {done: false, key, entry, feats, obs};
       // where the control is on screen, for the pointer the panel draws before acting
-      if (!opts.quiet) try { t.scrollIntoView({block: 'center'}); } catch (e) {}
+      if (!opts.quiet) try { gbxBring(t); } catch (e) {}
       const r = t.getBoundingClientRect();
       return {done: false, key, entry, at: {x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2}};
     }
     unmark();
     if (opts.real && globalThis.gbxSpot && ['radio', 'checkbox', 'button', 'link'].includes(c.kind)) {
-      try { t.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
+      try { gbxBring(t); } catch (e) {}
       const spot = gbxSpot(t);
       if (spot) gbxAim(t);
       if (spot) return {done: false, key, entry, real: {do: 'click', ...spot}};

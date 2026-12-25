@@ -131,7 +131,7 @@
     }
     if (step.type === 'find') { const {el, n} = textEl(step.phrase);
       if (!el) return {ok: false, why: '\u201c' + step.phrase + '\u201d is not on this page', retry: true};
-      if (!o.dry) { el.scrollIntoView({block: 'center'}); outline(el, 2500); }
+      if (!o.dry) { gbxBring(el); outline(el, 2500); }
       return {ok: true, entry: {what: 'find', kind: 'text', label: step.phrase}, out: 'Found \u201c' + step.phrase + '\u201d ' + n + (n === 1 ? ' time' : ' times'), at: center(el)};
     }
     if (step.type === 'read') {
@@ -210,7 +210,7 @@
     }
     if (a === 'scrollto' && g.target && g.target.text) {  // a heading or a line of text is as good a place to scroll to as a control
       const lv = best >= 0 && bs > 0 ? gbxLevel(gbxWords(g.target.text), cands[best].label) : 0, hit = lv < 4 ? textEl(g.target.text) : {};
-      if (hit.el) { if (!o.dry) { hit.el.scrollIntoView({block: 'center'}); outline(hit.el, 1500); }
+      if (hit.el) { if (!o.dry) { gbxBring(hit.el); outline(hit.el, 1500); }
         return {ok: true, entry: {what: 'scroll to', kind: 'text', label: g.target.text, rule: '', score: 1}, at: center(hit.el)}; }
     }
     if ((best < 0 || bs <= 0) && a === 'click' && g.target && g.target.text) {  // a link of that name inside a closed menu
@@ -234,7 +234,7 @@
     const goes = c.kind === 'link' && /^(?:https?|file):/.test(c.href) && c.href.split('#')[0] !== location.href.split('#')[0], hands = a === 'type' && step.enter && !entry.search;
     const on = a === 'click' ? {label: c.label || c.alts[0] || '', sub: c.submit || step.type === 'submit', link: goes, form: formOf(el)} : hands ? {label: wordsOn(sender(el)), sub: true, form: formOf(el)} : null;
     const tongue = {lang: document.documentElement.lang || '', names: on ? cands.filter(x => x.label && x.label.length < 40).slice(0, 80).map(x => x.label) : []};
-    if (!o.quiet) try { target.scrollIntoView({block: 'center', behavior: 'instant'}); } catch (e) {}
+    if (!o.quiet) try { gbxBring(target); } catch (e) {}
     const at = center(target);
     if (o.dry) return {ok: true, entry, at, on, ...tongue, box: !!on && human === 'box', wall: gbxWall(target)};
     try {
@@ -285,9 +285,9 @@
   };
   globalThis.gbxOption = value => { const want = gbxWords(value);
     const opt = gbxScan().cands.filter(x => ['option', 'menuitem', 'radio'].includes(x.kind)).map(x => [gbxLevel(want, x.label), x]).sort((x, y) => y[0] - x[0])[0];
-    if (!opt || opt[0] < 3) return null; const t = __gbxScanEls[opt[1].id].target; t.scrollIntoView({block: 'nearest', behavior: 'instant'}); return gbxSpot(t); };
+    if (!opt || opt[0] < 3) return null; const t = __gbxScanEls[opt[1].id].target; gbxBring(t, 1); return gbxSpot(t); };
   // What the agent sees on this page, for the "Browser" view: counts and the names of the controls.
   globalThis.gbxSee = () => { const p = gbxScan();
     return {title: p.title, url: p.url, dialog: p.dialog, cands: p.cands.map(c => ({id: c.id, kind: c.kind, label: c.label || c.alts[0] || '', region: c.region, inView: c.inView}))}; };
-  globalThis.gbxPoint = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (r) { r.target.scrollIntoView({block: 'center'}); outline(r.target, 1800); } };
+  globalThis.gbxPoint = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (r) { gbxBring(r.target); outline(r.target, 1800); } };
 })();

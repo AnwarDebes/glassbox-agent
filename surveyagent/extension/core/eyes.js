@@ -48,7 +48,7 @@
   const starsIn = box => { for (const p of box.querySelectorAll('*')) { const k = [...p.children].filter(x => /^(?:svg|IMG|I|SPAN|DIV)$/i.test(x.tagName)); if (k.length !== 5 || k.some(x => clean(x.textContent))) continue; const r = k.map(x => x.getBoundingClientRect()); if (r.some(x => x.width < 6 || x.width > 60 || Math.abs(x.top - r[0].top) > 4 || Math.abs(x.width - r[0].width) > 3)) continue;
       const tone = k.map(x => { const s = x.matches('svg') ? x : x.querySelector('svg') || x, q = s.querySelector && s.querySelector('path'), c = getComputedStyle(s); return [c.color, c.fill, q ? getComputedStyle(q).fill : '', s.getAttribute('data-testid') || '', x.tagName === 'IMG' ? x.src : ''].join(); }); let n = 1; while (n < 5 && tone[n] === tone[0]) n++; if (n === 5 && /border|outline|empty/i.test(tone[0])) return 0; return n; } return 0; };
 
-  globalThis.gbxLook = (o = {}) => {
+  globalThis.gbxLook = (o = {}) => { if (globalThis.gbxLetGo) gbxLetGo();
     if (!document.body) return {ok: false}; const s = gbxScan({ctx: true}), els = {...globalThis.__gbxScanEls}, front = frontOf(s.cands, els), sy = scrollY;
     // ---- the lines of the page
     const lines = [], blocks = new Map(), info = new Map(), heads = []; let budget = 30000;

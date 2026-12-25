@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE))
 import agent, surveys  # noqa: E402
 
 CORE = "\n;".join((HERE / "extension" / "core" / f).read_text(encoding="utf-8")
-                  for f in ("model.js", "page.js", "features.js", "tm.js", "step.js"))
+                  for f in ("model.js", "bring.js", "page.js", "features.js", "tm.js", "step.js"))
 
 
 async def step(page, persona, memory, dry=False):
