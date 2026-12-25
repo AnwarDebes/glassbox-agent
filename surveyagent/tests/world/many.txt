@@ -1,0 +1,76 @@
+# The same few tasks in the many ways people say them, on tests/world/app.html. A line is: the order | what has to be true afterwards.
+# P(first, last, {…}) a contact with these values, gone(name), fav(name …), cart(…) exactly these, ev(words of the title, date, time, place), says(text) in the answer
+Add Tom Hale to my contacts, email tom@example.com, phone 5559876 | P('Tom', 'Hale', {email: 'tom@example.com', phone: '5559876'})
+Save Tom Hale as a contact with the number 5559876 | P('Tom', 'Hale', {phone: '5559876'})
+Create a contact for Tom Hale (tom@example.com) | P('Tom', 'Hale', {email: 'tom@example.com'})
+New contact: Tom Hale, 5559876, tom@example.com | P('Tom', 'Hale', {email: 'tom@example.com', phone: '5559876'})
+Put Tom Hale in my address book, his phone is 5559876 | P('Tom', 'Hale', {phone: '5559876'})
+I want to add a contact named Tom Hale with the email tom@example.com | P('Tom', 'Hale', {email: 'tom@example.com'})
+Can you add Tom Hale, tom@example.com, to the contacts? | P('Tom', 'Hale', {email: 'tom@example.com'})
+Please make a new contact. First name Tom, last name Hale, phone 5559876. | P('Tom', 'Hale', {phone: '5559876'})
+Register a new contact Tom Hale with phone number 5559876 and email tom@example.com | P('Tom', 'Hale', {email: 'tom@example.com', phone: '5559876'})
+add contact tom hale 5559876 | P('tom', 'hale', {phone: '5559876'})
+Change Maria Silva's phone number to 5557777 | P('Maria', 'Silva', {phone: '5557777', email: 'maria@lumo.example'})
+Maria Silva has a new phone number: 5557777 | P('Maria', 'Silva', {phone: '5557777', email: 'maria@lumo.example'})
+Update the email of Peter Novak to peter@novak.example | P('Peter', 'Novak', {email: 'peter@novak.example', phone: '5550102'})
+Set Lucas Meyer's email to lucas@meyer.example | P('Lucas', 'Meyer', {email: 'lucas@meyer.example', phone: '5550103'})
+Edit Anna Keller: phone 5557777 | P('Anna', 'Keller', {phone: '5557777', email: 'anna@lumo.example'})
+Rename Emma Olsen to Emma Berg | P('Emma', 'Berg', {phone: '5550105'}) && gone('Emma Olsen')
+Replace Sofia Rossi's phone number with 5557777 | P('Sofia', 'Rossi', {phone: '5557777', email: 'sofia@lumo.example'})
+The phone number of Anna Keller should be 5557777 | P('Anna', 'Keller', {phone: '5557777', email: 'anna@lumo.example'})
+Delete Maria Silva | gone('Maria Silva')
+Remove Maria Silva from my contacts | gone('Maria Silva')
+Get rid of the contact Maria Silva | gone('Maria Silva')
+I don't need Maria Silva in my contacts anymore | gone('Maria Silva')
+Delete Maria Silva and Peter Novak | gone('Maria Silva', 'Peter Novak')
+Please erase Peter Novak from the list | gone('Peter Novak')
+Drop Lucas Meyer from my contacts | gone('Lucas Meyer')
+Mark Peter Novak as a favourite | fav('Peter Novak')
+Make Peter Novak a favorite | fav('Peter Novak')
+Star Peter Novak | fav('Peter Novak')
+Add Peter Novak and Anna Keller to favourites | fav('Peter Novak', 'Anna Keller')
+Favourite Emma Olsen | fav('Emma Olsen')
+Put a red mug in the cart | cart('mugRed')
+I need a wool blanket, put it in my cart | cart('blanket')
+Add two blue mugs to the cart | cart('mugBlue', 'mugBlue')
+Add a table lamp and a wool blanket to my cart | cart('lamp', 'blanket')
+Throw the table lamp in the basket | cart('lamp')
+Go to the shop and add the blue mug to the cart | cart('mugBlue')
+add red mug to basket | cart('mugRed')
+Add the lamp to my cart | cart('lamp')
+I'd like the red mug, add it to the cart please | cart('mugRed')
+Add dentist on 14 March at 15:30 to my calendar | ev('dentist', '03-14', '15:30')
+Schedule a meeting with Anna on 3 April at 9:00 | ev('meeting anna', '04-03', '09:00')
+Put 'Yoga' in the calendar for 12 June at 18:00 | ev('yoga', '06-12', '18:00')
+New event: Team lunch, 20 March, 12:00, place Cafe Nord | ev('team lunch', '03-20', '12:00', 'cafe nord')
+Create an event called Budget review on March 22 at 2pm in room 4 | ev('budget review', '03-22', '14:00', 'room 4')
+Book 'Gym' in my calendar on 7 June at 7 am | ev('gym', '06-07', '07:00')
+Make an appointment 'Haircut' on 9 April at 16:00 | ev('haircut', '04-09', '16:00')
+Add an event titled "Concert" on 2027-05-01 at 20:00 at the Opera | ev('concert', '2027-05-01', '20:00', 'opera')
+Set up a calendar event for 5 May at 10:15 named Interview | ev('interview', '05-05', '10:15')
+Turn off push notifications | s.push === false && s.mail
+Switch off read receipts | s.receipts === false
+Disable email notifications | s.mail === false && s.push
+I don't want email notifications anymore | s.mail === false && s.push
+Stop sending me email notifications | s.mail === false && s.push
+No more push notifications please | s.push === false && s.mail
+Turn off all notifications | s.mail === false && s.push === false
+Enable dark mode | s.dark === true
+Switch to dark mode | s.dark === true
+Make the page dark | s.dark === true
+Set the time zone to Tokyo | s.zone === 'Asia/Tokyo'
+Change my time zone to Europe/Oslo | s.zone === 'Europe/Oslo'
+Change my display name to Ada Lund | s.name === 'Ada Lund'
+My name should be shown as Ada Lund | s.name === 'Ada Lund'
+Turn on dark mode and turn off read receipts | s.dark === true && s.receipts === false
+Set my display name to Ada Lund and the time zone to Asia/Tokyo | s.name === 'Ada Lund' && s.zone === 'Asia/Tokyo'
+What is Maria Silva's phone number? | says('5550101')
+How many contacts do I have? | says('6')
+What does the table lamp cost? | says('34')
+Who has the number 5550103? | says('Lucas Meyer')
+What's the email of Emma Olsen? | says('emma@lumo.example')
+Is dark mode on? | says('no', 'off')
+Which contacts do I have? | says('Anna Keller') && says('Emma Olsen')
+Delete Peter Novak and add Ada Berg with the phone number 5551111 | gone('Peter Novak') && P('Ada', 'Berg', {phone: '5551111'})
+Change Anna Keller's phone number to 5557777 and add her to favourites | P('Anna', 'Keller', {phone: '5557777'}) && fav('Anna Keller')
+Put the red mug in the cart and then turn on dark mode | cart('mugRed') && s.dark === true

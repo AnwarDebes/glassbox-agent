@@ -3,6 +3,7 @@
 # Verbs stand in the infinitive. An irregular order form is added with "=": ta=ta, tar
 
 [verbs]
+put | legge=legg/putte/plassere | lägga=lägg/placera | lægge=læg/placere | stecken/platzieren | leggen=leg/plaatsen | placer | meter/colocar | porre/collocare | pôr/botar
 turn on | slå+på/skru+på/aktivere/sette+på | slå+på/aktivera/sätta+på | slå+til/aktivere/tænde | ein+schalten/an+schalten/aktivieren/an+machen/ein+stellen | aan+zetten/in+schakelen/activeren | activer/allumer | activar/encender/habilitar | attivare/accendere/abilitare | ativar/ligar/habilitar
 turn off | slå+av/skru+av/deaktivere/stenge+av/slå+fra | stänga+av/slå+av/inaktivera/avaktivera/slå+från | slå+fra/deaktivere/slukke | aus+schalten/ab+schalten/deaktivieren/aus+machen/ab+stellen | uit+zetten/uit+schakelen/deactiveren | désactiver/éteindre=éteins, éteignez | desactivar/apagar/deshabilitar | disattivare/spegnere/disabilitare | desativar/desligar/desabilitar
 change | endre/bytte/forandre/redigere/justere/korrigere/rette | ändra/byta/redigera/justera | ændre/skifte/redigere/justere/rette | ändern/wechseln/um+stellen/bearbeiten/an+passen/korrigieren | wijzigen/veranderen/bewerken/aan+passen | changer/modifier/éditer/ajuster/corriger | cambiar/modificar/editar/ajustar/corregir | cambiare/modificare/correggere | mudar/alterar/trocar/modificar/editar/corrigir
@@ -10,7 +11,7 @@ update | oppdatere | uppdatera | opdatere | aktualisieren | bij+werken/updaten |
 set | sette/stille/stille+inn/angi | ställa+in/sätta/ange | indstille/sætte/angive=angiv | setzen/stellen/fest+legen/legen | in+stellen/zetten/stellen | régler/mettre=mets, mettez/définir/fixer | poner=pon, ponga/establecer/fijar/configurar | impostare/mettere/regolare | definir/colocar/pôr=ponha, põe/configurar
 delete | slette | radera/ta+bort | slette | löschen | verwijderen/wissen | supprimer/effacer | eliminar/borrar/suprimir | eliminare/cancellare | excluir=exclua, exclui/apagar/eliminar/deletar
 remove | fjerne/ta+bort/ta+vekk | ta+bort/avlägsna | fjerne | entfernen/heraus+nehmen/weg+nehmen=nimm | verwijderen/weg+halen/af+halen | retirer/enlever/ôter | quitar/retirar/sacar | rimuovere/togliere=togli, tolga | remover/retirar/tirar
-add | legge+til=legg/føye+til=føy/tilføye | lägga+till=lägg/tillägga | tilføje/lægge+til=læg | hinzu+fügen/ergänzen/dazu+geben=gib | toe+voegen | ajouter | añadir/agregar/sumar | aggiungere | adicionar/acrescentar
+add | legge+til=legg/føye+til=føy/tilføye | lägga+till=lägg/tillägga | tilføje/føje+til=føj/lægge+til=læg | hinzu+fügen/ergänzen/dazu+geben=gib | toe+voegen | ajouter | añadir/agregar/sumar | aggiungere | adicionar/acrescentar
 create | opprette/lage/skape | skapa/göra=gör | oprette/lave/skabe | erstellen/an+legen/erzeugen | maken/aan+maken/creëren=creëer | créer | crear/hacer=haz, haga | creare/fare=fai, faccia | criar/fazer=faça, faz
 make | gjøre=gjør | göra=gör | gøre=gør | machen | maken | rendre=rends, rendez/faire=fais, faites | hacer=haz, haga | rendere/fare=fai, faccia | tornar/fazer=faça, faz
 rename | gi+nytt navn=gi/omdøpe/døpe+om | byta+namn på=byt/döpa+om | omdøbe | um+benennen | hernoemen/een andere naam+geven=geef | renommer | renombrar | rinominare | renomear
@@ -161,6 +162,11 @@ will | vil/skal | ska/kommer att | vil/skal | werde/werden | zal/zullen | va/von
 because | fordi/siden | eftersom/för att | fordi/da | weil/da | omdat | parce que/car | porque | perché | porque
 
 [words]
+cart | handlekurv/handlevogn/kurv | varukorg/kundvagn/korg | indkøbskurv/kurv/indkøbsvogn | warenkorb/einkaufswagen/einkaufskorb | winkelwagen/winkelmandje/winkelmand/mandje | panier | carrito/cesta/carro de compras | carrello | carrinho/carrinho de compras/cesto
+mug | kopp/krus | mugg/kopp | krus/kop | tasse/becher | mok/beker/kop | tasse/mug | taza | tazza | caneca/xícara/chávena
+display name | visningsnavn | visningsnamn | visningsnavn | anzeigename | weergavenaam | nom affiché/nom d'affichage | nombre visible/nombre para mostrar | nome visualizzato | nome de exibição/nome exibido
+read receipt | lesebekreftelse | läskvitto/läskvitton | læsekvittering | lesebestätigung | leesbevestiging | accusé de lecture/confirmation de lecture | confirmación de lectura | conferma di lettura | confirmação de leitura
+lamp | lampe | lampa | lampe | lampe/leuchte | lamp | lampe | lámpara | lampada | lâmpada/luminária
 account | konto | konto | konto | konto/konten | account/rekening/rekeningen | compte | cuenta | conto/account | conta
 address | adresse | adress | adresse | adresse | adres/adressen | adresse | dirección | indirizzo | endereço/morada
 agenda | agenda/dagsorden | agenda/dagordning | dagsorden | agenda/tagesordnung | agenda | ordre du jour | orden del día | ordine del giorno | pauta/ordem do dia
@@ -425,6 +431,17 @@ login page | innloggingsside | inloggningssida | loginside | anmeldeseite/login-
 home page | startside/hjemmeside/forside | startsida/hemsida | startside/hjemmeside/forside | startseite | startpagina | page d'accueil | página de inicio/página principal | pagina iniziale/home page | página inicial
 
 [states]
+red | rød | röd | rød | rot | rood/rode | rouge | rojo | rosso | vermelho
+blue | blå | blå | blå | blau | blauw | bleu | azul | blu | azul
+green | grønn | grön | grøn | grün | groen | vert | verde | verde | verde
+yellow | gul | gul | gul | gelb | geel/gele | jaune | amarillo | giallo | amarelo
+black | svart | svart | sort | schwarz | zwart | noir | negro | nero | preto
+white | hvit | vit | hvid | weiß | wit | blanc/blanche | blanco | bianco | branco
+gray | grå | grå | grå | grau | grijs/grijze | gris | gris | grigio | cinza/cinzento
+brown | brun | brun | brun | braun | bruin | brun/marron | marrón | marrone | marrom/castanho
+pink | rosa | rosa | lyserød | rosa | roze | rose | rosa/rosado | rosa | cor-de-rosa
+purple | lilla | lila | lilla | lila/violett | paars/paarse | violet/violette/mauve | morado/violeta | viola | roxo
+orange | oransje | orange | orange | orange | oranje | orange | naranja/anaranjado | arancione | laranja
 active | aktiv/aktivt | aktiv/aktivt | aktiv/aktivt | aktiv | actief/actieve | actif/active | activo | attivo | ativo
 archived | arkivert | arkiverad/arkiverat | arkiveret | archiviert | gearchiveerd | archivé | archivado | archiviato | arquivado
 automatic | automatisk | automatisk | automatisk | automatisch | automatisch | automatique | automático | automatico | automático

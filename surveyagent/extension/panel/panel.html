@@ -27,6 +27,7 @@
     <div class="row">
       <button type="button" class="plain" id="addfile" title="Give the agent a file to use">Add a file</button>
       <input type="file" id="file" multiple hidden>
+      <button type="button" class="plain" id="teach" title="Do the task once yourself. The agent watches, and can then do it alone">Teach</button>
       <select id="mode" aria-label="Speed"><option value="fast">Fast</option><option value="human">Slow</option><option value="step">Step by step</option></select>
       <select id="where" aria-label="Where to work"><option value="here">In this tab</option><option value="new">In a new tab</option></select>
       <span class="push"></span>
@@ -34,6 +35,7 @@
       <button id="run" class="main">Run</button>
     </div>
   </form>
+  <div id="lesson" aria-live="polite"></div>
   <div id="rail" class="rail"></div>
   <div id="examples"></div>
   <div id="tasks" aria-live="polite"></div>
@@ -64,6 +66,7 @@ Stop if the page says payment"></textarea>
   <ol id="rulelist" class="lines"></ol>
   <h2>What I have learned</h2>
   <div id="learned"></div>
+  <div id="knownways"></div>
   <div class="row"><button id="forgetall" class="danger">Forget everything</button></div>
 </section>
 

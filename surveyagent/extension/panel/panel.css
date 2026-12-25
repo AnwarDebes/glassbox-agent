@@ -66,6 +66,10 @@ li.done > .dot { background: var(--edge); border-color: var(--edge); } li.doing 
 img.shot { max-width: 100%; border-radius: 6px; margin-top: .7em; display: block; }
 details summary { cursor: pointer; color: var(--quiet); } details summary:hover { color: var(--ink); } details.more { margin-top: .7em; } details.more summary { font-size: .94em; }
 
+/* taught once by the person: the steps as they are written down */
+#lesson label { display: block; margin-top: .8em; } #lesson input { margin-top: .3em; } .shown { margin-top: .6em; max-height: 15em; overflow: auto; }
+.item .lines { margin-top: .35em; font-size: .95em; } .item .lines .plain { padding: 0 .3em; font-size: .95em; } .item .lines input { width: auto; max-width: 100%; padding: .2em .45em; } .item .t input { padding: .25em .5em; }
+
 /* what it did: how long each thing took, what it was, and the reason */
 .log { margin-top: .4em; max-height: 24em; overflow: auto; font-size: .93em; } .log li { display: grid; grid-template-columns: 4.4em 1fr; gap: 0 .7em; padding: .2em 0; } .log .ms { text-align: right; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; } .log .t { overflow-wrap: anywhere; min-width: 0; } .log .t b { font-weight: 600; } .log .r { display: block; color: var(--quiet); font-size: .95em; } .log .step .t { font-weight: 700; } .log .note .t { color: var(--quiet); } .log .bad .t { color: var(--brick); } .norules .log .r { display: none; }
 .r em { font-style: normal; color: var(--edge); font-weight: 600; } .r em.neg { color: var(--brick); }

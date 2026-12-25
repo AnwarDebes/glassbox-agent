@@ -76,7 +76,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const before = el => {  // the words that stand in front of a field that has no label of its own
     for (let a = el, hops = 0; a && a !== document.body && hops < 3; a = a.parentElement, hops++) {
       const p = a.previousElementSibling;
-      if (p && !p.querySelector('input,select,textarea,button') && shown(p)) { const t = txt(p, 80); if (t && t.length <= 60) return t; if (t && /^(?:checkbox|radio)$/.test(el.type || '')) { const l = String(p.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (l && l.length <= 90) return l; } }
+      if (p && !p.querySelector('input,select,textarea,button') && !p.matches('nav,[role=navigation],[role=menubar],[role=tablist]') && p.querySelectorAll('a[href]').length < 2 && shown(p)) { const t = txt(p, 80); if (t && t.length <= 60) return t; if (t && /^(?:checkbox|radio)$/.test(el.type || '')) { const l = String(p.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (l && l.length <= 90) return l; } }
       if (a.tagName === 'TD' && p) { const t = txt(p, 80); if (t) return t; }
     }
     return ''; };
@@ -98,7 +98,9 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
       return el.title || before(el) || '';
     }
     if (tag === 'INPUT') return el.value || (el.type === 'submit' ? 'Submit' : el.type === 'reset' ? 'Reset' : '') || el.alt || el.title || '';
-    const own = txt(el);
+    let own = txt(el);
+    // a row that can be pressed and holds buttons of its own: what those say is theirs, not the row's
+    if (tag !== 'BUTTON' && own.length > 12) { const inside = [...el.querySelectorAll('button,[role=button],[role=menuitem],[role=switch]')].slice(0, 13); if (inside.length && inside.length < 13) { let s = ' ' + txt(el, 400) + ' '; for (const b of inside) { const x = txt(b, 60); if (!x || x.length > 40 || own.startsWith(x)) continue; const i = s.lastIndexOf(' ' + x + ' '); if (i >= 0) s = s.slice(0, i) + s.slice(i + x.length + 1); } if (/\p{L}\p{M}*\p{L}/u.test(s)) own = clip(s, 120); } }
     if (/\p{L}/u.test(own)) return own;
     const pic = el.querySelector('img[alt],[aria-label],[title]'), svgT = el.querySelector('svg title');
     const said = (pic && (pic.getAttribute('alt') || pic.getAttribute('aria-label') || pic.getAttribute('title'))) || (svgT && txt(svgT)) || el.title || el.getAttribute('alt') || drawn(el);

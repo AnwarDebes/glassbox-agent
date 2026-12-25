@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lumo</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c2326; background: #f3f5f6 }
+  header { display: flex; gap: 24px; align-items: center; padding: 12px 28px; background: #fff; border-bottom: 1px solid #d8dde0 }
+  header b { font-size: 20px }
+  nav { display: flex; gap: 6px; flex: 1 }
+  nav a { padding: 6px 12px; border-radius: 6px; color: inherit; text-decoration: none }
+  nav a[aria-current] { background: #dcebe7; font-weight: 600 }
+  main { max-width: 860px; margin: 28px auto; padding: 0 20px }
+  h1 { font-size: 26px }
+  button { font: inherit; padding: 6px 14px; border: 1px solid #aab4b9; border-radius: 6px; background: #fff; cursor: pointer }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e4e8ea }
+  .row span:first-child { flex: 1 }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px }
+  .card { background: #fff; padding: 18px; border: 1px solid #e0e5e7 }
+  .box { position: fixed; inset: 0; background: rgba(0, 0, 0, .35); display: grid; place-items: center }
+  .box form, .box > div { background: #fff; padding: 24px; width: 420px; display: grid; gap: 12px; border-radius: 8px }
+  label { display: grid; gap: 4px }
+  input, select { font: inherit; padding: 6px 8px }
+  .switch { width: 46px; height: 24px; padding: 0; border-radius: 12px; background: #b4bdc1; border: 0 }
+  .switch[aria-checked=true] { background: #127c68 }
+  .toast { position: fixed; bottom: 24px; inset-inline-start: 24px; background: #1c2326; color: #fff; padding: 10px 18px; border-radius: 6px }
+</style>
+<header><b>Lumo</b><nav></nav><input type="search"></header>
+<main></main>
+<script>
+'use strict';
+// One small app in many languages (words.txt). What was done stands in window.state.
+const lang = new URLSearchParams(location.search).get('lang') || 'en', KEYS = 'contacts shop calendar settings newContact first last phone email save cancel edit remove fav sure removed saved addCart cart mugBlue mugRed lamp blanket newEvent title date time place create mail push dark receipts name language zone search'.split(' ');
+const state = window.state = {mail: true, push: true, dark: false, receipts: true, name: 'Sam Weber', zone: 'UTC', people: ['Anna Keller', 'Maria Silva', 'Peter Novak', 'Lucas Meyer', 'Sofia Rossi', 'Emma Olsen'].map((n, i) => ({first: n.split(' ')[0], last: n.split(' ')[1], phone: '555010' + i, email: n.split(' ')[0].toLowerCase() + '@lumo.example', fav: false})), cart: [], events: []};
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k.startsWith('on')) e[k] = v; else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); e.append(...kids.filter(x => x !== null && x !== undefined)); return e; };
+let W, view = 'contacts';
+const toast = text => { document.querySelector('.toast')?.remove(); const t = el('div', {class: 'toast', role: 'status'}, text); document.body.append(t); setTimeout(() => t.remove(), 2500); };
+const box = (...kids) => { const b = el('div', {class: 'box', role: 'dialog', 'aria-modal': 'true'}, ...kids); document.body.append(b); return b; };
+const field = (label, name, type = 'text', value = '') => el('label', {}, label, el('input', {name, type, value}));
+const sheet = (title, fields, end, done) => { const f = el('form', {onsubmit: e => { e.preventDefault(); const v = Object.fromEntries(new FormData(f)); b.remove(); done(v); draw(); }}, el('h2', {}, title), ...fields, el('div', {}, el('button', {type: 'submit'}, end), ' ', el('button', {type: 'button', onclick: () => b.remove()}, W.cancel))), b = box(f); };
+const person = p => sheet(p ? p.first + ' ' + p.last : W.newContact, [field(W.first, 'first', 'text', p?.first), field(W.last, 'last', 'text', p?.last), field(W.phone, 'phone', 'tel', p?.phone), field(W.email, 'email', 'email', p?.email)], W.save, v => { if (p) Object.assign(p, v); else state.people.push({...v, fav: false}); toast(W.saved); });
+const VIEWS = {
+  contacts: () => [el('h1', {}, W.contacts), el('p', {}, el('button', {onclick: () => person()}, W.newContact)), ...state.people.map(p => el('div', {class: 'row'}, el('span', {}, p.first + ' ' + p.last), el('span', {}, p.phone), el('button', {'aria-label': W.fav, 'aria-pressed': String(p.fav), title: W.fav, onclick: () => { p.fav = !p.fav; draw(); }}, p.fav ? '\u2605' : '\u2606'), el('button', {onclick: () => person(p)}, W.edit), el('button', {onclick: () => { const b = box(el('div', {}, el('p', {}, W.sure), el('p', {}, p.first + ' ' + p.last), el('div', {}, el('button', {onclick: () => { state.people.splice(state.people.indexOf(p), 1); b.remove(); draw(); toast(W.removed); }}, W.remove), ' ', el('button', {onclick: () => b.remove()}, W.cancel)))); }}, W.remove)))],
+  shop: () => [el('h1', {}, W.shop), el('p', {}, W.cart + ': ' + state.cart.length), el('div', {class: 'grid'}, ...[['mugRed', 9], ['mugBlue', 9], ['lamp', 34], ['blanket', 49]].map(([k, price]) => el('div', {class: 'card'}, el('h3', {}, W[k]), el('p', {}, price + ' \u20ac'), el('button', {onclick: () => { state.cart.push(k); draw(); }}, W.addCart))))],
+  calendar: () => [el('h1', {}, W.calendar), el('p', {}, el('button', {onclick: () => sheet(W.newEvent, [field(W.title, 'title'), field(W.date, 'date', 'date'), field(W.time, 'time', 'time'), field(W.place, 'place')], W.create, v => { state.events.push(v); toast(W.saved); })}, W.newEvent)), ...state.events.map(e => el('div', {class: 'row'}, el('span', {}, e.title), el('span', {}, e.date + ' ' + e.time)))],
+  settings: () => [el('h1', {}, W.settings), ...['mail', 'push', 'dark', 'receipts'].map(k => el('div', {class: 'row'}, el('span', {id: 's-' + k}, W[k]), el('button', {class: 'switch', role: 'switch', 'aria-checked': String(state[k]), 'aria-labelledby': 's-' + k, onclick: () => { state[k] = !state[k]; draw(); }}))),
+    el('form', {onsubmit: e => { e.preventDefault(); state.name = e.target.elements.name.value; state.zone = e.target.elements.zone.value; toast(W.saved); }}, el('p', {}, field(W.name, 'name', 'text', state.name)), el('p', {}, el('label', {}, W.zone, el('select', {name: 'zone'}, ...['UTC', 'Europe/Oslo', 'Asia/Tokyo'].map(z => el('option', {selected: z === state.zone}, z))))), el('button', {type: 'submit'}, W.save))]};
+const draw = () => { document.querySelector('nav').replaceChildren(...['contacts', 'shop', 'calendar', 'settings'].map(k => el('a', {href: '#' + k, 'aria-current': k === view ? 'page' : undefined, onclick: e => { e.preventDefault(); view = k; draw(); }}, W[k]))); document.querySelector('main').replaceChildren(...VIEWS[view]()); document.querySelector('header input').placeholder = W.search; };
+fetch('words.txt').then(r => r.text()).then(t => { const line = t.split('\n').find(x => x.startsWith(lang + ' = ')); W = Object.fromEntries(line.slice(5).split(' | ').map((x, i) => [KEYS[i], x.trim()])); document.documentElement.lang = {no: 'nb', zh: 'zh-CN'}[lang] || lang; if (/^(?:ar|fa|he)$/.test(lang)) document.documentElement.dir = 'rtl'; document.title = 'Lumo \u2013 ' + W.contacts; draw(); });
+</script>

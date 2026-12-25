@@ -189,8 +189,13 @@ chrome.runtime.onConnect.addListener(port => {
     try { if (!Object.hasOwn(API, m.do)) throw new Error('unknown request ' + m.do); const value = await API[m.do](...(m.args || [])); port.postMessage({re: m.n, value: value === undefined ? null : value}); }
     catch (e) { try { port.postMessage({re: m.n, error: String(e && e.message || e)}); } catch (x) {} }
   });
-  E.ready.then(() => send(port));
+  E.ready.then(() => { send(port); setTimeout(E.warm, 250); });
 });
+// The first order after a start would wait half a second for what every order needs: patterns are built when they are first used.
+// So a small made-up order goes through all of it, in pieces, while nobody waits.
+E.warm = async () => { if (E.warmed) return; E.warmed = true; const now = new Date(), langs = [...new Set(['en', ...(navigator.languages || []).map(gbxLangCode)])].slice(0, 3), say = 'Add a blue lamp for $20 to the list on 4 May at 10:30 and turn on dark mode', c = (id, kind, label, x = {}) => ({id, kind, label, shown: label, k: kind + '|' + label + '|', n: 0, alts: [], place: '', near: '', ctx: '', sec: '', x: 10, y: id * 40, w: 90, h: 30, region: 'main', ...x}), f = (type, label) => ({kind: 'text', type, label, place: '', name: '', value: '', key: 'text|' + label + '|', options: []});
+  const L = {url: 'https://example.org/', title: 'Lists', lang: 'en', langs, sy: 0, cands: [c(0, 'link', 'Settings', {region: 'nav'}), c(1, 'switch', 'Dark mode', {checked: false}), c(2, 'button', 'Add to list'), c(3, 'text', 'Name')], items: [], lists: [], lines: [['Lists', 24, 1, 0, 10, undefined, 'main', 1]], cals: [], front: null, says: [], news: [], F: {fields: [f('text', 'Name'), f('date', 'Date'), f('time', 'Time')], buttons: [], errors: [], heads: [], said: []}}; L.by = new Map(L.cands.map(c => [c.id, c])); let D = null, R = null;
+  for (const job of [() => gbxParseTask(say), () => gbxReading(say, {langs, now}), () => gbxOrders(say), () => { D = gbxDeed(say); }, () => { R = gbxHunchStart(say, {langs, now}); }, () => gbxHunch(R, L), () => gbxAims(L, D, {next: gbxHunch(R, L), inside: []}), () => gbxFill(say, L.F.fields, {langs, now}), () => gbxWriting('Write to Ann that I will come'), () => gbxAsked('What does the blue lamp cost?', langs), () => E.bridge(say)]) { if (E.tasks.some(t => !t.ended)) return; try { await job(); } catch (e) {} await sleep(15); } };
 const onTask = f => (id, ...a) => { const t = E.task(id); return t ? f(t, ...a) : null; };
 const API = globalThis.API = {
   // what the agent makes of a text, in plain words; the panel shows it under the box while one writes. rules: it is the list of standing rules

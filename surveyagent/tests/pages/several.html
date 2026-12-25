@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Several of a kind</title>
+<style>body{font:16px sans-serif;margin:16px}nav a{margin-right:12px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}.card{border:1px solid #ccc;padding:8px;margin:6px 0;display:flex;gap:16px;align-items:center}.mail{border-bottom:1px solid #ddd;padding:8px;cursor:pointer;display:flex;gap:14px}button{font:inherit}</style>
+<nav><a href="#shop">Shop</a><a href="#mail">Messages</a><a href="#bills">Invoices</a><a href="#people">Contacts</a></nav><p id="told" role="status"></p><main id="m"></main>
+<script>
+// a little site with several things of each kind; what was done is kept in window.did
+const S = {
+  shop: [['Blue mug', 9.5, 4.1, 120], ['Red mug', 7.25, 3.8, 44], ['Tall mug', 12, 4.9, 310], ['Table lamp', 39, 4.4, 87], ['Reading lamp', 64.5, 4.7, 51], ['Clip lamp', 18, 3.9, 230], ['Wool blanket', 45, 4.6, 19]],
+  mail: [['Tom Hale', 'Lunch on Friday?', 'Mar 5'], ['Maria Silva', 'Contract draft', 'Mar 4'], ['Tom Hale', 'Parking spot', 'Mar 2'], ['Maria Silva', 'Welcome aboard', 'Feb 21'], ['Lena Moe', 'Budget 2026', 'Feb 17']],
+  bills: [['INV-101', 'Acme Ltd', '2026-02-03', 1200.5, 'Open'], ['INV-102', 'Birch AS', '2026-02-11', 310, 'Paid'], ['INV-103', 'Acme Ltd', '2026-01-20', 4800, 'Open'], ['INV-104', 'Corvid', '2026-02-27', 95.75, 'Open'], ['INV-105', 'Birch AS', '2026-02-19', 2210, 'Open']],
+  people: [['Anna Keller', 12, 'anna@example.com'], ['Jon Berg', 31, 'jon@example.com'], ['Kari Moe', 4, 'kari@example.com']]
+};
+window.did = [];
+// an opened thing gets a page of its own, everything else is confirmed in a line at the top
+let open = '', told = '';
+const did = x => { window.did.push(x); if (x.startsWith('open ')) open = x.slice(5); else told = {cart: 'Added to cart: ', save: 'Saved for later: ', remind: 'Reminder sent for ', call: 'Calling ', block: 'Blocked: ', delete: 'Deleted: ', archive: 'Archived: '}[x.split(' ')[0]] + x.slice(x.indexOf(' ') + 1); render(); };
+const card = ([n, p, r, c]) => `<div class="card"><h3>${n}</h3><span>$${p.toFixed(2)}</span><span>${r} stars</span><span>${c} reviews</span><button onclick="did('cart ${n}')">Add to cart</button><button onclick="did('save ${n}')">Save for later</button></div>`;
+const gone = x => window.did.some(d => d.endsWith(' ' + x) && /^(delete|archive)/.test(d));
+const mail = x => `<div class="mail" onclick="did('open ${x[1].replace('?', '')}')"><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span><button onclick="event.stopPropagation();did('archive ${x[1]}')">Archive</button><button onclick="event.stopPropagation();did('delete ${x[1]}')">Delete</button></div>`;
+const bill = x => `<tr><td><a href="javascript:did('open ${x[0]}')">${x[0]}</a></td><td>${x[1]}</td><td>${x[2]}</td><td>$${x[3].toFixed(2)}</td><td>${x[4]}</td><td><button onclick="did('remind ${x[0]}')">Send reminder</button><button onclick="did('delete ${x[0]}')">Delete</button></td></tr>`;
+const person = x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td><button onclick="did('call ${x[0]}')">Call</button><button onclick="did('block ${x[0]}')">Block</button></td></tr>`;
+function render() {
+  const h = location.hash.slice(1) || 'shop', m = document.getElementById('m');
+  document.getElementById('told').textContent = told;
+  if (open) { m.innerHTML = `<h1>${open}</h1><p>Everything there is to know about ${open}.</p><a href="#${h}" onclick="open='';render()">Back to the list</a>`; return; }
+  if (h === 'shop') m.innerHTML = '<h1>Shop</h1>' + S.shop.map(card).join('');
+  else if (h === 'mail') m.innerHTML = '<h1>Messages</h1>' + S.mail.filter(x => !gone(x[1])).map(mail).join('');
+  else if (h === 'bills') m.innerHTML = '<h1>Invoices</h1><table><tr><th>Number</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr>' + S.bills.filter(x => !gone(x[0])).map(bill).join('') + '</table>';
+  else m.innerHTML = '<h1>Contacts</h1><table><tr><th>Name</th><th>Messages</th><th>Email</th><th></th></tr>' + S.people.map(person).join('') + '</table>';
+}
+addEventListener('hashchange', () => { open = ''; render(); });
+render();
+</script></html>

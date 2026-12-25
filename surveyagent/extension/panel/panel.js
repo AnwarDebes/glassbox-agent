@@ -56,17 +56,19 @@ document.addEventListener('click', e => {
 });
 
 // ---------------------------------------------------------------- the box to write in
-const EXAMPLES = ['Reply to the latest mail and say that Friday at 10 works', 'Find the cheapest flight from Oslo to Paris on 12 March', 'What does this page say about returns?', 'Every weekday at 8, tell me the weather in Trondheim'];
+const EXAMPLES = ['Reply to the latest mail and say that Friday at 10 works', 'Find the cheapest flight from London to Paris on 12 March', 'What does this page say about returns?', 'Every weekday at 8, tell me the weather in Madrid'];
 let planTimer = null, planFor = '';
 async function drawPlan() {
-  const text = $('cmd').value.trim(); planFor = text; $('run').disabled = !text; if (!text) { $('run').textContent = 'Run'; morph($('plan'), ''); return; }
+  const text = $('cmd').value.trim(); planFor = text; drawButtons(); $('run').disabled = !text; if (!text) { $('run').textContent = 'Run'; morph($('plan'), ''); return; }
   const r = await E.call('read', text).catch(() => null); if (planFor !== text || !r) return;
   $('run').textContent = r.when ? 'Plan it' : 'Run';
   const rows = [...(r.when ? [`<li><b>${esc(r.when)}</b></li>`] : []), ...(r.parts.length > 1 || r.when || r.parts.some(p => p.rule) ? r.parts.map(p => `<li>${p.rule ? 'Rule: ' : ''}${esc(p.say)}</li>`) : [])]; morph($('plan'), rows.join(''));
 }
-const planSoon = () => { clearTimeout(planTimer); $('run').disabled = !$('cmd').value.trim(); planTimer = setTimeout(() => { drawPlan(); drawExamples(); }, 220); };
+// an empty box can be taught in, a filled one can be kept: never both, so the row stays short
+const drawButtons = () => { const text = $('cmd').value.trim(); $('teach').hidden = !!text || !!(E.ways && E.ways.show); $('saveauto').hidden = !text; };
+const planSoon = () => { clearTimeout(planTimer); drawButtons(); $('run').disabled = !$('cmd').value.trim(); planTimer = setTimeout(() => { drawPlan(); drawExamples(); }, 220); };
 function drawComposer() { $('mode').value = E.set.mode; $('where').value = where; drawExamples(); drawGiven(); }
-function drawExamples() { morph($('examples'), !E.tasks.length && !$('cmd').value.trim() ? '<p>Write what you want in your own words, or try one of these.</p>' + EXAMPLES.map((n, i) => `<button type="button" data-i="${i}">${esc(n)}</button>`).join('') : ''); }
+function drawExamples() { morph($('examples'), !E.tasks.length && !$('cmd').value.trim() && !(E.ways && E.ways.show) ? '<p>Write what you want in your own words, or try one of these.</p>' + EXAMPLES.map((n, i) => `<button type="button" data-i="${i}">${esc(n)}</button>`).join('') : ''); }
 function drawGiven() { morph($('given'), given.map(d => `<li data-k="${d.id}">${esc(d.name)} <button type="button" data-drop="${d.id}" aria-label="Take ${esc(d.name)} away">\u00d7</button></li>`).join('')); }
 async function runFromBox(text) {
   const src = (text || $('cmd').value).trim(); if (!src) return; $('cmd').value = ''; drawPlan();
@@ -114,7 +116,7 @@ function taskBody(t) {
     ${t.ended && t.why && !/^Finished\.?$/.test(t.why) && !t.outputs.some(o => o.title === 'Not done') ? `<p class="why">${esc(t.why.replace(/\.$/, ''))}.</p>` : ''}
     ${t.outputs.map((o, i) => output(t, o, i)).join('')}
     <div class="tools">${live && t.status === 'paused' ? btn('go', t.mode === 'step' ? 'Next step' : 'Continue', 'main') : ''}${live && t.status === 'running' ? btn('pause', 'Pause') : ''}${live ? (t.choice || t.need || t.ask ? '' : btn('stop', 'Stop', 'danger')) + (t._tab && !t._tab.active ? btn('focus', 'Show me the page') : '')
-      : (t.resumable ? btn('takeup', 'Go on where it stopped', 'main') : '') + btn('again', 'Run again') + btn('edit', 'Change it') + (t.outputs.some(o => !o.img) ? btn('copy', 'Copy') : '') + (t.rowsN ? btn('csv', 'Save as a table') : '') + btn('remove', 'Remove')}</div>
+      : (t.resumable ? btn('takeup', 'Go on where it stopped', 'main') : '') + btn('again', 'Run again') + btn('edit', 'Change it') + (t.status === 'failed' && t.text && t.text.length < 300 ? btn('teach', 'Show how it is done') : '') + (t.outputs.some(o => !o.img) ? btn('copy', 'Copy') : '') + (t.rowsN ? btn('csv', 'Save as a table') : '') + btn('remove', 'Remove')}</div>
     ${t.log.length ? `<details class="more" data-k="more"><summary>${acts ? acts + (acts === 1 ? ' action' : ' actions') + (t.ended ? ' in ' + took(t.ended - t.started) : '') : 'What it did'}</summary><ol class="log">${logLines(t)}</ol>${live ? '' : `<div class="tools">${btn('report', 'Save this as a report')}</div>`}</details>` : ''}`;
 }
 const stateOf = t => t.ended ? STATE[t.status] || t.status : t.status === 'running' ? `Working <span class="clock" data-since="${t.started}">${took(Date.now() - t.started)}</span>` : STATE[t.status] || t.status;
@@ -143,11 +145,30 @@ document.addEventListener('click', e => {
   else if (a === 'takeup') E.call('takeUp', t.id);
   else if (a === 'csv') E.call('csv', t.id).then(x => save('table ' + new Date().toISOString().slice(0, 10) + '.csv', x, 'text/csv'));
   else if (a === 'again') { show('tasks'); runFromBox(t.text); }
+  else if (a === 'teach') teach(t.text);
   else if (a === 'edit') { $('cmd').value = t.text; show('tasks'); drawPlan(); $('cmd').focus(); }
   else if (a === 'focus' && t._tab) { chrome.tabs.update(t._tab.id, {active: true}); chrome.windows.update(t._tab.windowId, {focused: true}); }
   else if (a === 'copy') navigator.clipboard.writeText(t.outputs.filter(o => !o.img).map(o => o.text).join('\n\n'));
   else if (a === 'report') E.call('report', t.id).then(x => save('task ' + new Date(t.started).toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.html', x));
 });
+
+// ---------------------------------------------------------------- taught: the person does the task once, the agent writes the steps down (ways.js)
+function drawLesson() {
+  const w = E.ways && E.ways.show; drawButtons(); if (!w) return morph($('lesson'), '');
+  morph($('lesson'), `<article class="task live" data-k="lesson"><div class="thead"><b>Do it once yourself, I am watching</b><span class="state">${w.steps.length ? w.steps.length + (w.steps.length === 1 ? ' step' : ' steps') : esc(w.host)}</span></div>
+    ${w.steps.length ? `<ol class="lines shown">${w.steps.map((s, i) => `<li data-k="w${i}" class="done"><span class="dot"></span><span class="what">${esc(s)}</span></li>`).join('')}</ol>` : '<p class="hint">Go to the page and do the task the way you always do. Each step shows up here. Passwords are never written down.</p>'}
+    <label>What would you say to have this done?<input id="lessonname" data-keep placeholder="Add Ada Berg to my contacts"></label>
+    <div class="tools"><button type="button" class="main" data-lesson="showDone">I am done</button><button type="button" data-lesson="showStop">Cancel</button></div></article>`);
+  const l = document.querySelector('.shown'); if (l) l.scrollTop = l.scrollHeight;
+}
+const teach = async (text = '') => { try { await E.call('showStart', fixedTab); show('tasks'); drawPlan(); setTimeout(() => { const i = $('lessonname'); if (i && text) i.value = text; }, 200); } catch (e) { say(e.message); } };
+$('teach').onclick = () => teach();
+$('lesson').addEventListener('click', async e => {
+  const b = e.target.closest('[data-lesson]'); if (!b) return; const name = $('lessonname').value.trim();
+  if (b.dataset.lesson === 'showDone' && !name && !$('lessonname').dataset.asked) { $('lessonname').dataset.asked = '1'; $('lessonname').placeholder = 'Write the sentence you would use'; return $('lessonname').focus(); }
+  try { await E.call(b.dataset.lesson, name); if (b.dataset.lesson === 'showDone') { show('saved'); say('Learned. Write it like that, also with another name, day or number in it, and I do it.'); } } catch (x) { say(x.message); }
+});
+$('lesson').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lessonname' && e.target.value.trim()) { e.preventDefault(); $('lesson').querySelector('[data-lesson=showDone]').click(); } });
 
 // ---------------------------------------------------------------- shell
 function show(v) {
@@ -169,5 +190,5 @@ $('given').onclick = e => { const b = e.target.closest('[data-drop]'); if (b) { 
 $('examples').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { $('cmd').value = EXAMPLES[+b.dataset.i]; drawPlan(); drawExamples(); $('cmd').focus(); } });
 function look() { const r = document.documentElement; if (E.set.look && E.set.look !== 'auto') r.dataset.look = E.set.look; else delete r.dataset.look; if (E.set.size && E.set.size !== 'normal') r.dataset.size = E.set.size; else delete r.dataset.size; document.body.classList.toggle('norules', E.set.showRules === false); }
 function news() { const n = (VIEWS.count ? VIEWS.count() : 0), b = $('news'); b.hidden = !n; b.textContent = n || ''; }
-E.listeners.add(m => { look(); drawTasks(); news(); if (m.set) { drawRail(); drawComposer(); } if (view !== 'tasks' && VIEWS[view] && (view !== 'settings' || m.set) && (view !== 'memory' || m.facts || m.docs || m.likes || m.rules !== undefined)) VIEWS[view](); });
+E.listeners.add(m => { look(); drawTasks(); news(); if (m.ways) drawLesson(); if (m.set) { drawRail(); drawComposer(); } if (view !== 'tasks' && VIEWS[view] && (view !== 'settings' || m.set) && (view !== 'memory' || m.facts || m.docs || m.likes || m.rules !== undefined)) VIEWS[view](); });
 chrome.tabs.onUpdated.addListener((id, ch) => { if (ch.title || ch.url) { if (view === 'browser') VIEWS.browser(); else if (E.tasks.some(t => !t.ended && t.tabId === id)) drawTasks(); } });

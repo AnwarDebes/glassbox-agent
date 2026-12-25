@@ -23,7 +23,7 @@ const PACE = {fast: {gap: 0, glide: 0, after: 60}, human: {gap: 650, glide: 450,
 
 const E = globalThis.E = {
   tasks: [], facts: [], rules: '', autos: [], rev: {}, steps: {},  // steps: what other files add to exec(), by type
-  set: {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', showRules: true, group: true, real: true, timeout: 6, sites: {}},  // perm, grid and guard: see limits.js
+  set: {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', showRules: true, group: true, real: true, ways: true, timeout: 6, sites: {}},  // perm, grid and guard: see limits.js
   tally: {day: '', n: 0},  // how many things went out today
   listeners: new Set(),
   touch(part) { E.rev[part] = (E.rev[part] || 0) + 1; E.changed(); },  // the panel asks again for a part whose number has moved
@@ -135,7 +135,7 @@ const E = globalThis.E = {
         let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; if (globalThis.GBX_TRACE) t.stack = String(e && e.stack || '').slice(0, 600); }
         if (t.grew) { to += t.grew; for (const x of t.later || []) if (x.i > t.i) { x.i += t.grew; x.to += t.grew; } t.grew = 0; }  // a step can bring further steps: one for each website it names
         // a simple step that found nothing the short way: the part that reads the whole page looks for it once more
-        if (!r.ok && !r.stop && !r.final && !s.again && ANOTHER.has(s.type) && E.steps.mission && (s.src || s.text)) { s.again = 1; E.log(t, {t: 'note', text: (r.why ? String(r.why).replace(/\.?$/, '. ') : '') + 'I look for another way.'});
+        if (!r.ok && !r.stop && !r.final && !s.again && (ANOTHER.has(s.type) || (s.type === 'switchtab' && !/(?<!\p{L})(?:tabs?|windows?|fane\p{L}*|vindu\p{L}*)(?!\p{L})/iu.test(s.src || ''))) && E.steps.mission && (s.src || s.text)) { s.again = 1; E.log(t, {t: 'note', text: (r.why ? String(r.why).replace(/\.?$/, '. ') : '') + 'I look for another way.'});
           const m = {type: 'mission', src: s.src || s.text, text: s.src || s.text, rule: ''}, r2 = await E.steps.mission(t, m).catch(e => { if (e === STOP || e.cap) throw e; return {ok: false}; }); if (r2.ok || r2.stop) r = r2; }
         if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
@@ -359,23 +359,25 @@ async function moved(tabId, before) {
 // Where Chrome refuses, the control is used by script and the log says so once.
 const wired = new Map();  // tab id -> the promise of being connected
 const unseen = new Set();  // tabs that nobody looks at
+let barGone = 0;  // when the last tab was let go: Chrome's bar stays for five seconds more, and while it is there nothing moves
 const cdp = (tabId, method, args = {}) => late(chrome.debugger.sendCommand({tabId}, method, args), unseen.has(tabId) ? 10000 : 3000, 'the browser did not take the input in time');
 async function realOn(t) {
   if (!E.set.real || !chrome.debugger) return false; if (t.noReal) { if (Date.now() - t.noReal < 60000) return false; t.noReal = 0; }
   const say = why => { if (!t.saidScript && !t.auto) { t.saidScript = true; E.log(t, {t: 'note', text: 'Working by script, without the real mouse: ' + why}); } return false; };
   const tab = await chrome.tabs.get(t.tabId), win = await chrome.windows.get(tab.windowId);
   const away = !tab.active || win.state === 'minimized';
-  if (!wired.has(tab.id)) wired.set(tab.id, (async () => { await chrome.debugger.attach({tabId: tab.id}, '1.3');
+  const bar = wired.size > 0 || Date.now() - barGone < 4000;
+  if (!wired.has(tab.id)) wired.set(tab.id, (async () => { const tall = () => inject({target: {tabId: tab.id}, func: () => innerHeight}, 1500).then(r => (r[0] && r[0].result) || 0, () => 0), was = away || bar ? 0 : await tall(); await chrome.debugger.attach({tabId: tab.id}, '1.3'); const at = Date.now();
     await cdp(tab.id, 'Page.enable').catch(() => {}); await cdp(tab.id, 'Page.setInterceptFileChooserDialog', {enabled: true}).catch(() => {});
-    await cdp(tab.id, 'Emulation.setFocusEmulationEnabled', {enabled: true}); await gbxWatch(tab.id).catch(() => {}); if (!away) await sleep(350); })());  // the bar moves the page down
+    await cdp(tab.id, 'Emulation.setFocusEmulationEnabled', {enabled: true}); await gbxWatch(tab.id).catch(() => {}); if (was) while (Date.now() - at < 300 && await tall() === was) await sleep(15); })());  // the bar moves the page down, once
   try { await wired.get(tab.id); (t.wires = t.wires || new Set()).add(tab.id);
     if (away !== unseen.has(tab.id)) { if (away) { unseen.add(tab.id); await cdp(tab.id, 'Page.startScreencast', {format: 'jpeg', quality: 1, maxWidth: 16, maxHeight: 16, everyNthFrame: 1000}).catch(() => {}); } else { unseen.delete(tab.id); cdp(tab.id, 'Page.stopScreencast').catch(() => {}); } }
     return true; }
   catch (e) { wired.delete(tab.id); return say(String(e.message || e)); }
 }
 function unwire(t) { for (const id of t.wires || []) { if (E.tasks.some(x => x !== t && !x.ended && x.wires && x.wires.has(id))) continue;
-  wired.delete(id); unseen.delete(id); gbxUnwatch(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
-if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { wired.delete(src.tabId); unseen.delete(src.tabId); gbxUnwatch(src.tabId);
+  barGone = Date.now(); wired.delete(id); unseen.delete(id); gbxUnwatch(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
+if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { if (wired.has(src.tabId)) barGone = Date.now(); wired.delete(src.tabId); unseen.delete(src.tabId); gbxUnwatch(src.tabId);
   if (reason === 'canceled_by_user') E.tasks.filter(t => !t.ended && t.wires && t.wires.has(src.tabId)).forEach(t => { t.why = 'Stopped by you from the browser\u2019s bar'; E.stop(t); }); });
 // A message box of the page stops the page and everything that waits for it. While the agent holds the tab it answers the box itself: a
 // message is taken note of, "Are you sure?" and "Leave this page?" get a yes when nobody is waited for, a question for text gets what stood there.
@@ -842,7 +844,7 @@ async function exec(t, s) {
     case 'click': { const known = s.target && gbxSite(s.target.text), r = known ? await pageStep(t, s, {noAsk: true, timeout: 2}) : await reach(t, s, {noAsk: /^(?:please |now |then )*(?:open|go to|visit)\b/i.test(s.src || '')}), w = !r.ok && !r.stop && s.target && gbxSite(s.target.text);
       if (r.ok) t.went = true;
       const name = s.target && s.target.text;
-      if (!r.ok && !r.stop && !w && name && /^(?:please |now |then )*(?:open|go to|visit|show me|take me to|\u00e5pne|g\u00e5 til)\b/i.test(s.src || '')) {  // "go to hacker news": not on this page, so look it up
+      if (!r.ok && !r.stop && !w && name && !E.steps.mission && /^(?:please |now |then )*(?:open|go to|visit|show me|take me to|\u00e5pne|g\u00e5 til)\b/i.test(s.src || '')) {  // "go to hacker news": not on this page, so look it up
         E.log(t, {t: 'note', text: 'Nothing here is called \u201c' + name + '\u201d, so the agent searches for it.'});
         return exec(t, {type: 'search', q: name, web: true, src: s.src, text: 'Search the web for ' + name}); }
       if (!w) return r;
