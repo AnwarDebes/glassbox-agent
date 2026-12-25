@@ -1,0 +1,77 @@
+// The word books of the languages: extension/data/words/<language>.txt, one line per word, "word=meaning/other meaning".
+// Nobody wrote them by hand: they are counted out of open texts that exist in English and in the other language, sentence by sentence
+// (IBM model 1 in both directions, only the links both directions agree on). What stands in a book can be read and corrected.
+//   data/xtb       Chromium's own translations (BSD-3-Clause), the same files make_world.py uses, with en-GB as the English side
+//   data/massive   the MASSIVE data set, 16,500 spoken orders in 52 languages (CC BY 4.0)
+//   data/android   texts of Android's own apps (Apache-2.0)
+//   data/more      places (OpenStreetMap, ISC), shop (Solidus, BSD-3-Clause), chat (Zulip, Apache-2.0), meet (Jitsi, Apache-2.0), admin (Django, BSD-3-Clause)
+//   data/names.tsv names of everyday things from Wikidata (CC0), made by get_names.py
+// node train/make_lexicon.cjs [language …] [-v word,word]
+const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..', 'data'), OUT = path.join(__dirname, '..', 'extension', 'data', 'words');
+globalThis.chrome = globalThis.chrome || {}; const vm = require('vm'); vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'extension', 'core', 'cutwords.js'), 'utf8'));
+const A = process.argv.slice(2), see = A.includes('-v') ? A[A.indexOf('-v') + 1].split(',') : [], want = A.filter((x, i) => x !== '-v' && A[i - 1] !== '-v');
+const XTB = {he: ['iw'], pt: ['pt-BR', 'pt-PT'], zh: ['zh-CN'], tw: ['zh-TW']}, code = f => ({nb: 'no', iw: 'he', tl: 'fil'})[f] || f;
+
+// ---- texts
+const unesc = s => s.replace(/<ph\b[^>]*\/>/g, ' \u0001 ').replace(/<[^>]+>/g, ' ').replace(/&lt;[^&]*?&gt;/g, ' ').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&(?=\p{L})/gu, '');
+// {COUNT, plural, =1 {…} other {…}}: the text of "other"
+const plural = s => { let k = 0; while (/\{\s*\w+\s*,\s*(?:plural|select|selectordinal)\s*,/.test(s) && k++ < 6) { const m = /\{\s*\w+\s*,\s*(?:plural|select|selectordinal)\s*,/.exec(s); let i = m.index + m[0].length, d = 1, other = '', name = ''; for (; i < s.length && d > 0; i++) { const c = s[i]; if (c === '{') { if (d === 1) { const j = i + 1; let q = 1, e = j; for (; e < s.length && q > 0; e++) { if (s[e] === '{') q++; else if (s[e] === '}') q--; } if (/other\s*$/.test(name) || !other) other = s.slice(j, e - 1); name = ''; i = e - 1; continue; } d++; } else if (c === '}') d--; else name += c; } s = s.slice(0, m.index) + other + s.slice(i); } return s.replace(/\{[^{}]*\}/g, ' \u0001 '); };
+const xtb = f => { const o = new Map(); if (!fs.existsSync(f)) return o; for (const m of fs.readFileSync(f, 'utf8').matchAll(/<translation id="(\d+)">([\s\S]*?)<\/translation>/g)) o.set(m[1], plural(unesc(m[2]))); return o; };
+const English = {}; for (const k of 'cgu') English[k] = xtb(path.join(D, 'xtb', k + '_en-GB.xtb'));
+const MASS = {}; { const d = path.join(D, 'massive'); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) { const m = /^(\w+)-(\w+)\.txt$/.exec(f); if (m) { const l = m[0].startsWith('zh-TW') ? 'tw' : code(m[1]); (MASS[l] = MASS[l] || []).push(path.join(d, f)); } } }
+const massive = f => { const o = new Map(); for (const l of fs.readFileSync(f, 'utf8').split('\n')) { const i = l.indexOf('\t'); if (i > 0) o.set(l.slice(0, i), l.slice(i + 1)); } return o; };
+const android = f => { const o = new Map(); if (!fs.existsSync(f)) return o; for (const m of fs.readFileSync(f, 'utf8').matchAll(/<string\s[^>]*?name="([^"]+)"[^>]*>([\s\S]*?)<\/string>/g)) o.set(m[1], unesc(m[2].replace(/<xliff:g[^>]*>[\s\S]*?<\/xliff:g>/g, ' \u0001 ')).replace(/\\n/g, ' ').replace(/\\(['"@?])/g, '$1').replace(/%(?:\d\$)?[-\d.]*[sd]/g, ' \u0001 ').replace(/^"|"$/g, '')); return o; };
+const kept_ = {}, tsv = f => { if (kept_[f]) return kept_[f]; const o = new Map(); if (fs.existsSync(f)) for (const l of fs.readFileSync(f, 'utf8').split('\n')) { const i = l.indexOf('\t'); if (i > 0) o.set(l.slice(0, i), plural(unesc(l.slice(i + 1))).replace(/\{\{[^}]*\}\}|%\{[^}]*\}|%\(\w+\)s|%s/g, ' \u0001 ')); } if (/en\.tsv$/.test(f)) kept_[f] = o; return o; };
+// order_words.txt: "tr | turn off: kapat, … | …"
+const HAND = {}; for (const x of fs.readFileSync(path.join(__dirname, 'order_words.txt'), 'utf8').split('\n')) { const [l, ...c] = x.split(' | '); if (!c.length || x[0] === '#') continue; HAND[l.trim()] = c.flatMap(y => { const i = y.indexOf(':'); return y.slice(i + 1).split(',').map(w => [y.slice(0, i).trim(), w.trim()]).filter(z => z[1]); }); }
+// how often an English word stands in the English texts
+const usual = new Map();
+let massEn = null; const NAMES = fs.existsSync(path.join(D, 'names.tsv')) ? fs.readFileSync(path.join(D, 'names.tsv'), 'utf8').split('\n').filter(Boolean).map(x => { const [w, j] = x.split('\t'); return [w, JSON.parse(j)]; }) : [];
+function pairs(l) { const P = [], add = (a, b, w) => { if (a && b && a !== b && a.length < 260 && b.length < 260) P.push([a, b, w]); };
+  for (const x of XTB[l] || [l]) for (const k of 'cgu') { const T = xtb(path.join(D, 'xtb', `${k}_${x}.xtb`)); for (const [id, t] of T) if (English[k].has(id)) add(t, English[k].get(id), 1); }
+  if (MASS[l] && MASS.en) { massEn = massEn || massive(MASS.en[0]); for (const f of MASS[l]) for (const [id, t] of massive(f)) if (massEn.has(id)) add(t, massEn.get(id), 1); }
+  const an = path.join(D, 'android'); if (fs.existsSync(an)) for (const app of fs.readdirSync(an)) { const E = android(path.join(an, app, 'en.xml')); for (const x of XTB[l] || [l]) for (const [id, t] of android(path.join(an, app, x + '.xml'))) if (E.has(id)) add(t, E.get(id), 1); }
+  const mo = path.join(D, 'more'); if (fs.existsSync(mo)) for (const k of fs.readdirSync(mo)) { const E = tsv(path.join(mo, k, 'en.tsv')); for (const [id, t] of tsv(path.join(mo, k, l + '.tsv'))) if (E.has(id)) add(t, E.get(id), 1); }
+  return P; }
+
+// ---- which word goes with which: expectation and maximisation over all sentence pairs, in both directions
+function align(P, l) { const V = {f: new Map(), e: new Map()}, name = {f: [], e: []}, id = (k, w) => { let i = V[k].get(w); if (i === undefined) { i = name[k].length; V[k].set(w, i); name[k].push(w); } return i; }; id('f', '\u0000'); id('e', '\u0000');
+  const S = [], direct = new Map(), seen = new Set(); let links = 0;
+  for (const [a, b] of P) { const f = gbxCutWords(a, l).map(x => x.w), e = gbxCutWords(b, 'en').map(x => x.w); if (!f.length || !e.length || f.length > 40 || e.length > 40) continue; const key = f.join(' ') + '|' + e.join(' '); if (seen.has(key)) continue; seen.add(key);
+    if (f.length <= 4 && e.length <= 3 && !/\u0001/.test(a + b)) { const k = f.join(' '), m = direct.get(k) || direct.set(k, new Map()).get(k), v = e.join(' '); m.set(v, (m.get(v) || 0) + 1); }
+    S.push([[0, ...f.map(w => id('f', w))], [0, ...e.map(w => id('e', w))]]); links += (f.length + 1) * (e.length + 1); }
+  const pid = new Map(), L = new Int32Array(links), pf = [], pe = []; let n = 0; for (const [f, e] of S) for (const x of f) for (const y of e) { const k = x * 1048576 + y; let i = pid.get(k); if (i === undefined) { i = pf.length; pid.set(k, i); pf.push(x); pe.push(y); } L[n++] = i; }
+  const N = pf.length, cf = new Float64Array(name.f.length), ce = new Float64Array(name.e.length), both = new Float64Array(N); n = 0; for (const [f, e] of S) for (const x of f) { cf[x]++; for (const y of e) both[L[n++]] += 1 / Math.sqrt(f.length * e.length); } for (const [, e] of S) for (const y of e) ce[y]++;
+  const run = way => { let t = new Float64Array(N); const from = way ? pe : pf, tot = way ? ce : cf; for (let i = 0; i < N; i++) t[i] = both[i] / (cf[pf[i]] + ce[pe[i]]);   // a word explains the words of the other side
+    for (let r = 0; r < 7; r++) { const c = new Float64Array(N), s = new Float64Array(tot.length); let n = 0; for (const [f, e] of S) { const F = f.length, E = e.length; if (way) { for (let i = 1; i < F; i++) { let z = 0; for (let j = 0; j < E; j++) z += t[L[n + i * E + j]]; if (z > 0) for (let j = 0; j < E; j++) { const k = L[n + i * E + j]; c[k] += t[k] / z; } } } else for (let j = 1; j < E; j++) { let z = 0; for (let i = 0; i < F; i++) z += t[L[n + i * E + j]]; if (z > 0) for (let i = 0; i < F; i++) { const k = L[n + i * E + j]; c[k] += t[k] / z; } } n += F * E; }
+      for (let i = 0; i < N; i++) s[from[i]] += c[i]; for (let i = 0; i < N; i++) t[i] = c[i] / (s[from[i]] + 0.35); } return t; };
+  const t1 = run(true), t2 = run(false), c = new Float64Array(N); n = 0;
+  for (const [f, e] of S) { const F = f.length, E = e.length; for (let i = 1; i < F; i++) for (let j = 1; j < E; j++) { const k = L[n + i * E + j]; let a = 0, b = 0; for (let q = 0; q < E; q++) a += t1[L[n + i * E + q]]; for (let q = 0; q < F; q++) b += t2[L[n + q * E + j]]; if (a > 0 && b > 0) c[k] += Math.sqrt((t1[k] / a) * (t2[k] / b)); } n += F * E; }
+  const out = new Map(); for (let i = 0; i < N; i++) if (pf[i] && pe[i] && c[i] > 0.3) { const w = name.f[pf[i]]; (out.get(w) || out.set(w, []).get(w)).push([name.e[pe[i]], c[i]]); }
+  return {out, direct, count: w => cf[V.f.get(w)] || 0, n: S.length}; }
+
+const JOINTS = new Set('as from to about with of in on and not my'.split(' '));
+const SMALL = new Set('the a an of to in is are be it its this that these those and or for on with by at as you your my me i we our they their will can may have has was do does if so not from up out then when which what who whom how there here also just some any no yes all every only more most than'.split(' '));
+const KEEP = new Set('from to in of on with for and or not my all about without by at this new your me no who when if into only more than as'.split(' '));
+function book(l) { const P = pairs(l); if (P.length < 1000) return null; const t0 = Date.now(), {out, direct, count, n} = align(P, l), W = new Map(), same = new Set();
+  for (const [w, a] of out) { if (/^\d+$/.test(w) || w === '\u0001') continue; a.sort((x, y) => y[1] - x[1]); const all = a.reduce((s, x) => s + x[1], 0), d = direct.get(w); if (d) for (const [e, k] of d) if (!/ /.test(e)) { const x = a.find(x => x[0] === e); if (x) x[1] += 2 * k; else a.push([e, 2 * k]); } a.sort((x, y) => y[1] - x[1]); const sum = a.reduce((s, x) => s + x[1], 0); let l_ = a.filter(x => x[1] / sum > 0.14 && x[1] > a[0][1] * 0.3).slice(0, 4);
+    // a word that means something is not explained by a small word
+    const real = l_.filter(x => !SMALL.has(x[0])); if (real.length && real[0][1] > l_[0][1] * 0.35) l_ = real; else if (!KEEP.has(l_[0] && l_[0][0])) { if (count(w) > 25 && l_.length) W.set(w, {l: [''], n: count(w), s: 1}); continue; } l_ = l_.slice(0, 3); if (!l_.length || sum < 1.2 || (all < 2.2 && !d && l_[0][1] / sum < 0.6)) continue; if (l_.length === 1 && l_[0][0] === w) { same.add(w); continue; }
+    W.set(w, {l: l_.map(x => x[0].replace(/_/g, ' ')), n: count(w), s: l_[0][1] / sum}); }
+  // A word that was met only a few times is read like its family: "bildirimlerini" like "bildirimleri" and "bildirim"
+  const HANGUL = /^[\uac00-\ud7af]/, fam = new Map(), head = w => HANGUL.test(w) ? w.slice(0, 2) : w.length > 4 ? w.slice(0, 4) : ''; for (const [w, x] of W) { const h = head(w); if (h && x.l[0]) (fam.get(h) || fam.set(h, []).get(h)).push([w, x]); }
+  for (const [w, x] of W) { const h = head(w); if (!h || x.n > 6 || !x.l[0]) continue; const sup = new Map(); for (const [v, y] of fam.get(h) || []) { if (v === w) continue; let k = 0; const m = Math.min(v.length, w.length); while (k < m && v[k] === w[k]) k++; if (k < (HANGUL.test(w) ? 2 : 4) || k < 0.7 * m || k < 0.5 * Math.max(v.length, w.length)) continue; y.l.forEach((e, i) => sup.set(e, (sup.get(e) || 0) + y.n * (k / Math.max(v.length, w.length)) / (i + 1))); } if (!sup.size) continue; const all = new Map(); x.l.forEach((e, i) => all.set(e, x.n * 1.5 / (i + 1))); for (const [e, v] of sup) all.set(e, (all.get(e) || 0) + v * 0.35); x.l = [...all].sort((a, b) => b[1] - a[1]).slice(0, 3).filter((y, i, a) => y[1] > a[0][1] * 0.2).map(y => y[0]); }
+  // names of things: a word the texts do not know, or one more meaning for a word they know
+  let names = 0; const kinds = {no: ['nb'], zh: ['zh-hans', 'zh'], tw: ['zh-hant']}[l] || [l], held = new Map(); for (const [en, o] of NAMES) for (const k of kinds) for (const x of o[k] || []) { const w = gbxCutWords(x, l).map(y => y.w).join(' '); if (!w || w.split(' ').length > 4 || w === en || same.has(w) || /[()\d]/.test(x)) continue; const m = held.get(w) || held.set(w, new Map()).get(w); if (!m.has(en)) m.set(en, m.size); }
+  for (const [w, m] of held) { const x = W.get(w), l_ = [...m.keys()].map((e, i) => [e, (usual.get(e) || 0) + 1 / (i + 1)]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 3); if (!x) { W.set(w, {l: l_, n: 0.5, s: 1}); names++; } else if (x.l.length < 4) for (const e of l_.slice(0, 2)) if (!x.l.includes(e) && !x.l.includes(e + 's') && x.l.length < 4 && x.n < 400) x.l.push(e); }
+  // whole labels of several words that say something else than their words do
+  const gloss = k => k.split(' ').map(w => { const x = W.get(w); return x ? x.l : [w]; }); let more = 0;
+  for (const [k, m] of direct) { if (!/ /.test(k) || k.split(' ').length > 4) continue; const e = [...m].sort((a, b) => b[1] - a[1])[0][0], q = e.split(' '); if (q.length > 2 || /^\d|\u0001/.test(k + e)) continue; const g = gloss(k).flat(); if (q.every(x => g.some(y => y === x.replace(/_/g, ' ')))) continue; if (q.length > 1 && k.split(' ').length >= q.length + 2) continue; const tip = W.get(k.split(' ').pop()); if (tip && KEEP.has(tip.l[0])) continue; W.set(k, {l: [e.replace(/_/g, ' ')], n: 1, s: 1}); more++; }
+  // what is written by hand (order_words.txt) comes first
+  let hand = 0; for (const [en, w] of HAND[l] || []) { const k = gbxCutWords(w, l).map(y => y.w).join(' '); if (!k || k.split(' ').length > 7) continue; const x = W.get(k); if (en === '-' || JOINTS.has(en)) W.set(k, {l: [en === '-' ? '' : en], n: 1e6, s: 1}); else { const had = x && x.hand ? x.l : []; W.set(k, {l: [...new Set([...had, en, ...(x ? x.l : [])])].filter(Boolean).slice(0, 4), n: 1e5, s: 1, hand: true}); } hand++; }
+  const lines = [...W].sort((a, b) => b[1].n - a[1].n || (a[0] < b[0] ? -1 : 1)).map(([w, x]) => w + '=' + x.l.join('/')); return {lines, n, more, names, ms: Date.now() - t0, W}; }
+
+for (const k of 'cgu') for (const t of English[k].values()) for (const w of gbxCutWords(t, 'en')) { const x = w.w.replace(/_/g, ' '); usual.set(x, (usual.get(x) || 0) + 1); }
+for (const t of tsv(path.join(D, 'more', 'places', 'en.tsv')).values()) for (const w of gbxCutWords(t, 'en')) usual.set(w.w, (usual.get(w.w) || 0) + 1);
+fs.mkdirSync(OUT, {recursive: true}); const all = [...new Set([...fs.readdirSync(path.join(D, 'xtb')).map(f => (/^g_(.+)\.xtb$/.exec(f) || [])[1]).filter(Boolean).filter(x => !/^(?:en-GB|pt-|zh-|iw)/.test(x)), 'pt', 'zh', 'tw', 'he', ...Object.keys(MASS)])].filter(l => l !== 'en');
+for (const l of want.length ? want : all) { const b = book(l); if (!b) { console.log(l, 'too few texts'); continue; } fs.writeFileSync(path.join(OUT, l + '.txt'), b.lines.join('\n') + '\n'); console.log(l, b.n, 'pairs', b.lines.length, 'words', b.more, 'labels', b.names, 'names', (b.lines.join('\n').length / 1024).toFixed(0) + ' kB', b.ms + ' ms'); for (const w of see) console.log('  ', w, b.W.get(w)); }

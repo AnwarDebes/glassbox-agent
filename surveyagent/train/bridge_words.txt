@@ -4,12 +4,12 @@
 
 [verbs]
 turn on | slå+på/skru+på/aktivere/sette+på | slå+på/aktivera/sätta+på | slå+til/aktivere/tænde | ein+schalten/an+schalten/aktivieren/an+machen/ein+stellen | aan+zetten/in+schakelen/activeren | activer/allumer | activar/encender/habilitar | attivare/accendere/abilitare | ativar/ligar/habilitar
-turn off | slå+av/skru+av/deaktivere/stenge+av | stänga+av/slå+av/inaktivera/avaktivera | slå+fra/deaktivere/slukke | aus+schalten/ab+schalten/deaktivieren/aus+machen/ab+stellen | uit+zetten/uit+schakelen/deactiveren | désactiver/éteindre=éteins, éteignez | desactivar/apagar/deshabilitar | disattivare/spegnere/disabilitare | desativar/desligar/desabilitar
+turn off | slå+av/skru+av/deaktivere/stenge+av/slå+fra | stänga+av/slå+av/inaktivera/avaktivera/slå+från | slå+fra/deaktivere/slukke | aus+schalten/ab+schalten/deaktivieren/aus+machen/ab+stellen | uit+zetten/uit+schakelen/deactiveren | désactiver/éteindre=éteins, éteignez | desactivar/apagar/deshabilitar | disattivare/spegnere/disabilitare | desativar/desligar/desabilitar
 change | endre/bytte/forandre/redigere/justere/korrigere/rette | ändra/byta/redigera/justera | ændre/skifte/redigere/justere/rette | ändern/wechseln/um+stellen/bearbeiten/an+passen/korrigieren | wijzigen/veranderen/bewerken/aan+passen | changer/modifier/éditer/ajuster/corriger | cambiar/modificar/editar/ajustar/corregir | cambiare/modificare/correggere | mudar/alterar/trocar/modificar/editar/corrigir
 update | oppdatere | uppdatera | opdatere | aktualisieren | bij+werken/updaten | actualiser/mettre+à jour | actualizar | aggiornare | atualizar
 set | sette/stille/stille+inn/angi | ställa+in/sätta/ange | indstille/sætte/angive=angiv | setzen/stellen/fest+legen/legen | in+stellen/zetten/stellen | régler/mettre=mets, mettez/définir/fixer | poner=pon, ponga/establecer/fijar/configurar | impostare/mettere/regolare | definir/colocar/pôr=ponha, põe/configurar
 delete | slette | radera/ta+bort | slette | löschen | verwijderen/wissen | supprimer/effacer | eliminar/borrar/suprimir | eliminare/cancellare | excluir=exclua, exclui/apagar/eliminar/deletar
-remove | fjerne/ta+bort/ta+vekk | ta+bort/avlägsna | fjerne | entfernen/heraus+nehmen/weg+nehmen=nimm | verwijderen/weg+halen | retirer/enlever/ôter | quitar/retirar/sacar | rimuovere/togliere=togli, tolga | remover/retirar/tirar
+remove | fjerne/ta+bort/ta+vekk | ta+bort/avlägsna | fjerne | entfernen/heraus+nehmen/weg+nehmen=nimm | verwijderen/weg+halen/af+halen | retirer/enlever/ôter | quitar/retirar/sacar | rimuovere/togliere=togli, tolga | remover/retirar/tirar
 add | legge+til=legg/føye+til=føy/tilføye | lägga+till=lägg/tillägga | tilføje/lægge+til=læg | hinzu+fügen/ergänzen/dazu+geben=gib | toe+voegen | ajouter | añadir/agregar/sumar | aggiungere | adicionar/acrescentar
 create | opprette/lage/skape | skapa/göra=gör | oprette/lave/skabe | erstellen/an+legen/erzeugen | maken/aan+maken/creëren=creëer | créer | crear/hacer=haz, haga | creare/fare=fai, faccia | criar/fazer=faça, faz
 make | gjøre=gjør | göra=gör | gøre=gør | machen | maken | rendre=rends, rendez/faire=fais, faites | hacer=haz, haga | rendere/fare=fai, faccia | tornar/fazer=faça, faz
@@ -23,7 +23,7 @@ reply | svare | svara | svare | antworten | antwoorden/beantwoorden | répondre 
 forward | videresende | vidarebefordra | videresende | weiter+leiten | door+sturen | transférer/faire+suivre | reenviar | inoltrare | encaminhar/reencaminhar
 archive | arkivere | arkivera | arkivere | archivieren | archiveren | archiver | archivar | archiviare | arquivar
 mark | markere/merke | markera/märka | markere/mærke | markieren/kennzeichnen | markeren | marquer | marcar | segnare/contrassegnare | marcar
-move | flytte | flytta | flytte | verschieben/bewegen | verplaatsen | déplacer/bouger | mover | spostare | mover
+move | flytte | flytta | flytte | verschieben/bewegen | verplaatsen | déplacer/bouger | mover/pasar | spostare | mover
 copy | kopiere | kopiera | kopiere | kopieren | kopiëren=kopieer | copier | copiar | copiare | copiar
 duplicate | duplisere | duplicera | duplikere | duplizieren | dupliceren | dupliquer | duplicar | duplicare | duplicar
 assign | tildele/tilordne | tilldela | tildele | zu+weisen/zu+ordnen | toe+wijzen | assigner/attribuer/affecter | asignar | assegnare | atribuir
@@ -108,6 +108,9 @@ bookmark | bokmerke | bokmärka | bogmærke | als lesezeichen+speichern | als bl
 enter | oppgi/angi | ange | angive=angiv | an+geben=gib | op+geven=geef | indiquer/entrer | indicar/introducir | inserire/indicare | informar/inserir
 let | la | låta=låt | lade=lad | lassen=lass | laten=laat | laisser | dejar=deja, deje | lasciare | deixar=deixe, deixa
 allow | tillate | tillåta | tillade | erlauben/zu+lassen=lass | toe+staan/toe+laten=laat | autoriser/permettre=permets, permettez | permitir | consentire/permettere | permitir
+revoke | tilbakekalle/trekke+tilbake=trekk | återkalla/dra+tillbaka | tilbagekalde/trække+tilbage=træk | widerrufen/zurück+ziehen | intrekken=trek in | révoquer | revocar | revocare | revogar
+switch to | gå+over til | gå+över till | gå+over til | um+stellen auf | over+schakelen op/over+stappen op | passer+à/passer+en/passer+au | pasar+a/pasar+al | passare+a/passare+alla/passare+al | passar+para/passar+a
+trash | kaste+i papirkurven/legge+i papirkurven/legge+i søpla | slänga+i papperskorgen/lägga+i papperskorgen=lägg | smide+i papirkurven/lægge+i papirkurven=læg/kaste+i papirkurven | in den papierkorb+werfen=wirf/in den papierkorb+verschieben/in den papierkorb+legen | in de prullenbak+gooien/in de prullenbak+doen/naar de prullenbak+verplaatsen | mettre+à la corbeille=mets, mettez/jeter+à la corbeille=jette | tirar+a la papelera/mandar+a la papelera/enviar+a la papelera/mover+a la papelera | mettere+nel cestino=metti/spostare+nel cestino/buttare+nel cestino | jogar+no lixo/jogar+na lixeira/mover+para a lixeira/colocar+na lixeira
 
 [joints]
 to | til | till | til | zu/zum/zur/nach/ans/ins | naar/aan | à/au/aux/vers | a/al/hacia/hasta | a/al/alla/allo/ai/alle/agli/all'/verso | para/a/ao/à/aos/às
@@ -217,7 +220,7 @@ doctor | lege | läkare | læge | arzt/ärztin | arts/dokter | médecin/docteur 
 document | dokument | dokument | dokument | dokument | document | document | documento | documento | documento
 dose | dose | dos | dosis | dosis | dosis | dose | dosis | dose | dose
 draft | utkast/kladd | utkast | kladde/udkast | entwurf/entwürfe | concept/klad | brouillon | borrador | bozza | rascunho
-due date | forfallsdato/frist | förfallodatum | forfaldsdato | fälligkeitsdatum/fälligkeit | vervaldatum | date d'échéance/échéance | fecha de vencimiento/vencimiento | data di scadenza/scadenza | data de vencimento/vencimento
+due date | forfallsdato/frist | förfallodatum/slutdatum | forfaldsdato/slutdato | fälligkeitsdatum/fälligkeit | vervaldatum/einddatum | date d'échéance/échéance/date limite | fecha de vencimiento/vencimiento/fecha límite | data di scadenza/scadenza | data de vencimento/vencimento/data limite
 duration | varighet | varaktighet/längd | varighed | dauer | duur | durée | duración | durata | duração
 email | e-post/epost/e-postmelding/mail/e-posten | e-post/e-postmeddelande/mejl/mail | e-mail/mail | e-mail/mail | e-mail/mail | e-mail/mail/courriel | correo/correo electrónico/email | e-mail/email/mail/posta elettronica | e-mail/email/correio eletrônico
 employee | ansatt/medarbeider | anställd/medarbetare | medarbejder/ansat | mitarbeiter/mitarbeiterin/angestellter | medewerker/werknemer | employé/salarié | empleado | dipendente | funcionário/colaborador
@@ -401,6 +404,25 @@ order number | ordrenummer/bestillingsnummer | ordernummer | ordrenummer | beste
 lunch | lunsj | lunch | frokost | mittagessen | lunch | déjeuner | almuerzo/comida | pranzo | almoço
 dinner | middag | middag | middag/aftensmad | abendessen | diner/avondeten | dîner | cena | cena | jantar
 breakfast | frokost | frukost | morgenmad | frühstück | ontbijt | petit-déjeuner/petit déjeuner | desayuno | colazione | café da manhã/pequeno-almoço
+property | eiendom/bolig | fastighet/bostad | ejendom/bolig | immobilie/immobilien | woning/pand | propriété/bien immobilier | propiedad/inmueble | proprietà/immobile | imóvel/propriedade
+collaborator | samarbeidspartner/medarbeider | samarbetspartner/medarbetare | samarbejdspartner | mitwirkender/mitwirkende/mitbearbeiter | samenwerker/bijdrager | collaborateur | colaborador | collaboratore/collaboratori | colaborador
+pharmacy | apotek | apotek | apotek | apotheke | apotheek | pharmacie | farmacia | farmacia | farmácia
+savings account | sparekonto | sparkonto | opsparingskonto | sparkonto | spaarrekening | compte épargne | cuenta de ahorros | conto di risparmio | conta poupança/conta-poupança
+savings | sparing/sparepenger | sparande/besparingar | opsparing | ersparnisse/ersparnis | spaargeld | épargne | ahorro/ahorros | risparmio/risparmi | poupança/economias
+main balance | hovedsaldo | huvudsaldo | hovedsaldo | hauptguthaben/hauptsaldo | hoofdsaldo | solde principal | saldo principal | saldo principale | saldo principal
+other contacts | andre kontakter/andre kontaktene | övriga kontakter/övriga kontakterna | andre kontakter | weitere kontakte/weiteren kontakten/weiteren kontakte | overige contacten | autres contacts | otros contactos | altri contatti | outros contatos
+desktop notification | skrivebordsvarsel/skrivebordsvarsler | skrivbordsavisering/skrivbordsaviseringar/skrivbordsnotis | skrivebordsnotifikation/skrivebordsmeddelelse | desktop-benachrichtigung | bureaubladmelding/bureaubladmeldingen | notification de bureau/notification sur le bureau | notificación de escritorio | notifica desktop/notifiche desktop | notificação da área de trabalho/notificação na área de trabalho
+smart quote | smarte anførselstegn/typografiske anførselstegn | smarta citattecken/typografiska citattecken | smarte anførselstegn/typografiske anførselstegn | intelligente anführungszeichen/intelligenten anführungszeichen/typografische anführungszeichen/typografischen anführungszeichen | slimme aanhalingstekens/gekrulde aanhalingstekens | guillemet intelligent/guillemet typographique | comilla inteligente/comilla tipográfica | virgolette intelligenti/virgolette tipografiche | aspas inteligentes
+conversation view | samtalevisning | konversationsvy | samtalevisning | konversationsansicht/konversationsmodus/unterhaltungsansicht | gespreksweergave/conversatieweergave | affichage des conversations/mode conversation/vue conversation | vista de conversación/vista de conversaciones | visualizzazione conversazione/visualizzazione per conversazione/visualizzazione delle conversazioni | visualização de conversa/modo de conversa/visualização de conversas
+hover action | hover-handling/hurtighandling | hovringsåtgärd/snabbåtgärd | hover-handling/hurtighandling | hover-aktion/mouseover-aktion | hoveractie/hover-actie | action au survol | acción al pasar el ratón/acción al pasar el cursor/acción rápida | azione al passaggio del mouse | ação ao passar o mouse/ação ao passar o rato
+roadmap | veikart | färdplan | køreplan | fahrplan | routekaart/stappenplan | feuille de route | hoja de ruta | tabella di marcia | roteiro
+spell check | stavekontroll | stavningskontroll/rättstavning | stavekontrol | rechtschreibprüfung | spellingcontrole/spellcheck | correction orthographique/vérification orthographique/correcteur orthographique | corrección ortográfica/corrector ortográfico/revisión ortográfica | controllo ortografico/correzione ortografica | correção ortográfica/verificação ortográfica/corretor ortográfico
+automatic saving | automatisk lagring/autolagring | automatisk sparning/autospara | automatisk lagring/autogem | automatisches speichern/automatische speicherung | automatisch opslaan | enregistrement automatique/sauvegarde automatique | guardado automático | salvataggio automatico | salvamento automático/guardar automático
+interface | grensesnitt | gränssnitt | grænseflade/brugerflade | oberfläche/benutzeroberfläche | interface | interface | interfaz | interfaccia | interface
+tracking | sporing | spårning | sporing | verfolgung/tracking | tracking/volgen van | suivi | seguimiento | tracciamento/monitoraggio | rastreamento/acompanhamento
+record | journal/pasientjournal | journal/patientjournal | journal/patientjournal | akte/patientenakte/krankenakte | dossier/patiëntendossier | dossier/dossier médical/dossier du patient | ficha/ficha del paciente/historial/expediente | cartella clinica/scheda del paziente | prontuário/ficha do paciente
+login page | innloggingsside | inloggningssida | loginside | anmeldeseite/login-seite | inlogpagina/aanmeldpagina | page de connexion | página de inicio de sesión | pagina di accesso/pagina di login | página de login
+home page | startside/hjemmeside/forside | startsida/hemsida | startside/hjemmeside/forside | startseite | startpagina | page d'accueil | página de inicio/página principal | pagina iniziale/home page | página inicial
 
 [states]
 active | aktiv/aktivt | aktiv/aktivt | aktiv/aktivt | aktiv | actief/actieve | actif/active | activo | attivo | ativo
@@ -493,18 +515,19 @@ eight | åtte | åtta | otte | acht | acht | huit | ocho | otto | oito
 nine | ni | nio | ni | neun | negen | neuf | nueve | nove | nove
 ten | ti | tio | ti | zehn | tien | dix | diez | dieci | dez
 twelve | tolv | tolv | tolv | zwölf | twaalf | douze | doce | dodici | doze
+main | hoved | huvud | hoved | haupt | hoofd | principal | principal | principale | principal
 
 [polite]
 please | vær så snill å/vær så snill/vennligst/er du snill/takk/kan du/kunne du/jeg vil at du skal/jeg vil/jeg ønsker å/jeg trenger å/du må | snälla/var snäll och/tack/kan du/skulle du kunna/jag vill att du/jag vill/jag behöver | venligst/vær venlig at/tak/kan du/kunne du/jeg vil gerne have at du/jeg vil gerne/jeg vil | bitte/danke/kannst du/können sie/könntest du/könnten sie/ich möchte/ich will/ich möchte dass du/würdest du | alsjeblieft/alstublieft/graag/kun je/kunt u/zou je/ik wil dat je/ik wil/wil je/bedankt | s'il te plaît/s'il vous plaît/merci de/merci/peux-tu/pouvez-vous/pourrais-tu/pourriez-vous/je veux que tu/je veux/je voudrais/veuillez/est-ce que tu peux | por favor/puedes/puede/podrías/podría/quiero que/quiero/quisiera/me gustaría/necesito/gracias | per favore/per piacere/puoi/può/potresti/potrebbe/voglio che tu/voglio/vorrei/ho bisogno di/grazie | por favor/você pode/pode/podes/poderia/quero que/quero/gostaria de/preciso/obrigado/obrigada
 
 [first]
 # a word with several meanings: the one that is taken, the others count as the same thing when a page is compared
-no | varsel=notification, varsler=notification, vise=show, sted=location, tid=time, sak=issue, lag=team, sum=total, ferdig=done, siste=last, bruke=use, emne=subject, tema=theme, bilde=image, butikk=store
-sv | avisering=notification, möte=meeting, tid=time, tjänst=service, plats=location, färdig=done, klar=done, senaste=latest, ta+bort=remove, använda=use, ämne=subject, bild=image, sida=page, butik=store, summa=total
-da | tid=time, skema=schedule, kort=card, sted=location, meddelelse=message, butik=store, emne=subject, færdig=done, aftale=appointment, indtaste=enter
+no | andre=other, medarbeider=employee, journal=record, varsel=notification, varsler=notification, vise=show, sted=location, tid=time, sak=issue, lag=team, sum=total, ferdig=done, siste=last, bruke=use, emne=subject, tema=theme, bilde=image, butikk=store
+sv | medarbetare=employee, journal=record, avisering=notification, möte=meeting, tid=time, tjänst=service, plats=location, färdig=done, klar=done, senaste=latest, ta+bort=remove, använda=use, ämne=subject, bild=image, sida=page, butik=store, summa=total
+da | andre=other, anden=second, journal=record, tid=time, skema=schedule, kort=card, sted=location, meddelelse=message, butik=store, emne=subject, færdig=done, aftale=appointment, indtaste=enter
 de | überweisen=transfer, termin=appointment, ein+geben=enter, summe=total, ort=location, geschäft=store, thema=topic, erledigt=done, fertig=done, letzte=last, bewertung=review, zeile=row, kündigen=cancel, tag=day, laden=store, wechseln=change
 nl | agenda=calendar, melding=notification, regel=rule, vorige=previous, nummer=number, onderwerp=subject, winkel=store, laatste=last, plaats=location, verwijderen=remove, abonnement=subscription, maken=create
-fr | service=service, heure=time, échéance=due date, terminé=done, critique=critical, titre=title, note=note, lieu=location, dernier=last, dernière=last, entrer=enter, magasin=store, sujet=subject, demander=request, ligne=line, nouvelles=new, livraison=delivery
-es | hora=time, pedir=request, poner=set, clave=password, envío=shipping, tienda=store, último=last, última=last, próximo=next, tema=theme, alto=high, lugar=location, función=feature, presupuesto=budget, introducir=enter, vencido=overdue
-it | ora=time, ordinare=sort, scadenza=due date, posizione=location, alto=high, ultimo=last, ultima=last, prossimo=next, negozio=store, completato=done, orario=time, inserire=enter, luogo=location, scaduto=overdue, responsabile=assignee
-pt | hora=time, agenda=calendar, valor=amount, consulta=appointment, fundo=background, música=song, horário=time, último=last, última=last, próximo=next, loja=store, assunto=subject, inserir=enter, ligar=turn on, desligar=turn off, assinatura=subscription, receita=recipe, vencido=overdue, conversa=conversation, projeto=project
+fr | suivi=tracking, dossier=folder, service=service, heure=time, échéance=due date, terminé=done, critique=critical, titre=title, note=note, lieu=location, dernier=last, dernière=last, entrer=enter, magasin=store, sujet=subject, demander=request, ligne=line, nouvelles=new, livraison=delivery
+es | ficha=record, ahorros=savings, hora=time, pedir=request, poner=set, clave=password, envío=shipping, tienda=store, último=last, última=last, próximo=next, tema=theme, alto=high, lugar=location, función=feature, presupuesto=budget, introducir=enter, vencido=overdue
+it | scheda=tab, ora=time, ordinare=sort, scadenza=due date, posizione=location, alto=high, ultimo=last, ultima=last, prossimo=next, negozio=store, completato=done, orario=time, inserire=enter, luogo=location, scaduto=overdue, responsabile=assignee
+pt | colaborador=collaborator, hora=time, agenda=calendar, valor=amount, consulta=appointment, fundo=background, música=song, horário=time, último=last, última=last, próximo=next, loja=store, assunto=subject, inserir=enter, ligar=turn on, desligar=turn off, assinatura=subscription, receita=recipe, vencido=overdue, conversa=conversation, projeto=project

@@ -372,5 +372,5 @@ E.solver = (t, M, H, o = {}) => {
     function finish(r) { if (S.act_) LAST = {...S.act_, sel: low(S.sel || ''), path: S.path.slice(), home: S.home_ || null, places: S.visited.size}; const m = missing(); if (r.silent) { note(r.said + '.'); (M.silent = M.silent || []).push(r.said); } if (r.ok) { M.did_ = {text, said: r.said || '', cover: +cover().toFixed(2), missing: m}; } return {...r, cover: cover(), missing: m, sel: S.sel, inside: S.inside.slice(-3)}; }
     const m = D.words.filter(w => w.v > 0.5).map(w => w.raw); return {ok: false, none: true, why: S.last || 'I looked at ' + S.visited.size + ' page' + (S.visited.size > 1 ? 's' : '') + ' and found nothing that fits ' + quote(m.join(' '))}; };
   // while this part is at work, a page in another language is read in English (hands.js, bridge.js)
-  return {act: async (...a) => { const was = M.inEn; M.inEn = true; if (X.L) H.english(X.L); try { return await many_(...a); } finally { M.inEn = was; if (!was) { H.asItWas(X.L); gbxAlsoSame(null); } } }};
+  return {act: async (...a) => { const was = M.inEn; M.inEn = true; if (X.L) await H.english(X.L); try { return await many_(...a); } finally { M.inEn = was; if (!was) { H.asItWas(X.L); gbxAlsoSame(null); } } }};
 };

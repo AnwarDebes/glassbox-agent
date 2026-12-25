@@ -30,9 +30,9 @@ E.hands = (t, M) => {
     if (L.same && X.fresh && X.freshN === M.n) { for (const c of L.cands) if (X.fresh.has(key(c))) c.fresh = 1; } else { X.fresh = new Set(L.cands.filter(c => c.fresh).map(key)); X.freshN = M.n; } X.busyN = !L.busy || L.moved ? 0 : (X.busyN || 0) + 1; if (L.human === 'page') { if (!await humanWall(t)) halt(await shutOut(t)); return H.see(); }
     // a page that wants to know who is there: the login, an account or the code (getin.js), then on with the work
     if (E.getIn && !M.noGate && !X.gate) { X.gate = true; try { X.L = L; if (await E.getIn(t, M, L, H)) { X.gate = false; X.L = null; return H.see(); } } finally { X.gate = false; } }
-    if (M.inEn) H.english(L); return (X.L = L); };
+    if (M.inEn) await H.english(L); return (X.L = L); };
   // The part that reads the page itself knows English: it gets every label and line in English. What it chooses goes back into the words of the page, what it types into the words of the person.
-  H.english = L => { gbxAlsoSame(M.bridge && M.bridge.also); if (L && L.own === undefined) L.own = globalThis.gbxPageInEnglish ? gbxPageInEnglish(L) : null; };
+  H.english = async L => { gbxAlsoSame(M.bridge && M.bridge.also); if (!L || L.own !== undefined) return; const l = (L.langs || [])[0]; if (l && l !== 'en') await E.book(l); L.own = globalThis.gbxPageInEnglish ? gbxPageInEnglish(L) : null; };
   H.asItWas = L => { if (L && L.own) L.own.undo(); if (L) L.own = undefined; };
   H.mine = (f, v) => { if (typeof v !== 'string' || !M.inEn) return v; const o = X.L && X.L.own; if (!['text', 'area', 'rich'].includes(f.kind)) return o && o.own.has(v) ? o.own.get(v) : v; return M.bridge ? M.bridge.back(v) : v; };
   // a day and a time in one field ("MM/DD/YYYY hh:mm aa"): written the way the field wants it

@@ -1,0 +1,1744 @@
+# English names of things that orders are about: written by hand, then the words of the recorded tasks of Mind2Web and WebChain (CC BY 4.0). get_names.py looks them up.
+property=real estate
+property=land lot
+balance=bank account balance
+collaborator=colleague
+trash=waste container
+star=star
+label=label
+hover=hovering
+volunteer=volunteering
+pharmacy
+property
+real estate
+house
+flat
+savings account
+savings
+balance
+bank account
+debit card
+loan
+mortgage
+interest
+rent
+landlord
+tenant
+collaborator
+co-worker
+employee
+employer
+manager
+owner
+member
+guest
+volunteer
+spelling
+grammar
+quotation mark
+bookmark
+shortcut
+desktop
+keyboard
+mouse
+screen
+window
+background
+layer
+font
+colour
+margin
+border
+shape
+circle
+square
+rectangle
+arrow
+line
+table
+row
+column
+cell
+chart
+diagram
+slide
+presentation
+animation
+document
+spreadsheet
+report
+invoice
+receipt
+bill
+quote
+order
+purchase
+sale
+discount
+voucher
+coupon
+gift card
+refund
+tax
+value-added tax
+currency
+exchange rate
+budget
+salary
+wage
+contract
+signature
+agreement
+insurance
+claim
+policy
+patient
+doctor
+nurse
+hospital
+clinic
+prescription
+medicine
+medication
+tablet
+dose
+allergy
+vaccine
+vaccination
+blood pressure
+blood test
+diagnosis
+symptom
+disease
+pregnancy
+surgery
+appointment
+visit
+health
+medical record
+laboratory
+x-ray
+dentist
+psychologist
+therapist
+school
+university
+course
+lesson
+teacher
+student
+homework
+exam
+grade
+diploma
+degree
+scholarship
+library
+book
+author
+publisher
+magazine
+newspaper
+article
+chapter
+page
+job
+vacancy
+job interview
+curriculum vitae
+cover letter
+application
+internship
+career
+skill
+certificate
+meeting
+agenda
+minutes
+project
+task
+deadline
+milestone
+issue
+bug
+sprint
+team
+department
+office
+company
+customer
+client
+supplier
+warehouse
+stock
+inventory
+shipment
+parcel
+package
+post office
+delivery
+courier
+address
+street
+city
+country
+region
+municipality
+map
+route
+bus
+train
+tram
+ferry
+ship
+aeroplane
+airplane
+airport
+flight
+ticket
+seat
+luggage
+passport
+visa
+hotel
+hostel
+room
+bed
+bathroom
+kitchen
+breakfast
+lunch
+dinner
+restaurant
+cafe
+bar
+menu
+dish
+recipe
+ingredient
+bread
+milk
+cheese
+meat
+fish
+vegetable
+fruit
+apple
+banana
+coffee
+tea
+water
+juice
+beer
+wine
+pizza
+hamburger
+sandwich
+soup
+salad
+cake
+chocolate
+sugar
+salt
+car
+car rental
+vehicle
+bicycle
+motorcycle
+petrol
+electric car
+charging station
+parking
+driving licence
+garage
+tyre
+engine
+clothing
+shirt
+t-shirt
+trousers
+jeans
+dress
+skirt
+jacket
+coat
+shoe
+boot
+sock
+hat
+bag
+backpack
+watch
+jewellery
+ring
+furniture
+chair
+sofa
+lamp
+carpet
+mattress
+washing machine
+refrigerator
+vacuum cleaner
+television
+laptop
+mobile phone
+smartphone
+headphones
+camera
+printer
+charger
+battery
+cable
+toy
+game
+video game
+football
+basketball
+tennis
+swimming
+running
+yoga
+gym
+cinema
+film
+series
+episode
+song
+album
+playlist
+concert
+museum
+exhibition
+theatre
+festival
+event
+birthday
+wedding
+holiday
+vacation
+weekend
+weather
+temperature
+rain
+snow
+news
+politics
+election
+economy
+science
+technology
+history
+art
+music
+photograph
+picture
+image
+video
+audio
+podcast
+radio
+channel
+subscription
+newsletter
+notification
+alarm
+reminder
+calendar
+clock
+timer
+password
+username
+profile
+avatar
+account
+settings
+privacy
+security
+permission
+role
+administrator
+moderator
+group
+forum
+comment
+review
+rating
+like
+follower
+friend
+family
+mother
+father
+brother
+sister
+child
+baby
+dog
+cat
+pet
+horse
+bird
+plant
+flower
+tree
+garden
+police
+fire brigade
+ambulance
+court
+lawyer
+law
+government
+ministry
+embassy
+citizenship
+residence permit
+birth certificate
+marriage
+divorce
+death
+funeral
+religion
+church
+mosque
+prayer
+charity
+donation
+energy
+electricity
+gas
+heating
+water supply
+waste
+recycling
+environment
+climate
+thermostat
+light bulb
+smart home
+router
+wi-fi
+internet
+browser
+website
+search engine
+link
+download
+folder
+file
+archive
+trash
+spam
+draft
+attachment
+email
+message
+letter
+telephone number
+emergency contact
+date of birth
+age
+gender
+nationality
+language
+translation
+dictionary
+question
+answer
+survey
+poll
+vote
+petition
+complaint
+warranty
+return
+exchange
+size
+weight
+height
+width
+length
+volume
+speed
+distance
+quantity
+number
+price
+cost
+fee
+total
+percentage
+average
+minimum
+maximum
+year
+month
+week
+day
+hour
+minute
+second
+morning
+afternoon
+evening
+night
+spring
+summer
+autumn
+winter
+monday
+tuesday
+wednesday
+thursday
+friday
+saturday
+sunday
+search
+new
+check
+april
+available
+cheapest
+york
+browse
+cart
+may
+com
+look
+help
+trip
+list
+rated
+lowest
+angeles
+los
+january
+zip
+free
+top
+flights
+name
+adults
+code
+highest
+pick
+rental
+information
+store
+next
+march
+tickets
+latest
+june
+explore
+offers
+off
+london
+location
+time
+results
+view
+schedule
+details
+drop
+chicago
+deals
+popular
+status
+service
+events
+san
+smith
+park
+options
+last
+gmail
+paris
+games
+best
+people
+buy
+dollars
+same
+locate
+adult
+leaving
+least
+way
+black
+filter
+movies
+nearest
+option
+home
+miles
+track
+california
+first
+francisco
+opportunities
+departing
+women
+priced
+cruise
+could
+james
+reviews
+used
+travel
+nba
+miami
+recent
+payment
+boston
+compare
+washington
+movie
+select
+guide
+star
+gift
+upcoming
+texas
+offer
+after
+mar
+positions
+old
+phone
+color
+tokyo
+sorted
+business
+starting
+apr
+stars
+state
+returning
+score
+cars
+john
+save
+high
+sort
+cancellation
+days
+stay
+class
+jfk
+reservation
+full
+july
+date
+pickup
+booking
+related
+shop
+card
+plan
+follow
+station
+through
+above
+monthly
+three
+current
+season
+single
+section
+roles
+outdoor
+brooklyn
+packages
+should
+today
+six
+red
+model
+wishlist
+four
+jobs
+restaurants
+those
+listed
+apply
+friendly
+national
+points
+services
+men
+range
+watchlist
+hours
+named
+deal
+flags
+low
+shows
+nfl
+august
+play
+seattle
+noon
+round
+made
+airlines
+years
+items
+suitable
+rock
+las
+vegas
+area
+some
+discover
+suv
+shopping
+shoes
+food
+person
+united
+located
+place
+openings
+heathrow
+books
+currently
+reserve
+shipping
+luxury
+traveler
+start
+stop
+india
+xbox
+favorites
+road
+less
+alibaba
+tour
+guests
+pay
+comedy
+happening
+passenger
+support
+small
+expensive
+phoenix
+digital
+newest
+beach
+tesla
+products
+pre
+below
+subway
+ohio
+hotels
+during
+english
+trending
+joe
+bloggs
+kids
+central
+closest
+artist
+florida
+mexico
+premium
+category
+months
+online
+value
+children
+sydney
+berlin
+beijing
+fare
+international
+spot
+buckeye
+foobar
+tab
+sell
+recently
+credit
+trade
+infant
+nights
+choose
+calculate
+north
+amc
+spain
+athens
+houston
+players
+mens
+nearby
+finance
+benefits
+want
+prices
+weekly
+columbus
+availability
+releases
+singapore
+includes
+term
+certified
+air
+hot
+pass
+played
+rooms
+nyc
+listings
+mileage
+tomorrow
+dallas
+accessible
+center
+allows
+alerts
+remote
+checkout
+east
+dining
+abc
+level
+mumbai
+traveling
+experiences
+keyword
+looking
+wifi
+streaming
+mark
+pair
+daily
+sports
+magic
+different
+anywhere
+blue
+states
+power
+europe
+box
+taking
+special
+island
+being
+atlanta
+wireless
+south
+fully
+electric
+stats
+canada
+arizona
+pack
+amazon
+airports
+honda
+confirmation
+hiking
+charges
+side
+cvs
+released
+pool
+flexible
+user
+things
+theaters
+league
+hawaii
+must
+protection
+down
+tracks
+cruises
+caribbean
+inch
+adventure
+entry
+campground
+create
+alaska
+hip
+hop
+duration
+virtual
+madrid
+koa
+greece
+engineering
+planning
+aged
+tips
+financial
+depart
+asos
+properties
+blog
+february
+departs
+sign
+dollar
+driver
+netflix
+amtrak
+include
+guitar
+mountain
+activity
+ssd
+result
+market
+charging
+homes
+playstation
+local
+concerts
+long
+trailer
+departure
+activities
+share
+added
+scores
+seats
+shanghai
+default
+board
+send
+usa
+good
+condition
+need
+action
+working
+dublin
+request
+gaming
+compatible
+performance
+fresh
+audience
+demand
+non
+delhi
+going
+december
+playing
+provides
+experience
+solo
+white
+automatic
+albums
+info
+boots
+newly
+pro
+making
+lot
+short
+listing
+bangkok
+downtown
+toyota
+civic
+payments
+title
+west
+real
+grand
+vehicles
+carnival
+marketing
+pieces
+trends
+fast
+stores
+player
+fares
+cards
+collection
+limited
+rewards
+including
+transportation
+journey
+baggage
+part
+fashion
+maintenance
+issues
+rome
+reports
+identify
+offered
+site
+winery
+cuisine
+renter
+wall
+while
+deluxe
+work
+abbotsford
+basket
+piece
+bras
+climbing
+sci
+balcony
+broadway
+test
+drive
+product
+controller
+toll
+orleans
+party
+organizer
+stand
+jetblue
+flying
+motel
+thailand
+been
+upgrade
+romantic
+grove
+space
+ending
+fiction
+double
+odds
+copy
+reviewed
+vacations
+multi
+colored
+easter
+format
+record
+ride
+enter
+nintendo
+switch
+conditions
+passes
+promo
+cdg
+sedan
+tours
+resort
+vip
+selection
+direct
+johnson
+software
+alert
+studio
+pop
+perfect
+fuel
+gps
+orlando
+photo
+gallery
+ratings
+ages
+resy
+loss
+learn
+development
+hire
+avis
+rate
+owned
+videos
+iii
+based
+front
+led
+locations
+theater
+places
+fees
+empire
+light
+fishing
+mile
+private
+spanish
+bmw
+photos
+love
+field
+wheelchair
+print
+departures
+oak
+shirts
+thai
+target
+plate
+console
+regarding
+plans
+change
+posted
+opening
+truck
+basic
+topics
+industry
+program
+hare
+songs
+changes
+bay
+responding
+repair
+rentals
+large
+directions
+dubai
+super
+bowl
+before
+end
+sales
+found
+manchester
+champions
+camping
+queen
+seating
+provide
+bio
+community
+standard
+arriving
+beauty
+coupons
+michigan
+zurich
+sure
+returns
+treatment
+unique
+other
+bloom
+corporate
+venice
+management
+feature
+comprehensive
+understand
+apartment
+articles
+entering
+relevant
+keywords
+stories
+jumia
+quarterly
+filings
+significant
+permanent
+agoda
+mct
+doh
+focusing
+know
+updates
+searching
+partners
+allow
+serves
+mediterranean
+allan
+mini
+types
+austin
+regional
+outlet
+birmingham
+fitness
+stewart
+avenue
+hall
+madison
+across
+diamond
+tom
+jaguar
+exterior
+attractions
+plus
+active
+requirements
+travelling
+purple
+beginners
+knicks
+wwe
+hurricane
+western
+ram
+documentary
+imdb
+genre
+prometheus
+resident
+evil
+buck
+kiosk
+mlb
+yankees
+sweet
+pants
+seller
+solar
+cash
+gamestop
+revenue
+alternative
+branch
+railroad
+midtown
+staten
+right
+held
+ask
+surge
+having
+october
+port
+leaders
+nhl
+division
+documentaries
+mon
+lap
+french
+seoul
+china
+matches
+passing
+cough
+ranked
+geekmarket
+bgg
+neo
+thomas
+hollywood
+highly
+eggs
+sam
+paperback
+american
+damage
+paid
+approx
+exit
+figure
+manufactured
+ireland
+harry
+potter
+availabe
+musical
+richmond
+similar
+professional
+ian
+potential
+vitamin
+arrival
+call
+duty
+wars
+statue
+covid
+japan
+motherboard
+daytime
+valet
+self
+both
+rotten
+tomatoes
+confirm
+kingdom
+walk
+meal
+crew
+helpful
+favorite
+shared
+belo
+horizonte
+costing
+towels
+films
+chennai
+standings
+fantasy
+lakers
+hourly
+actor
+won
+give
+recommendations
+skills
+educational
+hardback
+hindi
+retrieve
+design
+tool
+fastest
+partner
+gives
+veterans
+bradenton
+hybrid
+notify
+lexus
+whose
+military
+tent
+staff
+creed
+shuttle
+wheel
+jazz
+brand
+complete
+indoor
+classic
+trains
+via
+mail
+membership
+waterproof
+dine
+coming
+soon
+arrived
+santa
+carry
+honolulu
+ipad
+marriott
+kid
+according
+green
+subscriptions
+signup
+detailed
+barclays
+planned
+fair
+kroger
+westminster
+accepts
+branded
+featured
+organic
+scheduled
+aircraft
+orange
+sized
+transmission
+door
+unlimited
+refurbished
+topic
+brown
+fresno
+jersey
+laptops
+exact
+dates
+colorado
+living
+attend
+dry
+system
+river
+illinois
+taxi
+conditioned
+interior
+emergency
+ideas
+metro
+pdf
+oyster
+rail
+shore
+elephant
+lebron
+twitter
+challenge
+club
+ones
+anime
+times
+supported
+louis
+stadium
+spaces
+shortest
+asus
+rtx
+booked
+corolla
+pcs
+electrician
+mexican
+data
+bhz
+ewn
+type
+cincinnati
+indian
+village
+alabama
+registry
+soonest
+goals
+longest
+roof
+african
+audiobook
+rates
+albany
+consoles
+sets
+kings
+sony
+artists
+iphone
+michael
+barcelona
+bridges
+walking
+ufc
+appliances
+discussion
+magenta
+delivered
+jason
+junior
+chelsea
+release
+care
+sheffield
+taylor
+swift
+beginner
+difficulty
+tabs
+dogs
+gifts
+decor
+selling
+neighborhood
+hbo
+max
+intl
+key
+license
+count
+consultation
+railcard
+director
+perry
+sold
+sorty
+chords
+toddler
+exotic
+cahill
+asked
+refundable
+leaves
+don
+amenities
+press
+stainless
+steel
+hair
+evaluation
+washable
+accra
+athletic
+were
+five
+cultural
+guidelines
+close
+happy
+denise
+bbt
+debbie
+diego
+qatar
+suits
+agents
+serving
+allowance
+bestsellers
+medical
+signing
+davis
+germany
+button
+bananas
+tomato
+suns
+gray
+sightseeing
+parks
+preferably
+temple
+careers
+dota
+cheaper
+detroit
+airfare
+own
+safety
+someone
+award
+building
+better
+talked
+guangzhou
+ceair
+cargo
+education
+common
+align
+investigate
+versus
+interested
+securities
+itinerary
+questions
+kiwi
+analyze
+lvlu
+post
+arrange
+catch
+developments
+might
+industrial
+walmart
+brands
+entertainment
+avianca
+ensure
+tmall
+let
+mall
+expedia
+much
+eur
+would
+converter
+retail
+affordable
+verify
+technical
+november
+enhance
+sec
+achievements
+tools
+momondo
+opendoor
+navigate
+italy
+seasonal
+sears
+historical
+shares
+announcements
+suggest
+hand
+focus
+focused
+lasts
+facilities
+effective
+getaway
+ensuring
+position
+new york
+los angeles
+zip code
+lowest price
+san francisco
+drop off
+york city
+highest rated
+phone number
+rental car
+job opportunities
+year old
+six flags
+free cancellation
+las vegas
+customer service
+james smith
+email address
+latest news
+flight status
+last name
+way flight
+help locate
+international airport
+book flight
+joe bloggs
+same location
+cheapest hotel
+road trip
+way flights
+vacation packages
+price range
+parking spot
+hotel new
+lowest priced
+results price
+star rated
+miles zip
+united states
+taking place
+plan trip
+confirmation number
+monthly parking
+same day
+down payment
+low high
+next day
+hip hop
+check flight
+job openings
+positions available
+running shoes
+game april
+magic mountain
+top result
+tesla model
+next month
+cheapest flight
+flight schedule
+first class
+class flight
+round trip
+status flight
+time job
+order number
+new delhi
+nba team
+free shipping
+jfk airport
+leaving april
+business class
+available stock
+honda civic
+national park
+name james
+angeles january
+return january
+flights departing
+guests april
+shopping cart
+free internet
+parking new
+small size
+dog food
+free wifi
+long island
+new orleans
+black color
+return may
+book hotel
+trip flight
+texas city
+rating least
+book table
+nintendo switch
+car pick
+star hotel
+parking option
+user reviews
+starting may
+latest job
+luxury car
+photo gallery
+name smith
+used tesla
+track bus
+premium economy
+three adults
+offers free
+free breakfast
+cheapest new
+browse list
+comedy shows
+email buckeye
+status flights
+wheelchair accessible
+red line
+airport april
+best rated
+heathrow airport
+xbox series
+recent full
+parking lot
+credit score
+fast responding
+free local
+local pickup
+super bowl
+monthly payment
+service number
+champions league
+price first
+locate store
+options available
+gift cards
+real madrid
+time offers
+new list
+train ticket
+different location
+people march
+economy flight
+customer reviews
+york miami
+keyword search
+angeles berlin
+berlin january
+help book
+career opportunities
+level job
+angeles san
+departing january
