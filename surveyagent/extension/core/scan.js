@@ -46,7 +46,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const drop = el => {
     if (/^(INPUT|SELECT|TEXTAREA|A|LI|TR|TD|TH)$/.test(el.tagName) || /^(tab|option|menuitem|link|switch|checkbox|radio)$/.test(el.getAttribute('role') || '') || el.getAttribute('aria-haspopup') === 'menu') return null;
     const own = clip(el.innerText, 90), r = el.getBoundingClientRect(); if (own.length > 80 || r.height > 70 || r.width < 40 || el.closest('nav,[role=navigation]')) return null; const mine = el.getAttribute('class') || ''; if (/accordion|expand|collaps|(?:^|[\s_-])(?:header|heading|section|panel|disclosure)(?:$|[\s_-])/i.test(mine + ' ' + (el.getAttribute('data-action') || '')) && !/drop-?down|select|combo/i.test(mine)) return null;
-    const cls = (el.getAttribute('class') || '') + ' ' + (el.parentElement && el.parentElement.children.length < 4 && ![...el.parentElement.children].some(x => x !== el && x.tagName === el.tagName && x.textContent.trim()) ? el.parentElement.getAttribute('class') || '' : ''), arrow = ARROW.test(own) || !!el.querySelector('[class*=chevron i],[class*=caret i],[class*=arrow i],[class*=angle i],[data-icon*=chevron i],[data-lucide*=chevron i]');
+    const cls = (el.getAttribute('class') || '') + ' ' + (el.parentElement && el.parentElement.children.length < 4 && ![...el.parentElement.children].some(x => x !== el && ((x.tagName === el.tagName && x.textContent.trim()) || /drop-?down|select|combo/i.test(x.getAttribute('class') || '') || /^(?:SELECT|INPUT)$/.test(x.tagName))) ? el.parentElement.getAttribute('class') || '' : ''), arrow = ARROW.test(own) || !!el.querySelector('[class*=chevron i],[class*=caret i],[class*=arrow i],[class*=angle i],[data-icon*=chevron i],[data-lucide*=chevron i]');
     if (/(?:item|option|entry|choice|row)(?:$|[\s_-])/i.test(el.getAttribute('class') || '') && !arrow) return null; if (!arrow && !/drop-?down(?!-?(?:item|menu|option|list|content|panel))|select(?!ed|able|ion|-?(?:item|menu|option|list|content))|combo-?box|picker/i.test(cls) && el.getAttribute('aria-haspopup') !== 'listbox') return null;
     if (el.querySelector('input:not([type=hidden]),select')) return null;
     const value = own.replace(ARROW, '').trim(); if (/^(?:(?:bulk |more |quick )?actions?|more|options?|menu|manage|tools|(?:add|create|insert)(?: new)?|new|export|import|share|view|edit|file|format|help|download)$/i.test(value)) return {menu: true};
@@ -76,7 +76,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const before = el => {  // the words that stand in front of a field that has no label of its own
     for (let a = el, hops = 0; a && a !== document.body && hops < 3; a = a.parentElement, hops++) {
       const p = a.previousElementSibling;
-      if (p && !p.querySelector('input,select,textarea,button') && shown(p)) { const t = txt(p, 80); if (t && t.length <= 60) return t; }
+      if (p && !p.querySelector('input,select,textarea,button') && shown(p)) { const t = txt(p, 80); if (t && t.length <= 60) return t; if (t && /^(?:checkbox|radio)$/.test(el.type || '')) { const l = String(p.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (l && l.length <= 90) return l; } }
       if (a.tagName === 'TD' && p) { const t = txt(p, 80); if (t) return t; }
     }
     return ''; };
