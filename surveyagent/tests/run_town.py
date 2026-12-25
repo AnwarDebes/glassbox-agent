@@ -15,7 +15,7 @@ from rig import HERE, Checks, Rig, serve  # noqa: E402
 # the well-known names lead into the town, and nothing goes out to the real web
 TOWN = """base => { const real = visit, MAP = {'amazon.': 'shop.html?', 'mail.google': 'mail.html?', 'facebook.': 'social.html?facebook', 'linkedin.': 'social.html?linkedin'};
   visit = async (t, url) => { const k = Object.keys(MAP).find(k => url.includes(k) && !url.includes('.example')); return real(t, k ? base + '/' + MAP[k] : url); }; E.searchWith = base + '/web.html?q='; }"""
-RUN = """async ([text, tabId, perm]) => { E.limits(perm); globalThis.ASKED = []; const say = globalThis.gbxAsk; const x = await E.run(text, {tabId, mode: 'fast', timeout: 3}), t = E.tasks[0];
+RUN = """async ([text, tabId, perm]) => { E.limits(perm); const x = await E.run(text, {tabId, mode: 'fast', timeout: 3}), t = E.tasks[0];
   return {status: x.status, why: x.why, log: x.log.map(l => [l.t, l.what, l.text, l.label, l.rule && '<' + l.rule + '>'].filter(Boolean).join(' ')), out: x.outputs.map(o => o.text || ''), facts: E.facts.map(f => f.key + ' ' + f.site)}; }"""
 DID = "() => Object.entries(localStorage).filter(([k]) => k.startsWith('town:')).flatMap(([k, v]) => JSON.parse(v).map(x => k.slice(5) + ': ' + x))"
 MAYA = [["full name", "Maya Lind"], ["email", "maya@gmail.com"], ["phone", "+47 400 12 345"], ["street address", "Storgata 5"], ["postal code", "0184"], ["city", "Oslo"], ["country", "Norway"]]
@@ -68,6 +68,10 @@ CLUB = {
 
 
 def fits(did, want):
+    put = {}  # "Green lamp x1" twice is the same as "x2" once
+    for d in did:
+        m = re.fullmatch(r"(.*\bcart .+) x(\d+)", d, re.S); k = m[1] if m else (len(put), d); put[k] = put.get(k, 0) + (int(m[2]) if m else 0)
+    did = [k[1] if isinstance(k, tuple) else f"{k} x{n}" for k, n in put.items()]
     """Each expected line is there, in its order, and nothing else was done."""
     did = [d.split(": ", 1)[1] for d in did]
     return len(did) == len(want) and all(re.search(re.escape(w).replace(r"\.\*", ".*").replace(r"\|", "[|]"), d, re.S) for w, d in zip(want, did))

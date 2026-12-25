@@ -460,7 +460,7 @@ async function callPage(t, step, o, frameIds) {
   catch (e) { res = await run({tabId: t.tabId}, 20000); if (!frameIds && !lame && /does not answer/.test(String(e.message))) LAME.set(t.tabId, Date.now() + MIN_); }
   const need = res.filter(r => r.result === '__need').map(r => r.frameId);
   for (const frameId of need) {
-    try { await inject({target: {tabId: t.tabId, frameIds: [frameId]}, files: t.brain === 'nn' ? [...CORE, 'core/nn_model.js'] : CORE});
+    try { await inject({target: {tabId: t.tabId, frameIds: [frameId]}, files: t.brain === 'nn' ? [...CORE, 'core/agent_nn.js'] : CORE});
       const [r] = await run({tabId: t.tabId, frameIds: [frameId]}); res = res.filter(x => x.frameId !== frameId).concat([r]); } catch (e) {}
   }
   return res.filter(r => r.result && r.result !== '__need').map(r => ({...r.result, frameId: r.frameId})).sort((a, b) => a.frameId - b.frameId);

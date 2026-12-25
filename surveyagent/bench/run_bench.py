@@ -4,7 +4,7 @@
 
 Both agents are the same extension, engine, page reader and features. The only difference is who decides:
 the Tsetlin Machines (core/agent_model.js) or a one-hidden-layer network trained on the same examples
-(core/nn_model.js). Each task is an instruction in plain words, a start page on the local test site in
+(bench/neural). Each task is an instruction in plain words, a start page on the local test site in
 bench/site, and a check on what the site recorded. The instructions were written by hand and are not taken
 from the training templates. Results go to bench/results/e2e.json and docs/BENCHMARK.md.
 """
@@ -12,7 +12,9 @@ import argparse, asyncio, functools, http.server, json, statistics, sys, tempfil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-EXT, SITE = str(HERE / "extension"), HERE / "bench" / "site"
+sys.path.insert(0, str(HERE / "bench"))
+from neural import with_networks  # noqa: E402
+EXT, SITE = with_networks(HERE / "extension"), HERE / "bench" / "site"
 LOGIN = [{"id": "b1", "key": "username", "value": "demo", "site": "127.0.0.1", "secret": False, "keep": "always"},
          {"id": "b2", "key": "password", "value": "tsetlin-demo-1", "site": "127.0.0.1", "secret": True, "keep": "always"}]
 ME = [{"id": "b3", "key": "name", "value": "Ada Lovelace", "site": "", "secret": False, "keep": "always"},

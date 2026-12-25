@@ -11,6 +11,8 @@ import argparse, asyncio, http.server, json, random, re, sys, tempfile, threadin
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE / "bench"))
+from neural import with_networks  # noqa: E402
 EXT = str(HERE / "extension")
 ap = argparse.ArgumentParser()
 ap.add_argument("--pages", type=int, default=6)
@@ -72,9 +74,10 @@ async def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_address[1]}"
     from playwright.async_api import async_playwright
+    ext = with_networks(EXT) if a.brain == "nn" else EXT
     async with async_playwright() as pw:
         ctx = await pw.chromium.launch_persistent_context(tempfile.mkdtemp(prefix="gbx-long-"), channel="chromium", headless=False,
-            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}", "--headless=new"])
+            args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}", "--headless=new"])
         while not ctx.service_workers:
             await asyncio.sleep(0.2)
         sw = ctx.service_workers[0]
