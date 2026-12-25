@@ -1,0 +1,11 @@
+<!doctype html><html lang="en" data-site="lexicon"><head><meta charset="utf-8"><title>Lexicon</title></head><body>
+<header><a href="?">Lexicon</a><form role="search"><input name="q" type="search" aria-label="Search Lexicon" placeholder="Search Lexicon"></form></header><main></main><script src="town.js"></script>
+<script>
+// a made-up encyclopedia: short articles, a list when a search fits more than one
+const {el, main, at} = TOWN, A = {
+  'Eiffel Tower': ['The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.', 'The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building. It has three levels for visitors, with restaurants on the first and second levels.', 'About 5,889,000 people visited it in 2022.'],
+  'Mount Fuji': ['Mount Fuji is an active volcano on the island of Honshu, Japan. With a summit height of 3,776 metres it is the tallest mountain in Japan.', 'It last erupted from 1707 to 1708.'],
+  'Honey bee': ['A honey bee is a flying insect. A colony has about 40,000 bees in summer.', 'A worker bee lives for six weeks in summer and about four months in winter.'],
+}, p = at(), q = (p.get('q') || '').toLowerCase(), name = p.get('a') || Object.keys(A).find(k => q && q.includes(k.toLowerCase())); document.title = (name || 'Start') + ' - Lexicon';
+if (A[name]) main(el('h1', {}, name), A[name].map(t => el('p', {}, t))); else main(el('h1', {}, q ? 'No article for “' + q + '”' : 'Lexicon'), el('ul', {class: 'list'}, Object.keys(A).map(k => el('li', {}, el('a', {href: '?a=' + encodeURIComponent(k)}, k)))));
+</script></body></html>

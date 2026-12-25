@@ -1,0 +1,10 @@
+<!doctype html><html lang="en" data-site="library"><head><meta charset="utf-8"><title>Fjordside Library</title></head><body>
+<header><a href="?">Fjordside Library</a><nav><a href="?p=visit">Visit us</a> <a href="?p=card">Library card</a> <a href="?p=events">Events</a> <a href="?p=contact">Contact</a></nav></header><main></main><script src="town.js"></script>
+<script>
+const {el, main, at} = TOWN, P = {
+  visit: ['Visit us', ['h2', 'Opening hours'], ['p', 'Monday to Thursday 9:00 – 20:00'], ['p', 'Friday 9:00 – 18:00'], ['p', 'Saturday 10:00 – 16:00'], ['p', 'Sunday closed'], ['h2', 'Where to find us'], ['p', 'Strandgaten 6, 5015 Bergen']],
+  card: ['Library card', ['p', 'A library card is free. You can borrow up to 40 books for 4 weeks.'], ['p', 'A lost card costs 50 kr to replace.'], ['p', 'Children under 15 need a parent with them.']],
+  events: ['Events', ['h2', 'Reading for children'], ['p', 'Every Saturday at 11:00 in the big hall.'], ['h2', 'An evening with Ingrid Solberg'], ['p', 'Thursday 14 January at 19:00. Tickets cost 120 kr.']],
+  contact: ['Contact', ['p', 'Phone: +47 55 00 12 34'], ['p', 'E-mail: post@fjordside-library.example'], ['p', 'The head of the library is Jonas Eide.']],
+}[at().get('p')]; main(P ? [el("h1", {}, P[0]), ...P.slice(1).map(([k, t]) => el(k, {}, t))] : [el('h1', {}, 'Fjordside Library'), el('p', {}, 'Books, music and quiet rooms in the middle of Bergen.')]); if (P) document.title = P[0] + ' - Fjordside Library';
+</script></body></html>

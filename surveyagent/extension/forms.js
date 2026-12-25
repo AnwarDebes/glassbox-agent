@@ -75,7 +75,7 @@ async function putOne(t, w, x, a, c, mem) {
 }
 
 const lines = s => String(s || '').split(/(?<=[.!?\u3002])\s+|\s[|\u00b7\u2022]\s/).map(x => x.trim()).filter(Boolean);
-const THANKS = /(?:thank|received|registered|confirmed|successful|on its way|get back to you|be in touch|order (?:number|no)|reference|receipt|all done|(?:has|have) been (?:sent|placed|made|booked|submitted|created)|welcome|takk(?!\p{L})|mottatt|motteke|registrert|bekreftet|er sendt|kvittering|velkommen|referanse|ordrenummer)/iu;
+const THANKS = /(?:thank|received|registered|confirmed|successful|on its way|get back to you|be in touch|order (?:number|no)|reference|receipt|all done|(?:has been|have been|was|is now|were) (?:successfully )?(?:sent|placed|made|booked|submitted|created|shared|posted|published|scheduled|cancell?ed|ordered|paid)|welcome|takk(?!\p{L})|mottatt|motteke|registrert|bekreftet|er sendt|kvittering|velkommen|referanse|ordrenummer)/iu;
 // Look at the page as one stage of the work: the facts for the planner, and what each of its steps would work on.
 // Several forms stand on one page: the one that is meant is the one the instruction speaks of, else the one that asks for most.
 function onlyOneForm(form, keys, langs, about) {

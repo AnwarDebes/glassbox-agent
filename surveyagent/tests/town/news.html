@@ -1,0 +1,5 @@
+<!doctype html><html lang="en" data-site="news"><head><meta charset="utf-8"><title>The Daily Lantern</title></head><body>
+<header><a href="?">The Daily Lantern</a><nav><a href="?p=world">World</a> <a href="?p=sport">Sport</a> <a href="?p=weather">Weather</a></nav><button>Subscribe</button></header><main></main><script src="town.js"></script>
+<script>
+const {el, main} = TOWN; main(el('h1', {}, 'Tonight’s stories'), el('ul', {class: 'list'}, [['Harbour bridge opens after two years', 'Thousands walked across the new bridge on Thursday evening.'], ['Council votes for more trees', 'Four hundred trees will be planted in the spring.'], ['A quiet winter for the ferries', 'Fewer storms than in any year since 1998.']].map(([h, t]) => el('li', {}, el('h2', {}, el('a', {href: '#' + h.split(' ')[0].toLowerCase()}, h)), el('p', {}, t)))));
+</script></body></html>
