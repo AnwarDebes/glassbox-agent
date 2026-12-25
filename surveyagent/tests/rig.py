@@ -1,5 +1,5 @@
 """What the browser tests share: the extension in a real browser, a site on this computer, and the agent in the background."""
-import asyncio, functools, http.server, os, tempfile, threading
+import asyncio, functools, http.server, os, shlex, tempfile, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -25,7 +25,7 @@ class Rig:
 
     async def start(self):
         self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]}, timezone_id=os.environ.get("TSETLIN_TZ") or None,
-            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]))
+            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]) + shlex.split(os.environ.get("TSETLIN_ARGS", "")))
         for _ in range(100):
             if self.ctx.service_workers:
                 break

@@ -133,6 +133,7 @@ const E = globalThis.E = {
         s.state = 'doing'; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
         await E.saveRun(t);
         let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; if (globalThis.GBX_TRACE) t.stack = String(e && e.stack || '').slice(0, 600); }
+        if (t.grew) { to += t.grew; for (const x of t.later || []) if (x.i > t.i) { x.i += t.grew; x.to += t.grew; } t.grew = 0; }  // a step can bring further steps: one for each website it names
         if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
