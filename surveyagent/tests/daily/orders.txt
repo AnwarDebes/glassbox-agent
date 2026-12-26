@@ -155,3 +155,43 @@ mail | Open each email and archive it | archive x4, !delete
 tickets | Open the ticket New laptop for Omar, set the priority to High and press Save | New priority High, !Wi-Fi, !Printer, !Password
 tickets | Open the Wi-Fi ticket and tell me who it is assigned to | =Cleo Diaz
 tickets | What is the due date of the printer ticket? | =12 May 2026
+# the page is in English, the person asks in another language
+shop | Wie viel kostet die blaue Lampe? | =30
+shop | ¿Cuánto cuesta la lámpara verde? | =28
+shop | Combien coûte la lampe rouge ? | =25
+shop | Quanto costa la sedia blu? | =80
+shop | Hoeveel lampen zijn er? | =3
+shop | Hvilken lampe er billigst? | =Red
+shop | Сколько стоит зелёная лампа? | =28
+shop | 青いランプはいくらですか？ | =30
+shop | Mavi lamba ne kadar? | =30
+shop | कितने लैंप हैं? | =3
+shop | Legg den billigste lampen i handlekurven | cart Red lamp, !cart Blue, !cart Green
+shop | Lege die grüne Lampe in den Warenkorb | cart Green lamp, !cart Blue, !cart Red
+shop | Ajoute toutes les lampes au panier | cart Red lamp, cart Blue lamp, cart Green lamp, !cart Blue chair
+tickets | ¿Quién está asignado al ticket de la impresora? | =Ann Lee
+tickets | Wann ist das Ticket für den neuen Laptop fällig? | =3 June 2026
+tickets | For hver sak, åpne den og noter fristen | =12 May 2026, =1 April 2026
+tickets | Öffne jedes Ticket und notiere das Fälligkeitsdatum | =12 May 2026, =1 April 2026
+tickets | Abre cada ticket y dime la fecha de vencimiento | =12 May 2026, =1 April 2026
+# an order that does not say which one must change nothing
+tickets | Set the priority to High | !Printer, !New, !Wi-Fi, !Password
+# buttons that show a state: pressing one that is on takes it back
+network?v=companies | Follow Figma | follow Figma, !unfollow, !follow Notion
+network?v=companies | Unfollow Stripe | unfollow Stripe, !unfollow Datadog, !follow Figma
+network?v=companies | Stop following Datadog | unfollow Datadog, !unfollow Stripe
+network?v=companies | I no longer want to follow Stripe | unfollow Stripe, !unfollow Datadog
+network?v=companies | Follow Stripe | !follow Stripe, !unfollow
+network?v=jobs | Save the data analyst job | save Data Analyst, !unsave
+network?v=jobs | Save the product manager intern job at Amazon | !unsave, !save
+network?v=jobs | Remove the PM Intern job from my saved jobs | unsave Product Manager Intern, !unsave Machine
+network?v=jobs | Take the Meta ML job off my saved list | unsave Machine Learning Engineer, !unsave Product
+network?v=posts | Bookmark Kevin's post about interviews | !unbookmark, !bookmark
+network?v=posts | Bookmark Priya's post | bookmark Priya, !unbookmark, !like
+network?v=posts | Like Lena's post | like Lena, !like Lena Fischer x2, !like Kevin, !bookmark
+network?v=answers | Mark Tom's answer as helpful | helpful Tom, !helpful Tom Hale x2, !helpful Eva
+network?v=answers | What does Eva say? | =Wait until they bring it up, !helpful
+network?v=companies | Which companies do I follow on Worknet? | =Stripe, =Datadog, =!Figma, =!Notion, !follow
+network?v=jobs | How many jobs have I saved? | =2, !save
+network?v=jobs | Which jobs are saved? | =Product Manager, =Machine Learning, =!Data Analyst, !save
+network?v=companies | Which companies do I not follow? | =Figma, =Notion, =!Stripe, =!Datadog, !follow

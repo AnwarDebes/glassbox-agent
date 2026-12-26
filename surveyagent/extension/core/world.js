@@ -19,7 +19,7 @@
   globalThis.gbxLangCode = code => { const l = String(code || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[l] || l; };
   const books = {};
   const book = l => { if (books[l]) return books[l];
-    const m = new Map(), loose = []; for (const c in GBX_WORDS) for (const w of (GBX_WORDS[c][l] || '').split('|')) if (w) { if (!m.has(w)) m.set(w, []); if (!m.get(w).includes(c)) m.get(w).push(c); if (TIGHT.test(w) && w.length > 1) loose.push(w); }
+    const m = new Map(), loose = []; for (const c in GBX_WORDS) for (const w of (GBX_WORDS[c][l] || '').split('|').map(plain)) if (w) { if (!m.has(w)) m.set(w, []); if (!m.get(w).includes(c)) m.get(w).push(c); if (TIGHT.test(w) && w.length > 1) loose.push(w); }
     return (books[l] = {m, loose}); };
   const kept = new Map();
   const meaning = globalThis.gbxMeaning = (text, langs) => {

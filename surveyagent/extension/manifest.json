@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Glassbox Agent",
   "version": "5.0.0",
-  "description": "Does what you ask in your browser, in milliseconds. Every choice is a rule you can read, and nothing leaves your computer.",
+  "description": "Does what you ask in your browser, in milliseconds. Every choice is a rule you can read, and it all runs on your own computer.",
   "minimum_chrome_version": "120",
   "permissions": [
     "sidePanel",

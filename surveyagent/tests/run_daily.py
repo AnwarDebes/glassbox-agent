@@ -13,10 +13,12 @@ RUN = """async ([text, tabId]) => { globalThis.GBX_TRACE = 1; E.limits('bypass')
 
 
 def right(check, did, out):
-    """a, b: all of them; a/b: one of them; !a: must not be there; a x2: twice; =a: in the answer"""
+    """a, b: all of them; a/b: one of them; !a: must not be there; a x2: twice; =a: in the answer; =!a: not in the answer"""
     for part in check.split(", "):
         no, part = part.startswith("!"), part.lstrip("!")
-        if part.startswith("="):
+        if part.startswith("=!"):
+            ok = part[2:].lower() not in out.lower()
+        elif part.startswith("="):
             ok = part[1:].lower() in out.lower()
         else:
             times = int(part[-1]) if part[-3:-1] == " x" else 1

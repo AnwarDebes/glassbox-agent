@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Worknet</title><style>body{font:16px sans-serif;margin:20px}button,input{font:inherit;margin:4px;padding:6px}.row{border:1px solid #bbb;padding:10px;margin:10px 0}button.saved,button.marked{color:#4a90d9}</style>
+<body><h1>Worknet</h1><nav><a href='?v=companies'>Companies</a> <a href='?v=jobs'>Jobs</a> <a href='?v=posts'>Feed</a> <a href='?v=answers'>Q&amp;A</a></nav><p><input type=search placeholder='Search Worknet'></p><main></main>
+<script>
+// Buttons that show a state: "Following", a filled bookmark, "Helpful (29)". Pressing one that is on takes it back.
+const did = x => { const l = JSON.parse(localStorage.getItem('did') || '[]'); l.push(x); localStorage.setItem('did', JSON.stringify(l)); };
+const S = {companies: [['Stripe', 'Payments', 1], ['Figma', 'Design tools', 0], ['Datadog', 'Monitoring', 1], ['Notion', 'Notes', 0]],
+  jobs: [['Product Manager Intern', 'Amazon', 1], ['Data Analyst', 'Figma', 0], ['Machine Learning Engineer', 'Meta', 1], ['Sales Assistant', 'Stripe', 0]],
+  posts: [['Kevin O\'Brien', 'How I prepared for my interviews', 1, 312], ['Lena Fischer', 'We are hiring in Berlin', 0, 48], ['Priya Nair', 'My first year as a manager', 0, 7]],
+  answers: [['Tom Hale', 'Ask for the salary range early.', 29], ['Eva Lund', 'Wait until they bring it up.', 12], ['Sam Ode', 'Look at public salary lists first.', 3]]};
+const v = new URLSearchParams(location.search).get('v') || 'companies', main = document.querySelector('main'), mark = on => `<svg width=18 height=18 viewBox='0 0 18 18' fill='${on ? '#4a90d9' : 'none'}'><path d='M4 2h10v14l-5-3-5 3V2z' stroke='#4a90d9'/></svg>`, heart = on => `<svg width=18 height=18 viewBox='0 0 18 18' fill='${on ? '#e44d2e' : 'none'}'><path d='M9 15.5s-6.5-4-6.5-8A3.5 3.5 0 019 4.5a3.5 3.5 0 016.5 3c0 4-6.5 8-6.5 8z' stroke='#e44d2e'/></svg>`;
+const draw = () => { main.innerHTML = {
+  companies: () => '<h2>Companies</h2>' + S.companies.map(([n, w, on], i) => `<div class=row><h3>${n}</h3><p>${w}</p><button data-i=${i}>${on ? 'Following' : 'Follow'}</button></div>`).join(''),
+  jobs: () => '<h2>Jobs</h2>' + S.jobs.map(([n, w, on], i) => `<div class=row><h3>${n}</h3><p>${w}</p><button class='${on ? 'saved' : ''}' data-action='${on ? 'unsaveJob' : 'saveJob'}' data-i=${i}>${mark(on)}</button></div>`).join(''),
+  posts: () => '<h2>Feed</h2>' + S.posts.map(([n, w, on, k], i) => `<div class=row><h3>${n}</h3><p>${w}</p><button data-action='likePost' data-i=${i}>${heart(0)} <span>${k}</span></button> <button class='${on ? 'marked bookmarked' : ''}' data-action='bookmarkPost' data-i=${i}>${mark(on)}</button></div>`).join(''),
+  answers: () => '<h2>When should I talk about salary?</h2>' + S.answers.map(([n, w, k], i) => `<div class=row><h3>${n}</h3><p>${w}</p><button data-i=${i}>Helpful (${k})</button></div>`).join('')}[v](); };
+main.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const x = S[v][+b.dataset.i], a = b.dataset.action || '';
+  if (v === 'companies') { x[2] = 1 - x[2]; did((x[2] ? 'follow ' : 'unfollow ') + x[0]); } else if (v === 'jobs') { x[2] = 1 - x[2]; did((x[2] ? 'save ' : 'unsave ') + x[0]); }
+  else if (a === 'likePost') { x[3]++; did('like ' + x[0]); } else if (a === 'bookmarkPost') { x[2] = 1 - x[2]; did((x[2] ? 'bookmark ' : 'unbookmark ') + x[0]); } else { x[2]++; did('helpful ' + x[0]); } draw(); });
+draw();
+</script></body></html>

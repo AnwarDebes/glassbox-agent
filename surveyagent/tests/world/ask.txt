@@ -81,3 +81,22 @@ zh | 哪个灯最便宜？ | Which … is the cheapest?
 tw | 紅色的燈多少錢？ | How much does … cost?
 th | โคมไฟสีแดงราคาเท่าไหร่ | How much does … cost?
 ca | Quant costa el llum vermell? | How much does … cost?
+# when is it due
+no | Når forfaller fakturaen fra Telenor? | When is the invoice from Telenor due?
+sv | När förfaller fakturan? | When is the invoice due?
+da | Hvornår forfalder regningen? | When is … due?
+de | Wann ist das Ticket für den neuen Laptop fällig? | When is … for the new Laptop due?
+de | Wann ist das Konzert? | When is the concert?
+nl | Wanneer moet de taak klaar zijn? | When is the task due?
+fr | Quand est-ce que la facture est due ? | When is the invoice due?
+fr | Quelle est la date limite du projet ? | When is project due?
+es | ¿Cuándo vence la factura de Acme? | When is the invoice from Acme due?
+it | Quando scade il passaporto? | When is the passport due?
+pt | Quando vence a fatura? | When is the invoice due?
+pl | Kiedy jest termin zadania? | When is … due?
+ru | Какой срок у задачи? | When is … due?
+tr | Faturanın son tarihi ne zaman? | When is … due?
+ja | この請求書の期限はいつですか？ | When is … due?
+ko | 프로젝트 마감일은 언제예요? | When is … due?
+zh | 项目的截止日期是什么时候？ | When is … due?
+hi | प्रोजेक्ट की अंतिम तिथि कब है? | When is … due?

@@ -3,6 +3,7 @@
     python train/train_rank.py            all steps, about 20 minutes of processor time
     python train/train_rank.py --test     how good the recipe is on websites that were kept away from the training
     python train/train_rank.py --from 3   start at step 3 when the steps before it are done
+    node train/rank/measure.cjs extension/core/rank_model.js data/m2w    how often the list is right, with the extension's own code
 
 The steps:
   1  gen_rank.cjs        every control of every recorded page as yes/no facts, made by core/rank.js itself
@@ -48,6 +49,7 @@ def main():
     ap.add_argument("--from", dest="first", type=int, default=1, help="number of the first step to do")
     ap.add_argument("--pages", default=str(DATA / "m2w"), help="folder with cands_*.gz")
     ap.add_argument("--rounds", type=int, default=1600, help="clauses of the grown list")
+    ap.add_argument("--out", default=str(CORE / "rank_model.js"), help="where the list is written")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     build()
@@ -67,7 +69,7 @@ def main():
         run(py, RANK / "final.py", "all", L1, RB=OUT)
     if a.first <= 5:
         run(py, RANK / "grown.py", "all", a.rounds, RB=OUT)
-    run(py, RANK / "merge.py", OUT / "pages.npz", CORE / "rank_model.js", f"{OUT / 'ranker_0.003.json'}*.5", OUT / "ranker_grown.json")
+    run(py, RANK / "merge.py", OUT / "pages.npz", a.out, f"{OUT / 'ranker_0.003.json'}*.5", OUT / "ranker_grown.json")
 
 
 if __name__ == "__main__":

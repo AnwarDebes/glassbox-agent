@@ -173,7 +173,7 @@ def argmax_with_priority(scores: np.ndarray, priority: list[int]) -> np.ndarray:
 
 
 class ExportedModel:
-    """Inference over the exported clause list: exactly what src/glassbox/tm.ts computes."""
+    """Inference over the exported clause list: exactly what extension/core/tm.js computes."""
 
     def __init__(self, model: dict):
         self.classes = model["classes"]

@@ -265,6 +265,11 @@ income | inntekt | inkomst | indkomst/indtægt | einkommen/einnahme | inkomen | 
 insurance | forsikring | försäkring | forsikring | versicherung | verzekering | assurance | seguro | assicurazione | seguro
 integration | integrasjon | integration | integration | integration | integratie | intégration | integración | integrazione | integração
 invitation | invitasjon | inbjudan | invitation | einladung | uitnodiging | invitation | invitación | invito | convite
+application | søknad | ansökan/ansökningar | ansøgning | bewerbung/antrag/anträge | aanvraag/sollicitatie | candidature | solicitud | candidatura | candidatura
+rent | husleie/husleia/leie | hyra | husleje | miete | huur | loyer | alquiler | affitto | aluguel
+electricity bill | strømregning | elräkning | elregning | stromrechnung | energierekening/stroomrekening | facture d'électricité | factura de la luz/recibo de la luz | bolletta della luce | conta de luz
+bike | sykkel/sykler | cykel/cyklar | cykel/cykler | fahrrad/fahrräder | fiets/fietsen | vélo | bicicleta/bici | bicicletta/bici | bicicleta
+doctor's appointment | legetime | läkartid/läkarbesök | lægetid | arzttermin | doktersafspraak | rendez-vous chez le médecin | cita médica/cita con el médico | visita medica | consulta médica
 invoice | faktura | faktura/fakturor | faktura | rechnung | factuur/facturen | facture | factura | fattura | fatura
 issue | sak | ärende | sag | ticket/vorgang | issue/kwestie | ticket | incidencia | segnalazione | chamado
 error | feil | fel | fejl | fehler | fout | erreur | error/fallo | errore | erro/falha
