@@ -5,7 +5,7 @@
 // Pages that say something about their things: what is paid, who is there, what a hotel has. What was done is noted in localStorage.did.
 const did = x => { const l = JSON.parse(localStorage.getItem('did') || '[]'); l.push(x); localStorage.setItem('did', JSON.stringify(l)); say.textContent = 'Done: ' + x; };
 const v = new URLSearchParams(location.search).get('v'), act = (what, who) => `<button data-a="${what}" data-w="${who}">${what[0].toUpperCase() + what.slice(1)}</button>`;
-const write = (how, who) => { box.hidden = false; box.innerHTML = `<h2>${how} to ${who}</h2><textarea aria-label="Your ${how.toLowerCase()}" rows=3 cols=40></textarea><p><button id=go>Send</button> <button id=no>Cancel</button></p>`; no.onclick = () => { box.hidden = true; }; go.onclick = () => { did(how.toLowerCase() + ' ' + who.split(' ')[0] + ': ' + box.querySelector('textarea').value); box.hidden = true; }; };
+const write = (how, who) => { box.hidden = false; box.innerHTML = `<h2>${how} to ${who}</h2><textarea aria-label="Your ${how.toLowerCase()}" rows=3 cols=40></textarea><p><button id=go>Send</button> <button id=no>Cancel</button></p>`; speak(box); no.onclick = () => { box.hidden = true; }; go.onclick = () => { did(how.toLowerCase() + ' ' + who.split(' ')[0] + ': ' + box.querySelector('textarea').value); box.hidden = true; }; };
 const P = {
   bills: () => '<h1>Invoices</h1><ul>' + [['Nordlys', '$320.00', 'Paid'], ['Acme', '$80.00', 'Overdue since 12 May'], ['Fjord', '$45.00', 'Due 30 June']].map(([n, p, s]) => `<li><b>${n}</b> <span>${p}</span> <em>${s}</em> ${act('archive', n)}${act('send reminder', n)}${act('mark as urgent', n)}</li>`).join('') + '</ul>',
   orders: () => '<h1>My orders</h1><table><tr><th>Order</th><th>Item</th><th>Status</th><th></th></tr>' + [['1041', 'Desk lamp', 'Shipped', 'NX-7781'], ['1042', 'Kettle', 'Being packed', ''], ['1043', 'Red mug', 'Delivered', 'NX-7102']].map(([n, i, s, t]) => `<tr><td>${n}</td><td>${i}</td><td>${s}</td><td><button data-a=details data-w="${i}|${t}">Details</button>${act('cancel order', i)}</td></tr>`).join('') + '</table><section id=more></section>',
@@ -16,7 +16,46 @@ const P = {
   mail: () => '<h1>Inbox</h1><button data-a="all read" data-w="">Mark all as read</button><ul>' + [['Tom Vik', 'Re: The offer', 1], ['Groupon', 'Deals of the day', 1], ['Eva Dahl', 'Photos from Rome', 0], ['Bank', 'Your statement', 1], ['Anna Moen', 'Lunch on Friday', 0]].map(([n, t, u]) => `<li class="${u ? 'un' : ''}" ${u ? 'aria-label="Unread"' : ''}><span>${n}</span> <span>${t}</span> ${act('archive', n)}${act('delete', n)}</li>`).join('') + '</ul>',
   flight: () => '<h1>Oslo to Rome</h1><dl><dt>Departs</dt><dd>08:40</dd><dt>Arrives</dt><dd>11:55</dd><dt>Price</dt><dd>$280</dd><dt>Seats left</dt><dd>3</dd></dl>' + act('book this flight', '') + '<button data-a=next data-w="">Show the next flight</button>',
 };
-m.innerHTML = P[v]();
+// ?lang=de: the same page in another language. What is noted stays in English, so one test fits all of them.
+const LANGS = ['en', 'no', 'sv', 'da', 'de', 'nl', 'fr', 'es', 'it', 'pt'], lang = new URLSearchParams(location.search).get('lang') || 'en', words = `Invoices|Fakturaer|Fakturor|Fakturaer|Rechnungen|Facturen|Factures|Facturas|Fatture|Faturas
+Paid|Betalt|Betald|Betalt|Bezahlt|Betaald|Payée|Pagada|Pagata|Paga
+Overdue since 12 May|Forfalt siden 12. mai|Förfallen sedan 12 maj|Forfalden siden 12. maj|Überfällig seit 12. Mai|Achterstallig sinds 12 mei|En retard depuis le 12 mai|Vencida desde el 12 de mayo|Scaduta dal 12 maggio|Vencida desde 12 de maio
+Due 30 June|Forfaller 30. juni|Förfaller 30 juni|Forfalder 30. juni|Fällig am 30. Juni|Vervalt op 30 juni|Échéance le 30 juin|Vence el 30 de junio|Scade il 30 giugno|Vence em 30 de junho
+Archive|Arkiver|Arkivera|Arkivér|Archivieren|Archiveren|Archiver|Archivar|Archivia|Arquivar
+Send reminder|Send påminnelse|Skicka påminnelse|Send påmindelse|Erinnerung senden|Herinnering sturen|Envoyer un rappel|Enviar recordatorio|Invia promemoria|Enviar lembrete
+Mark as urgent|Merk som haster|Markera som brådskande|Marker som haster|Als dringend markieren|Markeren als dringend|Marquer comme urgent|Marcar como urgente|Contrassegna come urgente|Marcar como urgente
+My orders|Mine bestillinger|Mina beställningar|Mine bestillinger|Meine Bestellungen|Mijn bestellingen|Mes commandes|Mis pedidos|I miei ordini|Meus pedidos
+Order|Bestilling|Beställning|Bestilling|Bestellung|Bestelling|Commande|Pedido|Ordine|Pedido
+Item|Vare|Vara|Vare|Artikel|Artikel|Article|Artículo|Articolo|Item
+Status|Status|Status|Status|Status|Status|Statut|Estado|Stato|Status
+Desk lamp|Skrivebordslampe|Skrivbordslampa|Skrivebordslampe|Schreibtischlampe|Bureaulamp|Lampe de bureau|Lámpara de escritorio|Lampada da scrivania|Luminária de mesa
+Kettle|Vannkoker|Vattenkokare|Elkedel|Wasserkocher|Waterkoker|Bouilloire|Hervidor|Bollitore|Chaleira
+Red mug|Rød kopp|Röd mugg|Rød kop|Rote Tasse|Rode mok|Tasse rouge|Taza roja|Tazza rossa|Caneca vermelha
+Shipped|Sendt|Skickad|Afsendt|Versandt|Verzonden|Expédié|Enviado|Spedito|Enviado
+Being packed|Pakkes|Packas|Pakkes|Wird verpackt|Wordt ingepakt|En préparation|En preparación|In preparazione|Em preparação
+Delivered|Levert|Levererad|Leveret|Geliefert|Bezorgd|Livré|Entregado|Consegnato|Entregue
+Details|Detaljer|Detaljer|Detaljer|Details|Details|Détails|Detalles|Dettagli|Detalhes
+Cancel order|Avbestill|Avbeställ|Annuller bestilling|Bestellung stornieren|Bestelling annuleren|Annuler la commande|Cancelar pedido|Annulla ordine|Cancelar pedido
+Team|Team|Team|Team|Team|Team|Équipe|Equipo|Team|Equipe
+Online|Pålogget|Inloggad|Online|Online|Online|En ligne|En línea|Online|Online
+Offline|Avlogget|Utloggad|Offline|Offline|Offline|Hors ligne|Sin conexión|Offline|Offline
+Message|Melding|Meddelande|Besked|Nachricht|Bericht|Message|Mensaje|Messaggio|Mensagem
+Email|E-post|E-post|E-mail|E-Mail|E-mail|E-mail|Correo|E-mail|E-mail
+Tasks|Oppgaver|Uppgifter|Opgaver|Aufgaben|Taken|Tâches|Tareas|Attività|Tarefas
+Delete|Slett|Ta bort|Slet|Löschen|Verwijderen|Supprimer|Eliminar|Elimina|Excluir
+Hotels in Tromso|Hoteller i Tromsø|Hotell i Tromsø|Hoteller i Tromsø|Hotels in Tromsø|Hotels in Tromsø|Hôtels à Tromsø|Hoteles en Tromsø|Hotel a Tromsø|Hotéis em Tromsø
+Pool, breakfast included|Basseng, frokost inkludert|Pool, frukost ingår|Pool, morgenmad inkluderet|Pool, Frühstück inbegriffen|Zwembad, ontbijt inbegrepen|Piscine, petit-déjeuner compris|Piscina, desayuno incluido|Piscina, colazione inclusa|Piscina, café da manhã incluído
+Breakfast included|Frokost inkludert|Frukost ingår|Morgenmad inkluderet|Frühstück inbegriffen|Ontbijt inbegrepen|Petit-déjeuner compris|Desayuno incluido|Colazione inclusa|Café da manhã incluído
+Near the harbour|Nær havna|Nära hamnen|Nær havnen|Nahe am Hafen|Vlak bij de haven|Près du port|Cerca del puerto|Vicino al porto|Perto do porto
+Book|Bestill|Boka|Book|Buchen|Boeken|Réserver|Reservar|Prenota|Reservar
+Inbox|Innboks|Inkorg|Indbakke|Posteingang|Postvak IN|Boîte de réception|Bandeja de entrada|Posta in arrivo|Caixa de entrada
+Mark all as read|Merk alle som lest|Markera alla som lästa|Marker alle som læst|Alle als gelesen markieren|Alles als gelezen markeren|Tout marquer comme lu|Marcar todo como leído|Segna tutto come già letto|Marcar tudo como lido
+Unread|Ulest|Oläst|Ulæst|Ungelesen|Ongelezen|Non lu|No leído|Non letto|Não lido
+Send|Send|Skicka|Send|Senden|Verzenden|Envoyer|Enviar|Invia|Enviar
+Cancel|Avbryt|Avbryt|Annuller|Abbrechen|Annuleren|Annuler|Cancelar|Annulla|Cancelar`.split('\n').map(l => l.split('|'));
+const said = new Map(words.map(w => [w[0], w[LANGS.indexOf(lang)] || w[0]])), nights = {no: 'per natt', sv: 'per natt', da: 'pr. nat', de: 'pro Nacht', nl: 'per nacht', fr: 'par nuit', es: 'por noche', it: 'a notte', pt: 'por noite'}, stars = {no: 'stjerner', sv: 'stjärnor', da: 'stjerner', de: 'Sterne', nl: 'sterren', fr: 'étoiles', es: 'estrellas', it: 'stelle', pt: 'estrelas'};
+const speak = root => { if (lang === 'en') return; document.documentElement.lang = lang; const w = document.createTreeWalker(root, 4); for (let n; (n = w.nextNode());) { const t = n.data.trim(); if (said.has(t)) n.data = n.data.replace(t, said.get(t)); else n.data = n.data.replace(/ a night$/, ' ' + nights[lang]).replace(/ stars$/, ' ' + stars[lang]); } for (const e of root.querySelectorAll('[aria-label]')) { const a = e.getAttribute('aria-label'); if (said.has(a)) e.setAttribute('aria-label', said.get(a)); } };
+m.innerHTML = P[v](); speak(m);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const {a, w} = b.dataset; if (a === 'message' || a === 'email') return write(a === 'message' ? 'Message' : 'Email', w); if (a === 'details') { const [i, t] = w.split('|'); more.innerHTML = `<h2>${i}</h2><p>${t ? 'Tracking number: ' + t : 'No tracking number yet'}</p>`; return; } did((a + ' ' + w).trim()); if (/^(?:archive|delete)$/.test(a)) b.closest('li').remove(); });
 document.addEventListener('change', e => { if (e.target.type === 'checkbox') did((e.target.checked ? 'done ' : 'not done ') + e.target.dataset.w); });
 </script></body></html>

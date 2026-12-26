@@ -29,6 +29,10 @@ for (const x of fs.readFileSync(path.join(__dirname, 'world', 'ask.txt'), 'utf8'
   const b = gbxBridge(q, {lang: l}), got = b ? b.text : 'not read'; ok(l + ' question', b && b.asks && (want.includes('\u2026') ? new RegExp('^' + bare(want).split('\u2026').map(y => y.trim()).join(' ?\\S.*? ?') + '$').test(bare(got)) : bare(got) === bare(want)), q + '  =>  ' + got + '  instead of  ' + want);
   if (gbxBridgeLangs.includes(l)) ok(l + ' question, language', gbxOrderLang(q, ['en']) === l || (/^(?:no|da)$/.test(l) && /^(?:no|da)$/.test(gbxOrderLang(q, ['en']))), q + ' read as ' + gbxOrderLang(q, ['en'])); }
 
+// conditions, yes/no questions and lists with a restriction (tests/world/logic.txt)
+for (const x of fs.readFileSync(path.join(__dirname, 'world', 'logic.txt'), 'utf8').split('\n')) { if (!x.trim() || x[0] === '#') continue; const [l, q, want] = x.split(' | ').map(y => y.trim()); if (only.length && !only.includes(l)) continue;
+  const b = gbxBridge(q, {lang: l}), got = b ? b.text : 'not read'; ok(l + ' condition or list', bare(got) === bare(want), q + '  =>  ' + got + '  instead of  ' + want); }
+
 // English is left alone, and so is a name
 ok('English stays', !gbxBridge('Delete the contact Maria Silva', {langs: ['en', 'de']}));
 if (!only.length) { ok('Danish or Norwegian by the page', gbxOrderLang('F\u00f8j Peter Novak til favoritter', ['en', 'da']) === 'da'); ok('names of people are not translated', /Maria Silva/.test(gbxToEnglish('Maria Silva', 'de')) && /Anna Keller/.test(gbxToEnglish('Anna Keller', 'fi'))); }

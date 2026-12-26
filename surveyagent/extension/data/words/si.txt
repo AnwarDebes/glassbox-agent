@@ -1,3 +1,8 @@
+ක්=kroner
+ඩොලර්=dollars
+පවුම්=pounds
+යුරෝ=euros
+රූබල්=rubles
 කරන්න=
 ඔබේ=your
 මෙම=this
@@ -6,7 +11,6 @@
 සහ=and
 ඇත=
 ඔබ=
-ක්=on
 සඳහා=for
 කර=and/is/the
 කළ=
@@ -3997,7 +4001,6 @@ x ග්රහලොව විෂමතාවයේ ආරම්භය=border
 යතුරුපැදිය=motorcycle
 යමහල්=volcano
 යුද්ධය=war
-යූරෝ=euro
 යෝග=yoga
 රක්ෂණය=insurance
 රජු=king

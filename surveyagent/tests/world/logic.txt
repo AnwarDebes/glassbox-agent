@@ -1,0 +1,113 @@
+# language | what is said | the same in plain English: conditions, yes/no questions, lists with a restriction or an exception
+no | Hvis fakturaen fra Nordlys er betalt, arkiver den, ellers merk den som haster | If the invoice from Nordlys is paid, archive it, otherwise mark it as urgent
+no | Arkiver alle fakturaer som er betalt | Archive all invoices that are paid
+no | Slett alle oppgavene som er ferdige | Delete all tasks that are done
+no | Slett alle e-poster unntatt den fra Tom | Delete all emails except the one from Tom
+no | Slett alle e-postene bortsett fra de uleste | Delete all emails except the unread ones
+no | Send en melding til alle som er pålogget | Send a message to all people who are online
+no | Hvis den røde lampen koster mindre enn 30 kroner, legg den i handlekurven | If the red lamp costs less than 30 kroner, add it to the cart
+no | Er fakturaen fra Nordlys betalt? | Is the invoice from Nordlys paid?
+sv | Om fakturan från Nordlys är betald, arkivera den | If the invoice from Nordlys is paid, archive it
+sv | Ta bort alla uppgifter som är klara | Remove all tasks that are done
+no | Hvis fakturaen fra Nordlys er betalt, så arkivér den | If the invoice from Nordlys is paid, archive it
+da | Slet alle opgaver, der er færdige | Delete all tasks that are done
+de | Wenn die Rechnung von Nordlys bezahlt ist, archiviere sie, sonst markiere sie als dringend | If the invoice from Nordlys is paid, archive it, otherwise mark it as urgent
+de | Lösche alle Aufgaben, die erledigt sind | Delete all tasks that are done
+de | Lösche alle E-Mails außer der von Tom | Delete all emails except the one from Tom
+de | Archiviere alle Rechnungen, die nicht bezahlt sind | Archive all invoices that are not paid
+de | Ist die Rechnung von Nordlys bezahlt? | Is the invoice from Nordlys paid?
+de | Wenn die rote Lampe weniger als 30 Euro kostet, lege sie in den Warenkorb | If the red lamp costs less than 30 Euro, add it to cart
+nl | Als de factuur van Nordlys betaald is, archiveer hem | If the invoice from Nordlys is paid, archive it
+nl | Verwijder alle taken die klaar zijn | Remove all tasks that are done
+nl | Verwijder alle e-mails behalve die van Tom | Remove all emails except the ones from Tom
+fr | Si la facture de Nordlys est payée, archive-la, sinon marque-la comme urgente | If the invoice from Nordlys is paid, archive it, otherwise mark it as urgent
+fr | Supprime toutes les tâches qui sont terminées | Delete all tasks that are done
+fr | Supprime tous les e-mails sauf celui de Tom | Delete all emails except the one from Tom
+fr | Archive toutes les factures qui ne sont pas payées | Archive all invoices that are not paid
+es | Si la factura de Nordlys está pagada, archívala; si no, márcala como urgente | If the invoice from Nordlys is paid, archive it, otherwise mark it as urgent
+es | Elimina todas las tareas que están terminadas | Delete all tasks that are completed
+es | Elimina todos los correos excepto el de Tom | Delete all emails except the one from Tom
+it | Se la fattura di Nordlys è pagata, archiviala, altrimenti segnala come urgente | If the invoice from Nordlys is paid, archive it, otherwise mark as urgent
+it | Elimina tutte le attività completate | Delete all done tasks
+it | Elimina tutte le email tranne quella di Tom | Delete all emails except the one from Tom
+pt | Se a fatura da Nordlys estiver paga, arquive-a, senão marque-a como urgente | If the invoice from Nordlys is paid, archive it, otherwise mark it as urgent
+pt | Exclua todas as tarefas concluídas | Delete all completed tasks
+pt | Exclua todos os e-mails exceto o do Tom | Delete all emails except the one from Tom
+de | Löschen Sie alle Nachrichten von Tom | Delete all messages from Tom
+no | Send ham en melding hvis han er pålogget | Send him a message if he is online
+no | Slett oppgaven "Kjøp melk" hvis den er ferdig | Delete the task "Kjøp melk" if it is done
+no | Legg alle lampene som koster mindre enn 30 kroner i handlekurven | Add all lamps that cost less than 30 kroner to the cart
+no | Legg alle lampene unntatt den røde i handlekurven | Add all lamps except the red one to the cart
+no | Arkiver alle ubetalte fakturaer | Archive all unpaid invoices
+no | Avbestill alle ordrer som ikke er sendt | Cancel all orders that are not sent
+no | Finnes det en gul lampe? | Is there a yellow lamp?
+no | Er den røde lampen billigere enn den blå? | Is the red lamp cheaper than the blue one?
+no | Har hotellet basseng? | Does the hotel have pool?
+no | Koster den røde lampen mer enn 20 dollar? | Does the red lamp cost more than 20 dollar?
+no | Bestill hotellet hvis det har basseng, ellers bestill det billigste | Book the hotel if it has pool, otherwise book the cheapest
+no | Er mørk modus på? | Is dark mode on?
+sv | Kostar den röda lampan mindre än 30 kronor? | Does the red lamp cost less than 30 kronor?
+sv | Ta bort alla mejl utom det från Tom | Remove all emails except the one from Tom
+sv | Skicka ett meddelande till alla som är inloggade | Send a message to all people who are online
+sv | Finns det en gul lampa? | Is there a yellow lamp?
+sv | Lägg den röda lampan i varukorgen om den kostar mindre än 30 kronor, annars den blå | Add the red lamp to the cart if it costs less than 30 kronor, otherwise the blue one
+da | Er der en gul lampe? | Is there a yellow lamp?
+da | Slet alle mails undtagen den fra Tom | Delete all mails except the one from Tom
+da | Læg den røde lampe i kurven, hvis den koster under 30 kroner | Add the red lamp to the cart if it costs less than 30 kroner
+de | Gibt es eine gelbe Lampe? | Is there a yellow lamp?
+de | Hat das Hotel einen Pool? | Does the hotel have a pool?
+de | Wenn das Hotel einen Pool hat, buche es, sonst buche das günstigste | If the hotel has a pool, book it, otherwise book the cheapest
+de | Lege alle Lampen, die weniger als 30 Euro kosten, in den Warenkorb | Add all lamps that cost less than 30 Euro to cart
+de | Kostet die rote Lampe mehr als 20 Euro? | Does the red lamp cost more than 20 Euro?
+de | Schicke Anna eine Nachricht, wenn sie online ist | Send Anna a message if she is online
+de | Archiviere die Rechnung von Acme, es sei denn, sie ist überfällig | Archive the invoice from Acme unless it is overdue
+de | Ist die rote Lampe billiger als die blaue? | Is the red lamp cheaper than the blue one?
+nl | Is er een gele lamp? | Is there a yellow lamp?
+nl | Heeft het hotel een zwembad? | Does the hotel have a pool?
+nl | Als de rode lamp minder dan 30 euro kost, leg hem in de winkelwagen | If the red lamp costs less than 30 euro, add it to the cart
+nl | Is de factuur van Nordlys betaald? | Is the invoice from Nordlys paid?
+nl | Annuleer alle bestellingen die niet verzonden zijn | Cancel all orders that are not sent
+fr | La facture est payée ? | Is the invoice paid?
+fr | La facture de Nordlys est-elle payée ? | Is the invoice from Nordlys paid?
+fr | Est-ce que la facture de Nordlys est payée ? | Is the invoice from Nordlys paid?
+fr | Y a-t-il une lampe jaune ? | Is there a yellow lamp?
+fr | L'hôtel a-t-il une piscine ? | Does the hotel have a pool?
+fr | Ajoute la lampe rouge au panier si elle coûte moins de 30 euros, sinon ajoute la bleue | Add the red lamp to the cart if it costs less than 30 euros, otherwise add the blue one
+fr | Ajoute au panier toutes les lampes qui coûtent moins de 30 euros | Add to the cart all lamps that cost less than 30 euros
+fr | Annule toutes les commandes qui n'ont pas été expédiées | Cancel all orders that are not shipped
+fr | Envoie un message à tous ceux qui sont en ligne | Send a message to all people who are online
+es | ¿Está pagada la factura de Nordlys? | Is the invoice from Nordlys paid?
+es | ¿La factura de Nordlys está pagada? | Is the invoice from Nordlys paid?
+es | ¿Hay una lámpara amarilla? | Is there a yellow lamp?
+es | ¿Tiene piscina el hotel? | Does the hotel have pool?
+es | ¿El hotel tiene piscina? | Does the hotel have pool?
+es | Añade la lámpara roja al carrito si cuesta menos de 30 euros, si no, añade la azul | Add the red lamp to the cart if it costs less than 30 euros, otherwise add the blue one
+es | Cancela todos los pedidos que no han sido enviados | Cancel all orders that are not sent
+es | Archiva todas las facturas que no están pagadas | Archive all invoices that are not paid
+it | È pagata la fattura di Nordlys? | Is the invoice from Nordlys paid?
+it | La fattura di Nordlys è pagata? | Is the invoice from Nordlys paid?
+it | C'è una lampada gialla? | Is there a yellow lamp?
+it | L'hotel ha una piscina? | Does the hotel have a pool?
+it | Aggiungi la lampada rossa al carrello se costa meno di 30 euro, altrimenti aggiungi quella blu | Add the red lamp to the cart if it costs less than 30 euro, otherwise add the blue one
+it | Annulla tutti gli ordini che non sono stati spediti | Cancel all orders that are not shipped
+it | Se la fattura di Nordlys è pagata, archiviala, altrimenti contrassegnala come urgente | If the invoice from Nordlys is paid, archive it, otherwise mark it as urgent
+pt | A fatura da Nordlys está paga? | Is the invoice from Nordlys paid?
+pt | Há uma lâmpada amarela? | Is there a yellow lamp?
+pt | O hotel tem piscina? | Does the hotel have pool?
+pt | Adicione a lâmpada vermelha ao carrinho se custar menos de 30 euros, senão adicione a azul | Add the red lamp to the cart if it costs less than 30 euros, otherwise add the blue one
+pt | Cancele todos os pedidos que não foram enviados | Cancel all orders that are not sent
+pt | Arquive todas as faturas que não estão pagas | Archive all invoices that are not paid
+de | Schicke eine Nachricht an alle, die online sind | Send a message to all people who are online
+nl | Stuur een bericht aan iedereen die online is | Send a message to everyone who is online
+fr | Envoie un message à tout le monde sauf Tom | Send a message to everyone except Tom
+es | Envía un mensaje a todos los que están en línea | Send a message to all people who are online
+it | Manda un messaggio a tutti quelli che sono online | Send a message to all people who are online
+pt | Envie uma mensagem a todos os que estão online | Send a message to all people who are online
+sv | Skicka ett meddelande till alla som inte är inloggade | Send a message to all people who are not online
+no | Slett alle oppgaver bortsett fra de som er ferdige | Delete all tasks except the ones that are done
+it | Mettila nel carrello | Add it to the cart
+fr | Mets-la dans le panier | Add it to the cart
+es | Ponla en el carrito | Add it to the cart
+pt | Coloque-a no carrinho | Add it to the cart
+de | Lösche alle E-Mails außer den ungelesenen | Delete all emails except the unread ones
+fr | Supprime tous les e-mails sauf les non lus | Delete all emails except the unread ones

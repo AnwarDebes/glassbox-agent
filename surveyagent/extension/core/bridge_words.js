@@ -141,7 +141,7 @@ not|ikke|inte/ej|ikke|nicht/kein/keine/keinen|niet/geen|pas/ne pas|no|non|não
 if|hvis/dersom/om|om/ifall|hvis|wenn/falls|als/indien|si/s'il|si|se|se
 only|bare/kun|bara/endast|kun/bare|nur|alleen/slechts|seulement/uniquement|solo/sólo/solamente/únicamente|solo/soltanto/solamente|só/somente/apenas
 also|også|också/även|også|auch|ook|aussi/également|también|anche|também
-the|den/det/de|den/det/de|den/det/de|der/die/das/den/dem|de/het|le/la/les/l'|el/la/los/las/lo|il/lo/la/i/gli/le/l'|o/a/os/as
+the|den/det/de|den/det/de|den/det/de|der/die/das/den/dem|de/het|le/la/les/l'/celui/celle/ceux/celles|el/la/los/las/lo|il/lo/la/i/gli/le/l'/quello/quella/quelli/quelle|o/a/os/as
 a|en/et/ei|en/ett|en/et|ein/eine/einen/einem/einer/eines|een|un/une|un/una/unos/unas|un/uno/una/un'|um/uma/uns/umas
 my|min/mitt/mi/mine|min/mitt/mina|min/mit/mine|mein/meine/meinen/meinem/meiner/meines|mijn|mon/ma/mes|mi/mis|il mio/la mia/i miei/le mie/mio/mia/miei/mie|o meu/a minha/os meus/as minhas/meu/minha/meus/minhas
 his|hans|hans|hans|sein/seine/seinen/seinem/seiner|zijn|son/sa/ses|su/sus|suo/sua/suoi/sue|seu/sua/seus/suas
@@ -150,8 +150,11 @@ their|deres|deras|deres|deren|hun|leur/leurs|-|loro|deles
 our|vår/vårt/våre|vår/vårt/våra|vores|unser/unsere/unseren/unserem/unserer|ons/onze|notre/nos|nuestro/nuestra/nuestros/nuestras|nostro/nostra/nostri/nostre|nosso/nossa/nossos/nossas
 this|denne/dette|den här/det här/denna/detta|denne/dette|dieser/diese/dieses/diesen/diesem|deze/dit|ce/cet/cette/ces|este/esta/estos/estas/esto|questo/questa/questi/queste|este/esta/estes/estas/esse/essa/isto
 that|at|att|at|dass/daß|dat|que/qu'|que|che|que
-it|den/det|den/det|den/det|es|het|-|-|-|-
+it|den/det|den/det|den/det|es/sie/ihn|het/hem|-|-|-|-
+him|ham|honom|ham|ihm|-|-|-|-|-
+them|dem|dem|dem|ihnen|hen/ze|-|-|-|-
 all|alle/alt|alla/allt|alle/alt|alle/alles/allen/sämtliche|alle/alles|tous/toutes/tout/tous les/toutes les|todos/todas/todo/toda/todos los/todas las|tutti/tutte/tutto/tutta/tutti i/tutte le/tutti gli|todos/todas/tudo/todos os/todas as
+everyone|alle sammen|allihop/allesammans|allesammen/alle sammen|jedermann/alle zusammen|iedereen|tout le monde|todo el mundo|-|todo mundo/toda a gente/todo o mundo
 every|hver/hvert|varje|hver/hvert|jeder/jede/jedes/jeden/jedem|elk/elke/ieder/iedere|chaque|cada|ogni|cada
 both|begge|båda|begge|beide/beiden|beide|les deux/tous les deux|ambos/ambas/los dos/las dos|entrambi/entrambe|ambos/ambas/os dois/as duas
 who|som/hvem|som/vem|som/hvem|wer|wie/die|qui|quien/que|chi/che|quem/que
@@ -433,6 +436,75 @@ tracking|sporing|spårning|sporing|verfolgung/tracking|tracking/volgen van|suivi
 record|journal/pasientjournal|journal/patientjournal|journal/patientjournal|akte/patientenakte/krankenakte|dossier/patiëntendossier|dossier/dossier médical/dossier du patient|ficha/ficha del paciente/historial/expediente|cartella clinica/scheda del paziente|prontuário/ficha do paciente
 login page|innloggingsside|inloggningssida|loginside|anmeldeseite/login-seite|inlogpagina/aanmeldpagina|page de connexion|página de inicio de sesión|pagina di accesso/pagina di login|página de login
 home page|startside/hjemmeside/forside|startsida/hemsida|startside/hjemmeside/forside|startseite|startpagina|page d'accueil|página de inicio/página principal|pagina iniziale/home page|página inicial
+hotel|hotell|hotell|hotel|hotel/hotels|hotel/hotels|hôtel|hotel|hotel/albergo|hotel/hotéis
+pool|basseng/svømmebasseng|pool/simbassäng|pool/svømmebassin/swimmingpool|pool/schwimmbad|zwembad|piscine|piscina/alberca|piscina|piscina
+train|tog|tåg|tog|zug/züge|trein|train|tren/trenes|treno|trem/trens/comboio
+seat|sete|säte|sæde|sitzplatz/sitzplätze/sitz|stoel/zitplaats|siège/place|asiento|-|assento
+dish|rett/retter|rätt/rätter/maträtt|ret/retter|gericht/gerichte|gerecht/gerechten|plat|plato|piatto|prato
+teacher|lærer|lärare|lærer|lehrer/lehrerin|leraar/lerares/docent|professeur/enseignant|profesor/profesora|insegnante/professore|professor/professora
+student|student/elev|student/elev|studerende/elev|student/studentin/schüler|student/leerling|étudiant/élève|estudiante/alumno|studente/studentessa|estudante/aluno
+child|barn|barn|barn/børn|kind/kinder|kind/kinderen|enfant|niño/niña|bambino/bambina|criança
+car|bil|bil|bil|auto/autos/wagen|auto/auto's|voiture|coche/carro/auto|auto/macchina|carro
+house|hus|hus|hus/huse|haus/häuser|huis/huizen|maison|casa|casa|casa
+apartment|leilighet|lägenhet|lejlighed|wohnung|appartement/appartementen|appartement|apartamento/piso|appartamento|apartamento
+garden|hage|trädgård|have/haver|garten/gärten|tuin|jardin|jardín|giardino|jardim/jardins
+kitchen|kjøkken|kök|køkken|küche|keuken|cuisine|cocina|cucina|cozinha
+shoe|sko|sko/skor|sko|schuh/schuhe|schoen/schoenen|chaussure|zapato|scarpa/scarpe|sapato
+shirt|skjorte|skjorta/skjortor|skjorte|hemd/hemden|overhemd/shirt|chemise|camisa|camicia/camicie|camisa
+dress|kjole|klänning|kjole|kleid/kleider|jurk/jurken|robe|vestido|vestito/abito|vestido
+jacket|jakke|jacka/jackor|jakke|jacke/jacken|jas/jack|veste|chaqueta|giacca/giacche|jaqueta/casaco
+bag|veske/pose|väska/väskor|taske|tasche/taschen|tas/tassen|sac|bolso/bolsa|borsa/borse|bolsa
+computer|datamaskin/pc|dator|computer|computer/rechner|computer|ordinateur|ordenador/computadora|computer|computador
+laptop|bærbar pc/laptop|bärbar dator/laptop|bærbar computer/laptop|laptop/notebook|laptop|ordinateur portable|portátil|portatile/laptop|notebook/laptop/portátil
+screen|skjerm|skärm|skærm|bildschirm/monitor|scherm|écran|pantalla|schermo|tela/ecrã
+keyboard|tastatur|tangentbord|tastatur|tastatur|toetsenbord|clavier|teclado|tastiera|teclado
+mouse|mus|mus/möss|mus|maus/mäuse|muis/muizen|souris|ratón|mouse|rato
+battery|batteri|batteri|batteri|akku/batterie|batterij/accu|batterie|batería|batteria|bateria
+charger|lader|laddare|oplader|ladegerät|oplader|chargeur|cargador|caricatore/caricabatterie|carregador
+camera|kamera|kamera|kamera|kamera|camera|appareil photo/caméra|cámara|fotocamera/telecamera|câmera
+kettle|vannkoker|vattenkokare|elkedel/kedel|wasserkocher|waterkoker|bouilloire|hervidor|bollitore|chaleira
+toaster|brødrister|brödrost|brødrister|toaster|broodrooster|grille-pain|tostadora|tostapane|torradeira
+chair|stol|stol|stol|stuhl/stühle|stoel/stoelen|chaise|silla|sedia/sedie|cadeira
+desk|skrivebord|skrivbord|skrivebord|schreibtisch|bureau|-|escritorio|scrivania|escrivaninha
+bed|seng|säng|seng|bett/betten|bed/bedden|lit|cama|-|cama
+sofa|sofa|soffa/soffor|sofa|sofa|sofa|canapé|sofá|divano|sofá
+newspaper|avis|tidning|avis|zeitung|krant/kranten|journal/journaux|-|giornale|jornal/jornais
+magazine|magasin/tidsskrift|tidskrift/magasin|magasin/blad|zeitschrift/magazin|tijdschrift/tijdschriften|magazine|revista|rivista|revista
+toy|leke/leketøy|leksak|legetøj|spielzeug|speelgoed|jouet|juguete|giocattolo|brinquedo
+gift|gave|present/gåva|gave|geschenk/geschenke|cadeau/cadeaus|cadeau/cadeaux|regalo|regalo|presente
+flower|blomst|blomma/blommor|blomst|blume/blumen|bloem/bloemen|fleur|flor/flores|fiore|flor/flores
+tree|trær|träd|træ/træer|baum/bäume|boom/bomen|arbre|árbol|albero|árvore
+dog|hund|hund|hund|hund/hunde|hond/honden|chien|perro|cane/cani|cachorro/cão
+cat|katt|katt|kat|katze/katzen|kat/katten|-|gato|gatto|gato
+fish|fisk|fisk|fisk|fisch/fische|vis/vissen|poisson|pescado/pez|pesce|peixe
+bread|brød|bröd|brød|brot/brote|brood|pain|pan|pane|pão
+milk|melk|mjölk|mælk|milch|melk|lait|leche|latte|leite
+egg|egg|ägg|æg|ei/eier|ei/eieren|oeuf/œuf|huevo|uovo/uova|ovo
+cheese|ost|ost|ost|käse|kaas|fromage|queso|formaggio|queijo
+apple|eple/epler|äpple/äpplen|æble/æbler|apfel/äpfel|appel/appels|pomme|manzana|mela/mele|maçã
+coffee|kaffe|kaffe|kaffe|kaffee|koffie|café|café|caffè|café
+tea|te|te|te|tee|thee|thé|té|tè|chá
+water|vann|vatten|vand|wasser|water|eau|agua|acqua|água
+wine|vin|vin|vin|wein/weine|wijn/wijnen|vin|vino|vino|vinho
+beer|øl|öl|øl|bier/biere|bier|bière|cerveza|birra|cerveja
+sugar|sukker|socker|sukker|zucker|suiker|sucre|azúcar|zucchero|açúcar
+salt|salt|salt|salt|salz|zout|sel|sal|sale|sal
+rice|ris|ris|ris|reis|rijst|riz|arroz|riso|arroz
+meat|kjøtt|kött|kød|fleisch|vlees|viande|carne|carne|carne
+weather|vær|väder/vädret|vejr/vejret|wetter|weer|météo|clima|meteo|clima
+street|gate|gata/gator|gade|straße/straßen|straat/straten|rue|calle|strada|rua
+airport|flyplass/lufthavn|flygplats|lufthavn|flughafen/flughäfen|luchthaven/vliegveld|aéroport|aeropuerto|aeroporto|aeroporto
+station|stasjon|station|station|bahnhof/bahnhöfe/station|station|gare/station|estación/estaciones|stazione|estação/estações
+hospital|sykehus|sjukhus|hospital/sygehus|krankenhaus/krankenhäuser|ziekenhuis/ziekenhuizen|hôpital/hôpitaux|hospital|ospedale|hospital
+library|bibliotek|bibliotek|bibliotek|bibliothek/bücherei|bibliotheek/bibliotheken|bibliothèque|biblioteca|biblioteca|biblioteca
+museum|museum/museet/museer|museum/museet/museer|museum/museet|museum/museen|museum/musea|musée|museo|museo|museu
+park|park|park|park|park/parks|park/parken|parc|parque|parco/parchi|parque
+beach|strand|strand/stränder|strand|strand/strände|strand/stranden|plage|playa|spiaggia/spiagge|praia
+salary|lønn|lön|løn|gehalt/gehälter|salaris/salarissen|salaire|salario/sueldo|stipendio|salário
+boss|-|-|-|chef/chefin|baas|patron/chef|jefa|capo|chefe
+colleague|kollega/kolleger|kollega/kollegor|kollega/kolleger|kollege/kollegin/kollegen|collega/collega's|collègue|colega/compañero|collega/colleghi|colega
+interview|intervju/jobbintervju|intervju|interview|interview/vorstellungsgespräch|interview/sollicitatiegesprek|entretien|entrevista|colloquio|entrevista
+loan|lån|lån|lån|darlehen|lening/leningen|prêt|préstamo|prestito|empréstimo
 [states]
 red|rød|röd|rød|rot|rood/rode|rouge|rojo|rosso|vermelho
 blue|blå|blå|blå|blau|blauw|bleu|azul|blu|azul
@@ -536,6 +608,21 @@ nine|ni|nio|ni|neun|negen|neuf|nueve|nove|nove
 ten|ti|tio|ti|zehn|tien|dix|diez|dieci|dez
 twelve|tolv|tolv|tolv|zwölf|twaalf|douze|doce|dodici|doze
 main|hoved|huvud|hoved|haupt|hoofd|principal|principal|principale|principal
+online|pålogget/pålogga/på nett/online|inloggad/inloggade/uppkopplad/online|online/logget på|online/eingeloggt/angemeldet|online/ingelogd|en ligne/connecté/connectée|en línea/conectado/conectada|online/in linea/connesso/connessa|online/on-line/conectado/conectada
+offline|avlogget/frakoblet/offline|utloggad/frånkopplad/offline|offline/logget af|offline/abgemeldet|offline/uitgelogd|hors ligne/déconnecté/déconnectée|sin conexión/desconectado/desconectada|offline/disconnesso/disconnessa/non in linea|offline/off-line/desconectado/desconectada
+shipped|avsendt|avskickad/avskickat/avskickade|afsendt/afsendte|versandt/versendet|verstuurd/verzonden|expédié/expédiée|enviado/enviada|spedito/spedita/spediti/spedite|despachado/despachada/enviado/enviada
+delivered|levert/leverte|levererad/levererat/levererade|leveret/leverede|geliefert/zugestellt|bezorgd/geleverd/afgeleverd|livré/livrée|entregado/entregada|consegnato/consegnata/consegnati/consegnate|entregue/entregues
+sold out|utsolgt/utsolgte|slutsåld/slutsålt/slutsålda|udsolgt/udsolgte|ausverkauft|uitverkocht|épuisé/épuisée/en rupture de stock|agotado/agotada|esaurito/esaurita/esauriti/esaurite|esgotado/esgotada
+in stock|på lager|i lager|på lager|auf lager/vorrätig/lieferbar|op voorraad|en stock|en stock/en existencia|in magazzino/a magazzino|em estoque/em stock
+approved|godkjent/godkjente|godkänd/godkänt/godkända|godkendt/godkendte|genehmigt/freigegeben|goedgekeurd|approuvé/approuvée|aprobado/aprobada|approvato/approvata|aprovado/aprovada
+rejected|avvist/avviste/avslått|avvisad/avvisat/nekad|afvist/afviste/afslået|abgelehnt/abgelehnte|afgewezen/geweigerd|refusé/refusée/rejeté/rejetée|rechazado/rechazada|rifiutato/rifiutata/respinto/respinta|rejeitado/rejeitada/recusado/recusada
+unfinished|uferdig/uferdige|oavslutad/oavslutade/ofärdig/ofärdiga|ufærdig/ufærdige/uafsluttet/uafsluttede|unerledigt/unerledigte/unerledigten/unfertig|onvoltooid/onvoltooide|inachevé/inachevée|inacabado/inacabada/sin terminar|incompiuto/incompiuta|inacabado/inacabada
+delayed|forsinket/forsinkede/forsinka|försenad/försenat/försenade|forsinket/forsinkede|verspätet/verspätete|vertraagd/vertraagde|retardé/retardée|retrasado/retrasada|ritardato|atrasado/atrasada
+assigned|tilordnet|tilldelad/tilldelat|tilknyttet|zugewiesen/zugeteilt|toegewezen|assigné/assignée/attribué/attribuée|asignado/asignada|assegnato/assegnata|atribuído/atribuída
+signed|signert/signerte/underskrevet|signerad/undertecknad/underskriven|signeret/underskrevet|unterschrieben/signiert/unterzeichnet|ondertekend/getekend|signé/signée|firmado/firmada|firmato/firmata|assinado/assinada
+included|inkludert/inkluderte|inkluderad/inkluderat/ingår|inkluderet/inkluderede|inbegriffen/enthalten/inklusive|inbegrepen/inclusief|inclus/incluse/compris/comprise|incluido/incluida|incluso/inclusa/inclusi/compreso/compresa|incluído/incluída/incluso
+allowed|tillatt/tillatte|tillåten/tillåtet/tillåtna|tilladt/tilladte|erlaubt/gestattet|toegestaan|autorisé/autorisée/admis/admise/permis|permitido/permitida|permesso/ammesso/ammessa/ammessi/consentito|permitido/permitida
+due|forfaller|förfaller|forfalder|fällig/fällige|vervalt/vervallen|échoit|vence/vencen|scade/scadono|vence/vencem
 [polite]
 please|vær så snill å/vær så snill/vennligst/er du snill/takk/kan du/kunne du/jeg vil at du skal/jeg vil/jeg ønsker å/jeg trenger å/du må/jeg skal/vi skal/vi vil/jeg har lyst til å/jeg må|snälla/var snäll och/tack/kan du/skulle du kunna/jag vill att du/jag vill/jag behöver/jag ska/vi ska/vi vill/jag skulle vilja/jag måste|venligst/vær venlig at/tak/kan du/kunne du/jeg vil gerne have at du/jeg vil gerne/jeg vil/jeg skal/vi skal/vi vil/vi vil gerne|bitte/danke/kannst du/können sie/könntest du/könnten sie/ich möchte/ich will/ich möchte dass du/würdest du/wir möchten/wir wollen/ich muss/wir müssen|alsjeblieft/alstublieft/graag/kun je/kunt u/zou je/ik wil dat je/ik wil/wil je/bedankt/ik wil graag/we willen/ik zou graag/ik moet|s'il te plaît/s'il vous plaît/merci de/merci/peux-tu/pouvez-vous/pourrais-tu/pourriez-vous/je veux que tu/je veux/je voudrais/veuillez/est-ce que tu peux/nous voulons/nous voudrions/on veut/je dois|por favor/puedes/puede/podrías/podría/quiero que/quiero/quisiera/me gustaría/necesito/gracias/queremos/nos gustaría/tengo que|per favore/per piacere/puoi/può/potresti/potrebbe/voglio che tu/voglio/vorrei/ho bisogno di/grazie/vogliamo/vorremmo/devo|por favor/você pode/pode/podes/poderia/quero que/quero/gostaria de/preciso/obrigado/obrigada/queremos/gostaríamos de/preciso de/tenho que
 [first]

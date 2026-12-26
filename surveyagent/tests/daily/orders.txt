@@ -360,3 +360,46 @@ facts?v=mail | Delete all mails. Keep the ones from Tom. | delete Eva, delete Ba
 facts?v=mail | Delete all read mails except the one from Eva | delete Anna, !delete Eva, !delete Tom, !delete Bank, !delete Groupon
 facts?v=hotels | Book all hotels except the ones that cost more than $130 | book Borealis, book Cirrus, !book Aurora
 facts?v=bills | Archive all invoices and leave the Acme one alone | archive Nordlys, archive Fjord, !archive Acme
+# Conditions, yes/no questions and lists with a restriction in ten languages, on pages in the same language and on English ones
+facts?v=bills&lang=no | Er fakturaen fra Nordlys betalt? | =Yes
+facts?v=bills&lang=no | Hvis fakturaen fra Nordlys er betalt, arkiver den, ellers merk den som haster | archive Nordlys, !urgent
+facts?v=bills&lang=no | Arkiver alle fakturaer som er betalt | archive Nordlys, !archive Acme, !archive Fjord
+facts?v=bills&lang=no | Arkiver alle ubetalte fakturaer | archive Acme, archive Fjord, !archive Nordlys
+facts?v=tasks&lang=no | Slett alle oppgavene som er ferdige | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=mail&lang=no | Slett alle e-poster unntatt den fra Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=team&lang=no | Send en melding til alle som er pålogget: "Lunsj?" | message Anna: Lunsj?, message Eva: Lunsj?, !message Tom
+facts?v=orders&lang=no | Avbestill alle bestillinger som ikke er sendt | cancel order Kettle, !cancel order Desk, !cancel order Red
+facts?v=bills&lang=sv | Om fakturan från Nordlys är betald, arkivera den | archive Nordlys, !archive Acme
+facts?v=tasks&lang=sv | Ta bort alla uppgifter som är klara | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=tasks&lang=da | Slet alle opgaver, der er færdige | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=bills&lang=da | Er fakturaen fra Acme betalt? | =No
+facts?v=bills&lang=de | Ist die Rechnung von Nordlys bezahlt? | =Yes
+facts?v=bills&lang=de | Ist die Rechnung von Acme bezahlt? | =No
+facts?v=bills&lang=de | Wenn die Rechnung von Acme überfällig ist, sende eine Erinnerung | send reminder Acme, !send reminder Nordlys
+facts?v=bills&lang=de | Archiviere alle Rechnungen, die nicht bezahlt sind | archive Acme, archive Fjord, !archive Nordlys
+facts?v=tasks&lang=de | Lösche alle Aufgaben, die erledigt sind | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=mail&lang=de | Lösche alle E-Mails außer der von Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=hotels&lang=de | Buche alle Hotels, die einen Pool haben | book Aurora, !book Borealis, !book Cirrus
+facts?v=hotels&lang=de | Wenn Aurora einen Pool hat, buche es, sonst buche Cirrus | book Aurora, !book Cirrus
+facts?v=orders&lang=nl | Annuleer alle bestellingen die niet verzonden zijn | cancel order Kettle, !cancel order Desk, !cancel order Red
+facts?v=bills&lang=nl | Is de factuur van Nordlys betaald? | =Yes
+facts?v=bills&lang=fr | La facture de Nordlys est-elle payée ? | =Yes
+facts?v=bills&lang=fr | Si la facture de Nordlys est payée, archive-la, sinon marque-la comme urgente | archive Nordlys, !urgent
+facts?v=bills&lang=fr | Archive toutes les factures qui ne sont pas payées | archive Acme, archive Fjord, !archive Nordlys
+facts?v=mail&lang=fr | Supprime tous les e-mails sauf celui de Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=tasks&lang=fr | Supprime toutes les tâches qui sont terminées | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=bills&lang=es | ¿Está pagada la factura de Nordlys? | =Yes
+facts?v=bills&lang=es | Archiva todas las facturas que no están pagadas | archive Acme, archive Fjord, !archive Nordlys
+facts?v=orders&lang=es | Cancela todos los pedidos que no han sido enviados | cancel order Kettle, !cancel order Desk, !cancel order Red
+facts?v=hotels&lang=es | Reserva todos los hoteles que cuestan menos de $130 | book Borealis, book Cirrus, !book Aurora
+facts?v=bills&lang=it | Archivia tutte le fatture che non sono pagate | archive Acme, archive Fjord, !archive Nordlys
+facts?v=mail&lang=it | Elimina tutte le email tranne quella di Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=bills&lang=pt | Arquive todas as faturas que não estão pagas | archive Acme, archive Fjord, !archive Nordlys
+facts?v=bills&lang=pt | A fatura da Nordlys está paga? | =Yes
+facts?v=bills | Archiviere alle Rechnungen, die nicht bezahlt sind | archive Acme, archive Fjord, !archive Nordlys
+facts?v=bills | Hvis fakturaen fra Nordlys er betalt, arkiver den, ellers merk den som haster | archive Nordlys, !urgent
+facts?v=tasks | Supprime toutes les tâches qui sont terminées | delete Buy milk, delete Pay rent, !delete Call Eva
+shop | Añade la lámpara roja al carrito si cuesta menos de $30, si no, añade la azul | red, !blue
+shop | Legg alle lampene unntatt den røde i handlekurven | blue, green, !red, !chair
+facts?v=team | Send a message to everyone who is online: "Lunch?" | message Anna: Lunch?, message Eva: Lunch?, !message Tom
+facts?v=tasks | Remove all tasks that are done | delete Buy milk, delete Pay rent, !delete Call Eva
