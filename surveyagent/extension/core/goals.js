@@ -5,8 +5,7 @@
   const SITES = {youtube: 'www.youtube.com', google: 'www.google.com', gmail: 'mail.google.com', wikipedia: 'www.wikipedia.org', facebook: 'www.facebook.com', instagram: 'www.instagram.com',
     twitter: 'x.com', reddit: 'www.reddit.com', linkedin: 'www.linkedin.com', netflix: 'www.netflix.com', spotify: 'open.spotify.com', amazon: 'www.amazon.com', github: 'github.com',
     tiktok: 'www.tiktok.com', twitch: 'www.twitch.tv', ebay: 'www.ebay.com', imdb: 'www.imdb.com', stackoverflow: 'stackoverflow.com', pinterest: 'www.pinterest.com', whatsapp: 'web.whatsapp.com',
-    chatgpt: 'chatgpt.com', outlook: 'outlook.live.com', 'google maps': 'www.google.com/maps', 'google translate': 'translate.google.com', nrk: 'www.nrk.no', vg: 'www.vg.no', dagbladet: 'www.dagbladet.no',
-    finn: 'www.finn.no', komplett: 'www.komplett.no', prisjakt: 'www.prisjakt.no', elkjop: 'www.elkjop.no', 'elkj\u00f8p': 'www.elkjop.no', power: 'www.power.no', yr: 'www.yr.no'};
+    outlook: 'outlook.live.com', 'google maps': 'www.google.com/maps', 'google translate': 'translate.google.com'};  // all others: data/sites.txt
   const low = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
   const off1 = (a, b) => { if (a === b) return true; if (a.length < 6 || Math.abs(a.length - b.length) > 1) return false;
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
@@ -51,7 +50,7 @@
     if (globalThis.gbxLongGoal && (w = gbxLongGoal(s))) return w;
 
     // --- sites
-    if ((w = gbxSite(s)) && !/^(?:finn|vg|yr|nrk)$/i.test(s)) return [open(w.host)];
+    if ((w = gbxSite(s))) return [open(w.host)];
     if (m(OPEN + ' ' + THE + '(.+?)') && (w = gbxSite(r[1]))) return [open(w.host)];
     if (m('(?:log ?in|sign in|logg inn)(?: to| on| p\u00e5)? (.+)') && (w = gbxSite(r[1]))) return [open(w.host), {type: 'login', text: 'Log in with the saved login'}];
 

@@ -47,6 +47,12 @@ TASKS = {
     "When is the library in Fjordside open on Saturday?": ([], r"10:00.*16:00"),
     "What is the phone number of Fjordside Library?": ([], r"\+47 55 00 12 34"),
     "How tall is Mount Fuji?": ([], r"3,776"),
+    # no shop and no board is named: what the web search names is compared. Lids and prices in another currency do not count
+    "Find the cheapest kettle": (["looked at Kettle Basic"], r"Lowest: \$24\.50 at sudhome"),
+    # "text | page": the task starts on that page, which looks right but does not have what is asked for
+    "Find the cheapest toaster | shop.html": (["looked at Toaster"], r"Lowest: \$22\.00 at nordhome"),
+    "How tall is Mount Fuji? | shop.html": ([], r"3,776"),
+    "Find jobs as a nurse in Lima": ([], r"(?s)(?=.*School nurse)(?=.*Nurse, night shift)(?=.*Head nurse)(?!.*Truck driver)"),
 }
 # the club: task, facts, what the site holds already, limits, what it must have received (None: nothing at all), how the task must end
 CLUB = {
@@ -100,7 +106,7 @@ async def main():
             took, did = time.time() - t0, []
             for p in reversed(rig.ctx.pages):
                 try:
-                    if "town.example" in p.url:
+                    if ".example" in p.url:
                         did = await p.evaluate(DID)
                         break
                 except Exception:  # noqa: BLE001
@@ -114,7 +120,7 @@ async def main():
 
         for text, (want, answer) in TASKS.items():
             if not names or any(n in text.lower() for n in names):
-                await one(text, text, MAYA + CARD, {}, "bypass", "", lambda x, did: x["status"] == "done" and fits(did, want) and (not answer or re.search(answer, " ".join(x["out"]), re.S)))
+                await one(text, text.split(" | ")[0], MAYA + CARD, {}, "bypass", "/" + text.split(" | ")[1] if " | " in text else "", lambda x, did: x["status"] == "done" and fits(did, want) and (not answer or re.search(answer, " ".join(x["out"]), re.S)))
         for name, (text, facts, put, perm, want, end) in CLUB.items():
             if not names or any(n in ("club " + name).lower() for n in names):
                 await one("club: " + name, text, facts, put, perm, "/club.html", lambda x, did: x["status"] == end and fits([d for d in did if d.startswith("club: ")], want or []) and "with news" not in " ".join(did))

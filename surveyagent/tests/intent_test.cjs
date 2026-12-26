@@ -54,8 +54,8 @@ is('find me mester beast channel', 'sitesearch', {site: 'www.youtube.com', q: 'm
 is('search youtube for mister beast', 'sitesearch', {q: 'mister beast'}); is('Search for lofi music on yotube', 'sitesearch', {q: 'lofi music'});
 is('open youtube', 'open', {url: 'https://www.youtube.com/'}); is('Find me cheap flights', 'search', {q: 'cheap flights'});
 is('click inside youtube', 'click', {'target.text': 'youtube'});
-is('compare the price of airpods pro on elkjop, power and prisjakt', 'long', {goal: 'compare', q: 'airpods pro', hosts: ['www.elkjop.no', 'www.power.no', 'www.prisjakt.no']});
-is('find the cheapest sofa on finn', 'long', {goal: 'cheapest', q: 'sofa', hosts: ['www.finn.no']}); is('research tsetlin machines from 4 sources', 'long', {goal: 'research', max: 4});
+is('compare the price of airpods pro on elkjop, power and prisjakt', 'long', {goal: 'compare', q: 'airpods pro', hosts: ['site:elkjop', 'site:power', 'site:prisjakt']}); is('compare the price of a desk fan on ebay and amazon', 'long', {goal: 'compare', q: 'desk fan', hosts: ['www.ebay.com', 'www.amazon.com']});
+is('find the cheapest sofa on finn', 'long', {goal: 'cheapest', q: 'sofa', hosts: ['site:finn']}); is('find the cheapest desk fan', 'long', {goal: 'cheapest', q: 'desk fan', hosts: []}); is('research tsetlin machines from 4 sources', 'long', {goal: 'research', max: 4});
 is('go through the first 200 products', 'long', {goal: 'each', max: 200}); is('collect all titles from every page', 'long', {goal: 'collect'}); is('Repeat 1000 times', 'repeat', {times: 1000});
 is('Be nice to the survey', 'unknown'); is('hello', 'unknown');
 // a secret never stays in the text that is kept

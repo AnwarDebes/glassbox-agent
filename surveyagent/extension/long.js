@@ -17,12 +17,25 @@ async function goTo(t, url) {
 const probe = async (t, step) => { const rs = await callPage(t, step, {}, [0]).catch(e => [{ok: false, why: String(e.message || e)}]); return rs[0] || {ok: false, why: 'The page did not answer'}; };
 const again = async (n, f) => { let r; for (let i = 0; i < n; i++) { r = await f(); if (r && r.ok) return r; await sleep(300 * (i + 1)); } return r; };
 
+// Where prices are looked up: the websites that are named; else the page in front; else the shop the person chose under Controls; else the shops a web search names.
+// Gives null when pursueLong can begin, or the result of the task.
+async function placesFor(t, s) {
+  const asMission = () => { Object.assign(s, {type: 'mission', text: s.src, st: null, rest: undefined, subs: undefined}); return E.steps.mission(t, s); };
+  if (s.hosts.some(h => /^site:/.test(h))) { if (E.tables) await E.tables(); const land = E.land ? E.land() : '', l = s.hosts.map(h => { if (!/^site:/.test(h)) return h; const x = globalThis.gbxSiteOf && gbxSiteOf(h.slice(5), land); return x && (x.how === 'name' || x.score >= 5) ? x.host : ''; });
+    if (!l.every(Boolean)) return s.src ? asMission() : {ok: false, why: 'I do not know the website \u201c' + s.hosts[l.indexOf('')].slice(5) + '\u201d'}; s.hosts = l; }
+  if (s.hosts.length) return null;
+  if (s.src && !s.looked && E.hereFirst && await E.hereFirst(t, s)) { s.looked = 1; const was = {type: s.type, text: s.text}, r = await asMission(); if (r.ok || r.stop || !r.none) return r; Object.assign(s, was, {st: null, rest: undefined, subs: undefined}); E.log(t, {t: 'note', text: 'It is not on this page, so I look in shops.'}); }
+  const mine = E.mySites && E.mySites().shopping; if (mine) { s.hosts = [hostOf(/^https?:/.test(mine) ? mine : 'https://' + mine)]; return null; }
+  const l = await E.webPages(t, globalThis.gbxQueryOf ? gbxQueryOf(s.src || s.q) : s.q, {shop: true}); if (!l.length) return {ok: false, why: l.why ? 'I could not search the web: ' + l.why : 'I found no shop for \u201c' + s.q + '\u201d'};
+  s.pages = l; s.hosts = l.map(x => x.host); E.log(t, {t: 'note', text: 'No shop is named, so I compare what the web search found: ' + s.hosts.map(h => h.replace(/^www\./, '')).join(', ') + '.'}); return null;
+}
+
 // o: {M, H} the eyes and hands of the mission this work is done for, top: the step the panel shows
 async function pursueLong(t, s, o = {}) {
   const g = {goal: s.goal, q: s.q, read: s.read}, top = o.top || s;
   if (!s.st) {
     const url = (await chrome.tabs.get(t.tabId)).url;
-    s.st = {pile: s.goal === 'compare' || s.goal === 'cheapest' ? s.hosts.map(h => ({host: h})) : [], seen: [], notes: [], skipped: [], list: url, page: 1, next: '', gathered: false, on: s.goal === 'collect' ? {url} : null, noted: false, fail: {}, waits: 0, actions: 0};
+    s.st = {pile: s.goal === 'compare' || s.goal === 'cheapest' ? s.hosts.map((h, i) => s.pages ? {host: h, href: s.pages[i].href, page: 1} : {host: h}) : [], seen: [], notes: [], skipped: [], list: url, page: 1, next: '', gathered: false, on: s.goal === 'collect' ? {url} : null, noted: false, fail: {}, waits: 0, actions: 0};
     if ((s.goal === 'each' || s.goal === 'collect') && !readable(url)) return {ok: false, why: 'Open the page with the list first'};
   }
   const st = s.st, seenSet = new Set(st.seen); let quick = 0;
@@ -67,7 +80,7 @@ async function pursueLong(t, s, o = {}) {
         st.pile.push(...fresh.slice(0, room)); st.gathered = true; if (s.goal === 'each') { st.next = fresh.length ? r.next || '' : ''; st.list = tab.url; } if (!fresh.length) st.why = 'the page shows no list'; act(t, {what: 'gather', kind: 'list', label: fresh.length + ' on page ' + st.page, rule: ''}); }
     } else if (a === 'next_item') {
       const x = st.pile.shift(); st.on = x; st.noted = false; st.waits = 0;
-      if (x.host) { await ownTab(t, 'about:blank', tab.active && !t.auto);
+      if (x.host && !x.page) { await ownTab(t, 'about:blank', tab.active && !t.auto);
         const sub = {type: 'goal', text: 'Search ' + x.host, subs: []}; r = await pursue(t, sub, {goal: 'find', q: s.q, host: x.host, only: true}).catch(e => { if (e === STOP) throw e; return {ok: false, why: String(e.message || e)}; });
         if (r.stop) return r; if (!r.ok) { st.why = r.why; st.fail = {take_note: 2}; continue; } }
       else if (x.key) { r = await openRow(t, s, st, o.H, x); if (r.stop) return r; if (!r.ok) { st.skipped.push({href: x.label, why: r.why}); st.on = null; r = {ok: true}; } }
@@ -99,7 +112,9 @@ const sameList = (url, st) => String(url).split('#')[0] === String(st.list).spli
 // a cable names it later, or says what it is. Those are left out unless they were asked for.
 const EXTRA = /deksel|etui|veske|kabel|lader|reim|beskytt|propper|hook|holder|stativ|adapter|batteri|reservedel|tilbeh\u00f8r|silikon|\bcase\b|cover|cable|charger|strap|protector|\bstand\b|mount|sleeve|\btips\b|replacement|\bskins?\b|\bfor\b|\btil\b/i;
 const itself = (title, q) => { const w = gbxWords(title), first = gbxWords(q)[0]; const at = w.findIndex(x => x === first || x.startsWith(first)); return at >= 0 && at <= 1 && gbxWords(q).every(x => w.some(y => y === x || (x.length > 4 && y.startsWith(x)))) && (EXTRA.test(q) || !EXTRA.test(title)); };
-const offers = (st, q = '') => { const all = st.notes.flatMap(n => (n.offers || []).map(o => ({...o, host: n.host}))).filter(o => o.price > 0), own = q ? all.filter(o => itself(o.title, q)) : all, l = own.length ? own : all;
+const offers = (st, q = '') => { const all = st.notes.flatMap(n => (n.offers || []).map(o => ({...o, host: n.host}))).filter(o => o.price > 0), own = q ? all.filter(o => itself(o.title, q)) : all, some = own.length ? own : all;
+  // prices in different currencies cannot be compared: the most frequent one counts
+  const cur = o => (a => a && a.cur || '')((globalThis.gbxAmounts && o.raw ? gbxAmounts(o.raw) : [])[0]), n = {}; for (const o of some) n[cur(o)] = (n[cur(o)] || 0) + 1; const most = Object.keys(n).sort((x, y) => n[y] - n[x])[0], l = some.filter(o => cur(o) === most);
   const mid = l.map(o => o.price).sort((x, y) => x - y)[Math.floor(l.length / 2)] || 0; return l.filter(o => o.price >= mid / 3).sort((x, y) => x.price - y.price); };
 
 // ---- "for each lamp, open it, note the price and press Save"
@@ -153,7 +168,8 @@ async function noteDown(t, s, st, o = {}) {
   const x = st.on, bad = why => ({ok: false, why});
   if (s.goal === 'collect') { const r = await again(3, () => probe(t, {type: 'rows'})); if (!r.ok) return bad(r.why); st.next = r.next || '';
     const room = s.max ? s.max - st.notes.length : 1e9, rows = r.rows.slice(0, room).map(x => Object.fromEntries(x)); st.notes.push(...rows); return {ok: true, label: rows.length + ' rows on page ' + st.page}; }
-  if (x.host) { let r; for (let i = 0; i < 8; i++) { r = await probe(t, {type: 'offers', about: s.q}); if (r.ok) break; await sleep(700); }
+  if (x.host) { let r; for (let i = 0; i < (x.page ? 3 : 8); i++) { r = await probe(t, {type: 'offers', about: s.q}); if (r.ok) break; await sleep(700); }
+    if (!r.ok && x.page) { const one = await probe(t, {type: 'item', href: x.href}); if (one.ok && one.price > 0 && gbxFit(s.q, String(one.title)) > 0.8) r = {ok: true, offers: [{title: one.title, price: one.price, href: x.href}]}; }  // a page about one thing
     if (!r.ok) return bad(r.why); st.notes.push({host: x.host, offers: r.offers}); return {ok: true, label: r.offers.length + ' offers on ' + x.host}; }
   if (s.goal === 'research') { await calm(t); const r = await probe(t, {type: 'summary', about: s.q, strict: true}); if (!r.ok) return bad(r.why); const tab = await chrome.tabs.get(t.tabId); st.notes.push({title: tab.title, href: tab.url, text: r.out.split('\n').slice(1, 5).join('\n')}); return {ok: true, label: tab.title}; }
   const r = await again(2, () => probe(t, {type: 'item', field: s.read, href: x.href})); if (!r.ok) return bad(r.why);
@@ -170,14 +186,14 @@ async function findSources(t, s) {
     E.log(t, {t: 'note', text: (r.why || 'Nothing that fits') + ' at ' + hostOf(url) + '. Trying the next source.'}); }
   return {ok: false, why: 'No sources were found'};
 }
-const cell = v => String(v == null ? '' : v).replace(/[\t\n]+/g, ' ');
+const cell = v => String(v == null ? '' : v).replace(/[\t\n]+/g, ' '), priceOf = o => o.raw && o.raw.length < 24 ? o.raw : o.price.toLocaleString();
 function report(t, s, st) {
   const lost = st.skipped.length ? '\n\nSkipped ' + st.skipped.length + ': ' + st.skipped.slice(0, 20).map(x => x.href + ' (' + x.why + ')').join('; ') : '';
   let text, rows = [];
   if (s.goal === 'research') text = 'About \u201c' + s.q + '\u201d, from ' + st.notes.length + ' sources' + (s.max > st.notes.length ? ' (you asked for ' + s.max + '; the other pages found were not really about it)' : '') + '\n\n' + st.notes.map((n, i) => (i + 1) + '. ' + n.title + '\n' + n.text + '\n' + n.href).join('\n\n');
   else if (s.goal === 'compare' || s.goal === 'cheapest') { const all = offers(st, s.q); rows = all.map(o => ({site: o.host.replace(/^www\./, ''), title: o.title, price: o.price, address: o.href}));
-    const site = h => { const l = all.filter(o => o.host === h); return h.replace(/^www\./, '') + '\n' + (l.length ? l.slice(0, 4).map(o => '\u2022 ' + o.price.toLocaleString('nb-NO') + '  ' + o.title).join('\n') : '\u2022 no price found'); };
-    text = '\u201c' + s.q + '\u201d\n\n' + st.notes.map(n => site(n.host)).join('\n\n') + (all[0] ? '\n\nLowest: ' + all[0].price.toLocaleString('nb-NO') + ' at ' + all[0].host.replace(/^www\./, '') + '. Covers, cables and other accessories were left out. Check the model: names that are alike are not always the same thing.' : ''); }
+    const site = h => { const l = all.filter(o => o.host === h), far = l.length ? [] : offers({notes: st.notes.filter(n => n.host === h)}, s.q); return h.replace(/^www\./, '') + '\n' + (far.length ? far.slice(0, 4).map(o => '\u2022 ' + priceOf(o) + '  ' + o.title + ' (another currency, not compared)').join('\n') : l.length ? l.slice(0, 4).map(o => '\u2022 ' + priceOf(o) + '  ' + o.title).join('\n') : '\u2022 no price found'); };
+    text = '\u201c' + s.q + '\u201d\n\n' + st.notes.map(n => site(n.host)).join('\n\n') + (all[0] ? '\n\nLowest: ' + priceOf(all[0]) + ' at ' + all[0].host.replace(/^www\./, '') + '. Covers, cables and other accessories were left out. Check the model: names that are alike are not always the same thing.' : ''); }
   else if (s.reads) { rows = st.notes.map(n => { const {href, ...rest} = n; return href ? {...rest, address: href} : rest; }); const f = s.reads.filter(k => !/^(?:titles?|names?)$/i.test(k)), one = f.length === 1 && !s.acts.length, did = n => { if (!s.acts.length) return []; const miss = s.acts.find(a => n[a] !== 'done'); return [!miss ? (f.length || s.acts.length > 1 ? s.acts.join(', ') + ': done' : 'done') : (s.acts.length > 1 ? miss + ': ' : '') + (n[miss] || 'not done')]; };
     text = st.notes.map(n => '\u2022 ' + n.title + ([...f.map(k => (one ? '' : k + ' ') + (n[k] || 'not found')), ...did(n)].length ? ': ' + [...f.map(k => (one ? '' : k + ' ') + (n[k] || 'not found')), ...did(n)].join(', ') : '')).join('\n');
     if (s.top) { const v = n => { const a = (gbxAmounts(String(n[s.top.by] || '')) || [])[0], d = gbxDays(String(n[s.top.by] || ''), ['en'])[0], x = a ? (a.n === undefined ? a : a.n) : d && /date|day|when|newest|oldest/i.test(s.top.by) ? Date.parse(d.iso) : gbxNumber(String(n[s.top.by] || '').replace(/[^\d.,-]+/g, ' ').trim().split(' ')[0]); return Number.isFinite(x) ? x : null; }, l = st.notes.map(n => [v(n), n]).filter(x => x[0] !== null).sort((p, q) => (q[0] - p[0]) * s.top.dir); if (l[0]) text = 'The ' + s.top.say + ': ' + l[0][1].title + ' (' + l[0][1][s.top.by] + ')\n\n' + text; } }

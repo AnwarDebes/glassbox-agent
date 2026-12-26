@@ -43,15 +43,18 @@
   const THING = '(products?|items?|articles?|results?|videos?|links?|posts?|stories|story|pages?|books?|ads?|jobs?|rows?|produkter|produkt|artikler|artikkel|treff|annonser|annonse)';
   const kind = s => /^(?:video)/i.test(s) ? 'video' : /^(?:link|page)/i.test(s) ? 'link' : 'result';
   const noThe = s => String(s).trim().replace(/^(?:the|a|an|den|det|en|et)\s+/i, '');
-  const hostOfName = s => { const w = globalThis.gbxSite && gbxSite(s); if (w) return w.host; const d = /^(?:https?:\/\/)?((?:[\w-]+\.)+[a-z]{2,})$/i.exec(s.trim()); return d ? d[1].toLowerCase() : ''; };
+  // a website by its name: a known one, an address, or "site:<name>", which is looked up in the table of websites when the work begins (placesFor in long.js)
+  const hostOfName = s => { s = s.trim(); const w = globalThis.gbxSite && gbxSite(s); if (w) return w.host; const d = /^(?:https?:\/\/)?((?:[\w-]+\.)+[a-z]{2,})$/i.exec(s); return d ? d[1].toLowerCase() : /^[\p{L}\p{N}&'.-]+(?: [\p{L}\p{N}&'.-]+){0,2}$/u.test(s) && !/^(?:sale|offer|stock|(?:the |this |my )?(?:page|list|site|website|table|cart|top|left|right|menu|web|internet|market)|here|there|it|them|home|work|time|line)$/i.test(s) ? 'site:' + s : ''; };
+  const bareHosts = l => l.map(h => h.replace(/^(?:www\.|site:)/, '')).join(', ');
   const make = (goal, o, text) => ({type: 'long', goal, max: 0, read: '', ...o, text});
   globalThis.gbxLongGoal = s => {
     let r;
     if ((r = /^(?:compare|sammenlign)(?: the)?(?: (?:prices?|prisen|priser|cost)(?: (?:of|for|on|p\u00e5|av))?)? (.+?) (?:on|at|between|across|from|p\u00e5|hos|mellom) (.+)$/i.exec(s))) {
       const hosts = r[2].split(/\s*(?:,|\band\b|\bog\b|&|\bwith\b)\s*/i).filter(Boolean).map(hostOfName);
-      if (hosts.length > 1 && hosts.every(Boolean)) return [make('compare', {q: noThe(r[1]), hosts}, 'Compare \u201c' + noThe(r[1]) + '\u201d on ' + hosts.map(h => h.replace(/^www\./, '')).join(', '))]; }
-    if ((r = /^(?:find|get|show|open|buy|finn|vis)(?: me| meg)? (?:the |den |det )?(?:cheapest|lowest price (?:for|on|of)|best price (?:for|on|of)|billigste) (.+?)(?: (?:on|at|from|p\u00e5|hos) (\S+))?$/i.exec(s))) {
-      const hosts = r[2] ? [hostOfName(r[2])] : ['www.prisjakt.no', 'www.elkjop.no', 'www.power.no']; if (hosts[0]) return [make('cheapest', {q: noThe(r[1]), hosts}, 'Find the cheapest \u201c' + noThe(r[1]) + '\u201d on ' + hosts.map(h => h.replace(/^www\./, '')).join(', '))]; }
+      if (hosts.length > 1 && hosts.every(Boolean)) return [make('compare', {q: noThe(r[1]), hosts}, 'Compare \u201c' + noThe(r[1]) + '\u201d on ' + bareHosts(hosts))]; }
+    if ((r = /^(?:find|get|show|open|finn|vis)(?: me| meg)? (?:the |den |det )?(?:cheapest|lowest price (?:for|on|of)|best price (?:for|on|of)|billigste) (.+?)(?: (?:on|at|from|p\u00e5|hos) (\S+))?$/i.exec(s))) {
+      const q = noThe(r[1]), hosts = r[2] ? [hostOfName(r[2])] : []; // no shop is named: the page in front, the shop the person chose, or what a web search names. A wish with more to it than a name is a mission.
+      if (r[2] ? hosts[0] : q.split(/\s+/).length < 6 && !/(?<!\p{L})(?:on|in|at|from|to|that|which|who|with|without|under|over|near|for|and|or|this|these|my|p\u00e5|i|fra|til|som|med|under|for|og|eller)(?!\p{L})/iu.test(q)) return [make('cheapest', {q, hosts}, 'Find the cheapest \u201c' + q + '\u201d' + (hosts.length ? ' on ' + bareHosts(hosts) : ''))]; }
     if ((r = /^(?:research|do research on|investigate|read up on|write a report (?:on|about)|make a report (?:on|about)|gather information (?:on|about)|unders\u00f8k) (.+?)(?:,? (?:from|using|with|across|in|fra|med) (\w+) (?:different )?(?:sources?|sites?|pages?|articles?|kilder|sider))?$/i.exec(s)))
       return [make('research', {q: noThe(r[1]), max: num(r[2]) || 3}, 'Read ' + (num(r[2]) || 3) + ' sources about \u201c' + noThe(r[1]) + '\u201d')];
     // "for each product on all pages, open it", "open every product on every page", "go through the first 200 products"
@@ -85,5 +88,5 @@
 
   // The plan shown beforehand.
   globalThis.gbxLongForesee = g => ({each: ['Gather the list on this page', 'Open each one and note ' + (g.read || 'its title and price'), 'Go on to the next page, until there is none', 'Report everything'], collect: ['Note every row on this page', 'Go on to the next page, until there is none', 'Report everything'],
-    compare: (g.hosts || []).map(h => 'Search ' + h.replace(/^www\./, '') + ' and note the prices').concat(['Report the comparison']), research: ['Search for sources', 'Read each one and note the main points', 'Report with the sources'], cheapest: ['Search and note the prices', 'Open the cheapest']}[g.goal] || []).map(text => ({text}));
+    compare: (g.hosts || []).map(h => 'Search ' + h.replace(/^(?:www\.|site:)/, '') + ' and note the prices').concat(['Report the comparison']), research: ['Search for sources', 'Read each one and note the main points', 'Report with the sources'], cheapest: ['Search and note the prices', 'Open the cheapest']}[g.goal] || []).map(text => ({text}));
 })();

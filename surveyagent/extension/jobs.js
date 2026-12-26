@@ -51,11 +51,13 @@ E.like = (a, y) => { E.likes = E.likes.filter(l => l.url !== a.url); if (y !== n
 E.unlike = id => { const l = E.likes.find(x => x.id === id); E.likes = E.likes.filter(x => x !== l); const a = l && E.apps.find(x => x.url === l.url); if (a) { a.liked = undefined; E.saveApp(a); } taste = null; E.touch('likes'); return E.write({likes: E.likes}); };
 
 // ---------------------------------------------------------------- finding
-const SOURCES = [{host: 'arbeidsplassen.nav.no', name: 'NAV', url: q => 'https://arbeidsplassen.nav.no/stillinger?q=' + q}, {host: 'finn.no', name: 'FINN', url: q => 'https://www.finn.no/job/search?q=' + q}, {host: 'jobbnorge.no', name: 'Jobbnorge', url: q => 'https://www.jobbnorge.no/search?term=' + q + '&OrderBy=Published&Period=All'}];
-// Where to look: the sites named in the sentence, else those in Settings, else the three above. An address may hold {q} where the search words go.
-function jobSites(named) {
-  const own = named && named.length ? named : String(E.set.jobSites || '').split(/[\s,]+/).filter(x => /\./.test(x) || /^https?:/.test(x)); if (!own.length) return SOURCES;
-  return own.map(x => { const plain = x.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, ''), known = SOURCES.find(s => plain.toLowerCase() === s.host || plain.toLowerCase() === s.host.replace(/^arbeidsplassen\./, '')); if (known) return known; const url = /^https?:/.test(x) ? x : 'https://' + x; return {host: hostOf(url).replace(/^www\./, ''), name: hostOf(url).replace(/^www\./, ''), search: !/\{q\}/.test(x) && !/\/./.test(plain), url: q => url.replace('{q}', q)}; });
+const SOURCES = [{host: 'arbeidsplassen.nav.no', name: 'NAV', at: 'https://arbeidsplassen.nav.no/stillinger?q={q}'}, {host: 'finn.no', name: 'FINN', at: 'https://www.finn.no/job/search?q={q}'}, {host: 'jobbnorge.no', name: 'Jobbnorge', at: 'https://www.jobbnorge.no/search?term={q}&OrderBy=Published&Period=All'}];
+// Where to look: the sites named in the sentence, else those under Controls. In Norway the three above; anywhere else the pages a web search names for the work and
+// the place. An address may hold {q} where the search words go.
+async function jobSites(t, named, want) {
+  const own = named && named.length ? named : [...String(E.set.jobSites || '').split(/[\s,]+/), String(E.mySites && E.mySites().jobs || '')].filter(x => /\./.test(x) || /^https?:/.test(x));
+  if (!own.length) { if (want.place ? gbxIsPlace(want.place) : E.land && E.land() === 'no') return SOURCES; const l = await E.webPages(t, [want.q, 'jobs', want.place].filter(Boolean).join(' ')); return Object.assign(l.map(x => ({host: x.host.replace(/^www\./, ''), name: x.host.replace(/^www\./, ''), at: x.href})), {why: l.why}); }
+  return own.map(x => { const plain = x.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, ''), known = SOURCES.find(s => plain.toLowerCase() === s.host || plain.toLowerCase() === s.host.replace(/^arbeidsplassen\./, '')); if (known) return known; const url = /^https?:/.test(x) ? x : 'https://' + x; return {host: hostOf(url).replace(/^www\./, ''), name: hostOf(url).replace(/^www\./, ''), search: !/\{q\}/.test(x) && !/\/./.test(plain), at: url}; });
 }
 E.readAd = async (t, {looks = 6} = {}) => { let best = null;
   for (let k = 0; k < looks; k++) { await calm(t); await eyes(t); const rs = (await inject({target: {tabId: t.tabId, allFrames: true}, func: () => typeof gbxJobAd === 'function' ? gbxJobAd() : null}, 15000).catch(() => [])).filter(r => r.result && r.result.ok), rate = r => r.result.sure + (r.result.words > 120 ? 3 : 0) + (r.frameId === 0 ? 1 : 0);
@@ -69,15 +71,16 @@ async function moreCards(t, r) { if (r.next) { await goTo(t, r.next); return tru
 
 E.steps.findjobs = async (t, s) => {
   if (await permit(t, 'navigate', s.text) !== true) return {ok: false, stop: true};
-  const p = E.profile(), b = p.basics, want = {q: s.q || b.wanted_job || b.current_title || (p.work[0] || {}).title || '', place: s.place || b.wanted_place || '', remote: !!s.remote}, list = jobSites(s.sites);
+  const p = E.profile(), b = p.basics, want = {q: s.q || b.wanted_job || b.current_title || (p.work[0] || {}).title || '', place: s.place || b.wanted_place || '', remote: !!s.remote};
   if (!want.q) return {ok: false, why: 'Say what kind of work to look for, for example \u201cFind jobs as a cook in Bergen\u201d. Or add \u201cwanted job\u201d under Memory'};
+  const list = s.list = s.list || await jobSites(t, s.sites, want); if (!list.length) return {ok: false, why: list.why ? 'I could not search the web: ' + list.why : 'I found no website with such jobs. Name one, or put it under Controls, My websites'};
   const st = s.st = s.st || {src: 0, cards: [], i: 0, fresh: [], known: 0, notes: []}, most = Math.min(40, Math.max(12, (s.n || 8) * 2)), q = encodeURIComponent([want.q, want.place].filter(Boolean).join(' ')), show = () => { s.progress = {n: st.i, left: Math.max(0, Math.min(most, st.cards.length) - st.i), skipped: 0, page: 1, max: 0, actions: t.count}; E.changed(); };
   // ---- the lists
   for (; st.src < list.length; st.src++) {
     const src = list[st.src], rest = lim(t).guard.gentle && E.resting(src.host), lost = why => { st.notes.push(src.name + ': ' + why); E.log(t, {t: 'note', text: src.name + ': ' + why + '.'}); }; if (rest) { lost('left alone until ' + clockOf(rest.until) + ', because ' + rest.why); continue; }
     if (t.stopAsked) throw STOP; if (t.paused) await gate(t); let n = 0;
     try {
-      if (src.search) { const r = await pursue(t, {type: 'goal', text: 'Search ' + src.host, subs: []}, {goal: 'find', q: want.q, host: src.host, only: true}); if (r.stop) return r; if (!r.ok) { lost(r.why); continue; } } else await goTo(t, src.url(q));
+      if (src.search) { const r = await pursue(t, {type: 'goal', text: 'Search ' + src.host, subs: []}, {goal: 'find', q: want.q, host: src.host, only: true}); if (r.stop) return r; if (!r.ok) { lost(r.why); continue; } } else await goTo(t, src.at.replace('{q}', q));
       for (let page = 1; page <= 3; page++) { const r = await cardsOf(t); if (r.human) { E.refused(src.host, r.why); lost(r.why + ', so I leave it alone for a while'); break; } if (!r.ok) { if (page === 1 && !r.none) lost(r.why); break; }
         for (const c of r.cards) { if (st.cards.some(x => gbxSameJob(x, {...c, url: c.href}))) continue; const old = E.apps.find(a => gbxSameJob(a, {...c, url: c.href})); if (old) { st.known++; continue; } n++;
           st.cards.push({url: c.href, title: c.title, company: c.company, place: c.place, src: st.src, guess: gbxJobFit({title: c.title, company: c.company, place: c.place, text: c.text}, p, want).points}); }
@@ -92,7 +95,7 @@ E.steps.findjobs = async (t, s) => {
       a.fit = j.points; a.why = j.why.slice(0, 6); if (j.stop) await setApp(a, 'skipped', a.why[0] && a.why[0].text); else { await E.saveApp(a); if (!st.fresh.includes(a.id)) st.fresh.push(a.id); } act(t, {what: 'judge', kind: 'job', label: who(a), text: a.fit + ' of 100', rule: a.why.slice(0, 2).map(w => w.text).join('; ')});
     } catch (e) { if (e === STOP) throw e; E.log(t, {t: 'note', text: 'Could not read ' + c.title + ': ' + String(e.message || e)}); }
     await E.saveRun(t); if (PACE[t.mode].gap) await sleep(PACE[t.mode].gap); }
-  const got = st.fresh.map(E.app).filter(Boolean).sort((a, b) => b.fit - a.fit), best = got.slice(0, s.n || 10), looked = 'I looked at ' + list.map(x => x.name).join(', ') + ' for \u201c' + want.q + '\u201d' + (want.place ? ' in ' + want.place : '') + '.', lines = a => a.fit + '  ' + who(a) + (a.place ? ', ' + a.place : '') + (a.deadline ? '. Closes ' + sayDay(a.deadline) : '') + '\n' + a.why.slice(0, 3).map(w => (w.n > 0 ? '+ ' : '\u2212 ') + w.text).join('\n') + '\n' + a.url;
+  const all = st.fresh.map(E.app).filter(Boolean).sort((a, b) => b.fit - a.fit), fits = all.filter(a => a.fit >= 40), got = fits.length ? fits : all, best = got.slice(0, s.n || 10), looked = 'I looked at ' + list.map(x => x.name).join(', ') + ' for \u201c' + want.q + '\u201d' + (want.place ? ' in ' + want.place : '') + '.', lines = a => a.fit + '  ' + who(a) + (a.place ? ', ' + a.place : '') + (a.deadline ? '. Closes ' + sayDay(a.deadline) : '') + '\n' + a.why.slice(0, 3).map(w => (w.n > 0 ? '+ ' : '\u2212 ') + w.text).join('\n') + '\n' + a.url;
   if (!st.cards.length && !st.known && st.notes.length === list.length) return {ok: false, why: st.notes.join('. ')};
   t.rows = got.map(a => ({fit: a.fit, title: a.title, company: a.company, place: a.place, closes: a.deadline, address: a.url}));
   if (best.length) t.outputs.push({title: got.length + (got.length === 1 ? ' new job' : ' new jobs') + (got.length > best.length ? ', the best ' + best.length + ' first' : ''), text: best.map(lines).join('\n\n') + '\n\n' + looked + (st.notes.length ? '\n' + st.notes.join('\n') : '') + '\nAll of them are under Jobs.'});

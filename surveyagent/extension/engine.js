@@ -325,7 +325,7 @@ async function settle(tabId, first = 0) {
 // A site that cannot be reached: Chrome puts a page of its own there, keeps the address, and lets no code run in it.
 const NET = new Map(), SAYS = {NAME_NOT_RESOLVED: 'there is no site with this name', INTERNET_DISCONNECTED: 'this computer is not on the network', CONNECTION_REFUSED: 'it takes no connections', TIMED_OUT: 'it does not answer', CONNECTION_TIMED_OUT: 'it does not answer'};
 chrome.webNavigation.onErrorOccurred.addListener(d => { if (!d.frameId) NET.set(d.tabId, String(d.error).replace(/^net::ERR_/, '')); });
-async function noAnswer(tabId, url) { const e = await chrome.scripting.executeScript({target: {tabId}, func: () => 1}).then(() => '', x => String(x.message)); if (!/error page/i.test(e)) return ''; const n = NET.get(tabId) || ''; NET.delete(tabId); return hostOf(url).replace(/^www\./, '') + ' could not be opened: ' + (SAYS[n] || n.toLowerCase().replace(/_/g, ' ') || 'it does not answer'); }
+async function noAnswer(tabId, url) { const e = await chrome.scripting.executeScript({target: {tabId}, func: () => 1}).then(() => '', x => String(x.message)); if (!/error page/i.test(e)) return ''; const n = NET.get(tabId) || ''; return hostOf(url).replace(/^www\./, '') + ' could not be opened: ' + (SAYS[n] || n.toLowerCase().replace(/_/g, ' ') || 'it does not answer'); }
 async function visit(t, url) {
   keepOut(t, url); t.loaded = true; const was = (await chrome.tabs.get(t.tabId)).url; if (/^https?:/.test(was)) await leaveFreely(t);
   if (/^https?:/.test(was)) await realOn(t).catch(() => {});  // the tab is held before the page comes, so that a message box while it loads can be answered
@@ -779,7 +779,7 @@ async function exec(t, s) {
       else await visit(t, s.url);
       await settle(t.tabId); t.went = true; const dead = await noAnswer(t.tabId, s.url); if (dead) return {ok: false, why: dead};
       return browser('open', s.url); }
-    case 'long': { if (!(await ask())) return {ok: false, stop: true}; return pursueLong(t, s); }
+    case 'long': { if (!(await ask())) return {ok: false, stop: true}; if ((s.goal === 'cheapest' || s.goal === 'compare') && !s.st) { const r = await placesFor(t, s); if (r) return r; } return pursueLong(t, s); }
     case 'goal': case 'sitesearch': {
       if (!(await ask())) return {ok: false, stop: true};
       return pursue(t, s, gbxGoalOf(s)); }

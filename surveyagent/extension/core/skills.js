@@ -58,7 +58,9 @@
     const fam = new Map(); for (const a of document.querySelectorAll('a[href]')) { if (!shown(a) || a.closest(OUT) || a.closest(AD) || clean(a.innerText).length < 2 || NEXT.test(name(a)) || a.href.split('#')[0] === location.href.split('#')[0]) continue;
       const p = a.parentElement, k = a.tagName + '.' + a.className + '<' + p.tagName + '.' + p.className + '<' + (p.parentElement ? p.parentElement.tagName : ''); if (!fam.has(k)) fam.set(k, []); fam.get(k).push(link(a)); }
     const best = [...fam.values()].sort((x, y) => y.length - x.length)[0] || []; return best.length > 1 ? uniq(best, x => x.href.split('#')[0]) : l; };
-  const card = (el, cap) => { let b = el; while (b.parentElement && b.parentElement !== document.body && clean(b.parentElement.innerText).length < cap && !(money(b.innerText || '') && [...b.parentElement.querySelectorAll('a[href]')].length > b.querySelectorAll('a[href]').length + 6)) b = b.parentElement; return b; };
+  // the card a price or a title stands in. It ends where the next one begins: another link with a price of its own
+  const card = (el, cap) => { const page = a => a.href.split('#')[0], next = (b, p) => { const own = [...b.querySelectorAll('a[href]')]; return own.length > 0 && money(b.innerText || '') && [...p.querySelectorAll('a[href]')].some(a => !b.contains(a) && !own.some(o => page(o) === page(a))) && money((p.innerText || '').replace(b.innerText, ' ')); };
+    let b = el; while (b.parentElement && b.parentElement !== document.body && clean(b.parentElement.innerText).length < cap && !(money(b.innerText || '') && [...b.parentElement.querySelectorAll('a[href]')].length > b.querySelectorAll('a[href]').length + 6) && !next(b, b.parentElement)) b = b.parentElement; return b; };
   const DIALOG = 'dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true],[class*=modal i],[class*=popup i],[id*=popup i]';
   const covers = b => { const r = b.getBoundingClientRect(); return shown(b) && r.width > innerWidth * 0.25 && r.height > innerHeight * 0.2 && r.bottom > 40 && r.top < innerHeight - 40; };
   const CONSENT = /cookie|informasjonskaps|consent|samtykke/i;
@@ -89,7 +91,7 @@
         if (NOTPRICE.test(clean(e.innerText)) || (e.parentElement && clean(e.parentElement.innerText).length < 60 && NOTPRICE.test(clean(e.parentElement.innerText)))) continue;
         const c = card(e, 420), size = parseFloat(getComputedStyle(e).fontSize) || 0, a = c.querySelector('h2 a[href],h3 a[href],h4 a[href],a[href]') || e.closest('a[href]') || c.closest('a[href]'), h = c.querySelector('h2,h3,h4'); if (!a) continue;
         const title = clean((h || a).innerText || a.getAttribute('aria-label')).slice(0, 110) || clean(c.innerText).slice(0, 110), words = gbxWords(clean(c.innerText) + ' ' + title);
-        if (!w.every(x => words.some(y => y === x || (x.length > 4 && y.startsWith(x))))) continue; const k = a.href.split('#')[0]; const o = found.get(k); if (!o || size > o.size + 0.5) found.set(k, {title, price: v, href: a.href, size}); }   // the price is what is written largest
+        if (!w.every(x => words.some(y => y === x || (x.length > 4 && y.startsWith(x))))) continue; const k = a.href.split('#')[0]; const o = found.get(k); if (!o || size > o.size + 0.5) found.set(k, {title, price: v, raw: clean(txt), href: a.href, size}); }   // the price is what is written largest
       const l = [...found.values()].slice(0, 60); return l.length ? {ok: true, offers: l} : {ok: false, retry: true, why: 'No price for \u201c' + s.about + '\u201d on this page'}; },
     observe(s) {
       const walls = [...document.querySelectorAll(DIALOG + ',iframe')].filter(covers), text = b => b.tagName === 'IFRAME' ? b.src + ' ' + b.title + ' ' + b.id : (b.innerText || '').slice(0, 1500), root = document.scrollingElement || document.documentElement;
