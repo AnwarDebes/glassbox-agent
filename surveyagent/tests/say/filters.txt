@@ -1,0 +1,31 @@
+# "show only ..." and "filter by ..." (core/sift.js): sentence | things: values
+Show only unread emails | emails: {v:unread,rel:}
+Show me only the overdue invoices | invoices: {v:overdue,rel:}
+Only show my open issues | issues: {v:me,rel:by,me:1} {v:open,rel:}
+Display just the orders from last month | orders: {v:last month,rel:from}
+Filter the orders by status Paid | orders by status: {v:Paid,rel:by}
+Filter by status: Shipped | by status: {v:Shipped,rel:by}
+Filter the table to show only customers from Norway | table: {v:Norway,rel:from}
+Filter for urgent tickets | tickets: {v:urgent,rel:}
+Show only tasks assigned to Eva Dahl | tasks: {v:Eva Dahl,rel:assigned to}
+Show only hotels with free breakfast under 100 euros | -
+Filter the list by "In progress" | list: {v:In progress,rel:by}
+Show only the first three posts | -
+Show me only what I need | -
+List only the products in the category Lamps | products: {v:Lamps,rel:in,by:category}
+Narrow the results down to English books | results: {v:English,rel:}
+Filter the tickets so that only high priority ones are shown | tickets: {v:high,rel:,by:priority}
+Show only the tickets that are assigned to me | tickets: {v:me,rel:that are assigned to,me:1}
+Keep only the rows where the status is open | rows: {v:open,rel:where,by:status}
+Filter by date | -
+Show the completed tasks only | tasks: {v:completed,rel:}
+Filter the employees by department Sales | employees by department: {v:Sales,rel:by}
+View only invoices marked as paid | invoices: {v:paid,rel:marked as}
+Show me only the emails from Tom that are unread | emails: {v:Tom,rel:from} {v:unread,rel:that are}
+Filter the projects by owner to show only mine | projects by owner: {v:me,rel:,me:1}
+Display Berth bookings for 6th June 2026 (Not including 7th) | berth bookings: {v:6th June 2026,rel:for,day:1,not:7th}
+Show the berth bookings for June 8, 2026 | the berth bookings: {v:June 8, 2026,rel:for,day:1}
+Show only the bookings made by me | bookings: {v:me,rel:made by,me:1}
+Filter the bookings by status, so that only the ones waiting remain | bookings by status: {v:waiting,rel:}
+Show me the way to the station | -
+Show the menu | -

@@ -259,7 +259,9 @@
     }
     const c = cands[best], {el, target} = __gbxScanEls[c.id], isSel = c.kind === 'select';
     const shownValue = o.secret ? '\u2022\u2022\u2022\u2022\u2022\u2022' : g.value;
-    const entry = {what: a === 'type' && isSel ? 'select' : a, kind: c.kind, label: (c.label || c.alts[0] || c.kind).slice(0, 90), text: a === 'type' || a === 'select' ? String(shownValue == null ? '' : shownValue).slice(0, 140) : '',
+    // what the page's code calls a thing ("1739928974865", "button") is no name for a person: then it goes by what stands on it or beside it
+    const dull = x => !x || x === c.kind || /^[\w-]*\d{6,}[\w-]*$/.test(x) || /^(?:button|link|text|input|select|combo|other|field|icon|image|span|div)$/i.test(x), name = [c.label, step.at && step.at.s, ...(c.alts || [])].find(x => !dull(x)) || c.label || c.alts[0] || c.kind;
+    const entry = {what: a === 'type' && isSel ? 'select' : a, kind: c.kind, label: name.slice(0, 90), text: a === 'type' || a === 'select' ? String(shownValue == null ? '' : shownValue).slice(0, 140) : '',
       rule: aim ? step.rule || '' : gbxBrainName() === 'tm' ? gbxExplain(GBX_AGENT.ground, feats[best]) : '', score: bs,
       secretField: c.kind === 'password', href: c.href || ''};
     if (guard || respelt) entry.guard = (respelt + guard).trim();

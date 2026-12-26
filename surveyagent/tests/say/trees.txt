@@ -1,0 +1,13 @@
+# folders and outlines that open branch by branch (core/tree.js): sentence | what to do
+Find budget.xlsx in the Documents folder | find budget.xlsx in Documents
+Open the file start.jpg in the Photos folder | open start.jpg in Photos
+Expand the folder Photos | expand Photos
+Open Documents/2025/minutes.docx | open minutes.docx in Documents > 2025
+Open rules.pdf | open rules.pdf
+Open the file invitation.docx | open invitation.docx
+Find accounts.xlsx in the folder 2025 | find accounts.xlsx in 2025
+Expand Safety under the section On the water in the handbook | expand Safety in On the water in the handbook
+Collapse the folder Archive | collapse Archive
+Expand the src folder, then open main.py | -
+Open the settings | -
+Open the first link | -

@@ -120,6 +120,8 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     }
     if (tag === 'INPUT') return el.value || (el.type === 'submit' ? 'Submit' : el.type === 'reset' ? 'Reset' : '') || el.alt || el.title || '';
     let own = txt(el);
+    // what is not drawn now "says" everything that is written inside it, also the entries of its closed menu: those have names of their own
+    if (own.length > 1 && el.childElementCount && !el.getClientRects().length) { const M = '[role=menu],[role=listbox],menu,ul,ol,[class*=menu i],[class*=dropdown i]', deep = x => /^(?:MENU|UL|OL)$/.test(x.tagName) || /^(?:menu|listbox)$/.test(x.getAttribute('role') || '') || x.childElementCount > 1; if ([...el.querySelectorAll(M)].some(deep)) { const c = el.cloneNode(true); [...c.querySelectorAll(M)].filter(deep).forEach(x => x.remove()); own = clip(c.textContent, 120); } }
     // a row that can be pressed and holds buttons of its own: what those say is theirs, not the row's
     if (tag !== 'BUTTON' && own.length > 12) { const inside = [...el.querySelectorAll('button,[role=button],[role=menuitem],[role=switch]')].slice(0, 13); if (inside.length && inside.length < 13) { let s = ' ' + txt(el, 400) + ' '; for (const b of inside) { const x = txt(b, 60); if (!x || x.length > 40 || own.startsWith(x)) continue; const i = s.lastIndexOf(' ' + x + ' '); if (i >= 0) s = s.slice(0, i) + s.slice(i + x.length + 1); } if (/\p{L}\p{M}*\p{L}/u.test(s)) own = clip(s, 120); } }
     if (/\p{L}/u.test(own)) return own;

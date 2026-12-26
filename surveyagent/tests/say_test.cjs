@@ -1,6 +1,10 @@
 // How orders are read before anybody looks at a page: node tests/say_test.cjs [part of a line] [-v] [-w]
 //   say/hands.txt    orders for the hands           sentence | steps
 //   say/grid.txt     sheets, tables, lists       sentence | clauses
+//   say/forms.txt    how the answer is wanted      sentence | what is asked # the form
+//   say/answers.txt  what a page answers           page | question | answer
+//   say/filters.txt  "show only …"                sentence | things: values
+//   say/trees.txt    folders and outlines          sentence | what to do
 //   say/moments.txt  "do it when …"                 sentence | what # when
 //   say/mails.txt    what to do with which mail     sentence | act by to
 //   say/fields.txt   which words go into which field of a tool    tool | sentence | field=value ; …
@@ -13,16 +17,21 @@
 //   say/other.txt    everyday orders that are none of these: every reader above must leave them alone
 // -w writes down what is read now (look at the difference before you keep it)
 const fs = require('fs'), path = require('path'), C = path.join(__dirname, '../extension/core/'), D = path.join(__dirname, 'say/');
-for (const f of ['world_words', 'world', 'reldays', 'wants', 'things', 'colors', 'money', 'deed', 'cutwords', 'bridge_words', 'bridge', 'letters', 'pull', 'moment', 'timegrid', 'shell', 'knack', 'alike', 'longplan', 'literal', 'grid']) { try { require(C + f + '.js'); } catch (e) { if (!/document|window/.test(e.message)) throw e; } }
+for (const f of ['world_words', 'world', 'reldays', 'wants', 'things', 'colors', 'money', 'deed', 'cutwords', 'bridge_words', 'bridge', 'letters', 'pull', 'moment', 'timegrid', 'shell', 'knack', 'alike', 'longplan', 'literal', 'grid', 'shape', 'tree', 'sift', 'readout']) { try { require(C + f + '.js'); } catch (e) { if (!/document|window/.test(e.message)) throw e; } }
 const LANGS = {langs: ['en'], now: new Date('2026-03-06T10:00:00')}, plain = x => JSON.stringify(x).replace(/"/g, '');
 const hm = m => m === null || m === undefined ? '-' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const PLATES = [['Caesar Salad', 'vegan gluten-free'], ['Garlic bread', 'vegan'], ['Spinach and goat cheese dip', 'dairy gluten-free'], ['Chicken wings', 'meat'], ['Tofu and Vegetable stone pot', 'vegan gluten-free'], ['Spicy Thai Peanut Chicken', 'meat peanuts'], ['Grilled Pork Tenderloin', 'meat gluten-free'], ['Cheese wheel', 'dairy'], ['Chocolate cake', 'dairy'], ['Ice cream sundae (large)', 'dairy peanuts'], ['Coffee', 'hot drink'], ['Blue mug', 'cup']].map(([title, w]) => ({title, words: title + ' ' + w}));
 const MAILBOX = ['Inbox', 'Primary', 'Anna Lunch on Friday', 'Peter The report', 'Weekly Digest News of the week', 'Kelli See you', 'Report spam'];
 const TOOLS = Object.fromEntries(fs.readFileSync(D + 'tools.txt', 'utf8').split('\n').filter(l => l.includes(' | ')).map(l => { const [name, about, ...f] = l.split(' | '); return [name, {about, fields: f.map((x, id) => { const [label, kind, opts] = x.trim().split(':'), typed = ['number', 'date'].includes(kind); return {label, kind: typed ? 'text' : kind || 'text', type: typed ? kind : '', place: '', id, options: opts ? opts.split('/') : undefined}; })}]; }));
+const looks = {}, look = n => { if (!looks[n]) { const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'looks/', n + '.json'), 'utf8')), L = J.L || J; L.F = L.F || J.F; L.langs = L.langs || ['en']; L.lang = L.lang || 'en'; looks[n] = L; } return looks[n]; };
 const cond = r => [r.cond.kind, r.cond.name, r.cond.op, r.cond.v, r.cond.unit, r.once && 'once', r.not && 'not', r.other && 'else ' + r.other, r.after && 'after ' + r.after].filter(x => x !== undefined && x !== '' && x !== false).join(' ');
 const READ = {
   hands: s => { const r = gbxLiteral(s); return r ? r.map(({src, do: d, until, ...x}) => d + (Object.keys(x).length ? ' ' + plain(x) : '')).join('  ') : '-'; },
   grid: s => { const r = gbxGridOrder(s); return r ? r.map(({src, do: d, ...x}) => (d ? d + ' ' + plain(x) : 'then ' + x.text)).join('  ') : '-'; },
+  forms: s => { const r = gbxShape(s); if (!r) return '-'; const {ask, ...x} = r; const keys = r.keys.length ? r.keys : r.parts || []; return ask + ' # ' + plain(Object.fromEntries(Object.entries(x).filter(([k, v]) => v !== '' && v !== undefined && (v !== false || /^(?:comma|cur|pct)$/.test(k)) && !(Array.isArray(v) && !v.length)))) + (keys.length && !r.each ? ' # ' + gbxKeyAsks(ask, keys).map(k => k.ask).join(' / ') : ''); },
+  answers: (page, s) => { const L = look(page), a = gbxAnswerFrom(gbxAsked(s, ['en']), L, {...LANGS})[0]; return a && a.value && a.sure >= 0.72 ? a.value : '-'; },
+  filters: s => { const r = gbxSiftAsk(s); return r ? [r.things, r.by && 'by ' + r.by].filter(Boolean).join(' ') + ': ' + r.vals.map(plain).join(' ') : '-'; },
+  trees: s => { const r = gbxTreeAsk(s); return r ? r.act + ' ' + r.name + (r.path && r.path.length ? ' in ' + r.path.join(' > ') : '') : '-'; },
   moments: s => { const r = gbxMoment(s); return r ? r.act + ' # ' + cond(r) : '-'; },
   mails: s => { const r = gbxLetters(s, {seen: MAILBOX}); return r ? [r.act, r.which, r.by, r.to && 'to ' + r.to, r.say && '\u201c' + r.say + '\u201d'].filter(Boolean).join(' ') : '-'; },
   fields: (tool, s) => { const T = TOOLS[tool], r = gbxPull(s, T.fields, {...LANGS, about: T.about}); return !r || r.left.length || r.rest.length > 1 ? '-' : r.set.map(x => x.f.label.split(' ')[0] + '=' + String(x.v).split(' \u2013 ')[0]).sort().join(' ; '); },

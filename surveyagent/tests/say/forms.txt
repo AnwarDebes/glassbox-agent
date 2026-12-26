@@ -1,0 +1,50 @@
+# in which form an answer is wanted (core/shape.js): sentence | what is asked # the form
+Return the name, price and stock of the cheapest lamp as JSON | What is the cheapest lamp # {keys:[name,price,stock],json:true,said:true,thing:the cheapest lamp} # What is the name of the cheapest lamp? / What is the price of the cheapest lamp? / What is the stock of the cheapest lamp?
+Find the cheapest hotel and give me its name, price and phone number in JSON | Find the cheapest hotel # {keys:[name,price,phone_number],json:true,said:true} # What is the name of the cheapest hotel? / What is the price of the cheapest hotel? / What is the phone number of the cheapest hotel?
+Give me the names and prices of all lamps as JSON | What is all lamps # {keys:[name,price],json:true,said:true,thing:all lamps,each:lamps}
+List all products with name, price and link as CSV | List all products with name, price and link # {keys:[name,price,link],csv:true,said:true,each:products}
+Extract the title, author and date of every article as a JSON array | What is every article # {keys:[title,author,date],json:true,list:json,said:true,thing:every article,each:article}
+What does the red lamp cost? Answer with the number only. | What does the red lamp cost? # {num:true,only:true}
+When does the museum open? Answer in 24-hour format (HH:MM). | When does the museum open? # {time:HH:MM}
+How much is the total? Include the currency symbol and use two decimals. | How much is the total? # {dec:2,cur:true}
+What is the phone number of the shop? Format it as (xxx) xxx-xxxx. | What is the phone number of the shop? # {phone:(xxx) xxx-xxxx}
+List all open invoices as a comma-separated list | List all open invoices # {list:plain}
+Which hotels cost less than $130? Return a JSON array of names. | Which hotels cost less than $130? # {list:json,names:true}
+Is the kettle in stock? Answer yes or no. | Is the kettle in stock? # {opts:[yes,no]}
+Give me the first three headlines, one per line. | Give me the first three headlines # {list:lines}
+What is the date of the meeting? Use the format YYYY-MM-DD. | What is the date of the meeting? # {date:YYYY-MM-DD}
+Get the email address of Tom. Return only the email address. | Get the email address of Tom. # {only:true}
+What is the capital of Norway in upper case? | What is the capital of Norway? # {up:true}
+How long is the flight, in the format "xh ym"? | How long is the flight? # {dur:xh ym}
+Tell me the price without the currency | Tell me the price # {cur:false,num:true}
+What is the total, no commas? | What is the total? # {comma:false}
+Write a list of strings into the notes field | -
+Create a JSON file named data.json | -
+Set the date format to DD/MM/YYYY | -
+Change the number format to 1,234.56 | -
+Type "Answer: 42" into the answer box | -
+Format the cell A1 as a percentage | -
+Send Tom the answers to the questions | -
+Only show unread messages | -
+Set the output format to MP3 | -
+Add a comma after the name in the title | -
+Export the table as CSV | -
+Give the answer "Paris" to question 2 | -
+Answer the first question with yes | -
+List the phone numbers and email addresses of all contacts in JSON format | What is all contacts # {keys:[phone_number,email_address],json:true,said:true,thing:all contacts,each:contacts}
+What is the opening time and closing time of the riverside park? JSON with keys open and close. | What is the opening time and closing time of the riverside park? # {keys:[open,close],json:true} # What is the opening time of the riverside park? / What is the closing time of the riverside park?
+Get me the top 5 news headlines as a numbered list | Get me the top 5 news headlines # {list:numbers}
+Give me a bulleted list of the ingredients | List the ingredients # {list:lines}
+What are the ingredients? Return them as a bulleted list. | What are the ingredients? # {list:lines}
+Who won the match, and what was the score? Answer as JSON {"winner": "...", "score": "..."} | Who won the match, and what was the score? # {keys:[winner,score],json:true} # Who won the match? / what was the score?
+How many unread emails do I have? Just the number please. | How many unread emails do I have? # {num:true,only:true}
+What are the names of the three cheapest lamps, separated by semicolons? | What are the names of the three cheapest lamps? # {list:plain,sep:; }
+When does Harbour Park close? Answer in 24-hour format (HH:MM). | When does Harbour Park close? # {time:HH:MM}
+What is the phone number of the parks office? Format it as xxx-xxx-xxxx. | What is the phone number of the parks office? # {phone:xxx-xxx-xxxx}
+What are the amenities in Harbour Park? Return the answer as a comma-separated list of strings, for example: ["amenity_1", "amenity_2"] | What are the amenities in Harbour Park? # {list:json}
+Extract the date and time of the next open day and format it as [DD.MM.YYYY|HH:mm]. Include the brackets. | Extract the date and time of the next open day # {date:DD.MM.YYYY,time:HH:mm,whole:DD.MM.YYYY|HH:mm,frame:[,keep:true}
+Who is the head of parks? Answer in upper case. | Who is the head of parks? # {up:true}
+Until what time is Birch Hill Park open? Return a JSON object with the keys "opening_time" and "closing_time". Use the format "HH:MM AM/PM". | Until what time is Birch Hill Park open? # {keys:[opening_time,closing_time],json:true,time:HH:MM AM/PM} # What is the opening time of Birch Hill Park? / What is the closing time of Birch Hill Park?
+How many visitors did Birch Hill Park have in January and in February? Give the answer as JSON with the keys "january" and "february" and do not include commas. | How many visitors did Birch Hill Park have in January and in February? # {keys:[january,february],json:true,comma:false} # How many visitors did Birch Hill Park have in January? / How many visitors did Birch Hill Park have in February?
+How many visitors did Birch Hill Park and Harbour Park have in March? Answer as JSON with the keys "birch_hill_park" and "harbour_park". | How many visitors did Birch Hill Park and Harbour Park have in March? # {keys:[birch_hill_park,harbour_park],json:true} # How many visitors did Birch Hill Park have in March? / How many visitors did Harbour Park have in March?
+What is the name of the walking trail in Birch Hill Park and what is its difficulty? Give the answer as JSON with the keys "trail" and "difficulty". | What is the name of the walking trail in Birch Hill Park and what is its difficulty? # {keys:[trail,difficulty],json:true} # What is the name of the walking trail in Birch Hill Park? / what is the difficulty of the walking trail in Birch Hill Park?

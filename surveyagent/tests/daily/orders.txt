@@ -459,3 +459,63 @@ office | In the Trip form, enter "Ola" in the First name field | first is Ola, !
 office | In the Trip form, open the "Add a guest" dialog and tick both letters checkboxes | guest box open, ticked letters weekly, ticked letters races, !guest saved, !crew, !meals
 office | In the Signs tab, click the ladder icon in the house group | sign Ladder of house, !harbour
 office | In the Signs tab, search for "bicycle" and select the found icon | sign Bicycle of road
+# answers read from a page and written in the form that was asked for
+parks | What is the name of the walking trail in Birch Hill Park and what is its difficulty? Give the answer as JSON with the keys "trail" and "difficulty". | =={"trail": "Ridge Loop", "difficulty": "Moderate"}
+parks | What are the amenities in Harbour Park? Return the answer as a comma-separated list of strings, for example: ["amenity_1", "amenity_2"] | ==["Boat hire", "Café", "Picnic tables"]
+parks | Until what time is Birch Hill Park open? Return a JSON object with the keys "opening_time" and "closing_time". Use the format "HH:MM AM/PM". | =={"opening_time": "7:00 AM", "closing_time": "9:30 PM"}
+parks | When does Harbour Park close? Answer in 24-hour format (HH:MM). | ==22:00
+parks | What is the phone number of the parks office? Format it as xxx-xxx-xxxx. | ==415-555-0134
+parks | What is the email address of the parks office? Only return the address. | ==parks@lakeside.example
+parks | How many people visited Harbour Park in February? Just the number, no commas. | ==2984
+parks?v=visitors | How many people visited all parks in March? | =6,143
+parks?v=visitors | How many visitors did Birch Hill Park have in January and in February? Give the answer as JSON with the keys "january" and "february" and do not include commas. | =={"january": 1204, "february": 1377}
+parks?v=visitors | How many children visited Harbour Park in 2023? | =10,233
+parks?v=visitors | What was the number of accidents per 100,000 visitors in Harbour Park in 2024? Only the number. | ==5.5
+parks?v=contact | When is the next open day? Use the format YYYY-MM-DD. | ==2026-09-12
+parks?v=contact | Extract the date and time of the next open day and format it as [DD.MM.YYYY|HH:mm]. Include the brackets. | ==[12.09.2026|10:30]
+parks?v=contact | What does the day pass for cars cost? Give the number only, without commas or the currency. | ==1250.50
+parks?v=contact | Extract the head of parks. Only extract the text and nothing else. | ==Ingrid Solheim
+parks?v=contact | Give me the phone number and the email address as a comma-separated list, for example ["phone_number", "email_address"]. The phone number should follow the format xxx-xxx-xxxx. | ==["415-555-0134", "parks@lakeside.example"]
+parks?v=contact | Who is the head of parks? Answer in upper case. | ==INGRID SOLHEIM
+parks | Is there a playground in Birch Hill Park? Answer yes or no. | ==yes
+parks?v=visitors | Which park had the most visitors in March? | =Harbour Park, =!Birch
+parks?v=visitors | In which month did Harbour Park have the fewest visitors? | =February
+parks?v=visitors | How many visitors did all parks have in total? | =15,018
+parks?v=archive | In which year did Birch Hill Park have the most children? | =2024, =!2022
+parks | What are the opening hours of Harbour Park? | =6:00 AM to 10:00 PM, =!7:00
+parks | How long is the Ridge Loop? | =3.2 km
+parks | What is the address of Harbour Park? | =2 Pier Street
+parks | When does Birch Hill Park open? | =7:00 AM, =!9:30
+parks | How many people visited Birch Hill Park in January? | =1,204
+# folders, versions, filters and small menus beside a button
+files | Find budget.xlsx in the Documents folder | expand Documents, expand 2024, =Documents › 2024 › budget.xlsx, !go Documents, !expand Photos
+files | Open the file start.jpg in the Photos folder | expand Photos, expand Regatta, open Photos/Regatta/start.jpg, !expand Documents
+files | Expand the folder Photos | expand Photos, !expand Documents, !go Photos
+files | Open Documents/2025/minutes.docx | open Documents/2025/minutes.docx, !expand 2024
+files | Open rules.pdf | open rules.pdf, !expand Documents
+files | Open the file invitation.docx | open Documents/2025/Letters/invitation.docx, !expand node_modules
+files | Find holiday.jpg in the Photos folder | expand Photos, expand Regatta, =is not in, !open Photos/boathouse.jpg
+files | Find accounts.xlsx in the folder 2025 | expand Documents, expand 2025, =Documents › 2025 › accounts.xlsx
+files | Expand Safety under the section On the water in the handbook | unfold On the water, unfold Safety, !unfold In the boathouse
+# boxes that move and open, menus shown by the mouse, lists of days, a form with choices said in passing
+harbour | Move the Fuel meter box to be above Useful links | order Weather > Fuel meter > Useful links, !remove
+harbour | Drag Weather below Useful links | order Useful links > Weather > Fuel meter, !remove
+harbour | Drag the Berth prices widget above the Notes widget | order Berth bookings > Berth prices > Notes, !remove
+harbour | Remove the Weather widget from the page | remove Weather, !remove Useful, !remove Fuel, !remove Berth
+harbour | Delete the Berth prices box | remove Berth prices, !remove Weather, !remove Notes, !remove Berth bookings
+harbour | Refresh the Notes widget | refresh Notes, !remove, !refresh Weather
+harbour | Expand the sections Boats and Fuel one by one. Do not click the Open all link directly. | part open Boats, part open Fuel, !opened all, !Crew
+harbour | Expand the Crew section | part open Crew, !Boats, !Fuel, !opened all
+harbour | Display Berth bookings for 6th June 2026 (Not including 7th) | days 6/6/2026 (2), !days x2
+harbour | Show the berth bookings for June 8, 2026 | days 6/9/2026
+harbour | Show only the bookings made by me | person noradahl, !status, !days
+harbour | Show only the cancelled bookings | status Cancelled, !person
+harbour | Filter the bookings by status, so that only the ones waiting remain | status Waiting, !person
+harbour | Click the arrow next to Save and choose Save as draft | chose Save as draft, !saved
+harbour | Write "Gate 2 is broken" in the note and save it as a draft | chose Save as draft, !saved
+harbour | Create a new boat called Selma, make it private and give it the latest engine | boat Selma/private/engine Harbour 40 (2026), !public, !None
+harbour | Add a new boat named Lark | boat Lark, !private
+harbour | Who booked the boat Tern? | =olavmoe, !person, !status
+harbour | What does a berth for up to 12 metres cost a night? | =320, !days
+harbour | Create a private boat called Heron with the oldest engine | boat Heron/private/engine Harbour 9.9, !public
+harbour | Create a new boat called Petrel, keep it public, describe it as "Small ferry" | boat Petrel/public/Small ferry, !private

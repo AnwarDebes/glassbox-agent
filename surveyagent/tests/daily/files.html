@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Shared drive of the rowing club</title>
+<style>
+  body{font:16px/1.4 sans-serif;margin:0;display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+  aside{border-right:1px solid #ccd;padding:14px 8px;background:#f5f7fa}
+  main{padding:16px 24px}
+  ul{list-style:none;margin:0;padding:0} ul ul{padding-left:18px}
+  .row{display:flex;align-items:center;gap:4px;padding:4px;border-radius:4px;cursor:pointer}
+  .row:hover{background:#e4eaf2}
+  .switcher{width:18px;height:18px;display:inline-block;text-align:center;line-height:18px}
+  .switcher svg{width:10px;height:10px;transition:transform .1s} [aria-expanded=true]>.row .switcher svg{transform:rotate(90deg)}
+  details{margin-left:16px;padding:3px} summary{cursor:pointer}
+</style>
+<aside><h2 id="h">Files</h2><ul role="tree" aria-labelledby="h" id="tree"></ul></aside>
+<main><h1>Shared drive</h1><p id="note">Choose a file on the left.</p>
+<h2>Club handbook</h2><div id="book"></div></main>
+<script>
+/* Folders in folders. The arrow opens a folder, its name leads to a page of its own. What lies in a folder is fetched a moment after it was opened. */
+localStorage.did = localStorage.did || '[]';
+const did = x => { const l = JSON.parse(localStorage.did); l.push(x); localStorage.did = JSON.stringify(l); };
+const DRIVE = {Documents: {2024: {'minutes.docx': 1, 'budget.xlsx': 1}, 2025: {'minutes.docx': 1, 'accounts.xlsx': 1, Letters: {'invitation.docx': 1}}}, Photos: {Regatta: {'start.jpg': 1, 'finish.jpg': 1}, 'boathouse.jpg': 1}, node_modules: {'index.js': 1}, 'rules.pdf': 1};
+const draw = (at, o, level, path) => { for (const [name, sub] of Object.entries(o).sort((a, b) => (b[1] !== 1) - (a[1] !== 1))) {
+  const li = document.createElement('li'), row = document.createElement('div'), here = [...path, name], dir = sub !== 1; li.setAttribute('role', 'treeitem'); li.setAttribute('aria-level', level); li.tabIndex = -1; if (dir) li.setAttribute('aria-expanded', 'false');
+  row.className = 'row'; row.innerHTML = (dir ? '<span class="switcher"><svg viewBox="0 0 10 10"><path d="M3 1l4 4-4 4z"/></svg></span>' : '<span class="switcher"></span>') + '<span class="name"></span>'; row.querySelector('.name').textContent = name; li.append(row); at.append(li);
+  row.addEventListener('click', e => { if (dir && e.target.closest('.switcher')) { const open = li.getAttribute('aria-expanded') !== 'true'; li.setAttribute('aria-expanded', open); did((open ? 'expand ' : 'collapse ') + name); if (open) { const ul = document.createElement('ul'); ul.setAttribute('role', 'group'); li.append(ul); setTimeout(() => draw(ul, sub, level + 1, here), 160); } else li.querySelector('ul').remove(); } else { did((dir ? 'go ' : 'open ') + here.join('/')); note.textContent = here.join(' / '); } }); } };
+draw(tree, DRIVE, 1, []);
+const BOOK = {'On the water': {'Right of way': ['Keep to starboard'], Safety: ['Life jackets', 'Cold water']}, 'In the boathouse': {'Opening hours': ['Every day from 6 to 22']}};
+const page = (o) => Array.isArray(o) ? o.map(x => `<p>${x}</p>`).join('') : Object.entries(o).map(([k, v]) => `<details><summary>${k}</summary>${page(v)}</details>`).join('');
+book.innerHTML = page(BOOK); book.addEventListener('toggle', e => did((e.target.open ? 'unfold ' : 'fold ') + e.target.querySelector('summary').textContent), true);
+</script>
+</html>

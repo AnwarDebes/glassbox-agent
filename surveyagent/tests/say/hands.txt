@@ -112,3 +112,12 @@ Click the button to add a new row | -
 Click the Save button to keep the changes | press {t:{kind:button,name:Save}}
 Move $500 from Checking to Savings | -
 Move the email from Inbox to Archive | -
+Move the Fuel meter box to be above Useful links | drag {t:{name:Fuel meter},to:{name:Useful links},rel:before}
+Drag Weather below Useful links | drag {t:{name:Weather},to:{name:Useful links},rel:after}
+Drag the Berth prices widget above the Notes widget | drag {t:{name:Berth prices},to:{name:Notes},rel:before}
+Expand the sections Boats and Fuel one by one. Do not click the Open all link directly. | open {t:{kind:section,name:Boats}}  open {t:{kind:section,name:Fuel}}
+Expand the Crew section | open {t:{kind:section,name:Crew}}
+Click the arrow next to Save | press {t:{name:Save,arrow:1}}
+Collapse the Fees and Payment sections | close {t:{kind:section,name:Fees}}  close {t:{kind:section,name:Payment}}
+Click more options for the Photos folder | press {t:{near:{rel:for,text:Photos folder},kind:option,many:true,name:more}}
+Press the small arrow beside the Send button | press {t:{name:Send,arrow:1}}

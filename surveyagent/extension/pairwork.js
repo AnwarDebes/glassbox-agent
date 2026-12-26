@@ -1,12 +1,16 @@
 // Orders that name a field and its value (core/pairs.js reads them against the labels of the page): each value goes into its field, one after the
 // other, and what is left of the sentence goes on. "Set" and "change" also press the page's Save button when it has one; "enter" and "choose" only fill in.
 //   E.pairWork(t, M, H, text)  ->  null (no such order, or the page has no such fields) | {ok: true, rest, said} | {ok: false, why, rest}
+// what the page as a whole is about: its title, its address and its first headings
+E.pageWords = L => [L.title || '', decodeURIComponent(String(L.url || '').replace(/^[a-z]+:\/\/[^/]*/i, '').replace(/[?#].*$/, '').replace(/%(?![0-9a-f]{2})/gi, ' ')).replace(/[\/_.-]+/g, ' '), ...(L.lines || []).filter(l => l[7] && l[7] < 3).slice(0, 4).map(l => l[0])];
 E.pairWork = async (t, M, H, text) => {
   const X = H.X, quote = s => '\u201c' + String(s).replace(/\s+/g, ' ').trim().slice(0, 60) + '\u201d', here = L => L.F.fields.filter(f => !f.disabled && !(f.c && f.c.disabled));
   if (!globalThis.gbxPairs || !X.L || !X.L.F) return null;
-  const read = (F, L) => gbxPairs(text, F, {langs: L.langs, now: H.now()}); let first = read(here(X.L), X.L);
+  const read = (F, L) => gbxPairs(text, F, {langs: L.langs, now: H.now(), page: E.pageWords(L)}); let first = read(here(X.L), X.L);
   // the form may still be on its way: a page that is loading or changing is looked at again
   if (!first && gbxPairish(text) && globalThis.gbxIdle) for (let k = 0; k < 10; k++) { const q = await gbxIdle(t.tabId).catch(() => null); if (!q || (q.ready === 'complete' && !q.pending && q.idle > 350)) break; await sleep(120 + 40 * k); const n = X.L ? X.L.F.fields.length : 0; await H.see(); if (X.L && X.L.F.fields.length !== n && (first = read(here(X.L), X.L))) break; }
+  // "Mark my new repo as private", "Pick the latest Python version": only the choice is named, the list that offers it is the field
+  if (!first && X.L && globalThis.gbxPickOf) { const p = gbxPickOf(text, here(X.L), {langs: X.L.langs, page: E.pageWords(X.L)}); if (p) { let v = p.v; if (p.top) { const o = (p.f.options || []).length ? p.f.options : await E.solver(t, M, H, {}).options(p.f); v = gbxTopOf(o, p.words, p.top); } const f = v && X.L && (here(X.L).find(x => x.key === p.f.key) || p.f); if (f && await H.put(f, v, p.top ? 'Of what the list offers it is the one' : 'It is the list that offers ' + quote(v))) { await H.see(); return {ok: true, rest: '', said: quote(f.label || 'The list') + ' is ' + quote(v)}; } } }
   if (!first) return X.L ? E.listWith(t, M, H, text) : null;
   const S = E.solver(t, M, H, {}), off = new Set(X.L.cands.filter(c => c.disabled).map(c => c.k + '#' + (c.n || 0))), want = first.set.length, done = [];
 

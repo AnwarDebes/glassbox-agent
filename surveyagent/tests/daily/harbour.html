@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Harbour office</title>
+<style>
+  body{font:15px/1.4 sans-serif;margin:0;background:#eef1f5;color:#1c2733}
+  header{background:#274156;color:#fff;padding:10px 18px;display:flex;gap:24px;align-items:center} header a{color:#fff;text-decoration:none} header .who{margin-left:auto}
+  main{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:16px;align-items:start}
+  .col{display:grid;gap:14px;align-content:start}
+  .box{background:#fff;border-radius:4px;position:relative} .box h2{font-size:16px;margin:0;padding:12px 14px 6px}
+  .grip{cursor:move;user-select:none} .in{padding:4px 14px 14px} .carried{opacity:.6;z-index:5}
+  .corner{position:absolute;right:8px;top:8px;display:none} .box:hover .corner{display:block}
+  .dots{width:24px;height:22px;text-align:center;line-height:18px;cursor:pointer} .dots:hover{background:#dde4ec}
+  .corner ul{display:none;position:absolute;right:0;top:22px;margin:0;padding:4px 0;list-style:none;background:#fff;border:1px solid #9ab;min-width:120px;z-index:9} .dots:hover ul,.dots ul:hover{display:block}
+  .corner li{padding:5px 12px} .corner li:hover{background:#e4eaf2}
+  .part{padding:3px 0} .part>b{cursor:default} .plus{display:inline-block;width:14px;height:14px;line-height:12px;text-align:center;border:1px solid #789;font-size:12px;cursor:pointer;margin-right:6px} .part ul{margin:4px 0 4px 22px;padding:0;list-style:none} .part[data-open=no] ul{display:none}
+  .pick{display:inline-block;border:1px solid #9ab;padding:3px 22px 3px 8px;cursor:pointer;position:relative;background:#fff} .pick:after{content:"";position:absolute;right:7px;top:12px;border:5px solid transparent;border-top-color:#456}
+  .menu{position:absolute;background:#fff;border:1px solid #9ab;margin:2px 0 0;padding:4px 0;list-style:none;min-width:190px;z-index:20;box-shadow:0 3px 9px #0003} .menu li{padding:5px 12px;cursor:pointer} .menu li:hover{background:#e4eaf2} .menu input{margin:4px 8px;width:160px}
+  table{border-collapse:collapse;width:100%;margin-top:10px} td,th{border-bottom:1px solid #dde4ec;padding:6px;text-align:left}
+  .two{display:inline-flex} .two button{border:1px solid #274156;background:#274156;color:#fff;padding:6px 12px;cursor:pointer} .two button+button{border-left:1px solid #fff;padding:6px 7px}
+  dialog{border:1px solid #9ab;min-width:420px} label{display:block;margin:8px 0 2px}
+</style>
+<header><b>Harbour office</b><a href="#board">Board</a><a href="#boats" id="toboats">Boats</a><button id="new">New boat</button><span class="who"><img alt="@noradahl" class="avatar" width="24" height="24" src="data:image/gif;base64,R0lGODlhAQABAIAAAHeZuwAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=="></span></header>
+<main>
+  <div class="col" id="left"></div>
+  <div class="col" id="right"></div>
+</main>
+<dialog id="ask"><form method="dialog"><h2>New boat</h2>
+  <label for="bn">Name</label><input id="bn">
+  <label for="bd">Description (optional)</label><input id="bd">
+  <fieldset><legend>Who can see it</legend><label><input type="radio" name="vis" value="public" checked> Public: everybody in the harbour</label><label><input type="radio" name="vis" value="private"> Private: only you and your crew</label></fieldset>
+  <label>Engine</label><span class="pick" id="engine" role="button" aria-haspopup="listbox" tabindex="0">None</span>
+  <p><button type="button" id="make">Create boat</button> <button type="button" id="drop">Cancel</button></p></form></dialog>
+<script>
+/* The board of a harbour office: boxes are moved by their head, their menu shows only under the mouse, a list of days turns the pages of a table,
+   filters are lists that stay closed until somebody opens them. What happened is kept in localStorage.did. */
+localStorage.did = localStorage.did || '[]';
+const did = x => { const l = JSON.parse(localStorage.did); l.push(x); localStorage.did = JSON.stringify(l); }, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const box = (col, name, inside) => { const b = document.createElement('section'); b.className = 'box'; b.dataset.name = name; b.innerHTML = `<div class="grip"><h2>${name}</h2><div class="corner"><div class="dots" aria-haspopup="true">⋮<ul role="menu"><li role="menuitem" data-do="refresh">Refresh</li><li role="menuitem" data-do="remove">Remove</li></ul></div></div></div><div class="in">${inside}</div>`; $(col).append(b); return b; };
+box('#left', 'Weather', 'Wind 6 m/s from the west.<br>Water 14 degrees.');
+box('#left', 'Useful links', ['Boats', 'Crew', 'Fuel'].map(x => `<div class="part" data-part="${x}" data-open="no"><span class="plus" title="Open or close">+</span><b>${x}</b><ul><li><a href="#${x}1">${x} list</a></li><li><a href="#${x}2">${x} costs</a></li></ul></div>`).join('') + '<p><a href="#" id="allopen">Open all</a></p>');
+box('#left', 'Fuel meter', 'Nothing measured today.');
+const berths = box('#right', 'Berth bookings', '<span class="pick" id="days">6/11/2026 — 6/10/2026</span> <span class="pick" id="who" role="button" aria-haspopup="true">Everyone</span> <span class="pick" id="state" role="button" aria-haspopup="true">Any status</span><table><thead><tr><th>Day</th><th>Boat</th><th>Booked by</th><th>Status</th></tr></thead><tbody></tbody></table>');
+box('#right', 'Notes', '<textarea aria-label="Note" rows="3" cols="50"></textarea><br><span class="two"><button id="save">Save</button><button id="more" aria-haspopup="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3h8L5 8z" fill="#fff"/></svg></button></span>');
+box('#right', 'Berth prices', 'Up to 8 metres: 210 a night. Up to 12 metres: 320 a night.');
+const ROWS = [['6/11/2026', 'Selma', 'noradahl', 'Confirmed'], ['6/11/2026', 'Tern', 'olavmoe', 'Cancelled'], ['6/10/2026', 'Puffin', 'noradahl', 'Confirmed'], ['6/9/2026', 'Gull', 'idalund', 'Waiting'], ['6/7/2026', 'Eider', 'olavmoe', 'Confirmed'], ['6/6/2026', 'Skua', 'idalund', 'Cancelled'], ['6/6/2026', 'Auk', 'noradahl', 'Waiting']];
+let page = [0, 1], who = '', state = ''; const DAYS = ['6/11/2026 — 6/10/2026', '6/9/2026 — 6/7/2026', '6/7/2026 — 6/6/2026', '6/6/2026 (2)'];
+const draw = () => { const d = (DAYS[page[0]].match(/\d+\/\d+\/\d+/g)).map(x => new Date(x)), lo = Math.min(...d), hi = Math.max(...d); $('tbody', berths).innerHTML = ROWS.filter(r => (who || state || (new Date(r[0]) >= lo && new Date(r[0]) <= hi)) && (!who || r[2] === who) && (!state || r[3] === state)).map(r => '<tr>' + r.map(x => `<td>${x}</td>`).join('') + '</tr>').join(''); }; draw();
+const menu = (at, list, take, find) => { $$('.menu').forEach(m => m.remove()); const ul = document.createElement('ul'); ul.className = 'menu'; ul.setAttribute('role', 'menu'); const fill = q => { $$('li', ul).forEach(x => x.remove()); for (const x of list.filter(x => x.toLowerCase().includes(q))) { const li = document.createElement('li'); li.setAttribute('role', 'menuitem'); li.textContent = x; li.onclick = e => { e.stopPropagation(); ul.remove(); take(x); }; ul.append(li); } }; if (find) { const i = document.createElement('input'); i.placeholder = 'Find a person'; i.oninput = () => fill(i.value.toLowerCase()); ul.append(i); } fill(''); const r = at.getBoundingClientRect(); ul.style.left = r.left + scrollX + 'px'; ul.style.top = r.bottom + scrollY + 'px'; (at.closest('dialog') || document.body).append(ul); if (at.closest('dialog')) { const d = at.closest('dialog').getBoundingClientRect(); ul.style.left = r.left - d.left + 'px'; ul.style.top = r.bottom - d.top + 'px'; } };
+document.addEventListener('mousedown', e => { if (!e.target.closest('.menu,.pick,#more')) $$('.menu').forEach(m => m.remove()); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.menu').forEach(m => m.remove()); });
+days.onclick = () => menu(days, DAYS, x => { page = [DAYS.indexOf(x)]; days.textContent = x; draw(); did('days ' + x); });
+$('#who').onclick = e => menu(e.target, ['Everyone', 'idalund', 'noradahl', 'olavmoe'], x => { who = x === 'Everyone' ? '' : x; e.target.textContent = x; draw(); did('person ' + x); }, true);
+$('#state').onclick = e => menu(e.target, ['Any status', 'Confirmed', 'Waiting', 'Cancelled'], x => { state = x === 'Any status' ? '' : x; e.target.textContent = x; draw(); did('status ' + x); });
+engine.onclick = () => menu(engine, ['None', 'Harbour 9.9', 'Harbour 15', 'Harbour 30 (2025)', 'Harbour 40 (2026)'], x => { engine.textContent = x; did('engine ' + x); });
+save.onclick = () => did('saved ' + $('textarea').value); more.onclick = () => menu(more, ['Save as draft', 'Save and send', 'Save a copy'], x => did('chose ' + x));
+allopen.onclick = e => { e.preventDefault(); $$('.part').forEach(p => p.dataset.open = 'yes'); did('opened all'); };
+document.addEventListener('click', e => { const p = e.target.closest('.plus'), m = e.target.closest('.corner li'); if (p) { const d = p.closest('.part'), open = d.dataset.open !== 'yes'; d.dataset.open = open ? 'yes' : 'no'; p.textContent = open ? '\u2212' : '+'; did((open ? 'part open ' : 'part shut ') + d.dataset.part); } if (m) { const b = m.closest('.box'); did(m.dataset.do + ' ' + b.dataset.name); if (m.dataset.do === 'remove') b.remove(); } });
+document.getElementById('new').onclick = () => ask.showModal(); $('#drop').onclick = () => { ask.close(); did('boat dropped'); }; make.onclick = () => { if (!bn.value) return; did('boat ' + bn.value + ', ' + $('[name=vis]:checked').value + ', engine ' + engine.textContent + (bd.value ? ', ' + bd.value : '')); ask.close(); };
+// boxes follow the mouse and stand where the pointer is when it lets go
+let held = null; document.addEventListener('mousedown', e => { const g = e.target.closest('.grip'); if (g && !e.target.closest('.corner')) held = {b: g.closest('.box'), x: e.clientX, y: e.clientY, on: false}; });
+document.addEventListener('mousemove', e => { if (!held) return; const dx = e.clientX - held.x, dy = e.clientY - held.y; if (!held.on && Math.hypot(dx, dy) < 6) return; held.on = true; held.b.classList.add('carried'); held.b.style.transform = `translate(${dx}px,${dy}px)`; });
+document.addEventListener('mouseup', e => { if (!held) return; const {b, on} = held; held = null; b.style.transform = ''; b.classList.remove('carried'); if (!on) return; b.style.visibility = 'hidden'; const over = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest('.box')).find(x => x && x !== b), col = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList.contains('col')); b.style.visibility = ''; if (over) { const r = over.getBoundingClientRect(); e.clientY < r.top + r.height / 2 ? over.before(b) : over.after(b); } else if (col) col.append(b); else return; did('order ' + $$('.box', b.parentElement).map(x => x.dataset.name).join(' > ')); });
+</script>
+</html>

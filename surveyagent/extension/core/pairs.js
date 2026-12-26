@@ -15,18 +15,23 @@
   const WEAK = new Set('name number no nr count code date type address field id info information details detail value amount list data text title status time full'.split(' '));
   const KIND = '(?:input\\s+|text\\s+|entry\\s+|form\\s+|search\\s+)?(?:field|fields|box|input|textbox|text\\s*area|dropdown|drop-down|drop\\s+down|select(?:or|ion)?|list|menu|picker|combo\\s*box|slot|column|section|area|part|question|option|entry|line)(?:\\s+(?:list|menu|box|field))?';
   const words = s => plain(s).replace(/['\u2019`\u00b4]s(?![\p{L}])/gu, ' ').replace(/['\u2019`\u00b4]/g, '').replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim().split(' ').filter(Boolean);
-  const content = s => { const l = words(s), k = l.filter(w => !LITTLE.has(w)); return k.length ? k : l; };
+  // ("type" is a verb at the start of a sentence and a name at the end of one: "ticket type")
+  const content = s => { const l = words(s), k = l.filter((w, i) => !LITTLE.has(w) || (w === 'type' && i > 0 && i === l.length - 1)); return k.length ? k : l; };
   const camel = s => String(s || '').replace(/\[(\w+)\]/g, ' $1').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_.:]+/g, ' ');
 
   // near in letters or in use, but not the same field
   const OTHER = new Set([['country', 'county'], ['mail', 'email'], ['mailing', 'email'], ['user', 'use'], ['from', 'form'], ['start', 'state'], ['home', 'work'], ['mobile', 'home'], ['mobile', 'work'], ['company', 'companion'], ['street', 'state'], ['billing', 'shipping'], ['city', 'state'], ['month', 'year'], ['minimum', 'maximum'], ['min', 'max'], ['old', 'new'], ['current', 'new']].flatMap(([a, b]) => [a + ' ' + b, b + ' ' + a]));
+  const one = w => w.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, ''), other = (x, y) => OTHER.has(one(x) + ' ' + one(y));
   // how well do the words of the order name what stands on the field? 1 = the same
+  // what the whole page is about ("ticket" on the page of a ticket) says little about which of its fields is meant
+  let ABOUT = new Set(); const about = o => { ABOUT = new Set((o.page || []).flatMap(s => words(s)).filter(w => w.length > 3).flatMap(w => [w, w.replace(/s$/, '')])); };
   const near = (P, L) => {
     if (!P.length || !L.length) return 0;
     if (P.join('') === L.join('')) return 1;
-    const w = x => WEAK.has(x) ? 0.45 : /^\d+$/.test(x) ? 1.2 : 1, best = (x, l) => { let b = 0; for (const y of l) { const s = x === y ? 1 : (x.length > 2 && y.length > 2 && !OTHER.has(x + ' ' + y) ? gbxSimWord(x, y) : 0); if (s > b) b = s; } return b >= 0.7 ? b : 0; };
+    if (ABOUT.size && P.length > 1) { const own = P.filter(x => !ABOUT.has(x) || L.includes(x)); if (own.length && own.length < P.length && own.join('') === L.join('')) return 0.93; }
+    const w = x => WEAK.has(x) ? 0.45 : /^\d+$/.test(x) ? 1.2 : 1, best = (x, l) => { let b = 0; for (const y of l) { const s = x === y ? 1 : (x.length > 2 && y.length > 2 && !other(x, y) ? gbxSimWord(x, y) : 0); if (s > b) b = s; } return b >= 0.7 ? b : 0; };
     let a = 0, n = 0, c = 0, m = 0;
-    for (const x of P) { n += w(x); a += w(x) * best(x, L); }
+    for (const x of P) { const b = best(x, L), k = !b && P.length > 1 && ABOUT.has(x) ? 0.2 : w(x); n += k; a += k * b; }
     for (const y of L) { m += w(y); c += w(y) * best(y, P); }
     const p = a / n, l = c / m;
     // two words written as one: "zipcode" and "ZIP Code"
@@ -37,7 +42,7 @@
   // every name a field goes by, in the page's words and in English
   const names = (f, langs) => {
     const out = [], add = (s, k) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 160 || !/\p{L}/u.test(t)) return; const c = content(t.replace(/\((?:[^()]*)\)/g, ' ')); if (c.length) out.push({t, c, k}); };
-    add(f.label, 1); if (f.over && f.over !== f.label) add(f.over, 0.93); add(f.place, 0.94); if (f.c && f.c.label && f.c.label !== f.label) add(f.c.label, 0.92); if (f.name) add(camel(f.name), 0.84);
+    add(f.label, 1); if (f.over && f.over !== f.label) add(f.over, 0.93); add(f.place, 0.94); if (f.c && f.c.label && f.c.label !== f.label && !(typeof f.value === 'string' && f.value && plain(f.c.label).includes(plain(f.value)))) add(f.c.label, 0.92); if (f.name) add(camel(f.name), 0.84);
     if (langs.some(l => l !== 'en')) { const e = f.label && gbxEnglish(f.label, langs); if (e && e !== f.label) add(e, 0.97); }
     return out; };
 
@@ -66,9 +71,9 @@
   globalThis.gbxPairish = text => { const s = String(text || ''); return s.length < 600 && laid(s) ? true : s.length < 600 && VERB.test(s) && new RegExp('\\s(?:as|for|in|into|under|to|with)' + END + '|[:=]', 'iu').test(mask(s)); };
 
   // the field that these words name best, or null when none does, or two do
-  globalThis.gbxFieldNamed = (phrase, fields, o = {}) => { const langs = o.langs || ['en'], c = content(phrase); if (!c.length) return null; const l = (fields || []).filter(f => !f.disabled).map(f => ({f, s: Math.max(0, ...names(f, langs).map(n => { let v = near(c, n.c); if (v < 0.88) { const m = gbxMeaning(phrase, langs), y = gbxMeaning(n.t.replace(/[*:\s]+$/, ''), langs), k = Object.keys(m).find(k => SAME.has(k) && m[k] > 2 && (y[k] || 0) > 1); if (k) v = Math.max(v, y[k] > 2 ? 0.9 : 0.8); } return v * n.k; }))})).filter(x => x.s >= (o.least || 0.62)).sort((a, b) => b.s - a.s); return l.length && !(l[1] && l[1].s > l[0].s - 0.02) ? l[0].f : null; };
+  globalThis.gbxFieldNamed = (phrase, fields, o = {}) => { about(o); const langs = o.langs || ['en'], c = content(phrase); if (!c.length) return null; const l = (fields || []).filter(f => !f.disabled).map(f => ({f, s: Math.max(0, ...names(f, langs).map(n => { let v = near(c, n.c); if (v < 0.88) { const m = gbxMeaning(phrase, langs), y = gbxMeaning(n.t.replace(/[*:\s]+$/, ''), langs), k = Object.keys(m).find(k => SAME.has(k) && m[k] > 2 && (y[k] || 0) > 1); if (k) v = Math.max(v, y[k] > 2 ? 0.9 : 0.8); } return v * n.k; }))})).filter(x => x.s >= (o.least || 0.62)).sort((a, b) => b.s - a.s); return l.length && !(l[1] && l[1].s > l[0].s - 0.02) ? l[0].f : null; };
 
-  globalThis.gbxPairs = (text, fields, o = {}) => {
+  globalThis.gbxPairs = (text, fields, o = {}) => { about(o);
     const langs = o.langs || ['en'], now = o.now || new Date(); let src = String(text || '').trim();
     if (!src || src.length > 1500 || /\?\s*$/.test(src) || !fields || !fields.length) return null;
     const FM = FORMAT.exec(src); if (FM && MOD.some(([r]) => r.test(' ' + FM[3]))) src = FM[1] + 'Enter ' + FM[2] + ' ' + FM[3] + ' in ' + src.slice(FM[0].length);
@@ -141,4 +146,33 @@
     const r = go(0); if (!r || !r.set.length) return null; if (r.set.some(x => x.s < 0.6)) return null;
     for (const x of [...r.set]) if (x.also && !r.set.some(y => y.f === x.also.f)) r.set.splice(r.set.indexOf(x) + 1, 0, x.also);
     return {set: r.set, rest: /^\W*(?:do\s+not|don['\u2019]?t|never)\s+(?:submit|send|save|press)/iu.test(r.rest) ? '' : r.rest, verb: r.set[0].verb}; };
+
+  // ---- orders that name only the choice: the list that offers it is the field
+  //   "Mark my new repo as private"           a list of this page offers "Private", and the page is about the repo
+  //   "Pick the latest Python version"        the list "Python version": of its choices the one with the highest number
+  //   gbxPickOf(text, fields, {langs, page})  ->  {f, v} | {f, top: {dir, by}, words: [...]} or null;   gbxTopOf(options, words, {dir, by})  ->  the choice or ''
+  const UP = 'highest|latest|newest|most\\s+recent|largest|biggest|greatest|maximum|max|longest|fastest|most\\s+expensive|priciest|heaviest|tallest|widest', DOWN = 'lowest|oldest|earliest|smallest|minimum|min|shortest|cheapest|least\\s+expensive|slowest|lightest|narrowest|tiniest', SUP = new RegExp(BEG + '(?:the\\s+)?(' + UP + '|' + DOWN + ')' + END, 'iu');
+  const FILL_ = new Set('it its this that them version versions release edition number option options choice choices available possible offered existing there one value kind type level new'.split(' ')), base_ = w => w.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, ''), akin_ = (a, b) => base_(a) === base_(b) || (Math.min(a.length, b.length) > 3 && (a.startsWith(b) || b.startsWith(a)));
+  globalThis.gbxTopOf = (options, words_, top) => { const l = (options || []).filter(o => String(o).trim() && !/^\W*(?:none|no\s|select|choose|please|--|any\b)/i.test(o)), fit = o => { const w = words(o); return words_.every(x => w.some(y => akin_(x, y))); }; let c = words_.length ? l.filter(fit) : l; if (!c.length) return '';
+    const SIZE = ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', 'xxxl'], LONG = {'extra small': 1, small: 2, medium: 3, large: 4, 'extra large': 5}, size = o => { const p = plain(o).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), i = SIZE.indexOf(p); return i >= 0 ? i : LONG[p] !== undefined ? LONG[p] : NaN; }, money = o => { const a = globalThis.gbxAmounts ? gbxAmounts(o) : []; return a.length ? a[0].n : NaN; }, ver = o => { const m = /(?<![\p{L}\d])v?\.?\s?(\d+(?:\.\d+)*)/iu.exec(o); return m ? m[1].split('.').slice(0, 4).reduce((a, x, i) => a + (+x) * Math.pow(1000, 3 - i), 0) : NaN; }, day = o => { const d = /\d{4}/.test(o) ? Date.parse(o) : NaN; return d; };
+    const many = f => c.filter(o => !Number.isNaN(f(o))).length * 2 > c.length, by = top.by === 'price' ? (many(money) ? money : ver) : many(size) ? size : many(day) && !/version|release/i.test(top.said || '') && c.every(o => /\p{L}{3}|[-/]/u.test(o)) ? day : ver; const r = c.map(o => [by(o), o]).filter(x => !Number.isNaN(x[0])); if (!r.length) return ''; const best = top.dir > 0 ? Math.max(...r.map(x => x[0])) : Math.min(...r.map(x => x[0])); return r.filter(x => x[0] === best).map(x => x[1]).sort((a, b) => words(a).length - words(b).length)[0]; };
+  globalThis.gbxPickOf = (text, fields, o = {}) => { about(o); const langs = o.langs || ['en'], s = String(text || '').replace(/[.!\s]+$/, '').trim(); if (!s || s.length > 200 || /\?$/.test(s) || /[;\n]/.test(s)) return null; const F = (fields || []).filter(f => !f.disabled && ['select', 'combo', 'radio', 'swatch'].includes(f.kind)), page = [...ABOUT];
+    // a thing by a word of degree
+    const m = SUP.exec(s), v = /^\W*(?:(?:please|now|then|and)\s+)*(?:add|select|choose|pick|use|set|take|give|apply|assign|put|switch(?:\s+to)?|change(?:\s+to)?|go\s+(?:with|for)|make|with|on|in)(?!\p{L})/iu.exec(s);
+    if (m && v && m.index >= v[0].length - 1 && !/["\u201c]/.test(s)) { const up = new RegExp('^(?:' + UP + ')$', 'iu').test(m[1].trim()), by = /cheap|expensive|pric/i.test(m[1]) ? 'price' : '', W = words(s.slice(v[0].length)).filter(w => !LITTLE.has(w) && !words(m[1]).includes(w)); const hit = F.map(f => { const L = [...new Set(names(f, langs).flatMap(n => n.c).filter(w => !LITTLE.has(w) && !['choose', 'select', 'pick', 'choice'].includes(w)))], own = W.filter(w => L.some(x => akin_(x, w))), left = W.filter(w => !own.includes(w) && !FILL_.has(w) && !page.some(x => akin_(x, w))), O = f.options || []; return {f, own, left, ok: own.some(w => !FILL_.has(w) || L.length === 1) && (!O.length || !!gbxTopOf(O, left, {dir: up ? 1 : -1, by, said: s}))}; }).filter(x => x.ok).sort((a, b) => b.own.length - a.own.length || a.left.length - b.left.length); if (hit.length && !(hit[1] && hit[1].own.length === hit[0].own.length && hit[1].left.length === hit[0].left.length)) return {f: hit[0].f, top: {dir: up ? 1 : -1, by, said: s}, words: hit[0].left}; return null; }
+    // "mark the ticket as urgent", "make this repo private"
+    // "Private: only you and your crew" is the choice "private"
+    const says_ = (y, x) => plain(y) === x || plain(String(y).split(/\s*(?:[:(\u2013\u2014]|\s-\s|\.\s)/)[0]).trim() === x;
+    const be = /^\W*(?:(?:it|this|that)|(?:the|this|my)\s+(\S+(?:\s+\S+)?))\s+(?:should|must|shall|has\s+to|needs\s+to|ought\s+to|is\s+to|will)\s+be\s+(.+)$/iu.exec(s), k = be ? [s, (be[1] || 'it') + ' as ' + be[2]] : /^\W*(?:(?:please|now|then|and)\s+)*(?:mark|make|set|keep|leave|turn|change|switch|flag|declare|classify)\s+(.+)$/iu.exec(s); if (!k) return null; const parts = []; for (const j of k[1].matchAll(/\s+(?:as|to\s+be|to|into)\s+/giu)) parts.push([k[1].slice(0, j.index), k[1].slice(j.index + j[0].length)]); const w = k[1].split(/\s+/); for (let n = 1; n < Math.min(4, w.length); n++) parts.push([w.slice(0, -n).join(' '), w.slice(-n).join(' ')]);
+    for (const [thing, val] of parts) { const T = words(thing).filter(x => !LITTLE.has(x) && !['new', 'it', 'one', 'page', 'item', 'thing', 'everything', 'current', 'open'].includes(x)); if (!T.every(x => page.some(y => akin_(x, y)))) continue; const q = quote(val), x = plain(q !== null ? q : val.replace(/^(?:an?|the)\s+/i, '')).trim(); if (!x) continue; const l = F.filter(f => (f.options || []).length > 1 && f.options.filter(y => says_(y, x)).length === 1); if (l.length === 1) return {f: l[0], v: l[0].options.find(y => says_(y, x))}; }
+    return null; };
+  // everything a longer order says in passing about the choices of a form that makes a new thing: "Create a private boat called Selma with the latest engine"
+  //   gbxPicksIn(text, fields, o)  ->  [{f, v | top, words, a, b}]   a, b: where it stands in the text
+  globalThis.gbxPicksIn = (text, fields, o = {}) => { const s = String(text || ''), out = [], free = () => fields.filter(f => !out.some(x => x.f === f)), quoted_ = [...s.matchAll(/["\u201c\u00ab][^"\u201d\u00bb]*["\u201d\u00bb]|(?<!\p{L})['\u2018][^'\u2019]*['\u2019](?!\p{L})/gu)].map(m => [m.index, m.index + m[0].length]), inQ = i => quoted_.some(([a, b]) => i >= a && i < b), add = (r, a, b) => { if (r && !out.some(x => x.f === r.f)) out.push({...r, a, b}); };
+    // parts of the sentence
+    const cuts = [0]; for (const m of s.matchAll(/\.\s+|;\s*|,\s*(?:and\s+|but\s+)?|\s+(?:and|but)\s+|\s+(?=(?:with|on|in)\s+(?:the\s+)?(?:\p{L}+est|most|least|max|min)(?!\p{L}))/giu)) if (!inQ(m.index)) cuts.push(m.index + m[0].length); cuts.push(s.length);
+    for (let i = 0; i < cuts.length - 1; i++) { const p = s.slice(cuts[i], cuts[i + 1]).replace(/[\s.,;]+$/, '').replace(/\s+(?:and|but)$/i, ''); if (p.length > 3 && p.length < 90) add(gbxPickOf(p, free(), o), cuts[i], cuts[i] + p.length); }
+    // "a private boat", "an unlisted video": the word before the thing is one of the choices
+    for (const m of s.matchAll(/(?<!\p{L})(?:create|add|make|start|open|new|register|set\s+up|publish|post|upload)\s+(?:me\s+)?(?:an?|the|my|our|another)\s+(?:(?:new|brand-new|second|third)\s+)?((?:[\p{L}-]+\s+){1,4})(?=\p{L})/giu)) { if (inQ(m.index)) continue; const w = m[1].trim().split(/\s+/), at = m.index + m[0].length - m[1].length; let k = 0; for (const x of w) { const a = at + k; k += x.length + 1; const y = plain(x); if (y.length < 4 || /^(?:new|called|named|titled|with|for|from|that|which|blank|empty|simple|basic|first|next|last|other)$/.test(y)) continue; const l = free().filter(f => ['select', 'combo', 'radio'].includes(f.kind) && (f.options || []).length > 1 && f.options.filter(z => plain(z) === y || plain(String(z).split(/\s*(?:[:(\u2013\u2014]|\s-\s|\.\s)/)[0]).trim() === y).length === 1); if (l.length === 1) add({f: l[0], v: l[0].options.find(z => plain(z) === y || plain(String(z).split(/\s*(?:[:(\u2013\u2014]|\s-\s|\.\s)/)[0]).trim() === y)}, a, a + x.length); } }
+    return out; };
 })();

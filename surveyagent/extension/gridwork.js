@@ -25,7 +25,7 @@
     return best; };
 
   // a button that stands in a row with other things belongs to that row; a tab that is a row of its own is a tab
-  const alone = (L, c) => { const it = c.item === undefined ? null : L.items[c.item]; return !it || c.kind === 'tab' || !!c.seg || !!c.holds || ((it.c || []).length < 2 && (it.lines || []).length < 2); };
+  const alone = (L, c) => { const it = c.item === undefined ? null : L.items[c.item]; return !it || c.kind === 'tab' || !!c.seg || !!c.holds || ((it.c || []).length < 2 && (it.lines || []).filter(l => !/^\W*\d[\d.,]*\s*[km+]*\W*$/i.test(l[0])).length < 2); };
   E.placeIn = (L, text) => placeIn(text, L.cands.filter(c => !c.disabled && (isTab(c) || isNav(c)) && alone(L, c) && (!L.front || c.f || L.front.menu)));
   E.placeFirst = async (t, M, H, text) => { const X = H.X; let went = false, said = '';
     for (let k = 0; k < 3; k++) { const L = X.L; if (!L || !L.cands) break; const p = E.placeIn(L, text); if (!p || p.s < 2) break;

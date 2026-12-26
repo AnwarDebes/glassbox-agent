@@ -1,0 +1,42 @@
+# what a page answers (core/readout.js): the page (tests/looks) | question | answer
+parks_parks | What are the amenities in Harbour Park? | Boat hire, Café, Picnic tables
+parks_parks | How many amenities does Harbour Park have? | 3
+parks_parks | What is the name of the walking trail in Birch Hill Park? | Ridge Loop
+parks_parks | What is the difficulty of the walking trail in Birch Hill Park? | Moderate
+parks_parks | Which trails are there in Harbour Park? | Pier Ride
+parks_parks | How long is the Ridge Loop? | 3.2 km
+parks_parks | What is the closing time of Birch Hill Park? | 9:30 PM
+parks_parks | What is the opening time of Birch Hill Park? | 7:00 AM
+parks_parks | When does Harbour Park close? | 10:00 PM
+parks_parks | Until what time is Birch Hill Park open? | 9:30 PM
+parks_parks | What are the opening hours of Harbour Park? | Open every day from 6:00 AM to 10:00 PM
+parks_parks | What is the address of Harbour Park? | 2 Pier Street, Lakeside
+parks_parks | Where is Birch Hill Park? | 14 Orchard Road, Lakeside
+parks_parks | How many people visited Harbour Park in February? | -
+parks_parks | What is the email address of Harbour Park? | -
+parks_visitors | How many people visited Harbour Park in February? | 2,984
+parks_visitors | How many visitors did Birch Hill Park have in January? | 1,204
+parks_visitors | How many people visited all parks in March? | 6,143
+parks_visitors | How many people came in March? | 6,143
+parks_visitors | How many visitors were there in total? | 15,018
+parks_visitors | How many visitors did all parks have in total? | 15,018
+parks_visitors | How many visitors did Harbour Park have? | 10,419
+parks_visitors | Which park had the most visitors in March? | Harbour Park
+parks_visitors | Which park had the fewest visitors? | Birch Hill Park
+parks_visitors | In which month did Harbour Park have the fewest visitors? | February
+parks_visitors | What month had the most visitors? | March
+parks_archive | How many children visited Harbour Park in 2023? | 10,233
+parks_archive | How many adults visited Birch Hill Park in 2022? | 12,640
+parks_archive | How many visitors were there in 2024? | 64,323
+parks_archive | Which year had the most accidents in Harbour Park? | 2023
+parks_archive | In which year did Birch Hill Park have the most children? | 2024
+parks_archive | How many children visited Harbour Park in 2019? | -
+parks_contact | What is the phone number? | (415) 555-0134
+parks_contact | Who is the head of parks? | Ingrid Solheim
+parks_contact | When is the next open day? | 12 September 2026, 10:30 AM
+harbour | Who booked the boat Tern? | olavmoe
+harbour | Who booked Selma? | noradahl
+harbour | What is the status of the boat Puffin? | Confirmed
+harbour | When is the boat Selma booked? | 6/11/2026
+harbour | Which day is Tern booked? | 6/11/2026
+harbour | Who booked the boat Gull? | -
