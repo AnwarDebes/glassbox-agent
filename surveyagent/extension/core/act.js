@@ -108,7 +108,7 @@
       if (!stay) return true; stay.click(); for (let k = 0; k < 15 && !free(); k++) await new Promise(f => setTimeout(f, 20)); if (!free()) return true; l.t.click(); return 'stayed'; }
     l.t.click(); return false; };
   // Is a cookie question lying over this control? The person decides that before the agent goes on.
-  globalThis.gbxWall = t => { if (gbxSpot(t)) return ''; const r = t.getBoundingClientRect(); if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) return '';
+  globalThis.gbxWall = t => { if (gbxSpot(t)) return ''; const r = t.getBoundingClientRect(); if (r.width < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 1 || r.left > innerWidth) return '';
     let e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     if (!e || t.contains(e)) return '';
     if (e.tagName === 'IFRAME' && /cookie|consent|gdpr|cmp|privacy|trustarc|sourcepoint/i.test(e.src + ' ' + e.title + ' ' + e.id)) return 'cookies';

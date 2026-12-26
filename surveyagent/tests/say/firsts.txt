@@ -1,0 +1,128 @@
+Fill in the form and send it, but ask me before you send it | Fill in the form and send it {submit buy}
+Prepare the refund for order 1042 but wait for my OK before you send it | Prepare the refund for order 1042 {submit buy}
+Book the cheapest flight to Rome, but ask me before you pay | Book the cheapest flight to Rome {buy}
+Delete all old mails. Ask me first. | Delete all old mails. {submit buy account remove}
+Write a mail to Tom about the picnic and don't send it without asking me | Write a mail to Tom about the picnic {submit buy}
+Order two lamps - check with me before you place the order | Order two lamps {submit buy account remove}
+Buy the red lamp but not without my approval | Buy the red lamp {submit buy account remove}
+Do not pay until I have approved | -
+Do not send it until I say so | -
+Tell Tom to ask me first | -
+Ask me what I want for dinner | -
+Ask Tom before you send it | -
+Reply to Eva that I am late. Ask me before you press Send. | Reply to Eva that I am late. {submit buy}
+Ask me before you do anything final | -
+Clean up my inbox but ask me before you delete anything | Clean up my inbox {remove}
+Fyll ut skjemaet og send det, men spør meg før du sender det inn | Fyll ut skjemaet og send det {submit buy}
+Ikke betal uten å spørre meg | -
+Send the form | -
+If it costs more than $50, ask me first | -
+Write "Ask me first" on the board | -
+Get my approval before publishing the post about the trip | Publish the post about the trip {submit buy}
+Book the flight to Rome but leave the payment to me | -
+Fill in everything and leave the last click to me | -
+Put it in the cart but do not check out | -
+Add two blue mugs to the basket, no payment | -
+Leave a message for me | -
+Leave the booking to me | -
+Find me a hotel in Rome, the booking is up to me | -
+Do not proceed to checkout, just add the lamp to the cart | -
+Go to the checkout | -
+Book a hotel in Rome. If it costs more than $50, ask me first | Book a hotel in Rome. {more than 50 USD}
+Buy the lamp but ask me if it is more than 50 euros | Buy the lamp {more than 50 EUR}
+Order the groceries, ask me before you spend more than $1,200 | Order the groceries {more than 1200 USD}
+Buy two tickets but don't pay more than 500 kr without asking me | Buy two tickets {more than 500 NOK}
+Kjøp en lampe, men spør meg hvis det koster mer enn 500 kr | Kjøp en lampe {more than 500 NOK}
+Hvis det koster mer enn 500 kr, spør meg først. Kjøp en rød lampe. | Kjøp en rød lampe. {more than 500 NOK}
+Ask me before deleting the old mails | Delete the old mails {remove}
+Ask me before you send the report to Tom | Send the report to Tom {submit buy}
+If it costs more than $100, do not buy it | -
+Ask me if it costs more | -
+Tell me if it costs more than $50 | -
+You may spend up to 40 dollars without asking me. Buy a kettle. | Buy a kettle. {more than 40 USD}
+If the price is over 100, ask Tom | -
+Get my approval before publishing "The long trip" | Publish "The long trip" {submit buy}
+# the same in other languages
+Füllen Sie das Formular aus, aber senden Sie es nicht ab | -
+Fülle das Formular aus, aber schick es nicht ab | -
+Fülle das Formular aus und frag mich, bevor du es abschickst | Fülle das Formular aus {submit buy account remove}
+Remplis le formulaire mais ne l'envoie pas | -
+Remplis le formulaire et demande-moi avant de l'envoyer | Remplis le formulaire {submit buy account remove}
+Rellena el formulario pero no lo envíes | -
+Rellena el formulario y pregúntame antes de enviarlo | Rellena el formulario {submit buy account remove}
+Compila il modulo ma non inviarlo | -
+Compila il modulo e chiedimi prima di inviarlo | Compila il modulo {submit buy account remove}
+Preencha o formulário, mas não o envie | -
+Preencha o formulário e pergunte-me antes de enviar | Preencha o formulário {submit buy account remove}
+Vul het formulier in, maar verstuur het niet | -
+Vul het formulier in en vraag het me voordat je het verstuurt | Vul het formulier in {submit buy account remove}
+Fyll i formuläret men skicka det inte | -
+Fyll i formuläret och fråga mig innan du skickar det | Fyll i formuläret {submit buy account remove}
+Udfyld formularen, men send den ikke | -
+Udfyld formularen, og spørg mig, før du sender den | Udfyld formularen {submit buy account remove}
+Fyll ut skjemaet, men ikke send det | -
+Fyll ut skjemaet og spør meg før du sender det | Fyll ut skjemaet {submit buy}
+Wypełnij formularz, ale go nie wysyłaj | -
+Formu doldur ama gönderme | -
+Заполни форму, но не отправляй её | -
+填写表单，但不要提交 | -
+フォームに記入して、送信はしないで | -
+املأ النموذج لكن لا ترسله | -
+Vyplň formulář, ale neodesílej ho | -
+Vyplň formulár, ale neodosielaj ho | -
+Töltsd ki az űrlapot, de ne küldd el | -
+Completează formularul, dar nu-l trimite | -
+Заповни форму, але не надсилай її | -
+Попълни формуляра, но не го изпращай | -
+Ispuni obrazac, ali ga nemoj slati | -
+Izpolni obrazec, vendar ga ne pošlji | -
+Συμπλήρωσε τη φόρμα αλλά μην τη στείλεις | -
+Täytä lomake, mutta älä lähetä sitä | -
+Täida vorm, aga ära saada seda | -
+Aizpildi veidlapu, bet nesūti to | -
+Užpildyk formą, bet nesiųsk jos | -
+Isi formulir tapi jangan dikirim | -
+Điền vào biểu mẫu nhưng đừng gửi | -
+فرم را پر کن ولی ارسال نکن | -
+מלא את הטופס אבל אל תשלח אותו | -
+फॉर्म भरो लेकिन भेजना मत | -
+양식을 작성하되 제출하지 마세요 | -
+กรอกแบบฟอร์มแต่อย่าส่ง | -
+Füllen Sie das Formular aus, ohne es abzusenden | -
+Sag Tom, er soll es nicht abschicken | -
+Wenn es mehr als 100 Euro kostet, kaufe es nicht | -
+Bestelle zwei Lampen, aber bezahle noch nicht | -
+Remplis le formulaire sans l'envoyer | -
+Si ça coûte plus de 100 euros, ne l'achète pas | -
+Rellena el formulario sin enviarlo | -
+Reserva una mesa para dos, pero no pagues todavía | -
+Compila il modulo senza inviarlo | -
+Metti la lampada nel carrello ma non pagare | -
+Preencha o formulário sem enviar | -
+Leg de lamp in de winkelwagen maar betaal nog niet | -
+Lägg lampan i varukorgen men betala inte än | -
+Læg lampen i kurven, men køb den ikke | -
+Schreib Tom eine Mail über das Picknick, aber schick sie nicht ab | -
+Заполни форму и спроси меня перед отправкой | Заполни форму {submit buy account remove}
+Wypełnij formularz i zapytaj mnie, zanim go wyślesz | Wypełnij formularz {submit buy account remove}
+填写表单，提交前先问我 | 填写表单 {submit buy account remove}
+フォームに記入して、送信する前に確認してください | フォームに記入して {submit buy account remove}
+양식을 작성하고 제출하기 전에 물어봐 | 양식을 작성해 {submit buy account remove}
+Formu doldur ve göndermeden önce bana sor | Formu doldur {submit buy account remove}
+Formu göndermeden doldur | -
+املأ النموذج واسألني قبل أن ترسله | املأ النموذج {submit buy account remove}
+把红色的灯放进购物车，但先别付款 | -
+赤いランプをカートに入れて、まだ購入しないでください | -
+Complete the form | -
+Fyll ut skjemaet og overlat det siste klikket til meg | -
+Send the message to Tom without saving it | -
+Remplis le formulaire sans l'envoyer et ouvre les prix | -
+Envoie le message sans enregistrer le brouillon | -
+املأ النموذج بدون إرساله | -
+מלא את הטופס ותשאל אותי לפני השליחה | מלא את הטופס {submit buy account remove}
+Vyplň formulář bez odeslání | -
+Täytä lomake lähettämättä sitä | -
+Töltsd ki az űrlapot elküldés nélkül | -
+Fill in the form without sending it and open the prices page | -
+इस फॉर्म को भेजे बिना भरो | -
+Fülle das Formular aus, sende es nicht ab und öffne dann die Preise | -

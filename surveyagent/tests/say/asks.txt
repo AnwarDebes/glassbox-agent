@@ -1,0 +1,16 @@
+# the form on the page is what the order asks for (core/deed.js, gbxFormFor): the page | sentence | yes or -
+berth | Ask for a large berth for the boat Alba from 6 June 2026, keep it private and send the request | yes
+berth | Book a large berth for the boat Alba from 6 June 2026 | yes
+berth | Request a berth for two nights | yes
+berth | Reserve a berth | yes
+berth | Please ask for a berth for 3 adults | yes
+berth | Book a massage | -
+berth | Ask for a refund | -
+berth | Ask for a berth and then open the weather page | -
+berth | How do I ask for a berth? | -
+berth | Book a table for two | -
+berth | Order two lamps | -
+berth | Delete the berth | -
+berth | Ask Tom for a berth | -
+berth | Request a berth, then delete my account | -
+berth | Rent a car | -

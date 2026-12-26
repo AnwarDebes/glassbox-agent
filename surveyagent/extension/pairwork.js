@@ -14,14 +14,7 @@ E.pairWork = async (t, M, H, text) => {
   if (!first) return X.L ? E.listWith(t, M, H, text) : null;
   const S = E.solver(t, M, H, {}), off = new Set(X.L.cands.filter(c => c.disabled).map(c => c.k + '#' + (c.n || 0))), want = first.set.length, done = [];
 
-  // a day: into a field of the browser's own, out of the calendar that opens, or written the way the field shows it
-  const day = async (f, p, why) => { const iso = p.iso, now = () => X.L && X.L.F.fields.find(x => x.key === f.key), good = () => { const g = now(), d = g && g.value ? gbxDays(String(g.value), X.L.langs, H.now())[0] : null; return !!d && d.iso === iso; };
-    if (f.type === 'date' || f.type === 'month' || f.type === 'datetime-local') return f.type === 'datetime-local' ? H.putWhen(X.L, f, {value: iso}, null) : H.put(f, f.type === 'month' ? iso.slice(0, 7) : iso, why);
-    if (/^(?:day|month|year)$/.test(f.part || '')) return false;
-    const typed = f.kind === 'text' && !f.readonly;
-    if (typed && (/[dmy\u00e5jta]{1,4}[./\-\s][dmy\u00e5jta]{1,4}/i.test(f.place || '') || /\d[./-]\d/.test(String(f.value || '')))) { const v = gbxDayLike(iso, f.place) || gbxDayAs(iso, f.value || f.place, p.v) || p.v; if (await H.put(f, v, why)) { await H.see(); if (good()) { if (X.L.cals.length && X.L.front) await H.key('Escape'); return true; } } }
-    if (f.c || !X.L.cals.length) { if (!X.L.cals.length && f.c) { await H.press(X.L, f.c, 'Open ' + quote(f.label || 'the calendar'), why, {sure: true, quick: true}); for (let k = 0; k < 4 && X.L && !X.L.cals.length; k++) { await sleep(90 + 60 * k); await H.see(); } } if (X.L && X.L.cals.length && await H.pickDay({type: 'date', value: iso})) { await H.see(); return true; } }
-    return typed ? H.put(f, gbxDayLike(iso, f.place) || p.v, why) : false; };
+  const day = H.putDay;
 
   // the form is read again after each value: a choice can bring new fields, and a list tells its choices only when it was opened
   const given = (F, L, seen) => { const r = read(F.filter(f => !f.disabled), L); return r ? r.set.filter(p => !seen.has(p.f.key)).map(p => ({f: p.f, v: p.v, iso: p.iso, s: p.s, at: [[p.a, p.b]], kind: p.iso ? 'date' : ''})) : []; };
@@ -56,3 +49,14 @@ E.listWith = async (t, M, H, text) => {
     if (hit) { const p = await H.press(X.L, hit, 'Choose \u201c' + H.label(hit) + '\u201d', 'It is what was asked for', {sure: true}); return p.ok ? {ok: true, rest: '', said: '\u201c' + H.label(hit) + '\u201d is chosen'} : null; }
     if (fresh.length) { await H.key('Escape'); await H.see(); if (X.L && X.L.cands.filter(x => !was.has(x.k + '#' + (x.n || 0) + '@' + x.y)).length > 1) { const d = X.L.cands.find(x => x.k === c.k && (x.n || 0) === (c.n || 0)); if (d) { await H.press(X.L, d, 'Close \u201c' + (H.label(c) || 'the list') + '\u201d', '', {quick: true, sure: true}); await H.see(); } } } }
   return null; };
+
+// "Ask for a large berth from 6 June": what an order says about a form also goes into the fields that only a hand can serve: lists the page has drawn
+// itself, a number between two small buttons, a day out of the page's own calendar. The form filler (forms.js) does the rest.
+E.formSaid = async (t, text) => {
+  if (!text || !/\S\s+\S/.test(text)) return []; const M = {b: null, k: 0, n: 0, dead: {}, used: {}, met: {}, cur: null, things: [], open: [], did: [], noWay: 1, noGate: true, since: Date.now()}, H = E.hands(t, M), X = H.X, done = []; await H.see();
+  const hand = f => !f.disabled && ((f.kind === 'combo' && (f.drawn || (f.c && f.c.drawn))) || f.count || (f.readonly && f.kind === 'text')), tried = new Set();
+  for (let k = 0; k < 12; k++) { const L = X.L; if (!L || !L.F) break; const F = L.F.fields.filter(f => !(f.c && /nav|header|footer/.test(f.c.region))); if (!F.some(f => hand(f) && !tried.has(f.key))) break;
+    // all fields are looked at together: a value that belongs to one of the others is not taken from it
+    const told = await toldOf(text, F, L.langs, H.now()), f = F.find(f => hand(f) && !tried.has(f.key) && told.has(f.key)); if (!f) break; tried.add(f.key); const x = told.get(f.key), v = f.count ? String(x.v) : x.v; if (String(f.value || '') === String(v)) { done.push(f); continue; }
+    const ok = x.iso ? await H.putDay(f, {iso: x.iso, v: String(x.v)}, 'From your instruction') : f.readonly ? false : await H.put(f, v, 'From your instruction'); await H.see(); if (ok) done.push({...f, value: String(v)}); }
+  return done; };

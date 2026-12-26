@@ -180,7 +180,8 @@ const E = globalThis.E = {
 
 // A task keeps to the limits in Settings as they are now, unless it was given its own. No limits is for everything: also for work that
 // was planned or begun before it was switched on.
-const lim = t => E.set.perm === 'bypass' ? E.set : t.limits || E.set;
+// "ask me before you send it" is said with the order: for these steps it holds in every mode, also without any limits.
+const lim = t => { const l = E.set.perm === 'bypass' ? E.set : t.limits || E.set; if (t.first === undefined) t.first = (globalThis.gbxAskFirst && gbxAskFirst(t.text || '')) || null; if (!t.first) return l; const grid = {...l.grid}; for (const k of t.first.cats) if (grid[k] === 'allow') grid[k] = 'ask'; return {...l, grid, ...(t.first.spend ? {guard: {...l.guard, spend: l.guard.spend > 0 ? Math.min(l.guard.spend, t.first.spend) : t.first.spend, cur: t.first.cur || l.guard.cur}} : {})}; };
 // Does this task ask about what nobody has told it? Does it wait for what only a person can do?
 const mayAsk = t => lim(t).guard.unknown === 'ask', mayWait = t => lim(t).guard.wall === 'ask';
 // With No limits a task ends at the end of its list and nowhere else. A part that cannot be done now is set aside with the reason, the
@@ -281,6 +282,8 @@ async function cookieWall(t) {
     if (!said) { how = lim(t).guard.cookies; if (how === 'ask') return false; }
     else if (/myself/.test(said)) return true; else how = t.cookies = said.toLowerCase(); }
   const gone = async () => { for (const until = Date.now() + 4000; Date.now() < until;) { await sleep(250); const tab = await settle(t.tabId); if (/^consent\./.test(hostOf(tab.url))) continue;
+    // a strip that lets the page be used is no wall, but it is gone only when it is gone: a button that merely offers preferences has not answered it
+    const strip = await inFrame(t, 0, () => !!(globalThis.gbxCookieBox && gbxCookieBox()), []).catch(() => false); if (strip && Date.now() > until - 3200) return false; if (strip) continue;
     const rs = await callPage(t, {type: 'observe'}, {}).catch(() => []); if (rs.length && !rs.some(x => x.cookie_wall)) return true; } return false; };
   let was = ''; for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', k, text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } const now_ = way + '|' + ((r.entry || {}).label || k); if (now_ === was) break; was = now_; }
   if (how !== 'pass' && await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue', async () => !(await callPage(t, {type: 'observe'}, {})).some(x => x.cookie_wall))) return true;
@@ -524,7 +527,10 @@ function riskOf(step, r) {
 }
 // What a payment comes to, as far as the page says it.
 const costOf = (t, label) => inject({target: {tabId: t.tabId}, func: () => globalThis.gbxTotals ? gbxTotals() : []}, 5000).then(x => { const own = gbxAmounts(label); if (own.length) return own[own.length - 1]; const l = x[0].result || [];
-  for (const row of l) { const a = gbxAmounts(row.text, row.lang), k = gbxMeaning(row.head, [gbxLangCode(row.lang), 'en']); if (a.length && k.total) return a[a.length - 1]; } return null; }).catch(() => null);
+  let due = null; const all = []; for (const row of l) { const a = gbxAmounts(row.text, row.lang); if (!a.length) continue; if (gbxMeaning(row.head, [gbxLangCode(row.lang), 'en']).total) return a[a.length - 1]; if (!due && DUE.test(row.head)) due = a[a.length - 1]; all.push(...a); }
+  // no line says "total": the one that says what is due, or the only sum there is
+  return due || (all.length && all.every(x => x.n === all[0].n) ? all[0] : null); }).catch(() => null);
+const DUE = /(?<!\p{L})(?:(?:amount|balance|sum|total)\s+(?:due|payable|owed)|due|to\s+pay|payable|you\s+pay|amount|balance|\u00e5\s+betale|bel\u00f8p(?:et)?|sum|zu\s+zahlen|f\u00e4llig|betrag|\u00e0\s+(?:payer|r\u00e9gler)|montant|a\s+pagar|importe|da\s+pagare|importo|valor|te\s+betalen|bedrag|att\s+betala|belopp|at\s+betale|bel\u00f8b|do\s+zap\u0142aty|kwota|\u043a\s+\u043e\u043f\u043b\u0430\u0442\u0435|\u0441\u0443\u043c\u043c\u0430|\u0434\u043e\s+\u0441\u043f\u043b\u0430\u0442\u0438|\u0441\u0443\u043c\u0430|\u00f6denecek|tutar|jumlah|s\u1ed1\s+ti\u1ec1n|\u0627\u0644\u0645\u0628\u0644\u063a)(?!\p{L})|\u5e94\u4ed8|\u61c9\u4ed8|\u91d1\u989d|\u91d1\u984d|\u5408\u8a08|\u304a\u652f\u6255\u3044|\uacb0\uc81c|\uae08\uc561|\u0e22\u0e2d\u0e14/iu;
 
 // One step on the page: wait for the page, find the control (retrying while the page settles), ask if needed, act, record.
 async function pageStep(t, step, o = {}) {
@@ -560,6 +566,8 @@ async function pageStep(t, step, o = {}) {
     if (good.wall === 'cookies' && often(t, 'cookies', hostOf(tab.url)) < 4) { if (!await cookieWall(t)) return {ok: false, stop: true}; deadline = Date.now() + t.timeout * 1000; continue; }
     const e = good.entry, risk = e.submit = riskOf(step, good), cat = risk || (o.numbers ? 'numbers' : o.secret || (e.secretField && step.a === 'type') ? 'credentials' : CAT_OF[step.type] || 'interact');
     { const x = e.href && ['click', 'pick'].includes(step.type) ? barred(t, e.href) : ''; if (x) return {ok: false, why: 'You told me to stay away from ' + x}; }
+    // "... but do not send it": the last button stays with the person, whatever part of me is about to press it
+    if (t.hold && ((t.hold.send !== false && (risk === 'submit' || risk === 'buy' || (risk === 'account' && good.on && good.on.sub))) || (t.hold.save && good.on && gbxMeaning(good.on.label, langsOf(good)).save > 1))) return {ok: false, held: true, why: 'I did not press ' + (good.on && good.on.label ? '\u201c' + good.on.label.slice(0, 60) + '\u201d' : 'the last button') + ', as you said'};
     if (risk && risk !== 'remove' && good.box && t.boxAt !== tab.url) {  // a box to tick for humans: the person's to tick. Nobody there: it is pressed as it is, and the site decides
       if (await needYou(t, 'the page wants to know that you are human before this can be sent. Tick its box, then press Continue')) { deadline = Date.now() + t.timeout * 1000; continue; }
       t.boxAt = tab.url; E.log(t, {t: 'note', text: hostOf(tab.url) + ' has a box that only a human may tick. I leave it as it is and go on.'}); }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Kaia Marina: ask for a berth</title>
+<!-- A form as websites build them: fields with nearly the same name, lists that are drawn and only pretend to be lists, a field inside a web component,
+     a date that can only be picked, numbers with nameless buttons, a menu behind three lines, a strip about cookies. What the page received stands in localStorage.did. -->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #16303a; background: #eef4f5 }
+  header { display: flex; gap: 14px; align-items: center; background: #14505c; color: #fff; padding: 10px 24px }
+  header button { background: none; border: 0; padding: 6px; cursor: pointer } header svg { display: block }
+  nav { position: fixed; top: 0; left: -260px; width: 230px; height: 100vh; background: #0f3d47; padding: 70px 14px; transition: left .12s; z-index: 5 } nav.open { left: 0 }
+  nav a { display: block; color: #fff; padding: 9px 6px }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 24px 120px } h2 { margin: 22px 0 6px; font-size: 19px }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px } label { display: block } .two input, select, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 7px }
+  .fake { position: relative; background: #fff; border: 1px solid #8aa5ab; padding: 7px 10px; cursor: pointer } .fake ul { display: none; position: absolute; left: -1px; right: -1px; top: 100%; margin: 0; padding: 0; background: #fff; border: 1px solid #8aa5ab; z-index: 4; list-style: none }
+  .fake.open ul { display: block } .fake li { padding: 7px 10px } .fake li:hover { background: #d8ebee } .real { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden }
+  .count { display: flex; gap: 10px; align-items: center; margin: 8px 0 } .count b { min-width: 24px; text-align: center } .count span { min-width: 120px } .count i { width: 30px; height: 30px; border: 1px solid #14505c; border-radius: 50%; display: grid; place-items: center; font-style: normal; cursor: pointer; user-select: none }
+  #cal { position: absolute; background: #fff; border: 1px solid #8aa5ab; padding: 10px; z-index: 4 } #cal[hidden] { display: none } #cal .head { display: flex; justify-content: space-between } #cal .head span { cursor: pointer; padding: 0 10px } #cal table { border-spacing: 2px } #cal td { width: 34px; height: 30px; text-align: center; cursor: pointer } #cal td.free { color: #1f5fd0 } #cal td.out { color: #cdd8da; cursor: default }
+  .cookies { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #8aa5ab; padding: 10px 24px; display: flex; gap: 14px; align-items: center; z-index: 6 }
+  .send { background: #14505c; color: #fff; border: 0; padding: 10px 18px; font: inherit } button { font: inherit; cursor: pointer }
+</style>
+<header><button id="burger"><svg width="24" height="24" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>Kaia Marina</b></header>
+<nav id="side"><a href="#berth">Ask for a berth</a><a href="#prices">Prices</a><a href="#weather">Weather</a><a href="#rules">Rules of the quay</a></nav>
+<main id="page"></main>
+<div class="cookies"><span>We count visits with cookies.</span><button id="yes">Accept all</button><button id="pref">Cookie preferences</button></div>
+<script>
+const $ = s => document.querySelector(s), did = x => localStorage.setItem('did', JSON.stringify([...JSON.parse(localStorage.getItem('did') || '[]'), x]));
+const PAGES = {
+  prices: '<h1>Prices</h1><table><tr><th>Berth</th><th>Up to</th><th>One night</th></tr><tr><td>Small</td><td>8 m</td><td>€18</td></tr><tr><td>Medium</td><td>12 m</td><td>€27</td></tr><tr><td>Large</td><td>18 m</td><td>€44</td></tr></table>',
+  weather: '<h1>Weather</h1><p>Wind: 6 m/s from the north-west. Waves: 0.5 m.</p>',
+  rules: '<h1>Rules of the quay</h1><p>Quiet hours are from 10 PM to 7 AM.</p>',
+  berth: `<h1>Ask for a berth</h1><form>
+    <h2>People</h2><div class="two"><label>Skipper's first name <input name="skipper first"></label><label>Skipper's last name <input name="skipper last"></label><label>Crew member's first name <input name="crew first"></label><label>Crew member's last name <input name="crew last"></label>
+      <div><span>Licence type</span><div class="fake" id="lic"><span>Choose a licence</span><ul><li>None</li><li>MD</li><li>ICC</li><li>Day Skipper</li><li>Coastal Skipper</li></ul></div><select class="real" name="licence" tabindex="-1" aria-hidden="true"><option>Choose a licence</option><option>None</option><option>MD</option><option>ICC</option><option>Day Skipper</option><option>Coastal Skipper</option></select></div>
+      <label>Country <select name="country"><option>Choose</option><option>Norway</option><option>Sweden</option><option>Portugal</option><option>Spain</option></select></label></div>
+    <h2>Boat</h2><div class="two"><kaia-field data-name="boat">Boat name</kaia-field><label>Length in metres <input name="length" type="number" step="0.1"></label></div>
+    <h2>Berth</h2><div class="fake" id="size" tabindex="0"><span>Small</span><ul><li>Small</li><li>Medium</li><li>Large</li></ul></div>
+    <h2>Way</h2><div class="two"><label>From harbour <input name="from" value="Stavanger"></label><label>To harbour <input name="to" value="Bergen"></label></div><p><button type="button" id="swap">&#8644;</button></p>
+    <label>Arrival <input id="day" readonly placeholder="DD.MM.YYYY"></label><div id="cal" hidden></div>
+    <div class="count"><span>Grown-ups</span><i data-c="grown-ups" data-d="-1"></i><b>1</b><i data-c="grown-ups" data-d="1"></i></div>
+    <div class="count"><span>Children</span><i data-c="children" data-d="-1"></i><b>0</b><i data-c="children" data-d="1"></i></div>
+    <h2>Who can see it</h2><p><label><input type="radio" name="see" value="private"> Private: only you and the office</label><label><input type="radio" name="see" value="public" checked> Public: everybody in the harbour</label></p>
+    <label>Notes <textarea name="notes" rows="3"></textarea></label>
+    <p><button class="send">Send request</button> <button type="button" id="draft">Save as draft</button></p></form>`};
+// a field of a web component: its name is written outside, its box is inside
+customElements.define('kaia-field', class extends HTMLElement { connectedCallback() { const r = this.attachShadow({mode: 'open'}); r.innerHTML = '<style>input{width:100%;box-sizing:border-box;font:inherit;padding:7px}</style><div><slot></slot></div><input>'; r.querySelector('input').addEventListener('change', e => did(this.dataset.name + ' = ' + e.target.value)); } });
+const MONTHS = 'January February March April May June July August September October November December'.split(' '); let at = [2026, 4];
+const cal = () => { const [y, m] = at, first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), before = new Date(y, m, 0).getDate(), t = []; for (let i = 0; i < 42; i++) { const d = i - first + 1; t.push(d < 1 ? [before + d, 'out'] : d > n ? [d - n, 'out'] : [d, i % 7 > 4 ? 'free' : '']); }
+  $('#cal').innerHTML = `<div class="head"><span data-m="-1">&#8249;</span><b>${MONTHS[m]} ${y}</b><span data-m="1">&#8250;</span></div><table>${[0, 1, 2, 3, 4, 5].map(w => '<tr>' + t.slice(w * 7, w * 7 + 7).map(([d, c]) => `<td class="${c}">${d}</td>`).join('') + '</tr>').join('')}</table>`; };
+const show = () => { const p = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'berth'; $('#page').innerHTML = PAGES[p]; $('#side').classList.remove('open'); if (location.hash) did('opened ' + p); if (p !== 'berth') return;
+  $('form').addEventListener('change', e => { const n = e.target.name; if (n) did(n + ' = ' + e.target.value); }); $('form').addEventListener('submit', e => { e.preventDefault(); did('sent'); $('#page').innerHTML = '<h1>Thank you</h1><p>Your request is with the office.</p>'; });
+  // the first list is served by any click, the second one by a real mouse only
+  $('#lic').addEventListener('click', e => { const li = e.target.closest('li'); if (li) { $('#lic span').textContent = li.textContent; $('[name=licence]').value = li.textContent; did('licence = ' + li.textContent); } $('#lic').classList.toggle('open'); });
+  $('#size').addEventListener('mousedown', e => { if (!e.isTrusted) return; const li = e.target.closest('li'); if (li) { $('#size span').textContent = li.textContent; did('size = ' + li.textContent); } $('#size').classList.toggle('open'); });
+  $('#swap').addEventListener('click', () => { const a = $('[name=from]'), b = $('[name=to]'); [a.value, b.value] = [b.value, a.value]; did(`way = ${a.value} to ${b.value}`); });
+  $('#day').addEventListener('click', () => { cal(); $('#cal').hidden = false; });
+  $('#cal').addEventListener('click', e => { const s = e.target.closest('[data-m]'), d = e.target.closest('td'); if (s) { at = [at[0], at[1] + +s.dataset.m]; if (at[1] < 0) at = [at[0] - 1, 11]; if (at[1] > 11) at = [at[0] + 1, 0]; cal(); return; } if (!d || d.className === 'out') return; const p = n => String(n).padStart(2, '0'); $('#day').value = `${p(d.textContent)}.${p(at[1] + 1)}.${at[0]}`; $('#cal').hidden = true; did(`arrival = ${at[0]}-${p(at[1] + 1)}-${p(d.textContent)}`); });
+  document.querySelectorAll('.count i').forEach(b => { b.innerHTML = `<svg width="14" height="14" stroke="#14505c" stroke-width="2"><path d="M1 7h12${b.dataset.d > 0 ? 'M7 1v12' : ''}"/></svg>`; b.addEventListener('click', () => { const v = b.parentNode.querySelector('b'); v.textContent = Math.max(0, +v.textContent + +b.dataset.d); did(b.dataset.c + ' = ' + v.textContent); }); });
+  $('#draft').addEventListener('click', () => did('draft saved')); };
+$('#burger').addEventListener('click', () => $('#side').classList.toggle('open')); $('#yes').addEventListener('click', () => { did('cookies accepted'); $('.cookies').remove(); }); $('#pref').addEventListener('click', () => did('cookie preferences opened'));
+addEventListener('hashchange', show); show();
+</script>
+</html>

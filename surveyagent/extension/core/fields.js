@@ -96,7 +96,7 @@ expire: valid until | valid to | expir* | utl\u00f8p* | gyldig til | g\u00e5r ut
 from: from | fra | fr\u00e5 | since | siden | sidan | fr\u00e5n
 to: to | til | until | till | left
 other: other | annet | anna | andre | else | annan
-someone: two of you | second name on | dere begge | people | others | colleague* | kolleg* | guest* | gjest* | medf\u00f8lgende | companion* | the person | personen | guardian* | parent* | next of kin | emergency* | foresatt* | f\u00f8resett* | p\u00e5r\u00f8rende* | spouse | partner | child | children | barnet* | pet* | dog | cat | owner* | eier* | eigar* | manager* | supervisor* | leder* | leiar* | kontaktperson* | their | deres | husband | wife | mother | father | fall off | hund* | katt* | in charge
+someone: two of you | second name on | dere begge | people | others | colleague* | kolleg* | guest* | gjest* | medf\u00f8lgende | companion* | the person | personen | guardian* | parent* | next of kin | emergency* | foresatt* | f\u00f8resett* | p\u00e5r\u00f8rende* | spouse | partner | child | children | barnet* | pet* | dog | cat | owner* | eier* | eigar* | manager* | supervisor* | leder* | leiar* | kontaktperson* | their | deres | husband | wife | mother | father | fall off | hund* | katt* | in charge | crew* | witness* | beneficiar* | co-applicant* | co-signer* | co-owner* | roommate* | housemate* | flatmate* | referee* | mannskap* | besetning* | vitne*
 former: former | maiden | previous name* | birth name | tidligere navn | tidlegare namn | pikenavn | f\u00f8denavn
 thing: thesis | dissertation | talk | poster | paper | avhandling* | masteroppgave* | masteroppg\u00e5ve* | bacheloroppgave* | foredrag* | book | film | song
 apply: applied for | applying for | applying to | apply for | position sought | job reference | s\u00f8ker p\u00e5 | s\u00f8kjer p\u00e5 | s\u00f8ker du | s\u00f8kjer du | gjelder s\u00f8knaden | gjeld s\u00f8knaden | vacancy | s\u00f8kt stilling
@@ -183,5 +183,7 @@ voluntary_disclosure: private; quantity: amount ask_howmany opts:numbers; date: 
   globalThis.gbxFieldKeys = (fields, langs) => { const keys = fields.map((f, i) => gbxFieldKey(f, fields, i)); if (!globalThis.gbxAutofillForm || !keys.some(k => UNSURE.has(k.key))) return keys;
     const said = gbxAutofillForm(fields.map(f => ({label: f.label || f.place || '', name: [f.name, f.auto].filter(Boolean).join(' '), list: (f.options || []).length > 0})), langs && langs.length ? langs : undefined);
     return keys.map((k, i) => { const x = said[i], f = fields[i]; if (!x || !UNSURE.has(k.key) || !['text', 'select', 'combo', 'area', 'radio'].includes(f.kind)) return k; const key = AUTO[x.kind] ? 'card' : x.key; if (!key || key === 'search' || key === 'quantity') return k;
+      // "Crew member's first name", "Name of your manager": that is not the person I work for ("Guest name" mostly is)
+      if (OWN.has(key) && ELSE.some(e => (k.facts || []).includes('l:' + e)) && !/(?<!\p{L})(?:guest|gjest|gast|g\u00e4st|owner|eier|holder)/iu.test(f.label || '')) return k;
       if (/^question/.test(k.key) && (/\?/.test(f.label) || String(f.label).split(/\s+/).length > 5)) return k; if (AUTO[x.kind] && !f.auto) f.auto = AUTO[x.kind]; return {...k, key, rule: 'the words for ' + key.replace(/_/g, ' ') + ' in the label', sure: 5}; }); };
 })();

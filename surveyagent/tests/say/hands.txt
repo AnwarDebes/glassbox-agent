@@ -121,3 +121,5 @@ Click the arrow next to Save | press {t:{name:Save,arrow:1}}
 Collapse the Fees and Payment sections | close {t:{kind:section,name:Fees}}  close {t:{kind:section,name:Payment}}
 Click more options for the Photos folder | press {t:{near:{rel:for,text:Photos folder},kind:option,many:true,name:more}}
 Press the small arrow beside the Send button | press {t:{name:Send,arrow:1}}
+Go to Rules of the quay in the menu on the left | press {t:{name:Rules of the quay,in:{name:left menu,soft:1},site:1}}
+Click Weather in the navigation on the left | press {t:{name:Weather,in:{name:left menu,soft:1},site:1}}

@@ -1,0 +1,17 @@
+# choices said in passing (core/pairs.js, gbxPicksIn): the page | sentence | field = choice
+berth | Ask for a large berth for the boat Alba from 6 June 2026, keep it private and send the request | Private: only you and the office = Private: only you and the office ; Berth = Large
+berth | Ask for a large or a small berth | -
+berth | Make the request private | -
+berth | Keep it public | Private: only you and the office = Public: everybody in the harbour
+berth | Ask for a berth from Norway for a week | -
+berth | Write a note about public transport | -
+berth | Book a small berth for two nights | Berth = Small
+berth | Reserve a medium berth | Berth = Medium
+berth | Send a private message to the office | Private: only you and the office = Private: only you and the office
+berth | We have a large dog | -
+boat_form | Request a small berth for a motor boat | Berth size = Small ; Type of boat = Motor boat
+boat_form | Buy a season ticket | Ticket type = Season
+boat_form | Order a week ticket for the sailing boat | Ticket type = Week ; Type of boat = Sailing boat
+harbour_form | Create a new boat called Selma, make it private and give it the latest engine | Who can see it = Private: only you and your crew ; Engine = (give it the latest engine)
+harbour_form | Create a boat called Private Party | -
+harbour_form | Add a boat named Selma that everyone can see | -

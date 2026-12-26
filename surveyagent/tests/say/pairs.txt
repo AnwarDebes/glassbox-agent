@@ -1,0 +1,58 @@
+# a value and the name of its field (core/pairs.js): the page (tests/looks) | sentence | field = value
+boat_form | Enter Nora as the first name | First name = Nora
+boat_form | Enter Lind as the last name in the form | Last name = Lind
+boat_form | Put Bergen as the city | City = Bergen
+boat_form | Fill in 5003 for the postcode | Postcode = 5003
+boat_form | Type nora.lind@example.com into the email address field | Email address = nora.lind@example.com
+boat_form | Select Norway as the country from the dropdown list | Country = Norway
+boat_form | Choose Catamaran for the type of boat | Type of boat = Catamaran
+boat_form | Set the boat name to Alba | Boat name = Alba
+boat_form | Write 9.4 in Length in metres | Length in metres = 9.4
+boat_form | Enter LK 4711 as registration number | Registration number = LK 4711
+boat_form | Set the arrival date to 6 June 2026 | Arrival date = 2026-06-06
+boat_form | Enter 9 June 2026 as the date of departure | Departure date = 2026-06-09
+boat_form | Enter "Late arrival, please leave the light on" in the notes | Notes = Late arrival, please leave the light on
+boat_form | Set adults to 3 and children to 1 | Adults = 3 ; Children = 1
+boat_form | 3 adults, 1 child | Adults = 3 ; Children = 1
+boat_form | First name: Nora, last name: Lind, city: Bergen | First name = Nora ; Last name = Lind ; City = Bergen
+boat_form | Enter Nora as first name, Lind as last name and Bergen as city | First name = Nora ; Last name = Lind ; City = Bergen
+boat_form | Choose Large for the size of the berth | Berth size = Large
+boat_form | Pick A3 as paper size | Paper size = A3
+boat_form | Set the ticket type to Week | Ticket type = Week
+boat_form | Change the country to Portugal | Country = Portugal
+boat_form | Fill in the form with first name Nora and last name Lind | -
+boat_form | Enter {"First name": "Nora", "City": "Bergen"} in the form | First name = Nora ; City = Bergen
+boat_form | Enter MD as registration number | Registration number = MD
+boat_form | Enter phone number 412 33 987 in the phone number field | Phone number = 412 33 987
+boat_form | Enter the first name | -
+boat_form | Enter Nora | -
+boat_form | Put the lamp into the cart | -
+boat_form | Set the volume to 7 | -
+boat_form | Enter Rome as the place of birth | -
+boat_form | Swap the arrival date and the departure date | -
+boat_form | Search for Bergen | -
+berth | Enter Nora as the skipper's first name | Skipper's first name = Nora
+berth | Enter Lind as the crew member's last name in the form | Crew member's last name = Lind
+berth | Enter Nora as the skipper's first name and Lind as the skipper's last name | Skipper's first name = Nora ; Skipper's last name = Lind
+berth | Enter MD as the licence type | Licence type = MD
+berth | Select Coastal Skipper as the licence type from the dropdown list | Licence type = Coastal Skipper
+berth | Choose Portugal as the country | Country = Portugal
+berth | Set the boat name to Alba | Boat name = Alba
+berth | Enter 9.4 in Length in metres | Length in metres = 9.4
+berth | Enter Florø as the harbour we come from | From harbour = Florø
+berth | Enter Oslo as the harbour we go to | To harbour = Oslo
+berth | Enter Oslo as the harbour | -
+berth | Set the from harbour to Oslo | From harbour = Oslo
+berth | Set the arrival to 21 March 2026 | Arrival = 2026-03-21
+berth | Set the grown-ups to 3 and add 2 children | Grown-ups = 3 ; Children = 2
+berth | We are 2 grown-ups and 1 child | Grown-ups = 2 ; Children = 1
+berth | There will be 3 adults | Grown-ups = 3
+berth | 2 adults, 1 child | Grown-ups = 2 ; Children = 1
+berth | We have two boats | -
+berth | Write "We come late, please leave the light on." in the notes | Notes = We come late, please leave the light on.
+berth | Ask for a berth for 3 adults | -
+berth | What does a large berth cost for one night? | -
+berth | Set the length to 12 | Length in metres = 12
+harbour_form | Enter Selma as the name | Name = Selma
+harbour_form | Set the engine to None | Engine = None
+harbour_form | Set the name to Selma and the engine to None | Name = Selma ; Engine = None

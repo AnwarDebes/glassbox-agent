@@ -33,14 +33,22 @@ const inEnglish = (form, langs) => { if (!langs.some(l => l !== 'en' && l !== 'n
   return {...form, heads: form.heads.map(en), fields: form.fields.map(f => ({...f, own: f.label, their: f.options, label: en(f.label), help: en(f.help), place: en(f.place), section: en(f.section), options: f.options && f.options.map(en)})), buttons: form.buttons.map(b => ({...b, own: b.text, text: en(b.text)}))}; };
 // "Fill in the form. The start date is 3 May 2027.": what the order says is laid onto all fields at once (core/deed.js), in English,
 // whatever the languages of the order and of the page are. Three boxes for one date are one field here.
-async function toldOf(said, fields, langs, now = new Date()) {
-  const out = new Map(); if (!said || !globalThis.gbxFill || !/\S\s+\S/.test(said)) return out; const lang = langs.find(l => l !== 'en') || 'en', view = [], of = []; let text = said;
-  try { const b = await E.bridge(said, lang); if (b) text = b.text.replace(/(?<!\p{L})(start|end|birth|due|arrival|departure|first|last|delivery|entry|exit) day(?!\p{L})/giu, '$1 date'); if (lang !== 'en') await E.book(lang); } catch (e) { E.trouble('told', e); }
+// What was read in English goes back into the words the order was written in: "Nachricht: Ich komme am Freitag" is written as it stands there.
+const PAIR_ = /(?:^|[\n.;,!?\u3002\uff0c\uff1b\u3001\uff01\uff1f]\s*)([^\n.;,:!?\u3002\uff0c\uff1b\u3001\uff1a\uff01\uff1f]{1,40}?)\s*[:\uff1a](?!\d\d|\/\/)\s*([^\n:\uff1a]+?)(?=\s*(?:$|\n|[;\uff1b]|[.!?](?:\s|$)|[\u3002\uff01\uff1f]|[,\uff0c\u3001]\s*[^\n.;,:\uff1a\u3002\uff0c]{1,40}[:\uff1a]))/gu, pairsIn = s => [...String(s || '').matchAll(PAIR_)].map(m => m[2].trim());
+function ownWords(t, v, back = t.back) { if (!back || typeof v !== 'string' || !/\p{L}/u.test(v)) return v;
+  // "Label: words" on both sides: the words behind the same label, as they stand there
+  const there = pairsIn(back.en), mine = pairsIn(back.own), k = there.length === mine.length ? there.findIndex(x => x.toLowerCase() === v.trim().toLowerCase()) : -1; if (k >= 0) return mine[k];
+  let o = String(back.f(v) || '').trim(); const i = back.own.indexOf(o), m = i > 0 ? /[:\uff1a]\s*([^\s:\uff1a.!?][^:\uff1a.!?\n]{0,39})$/u.exec(back.own.slice(0, i)) : null; if (m) o = m[1] + o; return o || v; }
+async function toldOf(said, fields, langs, now = new Date(), t = {}) {
+  const out = new Map(); if (!said || !globalThis.gbxFill || !/\S\s+\S/.test(said)) return out; const lang = langs.find(l => l !== 'en') || 'en', view = [], of = []; let text = said, back = t.back;
+  try { const b = await E.bridge(said, lang); if (b && b.back && !back) back = {f: b.back, own: said, en: b.text}; if (b) text = b.text.replace(/(?<!\p{L})(start|end|birth|due|arrival|departure|first|last|delivery|entry|exit) day(?!\p{L})/giu, '$1 date'); if (lang !== 'en') await E.book(lang); } catch (e) { E.trouble('told', e); }
   const en = s => { s = String(s || ''); if (!s || lang === 'en') return s; const w = gbxEnglish(s, langs); return w !== s || !globalThis.gbxToEnglish ? w : gbxToEnglish(s, lang) || s; };
   for (const f of fields) { const name = f.own || f.label || '', whole = f.part ? name.replace(/\s*:\s*[^:]*$/, '') : '', last = view[view.length - 1]; if (f.part && last && last.whole === whole && !last.parts.includes(f.part)) { last.parts.push(f.part); of[of.length - 1].push(f); continue; }
     const opts = f.part ? null : (f.their || f.options || []).map(en); view.push({...f, label: en(f.part ? whole : name), help: en(f.help), place: f.part ? '' : en(f.place), options: opts && opts.length ? opts : undefined, kind: f.part ? 'text' : f.kind, type: f.part ? 'text' : f.type, value: '', whole, parts: f.part ? [f.part] : []}); of.push([f]); }
   try { for (const x of gbxFill(text, view, {langs: ['en'], now})) { const i = view.indexOf(x.f); if (i < 0 || !(x.s >= (x.kind === 'option' ? 0.5 : 0.66)) || x.v === undefined) continue; const iso = x.kind === 'date' ? x.iso || (gbxDays(String(x.v), ['en'], now)[0] || {}).iso || '' : '', k = view[i].options ? view[i].options.indexOf(x.v) : -1; if (view[i].parts.length && !iso) continue;
-    for (const f of of[i]) if (!out.has(f.key)) out.set(f.key, {v: k >= 0 ? (f.options || [])[k] : x.v, s: x.s, kind: x.kind, iso}); } } catch (e) { E.trouble('told', e); }
+    for (const f of of[i]) if (!out.has(f.key)) out.set(f.key, {v: k >= 0 ? (f.options || [])[k] : iso || x.kind === 'option' ? x.v : ownWords(t, x.v, back), s: x.s, kind: x.kind, iso}); }
+    // "keep it private", "a season ticket": choices that are said in passing
+    if (globalThis.gbxPicksIn) for (const p of gbxPicksIn(text, view.filter((f, i) => !of[i].some(x => out.has(x.key))), {langs: ['en'], page: []})) { const i = view.indexOf(p.f), k = i >= 0 && view[i].options && p.v !== undefined ? view[i].options.indexOf(p.v) : -1; if (k >= 0) for (const f of of[i]) if (!out.has(f.key)) out.set(f.key, {v: (f.options || [])[k], s: 0.8, kind: 'option', iso: ''}); } } catch (e) { E.trouble('told', e); }
   return out; }
 const theirs = (f, v) => Array.isArray(v) ? v.map(x => theirs(f, x)) : f.their && f.options && f.options.includes(v) ? f.their[f.options.indexOf(v)] : v;
 // An account of one's own on a site: the login that is saved for it, or a new one with a password nobody has to think of.
@@ -140,7 +148,7 @@ async function lookForm(t, a, c, mem) {
     const use = form.fields.filter((f, i) => !mem.adKeys || !mem.adKeys.has(f.key) || papers || person_ || mem.any); await readLists(t, main.frameId, use, mem, langs);
     // what the site itself read out of the CV is looked at like an empty field: what Memory says is surer
     const parsed = new Set(use.filter(f => f.value && f.value !== true && mem.up.size && !mem.first.get(f.key) && !mem.put.has(f.key) && !['check', 'file'].includes(f.kind)).map(f => f.key)), asked = use.map(f => parsed.has(f.key) ? {...f, value: ''} : f);
-    const lang = gbxLang(asked.map(f => f.label).join(' ') + ' ' + form.said.slice(0, 400)), told = a && a.told ? await toldOf(a.told, asked, langs, c.today) : null, out = gbxAnswers(asked, {...c, lang, langs, told});
+    const lang = gbxLang(asked.map(f => f.label).join(' ') + ' ' + form.said.slice(0, 400)), told = a && a.told ? await toldOf(a.told, asked, langs, c.today, t) : null, out = gbxAnswers(asked, {...c, lang, langs, told});
     // a page that was loaded anew may have lost what was in it: that is put in again
     for (const f of use) { const put = mem.put.get(f.key); if (put && put.born !== form.born && !f.value && put.times < 5 && !(put.files && put.files.some(n => form.said.includes(n)))) { mem.put.delete(f.key); if (put.files) mem.up = new Set(); mem.put.set('was|' + f.key, put); } }
     out.forEach((x, i) => { const f = use[i], put = mem.put.get(f.key), late = put && put.press < mem.presses, card = more => ({f, q: f.own || x.q || f.label || f.name || 'A field without a name', key: x.key, kind: f.kind, type: f.type || '', options: (x.kind === 'file' ? [] : f.their || f.options || (put && put.options) || []).slice(0, 60), why: x.why || '', hint: x.hint || '', error: f.error || '', max: f.max || 0, ...(x.secret ? {secret: true, part: x.part} : {}), ...more});
@@ -153,7 +161,7 @@ async function lookForm(t, a, c, mem) {
       if (put && put.bad > 1) { if (f.need) doubt.push(card({why: put.why, options: put.options || f.their || f.options || []})); return; }
       const held = f.kind === 'check' ? f.value === x.value : f.kind === 'checks' ? [].concat(theirs(f, x.value)).every(v => String(f.value).includes(v)) : !!f.value && String(f.value).trim() === String(theirs(f, x.value)).trim() && !f.preset; if (held && !f.error) { mem.put.set(f.key, {s: base, n: 0, press: mem.presses, bad: 0}); if (x.do !== 'leave') mem.rec.set(card().q + '|' + f.kind, {q: card().q, v: x.private ? HIDE : shownAs(theirs(f, x.value)), from: x.from, kind: x.do}); return; }
       w.known.push({f, a: x}); }); }
-  mem.left = w.left; const login = form.password && !joins && !papers && !(form.fields.length > 7), one = way && !way.href && !isForm && !mem.did.open_apply && (/1.?click|one.?click|with (?:my|your|saved) (?:profile|cv|resume)|ett klikk/i.test(way.text || '') || (rs.some(r => r.form.inside) && /\bsend (?:inn )?(?:din )?s\u00f8knad\b|submit (?:my |your )?application|easy apply|enkel s\u00f8knad/i.test(way.text || ''))), guest = b.guest && !real.some(f => !['password', 'email', 'username'].includes(keys[form.fields.indexOf(f)])) ? b.guest : null; if (guest) w.guest = guest;
+  mem.left = w.left; const login = form.password && !joins && !papers && !(form.fields.length > 7) && !(mem.own && form.fields.length > 2), one = way && !way.href && !isForm && !mem.did.open_apply && (/1.?click|one.?click|with (?:my|your|saved) (?:profile|cv|resume)|ett klikk/i.test(way.text || '') || (rs.some(r => r.form.inside) && /\bsend (?:inn )?(?:din )?s\u00f8knad\b|submit (?:my |your )?application|easy apply|enkel s\u00f8knad/i.test(way.text || ''))), guest = b.guest && !real.some(f => !['password', 'email', 'username'].includes(keys[form.fields.indexOf(f)])) ? b.guest : null; if (guest) w.guest = guest;
   // it wants a login that nobody has: with leave to make accounts, the way on is its sign-up page
   const may = login && !guest && !E.factFor('password', host, guard.passwords === 'any') ? mayI(t, 'account').go : 'deny', join = may === 'allow' || (may === 'ask' && (!job || here(t))) ? form.buttons.find(x => gbxSays(x.own || x.text, 'signup', langs) > 1 && !/google|facebook|apple|linkedin|microsoft/i.test(x.text)) : null; if (join) w.guest = join; if (one) w.one = true;
   const since = mem.presses > mem.fixed, human = rs.some(r => r.form.human) || obs.some(r => r.verify), creds = gbxMay(lim(t), 'credentials').go;
@@ -196,7 +204,9 @@ const busyThere = (t, frameId) => inFrame(t, frameId, () => [...document.querySe
 // kept (jobs.js); any other form has one only while it is worked on (a.temp). o.send === false: fill it in, but send nothing.
 // It ends with a.status: 'sent', 'unsure' (no receipt), 'ready' (filled in, not sent), 'question', 'manual', 'skipped', 'closed' or 'none'.
 async function workForm(t, a, o = {}) {
-  const job = !a.temp, mem = {...freshMem(), ...(job ? {} : {any: true, started: true, wantAll: !!o.all})}, yes = a.yes, there = () => !job || here(t), patience = job ? WAIT_FOR_PERSON : 7 * 24 * HOUR;
+  if (t.hold && t.hold.send !== false && a.about !== 'enter the code') o = {...o, send: false};  // "... but do not send it"
+  const own = !!a.told && !t.count && !!E.formMeant && E.formMeant(a.told);  // "Fill in the form", said in front of it: this very form, even when it is the one that makes an account
+  const job = !a.temp, mem = {...freshMem(), ...(job ? {} : {any: true, started: true, wantAll: !!o.all, own})}, yes = a.yes, there = () => !job || here(t), patience = job ? WAIT_FOR_PERSON : 7 * 24 * HOUR;
   const say = text => E.log(t, {t: 'note', text: job ? who(a) + ': ' + text : text[0].toUpperCase() + text.slice(1)}), set = (status, note) => job ? setApp(a, status, note) : Object.assign(a, {status, note});
   let c = answersFrom(a, null, t), till = Date.now() + 15 * MIN, was = ''; const later = () => { till = Date.now() + 15 * MIN; };
   const finish = async (status, note, more = {}) => { const rec = recOf(mem); Object.assign(a, {form: rec.length ? rec : a.form, open: (mem.left || []).map(({q, why}) => ({q, why})), ...more}); a.yes = null; await set(status, note);
@@ -224,7 +234,8 @@ async function workForm(t, a, o = {}) {
     if (k === 'wait') { if (!mem.pending && w.see.loading !== true) mem.waits++; else if (!mem.pending) { mem.slow = (mem.slow || 0) + 1; if (mem.slow > 25) mem.waits++; } await sleep([300, 500, 800, 1300, 2000, 3000, 3500][Math.min(6, mem.waits)]); continue; } mem.slow = 0;
     if (k === 'cookies') { const r = await cookieWall({...t, auto: true, get choice() { return t.choice; }, set choice(v) { t.choice = v; }}).catch(e => { if (e === STOP) throw e; return false; }); leaveWall(t, hostOf(w.url)); if (r) ok(); else bad(); continue; }
     if (k === 'close_popup') { const r = await pageStep(t, {type: 'closepopup', text: 'Close what is in the way'}, {timeout: 0.6}); if (r.stop) return r; if (r.ok) ok(); else bad(); continue; }
-    if ((k === 'log_in' || k === 'ask_person') && w.see.login && !mem.gate && E.passGate) { mem.gate = true; if (await E.passGate(t)) { mem.fail = {}; mem.did = {}; await calm(t); continue; } }
+    if ((k === 'log_in' || k === 'ask_person') && w.see.login && !mem.gate && E.passGate) { mem.gate = true; if (await E.passGate(t, own ? a.told : '')) { mem.fail = {}; mem.did = {}; await calm(t); continue; } }
+    if (k === 'log_in' && own && o.send === false) return finish('ready', 'This form is a login. I did not press its button, as you said.');
     if (k === 'log_in') { const r = await login(t); if (r.stop) return forYou('It wants you to log in at ' + hostOf(w.url) + ' first.'); if (r.ok) { ok(); await calm(t); mem.pending = {what: 'log_in', sig: w.sig, tab: t.tabId, until: Date.now() + 6000}; } else if (r.refused) return forYou(r.why[0].toUpperCase() + r.why.slice(1) + '.'); else bad(r.why); continue; }
     if (k === 'open_apply') { mem.adKeys = new Set(w.form.fields.map(f => f.key)); mem.started = true; const tabWas = t.tabId; mem.pending = {what: k, sig: w.sig, tab: tabWas, until: Date.now() + 6000}; ok();
       if (w.guest) { const r = await pressOn(t, w.frameId, w.guest, {rule: next.rule}); if (!r.ok) bad(r.why); }
@@ -288,14 +299,17 @@ async function workForm(t, a, o = {}) {
 
 // ---------------------------------------------------------------- the form in front, whatever it is for
 // s.given: what the instruction says goes into it, [{q: the field, a: the answer}]; s.send === false: it is filled in and not sent
-E.steps.fillform = async (t, s) => {
+E.steps.fillform = async (t, s) => { if (t.hold && t.hold.send !== false) s = {...s, send: false}; if (s.send !== false || t.hold) return fillForm(t, s); t.hold = {save: false}; try { return await fillForm(t, s); } finally { t.hold = null; } };
+async function fillForm(t, s) {
   if (await permit(t, 'interact', s.text) !== true) return {ok: false, stop: true}; const tab = await chrome.tabs.get(t.tabId); if (!readable(tab.url)) return {ok: false, why: 'Open the page with the form first'};
   const given = s.given || []; if (!given.length && !E.facts.length && lim(t).guard.unknown === 'ask' && !t.interactive) return {ok: false, why: 'I know nothing about you yet. Add your name, e-mail and so on under Memory'};
-  const ad = await E.readAd(t, {looks: 1}).catch(() => null), a = {id: '', temp: true, title: tab.title || '', company: '', url: tab.url, status: 'found', note: '', form: [], asks: [], given: given.map(g => ({key: '', ...g})), files: {}, about: s.about || '', told: String(s.src || ''), wants: gbxWants(s.src || '').filter(w => w.field || w.role), ad: ad && ad.ok && ad.sure >= 4 ? ad : {text: ''}};
+  const by_ = E.formSaid && s.src ? await E.formSaid(t, String(s.src)).catch(e => { if (e && e.halt && e.halt.stop) throw e; if (!(e && e.halt)) E.trouble('formSaid', e); return []; }) : [];
+  const ad = await E.readAd(t, {looks: 1}).catch(() => null), a = {id: '', temp: true, title: tab.title || '', company: '', url: tab.url, status: 'found', note: '', form: [], asks: [], given: given.map(g => ({key: '', ...g})), files: {}, about: s.about || '', told: String(s.src || ''), wants: gbxWants(s.src || '').filter(w => w.field || w.role).map(w => typeof w.value === 'string' && /^(?:text|quote|name)?$/.test(w.type || '') ? {...w, value: ownWords(t, w.value)} : w), ad: ad && ad.ok && ad.sure >= 4 ? ad : {text: ''}};
   await workForm(t, a, {send: s.send, all: /(?<!\p{L})(?:answer|svar(?: p\u00e5)?|besvar|beantwort\p{L}*|r\u00e9pon\p{L}*|respond\p{L}*|contest\p{L}*|rispond\p{L}*|beantwoord)(?!\p{L})|(?<!\p{L})(?:all|every|each)(?: the| of the)? (?:questions?|fields?)(?!\p{L})/iu.test(s.src || '')}); if (a.status === 'none') return {ok: false, why: 'There is no form on this page'};
+  for (const f of by_) { const q = f.label || f.name || 'A field'; if (!a.form.some(r => r.q === q)) a.form.unshift({q, v: String(f.value), from: 'your instruction', kind: 'choose'}); }
   const list = l => l.map(r => '\u2022 ' + r.q + ': ' + r.v.slice(0, 160)).join('\n'), known = a.form.filter(r => !r.guess), guesses = a.form.filter(r => r.guess), n = a.form.length;
   const head = {sent: {submit: 'Sent', buy: 'Ordered', account: 'Account made'}[a.last] || 'Sent', unsure: 'Sent, but without a receipt', ready: 'Filled in, not sent'}[a.status] || (n ? 'Filled in ' + n + (n === 1 ? ' field' : ' fields') : 'Nothing filled in');
   t.outputs.push({title: head, text: [a.status === 'sent' && a.receipt ? '\u201c' + a.receipt.slice(0, 300) + '\u201d' : a.note, known.length ? list(known) : '', guesses.length ? 'Chosen without knowing:\n' + list(guesses) : '', (a.open || []).length ? 'Left open:\n' + a.open.map(x => '\u2022 ' + x.q + (x.why ? ' (' + x.why + ')' : '')).join('\n') : ''].filter(Boolean).join('\n\n')});
   if (a.status === 'unsure') t.check = [...(t.check || []), 'The form was sent off, but the page gave no receipt'];
   return a.status === 'manual' ? {ok: false, why: a.note, final: n > 0 || (a.open || []).length > 0} : {ok: true, status: a.status};
-};
+}

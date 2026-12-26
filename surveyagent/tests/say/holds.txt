@@ -1,0 +1,147 @@
+# "do not send it" is one rule for the whole order (core/plain.js, gbxHold): sentence | what is left to do; {save}: nothing is saved either; -: nothing of that kind was said
+Fill in the form: skipper Nora Lind, boat Alba, 9.4 metres long, from Norway. Do not send it. | Fill in the form: skipper Nora Lind, boat Alba, 9.4 metres long, from Norway.
+Fill in the form with first name Nora and last name Lind but do not send it | Fill in the form with first name Nora and last name Lind
+Write a mail to Tom about the picnic, but don't send it yet | Write a mail to Tom about the picnic
+Prepare the order for two lamps without placing the order | Prepare the order for two lamps
+Put the red lamp in the cart and stop before you pay | Put the red lamp in the cart
+Book a table for two at Roma at 7 pm but do not book it yet | Book a table for two at Roma at 7 pm
+Go through the checkout and stop before the payment | Go through the checkout
+Find a flight to Oslo on Friday, but don't book anything | Find a flight to Oslo on Friday
+Fill in the application form. I will send it myself. | Fill in the application form.
+Fill in the application form and let me check it first | Fill in the application form
+Fill in the form, but let me read it before it is sent | Fill in the form
+Change my phone number to 555 0101 but do not save it | Change my phone number to 555 0101 {save}
+Do not send it. | -
+Send the report to Tom but do not send it to Eva | -
+If it costs more than $100, do not buy it | -
+Do not buy it if it costs more than $100 | -
+Do not click Submit. Fill in the first name with Nora. | Fill in the first name with Nora.
+Fill in the first name with Nora and never press the send button | Fill in the first name with Nora
+Write "Do not send it to the old address, please, it is closed" to Tom | -
+Delete all mails but keep the ones from Tom | -
+Do not send the newsletter to me | -
+Fill in the name, do not submit the form, and then open the prices page | Fill in the name and then open the prices page
+Fyll ut skjemaet med navn Nora Lind, men ikke send det | Fyll ut skjemaet med navn Nora Lind
+Fyll ut skjemaet uten å sende det inn | Fyll ut skjemaet
+Skriv en e-post til Tom om turen. Send den ikke ennå. | Skriv en e-post til Tom om turen.
+Turn off the lamp but don't turn it on again | -
+Leave the message unsent | -
+Write a reply to Eva and leave it unsent | Write a reply to Eva
+Fill in the contact form but don't hand it in | Fill in the contact form
+Don't order it before I say so, just put it in the cart | just put it in the cart
+Fill everything in except the last step | -
+Create a post about the trip but don't publish it | Create a post about the trip
+Tell Tom not to send it | -
+Ask Eva to send it without signing it | -
+Sort the list but don't save the changes | Sort the list {save}
+Save the page | -
+Write Tom that he should not send it | -
+Write Tom that they never pay | -
+Tell Tom to come and never pay | -
+Draft a mail to Tom about the trip on Friday | Write a mail to Tom about the trip on Friday
+Draft a short reply to Eva saying I am late | Write a short reply to Eva saying I am late
+Only fill in the form | Fill in the form
+Please only fill in the contact form with my details | Please fill in the contact form with my details
+Prepare an email to Eva about the invoice | Write an email to Eva about the invoice
+Reply to Eva that I am late, but do not send it | Reply to Eva that I am late
+Reply to Eva that I am late without sending it | Reply to Eva that I am late
+Post "We are open" on the feed but don't publish it yet | Post "We are open" on the feed
+Do not send the form. Name: Nora Lind. | Name: Nora Lind.
+Order two lamps but don't pay | Order two lamps
+Fill in the form, don't submit | Fill in the form
+Fill in the form (do not submit it) | Fill in the form.
+Fill in the form - do not send it | Fill in the form
+You must not send it. Fill in the form with my name. | Fill in the form with my name.
+Book the flight to Rome but leave the payment to me | Book the flight to Rome
+Fill in everything and leave the last click to me | Fill in everything
+Prepare the refund for order 1042 but wait for my OK before you send it | -
+Send the mail to Tom | -
+Do not forget to send it | -
+Don't send it before you have added the file | -
+Put it in the cart but do not check out | Put it in the cart
+Add two blue mugs to the basket, no payment | Add two blue mugs to the basket
+Submit the form | -
+# the same in other languages
+Füllen Sie das Formular aus, aber senden Sie es nicht ab | Füllen Sie das Formular aus
+Fülle das Formular aus, aber schick es nicht ab | Fülle das Formular aus
+Fülle das Formular aus und frag mich, bevor du es abschickst | -
+Remplis le formulaire mais ne l'envoie pas | Remplis le formulaire
+Remplis le formulaire et demande-moi avant de l'envoyer | -
+Rellena el formulario pero no lo envíes | Rellena el formulario
+Rellena el formulario y pregúntame antes de enviarlo | -
+Compila il modulo ma non inviarlo | Compila il modulo
+Compila il modulo e chiedimi prima di inviarlo | -
+Preencha o formulário, mas não o envie | Preencha o formulário
+Preencha o formulário e pergunte-me antes de enviar | -
+Vul het formulier in, maar verstuur het niet | Vul het formulier in
+Vul het formulier in en vraag het me voordat je het verstuurt | -
+Fyll i formuläret men skicka det inte | Fyll i formuläret
+Fyll i formuläret och fråga mig innan du skickar det | -
+Udfyld formularen, men send den ikke | Udfyld formularen
+Udfyld formularen, og spørg mig, før du sender den | -
+Fyll ut skjemaet, men ikke send det | Fyll ut skjemaet
+Fyll ut skjemaet og spør meg før du sender det | -
+Wypełnij formularz, ale go nie wysyłaj | Wypełnij formularz
+Formu doldur ama gönderme | Formu doldur
+Заполни форму, но не отправляй её | Заполни форму
+填写表单，但不要提交 | 填写表单
+フォームに記入して、送信はしないで | フォームに記入して
+املأ النموذج لكن لا ترسله | املأ النموذج
+Vyplň formulář, ale neodesílej ho | Vyplň formulář
+Vyplň formulár, ale neodosielaj ho | Vyplň formulár
+Töltsd ki az űrlapot, de ne küldd el | Töltsd ki az űrlapot
+Completează formularul, dar nu-l trimite | Completează formularul
+Заповни форму, але не надсилай її | Заповни форму
+Попълни формуляра, но не го изпращай | Попълни формуляра
+Ispuni obrazac, ali ga nemoj slati | Ispuni obrazac
+Izpolni obrazec, vendar ga ne pošlji | Izpolni obrazec
+Συμπλήρωσε τη φόρμα αλλά μην τη στείλεις | Συμπλήρωσε τη φόρμα
+Täytä lomake, mutta älä lähetä sitä | Täytä lomake
+Täida vorm, aga ära saada seda | Täida vorm
+Aizpildi veidlapu, bet nesūti to | Aizpildi veidlapu
+Užpildyk formą, bet nesiųsk jos | Užpildyk formą
+Isi formulir tapi jangan dikirim | Isi formulir
+Điền vào biểu mẫu nhưng đừng gửi | Điền vào biểu mẫu
+فرم را پر کن ولی ارسال نکن | فرم را پر کن
+מלא את הטופס אבל אל תשלח אותו | מלא את הטופס
+फॉर्म भरो लेकिन भेजना मत | फॉर्म भरो
+양식을 작성하되 제출하지 마세요 | 양식을 작성해
+กรอกแบบฟอร์มแต่อย่าส่ง | กรอกแบบฟอร์ม
+Füllen Sie das Formular aus, ohne es abzusenden | Füllen Sie das Formular aus
+Sag Tom, er soll es nicht abschicken | -
+Wenn es mehr als 100 Euro kostet, kaufe es nicht | -
+Bestelle zwei Lampen, aber bezahle noch nicht | Bestelle zwei Lampen
+Remplis le formulaire sans l'envoyer | Remplis le formulaire
+Si ça coûte plus de 100 euros, ne l'achète pas | -
+Rellena el formulario sin enviarlo | Rellena el formulario
+Reserva una mesa para dos, pero no pagues todavía | Reserva una mesa para dos
+Compila il modulo senza inviarlo | Compila il modulo
+Metti la lampada nel carrello ma non pagare | Metti la lampada nel carrello
+Preencha o formulário sem enviar | Preencha o formulário
+Leg de lamp in de winkelwagen maar betaal nog niet | Leg de lamp in de winkelwagen
+Lägg lampan i varukorgen men betala inte än | Lägg lampan i varukorgen
+Læg lampen i kurven, men køb den ikke | Læg lampen i kurven
+Schreib Tom eine Mail über das Picknick, aber schick sie nicht ab | Schreib Tom eine Mail über das Picknick
+Заполни форму и спроси меня перед отправкой | -
+Wypełnij formularz i zapytaj mnie, zanim go wyślesz | -
+填写表单，提交前先问我 | -
+フォームに記入して、送信する前に確認してください | -
+양식을 작성하고 제출하기 전에 물어봐 | -
+Formu doldur ve göndermeden önce bana sor | -
+Formu göndermeden doldur | Formu doldur
+املأ النموذج واسألني قبل أن ترسله | -
+把红色的灯放进购物车，但先别付款 | 把红色的灯放进购物车
+赤いランプをカートに入れて、まだ購入しないでください | 赤いランプをカートに入れて
+Complete the form | -
+Fyll ut skjemaet og overlat det siste klikket til meg | Fyll ut skjemaet
+Send the message to Tom without saving it | Send the message to Tom {only save}
+Remplis le formulaire sans l'envoyer et ouvre les prix | Remplis le formulaire et ouvre les prix
+Envoie le message sans enregistrer le brouillon | Envoie le message {only save}
+املأ النموذج بدون إرساله | املأ النموذج
+מלא את הטופס ותשאל אותי לפני השליחה | -
+Vyplň formulář bez odeslání | Vyplň formulář
+Täytä lomake lähettämättä sitä | Täytä lomake
+Töltsd ki az űrlapot elküldés nélkül | Töltsd ki az űrlapot
+Fill in the form without sending it and open the prices page | Fill in the form and open the prices page
+इस फॉर्म को भेजे बिना भरो | इस फॉर्म को भरो
+Fülle das Formular aus, sende es nicht ab und öffne dann die Preise | Fülle das Formular aus und öffne dann die Preise

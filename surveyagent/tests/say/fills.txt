@@ -1,0 +1,18 @@
+# what a form is told (core/deed.js, gbxFill): the page | sentence | field = value
+berth | Fill in the form: skipper Nora Lind, boat Alba, 9.4 metres long, from Norway | Skipper's first name = Nora ; Skipper's last name = Lind ; Country = Norway ; Boat name = Alba ; Length in metres = 9.4
+berth | Fill in the form for two adults and one child, with the boat Alba | Boat name = Alba ; Grown-ups = 2 ; Children = 1
+berth | Ask for a berth for 3 adults | Grown-ups = 3
+berth | Fill in the form for 2 grown-ups and 1 child | Grown-ups = 2 ; Children = 1
+berth | Ask for a large berth for the boat Alba from 6 June 2026, keep it private and send the request | Boat name = Alba ; Berth = Large ; Arrival = 2026-06-06
+berth | The boat is called Alba and is 9.4 metres long. We arrive on 6 June 2026. | Boat name = Alba ; Length in metres = 9.4 ; Arrival = 2026-06-06
+berth | Boat name: Alba. Length: 9.4. Notes: We come late. | Boat name = Alba ; Length in metres = 9.4 ; Notes = We come late
+boat_form | Fill in the form with first name Nora and last name Lind | First name = Nora ; Last name = Lind
+boat_form | My name is Nora Lind, my phone number is 412 33 987 and I live in 5003 Bergen | First name = Nora ; Last name = Lind ; Phone number = 412 33 987 ; Postcode = 5003 ; City = Bergen
+boat_form | We arrive on 6 June 2026 and leave on 9 June 2026 | Arrival date = 2026-06-06 ; Departure date = 2026-06-09
+boat_form | Fill in the form with the message "Guten Tag" and send it | Notes = Guten Tag
+boat_form | Fill in the form. I live in New York. | City = New York
+boat_form | Add a contact Tom Hale, tom@example.com, 555 0199 | First name = Tom ; Last name = Hale ; Email address = tom@example.com ; Phone number = 555 0199
+boat_form | Fill in the form for Nora Lind, 555-0199 | First name = Nora ; Last name = Lind ; Phone number = 555-0199
+boat_form | Fill in the form with the name Nora Lind and the notes "Good Day" | First name = Nora ; Last name = Lind ; Notes = Good Day
+boat_form | Create a contact "Tom Hale" | First name = Tom ; Last name = Hale
+boat_form | Fill in the form. Arrival: Friday, 7 May 2027. Notes: We come on Friday. | Arrival date = 2027-05-07 ; Notes = We come on Friday

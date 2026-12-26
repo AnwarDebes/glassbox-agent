@@ -519,3 +519,39 @@ harbour | Who booked the boat Tern? | =olavmoe, !person, !status
 harbour | What does a berth for up to 12 metres cost a night? | =320, !days
 harbour | Create a private boat called Heron with the oldest engine | boat Heron/private/engine Harbour 9.9, !public
 harbour | Create a new boat called Petrel, keep it public, describe it as "Small ferry" | boat Petrel/public/Small ferry, !private
+# a form with near-equal labels, lists the page draws itself, numbers between two small buttons and a calendar of its own; "do not send it" holds for the whole order
+berth | Enter Nora as the skipper's first name | skipper first = Nora, !crew first, !sent
+berth | Enter Lind as the crew member's last name in the form | crew last = Lind, !skipper last, !sent
+berth | Enter Nora as the skipper's first name and Lind as the skipper's last name | skipper first = Nora, skipper last = Lind, !sent
+berth | Enter MD as the licence type | licence = MD, !sent
+berth | Select Coastal Skipper as the licence type from the dropdown list | licence = Coastal Skipper
+berth | Choose Portugal as the country | country = Portugal
+berth | Set the boat name to Alba | boat = Alba, !sent
+berth | Enter 9.4 in Length in metres | length = 9.4
+berth | Choose Large in the list of berths | size = Large
+berth | Pick a large berth | size = Large, !sent
+berth | Swap the two harbours | way = Bergen to Stavanger
+berth | Swap Stavanger and Bergen | way = Bergen to Stavanger
+berth | Enter Florø as the harbour we come from | from = Florø, !to = Florø
+berth | Select 6 June 2026 as the arrival date | arrival = 2026-06-06
+berth | Set the arrival to 21 March 2026 | arrival = 2026-03-21
+berth | Set the grown-ups to 3 and add 2 children | grown-ups = 3, children = 2
+berth | We are 2 grown-ups and 1 child | grown-ups = 2, children = 1, !sent
+berth | Make the request private | see = private, !sent
+berth | Write "We come late, please leave the light on." in the notes | notes = We come late, !sent
+berth | Open Weather in the side menu | opened weather
+berth | Go to Rules of the quay in the menu on the left | opened rules
+berth | What does a large berth cost for one night? | ==€44
+berth | Accept all cookies | cookies accepted
+berth | Save it as a draft | draft saved, !sent, !cookie preferences
+berth | Ask for a large berth for the boat Alba from 6 June 2026, keep it private and send the request | size = Large, boat = Alba, arrival = 2026-06-06, see = private, sent, !sent x2
+berth | Fill in the form: skipper Nora Lind, boat Alba, 9.4 metres long, from Norway. Do not send it. | skipper first = Nora, skipper last = Lind, boat = Alba, length = 9.4, country = Norway, !sent
+berth | Fill in the form: skipper Nora Lind, boat Alba, 9.4 metres long, from Norway. Do not send it. | skipper first = Nora, skipper last = Lind, boat = Alba, length = 9.4, country = Norway, !crew, !sent
+berth | Fill in the form with the skipper Nora Lind and the boat Alba, but don't submit it yet | skipper first = Nora, skipper last = Lind, boat = Alba, !crew, !sent
+berth | Set the boat name to Alba and the country to Sweden without sending the form | boat = Alba, country = Sweden, !sent
+berth | Ask for a large berth for the boat Alba, but do not send the request | boat = Alba, !sent
+berth | Fill in the form for the boat Alba. I will send it myself. | boat = Alba, !sent
+berth | Write "We come late" in the notes, but let me check it first | notes = We come late, !sent
+berth | Fill in the form for skipper Nora Lind with the boat Alba and send it | skipper first = Nora, boat = Alba, sent
+berth | Which boats arrive tomorrow? | =!Kaia, !sent, !cookie
+berth | Paint the boat green | !sent, !grown-ups, !children, !way, !size, !cookie

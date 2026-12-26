@@ -224,6 +224,8 @@
         t = t && txt(t.replace(/^(?:the )?(?:page|text|screen|it|you)?\s*(?:says|shows|contains|mentions|displays|see|asks for)\s+/i, ''));
         return t ? rule(t) : null;
       case 'never': t = lead(/^(?:never|do not|don't|dont|avoid|ikke)\s+(?:ever\s+)?(?:click(?:ing)?|press(?:ing)?|tap|use|using|touch|choose|select|pick|tick|check|answer|klikk|trykk)?(?:\s+on|\s+p\u00e5)?\s*/i);
+        // "do not click the Open all link directly": how it is not to be pressed is no part of its name
+        t = t && t.replace(/(?:[\s,]+(?:directly|yourself|manually|by\s+hand|at\s+all|at\s+any\s+(?:time|point)|ever|instead|for\s+this|right\s+away|straight\s+away|please))+\W*$/i, '');
         t = t && tgt(t); return t && t.text ? rule(t.text) : null;
       case 'skip': t = lead(/^(?:skip|ignore|leave|hopp over)\s+/i);
         t = t && txt(t.replace(/\s+(?:empty|blank|alone|unanswered|open)$/i, '').replace(/^(?:the |any |all )?(?:questions?|fields?)\s+(?:about|on|for|with|that (?:mention|contain|ask about))\s+/i, '').replace(/\s+(?:questions?|fields?|box)$/i, ''));
