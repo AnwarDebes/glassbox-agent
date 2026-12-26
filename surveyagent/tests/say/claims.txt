@@ -1,0 +1,66 @@
+# question | what it claims (kind: state, has, count, num, when, vs, top, rel, isa, says, clock)
+Is the hotel open on Sundays? | kind:state,w:open,tail:on Sundays,subj:hotel
+Is my order on its way? | kind:state,w:on its way,subj:order
+Has my parcel been delivered yet? | kind:state,w:delivered,subj:parcel
+Did Tom answer? | kind:state,w:answered,subj:Tom
+Did Eva like my post? | kind:says,what:Eva like post
+Can I cancel for free? | kind:has,what:cancel free
+Is there a swimming pool? | kind:has,what:swimming pool,thing:1
+Are there any vegetarian dishes? | kind:has,what:vegetarian dishes,thing:1
+Is it free? | kind:state,w:free
+Is it raining in Oslo? | kind:rel,p:in,what:Oslo,subj:it raining
+Are the red shoes available in size 42? | kind:state,w:available,tail:in size 42,subj:red shoes
+Does the laptop have 16 GB of RAM? | kind:count,op:=,v:16,what:GB of RAM,subj:laptop ? How many GB of RAM does the laptop have?
+Is the ticket "Printer jam" still open? | kind:state,w:open,subj:ticket \Printer jam\
+Is the printer ticket assigned to Bo? | kind:rel,p:assigned to,what:Bo,subj:printer ticket
+Is Bo the owner of the printer ticket? | kind:isa,what:the owner of the printer ticket,subj:Bo
+Is the meeting tomorrow? | kind:when,p:tomorrow,subj:meeting ? When is the meeting?
+Is the meeting with Tom on Monday? | kind:when,p:on Monday,subj:meeting with Tom ? When is the meeting with Tom?
+Is the deadline before Friday? | kind:when,p:before Friday,subj:deadline ? When is the deadline?
+Is the price below 50 euros? | kind:num,op:<,v:50,by:price,unit:euros,noun:price ? What is the price?
+Is the battery above 20%? | kind:num,op:>,v:20,by:battery,unit:%,noun:battery ? What is the battery?
+Am I signed in? | kind:state,w:signed in,subj:I
+Do I follow Eva? | kind:state,w:followed,subj:Eva
+Is the shop closed today? | kind:state,w:closed,subj:shop
+Isn't the invoice paid? | kind:state,w:paid,neg:1,subj:invoice
+Hasn't the kettle shipped? | kind:state,w:shipped,neg:1,subj:kettle
+Is the train late? | kind:state,w:late,subj:train
+Is flight SK4035 on time? | kind:state,w:on time,subj:flight SK4035
+Is Anna's phone number listed? | kind:state,w:listed,subj:Anna's phone number
+Does Anna have a phone number? | kind:has,subj:Anna,what:phone number
+Does the recipe contain nuts? | kind:has,subj:recipe,what:nuts
+Is the recipe vegan? | kind:state,w:vegan,subj:recipe
+Are all lights off? | kind:state,w:off,subj:lights,who:all
+Is anyone online? | kind:state,w:online,who:any
+Is nobody online? | kind:state,w:online,who:none
+Are both invoices paid? | kind:state,w:paid,subj:invoices,who:all
+Is it the weekend? | kind:clock,p:the weekend
+Is it after 6 pm? | kind:clock,p:after 6 pm
+Is it Friday today? | kind:clock,p:Friday
+Does the course start in May? | kind:when,verb:starts,p:in May,subj:course ? When does the course start?
+Does the course start on 3 May? | kind:when,verb:starts,p:on 3 May,subj:course ? When does the course start?
+Was the mail sent? | kind:state,w:sent,subj:mail
+Is the draft published? | kind:state,w:published,subj:draft
+Is the file bigger than 10 MB? | kind:num,op:>,v:10,by:size,unit:MB,subj:file ? What is the size of the file?
+Is the red mug the cheapest? | kind:top,sup:cheapest,subj:red mug ? Which one is the cheapest?
+Is Tom older than Anna? | kind:vs,comp:older,b:Anna,subj:Tom ? Is Tom older than Anna?
+Does the red mug cost the same as the blue mug? | kind:vs,subj:red mug,comp:cheaper,same:1,b:the blue mug ? Is the red mug cheaper than the blue mug?
+Tell me if the invoice from Acme is paid | kind:state,w:paid,subj:invoice from Acme
+Check whether Tom is online | kind:state,w:online,subj:Tom
+Is the job in Oslo? | kind:rel,p:in,what:Oslo,subj:job
+Is the job full-time? | kind:state,w:full-time,odd:1,subj:job
+Is the document signed? | kind:state,w:signed,odd:1,subj:document
+Is the box ticked? | kind:state,w:ticked,subj:box
+Is the newsletter box checked? | kind:state,w:checked,subj:newsletter box
+Is "Send me offers" ticked? | kind:state,w:ticked,subj:\Send me offers\
+Is Wi-Fi included in the price? | kind:state,w:included,tail:in the price,subj:Wi-Fi
+Does the ticket include luggage? | kind:has,subj:ticket,what:luggage
+Is luggage included? | kind:state,w:included,subj:luggage
+Are dogs allowed in the park? | kind:state,w:allowed,tail:in the park,subj:dogs
+Will the shop open on Monday? | kind:when,verb:opens,p:on Monday,subj:shop ? When does the shop open?
+Can I pay with PayPal? | kind:has,what:PayPal
+Does the shop accept PayPal? | kind:has,subj:shop,what:PayPal
+Is the kettle in my cart? | kind:has,what:kettle,place:cart,thing:1
+Is my cart empty? | kind:state,w:empty,subj:cart
+Is the language set to English? | kind:rel,p:set to,what:English,subj:language
+Is the theme dark? | kind:state,w:dark,odd:1,subj:theme

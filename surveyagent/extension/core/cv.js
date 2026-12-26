@@ -4,7 +4,8 @@
 //   gbxProfile(facts)            the facts as one background: basics, work, education, skills, languages, ...
 //   gbxCvPaper(profile, o)       the CV as a PDF (bytes), for a job if one is given
 //   gbxLetter(profile, job, o)   the letter as text, with what it could not say
-//   gbxLang(text)                'no' or 'en'
+//   gbxLang(text)                which of the ten languages of paperwords.js a text is in: 'en', 'no', 'sv', 'da', 'de', 'nl', 'fr', 'es', 'it' or 'pt'
+//   gbxPaperIn(lang)             how a paper is dated and headed in one of them
 (() => {
   // name of a fact, in English and Norwegian -> the key everything else uses. The order matters: the most special first.
   const KEYS = [['email', /e-?mail|e-?post/], ['phone', /phone|mobil|\btlf|telefon|\btel\b|cell/], ['linkedin', /linked ?in/], ['github', /git ?hub/], ['website', /web ?site|home ?page|nettside|hjemmeside|portfolio|portef\u00f8lje|blog/],
@@ -21,8 +22,12 @@
   globalThis.gbxFactKey = name => { const s = String(name || '').toLowerCase().replace(/[_-]/g, ' ').trim(); const direct = KEYS.find(([k]) => k === s.replace(/ /g, '_')); if (direct) return direct[0]; const hit = KEYS.find(([, rx]) => rx.test(s)); return hit ? hit[0] : ''; };
   globalThis.GBX_FACT_KEYS = KEYS.map(k => k[0]);
 
-  const NO_WORDS = /\b(og|jeg|vi|du|deg|for|til|med|som|er|av|p\u00e5|en|et|det|den|ikke|har|hos|dere|oss|skal|kan|\u00e5|stillingen|arbeid|erfaring|s\u00f8ker|v\u00e5r|v\u00e5re|innen|gode|utdanning)\b/gi, EN_WORDS = /\b(and|the|we|you|your|for|to|with|as|is|of|on|a|an|it|not|have|our|us|will|can|position|work|experience|looking|within|good|education|are|in)\b/gi;
-  globalThis.gbxLang = text => { const s = String(text || ''), n = (s.match(NO_WORDS) || []).length + (s.match(/[\u00e6\u00f8\u00e5]/gi) || []).length * 0.5, e = (s.match(EN_WORDS) || []).length; return n > e ? 'no' : 'en'; };
+  // which language a text is in: the little words tell it, and the fewer languages share one, the more it says
+  const WEIGHT = new Map(), HOLDS = Object.entries(globalThis.GBX_PAPER || {}).map(([l, P]) => { const w = P.little.split(' '); w.forEach(x => WEIGHT.set(x, (WEIGHT.get(x) || 0) + 1)); return [l, new Set(w), P.signs]; });
+  globalThis.gbxLang = text => {
+    const t = String(text || '').slice(0, 6000).toLowerCase(), n = {}; for (const w of t.match(/\p{L}+/gu) || []) if (WEIGHT.has(w)) for (const [l, set] of HOLDS) if (set.has(w)) n[l] = (n[l] || 0) + 1 / WEIGHT.get(w);
+    for (const [l, , signs] of HOLDS) if (signs) n[l] = (n[l] || 0) + Math.min(12, [...t].filter(c => signs.includes(c)).length) * 0.25;
+    let best = 'en', most = n.en || 0; for (const l in n) if (n[l] > most + 1e-9) { best = l; most = n[l]; } return best; };
 
   // ---- the facts as one background
   const first = (...l) => l.find(x => x) || '';
@@ -67,26 +72,38 @@
     return {...p, work: p.work.map((w, i) => { const pts = [...(w.points || [])].sort(by(x => x)); return {...w, points: i < 2 ? pts : pts.slice(0, 2)}; }), skills: [...p.skills].sort((a, b) => named(b) - named(a)), projects: [...p.projects].sort(by(x => (x.name || '') + ' ' + (x.text || '')))};
   };
 
-  // ---- small fixed words said in the other language; the person's own sentences are never translated
-  const WORDS = [['norwegian', 'norsk'], ['english', 'engelsk'], ['swedish', 'svensk'], ['danish', 'dansk'], ['german', 'tysk'], ['french', 'fransk'], ['spanish', 'spansk'], ['italian', 'italiensk'], ['portuguese', 'portugisisk'], ['polish', 'polsk'], ['russian', 'russisk'], ['ukrainian', 'ukrainsk'], ['arabic', 'arabisk'], ['turkish', 'tyrkisk'], ['persian', 'persisk'], ['farsi', 'farsi'], ['kurdish', 'kurdisk'], ['somali', 'somali'], ['tigrinya', 'tigrinja'], ['urdu', 'urdu'], ['hindi', 'hindi'], ['chinese', 'kinesisk'], ['japanese', 'japansk'], ['korean', 'koreansk'], ['dutch', 'nederlandsk'], ['finnish', 'finsk'], ['icelandic', 'islandsk'], ['sami', 'samisk'], ['greek', 'gresk'], ['romanian', 'rumensk'], ['lithuanian', 'litauisk'], ['thai', 'thai'], ['vietnamese', 'vietnamesisk'],
-    ['mother tongue', 'morsm\u00e5l'], ['native', 'morsm\u00e5l'], ['native speaker', 'morsm\u00e5l'], ['fluent', 'flytende'], ['very good', 'meget god'], ['good', 'god'], ['basic', 'grunnleggende'], ['intermediate', 'middels'], ['advanced', 'avansert'], ['conversational', 'muntlig'], ['months', 'm\u00e5neder'], ['month', 'm\u00e5ned'], ['weeks', 'uker'], ['week', 'uke'], ['days', 'dager'], ['year', '\u00e5r'], ['years', '\u00e5r']];
-  const TO = {no: new Map(WORDS.map(([e, n]) => [e, n])), en: new Map(WORDS.slice().reverse().map(([e, n]) => [n, e]))};
-  const say = (s, L, name) => { const t = String(s || ''), whole = TO[L].get(t.toLowerCase().trim()), up = x => name && L === 'en' ? x[0].toUpperCase() + x.slice(1) : x; if (whole) return up(whole); const m = /^(\d+)\s+(\S+)$/.exec(t.trim()); return m && TO[L].get(m[2].toLowerCase()) ? m[1] + ' ' + TO[L].get(m[2].toLowerCase()) : t; };
+  // ---- small fixed words said in another language; the person's own sentences are never translated. The names of languages, months and
+  // units come from the browser itself, the rest from paperwords.js.
+  const PAPER = globalThis.GBX_PAPER || {}, sayIn = L => PAPER[L] || PAPER.en, tags = new Map(), namesIn = tag => { if (!tags.has(tag)) tags.set(tag, new Intl.DisplayNames([tag], {type: 'language'})); return tags.get(tag); };
+  const CODES = 'en no sv da de nl fr es it pt fi is pl cs sk hu ro bg el ru uk be sr hr bs sl mk sq lt lv et tr az ka hy he ar fa ur hi bn pa gu ta te ml mr ne si th vi id ms fil zh ja ko so sw am ti ku ps yo ig ha zu af cy ga eu ca gl mt lb se'.split(' ');
+  const ALSO = {farsi: 'fa', mandarin: 'zh', tagalog: 'fil', sami: 'se', samisk: 'se', tigrinja: 'ti'};
+  let codes = null; const langCode = s => { if (!codes) { codes = new Map(Object.entries(ALSO)); for (const P of Object.values(PAPER)) for (const c of CODES) codes.set(String(namesIn(P.tag).of(c)).toLowerCase(), c); } return codes.get(String(s).toLowerCase().trim()); };
+  const UNITS = [['day', /^(?:days?|dag(?:er|ar|e|en)?|tage?n?|jours?|d[i\u00ed]as?|giorn[oi])$/], ['week', /^(?:weeks?|uker?|veck(?:a|or)|uger?|wochen?|weken?|semaines?|semanas?|settiman[ae])$/], ['month', /^(?:months?|m\u00e5neder?|m\u00e5ned|m\u00e5nad(?:er)?|maanden?|maand|monate?n?|mois|mes(?:es)?|mes[ei]|m\u00eas)$/], ['year', /^(?:years?|\u00e5r|jahre?n?|jaar|jaren|ans?|ann\u00e9es?|a\u00f1os?|ann[oi]|anos?)$/]];
+  const ONE = /^(?:an?|one|en|et|ett|ein|eine|einen|een|une?|una?|uno|um|uma)$/;
+  const say = (s, L, name) => {
+    const t = String(s || '').trim(), low = t.toLowerCase(), P = sayIn(L); if (!P || !t) return t;
+    if (name) { const c = langCode(low); return c ? namesIn(P.tag).of(c) : t; }
+    if (/^(?:mother tongue|native speaker)$/.test(low)) return P.levels[0]; for (const Q of Object.values(PAPER)) { const i = Q.levels.findIndex(x => x.toLowerCase() === low); if (i >= 0) return P.levels[i]; }
+    const m = /^(\d+|\p{L}+)\s+(\p{L}+)$/u.exec(low), n = m && (/^\d/.test(m[1]) ? +m[1] : ONE.test(m[1]) ? 1 : 0), u = n && UNITS.find(([, rx]) => rx.test(m[2])); return u ? new Intl.NumberFormat(P.tag, {style: 'unit', unit: u[0], unitDisplay: 'long'}).format(n) : t; };
   globalThis.gbxSay = say; const capital = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
   // ---- dates and headings
-  const MON = {en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], no: ['jan.', 'feb.', 'mars', 'april', 'mai', 'juni', 'juli', 'aug.', 'sep.', 'okt.', 'nov.', 'des.']};
-  const LONG = {en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], no: ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember']};
-  const when = (s, L, table = MON) => { const m = /^(\d{4})(?:-(\d{1,2}))?/.exec(s || ''); return m ? (m[2] ? table[L][m[2] - 1] + ' ' : '') + m[1] : String(s || ''); };
-  const span = (x, L) => { const a = when(x.from, L), b = x.to ? when(x.to, L) : x.from ? (L === 'no' ? 'n\u00e5' : 'now') : ''; return a && b && a !== b ? a + ' \u2013 ' + b : a || b; };
+  const day_ = (y, m, d, L, o) => { const {tag} = sayIn(L); return new Date(Date.UTC(+y, m - 1, d)).toLocaleDateString(tag !== 'en' ? tag : o.day ? 'en-GB' : 'en-US', {...o, year: 'numeric', timeZone: 'UTC'}); };
+  const when = (s, L, how = 'short') => { const m = /^(\d{4})(?:-(\d{1,2}))?/.exec(s || ''); return m ? m[2] ? day_(m[1], m[2], 15, L, {month: how}) : m[1] : String(s || ''); };
+  const dateSay = (s, L) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? day_(m[1], m[2], m[3], L, {day: 'numeric', month: 'long'}) : s; };
+  const span = (x, L) => { const a = when(x.from, L), b = x.to ? when(x.to, L) : x.from ? sayIn(L).now : ''; return a && b && a !== b ? a + ' \u2013 ' + b : a || b; };
   globalThis.gbxSpan = span;
-  const HEAD = {en: {summary: 'Profile', work: 'Experience', education: 'Education', skills: 'Skills', languages: 'Languages', certificates: 'Certificates and courses', projects: 'Projects', volunteer: 'Volunteer work', interests: 'Interests', references: 'References', born: 'Born', licence: 'Driving licence'},
-    no: {summary: 'Om meg', work: 'Arbeidserfaring', education: 'Utdanning', skills: 'Kompetanse', languages: 'Spr\u00e5k', certificates: 'Sertifikater og kurs', projects: 'Prosjekter', volunteer: 'Verv og frivillig arbeid', interests: 'Interesser', references: 'Referanser', born: 'F\u00f8dt', licence: 'F\u00f8rerkort'}};
+  const isoDay = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'), titled = (t, L) => { const x = sayIn(L).title; return typeof x === 'function' ? x(t) : x + t; };
+  globalThis.gbxPaperIn = L => { const P = sayIn(L); return {tag: P.tag === 'nb' ? 'nb-NO' : P.tag, cv: P.cv, file: P.file, short: P.short, you: P.you, title: t => titled(t, L), day: d => dateSay(typeof d === 'string' ? d : isoDay(d), L)}; };
+  const PARTS = ['summary', 'work', 'education', 'skills', 'languages', 'certificates', 'projects', 'volunteer', 'interests', 'references', 'licence'];
   const url = s => /^https?:/.test(s) ? s : 'https://' + s, bareUrl = s => String(s).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+  // "yes, class B", "Klasse B", "ja": which class it is, or nothing
+  const NONE = /^(?:no|nei|nej|nein|nee|non|n\u00e3o|none|ingen|keine|geen|aucun|ninguno|nessuna?|nenhuma?)(?![\p{L}])/iu, classOf = s => String(s).trim().replace(/^(?:yes|ja|oui|s[i\u00ed\u00ec]|sim)(?![\p{L}])[, ]*/iu, '').replace(/^(?:class|klasse?|kategori[ea]?|categor[i\u00ed]a|categorie|cat\u00e9gorie|clase|permis|patente|beh\u00f6righet)(?![\p{L}])[: ]*/iu, '').trim();
 
   // The CV as a list of plain pieces, used for the PDF, the text version and the page the person looks at.
   globalThis.gbxCvParts = (p, L = 'en') => {
-    const H = HEAD[L], b = p.basics, out = [], head = k => out.push({t: 'head', text: H[k]});
+    const P = sayIn(L), H = Object.fromEntries(PARTS.map((k, i) => [k, P.head[i]])), b = p.basics, out = [], head = k => out.push({t: 'head', text: H[k]});
     out.push({t: 'name', text: b.full_name || ''}); if (b.current_title) out.push({t: 'title', text: b.current_title});
     const place = [b.address, [b.postcode, b.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     const c = [b.email && {text: b.email, link: 'mailto:' + b.email}, b.phone && {text: b.phone, link: 'tel:' + b.phone.replace(/[^\d+]/g, '')}, place && {text: place}, b.linkedin && {text: bareUrl(b.linkedin), link: url(b.linkedin)}, b.github && {text: bareUrl(b.github), link: url(b.github)}, b.website && {text: bareUrl(b.website), link: url(b.website)}].filter(Boolean);
@@ -94,11 +111,11 @@
     if (p.summary) { head('summary'); out.push({t: 'para', text: p.summary}); }
     const entry = (title, sub, x, points) => out.push({t: 'entry', title, sub, date: span(x, L), points: (points || []).filter(Boolean)});
     if (p.work.length) { head('work'); p.work.forEach(w => entry(w.title || w.company, [w.title && w.company, w.place].filter(Boolean).join(', '), w, w.points && w.points.length ? w.points : w.text ? [w.text] : [])); }
-    if (p.education.length) { head('education'); p.education.forEach(e => entry([e.degree, e.field].filter(Boolean).join(', ') || e.school, [(e.degree || e.field) && e.school, e.place].filter(Boolean).join(', '), e, [e.grade && (L === 'no' ? 'Karakter: ' : 'Grade: ') + e.grade, ...(e.points || [])])); }
+    if (p.education.length) { head('education'); p.education.forEach(e => entry([e.degree, e.field].filter(Boolean).join(', ') || e.school, [(e.degree || e.field) && e.school, e.place].filter(Boolean).join(', '), e, [e.grade && P.grade + ': ' + e.grade, ...(e.points || [])])); }
     if (p.projects.length) { head('projects'); p.projects.forEach(e => entry(e.name, e.url ? bareUrl(e.url) : '', {from: e.from || e.year, to: e.to || e.year}, e.text ? [e.text] : [])); }
     if (p.skills.length) { head('skills'); const groups = new Map(); p.skills.forEach(s => { const g = s.group || ''; groups.set(g, [...(groups.get(g) || []), s.name + (s.level ? ' (' + s.level + ')' : '')]); }); for (const [g, l] of groups) out.push({t: 'line', label: g, text: l.join(', ')}); }
     if (p.languages.length) { head('languages'); out.push({t: 'line', text: p.languages.map(x => capital(say(x.name, L, true)) + (x.level ? ' (' + say(x.level, L) + ')' : '')).join(', ')}); }
-    if (p.certificates.length || b.drivers_license) { head('certificates'); p.certificates.forEach(x => out.push({t: 'line', text: x.name + (x.by ? ', ' + x.by : ''), date: String(x.year || '')})); if (b.drivers_license && !/^(no|nei|none)$/i.test(b.drivers_license)) out.push({t: 'line', text: H.licence + (/^(yes|ja)$/i.test(b.drivers_license) ? '' : ': ' + b.drivers_license.replace(/^(yes|ja)[, ]+/i, ''))}); }
+    if (p.certificates.length || b.drivers_license) { head('certificates'); p.certificates.forEach(x => out.push({t: 'line', text: x.name + (x.by ? ', ' + x.by : ''), date: String(x.year || '')})); if (b.drivers_license && !NONE.test(b.drivers_license)) out.push({t: 'line', text: H.licence + (classOf(b.drivers_license) ? ': ' + classOf(b.drivers_license) : '')}); }
     if (p.volunteer.length) { head('volunteer'); p.volunteer.forEach(e => entry(e.title || e.org, e.title ? e.org || '' : '', e, e.points && e.points.length ? e.points : e.text ? [e.text] : [])); }
     if (p.interests.length) { head('interests'); out.push({t: 'line', text: p.interests.map(x => x.name).join(', ')}); }
     if (p.references.length) { head('references'); p.references.forEach(r => out.push({t: 'line', text: [r.name, r.title, r.company, r.phone, r.email].filter(Boolean).join(', ')})); }
@@ -116,7 +133,7 @@
     return loose;
   };
   const cvPaper = (profile, o, tight) => {
-    const L = o.lang || 'en', p = o.job ? gbxTailor(profile, o.job) : profile, b = p.basics, d = gbxPaper({title: 'CV ' + (b.full_name || ''), author: b.full_name, lang: L === 'no' ? 'nb-NO' : 'en', footer: b.full_name, tight});
+    const L = o.lang || 'en', p = o.job ? gbxTailor(profile, o.job) : profile, b = p.basics, d = gbxPaper({title: sayIn(L).cv + ' ' + (b.full_name || ''), author: b.full_name, lang: gbxPaperIn(L).tag, footer: b.full_name, tight});
     for (const x of gbxCvParts(p, L)) {
       if (x.t === 'name') d.text(x.text, {size: 23, font: 'b', color: INK, lead: 27});
       else if (x.t === 'title') d.text(x.text, {size: 12, color: ACC, lead: 17});
@@ -130,7 +147,7 @@
   };
 
   // ---- the letter
-  const join = (l, L) => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (L === 'no' ? ' og ' : ' and ') + l[l.length - 1];
+  const join = (l, L) => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' ' + (L === 'es' && /^h?i(?!e)/i.test(l[l.length - 1]) ? 'e' : sayIn(L).and) + ' ' + l[l.length - 1];
   const dot = s => { s = String(s).trim(); return /[.!?]$/.test(s) ? s : s + '.'; };
   // Which of the person's own skills does the advertisement name, and where were they used?
   globalThis.gbxMatches = (p, job) => {
@@ -141,51 +158,45 @@
   };
   // o.parts, when given, is filled with the paragraphs that say why the person fits, for a form that asks just that
   globalThis.gbxLetter = (profile, job, o = {}) => {
-    const p = profile, b = p.basics, L = o.lang || 'en', no = L === 'no', at = job.company || '', out = [], date = o.date || new Date(), now = p.work.find(x => !x.to), ad = adWords(job);
-    const T = job.role || job.title || (no ? 'stillingen' : 'the position');
-    out.push(job.contact ? (no ? 'Hei ' : 'Dear ') + job.contact + ',' : no ? 'Hei,' : at ? 'Dear hiring team at ' + at + ',' : 'Dear hiring team,');
-    const since = x => /^\d{4}-\d/.test(x.from || '') ? when(x.from, L, LONG) : x.from || '';
-    let open = no ? 'Jeg s\u00f8ker stillingen som ' + T + (at ? ' hos ' + at : '') + '.' : 'I am applying for the position of ' + T + (at ? ' at ' + at : '') + '.';
-    if (now && now.title) open += no ? ' I dag jobber jeg som ' + now.title + (now.company ? ' hos ' + now.company : '') + (since(now) ? ', der jeg har v\u00e6rt siden ' + since(now) : '') + '.' : ' I work as ' + now.title + (now.company ? ' at ' + now.company : '') + (since(now) ? ', where I have been since ' + since(now) : '') + '.';
-    else if (p.education[0] && !p.work.length) { const e = p.education[0], done = e.to && e.to <= date.toISOString().slice(0, 7), what = [e.degree, e.field].filter(Boolean).join(no ? ' i ' : ' in '); if (what) open += done ? (no ? ' Jeg har ' + what + (e.school ? ' fra ' + e.school : '') + '.' : ' I have completed ' + what + (e.school ? ' at ' + e.school : '') + '.') : no ? ' Jeg holder p\u00e5 med ' + what + (e.school ? ' ved ' + e.school : '') + '.' : ' I am studying ' + what + (e.school ? ' at ' + e.school : '') + '.'; }
-    else if (p.work[0]) { const w = p.work[0]; open += no ? ' Sist jobbet jeg som ' + (w.title || '') + (w.company ? ' hos ' + w.company : '') + '.' : ' Most recently I worked as ' + (w.title || '') + (w.company ? ' at ' + w.company : '') + '.'; }
-    out.push(open);
+    const p = profile, b = p.basics, L = o.lang || 'en', P = sayIn(L), at = job.company || '', out = [], date = o.date || new Date(), now = p.work.find(x => !x.to), ad = adWords(job), T = job.role || job.title || '';
+    out.push(job.contact ? P.dear(job.contact) : P.hello(at));
+    const since = x => /^\d{4}-\d/.test(x.from || '') ? when(x.from, L, 'long') : x.from || '', open = [P.apply(T, at)];
+    if (now && now.title) open.push(P.work(now.title, now.company || '', since(now)));
+    else if (p.education[0] && !p.work.length) { const e = p.education[0], done = e.to && e.to <= date.toISOString().slice(0, 7), what = [e.degree, e.field].filter(Boolean).join(' ' + P.in + ' '); if (what) open.push((done ? P.done : P.study)(what, e.school || '')); }
+    else if (p.work[0] && p.work[0].title) open.push(P.last(p.work[0].title, p.work[0].company || ''));
+    out.push(open.join(' '));
     // what they ask for and the person has, with the place it was used
     const m = gbxMatches(p, job).slice(0, 7), groups = new Map(); m.forEach(x => { const k = x.at ? x.at.company || x.at.title : ''; groups.set(k, [...(groups.get(k) || []), x.name]); });
-    if (m.length) { const used = [...groups].filter(([k]) => k), rest = groups.get('') || [], bits = [];
-      used.slice(0, 3).forEach(([k, l], i) => bits.push(no ? (i ? 'Hos ' + k + ' har jeg brukt ' + join(l, L) + '.' : join(l, L) + ' har jeg brukt hos ' + k + '.') : (i ? 'At ' + k + ' I have used ' + join(l, L) + '.' : 'I have used ' + join(l, L) + ' at ' + k + '.')));
-      if (rest.length) bits.push(no ? (used.length ? 'Jeg har ogs\u00e5 kompetanse i ' : 'Dere ber om ' + join(rest, L) + '. Det har jeg kompetanse i.') + (used.length ? join(rest, L) + '.' : '') : used.length ? 'I also know ' + join(rest, L) + '.' : 'You ask for ' + join(rest, L) + ', which I know well enough to list in my CV.');
-      out.push((used.length ? (no ? 'Flere av tingene dere ber om, har jeg jobbet med. ' : 'I have worked with several of the things you ask for. ') : '') + bits.join(' ').replace(/^\w/, c => c.toUpperCase())); }
+    if (m.length) { const used = [...groups].filter(([k]) => k), rest = groups.get('') || [], bits = used.length ? [P.several] : [];
+      used.slice(0, 3).forEach(([k, l], i) => bits.push(capital(P.used(k, join(l, L), !i)))); if (rest.length) bits.push((used.length ? P.also : P.ask)(join(rest, L))); out.push(bits.join(' ')); }
     // the person's own lines that lie closest to this job, word for word
     const lines = [...p.work.flatMap(w => (w.points || []).map(q => ({q, w}))), ...p.projects.filter(x => x.text).map(x => ({q: x.name + ': ' + x.text, w: x})), ...p.volunteer.flatMap(w => (w.points || (w.text ? [w.text] : [])).map(q => ({q, w})))].map(x => ({...x, s: closeness(x.q, ad)})).filter(x => x.s > 0.12).sort((x, y) => y.s - x.s).slice(0, 3);
-    if (lines.length) out.push((no ? 'Noe av det jeg har gjort som ligger n\u00e6r denne jobben:' : 'Some of what I have done that is close to this job:') + '\n' + lines.map(x => '\u2022 ' + dot(x.q)).join('\n'));
+    if (lines.length) out.push(P.near + '\n' + lines.map(x => '\u2022 ' + dot(x.q)).join('\n'));
     if (o.parts) o.parts.fit = out.slice(2).join('\n\n');
-    if (b.motivation) out.push(dot(b.motivation.replace(/\{(company|bedrift|firma)\}/gi, at || (no ? 'dere' : 'you')).replace(/\{(title|stilling)\}/gi, T)));
+    if (b.motivation) out.push(dot(b.motivation.replace(/\{(company|bedrift|firma)\}/gi, at || P.you).replace(/\{(title|stilling)\}/gi, T)));
     const pr = [], text = (job.text || '') + ' ' + T;
-    if (/f\u00f8rerkort|driv(?:er'?s|ing)?.?licen/i.test(text) && b.drivers_license && !/^(no|nei)/i.test(b.drivers_license)) pr.push(no ? 'Jeg har f\u00f8rerkort' + (/^(ja|yes)$/i.test(b.drivers_license) ? '' : ' klasse ' + b.drivers_license.replace(/^(ja|yes|class|klasse)[, ]*/i, '')) + '.' : 'I have a driving licence' + (/^(ja|yes)$/i.test(b.drivers_license) ? '' : ', class ' + b.drivers_license.replace(/^(ja|yes|class|klasse)[, ]*/i, '')) + '.');
-    if (p.languages.length > 1 && /spr\u00e5k|language|norsk|engelsk|norwegian|english/i.test(text)) pr.push(no ? 'Jeg snakker ' + join(p.languages.map(x => say(x.name, L).toLowerCase()), L) + '.' : 'I speak ' + join(p.languages.map(x => capital(say(x.name, L, true))), L) + '.');
-    if (b.start_date) pr.push(/^(now|immediately|at once|asap|n\u00e5|straks|umiddelbart|med en gang)/i.test(b.start_date) ? (no ? 'Jeg kan begynne med en gang.' : 'I can start right away.') : (no ? 'Jeg kan begynne ' : 'I can start ') + dateSay(b.start_date, L) + '.');
-    else if (b.notice_period) pr.push(/^(0|none|no|ingen)\b/i.test(b.notice_period) ? (no ? 'Jeg har ingen oppsigelsestid.' : 'I have no notice period.') : no ? 'Oppsigelsestiden min er ' + say(b.notice_period, L) + '.' : 'My notice period is ' + say(b.notice_period, L) + '.');
+    if (b.drivers_license && !NONE.test(b.drivers_license) && /f\u00f8rerkort|k\u00f8rekort|k\u00f6rkort|driv(?:er'?s|ing)?.?licen|f\u00fchrerschein|rijbewijs|permis (?:de conduire|b(?!\p{L}))|(?:carn\u00e9|permiso) de conducir|patente|carta de condu|carteira de (?:motorista|habilita)|(?<!\p{L})cnh(?!\p{L})/iu.test(text)) pr.push(P.licence(classOf(b.drivers_license)));
+    if (p.languages.length > 1 && (/spr\u00e5k|sprog|sprach|language|taal|talen|langue|idioma|lingu|l\u00edngua/iu.test(text) || p.languages.some(x => { const c = langCode(x.name); return c && new RegExp('(?<!\\p{L})' + namesIn(sayIn(gbxLang(text)).tag).of(c) + '(?!\\p{L})', 'iu').test(text); }))) pr.push(P.speak(join(p.languages.map(x => say(x.name, L, true)), L)));
+    if (b.start_date) pr.push(/^(?:now|immediately|at once|asap|n\u00e5|straks|umiddelbart|med en gang|sofort|direct|per direct|omg\u00e5ende|imm\u00e9diatement|inmediat|de inmediato|subito|imediat)/i.test(b.start_date) ? P.soon : P.start(dateSay(b.start_date, L)));
+    else if (b.notice_period) pr.push(/^0(?!\d)/.test(b.notice_period) || NONE.test(b.notice_period) ? P.free : P.notice(say(b.notice_period, L)));
     if (pr.length) out.push(pr.join(' '));
-    out.push(no ? 'Jeg forteller gjerne mer i et intervju.' : 'I would be glad to tell you more in an interview.');
-    out.push((no ? 'Vennlig hilsen\n' : 'Kind regards,\n') + [b.full_name, b.phone, b.email].filter(Boolean).join('\n'));
+    out.push(P.glad, P.bye + '\n' + [b.full_name, b.phone, b.email].filter(Boolean).join('\n'));
     return out.join('\n\n');
   };
-  // Which language to write in: the one the advertisement is in, unless the person's own lines are in the other one, because those
-  // are used word for word. o.want is the person's own choice in Settings.
+  // Which language to write in: the one the advertisement is in, unless the person's own lines are in another one, because those are used
+  // word for word. want is the person's own choice under Controls.
   globalThis.gbxWriteIn = (p, job, want) => {
-    if (want === 'no' || want === 'en') return {lang: want};
-    const own = [p.summary, ...p.work.flatMap(w => w.points || []), ...p.projects.map(x => x.text)].filter(Boolean).join(' '), mine = own.length > 60 ? gbxLang(own) : '', ad = job && (job.text || job.title) ? gbxLang(job.text || job.title) : '';
-    return {lang: mine || ad || 'en', note: mine && ad && mine !== ad ? (ad === 'no' ? 'The advertisement is in Norwegian, but your own lines in Memory are in English, so this is too.' : 'The advertisement is in English, but your own lines in Memory are in Norwegian, so this is too.') : ''};
+    if (PAPER[want]) return {lang: want};
+    const own = [p.summary, ...p.work.flatMap(w => w.points || []), ...p.projects.map(x => x.text)].filter(Boolean).join(' '), mine = own.length > 60 ? gbxLang(own) : '', ad = job && (job.text || job.title) ? gbxLang(job.text || job.title) : '', en = l => namesIn('en').of(l);
+    return {lang: mine || ad || 'en', note: mine && ad && mine !== ad ? `The advertisement is in ${en(ad)}, but your own lines in Memory are in ${en(mine)}, so this is too.` : ''};
   };
-  const dateSay = (s, L) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? (L === 'no' ? +m[3] + '. ' + LONG.no[m[2] - 1] + ' ' + m[1] : +m[3] + ' ' + LONG.en[m[2] - 1] + ' ' + m[1]) : s; };
   globalThis.gbxLetterPaper = (text, profile, job, o = {}) => {
-    const L = o.lang || 'en', b = profile.basics, d = gbxPaper({title: (L === 'no' ? 'S\u00f8knad: ' : 'Application: ') + (job.title || ''), author: b.full_name, lang: L === 'no' ? 'nb-NO' : 'en', margin: 68}), date = o.date || new Date();
+    const L = o.lang || 'en', b = profile.basics, d = gbxPaper({title: sayIn(L).file + (job.title ? ': ' + job.title : ''), author: b.full_name, lang: gbxPaperIn(L).tag, margin: 68}), date = o.date || new Date();
     d.text(b.full_name || '', {size: 15, font: 'b', color: INK, lead: 20});
     d.parts([b.email && {text: b.email, link: 'mailto:' + b.email}, b.phone && {text: b.phone}, [b.postcode, b.city].filter(Boolean).length && {text: [b.address, [b.postcode, b.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')}].filter(Boolean), {after: 14}); d.rule('c9d2e6'); d.space(20);
     if (job.company) d.text(job.company, {size: 10.5, color: SOFT, lead: 15});
-    d.text((b.city ? b.city + ', ' : '') + dateSay([date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-'), L), {size: 10.5, color: SOFT, lead: 15, after: 18});
-    if (job.title) d.text((L === 'no' ? 'S\u00f8knad p\u00e5 stillingen som ' : 'Application for the position of ') + (job.role || job.title), {size: 12.5, font: 'b', color: INK, lead: 18, after: 10});
+    d.text((b.city ? b.city + ', ' : '') + dateSay(isoDay(date), L), {size: 10.5, color: SOFT, lead: 15, after: 18});
+    if (job.title) d.text(titled(job.role || job.title, L), {size: 12.5, font: 'b', color: INK, lead: 18, after: 10});
     for (const para of String(text).split(/\n{2,}/)) { for (const line of para.split('\n')) { const bullet = /^[\u2022\-*]\s+/.test(line); d.text(line.replace(/^[\u2022\-*]\s+/, ''), {size: 10.8, color: INK, lead: 16, ...(bullet ? {left: 13, mark: '\u2022', hang: 12, mcolor: '7d8db3'} : {})}); } d.space(9); }
     return d;
   };

@@ -144,6 +144,13 @@ live?t=wake | When it says "Ready", press Continue | continued
 live?t=stock | Add the kettle to my cart when it is back in stock | added the kettle
 live?t=lamp | Add the desk lamp to my cart if it costs less than $200 | added desk lamp, !added floor lamp
 live?t=lamp | If the floor lamp is under $300, add it to my cart, otherwise add the desk lamp | added desk lamp, !added floor lamp
+live?t=lamp | If the desk lamp is under $300, add it to my cart, otherwise add the floor lamp | added desk lamp, !added floor lamp
+live?t=lamp | If the floor lamp is under $400, put it in my cart | added floor lamp, !added desk lamp
+live?t=lamp | If the price of the desk lamp is over $200, add the floor lamp, otherwise buy it | added desk lamp, !added floor lamp
+live?t=goods | If the kettle is in stock, add it to my cart, otherwise add the red mug | added red mug, !added kettle, !added toaster
+live?t=goods | If the toaster is in stock, add it to my cart, otherwise add the red mug | added toaster, !added red mug
+live?t=goods | If the red mug is under $10, put it in the cart | added red mug, !added toaster
+live?t=goods | If the toaster costs less than $50, add it to the cart, otherwise add the red mug | added red mug, !added toaster
 tickets | For each ticket, open it and note the due date and who it is assigned to | =12 May 2026, =Cleo Diaz
 tickets | Open every ticket and press Close ticket | closed Printer, closed New, closed Wi-Fi, closed Password
 tickets | For each ticket, open it, set the priority to High and press Save | Printer priority High, New priority High, Wi-Fi priority High, Password priority High
@@ -195,3 +202,161 @@ network?v=companies | Which companies do I follow on Worknet? | =Stripe, =Datado
 network?v=jobs | How many jobs have I saved? | =2, !save
 network?v=jobs | Which jobs are saved? | =Product Manager, =Machine Learning, =!Data Analyst, !save
 network?v=companies | Which companies do I not follow? | =Figma, =Notion, =!Stripe, =!Datadog, !follow
+
+# conditions and yes/no questions: judged from the page, "the page does not say" is not a yes
+facts?v=bills | Is the invoice from Nordlys paid? | =Yes
+facts?v=bills | Is the Acme invoice paid? | =No
+facts?v=bills | Is the invoice from Fjord overdue? | =No
+facts?v=bills | Is any invoice overdue? | =Yes, =Acme
+facts?v=bills | Are all invoices paid? | =No
+facts?v=bills | Has Nordlys paid? | =Yes
+facts?v=bills | Is the Acme invoice more than $100? | =No
+facts?v=bills | If the invoice from Acme is overdue, send a reminder | send reminder Acme, !send reminder Nordlys
+facts?v=bills | If the Nordlys invoice is paid, archive it, otherwise mark it as urgent | archive Nordlys, !urgent
+facts?v=bills | If the Fjord invoice is overdue, send a reminder, otherwise archive it | archive Fjord, !reminder
+facts?v=bills | Send a reminder to Fjord if the invoice is overdue | !reminder
+facts?v=bills | Archive the Acme invoice unless it is overdue | !archive
+facts?v=orders | Has the kettle been shipped? | =No
+facts?v=orders | Has the desk lamp shipped yet? | =Yes
+facts?v=orders | Has the red mug arrived? | =Yes
+facts?v=orders | If the kettle has not been shipped, cancel the order | cancel order Kettle, !cancel order Desk
+facts?v=orders | If the desk lamp has been shipped, tell me the tracking number | =NX-7781
+facts?v=team | Is Anna online? | =Yes
+facts?v=team | Is Tom online? | =No
+facts?v=team | If Tom is online, message him, otherwise email him | !message
+facts?v=team | If Anna is online, send her a message saying "Lunch?", otherwise send her an email | message Anna: Lunch?
+facts?v=hotel | Does the hotel have a pool? | =No
+facts?v=hotel | Does it have parking? | =Yes
+facts?v=hotel | Is breakfast included? | =Yes
+facts?v=hotel | Are pets allowed? | =No
+facts?v=hotel | If the hotel has a pool, book it | !book
+facts?v=hotel | Book it if breakfast is included | book now
+facts?v=hotels | If Aurora has a pool, book it, otherwise book the cheapest one | book Aurora, !book Cirrus
+facts?v=hotels | If Borealis has a pool, book it, otherwise book the cheapest one | book Cirrus, !book Borealis
+facts?v=hotels | If Aurora costs less than $130 a night, book it, otherwise book Borealis | book Borealis, !book Aurora
+facts?v=hotels | If Borealis is rated above 4 stars, book it | book Borealis
+facts?v=hotels | If Cirrus is cheaper than Borealis, book Cirrus, otherwise book Borealis | book Cirrus, !book Borealis
+facts?v=tasks | Is "Buy milk" done? | =Yes
+facts?v=tasks | Is the task "Call Eva" done? | =No
+facts?v=tasks | If "Buy milk" is done, delete it | delete Buy milk
+facts?v=tasks | If "Call Eva" is not done, mark it as done | done Call Eva
+facts?v=tasks | Are all tasks done? | =No
+facts?v=mail | Do I have more than 3 unread mails? | =No
+facts?v=mail | If I have more than 2 unread mails, mark all as read | all read
+facts?v=mail | If there is a mail from Tom, archive it | archive Tom, !archive Groupon
+facts?v=mail | If there is a mail from Peter, delete it | !delete
+facts?v=mail | Delete the mail from Groupon if it is unread | delete Groupon
+facts?v=mail | Delete the mail from Eva if it is unread | !delete
+facts?v=flight | Does the flight leave before 9 am? | =Yes
+facts?v=flight | If the flight leaves before 8 am, book it, otherwise show the next flight | next, !book
+facts?v=flight | If there are at least 2 seats left, book the flight | book this flight
+facts?v=flight | Book the flight unless it costs more than $250 | !book
+facts?v=flight | If the flight costs less than $300, book it | book this flight
+shop | Is the red lamp cheaper than the blue lamp? | =Yes
+shop | Is there a yellow lamp? | =No
+shop | Does the red lamp cost more than 20 dollars? | =Yes
+shop | Is the blue chair in my cart? | =No
+shop | If the green lamp costs less than $30, add it to the cart | green
+shop | If the blue chair costs less than $50, add it to the cart, otherwise add the red lamp | red, !chair
+shop | Add the blue lamp to the cart unless it costs more than $25 | !blue
+shop | If there is a yellow lamp, add it to the cart, otherwise add the green lamp | green
+shop | If the red lamp is cheaper than the green lamp, add it to the cart, otherwise add the green one | red, !green
+shop | If the blue lamp is cheaper than the red lamp, add the blue lamp to the cart, otherwise add the red one | red, !blue
+settings | Is dark mode on? | =No
+settings | Are email notifications on? | =Yes
+settings | If SMS notifications are on, turn them off | sms
+settings | If dark mode is on, turn it off | !dark, !light
+settings | Turn off push notifications if they are on | push
+mail | Is there a mail from Peter? | =Yes
+mail | Is there a mail from Anna? | =No
+mail | If there is a mail from the bank, archive it | bank
+mail | If there is no mail from Anna, archive the mail from the bank | bank
+mail | Delete the mail from Peter if it is about Friday | peter
+mail | Delete the mail from Peter unless it is about Friday | !delete
+groups | Is there a friend request from Lena? | =Yes
+groups | If there is a request from Kofi, accept it | kofi
+groups | If there is a request from Anna, decline it, otherwise accept Omar | omar
+hotels | Is Hotel A more expensive than Hotel B? | =Yes
+hotels | Does Hotel B cost less than 100 euros? | =Yes
+table | Is the lamp cheaper than the chair? | =Yes
+table | Does the cup cost more than 10? | =No
+table | Is there a table on the list? | =No
+news | Did it rain in Bergen? | =Yes
+network?v=companies | Do I follow Stripe? | =Yes
+network?v=companies | Do I follow Figma? | =No
+network?v=companies | Do I follow Microsoft? | !follow, !unfollow, =could not find
+network?v=jobs | Is the job at Google saved? | !save, !unsave, =could not find
+network?v=jobs | Have I saved the data analyst job? | =No
+tickets | Is the printer ticket open? | =Yes, !closed
+tickets | Is there a ticket about the printer? | =Yes, !closed
+tickets | Is there a ticket about the coffee machine? | =No, !closed
+
+# lists with a restriction: every row is judged by itself, a row that does not say it is left alone
+facts?v=bills | For every invoice, if it is overdue, send a reminder | send reminder Acme, !send reminder Nordlys, !send reminder Fjord
+facts?v=bills | Go through all invoices. If one is paid, archive it, otherwise mark it as urgent | archive Nordlys, mark as urgent Acme, mark as urgent Fjord, !archive Acme, !archive Fjord
+facts?v=bills | Archive every invoice that is paid | archive Nordlys, !archive Acme, !archive Fjord
+facts?v=bills | Send a reminder for every invoice that is overdue | send reminder Acme, !send reminder Nordlys, !send reminder Fjord
+facts?v=bills | For each invoice, if it is more than $60, mark it as urgent | mark as urgent Nordlys, mark as urgent Acme, !mark as urgent Fjord
+facts?v=tasks | For each task, if it is done, delete it | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=tasks | Delete all tasks that are done | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=hotels | For each hotel, if it costs less than $130 a night, book it | book Borealis, book Cirrus, !book Aurora
+facts?v=mail | For each mail, if it is unread, archive it. If it is read, delete it. | archive Tom, archive Groupon, archive Bank, delete Eva, delete Anna, !delete Tom, !archive Eva
+facts?v=team | For everyone who is online, send a message saying "Lunch?" | message Anna: Lunch?, message Eva: Lunch?, !message Tom
+facts?v=team | Send a message saying "Lunch?" to everyone who is online | message Anna: Lunch?, message Eva: Lunch?, !message Tom
+facts?v=orders | For each order, if it has not been shipped, cancel it | cancel order Kettle, !cancel order Desk, !cancel order Red
+shop | For each lamp, if it costs less than $26, add it to the cart | red, !blue, !green, !chair
+facts?v=orders | Is the kettle shipped? If not, cancel the order | cancel order Kettle, !cancel order Desk
+facts?v=hotels | Check if Aurora has a pool. If so, book it. If not, book Cirrus. | book Aurora, !book Cirrus
+network?v=companies | Follow Figma if you are not already following it | follow
+network?v=companies | Follow Stripe unless I already do | !unfollow, !follow
+facts?v=bills | Archive all unpaid invoices | archive Acme, archive Fjord, !archive Nordlys
+facts?v=bills | Archive all invoices that are not paid | archive Acme, archive Fjord, !archive Nordlys
+facts?v=bills | Mark all invoices that cost more than $400 as urgent | !urgent, =nothing to do
+facts?v=tasks | Delete the tasks that are done | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=tasks | Delete all tasks that are not done | delete Call Eva, !delete Buy milk, !delete Pay rent
+facts?v=mail | Delete all read mails | delete Eva, delete Anna, !delete Tom, !delete Bank
+facts?v=mail | Archive every unread mail | archive Tom, archive Groupon, archive Bank, !archive Eva, !archive Anna
+facts?v=orders | Cancel all orders that have not been shipped | cancel order Kettle, !cancel order Desk, !cancel order Red
+facts?v=orders | Cancel every order that is still being packed | cancel order Kettle, !cancel order Desk, !cancel order Red
+facts?v=hotels | Book every hotel that has a pool | book Aurora, !book Borealis, !book Cirrus
+facts?v=hotels | Book all hotels that are rated above 4 stars | book Aurora, book Borealis, !book Cirrus
+shop | Add every lamp that costs less than $29 to the cart | red, green, !blue, !chair
+shop | Add every lamp that costs less than $100 to the cart | red, green, blue, !chair
+shop | For each lamp, if it costs less than $29, add it to the cart, otherwise do nothing | red, green, !blue, !chair
+facts?v=bills | Send a reminder to every customer who has not paid | reminder Acme, reminder Fjord, !reminder Nordlys
+facts?v=bills | Archive the paid invoices | archive Nordlys, !archive Acme, !archive Fjord
+facts?v=bills | Mark the Acme invoice as urgent and then archive all invoices that are not paid | archive Acme, archive Fjord, urgent Acme, !archive Nordlys
+facts?v=tasks | Delete all completed tasks | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=tasks | Delete all unfinished tasks | delete Call Eva, !delete Buy milk, !delete Pay rent
+facts?v=mail | Delete all mails from Groupon that are unread | delete Groupon, !delete Tom, !delete Bank
+facts?v=orders | Cancel all unshipped orders | cancel order Kettle, !cancel order Desk, !cancel order Red
+facts?v=hotels | Book every hotel without a pool | book Borealis, book Cirrus, !book Aurora
+facts?v=team | Email everyone who is offline | email Tom, !email Anna, !email Eva
+facts?v=team | Message all team members who are online | message Anna, message Eva, !message Tom
+facts?v=mail | Delete all marketing emails | !delete Tom, !delete Eva, !delete Bank, !delete Groupon, !delete Anna
+facts?v=bills | Archive all French invoices | !archive Acme, !archive Nordlys, !archive Fjord
+facts?v=orders | Cancel all orders except the kettle | cancel order Desk, cancel order Red, !cancel order Kettle
+shop | Add every blue lamp to the cart | blue, !red, !green, !chair
+shop | Add every wooden lamp to the cart | !cart
+facts?v=tasks | Delete all completed | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=mail | Delete all mails except the one from Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=mail | Delete all mails except the ones from Tom and Eva | delete Bank, delete Groupon, delete Anna, !delete Tom, !delete Eva
+facts?v=mail | Delete all mails except the unread ones | delete Eva, delete Anna, !delete Tom, !delete Bank, !delete Groupon
+facts?v=mail | Delete all mails except the one from Santa | !delete Tom, !delete Eva, !delete Bank, !delete Groupon, !delete Anna
+facts?v=bills | Archive everything except Acme | archive Nordlys, archive Fjord, !archive Acme
+facts?v=mail | Delete all mails that aren't from Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=mail | Delete all mails not from Tom | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=bills | Archive all invoices that are not from Acme | archive Nordlys, archive Fjord, !archive Acme
+facts?v=bills | Archive all invoices that are not assigned to Tom | !archive Nordlys, !archive Fjord, !archive Acme
+shop | Add all lamps except the red one to the cart | blue, green, !red, !chair
+facts?v=team | Message everyone except Tom | message Anna, message Eva, !message Tom
+facts?v=mail | Archive all mails from Tom and Eva | archive Tom, archive Eva, !archive Bank, !archive Groupon, !archive Anna
+facts?v=mail | For each mail that is not from Tom, delete it | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=tasks | Delete all my tasks | delete Buy milk, delete Pay rent, delete Call Eva
+facts?v=tasks | Delete all tasks but keep the ones that are not done | delete Buy milk, delete Pay rent, !delete Call Eva
+facts?v=bills | Archive all invoices over $100 | archive Nordlys, !archive Acme, !archive Fjord
+facts?v=bills | Archive all invoices under $100 that are not overdue | archive Fjord, !archive Acme, !archive Nordlys
+facts?v=mail | Delete all mails. Keep the ones from Tom. | delete Eva, delete Bank, delete Groupon, delete Anna, !delete Tom
+facts?v=mail | Delete all read mails except the one from Eva | delete Anna, !delete Eva, !delete Tom, !delete Bank, !delete Groupon
+facts?v=hotels | Book all hotels except the ones that cost more than $130 | book Borealis, book Cirrus, !book Aurora
+facts?v=bills | Archive all invoices and leave the Acme one alone | archive Nordlys, archive Fjord, !archive Acme

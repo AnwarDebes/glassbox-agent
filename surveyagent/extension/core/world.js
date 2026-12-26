@@ -126,4 +126,26 @@
       const n = numberOf(m[3] || m[4]); if (n === null || !isFinite(n)) continue; out.push({n, cur: code || (HOME[sign] ? HOME[sign][gbxLangCode(lang)] || (sign === '$' ? 'USD' : sign === '\u00a5' ? 'JPY' : '') : SIGN[sign] || ''), text: m[0].trim(), at: m.index}); }
     return out; };
   globalThis.gbxAmount = (text, lang) => gbxAmounts(text, lang)[0] || null;
+
+  // ---- how a field wants a day written, read from the pattern or the example it shows, in any language: "TT.MM.JJJJ", "jj/mm/aaaa",
+  // "MMM d, yyyy", "31.12.2026". Four of the same letter are the year; the month is the group with an m or the letter of its own word.
+  //   gbxDayLike('2027-05-03', 'TT.MM.JJJJ') -> '03.05.2027', '' when there is no pattern in the text
+  const RUN = '(\\p{L})(\\@{0,3})', PATTERN = new RegExp('(?<![\\p{L}\\p{N}])' + RUN.replace('@', '1') + '([.\\/\\-\\s,]{0,3})' + RUN.replace('@', '4') + '([.\\/\\-\\s,]{0,3})' + RUN.replace('@', '7') + '(?![\\p{L}\\p{N}])', 'iu');
+  const MONTHLY = /^[m\u043c\u03bc\u00b5]$/iu, MONTH_TOO = /^[khla]$/iu, MONTH_YEAR = /(?<![\p{L}\p{N}])([m\u043c\u03bc\u00b5])\1?([.\/\- ]{1,3})(\p{L})\3{3}(?![\p{L}\p{N}])/iu, EXAMPLE = /(?<!\d)(\d{1,4})([.\/-])(\d{1,2})\2(\d{4}|\d{1,2})(?!\d)/;
+  const local = (y, m, d, lang, o) => new Date(Date.UTC(+y, m - 1, +d)).toLocaleDateString((lang === 'no' ? 'nb' : lang || 'en') + '-u-ca-gregory-nu-latn', {...o, timeZone: 'UTC'});
+  globalThis.gbxDayLike = (iso, pattern, lang) => {
+    const [y, m, d] = String(iso).split('-'), s = String(pattern || '').slice(0, 300); if (!d || !s) return '';
+    const cjk = /[\u5e74\ub144]\s*([\/.-]?)\s*[\u6708\uc6d4]\s*[\/.-]?\s*[\u65e5\uc77c]/u.exec(s); if (cjk) return cjk[1] ? [y, m, d].join(cjk[1]) : /\ub144/.test(s) ? `${y}\ub144 ${+m}\uc6d4 ${+d}\uc77c` : `${y}\u5e74${+m}\u6708${+d}\u65e5`;
+    const k = PATTERN.exec(s); if (k) {
+      const g = [[k[1], 1 + k[2].length], [k[4], 1 + k[5].length], [k[7], 1 + k[8].length]], years = g.filter(x => x[1] === 4), short = !years.length && g.every(x => x[1] === 2) && g.some(x => MONTHLY.test(x[0])) && k[3];
+      const at = years.length ? g.findIndex(x => x[1] === 4 && !MONTHLY.test(x[0])) : short ? (/^[y\u00e5]$/iu.test(g[0][0]) ? 0 : 2) : -1;
+      if (at >= 0) { const rest = [0, 1, 2].filter(i => i !== at), mo = rest.find(i => MONTHLY.test(g[i][0])) ?? rest.find(i => MONTH_TOO.test(g[i][0])) ?? 1, da = rest.find(i => i !== mo);
+        if (g[da][1] < 3) { const w = []; w[at] = g[at][1] === 4 ? y : y.slice(2); w[da] = g[da][1] === 1 ? String(+d) : d; w[mo] = [String(+m), m, local(y, m, d, lang, {month: 'short'}), local(y, m, d, lang, {month: 'long'})][g[mo][1] - 1]; const dot = k[6].includes('. ') && s[k.index + k[0].length] === '.' ? '.' : ''; return w[0] + k[3] + w[1] + k[6] + w[2] + dot; } } }
+    const two = MONTH_YEAR.exec(s); if (two && !/\d/.test(two[0])) return m + two[2] + y;
+    const e = EXAMPLE.exec(s.replace(/\\d\{(\d)\}|\[0-9\]\{(\d)\}/g, (x, a, b) => '0'.repeat(+(a || b))).replace(/\\([.\/-])/g, '$1')); if (!e) return '';
+    const [, a, sep, b, c] = e, one = a.length === 1 || b.length === 1, D = one ? String(+d) : d, M = one ? String(+m) : m, Y = c.length === 4 ? y : y.slice(2);
+    if (a.length === 4) return [y, M, D].join(sep); if (a.length === 3) return ''; if (+a > 12) return [D, M, Y].join(sep); if (+b > 12) return [M, D, Y].join(sep);
+    const us = local('2026', '03', '22', lang === 'en' ? 'en-US' : lang, {}).startsWith('3'); return sep === '/' && (!lang || lang === 'en') ? '' : (sep === '/' && us ? [M, D, Y] : [D, M, Y]).join(sep); };
+  // the short way people who speak this language write a day; in English that would be read in two ways, so there the year comes first
+  globalThis.gbxDayShort = (iso, lang) => { const [y, m, d] = iso.split('-'); return !lang || lang === 'en' ? iso : local(y, m, d, lang, {year: 'numeric', month: '2-digit', day: '2-digit'}); };
 })();

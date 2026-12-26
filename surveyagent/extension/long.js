@@ -72,6 +72,7 @@ async function pursueLong(t, s, o = {}) {
     if (a === 'cookies') { const ok = await cookieWall(t); if (!ok) return {ok: false, stop: true}; st.cookies = true; good(); continue; }
     if (a === 'ask_person') { if (await humanWall(t)) { good(); continue; } if (st.on && (st.pile.length || st.notes.length)) { st.skipped.push({href: st.on.href || st.on.url || st.on.host || '', why: 'it wants to see a human'}); st.on = null; st.noted = false; good(); continue; } return shutOut(t); }
     if (a === 'gather') {
+      if (s.still && o.H) { const x = await probe(t, {type: 'gather', what: s.what}), was = new Set(st.seen), l = (await rowsOf(s, o.H)).filter(r => !was.has(r.key)); st.rows = false; if (l.length) { st.pile.push(...l.slice(0, s.max ? Math.max(0, s.max - st.notes.length) : 500)); st.seen.push(...l.map(r => r.key)); } st.gathered = true; st.next = x.ok && l.length && !(s.max && st.seen.length >= s.max) ? x.next || '' : ''; st.list = (await chrome.tabs.get(t.tabId)).url; act(t, {what: 'gather', kind: 'list', label: l.length + ' here', rule: ''}); if (!l.length && !st.notes.length) st.why = 'the page shows no list'; good(); await E.saveRun(t); continue; }
       if (s.reads && o.H && !st.seen.length) { const x = await probe(t, {type: 'gather', what: s.what}), l = x.ok ? [] : await rowsOf(s, o.H); if (l.length) { st.rows = true; r = {ok: true, links: l}; } }
       if (!st.rows) r = s.goal === 'research' ? await findSources(t, s) : await again(5, async () => { const x = await probe(t, {type: 'gather', what: s.what}); if (!x.ok && st.page > 1) await goTo(t, st.list); return x; });  // an empty list page is loaded again
       if (r.ok && st.rows) { st.pile.push(...r.links.slice(0, s.max || 500)); st.seen.push('rows'); st.gathered = true; st.next = ''; st.list = (await chrome.tabs.get(t.tabId)).url; act(t, {what: 'gather', kind: 'list', label: r.links.length + ' here', rule: ''}); }
@@ -123,7 +124,14 @@ const rowKeyOf = it => gbxPlain(it.title) + '|' + gbxPlain(it.lines.map(l => l[0
 async function rowsOf(s, H) {
   const L = await H.see(); if (!L) return []; const root = w => gbxPlain(w).replace(/ies$/, 'y').replace(/([^s])s$/, '$1'), w = root((s.thing || '').split(' ').pop()), says = x => gbxPlain(x).split(/[^\p{L}\p{N}]+/u).some(y => root(y) === w); let best = null;
   L.lists.forEach((l, i) => { if (/nav|header|footer/.test(l.reg)) return; const rows = L.items.filter(it => it.l === i && it.title); if (rows.length < 1) return; const v = Math.min(10, rows.length) + (l.big ? 3 : 0) + (says(l.head || '') ? 8 : 0) + (rows.some(it => it.lines.some(x => says(x[0]))) ? 2 : 0) - (/aside/.test(l.reg) ? 4 : 0) + (L.front && l.f ? 2 : 0); if (!best || v > best.v) best = {v, rows}; });
-  return best ? best.rows.map(it => ({key: rowKeyOf(it), label: it.title})) : [];
+  if (!best) return []; const own = best.rows.filter(it => it.lines.some(x => String(x[0]).length < 90 && says(x[0]))), over = [L.lists[best.rows[0].l].head || '', L.title || '', ...L.lines.filter(x => x[7] && x[7] <= 2).slice(0, 4).map(x => x[0])].some(says);
+  const l = (own.length && own.length < best.rows.length && !over ? own : best.rows).map(it => ({key: rowKeyOf(it), label: it.title})); l.sure = over || own.length > 0; return l;
+}
+// the page the things are kept on, when the page in front speaks of something else: "Invoices" in the menu
+async function toList(s, H) {
+  const L = await H.see(); if (!L) return; const root = w => gbxPlain(w).replace(/ies$/, 'y').replace(/([^s])s$/, '$1'), w = root((s.thing || '').split(' ').pop()); if (!w || (await rowsOf(s, H)).sure) return;
+  const c = L.cands.filter(c => ['link', 'button', 'tab', 'menuitem', 'other'].includes(c.kind) && !c.disabled && !c.on && H.label(c).length < 40 && gbxPlain(H.label(c)).split(/[^\p{L}\p{N}]+/u).filter(x => x && !/^(?:my|all|the|your|view|see|show|open|\d+)$/.test(x)).every((x, i, a) => a.length < 3 && (root(x) === w || i < a.length - 1)) && gbxPlain(H.label(c)).split(/[^\p{L}\p{N}]+/u).some(x => root(x) === w) && !gbxActs(H.label(c)) && !gbxRisky(H.label(c), L.langs)).sort((a, b) => /nav|aside|header/.test(b.region) - /nav|aside|header/.test(a.region))[0];
+  if (c) { await H.press(L, c, 'Open \u201c' + H.label(c) + '\u201d', 'These things are kept there'); await H.see(); }
 }
 // back to the list, without loading the page anew as long as there is another way: what was done in such an app may not be kept
 // What a row of a list says about itself: under its column, after its name ("Rating: 4.5"), or as the only price in it
@@ -133,7 +141,7 @@ const inRow = (it, f) => {
 };
 async function openRow(t, s, st, H, x) {
   let L = await H.see(); const find = () => (L && (L.items.find(it => rowKeyOf(it) === x.key) || L.items.find(it => gbxPlain(it.title) === gbxPlain(x.label)))) || null, ways = [async () => { if (L && L.front) await H.closeFront(L); }, async () => { const b = L && L.cands.find(c => ['button', 'link', 'other'].includes(c.kind) && !c.disabled && !/footer/.test(c.region) && (gbxMeaning(H.label(c), L.langs).back || 0) > 1); if (b) await H.press(L, b, 'Press \u201c' + H.label(b) + '\u201d', 'Back to the list'); }, async () => { if (L && L.url !== st.list) await H.back(); }, async () => goTo(t, st.list)];
-  let it = find(); for (const f of ways) { if (it) break; await f(); L = await H.see(); it = find(); } if (!it) return {ok: false, why: 'it is no longer in the list'};
+  let it = find(); for (const f of ways) { if (it) break; await f(); L = await H.see(); it = find(); } if (!it) return {ok: false, why: 'it is no longer in the list'}; if (s.still) { x.shut = x.at = true; x.row = {}; return {ok: true}; }
   x.row = Object.fromEntries(s.reads.map(f => [f, inRow(it, f)]).filter(p => p[1])); if (!s.acts.length && s.reads.every(f => x.row[f] || /^(?:titles?|names?)$/i.test(f))) { x.shut = true; return {ok: true}; }
   const r = await H.press(L, L.by.get(it.main) || H.itemAt(L, it), 'Open \u201c' + it.title.slice(0, 60) + '\u201d', 'One after the other', {quick: true}); if (!r.ok) return {ok: false, why: r.why || 'it did not open'}; for (let i = 0; i < 4 && !r.changed && H.X.L && H.X.L.sig === L.sig; i++) { await sleep(120); await H.see(); } { const words = L => L.lines.map(l => l[0]).join('|'); x.shut = !!H.X.L && (H.X.L.sig === L.sig || words(H.X.L) === words(L)); x.at = !x.shut || (!!H.X.L && (H.X.L.url !== L.url || H.X.L.items.some(y => y.sel && gbxPlain(y.title) === gbxPlain(it.title)))); } return {ok: true};
 }
@@ -149,14 +157,16 @@ const askHere = async (H, f) => {
 async function noteEach(t, s, st, {H, M}, r) {
   const x = st.on, note = {title: x.key ? x.label : r.title || x.label}; let whole = true;
   // what is done with the thing, before or after something is read about it, in the order of the sentence
-  const acts = async l => { for (const a of l) { if (!whole) { note[a] = 'not done'; continue; } const say = x.key ? a.replace(/(?<!\p{L})(?:it|this one|them|each(?: one| of them)?)(?!\p{L})/iu, '\u201c' + note.title + '\u201d') : a, w = {type: 'mission', id: s.id, src: say, text: say, rest: say, ...(x.shut ? {} : {stay: true}), ...(x.at ? {here: note.title} : {})}, e = await E.oneMission(t, w).catch(e => { if (e && e.halt) return {ok: false, ...e.halt}; throw e; }); if (e.stop) return e;
-    note[a] = e.ok ? 'done' : 'not done: ' + (e.why || 'it did not work'); if (!e.ok) whole = false; if (e.ok) st.did = (st.did || 0) + 1; else if (!st.did && (st.vain = (st.vain || 0) + 1) > 2) { st.notes.push(note); return {ok: false, stop: true, why: '\u201c' + a + '\u201d did not work for the first ' + st.vain + ': ' + (e.why || '')}; } } return null; };
+  const acts = async l => { for (const a of l) { if (!whole) { note[a] = 'not done'; continue; } const say = x.key ? a.replace(/(?<!\p{L})(?:it|this one|they|them|each(?: one| of them)?|one(?=\s+(?:is|has|was|costs?)\s))(?!\p{L})/iu, '\u201c' + note.title + '\u201d') : a, w = {type: 'mission', id: s.id, src: say, text: say, rest: say, ...(x.shut ? {} : {stay: true}), ...(x.at ? {here: note.title} : {})}, e = await E.oneMission(t, w).catch(e => { if (e && e.halt) return {ok: false, ...e.halt}; throw e; }); if (e.stop) return e;
+    note[a] = e.ok ? e.said === 'Nothing to do' ? 'nothing to do' : 'done' : 'not done: ' + (e.why || 'it did not work'); if (!e.ok) whole = false; if (e.ok) st.did = (st.did || 0) + 1; else if (!st.did && (st.vain = (st.vain || 0) + 1) > 2) { st.notes.push(note); return {ok: false, stop: true, why: '\u201c' + a + '\u201d did not work for the first ' + st.vain + ': ' + (e.why || '')}; } } return null; };
   const first = await acts((s.acts || []).slice(0, s.before || 0)); if (first) return first;
   for (const f of s.reads) { if (/^(?:titles?|names?)$/i.test(f)) continue; if (x.row && x.row[f]) { note[f] = x.row[f]; continue; } if (x.shut) { note[f] = ''; continue; } note[f] = await askHere(H, f) || (/^prices?$/i.test(f) && r.price ? String(r.price) : f === s.read && r.value ? r.value : ''); }
   const last = await acts((s.acts || []).slice(s.before || 0)); if (last) return last;
   st.notes.push({...note, ...(x.href ? {href: x.href} : {})}); return {ok: true, label: note.title};
 }
 E.eachOne = async (t, s, M, H, z) => {
+  M.noWay = 1;
+  if (!s.each && (z.still || z.acts.length)) await toList(z, H);
   const e = s.each = s.each || {type: 'long', id: s.id, ...z, text: z.plan}; E.log(t, {t: 'note', text: e.plan + '.'}); const r = await pursueLong(t, e, {M, H, top: s}); s.progress = null;
   if (r.ok && e.st.notes.length && e.reads.length && !e.acts.length && e.st.notes.every(n => e.reads.every(f => !n[f] && !/^(?:titles?|names?)$/i.test(f)))) return {ok: false, why: 'I went through ' + e.st.notes.length + ' and found no ' + e.reads.map(f => '\u201c' + f + '\u201d').join(', ') + ' on any of them'};
   if (r.ok) { const bad = (e.st.notes || []).filter(n => e.acts.some(a => /^not done/.test(n[a] || ''))); return {ok: bad.length < e.st.notes.length || !e.acts.length, said: e.st.notes.length + ' gone through' + (bad.length ? ', ' + bad.length + ' not done' : ''), why: bad.length ? 'It did not work for ' + bad.length + ' of ' + e.st.notes.length : ''}; }

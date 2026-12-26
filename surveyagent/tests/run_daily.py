@@ -30,7 +30,7 @@ def right(check, did, out):
 
 async def main():
     a = [x for x in sys.argv[1:] if x != "-v"]; show = "-v" in sys.argv; srv, base = serve(HERE / "daily"); good, took = 0, []
-    lines = [l.split(" | ") for l in (HERE / "daily/orders.txt").read_text(encoding="utf-8").splitlines() if " | " in l and not l.startswith("#")]
+    lines = [l.split(" | ") for l in Path(os.environ.get("ORDERS") or HERE / "daily/orders.txt").read_text(encoding="utf-8").splitlines() if " | " in l and not l.startswith("#")]
     lines = [l for l in lines if not a or any(x.lower() in (l[0] + " " + l[1]).lower() for x in a)]
     async with async_playwright() as pw:
         rig = await Rig(pw).start(); await rig.js("() => { E.set.notify = false; E.set.ways = false; }")

@@ -61,13 +61,15 @@
   globalThis.gbxSpot = t => {
     let dx = 0, dy = 0;
     try { for (let w = window; w !== w.top; w = w.parent) { const f = w.frameElement; if (!f) return null; const r = f.getBoundingClientRect(); dx += r.left + f.clientLeft; dy += r.top + f.clientTop; } } catch (e) { return null; }
-    const root = t.getRootNode().elementFromPoint ? t.getRootNode() : document;
+    const root = t.getRootNode().elementFromPoint ? t.getRootNode() : document, says = e => String(e.innerText || e.value || '').replace(/\s+/g, ' ').trim();
+    // a press on a whole row must not land on a button that stands in it: that one does something else
+    const other = e => { const b = e.closest('a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[contenteditable=true]'); return !!b && b !== t && t.contains(b) && says(b) !== says(t); };
     for (const r of [...t.getClientRects()].slice(0, 4)) {
       const l = Math.max(r.left, 0), u = Math.max(r.top, 0), w = Math.min(r.right, innerWidth) - l, h = Math.min(r.bottom, innerHeight) - u;
       if (w < 2 || h < 2) continue;
-      for (const [fx, fy] of [[.5, .5], [.25, .5], [.75, .5], [.5, .25], [.5, .75], [.1, .5]]) {
+      for (const [fx, fy] of [[.5, .5], [.25, .5], [.75, .5], [.5, .25], [.5, .75], [.1, .5], [.9, .5], [.03, .5], [.97, .5], [.5, .06], [.5, .94]]) {
         const x = l + w * fx, y = u + h * fy, hit = root.elementFromPoint(x, y);
-        if (hit && (hit === t || t.contains(hit))) return {x: x + dx, y: y + dy};
+        if (hit && (hit === t || (t.contains(hit) && !other(hit)))) return {x: x + dx, y: y + dy};
       }
     }
     return null;

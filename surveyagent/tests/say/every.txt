@@ -1,0 +1,54 @@
+# "every … that …" | kind; adjectives; conditions; claims; exceptions (- = no list)
+Add all lamps except the red one to the cart | lamps; but red
+Add every blue lamp to the cart | blue lamp
+Add every lamp that costs less than $100 to the cart | lamp; costs less than $100
+Add every lamp that costs less than $29 to the cart | lamp; costs less than $29
+Add every wooden lamp to the cart | wooden lamp
+Archive all French invoices | French invoices
+Archive all invoices and leave the Acme one alone | invoices; but Acme
+Archive all invoices over $100 | invoices; over $100
+Archive all invoices that are not assigned to Tom | invoices; not assigned to Tom
+Archive all invoices that are not from Acme | invoices; not from Acme
+Archive all invoices that are not paid | invoices; are not paid
+Archive all invoices under $100 that are not overdue | invoices; under $100; are not overdue
+Archive all mails from Tom and Eva | mails; from Tom and Eva
+Archive all unpaid invoices | invoices; unpaid
+Archive every invoice that is paid | invoice; is paid
+Archive every unread mail | mail; unread
+Archive everything except Acme | things; but Acme
+Archive the paid invoices | -
+Book all hotels except the ones that cost more than $130 | hotels; but those that cost more than $130
+Book all hotels that are rated above 4 stars | hotels; are rated above 4 stars
+Book every hotel that has a pool | hotel; with pool
+Book every hotel without a pool | hotel; without pool
+Cancel all orders except the kettle | orders; but kettle
+Cancel all orders that have not been shipped | orders; have not been shipped
+Cancel all unshipped orders | orders; unshipped
+Cancel every order that is still being packed | order; is still being packed
+Delete all completed | things; completed
+Delete all completed tasks | tasks; completed
+Delete all mails except the one from Santa | mails; but Santa
+Delete all mails except the one from Tom | mails; but Tom
+Delete all mails except the ones from Tom and Eva | mails; but Tom, but Eva
+Delete all mails except the unread ones | mails; but unread
+Delete all mails from Groupon that are unread | mails; from Groupon; are unread
+Delete all mails not from Tom | mails; not from Tom
+Delete all mails that aren't from Tom | mails; not from Tom
+Delete all mails. Keep the ones from Tom. | mails; but Tom
+Delete all marketing emails | marketing emails
+Delete all my tasks | tasks
+Delete all read mails | mails; read
+Delete all read mails except the one from Eva | mails; read; but Eva
+Delete all tasks but keep the ones that are not done | tasks; but those that are not done
+Delete all tasks that are done | tasks; are done
+Delete all tasks that are not done | tasks; are not done
+Delete all unfinished tasks | tasks; unfinished
+Delete the tasks that are done | tasks; are done
+Email everyone who is offline | people; is offline
+Mark all invoices that cost more than $400 as urgent | invoices; cost more than $400
+Mark the Acme invoice as urgent and then archive all invoices that are not paid | invoices; are not paid
+Message all team members who are online | team members; are online
+Message everyone except Tom | people; but Tom
+Send a message saying "Lunch?" to everyone who is online | people; is online
+Send a reminder for every invoice that is overdue | invoice; is overdue
+Send a reminder to every customer who has not paid | customer; has not paid

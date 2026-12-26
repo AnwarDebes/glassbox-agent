@@ -35,12 +35,13 @@ def build():
     """rankbits.c for pages cut into blocks of 128 and of 512 controls, for up to 256 and up to 512 facts"""
     gcc = os.environ.get("CC") or next((p for p in ("C:/msys64/mingw64/bin/gcc.exe",) if Path(p).exists()), None) or shutil.which("gcc") or shutil.which("cc")
     end = "dll" if os.name == "nt" else "so"
+    path = os.pathsep.join([str(Path(gcc).parent), os.environ.get("PATH", "")])   # a compiler that is not on the path does not find its own parts
     for wide in (2, 8):
         for words in (4, 8):
             lib = OUT / f"rb{wide}_{words}.{end}"
             if lib.exists() and lib.stat().st_mtime > (RANK / "rankbits.c").stat().st_mtime:
                 continue
-            run(gcc, "-O3", "-march=native", f"-DNW={wide}", f"-DFW={words}", "-shared", *(["-static"] if os.name == "nt" else ["-fPIC"]), "-o", lib, RANK / "rankbits.c", "-lm")
+            run(gcc, "-O3", "-march=native", f"-DNW={wide}", f"-DFW={words}", "-shared", *(["-static"] if os.name == "nt" else ["-fPIC"]), "-o", lib, RANK / "rankbits.c", "-lm", PATH=path)
 
 
 def main():

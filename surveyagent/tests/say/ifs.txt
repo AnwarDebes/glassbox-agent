@@ -1,0 +1,51 @@
+# "If A, B, otherwise C. Then D" | [first …] condition -> act [else …] [then …] # the condition as a claim (- = no condition)
+If the toaster costs less than $50, add it to the cart, otherwise add the red mug | the toaster costs less than $50 -> add it to the cart ; else add the red mug # kind:num,by:price,op:<,v:50,subj:toaster ? What does the toaster cost?
+If the toaster costs more than 50 dollars, add the red mug, otherwise add the toaster | the toaster costs more than 50 dollars -> add the red mug ; else add the toaster # kind:num,by:price,op:>,v:50,unit:dollars,subj:toaster ? What does the toaster cost?
+Add the desk lamp to my cart if it costs less than $200 | it costs less than $200 -> Add the desk lamp to my cart # kind:num,by:price,op:<,v:200 ? What is the price?
+Add the red mug to the cart if it costs under $10, otherwise the blue mug | it costs under $10 -> Add the red mug to the cart ; else the blue mug # kind:num,by:price,op:<,v:10 ? What is the price?
+If there are more than 5 unread mails, archive the oldest one | there are more than 5 unread mails -> archive the oldest one # kind:count,op:>,v:5,what:unread mails ? How many unread mails are there?
+If I have more than 3 open tasks, open the task list | I have more than 3 open tasks -> open the task list # kind:count,op:>,v:3,what:open tasks ? How many open tasks are there?
+If the order has shipped, tell me the tracking number | the order has shipped -> tell me the tracking number # kind:state,w:shipped,subj:order
+If the order has been shipped, archive the mail, otherwise mark it as important | the order has been shipped -> archive the mail ; else mark it as important # kind:state,w:shipped,subj:order
+If Tom has replied, archive his mail | Tom has replied -> archive his mail # kind:state,w:replied,subj:Tom
+If Anna is online, send her "Hi", otherwise send her a mail | Anna is online -> send her "Hi" ; else send her a mail # kind:state,w:online,subj:Anna
+If the task "Buy milk" is done, delete it | the task "Buy milk" is done -> delete it # kind:state,w:done,subj:task \Buy milk\
+If the invoice is overdue, send a reminder, otherwise do nothing | the invoice is overdue -> send a reminder # kind:state,w:overdue,subj:invoice
+If the invoice is paid, archive it, otherwise mark it as urgent | the invoice is paid -> archive it ; else mark it as urgent # kind:state,w:paid,subj:invoice
+If notifications are on, turn them off | notifications are on -> turn them off # kind:state,w:on,subj:notifications
+If notifications are off, turn them on, else leave them | notifications are off -> turn them on # kind:state,w:off,subj:notifications
+If dark mode is off, turn it on | dark mode is off -> turn it on # kind:state,w:off,subj:dark mode
+If the flight is cheaper than $300, book it | the flight is cheaper than $300 -> book it # kind:num,op:<,v:300,by:price,subj:flight ? What does the flight cost?
+If the flight leaves before 9 am, book it, otherwise book the next one | the flight leaves before 9 am -> book it ; else book the next one # kind:when,verb:leaves,p:before 9 am,subj:flight ? When does the flight leave?
+If the rating is above 4 stars, book the hotel | the rating is above 4 stars -> book the hotel # kind:num,op:>,v:4,by:rating,unit:stars,noun:rating ? What is the rating?
+If the hotel has a pool, book it, otherwise book the cheapest one | the hotel has a pool -> book it ; else book the cheapest one # kind:has,subj:hotel,what:pool
+If the kettle has more than 100 reviews, add it to the cart | the kettle has more than 100 reviews -> add it to the cart # kind:count,op:>,v:100,what:reviews,subj:kettle ? How many reviews does the kettle have?
+If my balance is below $100, transfer $50 from savings | my balance is below $100 -> transfer $50 from savings # kind:num,op:<,v:100,by:balance,noun:balance ? What is the balance?
+If the balance is less than 500, tell me | the balance is less than 500 -> tell me # kind:num,op:<,v:500,by:balance,noun:balance ? What is the balance?
+If it says "Sold out", close the page | it says "Sold out" -> close the page # kind:has,what:\Sold out\,quote:1
+If the page asks for a code, enter 1234 | the page asks for a code -> enter 1234 # kind:has,what:code
+If there is a cookie box, reject it | there is a cookie box -> reject it # kind:has,what:cookie box,thing:1
+If you see a pop-up, close it | you see a pop-up -> close it # kind:has,what:pop-up,thing:1
+If the button is grey, wait | the button is grey -> wait # kind:state,w:grey,odd:1,subj:button
+If the first result is an ad, open the second one | the first result is an ad -> open the second one # kind:isa,what:an ad,subj:first result
+Like the post if it is from Eva | it is from Eva -> Like the post # kind:rel,p:from,what:Eva
+Delete the mail if it is from Groupon | it is from Groupon -> Delete the mail # kind:rel,p:from,what:Groupon
+Add the kettle, unless it is sold out | not it is sold out -> Add the kettle # kind:state,w:sold out
+Unless the kettle is sold out, add it to the cart | not the kettle is sold out -> add it to the cart # kind:state,w:sold out,subj:kettle
+Buy the ticket only if it costs at most 40 euros | it costs at most 40 euros -> Buy the ticket # kind:num,by:price,op:<=,v:40,unit:euros ? What is the price?
+If the red mug is cheaper than the blue mug, add it to the cart, otherwise add the blue one | the red mug is cheaper than the blue mug -> add it to the cart ; else add the blue one # kind:vs,comp:cheaper,b:the blue mug,subj:red mug ? Is the red mug cheaper than the blue mug?
+If the desk lamp is cheaper than the floor lamp, add the desk lamp to the cart, otherwise add the floor lamp | the desk lamp is cheaper than the floor lamp -> add the desk lamp to the cart ; else add the floor lamp # kind:vs,comp:cheaper,b:the floor lamp,subj:desk lamp ? Is the desk lamp cheaper than the floor lamp?
+If the stock is lower than 10, order 20 more | the stock is lower than 10 -> order 20 more # kind:num,op:<,v:10,by:stock,noun:stock ? What is the stock?
+If today is Friday, send the report | today is Friday -> send the report # kind:clock,p:Friday
+If the meeting is on Monday, move it to Tuesday | the meeting is on Monday -> move it to Tuesday # kind:when,verb:is,p:on Monday,subj:meeting ? When is the meeting?
+If the ticket is open, close it | the ticket is open -> close it # kind:state,w:open,subj:ticket
+If the ticket is assigned to me, close it, otherwise assign it to me | the ticket is assigned to me -> close it ; else assign it to me # kind:rel,p:assigned to,what:me,subj:ticket
+Send a reminder to Fjord if the invoice is overdue | the invoice is overdue -> Send a reminder to Fjord # kind:state,w:overdue,subj:invoice
+Check if the kettle is in stock. If it is, add it to the cart. If not, add the red mug. | the kettle is in stock -> add it to the cart ; else add the red mug # kind:state,w:in stock,subj:kettle
+Is the kettle shipped? If not, cancel the order | not Is the kettle shipped -> cancel the order # kind:state,w:shipped,subj:kettle
+Archive the Acme invoice unless it is overdue | not it is overdue -> Archive the Acme invoice # kind:state,w:overdue
+If the price exceeds $7,000, close the page | the price exceeds $7,000 -> close the page # kind:num,by:price,op:>,v:7000,noun:price ? What is the price?
+If no seats are left, tell me | no seats are left -> tell me # kind:count,op:=,v:0,what:seats ? How many seats are there?
+Ask Tom if he can come | -
+For each task, if it is done, delete it | -
+Open the settings and turn on dark mode | -

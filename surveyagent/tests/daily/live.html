@@ -11,6 +11,7 @@ const S = {
   wake: () => { M.innerHTML = '<h2>Terms</h2><p id=m>Please wait while the document is loading</p><button id=c disabled>Continue</button>'; setTimeout(() => { $('#c').disabled = false; $('#m').textContent = 'Ready'; }, 1200); $('#c').onclick = () => did('continued'); },
   stock: () => { M.innerHTML = '<h2>Red kettle</h2><p id=s>Out of stock</p><button id=b disabled>Add to cart</button>'; setTimeout(() => { $('#s').textContent = 'In stock'; $('#b').disabled = false; }, 1100); $('#b').onclick = () => did('added the kettle'); },
   lamp: () => { M.innerHTML = '<h2>Desk lamp</h2><p>Price: $180</p><button id=b>Add to cart</button><h2>Floor lamp</h2><p>Price: $320</p><button id=f>Add to cart</button>'; $('#b').onclick = () => did('added desk lamp'); $('#f').onclick = () => did('added floor lamp'); },
+  goods: () => { const G = [['Kettle', '$40', 0], ['Toaster', '$65', 1], ['Red mug', '$9', 1], ['Blue mug', '$12', 0]]; M.innerHTML = '<ul class=goods>' + G.map(([n, p, s], i) => `<li><b>${n}</b> <span>${p}</span> <em>${s ? 'In stock' : 'Sold out'}</em> <button data-i="${i}" ${s ? '' : 'disabled'}>Add to cart</button></li>`).join('') + '</ul><p id=m></p>'; M.onclick = e => { const b = e.target.closest('button'); if (b) { did('added ' + G[b.dataset.i][0].toLowerCase()); $('#m').textContent = G[b.dataset.i][0] + ' is in your cart'; } }; },
 };
 S[t]();
 </script>

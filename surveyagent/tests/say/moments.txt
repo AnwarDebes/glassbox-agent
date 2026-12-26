@@ -30,5 +30,5 @@ Wait until it says Go, then click the button | click the button # text Go
 Show the mails from when I was in Rome | -
 Buy two mugs when there is a sale | -
 If my PayPal Credit balance is over $1,000, make a $500 payment on it. Otherwise just pay the minimum due. Then turn off autopay. | make a $500 payment on it # number PayPal Credit balance > 1000 money once else pay the minimum due after turn off autopay
-If the lamp is in stock, add it to my cart, otherwise add the red mug | add it to my cart # stock lamp once else add the red mug
+If the lamp is in stock, add it to my cart, otherwise add the red mug | add the lamp to my cart # stock lamp once else add the red mug to my cart
 Turn off the lights after the movie is over | Turn off the lights # ready movie

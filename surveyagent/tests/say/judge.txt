@@ -1,0 +1,22 @@
+# look | question | yes / no / ? (the page does not say it in one place: it is counted or looked up elsewhere)
+bills | Is the invoice from Nordlys paid? | yes
+bills | Is the Acme invoice paid? | no
+bills | Is the invoice from Fjord overdue? | no
+bills | Is any invoice overdue? | yes
+bills | Are all invoices paid? | no
+bills | Has Nordlys paid? | yes
+bills | Is the Acme invoice more than $100? | no
+orders | Has the kettle been shipped? | no
+orders | Has the desk lamp shipped yet? | yes
+orders | Has the red mug arrived? | yes
+team | Is Anna online? | yes
+team | Is Tom online? | no
+hotel | Does the hotel have a pool? | no
+hotel | Does it have parking? | yes
+hotel | Is breakfast included? | yes
+hotel | Are pets allowed? | no
+tasks | Is "Buy milk" done? | yes
+tasks | Is the task "Call Eva" done? | no
+tasks | Are all tasks done? | no
+mail | Do I have more than 3 unread mails? | ?
+flight | Does the flight leave before 9 am? | yes
