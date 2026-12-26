@@ -29,6 +29,8 @@
   E.placeIn = (L, text) => placeIn(text, L.cands.filter(c => !c.disabled && (isTab(c) || isNav(c)) && alone(L, c) && (!L.front || c.f || L.front.menu)));
   E.placeFirst = async (t, M, H, text) => { const X = H.X; let went = false, said = '';
     for (let k = 0; k < 3; k++) { const L = X.L; if (!L || !L.cands) break; const p = E.placeIn(L, text); if (!p || p.s < 2) break;
+      // "Ask for a berth for the boat Vega and then open the weather page": the place is where to go afterwards
+      if (p.motion && !/[\p{L}\p{N}]/u.test(text.slice(p.b)) && /(?:^|[\s,;.])(?:(?:and\s+)?(?:then|afterwards|after\s+that|finally|lastly)|,\s*and|and)\W*$/iu.test(text.slice(0, p.a)) && text.slice(0, p.a).split(/\s+/).filter(w => /\p{L}/u.test(w)).length > 3) break;
       if (!p.c.on) { M.noWay = 1; const r = await H.press(L, p.c, 'Open ' + quote(H.label(p.c)), 'Your instruction names this part of the page', {quick: true}); if (!r.ok) return went ? {text, went} : null; await H.see(); }
       went = true; said = H.label(p.c); let rest = text.slice(p.b).replace(/^["\u201d'\u2019]?\s*/, ''), head = text.slice(0, p.a);
       if (p.motion) { if (/^(?:to\s+(?:view|see|show|open|look|check|access|display|find|get|go)|by\s+(?:clicking|pressing|selecting)|using\s+the|via)(?!\p{L})/iu.test(rest) && !/,|\.\s|\band\b/i.test(rest)) rest = ''; rest = rest.replace(/^[\s,;:.]*(?:(?:and\s+then|then|and|where|there)(?!\p{L})[\s,]*)*/iu, ''); head = head.replace(/[\s,;]*(?:(?:and\s+then|then|and|by\s+first)\s*)?$/i, ''); if (/^\W*(?:(?:please|now|then|first|next|and|also|you|can|could)\W*)*$/i.test(head)) head = ''; }

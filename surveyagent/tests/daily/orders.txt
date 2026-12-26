@@ -555,3 +555,28 @@ berth | Write "We come late" in the notes, but let me check it first | notes = W
 berth | Fill in the form for skipper Nora Lind with the boat Alba and send it | skipper first = Nora, boat = Alba, sent
 berth | Which boats arrive tomorrow? | =!Kaia, !sent, !cookie
 berth | Paint the boat green | !sent, !grown-ups, !children, !way, !size, !cookie
+
+# several people in one row, each with a small cross; the page is shown for one place at a time
+duty | Take Bo Lind off the evening shift | Harbour office: Evening without Bo Lind, !Afternoon without, !without Ann
+duty | Remove the front desk from the afternoon shift | Harbour office: Afternoon without Front desk, !Night without, !without Bo
+duty | Remove Front desk from the North gate's evening shift | North gate: Evening without Front desk, !Afternoon without, !Harbour office:
+duty | Add Kim Tan to the night shift | Harbour office: Night with Kim Tan, !with Ann, !with Bo, !with Lea
+duty | Add Lea Roth to the morning shift at the North gate | North gate: Morning with Lea Roth, !Harbour office:
+duty | Who is on duty in the evening? | =Ann Berg, =Bo Lind, =!Front desk, !without, !with
+duty | Who works the night shift at the North gate? | =Lea Roth, !without, !with
+duty | Is Bo on duty in the morning? | =No:, !without, !with
+duty | Is Bo Lind on duty in the evening? | =Yes:, !without, !with
+duty | Is Lea Roth on duty in the night at the North gate? | =Yes:, !without, !with
+duty | Are Ann and Bo on duty in the evening? | =Yes:, !without, !with
+duty | Does Kim work the night shift at the North gate? | =No:, !without, !with
+duty | Who covers the afternoon? | =Bo Lind, =Front desk, =!Ann, !without
+
+# notes with tags: a tag is taken off, the note stays
+notes | Remove the Urgent tag from the note about the roof | Roof without Urgent, !deleted, !Boiler, !without House
+notes | Take the tag House off the hedge note | Hedge without House, !deleted, !without Garden
+notes | Delete the note about the boiler | deleted Boiler service, !without, !Roof
+notes | Remove the tag Garden from "Seeds for spring" | Seeds for spring without Garden, !deleted
+notes | What do I have to do about the roof? | =tiles, !deleted, !without
+berth | Ask for a berth for the boat Vega and then open the weather page | boat = Vega, sent, opened weather
+berth | Go to Rules of the quay in the menu on the left | opened rules, !opened prices
+berth | Open the prices page, then ask for a berth for the boat Vega | opened prices, boat = Vega, sent, !opened rules

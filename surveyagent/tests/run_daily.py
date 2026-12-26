@@ -1,6 +1,6 @@
 """Everyday orders on small pages that show nothing of what they do (daily/orders.txt): a mailbox, a feed, a shop, settings, a timetable.
 python tests/run_daily.py [part of a page or order ...] [-v]   (-v shows what the agent did when it went wrong)"""
-import asyncio, base64, json, os, sys
+import asyncio, base64, json, os, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
@@ -12,14 +12,17 @@ RUN = """async ([text, tabId]) => { globalThis.GBX_TRACE = 1; E.limits('bypass')
     map: (s ? s.st.map : []).map(m => [m.at, m.front ? '[' + m.front + ']' : '', (m.inside || []).toString().slice(0, 60), (m.top || []).join(' ; ') || m.url].filter(Boolean).join(' '))}; }"""
 
 
-def right(check, did, out):
-    """a, b: all of them; a/b: one of them; !a: must not be there; a x2: twice; =a: in the answer; =!a: not in the answer; ==a, b: this and nothing else, letter by letter"""
+def right(check, did, out, status="done"):
+    """a, b: all of them; a/b: one of them; !a: must not be there; a x2: twice; =a: in the answer; =!a: not in the answer; ==a, b: this and nothing else, letter by letter;
+    =Yes, =No: that is the answer of a task that was done ("Not done" is no "No")"""
     if check.startswith("=="):
         return "" if out.rstrip().endswith((" " + check[2:], "\n" + check[2:])) else check
     for part in check.split(", "):
         no, part = part.startswith("!"), part.lstrip("!")
         if part.startswith("=!"):
             ok = part[2:].lower() not in out.lower()
+        elif part in ("=Yes", "=No"):
+            ok = status == "done" and bool(re.search(rf"(?<!\w){part[1:]}(?=\s*(?:[:.,!]|\n|$))", out))
         elif part.startswith("="):
             ok = part[1:].lower() in out.lower()
         else:
@@ -45,7 +48,7 @@ async def main():
             except Exception as e:
                 x = {"status": "no end", "why": repr(e)[:80], "ms": 60000, "out": "", "map": [], "log": await rig.js("() => E.tasks[0] ? E.tasks[0].log.map(l => [l.t, l.what, l.text, l.label].filter(Boolean).join(' ')) : []")}; await rig.js("() => { for (const t of E.tasks) if (!t.ended) E.stop(t.id); }")
             did = await store.evaluate("() => [...JSON.parse(localStorage.getItem('did') || '[]'), ...['title', 'text'].filter(k => localStorage.getItem(k)).map(k => k + ': ' + localStorage.getItem(k))]")
-            miss = right(check, did, x["out"]); good += not miss; took.append(x["ms"])
+            miss = right(check, did, x["out"], x["status"]); good += not miss; took.append(x["ms"])
             if miss or show or a:
                 print(("NO  " if miss else "OK  ") + f"{name}: {order} [{x['ms']} ms] {x['status']}: {(x['why'] or '')[:170]}" + (f"\n      missing {miss!r}, the page noted {json.dumps(did, ensure_ascii=False)[:260]}" if miss else "") + (f"  -> {x['out'][:160]!r}" if x["out"] else ""), flush=True)
                 if show and miss: print("\n".join("      " + str(z)[:230] for z in x["log"][1:26] + ["@ " + m for m in x["map"][:14]]))

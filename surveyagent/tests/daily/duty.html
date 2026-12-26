@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Duty rota</title>
+<style>
+  body { font: 15px/1.4 sans-serif; margin: 0; display: flex; color: #223; }
+  nav { width: 170px; background: #eef2f3; min-height: 100vh; padding: 14px 0; }
+  nav div { padding: 8px 18px; cursor: pointer; }
+  main { padding: 18px 26px; flex: 1; }
+  .pick { display: inline-block; position: relative; min-width: 220px; border: 1px solid #9ab; border-radius: 5px; padding: 7px 10px; cursor: pointer; background: #fff; }
+  .pick .list { position: absolute; left: 0; top: 100%; width: 100%; background: #fff; border: 1px solid #9ab; box-shadow: 0 4px 12px #0003; display: none; z-index: 3; }
+  .pick.open .list { display: block; }
+  .pick .list div { padding: 7px 10px; }
+  table { border-collapse: collapse; margin-top: 16px; width: 760px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid #cdd; }
+  .chip { display: inline-block; background: #dfeaf0; border-radius: 12px; padding: 2px 9px; margin: 0 6px 0 0; font-size: 13px; }
+  .chip span { cursor: pointer; margin-left: 5px; }
+  .veil { position: fixed; inset: 0; background: #0006; display: flex; align-items: center; justify-content: center; }
+  .box { background: #fff; padding: 18px 22px; width: 380px; border-radius: 8px; }
+  .box h3 { margin: 0 0 10px; display: flex; justify-content: space-between; }
+  .box .x { cursor: pointer; }
+  .row { display: flex; justify-content: space-between; padding: 6px 0; }
+</style>
+<body>
+<nav><div data-go="Rota">Rota</div><div data-go="Swaps">Swaps</div><div data-go="People">People</div><div data-go="Reports">Reports</div></nav>
+<main id="main"></main>
+<script>
+  // Several people stand side by side in one row, each with a small cross; a box to add more stays open after each one.
+  const $ = s => document.querySelector(s), PEOPLE = ['Ann Berg', 'Bo Lind', 'Kim Tan', 'Lea Roth', 'Front desk'];
+  const did = s => { const l = JSON.parse(localStorage.did || '[]'); l.push(s); localStorage.did = JSON.stringify(l); };
+  const rota = { 'Harbour office': { Morning: ['Ann Berg'], Afternoon: ['Bo Lind', 'Front desk'], Evening: ['Ann Berg', 'Bo Lind'], Night: ['Front desk'] },
+    'North gate': { Morning: ['Kim Tan'], Afternoon: ['Lea Roth', 'Front desk'], Evening: ['Kim Tan', 'Front desk'], Night: ['Lea Roth'] } };
+  let place = 'Harbour office', tab = 'Rota', adding = '';
+  const draw = () => {
+    if (tab !== 'Rota') { $('#main').innerHTML = `<h1>${tab}</h1><p>Nothing here yet.</p>`; return; }
+    $('#main').innerHTML = `<h1>Duty rota</h1><label>Show the rota for</label> <div class="pick" id="place">${place} <b>&#9662;</b><div class="list">${Object.keys(rota).map(p => `<div data-place="${p}">${p}</div>`).join('')}</div></div>
+      <table><thead><tr><th>Shift</th><th>On duty</th><th></th></tr></thead><tbody>${Object.entries(rota[place]).map(([s, l]) => `<tr><td>${s}</td><td>${l.map(n => `<div class="chip">${n}<span data-off="${s}|${n}">&times;</span></div>`).join('')}</td><td><button data-add="${s}">+ Add</button></td></tr>`).join('')}</tbody></table>
+      ${adding ? `<div class="veil"><div class="box"><h3>Add someone <span class="x" data-close="1">&times;</span></h3><p>Who comes to “${adding}”?</p>${PEOPLE.map(n => `<div class="row"><span>${n}</span>${rota[place][adding].includes(n) ? '<i>on duty</i>' : `<button data-put="${n}">Add</button>`}</div>`).join('')}</div></div>` : ''}`;
+  };
+  document.addEventListener('click', e => {
+    const d = (e.target.closest('[data-go],[data-place],[data-off],[data-add],[data-put],[data-close]') || { dataset: {} }).dataset;
+    if (d.go) { tab = d.go; did('opened ' + tab); draw(); return; }
+    if (d.place) { place = d.place; did('rota of ' + place); draw(); return; }
+    if (e.target.closest('#place')) { $('#place').classList.toggle('open'); return; }
+    if (d.off) { const [s, n] = d.off.split('|'); rota[place][s] = rota[place][s].filter(x => x !== n); did(`${place}: ${s} without ${n}`); draw(); return; }
+    if (d.add) { adding = d.add; draw(); return; }
+    if (d.put) { rota[place][adding].push(d.put); did(`${place}: ${adding} with ${d.put}`); draw(); return; }
+    if (d.close) { adding = ''; draw(); }
+  });
+  draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Notes</title>
+<style>
+  body { font: 15px/1.45 sans-serif; margin: 0; display: flex; color: #222; }
+  nav { width: 180px; background: #f3f1ea; min-height: 100vh; padding: 12px 0; }
+  nav a { display: block; padding: 7px 18px; color: inherit; text-decoration: none; }
+  main { flex: 1; padding: 16px 26px; }
+  .note { display: flex; gap: 14px; align-items: center; padding: 11px 8px; border-bottom: 1px solid #ddd; cursor: pointer; }
+  .note b { width: 190px; }
+  .note p { flex: 1; margin: 0; color: #555; }
+  .tag { background: #e4ecd9; border-radius: 9px; padding: 1px 8px; font-size: 12px; }
+  .acts { display: none; }
+  .note:hover .acts { display: inline-flex; gap: 6px; }
+  .tag button { border: 0; background: none; cursor: pointer; padding: 0 0 0 5px; font: inherit; }
+</style>
+<body>
+<nav><a href="#all">All notes</a><a href="#tag/Urgent">Urgent <span>2</span></a><a href="#tag/House">House <span>3</span></a><a href="#tag/Garden">Garden <span>2</span></a><a href="#bin">Bin</a></nav>
+<main id="main"></main>
+<script>
+  // Every note carries its tags. The bin in a row (only there while the mouse is on it) throws the whole note away;
+  // a tag comes off inside the opened note.
+  const $ = s => document.querySelector(s), did = s => { const l = JSON.parse(localStorage.did || '[]'); l.push(s); localStorage.did = JSON.stringify(l); };
+  let notes = [
+    { id: 1, name: 'Boiler service', text: 'Call the plumber before the cold weeks', tags: ['House', 'Urgent'] },
+    { id: 2, name: 'Seeds for spring', text: 'Peas, beans, two kinds of tomatoes', tags: ['Garden'] },
+    { id: 3, name: 'Roof', text: 'Two tiles are loose above the porch', tags: ['House', 'Urgent'] },
+    { id: 4, name: 'Hedge', text: 'Cut it before the birds build their nests', tags: ['Garden', 'House'] },
+  ];
+  const draw = () => {
+    const h = decodeURIComponent(location.hash.slice(1)) || 'all', one = /^note\/(\d+)/.exec(h);
+    if (one) {
+      const n = notes.find(x => x.id === +one[1]);
+      $('#main').innerHTML = n ? `<a href="#all">Back</a><h1>${n.name}</h1><p>${n.text}</p><p>${n.tags.map(t => `<span class="tag">${t}<button data-off="${t}" title="Remove tag">&times;</button></span>`).join(' ')} <button data-tag="${n.id}">Add tag</button></p><button data-edit="${n.id}">Edit</button>` : '<p>This note is gone.</p>';
+      return;
+    }
+    const list = h === 'bin' ? [] : notes.filter(n => !h.startsWith('tag/') || n.tags.includes(h.slice(4)));
+    $('#main').innerHTML = `<h1>${h.startsWith('tag/') ? h.slice(4) : h === 'bin' ? 'Bin' : 'All notes'}</h1>` + (list.map(n => `<div class="note" data-id="${n.id}"><b>${n.name}</b><p>${n.text}</p>${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}<span class="acts"><button data-del="${n.id}" title="Delete note" aria-label="Delete">&#128465;</button></span></div>`).join('') || '<p>Nothing here.</p>');
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'), row = e.target.closest('.note');
+    if (b && b.dataset.del) { const n = notes.find(x => x.id === +b.dataset.del); notes = notes.filter(x => x !== n); did('deleted ' + n.name); draw(); return; }
+    if (b && b.dataset.off) { const n = notes.find(x => x.id === +location.hash.split('/')[1]); n.tags = n.tags.filter(t => t !== b.dataset.off); did(`${n.name} without ${b.dataset.off}`); draw(); return; }
+    if (b) { did('pressed ' + b.textContent.trim()); return; }
+    if (row) location.hash = 'note/' + row.dataset.id;
+  });
+  addEventListener('hashchange', draw);
+  draw();
+</script>
+</body>
+</html>
