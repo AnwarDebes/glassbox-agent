@@ -2,6 +2,13 @@
 // gbxScan() returns {cands, title, url, dialog}; the elements are kept in globalThis.__gbxScanEls by id.
 // Unlike the form reader (form.js) this lists the whole page,
 // open shadow roots included. Frames are scanned one by one by the engine.
+// Web components: words that are written outside a component and shown through its slots belong to it. Airlines, banks and big office
+// programs draw their forms that way. gbxWoven(el): does el show such words? gbxFlat(el): the text as a person sees it. gbxWithin(el, sel): what lies in it.
+globalThis.gbxWoven = el => !!globalThis.__gbxSlots && (el.tagName === 'SLOT' || !!el.shadowRoot || !!el.querySelector('slot'));
+globalThis.gbxFlat = (n, out = []) => { if (n.nodeType === 3) { out.push(n.data); return out; } if (n.nodeType !== 1 && n.nodeType !== 11) return out;
+  if (n.nodeType === 1 && (/^(?:SCRIPT|STYLE|TEMPLATE|svg|OPTION|SELECT|TEXTAREA)$/.test(n.tagName) || (n.tagName !== 'SLOT' && n.checkVisibility && !n.checkVisibility()))) return out;
+  const a = n.tagName === 'SLOT' ? n.assignedNodes({flatten: true}) : []; for (const k of a.length ? a : (n.shadowRoot || n).childNodes) gbxFlat(k, out); out.push(' '); return out; };
+globalThis.gbxWithin = (el, sel, out = [], most = 12) => { const a = el.tagName === 'SLOT' ? el.assignedElements({flatten: true}) : []; for (const k of a.length ? a : (el.shadowRoot || el).children) { if (out.length >= most) break; if (k.matches(sel)) out.push(k); gbxWithin(k, sel, out, most); } return out; };
 globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const wantCtx = !opts || opts.ctx !== false;  // the text around each control is slow to read on a long page; only some steps need it
   const SEL = 'a[href],button,input,textarea,select,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[role=radio],' +
@@ -11,7 +18,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const ROLEKIND = {button: 'button', link: 'link', tab: 'tab', menuitem: 'menuitem', checkbox: 'checkbox', radio: 'radio', switch: 'switch',
     option: 'option', combobox: 'combo', textbox: 'text', searchbox: 'text', menuitemcheckbox: 'menuitem', menuitemradio: 'menuitem', treeitem: 'menuitem'};
   const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) : s; };
-  const txt = (el, n = 120) => el ? clip(el.innerText || el.textContent, n) : '';
+  const txt = (el, n = 120) => el ? clip(gbxWoven(el) ? gbxFlat(el).join('') : el.innerText || el.textContent, n) : '';
   const shown = el => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
     const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
   // drawn only while the mouse is over its row: the control has no colour yet, but it is there and can be hit
@@ -28,7 +35,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const HOV = opts && opts.hidden ? hovers() : '', revealed = el => { let any = false; for (let a = el, k = 0; a && a !== document.body && k < 8; a = a.parentElement, k++) { const s = getComputedStyle(a), off = s.display === 'none' || (s.visibility === 'hidden' && !!a.parentElement && getComputedStyle(a.parentElement).visibility !== 'hidden'); if (off) { if (!a.matches(HOV)) return false; any = true; } } return any; };
   let hidden = 0;
   const vw = innerWidth, vh = innerHeight;
-  const byId = ids => clip(ids.split(/\s+/).map(i => txt(document.getElementById(i))).join(' '), 120);
+  const byId = (ids, el) => clip(ids.split(/\s+/).map(i => { const r = el && el.getRootNode(); return txt((r && r !== document && r.getElementById && i ? r.getElementById(i) : null) || document.getElementById(i)); }).join(' '), 120);
   const kindOf = el => {
     const tag = el.tagName, type = (el.getAttribute('type') || '').toLowerCase(), role = (el.getAttribute('role') || '').toLowerCase();
     if (tag === 'INPUT') {
@@ -58,12 +65,13 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const ARROW = /\s*[\u25BE\u25BC\u2304\u02C5\u23F7\uFE40\u{1F53D}\u{1F783}\u2193\u25BF]\s*$/u;
   const drop = el => {
     if (/^(INPUT|SELECT|TEXTAREA|A|LI|TR|TD|TH)$/.test(el.tagName) || /^(tab|option|menuitem|link|switch|checkbox|radio)$/.test(el.getAttribute('role') || '') || el.getAttribute('aria-haspopup') === 'menu') return null;
-    const own = clip(el.innerText, 90), r = el.getBoundingClientRect(); if (own.length > 80 || r.height > 70 || r.width < 40 || el.closest('nav,[role=navigation]')) return null; const mine = el.getAttribute('class') || ''; if (/accordion|expand|collaps|(?:^|[\s_-])(?:header|heading|section|panel|disclosure)(?:$|[\s_-])/i.test(mine + ' ' + (el.getAttribute('data-action') || '')) && !/drop-?down|select|combo/i.test(mine)) return null;
-    const cls = (el.getAttribute('class') || '') + ' ' + (el.parentElement && el.parentElement.children.length < 4 && ![...el.parentElement.children].some(x => x !== el && ((x.tagName === el.tagName && x.textContent.trim()) || /drop-?down|select|combo/i.test(x.getAttribute('class') || '') || /^(?:SELECT|INPUT)$/.test(x.tagName))) ? el.parentElement.getAttribute('class') || '' : ''), arrow = ARROW.test(own) || !!el.querySelector('[class*=chevron i],[class*=caret i],[class*=arrow i],[class*=angle i],[data-icon*=chevron i],[data-lucide*=chevron i]');
+    const own = txt(el, 90), r = el.getBoundingClientRect(); if (own.length > 80 || r.height > 70 || r.width < 40 || el.closest('nav,[role=navigation]')) return null; const mine = el.getAttribute('class') || ''; if (/accordion|expand|collaps|(?:^|[\s_-])(?:header|heading|section|panel|disclosure)(?:$|[\s_-])/i.test(mine + ' ' + (el.getAttribute('data-action') || '')) && !/drop-?down|select|combo/i.test(mine)) return null;
+    const cls = (el.getAttribute('class') || '') + ' ' + (el.parentElement && el.parentElement.children.length < 4 && ![...el.parentElement.children].some(x => x !== el && ((x.tagName === el.tagName && x.textContent.trim()) || /drop-?down|select|combo/i.test(x.getAttribute('class') || '') || /^(?:SELECT|INPUT)$/.test(x.tagName))) ? el.parentElement.getAttribute('class') || '' : ''), arrow = ARROW.test(own) || !!el.querySelector('[class*=chevron i],[class*=caret i],[class*=arrow i],[class*=angle i],[data-icon*=chevron i],[data-lucide*=chevron i],[name*=chevron i],[icon*=chevron i],[name*=arrow-down i],[icon*=arrow-down i]');
     if (/(?:item|option|entry|choice|row)(?:$|[\s_-])/i.test(el.getAttribute('class') || '') && !arrow) return null; if (!arrow && !/drop-?down(?!-?(?:item|menu|option|list|content|panel))|select(?!ed|able|ion|-?(?:item|menu|option|list|content))|combo-?box|picker/i.test(cls) && el.getAttribute('aria-haspopup') !== 'listbox') return null;
     if (el.querySelector('input:not([type=hidden]),select')) return null;
-    const value = own.replace(ARROW, '').trim(); if (/^(?:(?:bulk |more |quick )?actions?|more|options?|menu|manage|tools|(?:add|create|insert)(?: new)?|new|export|import|share|view|edit|file|format|help|download)$/i.test(value)) return {menu: true};
-    const empty = /^(?:select|choose|pick|velg|w\u00e4hlen|bitte|choisir|elegir|seleccion\w*|selezion\w*|none|--?|\u2014|\u2013)(?![\p{L}\p{N}]).{0,40}$/iu.test(value) && !/^none$/i.test(value) || !value, name = lead(el) || (empty ? value : '');
+    let value = own.replace(ARROW, '').trim(), said = el.hasAttribute('aria-labelledby') ? byId(el.getAttribute('aria-labelledby'), el) : clip(el.getAttribute('aria-label'), 90); if (said && value.length > said.length + 1 && low(value).startsWith(low(said)) && !/[\p{L}\p{N}]/u.test(value[said.length])) value = value.slice(said.length).replace(/^[\s:,-]+/, ''); else said = '';
+    if (/^(?:(?:bulk |more |quick )?actions?|more|options?|menu|manage|tools|(?:add|create|insert)(?: new)?|new|export|import|share|view|edit|file|format|help|download)$/i.test(value)) return {menu: true};
+    const empty = /^(?:select|choose|pick|velg|w\u00e4hlen|bitte|choisir|elegir|seleccion\w*|selezion\w*|none|--?|\u2014|\u2013)(?![\p{L}\p{N}]).{0,40}$/iu.test(value) && !/^none$/i.test(value) || !value, name = said || lead(el) || (empty ? value : '');
     return name && low(name) !== low(value) || (empty && value) ? {name: name || value, value: empty ? '' : value, place: empty ? value : ''} : null; };
   const low = s => String(s).toLowerCase();
   // A box to tick that is only drawn: a small square or ring with checkbox or radio in its class, and words beside it.
@@ -95,13 +103,13 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     return ''; };
   const nameOf = (el, kind) => {
     const lby = el.getAttribute('aria-labelledby'), al = el.getAttribute('aria-label');
-    if (lby && byId(lby)) return byId(lby);
+    if (lby && byId(lby, el)) return byId(lby, el);
     if (al) return clip(al, 120);
     if (kind === 'switch' && el.tagName !== 'INPUT') {  // the first line of what stands beside it
       return lead(el, true) || el.title || ''; }
     const tag = el.tagName, field = ['text', 'password', 'textarea', 'select', 'combo', 'checkbox', 'radio', 'switch'].includes(kind) && tag !== 'BUTTON';
     if (field && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) {
-      const lb = el.labels && [...new Set([...el.labels].map(l => { const c = l.cloneNode(true); c.querySelectorAll('select,textarea,input,button').forEach(x => x.remove()); return txt(c); }).filter(Boolean))].join(' ');
+      const lb = el.labels && [...new Set([...el.labels].map(l => { if (gbxWoven(l)) return txt(l); const c = l.cloneNode(true); c.querySelectorAll('select,textarea,input,button').forEach(x => x.remove()); return txt(c); }).filter(Boolean))].join(' ');
       if (lb) return clip(lb, 120);
       if (kind === 'checkbox' || kind === 'radio' || kind === 'switch') {  // loose text right after the box
         let s = el.nextSibling, acc = '';
@@ -148,7 +156,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     for (const el of root.querySelectorAll('*')) {
       if (budget-- < 0) return;
       const inner = el.shadowRoot || (el.tagName.includes('-') && globalThis.chrome && chrome.dom && chrome.dom.openOrClosedShadowRoot ? chrome.dom.openOrClosedShadowRoot(el) : null);
-      if (inner) walk(inner);
+      if (inner) { if (!globalThis.__gbxSlots && inner.querySelector('slot')) globalThis.__gbxSlots = 1; walk(inner); }
       if (el.matches(SEL) || (ear(el) && !el.closest(SEL))) { if (el.tagName !== 'INPUT' || el.type !== 'hidden') found.push(el); continue; }
       if (signs(el)) { found.push(el); continue; }
       // something that only looks clickable: a pointer cursor on an element that is not inside a real control
@@ -185,6 +193,9 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
       const c = {id: cands.length, kind: 'combo', label: name, itype: '', auto: s.getAttribute('autocomplete') || '', alts: [hint(s), s.title].map(a => clip(a, 80)).filter(a => a && a !== name), ctx: '', region: regionOf(el), inView: r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw, disabled: !!s.disabled || el.getAttribute('aria-disabled') === 'true', checked: false, value: v, options: [...s.options].map(x => clip(x.text, 80)), submit: false, focused: document.activeElement === el, dlg: false, href: '', drawn: 1, faced: 1}; if (!v && o) c.place = clip(o.text, 80); c.dlg = c.region === 'dialog'; els[c.id] = {el, target: el}; cands.push(c); continue; }
     let kind = kindOf(el);
     if (!kind) continue;
+    if (globalThis.__gbxSlots) { // the box round a field is no control of its own, and neither is what a button shows in its slot
+      if (['combo', 'button', 'other'].includes(kind) && el.tagName !== 'INPUT' && gbxWoven(el) && gbxWithin(el, 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select').some(shown)) continue;
+      if (/^(?:other|option|button|image)$/.test(kind)) { let in_ = false; for (let a = el, k = 0, far = false; a && k < 9 && !in_; k++) { const p = a.assignedSlot || a.parentElement || (a.getRootNode().host || null); if (!p) break; if (a.assignedSlot || !a.parentElement) far = true; if (p.matches('[role=listbox],[role=menu],[role=dialog],dialog,form')) break; if (far && p.matches('button,[role=button],a[href],[role=combobox],[role=tab],[role=menuitem]') && p.getBoundingClientRect().height < 90) in_ = true; a = p; } if (in_) continue; } }
     const drawnOn = kind === 'other' || kind === 'button' || kind === 'switch' ? pill(el) : null;
     if (drawnOn) kind = 'switch'; const tick = !drawnOn && (kind === 'other' || kind === 'button') ? tickBox(el) : null; if (tick) kind = tick.kind;
     const list = !drawnOn && !tick && (kind === 'other' || kind === 'button') ? drop(el) : null;
