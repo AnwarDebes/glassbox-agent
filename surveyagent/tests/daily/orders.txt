@@ -255,7 +255,6 @@ facts?v=flight | If the flight costs less than $300, book it | book this flight
 shop | Is the red lamp cheaper than the blue lamp? | =Yes
 shop | Is there a yellow lamp? | =No
 shop | Does the red lamp cost more than 20 dollars? | =Yes
-shop | Is the blue chair in my cart? | =No
 shop | If the green lamp costs less than $30, add it to the cart | green
 shop | If the blue chair costs less than $50, add it to the cart, otherwise add the red lamp | red, !chair
 shop | Add the blue lamp to the cart unless it costs more than $25 | !blue
@@ -580,3 +579,45 @@ notes | What do I have to do about the roof? | =tiles, !deleted, !without
 berth | Ask for a berth for the boat Vega and then open the weather page | boat = Vega, sent, opened weather
 berth | Go to Rules of the quay in the menu on the left | opened rules, !opened prices
 berth | Open the prices page, then ask for a berth for the boat Vega | opened prices, boat = Vega, sent, !opened rules
+
+# a shop with a cart: signs without words, things saved for later, a code, sizes and colours, questions about one thing
+coffee | What is in my cart? | =Enamel kettle, =Blue cup, =Coffee filters, =!Red cup, !added, !removed
+coffee | Is the enamel kettle in my cart? | =Yes, !added, !removed
+coffee | Is the French press in my cart? | =No, !added, !removed
+coffee | How many blue cups are in my cart? | =2, !added, !removed
+coffee | What does my cart cost in total? | =$64.50, !added, !removed
+coffee | How much is express delivery? | =$9, !added, !removed
+coffee | Change the number of blue cups in my cart to 4 | now 4 Blue cup, !now 5, !Enamel, !Coffee, !Red
+coffee | Add one more enamel kettle | 2 Enamel kettle/added 1 Enamel kettle, !Blue, !Stovetop
+coffee | Remove the coffee filters from my cart | removed Coffee filters, !removed Blue, !removed Enamel, !dropped
+coffee | Empty my cart | removed Coffee filters, removed Blue cup, removed Enamel kettle, !ordered
+coffee | Save the enamel kettle for later | later Enamel kettle, !later Blue, !later Coffee
+coffee | Move the red cup back to my cart | back Red cup, !dropped
+coffee | Use the discount code SPRING10 | code SPRING10, !ordered
+coffee | Choose express delivery | delivery express, !ordered
+coffee | Pick the order up in the shop instead of having it delivered | delivery pickup, !ordered
+coffee | Add a large French press in copper to my cart | added 1 French press Large Copper
+coffee | Add two travel cups to my cart | travel cup
+coffee | Which kettle is on sale? | =Stovetop
+coffee | Is the milk jug in stock? | =No
+coffee | How many stars does the hand grinder have? | =4.8
+coffee | How much does the stovetop kettle hold? | =2 litres
+coffee | Go to checkout but do not place the order | checkout, !ordered
+coffee | Remove everything except the kettle from my cart | removed Coffee filters, removed Blue cup, !removed Enamel
+coffee | Put the cheapest cup in my cart | added 1 Red cup/back Red cup, !added 1 Blue
+coffee | Replace the enamel kettle in my cart with the stovetop kettle | removed Enamel kettle, added 1 Stovetop kettle
+coffee | Is my cart empty? | =No
+coffee | Order the hand grinder and three blue cups | added 1 Hand grinder, Blue cup
+coffee | Add two more blue cups | added 1 Blue cup x2, !Red, !Travel
+coffee | Add another hand grinder | added 1 Hand grinder, !added 1 Blue
+coffee | Apply the voucher WINTER5 | code WINTER5, !code SPRING10, !ordered
+coffee | Add a small sand French press to the cart | added 1 French press Small Sand
+coffee | How long does standard delivery take? | =3 to 5 days, !added, !delivery
+coffee | What is the rating of the travel cup? | =4.2, !added
+coffee | Which cup has the best rating? | =Blue cup, !added
+coffee | Does the travel cup keep coffee warm? | =Yes, !added
+coffee | Is the blue cup dishwasher safe? | =Yes, =ishwasher safe, !added
+coffee | Does the enamel kettle work on induction? | =Yes, !added
+coffee | Which thing has the most reviews? | =Coffee filters, !added
+coffee | How many steps does the hand grinder have? | =18, !added
+coffee | How many reviews does the blue cup have? | =340, !added

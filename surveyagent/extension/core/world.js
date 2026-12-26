@@ -63,6 +63,7 @@
     if (!(o.link && !o.submit) && !/remind|request|receipt|method|history|details?\b|settings|terms|invoice|link\b|info|purring|erinnerung|kvittering|quittung/i.test(label) && ((is('payment', 1) && (is('confirm send', 1) || /\b(?:make|submit|complete|authori[sz]e|process|finish|approve|schedule)\b/i.test(label))) || (is('send confirm', 1) && globalThis.gbxAmounts && gbxAmounts(String(label)).some(a => a.cur || /[$\u20ac\u00a3\u00a5\u20b9]|\b(?:kr|usd|eur|nok|sek|dkk|gbp)\b/i.test(label))))) return 'buy';
     if (o.submit && f.card && !is('back cancel close search', 3)) return 'buy';
     if (is('donate bet transfer deposit withdraw upgrade', 3) && !(o.link && !o.submit)) return 'buy';  // money moves, or a paid plan begins
+    if (!(o.link && !o.submit) && /^\W*(?:trash(?:\s?can)?|bin|garbage|rubbish)\W*$/i.test(label)) return 'remove';  // the picture of a bin
     if (CANCELS.test(label) || is('unsubscribe') || (is('block leave_group disconnect deactivate wipe', 3) && !(o.link && !o.submit))) return 'remove';
     if (is('remove') && !is('filter cart search sort')) return 'remove';
     if (o.link && !o.submit) return '';  // it only opens another page
