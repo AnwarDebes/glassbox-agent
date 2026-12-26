@@ -1,0 +1,4 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Folders</title><style>body{font:16px system-ui;max-width:640px;margin:30px auto;padding:0 16px}label{display:block;margin:12px 0 3px}input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;padding:8px;box-sizing:border-box}button{margin-top:16px;padding:10px 18px}</style><script src='kit.js'></script></head><body>
+
+<h1>Folders</h1><button id=r>Rename folder</button><p id=say></p><button id=more>Read the story</button>
+<script>r.onclick = () => { const n = prompt('New name?', 'Folder 1'); keep('prompt', {n}); say.textContent = 'Name: ' + n; }; more.onclick = () => keep('story', {});</script></body></html>

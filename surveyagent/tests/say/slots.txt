@@ -1,0 +1,15 @@
+# a free hour in a day | minutes from-to name
+Create a 30 mins event named "Party", between 12PM and 4PM. | 30 12:00-16:00 Party
+Create a 1.5 hours event named "Phonecall", between 8AM and 12PM. | 90 08:00-12:00 Phonecall
+Create a 0.5 hours event named "Gym", between 4PM and 8PM. | 30 16:00-20:00 Gym
+Book an hour for "Dentist" between 9 and 12 | 60 09:00-12:00 Dentist
+Add a 45 minute meeting called Budget review in the afternoon | 45 12:00-17:00 Budget review
+Schedule a 1 hour call "Bank" at 3 pm | 60 at 15:00 Bank
+Add an appointment "Haircut" from 14:00 to 15:30 | 90 at 14:00 Haircut
+Find a free half hour after 2pm for "Coffee" and put it in my calendar | 30 14:00-24:00 Coffee
+Put a two hour block named Focus between 1 and 5 | 120 13:00-17:00 Focus
+Create an event | -
+Schedule a meeting with Anna | -
+What do I have between 12 and 4? | -
+Create a new project named "Party" | -
+Put 'Yoga' in the calendar for 12 June at 18:00 | 60 at 18:00 Yoga

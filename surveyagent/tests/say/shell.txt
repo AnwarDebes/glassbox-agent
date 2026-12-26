@@ -1,0 +1,15 @@
+# orders for a terminal | the command
+Use the terminal below to delete a file ending with the extension .zip | rm {ext:.zip}
+Use the terminal below to delete a file ending with the extension .tar.gz | rm {ext:.tar.gz}
+Use the terminal below to delete a file that has no file extension. | rm {none:true}
+Delete the file notes.txt in the terminal | rm {name:notes.txt}
+Delete all .log files in the shell | rm {ext:.log} all
+Run "ls -la" in the terminal | ls -la
+In the terminal, run npm test | npm test
+List the files in the terminal | ls
+Show the file readme.md in the console | cat readme.md
+Create a folder called backup in the terminal and then move notes.txt to backup | mkdir backup ; mv notes.txt backup
+Rename a.txt to b.txt in the shell | mv a.txt b.txt
+Delete the meeting with Anna | -
+Open the settings | -
+Create a new project called Alpha | -

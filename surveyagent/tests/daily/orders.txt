@@ -65,3 +65,82 @@ attach | Attach my CV to this message | file Aiko CV.pdf full, !sent
 attach | Attach my CV and statement.pdf, then send it | file Aiko CV.pdf full, file statement.pdf full, sent
 visa | Upload my photo and my bank statement | photo aiko.png, bank statement.pdf, !submit
 visa | Upload my photo and my bank statement, then continue | photo aiko.png, bank statement.pdf, submit
+tools?t=currency | Convert 50 dollars to euros | a:50 f:USD, =46.00
+tools?t=currency | How much is 200 pounds in Norwegian kroner? | f:GBP, =2,658.23
+tools?t=currency | Convert 1,500 NOK to USD | a:1500 f:NOK, =142.86
+tools?t=bmi | Calculate the BMI of someone who is 180 cm tall and weighs 80 kg | h:180 w:80, =24.7
+tools?t=bmi | What is my BMI if I am 1.65 m and 58 kilos? | h:165 w:58, =21.3
+tools?t=bmi | Work out the BMI of a 30 year old man, 180 cm, 95 kg | h:180 w:95 y:30, =29.3
+tools?t=track | Track parcel 370712345678 | n:370712345678, =out for delivery
+tools?t=track | Where is my package with number JD0146000032? | n:JD0146000032, =out for delivery
+tools?t=movies | Search for action movies directed by Kirkland from year 1987 | d:Kirkland y:1987 g:action
+tools?t=movies | Find a comedy by Wilder from 1959 | d:Wilder y:1959 g:comedy
+tools?t=loan | What would I pay each month for a loan of $200,000 at 5% over 30 years? | =1,073.64
+tools?t=loan | Calculate a 15 year loan of 100000 dollars with 4.5 percent interest | =764.99
+tools?t=tip | Split a bill of $84 between 4 people with a 20% tip | =25.20
+tools?t=days | How many days are there between 1 March 2026 and 25 December 2026? | =299 days
+tools?t=days | Count the days from 3 May 2026 to 9 June 2026 | =37 days
+tools?t=units | How many kilometres are 26 miles? | =41.84
+tools?t=units | Convert 5 kilometres to feet | =16404
+tools?t=jobs | Find nurse jobs in Oslo | q:nurse w:Oslo, =12 jobs
+tools?t=jobs | Search for a job as a taxi driver in Bergen | w:Bergen, =taxi driver
+tools?t=books | Look up books by Agatha Christie | a:Agatha Christie, =2 books
+tools?t=books | Search the library for "The Old Man and the Sea" by Hemingway | t:The Old Man and the Sea a:Hemingway
+tools?t=books | Find the book with ISBN 978-0-14-044913-6 | i:978-0-14-044913-6
+tools?t=password | Generate a password with 20 characters and symbols | n:20 s:yes, =20 signs
+tools?t=password | Make a 16 character password without digits | n:16, d:no
+tools?t=translate | Translate "Good morning" into Spanish | t:Spanish x:Good morning, =Buenos
+tools?t=translate | How do you say good morning in Spanish? | t:Spanish x:good morning/Good morning, =Buenos
+tools?t=currency | Convert 50 dollars to euros and then tell me the result | a:50 f:USD, =46.00
+tools?t=jobs | Look for software developer jobs near Berlin | q:software developer w:Berlin
+tools?t=books | Who wrote this page? | !Search
+tools?t=loan | Find the cheapest loan | !Calculate
+tools?t=currency | Delete my account | !Convert
+hands?t=boxes | Tick "Newsletter" and "Offers", then press Submit | sent: Newsletter+Offers
+hands?t=boxes | Check every box except "Spam" | sent: Newsletter+Offers+Events
+hands?t=boxes | Untick all the boxes and press Submit | sent: nothing
+hands?t=boxes | Tick the first and the third checkbox and hand it in | sent: Newsletter+Spam+Events
+hands?t=shapes | Click the red circle, then the blue square | hit red circle, hit blue square, !hit nothing
+hands?t=shapes | Click the smallest circle | hit green circle 12
+hands?t=shapes | Click the shape in the bottom right corner | hit blue circle
+hands?t=shapes | How many green circles are there? | =3
+hands?t=cards | Drag "Milk" to the "Done" column | moved Milk to Done, !moved Bread, !moved Eggs
+hands?t=order | Move the card "Stove" to the top of the list | list: Stove Boots Tent Map
+hands?t=order | Drag Boots down by one position | list: Tent Boots Stove Map
+hands?t=order | Put the cards in alphabetical order | list: Boots Map Stove Tent
+hands?t=sliders | Set the volume slider to 7 and press OK | volume 7 brightness 20
+hands?t=sliders | Set the brightness slider to 63 and press OK | volume 3 brightness 63
+hands?t=sliders | Choose the colour green in the picker and press OK | colour #008000
+hands?t=counter | Press + until the number is 5 | count 5, !count 6
+hands?t=counter | Click the + button 3 times | count 4, !count 5
+hands?t=counter | Press Roll until it says "prize" | roll 4, !roll 5
+hands?t=menu | Click File, then Export > PDF | chose Export > PDF
+hands?t=menu | Select Edit > Copy | chose Edit > Copy
+hands?t=tabs | Click on tab 2 and then on the link "Prices" | link Prices
+hands?t=tabs | Switch between the tabs to find and click on the link "Refunds" | link Refunds
+hands?t=tabs | Open the "Billing" section and click "Invoices" | link Invoices
+hands?t=text | Enter the 3rd word of the paragraph into the text field and press Submit | answer: herons
+hands?t=text | Solve the equation and type the answer into the text field, then press Submit | answer: 14
+hands?t=text | Copy the text in the first text area and paste it into the second one, then press Submit | second: keep this line
+hands?t=text | Type "hello there" in upper case into the text field and press Submit | answer: HELLO THERE
+hands?t=editor | Make the word "big" bold in the editor and press Save | saved A <b>big</b> dog
+hands?t=lists | Choose Norway from the drop-down list and press Next | home Norway
+hands?t=picture | Hover over the picture and click "Zoom" | zoomed
+hands?t=dialog | Close the dialog with the x | closed with x
+hands?t=dialog | Type "milk" in the note field and press Save | saved milk
+hands?t=leave | Type "milk" in the note field and press Save | saved milk, !left the page
+hands?t=late | Click the trash icon of Ann | trash Ann, !trash Rosy, !trash Tom
+hands?t=late | Click the star icon on the mail from Tom | star Tom, !star Ann, !star Rosy
+hands?t=plate | Order two garlic breads and a coffee | ordered 2 Garlic bread, 1 Coffee
+hands?t=plate | Order 2 vegan dishes | ordered 1 Garlic bread, 1 Tofu stew/ordered 2
+hands?t=terminal | Delete the zip file in the terminal | gone old.zip, !gone notes.txt
+hands?t=terminal | Use the terminal to delete the file notes.txt | gone notes.txt, !gone old.zip
+hands?t=day | Create a 1 hour event named "Party" between 1PM and 6PM | event Party 13:00 to 14:00/event Party 13:30 to 14:30/event Party 15:30 to 16:30/event Party 16:00 to 17:00
+hands?t=day | Book half an hour for "Call" between 8AM and 11AM | event Call 8:00 to 8:30/event Call 8:30 to 9:00
+live?t=price | Buy the shares when the price is below $45 | bought at 44/bought at 39
+live?t=clock | Click Stop when the timer reaches 12 | stopped at 12
+live?t=wake | Click Continue as soon as it is enabled | continued
+live?t=wake | When it says "Ready", press Continue | continued
+live?t=stock | Add the kettle to my cart when it is back in stock | added the kettle
+live?t=lamp | Add the desk lamp to my cart if it costs less than $200 | added desk lamp, !added floor lamp
+live?t=lamp | If the floor lamp is under $300, add it to my cart, otherwise add the desk lamp | added desk lamp, !added floor lamp

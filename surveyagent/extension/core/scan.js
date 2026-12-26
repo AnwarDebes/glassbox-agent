@@ -5,7 +5,9 @@
 globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const wantCtx = !opts || opts.ctx !== false;  // the text around each control is slow to read on a long page; only some steps need it
   const SEL = 'a[href],button,input,textarea,select,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[role=radio],' +
-    '[role=switch],[role=option],[role=combobox],[role=textbox],[role=searchbox],[contenteditable=""],[contenteditable=true],[role=menuitemcheckbox],[role=menuitemradio],[role=treeitem],[role=slider],[role=spinbutton],[role=gridcell][tabindex],[draggable=true]:not(a):not(img),[onclick],[tabindex]:not([tabindex="-1"])';
+    '[role=switch],[role=option],[role=combobox],[role=textbox],[role=searchbox],[contenteditable=""],[contenteditable=true],[role=menuitemcheckbox],[role=menuitemradio],[role=treeitem],[role=slider],[role=spinbutton],[role=gridcell][tabindex],[draggable=true]:not(a):not(img),[onclick],[tabindex]:not([tabindex="-1"]),' +
+    // a link without an address that works all the same: "Prev" and "Next" of an older calendar, a drawn cross
+    ['[title]', '[data-handler]', '[data-event]', '[data-action]', '[data-toggle]', '[class*=prev i]', '[class*=next i]', '[class*=btn i]', '[class*=close i]'].map(x => 'a:not([href]):not([name])' + x).join(',');
   const ROLEKIND = {button: 'button', link: 'link', tab: 'tab', menuitem: 'menuitem', checkbox: 'checkbox', radio: 'radio', switch: 'switch',
     option: 'option', combobox: 'combo', textbox: 'text', searchbox: 'text', menuitemcheckbox: 'menuitem', menuitemradio: 'menuitem', treeitem: 'menuitem'};
   const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) : s; };
@@ -76,7 +78,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const before = el => {  // the words that stand in front of a field that has no label of its own
     for (let a = el, hops = 0; a && a !== document.body && hops < 3; a = a.parentElement, hops++) {
       const p = a.previousElementSibling;
-      if (p && !p.querySelector('input,select,textarea,button') && !p.matches('nav,[role=navigation],[role=menubar],[role=tablist]') && p.querySelectorAll('a[href]').length < 2 && shown(p)) { const t = txt(p, 80); if (t && t.length <= 60) return t; if (t && /^(?:checkbox|radio)$/.test(el.type || '')) { const l = String(p.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (l && l.length <= 90) return l; } }
+      if (p && !p.querySelector('input,select,textarea,button') && !p.matches('nav,[role=navigation],[role=menubar],[role=tablist]') && p.querySelectorAll('a[href]').length < 2 && shown(p)) { const t = txt(p, 80); if (/\p{L}\s*:\s*\S.*\p{L}\s*:/u.test(t)) return ''; if (t && t.length <= 60) return t; if (t && /^(?:checkbox|radio)$/.test(el.type || '')) { const l = String(p.innerText || '').split('\n').map(x => x.trim()).find(x => /\p{L}{2}/u.test(x)); if (l && l.length <= 90) return l; } }
       if (a.tagName === 'TD' && p) { const t = txt(p, 80); if (t) return t; }
     }
     return ''; };
@@ -104,12 +106,12 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     if (/\p{L}/u.test(own)) return own;
     const pic = el.querySelector('img[alt],[aria-label],[title]'), svgT = el.querySelector('svg title');
     const said = (pic && (pic.getAttribute('alt') || pic.getAttribute('aria-label') || pic.getAttribute('title'))) || (svgT && txt(svgT)) || el.title || el.getAttribute('alt') || drawn(el);
-    return clip(own && said && !said.includes(own) ? said + ' ' + own : own || said || '', 120);
+    return clip(own && said && !said.includes(own) ? said + ' ' + own : own || said || (kind === 'other' || kind === 'button' || kind === 'link' ? drawnOrder(el) : ''), 120);
   };
   // words that only the style sheet writes, before or after an element; the letters of icon fonts are none
   const drawn = el => { for (const p of ['::before', '::after']) { const m = /^"(.*)"$/.exec(getComputedStyle(el, p).content || ''); if (m && /\p{L}{2}/u.test(m[1]) && !/[\uE000-\uF8FF]/.test(m[1])) return m[1]; } return ''; };
   const hint = el => clip([el.id, el.getAttribute('name'), el.getAttribute('data-testid'), el.getAttribute('data-action'),
-    (el.getAttribute('class') || '').split(/\s+/).filter(c => /search|menu|close|next|prev|back|cart|login|user|account|settings|submit|send|play|share|like|edit|delete|add|remove/i.test(c)).join(' ')]
+    (el.getAttribute('class') || '').split(/\s+/).filter(c => /search|menu|close|next|prev|back|cart|login|user|account|settings|submit|send|play|share|like|edit|delete|add|remove|trash|star|flag|archive|reply|forward|favou?rite|bookmark|pin(?![a-z])|download|copy|print|more/i.test(c)).join(' ')]
     .filter(Boolean).join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' '), 80);
   const BOX = 'li,tr,article,fieldset,[role=group],[role=radiogroup],[role=listitem],[role=row],[class*=card i],[class*=item i],[class*=product i],[class*=row i],[class*=question i]';
   const DLG = 'dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true]';
@@ -119,13 +121,23 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     : el.closest('footer,[role=contentinfo]') ? 'footer' : el.closest('aside') ? 'aside' : el.closest('form') ? 'form' : 'main';
 
   const found = [], seen = new Set(), rows = new Set(), lists = new Set(), LOOKS = /^(?:DIV|SPAN|LI|IMG|svg|TD|TH|TR|P|I|B|EM|STRONG|SMALL|LABEL|A|H[1-6]|ARTICLE|SECTION|DD|DT|FIGURE|VIDEO|CANVAS|UL|OL|NAV|MENU|TABLE|TBODY|DL|HEADER|SUP|MARK|TIME|CODE)$/, tip = e => e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-tooltip') || '';
+  const DOES = /(?<![a-z])(?:trash|bin|delete|remove|star|favou?rite|flag|pin|archive|reply|forward|send|close|cancel|back|edit|pencil|more|menu|dots|kebab|like|heart|share|retweet|repost|comment|bookmark|save|download|print|copy|snooze|mute|expand|collapse|plus|minus|add|cart|play|pause|next|prev|previous|search|settings|refresh|check|done|undo|redo|zoom|attach|info|help)(?![a-z])/i;
+  const drawnOrder = el => { if (el.childElementCount > 3 || (el.textContent || '').trim()) return ''; const r = el.getBoundingClientRect(); if (r.width < 7 || r.height < 7 || r.width > 60 || r.height > 60) return ''; const s = [el.getAttribute('class') || '', el.id, el.getAttribute('data-icon') || '', el.getAttribute('data-testid') || '', tip(el)].join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' '), m = DOES.exec(s); return m ? m[0].toLowerCase() : ''; };
+  // "Reply" and "Forward" side by side in one strip: each with a picture and a word, so each is a button
+  const strip = el => { const k = [...el.children]; if (k.length < 2 || k.length > 6 || el.closest('li,tr,article,[role=row],[role=option]')) return false; const r = k.map(x => x.getBoundingClientRect()); return k.every((x, i) => { const t = (x.innerText || '').trim(); return t && t.length < 22 && x.tagName === k[0].tagName && Math.abs(r[i].top - r[0].top) < 5 && [...x.querySelectorAll('svg,img,i,[class*=icon i]')].some(y => !(y.textContent || '').trim()); }); };
+  // an element that listens for clicks is a control of its own, unless it is the box around many others and listens for all of them
+  const ear = globalThis.gbxEar = el => { if (!(globalThis.gbxHears && gbxHears.has(el)) || el === document.body || el === document.documentElement) return false; const r = el.getBoundingClientRect(), a = r.width * r.height / (innerWidth * innerHeight); if (a < 0.1) return true; let n = 0; for (const e of el.querySelectorAll('*')) if ((e.matches(SEL) || gbxHears.has(e)) && ++n > 2) return false; return a < 0.6; };
+  // "-  2  +": two signs around a number are two buttons, also when nothing marks them as such
+  const sign = el => { const c = el.firstChild; if (!c || c.nodeType !== 3 || el.childElementCount || c.data.length > 12) return ''; const s = c.data.trim(); return s === '+' || s === '\uFF0B' ? '+' : /^[-\u2212\u2013\u2014]$/.test(s) ? '-' : ''; };
+  const signs = el => { const s = sign(el); if (!s || el.closest(SEL)) return false; for (let p = el.parentElement, k = 0; p && k < 2; p = p.parentElement, k++) { const l = [...p.querySelectorAll('*')].slice(0, 12).filter(x => x !== el && sign(x)); if (l.length) return l.length === 1 && sign(l[0]) !== s; } return false; };
   let budget = 12000;
   const walk = root => {
     for (const el of root.querySelectorAll('*')) {
       if (budget-- < 0) return;
       const inner = el.shadowRoot || (el.tagName.includes('-') && globalThis.chrome && chrome.dom && chrome.dom.openOrClosedShadowRoot ? chrome.dom.openOrClosedShadowRoot(el) : null);
       if (inner) walk(inner);
-      if (el.matches(SEL) || (globalThis.gbxHears && gbxHears.has(el) && !el.closest(SEL))) { if (el.tagName !== 'INPUT' || el.type !== 'hidden') found.push(el); continue; }
+      if (el.matches(SEL) || (ear(el) && !el.closest(SEL))) { if (el.tagName !== 'INPUT' || el.type !== 'hidden') found.push(el); continue; }
+      if (signs(el)) { found.push(el); continue; }
       // something that only looks clickable: a pointer cursor on an element that is not inside a real control
       if ((LOOKS.test(el.tagName) || el.tagName.includes('-')) && found.length < 1500 && el.childElementCount <= 30) {
         const cs = getComputedStyle(el);
@@ -134,10 +146,11 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
         if (cs.cursor === 'pointer' && !el.closest(SEL) && !(el.tagName === 'LABEL' && (el.control || el.querySelector('input,select,textarea')))) {
           // several icons side by side, each with a name of its own, are several controls and not one
           if (el.childElementCount > 4 && el.offsetHeight > innerHeight * 0.7) continue;
-          if (!(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer') || lists.has(el.parentElement)) { if (!tip(el) && [...el.children].filter(k => tip(k) && !k.matches(SEL)).length > 1) rows.add(el); else found.push(el); }
+          if (!(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer') || lists.has(el.parentElement)) { if (strip(el)) lists.add(el); else if (!tip(el) && [...el.children].filter(k => tip(k) && !k.matches(SEL)).length > 1) rows.add(el); else found.push(el); }
           else if (rows.has(el.parentElement) && (tip(el) || txt(el, 60))) found.push(el);
           // a link, or something with an order of its own, inside a row that can be pressed as well
           else if ((el.tagName === 'A' || el.hasAttribute('data-action') || el.hasAttribute('onclick')) && el.parentElement && (el.textContent || '').trim() !== (el.closest('tr,li,article') || el.parentElement).textContent.trim()) found.push(el);
+          else if (/^(?:SPAN|I|DIV|svg|IMG|EM|B)$/.test(el.tagName) && !(el.parentElement && el.parentElement.closest('svg')) && drawnOrder(el)) found.push(el);
         }
       }
     }
@@ -169,7 +182,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
         .map(a => clip(a, 80)).filter(a => a && a !== label),
       ctx: boxText && boxText.length <= 300 ? boxText : '', region: regionOf(el),
       inView: r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw, disabled: !!el.disabled || el.getAttribute('aria-disabled') === 'true',
-      checked: drawnOn ? drawnOn.on : tick ? tick.on : el.tagName === 'INPUT' ? !!el.checked : /^true$/.test(el.getAttribute('aria-checked') || el.getAttribute('aria-selected') || ''),
+      checked: drawnOn ? drawnOn.on : tick ? tick.on : (kind === 'other' || kind === 'button') && !(el.textContent || '').trim() && /(?:^|[\s_-])(?:star|flag|favou?rite|bookmark|like|heart|pin)(?:$|[\s_-])/i.test(el.getAttribute('class') || '') ? /(?:^|[\s_-])(?:clicked|active|on|selected|starred|filled|flagged|liked|marked|checked)(?:$|[\s_-])/i.test(el.getAttribute('class') || '') : el.tagName === 'INPUT' ? !!el.checked : /^true$/.test(el.getAttribute('aria-checked') || el.getAttribute('aria-selected') || ''),
       value: kind === 'select' ? clip(el.selectedOptions && el.selectedOptions[0] && !/^\s*(-+|select|choose|please|velg)/i.test(el.selectedOptions[0].text) && el.value ? el.selectedOptions[0].text : '', 80)
         : ['text', 'password', 'textarea', 'combo'].includes(kind) ? clip(el.value !== undefined ? el.value : el.textContent, 200) : '',
       options: kind === 'select' ? [...el.options].map(o => clip(o.text, 80)) : null,

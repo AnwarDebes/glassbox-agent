@@ -5,7 +5,7 @@
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
 const CORE = ['core/bring.js', 'core/tm.js', 'core/overlay.js',
-              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
+              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/point.js', 'core/moment.js', 'core/timegrid.js', 'core/shell.js', 'core/knack.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const readable = u => /^(https?|file):/.test(u || '');
@@ -319,7 +319,7 @@ const NET = new Map(), SAYS = {NAME_NOT_RESOLVED: 'there is no site with this na
 chrome.webNavigation.onErrorOccurred.addListener(d => { if (!d.frameId) NET.set(d.tabId, String(d.error).replace(/^net::ERR_/, '')); });
 async function noAnswer(tabId, url) { const e = await chrome.scripting.executeScript({target: {tabId}, func: () => 1}).then(() => '', x => String(x.message)); if (!/error page/i.test(e)) return ''; const n = NET.get(tabId) || ''; NET.delete(tabId); return hostOf(url).replace(/^www\./, '') + ' could not be opened: ' + (SAYS[n] || n.toLowerCase().replace(/_/g, ' ') || 'it does not answer'); }
 async function visit(t, url) {
-  keepOut(t, url); const was = (await chrome.tabs.get(t.tabId)).url; if (/^https?:/.test(was)) await leaveFreely(t);
+  keepOut(t, url); t.loaded = true; const was = (await chrome.tabs.get(t.tabId)).url; if (/^https?:/.test(was)) await leaveFreely(t);
   if (/^https?:/.test(was)) await realOn(t).catch(() => {});  // the tab is held before the page comes, so that a message box while it loads can be answered
   for (let k = 0; k < 4; k++) {
     if (k < 2) await chrome.tabs.update(t.tabId, {url}); else if (k === 2) await chrome.tabs.reload(t.tabId).catch(() => {});
@@ -385,11 +385,20 @@ async function realMouse(tabId, x, y, press = true, how = '') {
     await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button, clickCount: n}).catch(() => {}); }  // the click may already have closed the page
 }
 // Take hold of something, carry it to another spot in small steps, let go.
-async function realDrag(tabId, a, b, slow) {
+// there: () => is it over its place? asked before it is let go; a list makes room when something is carried over it, and each has its own idea of when
+async function realDrag(tabId, a, b, slow, there, size) {
   const ev = (type, x, y, o = {}) => cdp(tabId, 'Input.dispatchMouseEvent', {type, x, y, ...o}), n = slow ? 24 : 12;
   await ev('mouseMoved', a.x, a.y); await ev('mousePressed', a.x, a.y, {button: 'left', buttons: 1, clickCount: 1}); await sleep(60);
   for (let i = 1; i <= n; i++) { await ev('mouseMoved', a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n, {button: 'left', buttons: 1}); await sleep(slow ? 25 : 8); }
-  await ev('mouseMoved', b.x, b.y, {button: 'left', buttons: 1}); await sleep(60); await ev('mouseReleased', b.x, b.y, {button: 'left', clickCount: 1}).catch(() => {});
+  await ev('mouseMoved', b.x, b.y, {button: 'left', buttons: 1}); await sleep(60); let at = b;
+  if (there && !await there()) { const [w, h] = size, sx = b.x < a.x ? -1 : 1, sy = b.y < a.y ? -1 : 1, go = async p => { for (let i = 1; i <= 4; i++) { await ev('mouseMoved', at.x + (p.x - at.x) * i / 4, at.y + (p.y - at.y) * i / 4, {button: 'left', buttons: 1}); await sleep(12); } at = p; await sleep(60); }; let ok = false;
+    for (const [p, q] of [[.32, .32], [-.32, -.32], [.32, -.32], [-.32, .32], [.45, 0], [-.45, 0], [0, .45], [0, -.45], [0, 0]]) { await go({x: b.x + sx * p * w, y: b.y + sy * q * h}); if (ok = await there()) break; } if (!ok) await go(b); }
+  await ev('mouseReleased', at.x, at.y, {button: 'left', clickCount: 1}).catch(() => {});
+}
+// The way of the mouse with the button held down: a line, a circle, a signature
+async function realPath(tabId, path) {
+  const ev = (type, p, o = {}) => cdp(tabId, 'Input.dispatchMouseEvent', {type, x: p.x, y: p.y, ...o}); await ev('mouseMoved', path[0]); await ev('mousePressed', path[0], {button: 'left', buttons: 1, clickCount: 1});
+  for (const p of path.slice(1)) { await ev('mouseMoved', p, {button: 'left', buttons: 1}); await sleep(4); } await ev('mouseReleased', path[path.length - 1], {button: 'left', clickCount: 1}).catch(() => {});
 }
 const VK = {Enter: 13, Escape: 27, Tab: 9, ' ': 32, Backspace: 8, Delete: 46, PageDown: 34, PageUp: 33, Home: 36, End: 35, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39};
 async function realKey(tabId, keys) {  // 'Enter', 'a', 'Control+a', 'Control+Shift+k'
@@ -399,7 +408,7 @@ async function realKey(tabId, keys) {  // 'Enter', 'a', 'Control+a', 'Control+Sh
   await cdp(tabId, 'Input.dispatchKeyEvent', {type: text ? 'keyDown' : 'rawKeyDown', ...k, ...(text ? {text} : {})});
   await cdp(tabId, 'Input.dispatchKeyEvent', {type: 'keyUp', ...k}).catch(() => {});
 }
-const landed = (tabId, frameId) => Promise.race([inject({target: {tabId, frameIds: [frameId || 0]}, func: () => globalThis.gbxLanded ? gbxLanded() : true}).then(x => x[0].result !== false), sleep(800).then(() => true)]).catch(() => true);
+const landed = (tabId, frameId) => Promise.race([inject({target: {tabId, frameIds: [frameId || 0]}, func: () => globalThis.gbxLanded ? gbxLanded() : true}).then(x => x[0].result === null ? true : x[0].result), sleep(1200).then(() => true)]).catch(() => true);
 // Is it still the very same page? A site may answer a search by loading the address it already had.
 const sameDoc = async (t, url) => { const tab = await chrome.tabs.get(t.tabId); if (tab.url !== url || tab.status === 'loading') return false;
   return inject({target: {tabId: t.tabId}, func: () => !!window.__gbxHere}).then(x => x[0].result).catch(() => false); };
@@ -427,9 +436,9 @@ async function openKept(t, frameId) {
 async function realDo(t, step, r) {
   const id = t.tabId, d = r.real, inPage = (func, args) => inject({target: {tabId: id, frameIds: [r.frameId || 0]}, func, args}).then(x => x[0].result);
   if (d.do === 'hover') return realMouse(id, d.x, d.y, false);
-  if (d.do === 'drag') return realDrag(id, d, d.to, t.mode !== 'fast');
+  if (d.do === 'drag') { const q = step.slots; return realDrag(id, d, d.to, t.mode !== 'fast', q && (() => inPage(q => { const x = gbxSeekDo(q.l[q.me], 'gap', q); return !x.ok || x.gap === q.to; }, [q]).catch(() => true)), q && [q.at[q.to].w, q.at[q.to].h]); } if (d.do === 'draw') return realPath(id, d.path);
   await realMouse(id, d.x, d.y, true, d.do); if (d.do === 'rightclick') return;
-  if (!await landed(id, r.frameId)) r.entry.note = 'The page moved under the mouse, so this was pressed by script.';
+  { const hit = await landed(id, r.frameId); if (hit === false) r.entry.note = 'The page moved under the mouse, so this was pressed by script.'; else if (hit === 'stayed') r.entry.note = 'The page asked whether to leave it. I stayed, and pressed again.'; }
   if (d.pick) { let spot = null; for (let i = 0; i < 8 && !spot; i++) { await sleep(150); spot = await inPage(v => gbxOption(v), [step.value]); }
     if (!spot) throw new Error('the opened list has no option \u201c' + step.value + '\u201d'); return realMouse(id, spot.x, spot.y); }
   if (d.do !== 'type' && d.do !== 'clear') return;
@@ -534,7 +543,7 @@ async function pageStep(t, step, o = {}) {
     if (ok !== true) return {ok: false, stop: true};
     if (pace.glide) await cursor(t, good, pace.glide);
     if (t.mode !== 'fast') overlay(t, 'working', 'Tsetlin agent: ' + step.text.slice(0, 60));
-    const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu', 'doubleclick', 'rightclick', 'drag'].includes(step.type) && await realOn(t);
+    const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu', 'doubleclick', 'rightclick', 'drag', 'draw'].includes(step.type) && await realOn(t);
     const presses = ['click', 'pick', 'submit', 'press', 'check', 'uncheck', 'doubleclick'].includes(step.type), sure = !!risk || step.sure; if (presses) await keepOpens(t, good.frameId, sure);
     if (real && step.type === 'press') { await realKey(t.tabId, step.key); act(t, {...good.entry, by: 'mouse'}); await settle(t.tabId, pace.after); return good; }
     if (o.mustGo) await inject({target: {tabId: t.tabId}, func: () => { window.__gbxHere = 1; }}).catch(() => {});
@@ -695,7 +704,10 @@ function twinOf(want, names, lang) {
 async function reach(t, step, o = {}) {
   const whole = o.timeout || Math.min(3, t.timeout), first = Math.min(0.6, whole);
   let r = await pageStep(t, step, {...o, noAsk: true, timeout: first}), twin = r.missing ? twinOf(step.target.text, r.names || [], r.lang) : '';
-  if (r.missing && !twin && whole > first) { r = await pageStep(t, step, {...o, noAsk: true, timeout: whole - first}); twin = r.missing ? twinOf(step.target.text, r.names || [], r.lang) : ''; }
+  // the name is right, only the kind of thing is another one: a "link" that is a coloured word, a "button" that is a link
+  if (r.missing && !twin && step.target.role && (r.names || []).some(x => gbxPlain(x).trim() === gbxPlain(step.target.text).trim())) { const k = await pageStep(t, {...step, target: {...step.target, role: ''}}, {...o, noAsk: true, timeout: 0.1}); if (k.ok || k.stop) return k; }
+  const still = r.missing && !twin && globalThis.gbxIdle && gbxWatched(t.tabId) ? await gbxIdle(t.tabId) : null;  // a page that has stood still for a while brings nothing new
+  if (r.missing && !twin && whole > first && !(still && still.ready === 'complete' && still.idle > 900 && !still.pending)) { r = await pageStep(t, step, {...o, noAsk: true, timeout: whole - first}); twin = r.missing ? twinOf(step.target.text, r.names || [], r.lang) : ''; }
   if (r.ok || r.stop || !r.missing) return r;
   if (twin) { E.log(t, {t: 'note', text: '\u201c' + twin + '\u201d says the same as \u201c' + step.target.text + '\u201d.'}); return pageStep(t, {...step, target: {...step.target, text: twin}}, {...o, timeout: 1}); }
   const g = {goal: 'use', q: step.target.text}, mem = {did: {}, fail: {}}, start = (await chrome.tabs.get(t.tabId)).url;
@@ -714,7 +726,7 @@ async function reach(t, step, o = {}) {
     else if (a === 'close_popup') k = await pageStep(t, {type: 'closepopup', text}, {timeout: 0.5});
     else if (a === 'open_menu') k = await pageStep(t, {type: 'openmenu', text}, {timeout: 0.5});
     else if (a === 'scroll_on') { k = await pageStep(t, {type: 'scroll', dir: 'down', times: 1, text}, {timeout: 1}); await sleep(350); }
-    else if (a === 'reload') { if (dry.some(x => x.typed)) k = {ok: false, why: 'Loading the page again would lose what was typed'}; else { await chrome.tabs.reload(t.tabId); await sleep(150); await settle(t.tabId); await calm(t); k = {ok: true}; } }
+    else if (a === 'reload') { if (dry.some(x => x.typed) || t.count || !t.loaded) k = {ok: false, why: 'Loading the page again would lose what was done there'}; else { await chrome.tabs.reload(t.tabId); await sleep(150); await settle(t.tabId); await calm(t); k = {ok: true}; } }
     else if (a === 'cookies') { const ok = await cookieWall(t); k = {ok, stop: !ok}; if (ok) leaveWall(t, hostOf((await chrome.tabs.get(t.tabId)).url)); }
     else if (a === 'ask_person') { if (!await humanWall(t)) return shutOut(t); k = {ok: true}; }
     else k = {ok: false, why: 'does not fit here'};
@@ -736,6 +748,8 @@ async function exec(t, s) {
   const cat = CAT_OF[s.type];
   const ask = async text => { const ok = await permit(t, cat, text || s.text); return ok === true; };
   const browser = (what, label) => { act(t, {what, kind: 'browser', label, rule: ''}); return {ok: true}; };
+  // the open page may have a small form that does just this ("Find nurse jobs in Oslo" on a page with What and Where): it comes before every skill that would leave the page
+  if (s.src && !s.tooled && !s.inGoal && ['search', 'findjobs', 'translate', 'lookfor', 'goal'].includes(s.type) && E.byTool) { s.tooled = 1; const r = await E.byTool(t, s.src); if (r && (r.ok || r.stop)) return r; }
   if (Object.hasOwn(E.steps, s.type)) return E.steps[s.type](t, s);
   const pageSteps = ['click', 'hover', 'clear', 'check', 'uncheck', 'select', 'press', 'scroll', 'read', 'find', 'waitfor', 'submit'];
   switch (s.type) {

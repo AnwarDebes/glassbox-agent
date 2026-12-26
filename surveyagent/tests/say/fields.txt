@@ -1,0 +1,80 @@
+# tool | sentence | which words go into which field
+currency | Convert 50 dollars to euros | Amount=50 ; From=USD ; To=EUR
+currency | How much is 200 pounds in Norwegian kroner? | Amount=200 ; From=GBP ; To=NOK
+currency | Convert 1,500 NOK to USD | Amount=1500 ; From=NOK ; To=USD
+currency | What is €20 in yen? | Amount=20 ; From=EUR ; To=JPY
+currency | Exchange 75.50 euros into British pounds | Amount=75.5 ; From=EUR ; To=GBP
+bmi | Calculate the BMI of someone who is 180 cm tall and weighs 80 kg | Height=180 ; Weight=80
+bmi | What is my BMI if I am 1.65 m and 58 kilos? | Height=165 ; Weight=58
+bmi | Work out the BMI of a 30 year old man, 180 cm, 95 kg | Age=30 ; Height=180 ; Weight=95
+bmi | BMI for 5'11" and 176 lbs | Height=180.34 ; Weight=79.832
+track | Track parcel 370712345678 | Tracking=370712345678
+track | Where is my package with number JD0146000032? | Tracking=JD0146000032
+track | Track my shipment RR123456785NO | Tracking=RR123456785NO
+movies | Search for action movies directed by Kirkland from year 1987 | Director=Kirkland ; Genre=action ; Year=1987
+movies | Find a comedy by Wilder from 1959 | Director=Wilder ; Genre=comedy ; Year=1959
+movies | Search for saga movies directed by Good from year 2003. | Director=Good ; Genre=saga ; Year=2003
+movies | Show me films from 1994 | Year=1994
+movies | Find thrillers directed by Hitchcock | Director=Hitchcock ; Genre=thrillers
+loan | What would I pay each month for a loan of $200,000 at 5% over 30 years? | Interest=5 ; Loan=200000 ; Term=30
+loan | Calculate a 15 year loan of 100000 dollars with 4.5 percent interest | Interest=4.5 ; Loan=100000 ; Term=15
+loan | I want to borrow $12k for 48 months at 7%. What do I pay a month? | Interest=7 ; Loan=12000 ; Term=4
+tip | Split a bill of $84 between 4 people with a 20% tip | Bill=84 ; People=4 ; Tip=20
+tip | Divide $120.50 by three people, 15% tip | Bill=120.5 ; People=3 ; Tip=15
+days | How many days are there between 1 March 2026 and 25 December 2026? | End=2026-12-25 ; Start=2026-03-01
+days | Count the days from 3 May 2026 to 9 June 2026 | End=2026-06-09 ; Start=2026-05-03
+units | How many kilometres are 26 miles? | From=miles ; To=kilometres ; Value=26
+units | Convert 5 kilometres to feet | From=kilometres ; To=feet ; Value=5
+units | What is 100 metres in feet? | From=metres ; To=feet ; Value=100
+jobs | Find nurse jobs in Oslo | What=nurse ; Where=Oslo
+jobs | Search for a job as a taxi driver in Bergen | What=taxi driver ; Where=Bergen
+jobs | Look for software developer jobs near Berlin | What=software developer ; Where=Berlin
+books | Look up books by Agatha Christie | Author=Agatha Christie
+books | Search the library for "The Old Man and the Sea" by Hemingway | Author=Hemingway ; Title=The Old Man and the Sea
+books | Find the book with ISBN 978-0-14-044913-6 | ISBN=978-0-14-044913-6
+books | Find a book called Dune by Frank Herbert | Author=Frank Herbert ; Title=Dune
+password | Generate a password with 20 characters and symbols | Length=20 ; Symbols=true
+password | Make a 16 character password without digits | Digits=false ; Length=16
+password | Create a 24 character password | Length=24
+translate | Translate "Good morning" into Spanish | To=Spanish ; Type=Good morning
+translate | How do you say good morning in Spanish? | To=Spanish ; Type=good morning
+translate | Translate "Where is the station?" from English to German | From=English ; To=German ; Type=Where is the station?
+flights | Find flights from Oslo to Rome on 5 May | Departure=2026-05-05 ; From=Oslo ; To=Rome
+currency | Delete my account | -
+jobs | Send my CV to Anna in Oslo | -
+books | Convert 50 dollars to euros | -
+track | How do I return a parcel? | -
+translate | What does this page cost? | -
+bmi | Is a BMI of 27 healthy? | -
+loan | Find the cheapest loan | -
+movies | Buy two tickets for Dune on Friday at 7 pm | -
+currency | What's 1 million yen in pounds? | Amount=1000000 ; From=JPY ; To=GBP
+currency | Change $35 to krone | Amount=35 ; From=USD ; To=NOK
+bmi | I weigh 72 kg and I am 1,78 m tall. What is my BMI? | Height=178 ; Weight=72
+bmi | Compute my BMI. Height 170 cm, weight 65 kg, age 41 | Age=41 ; Height=170 ; Weight=65
+loan | How much would a $25,000 car loan cost me per month over 5 years at 6.9%? | Interest=6.9 ; Loan=25000 ; Term=5
+loan | Monthly payment for 300,000 dollars, 25 years, 3.75% interest | Interest=3.75 ; Loan=300000 ; Term=25
+tip | The bill is $56 and we are 2 people. How much does each pay with a 10 percent tip? | Bill=56 ; People=2 ; Tip=10
+tip | Share 90 euros between 5 friends | Bill=90 ; People=5
+units | How far is a 10 kilometre run in miles? | From=kilometres ; To=miles ; Value=10
+units | How many feet are in 3 miles | From=miles ; To=feet ; Value=3
+jobs | Are there any jobs for electricians in Trondheim? | What=electricians ; Where=Trondheim
+jobs | Show me teacher vacancies in Madrid | What=teacher ; Where=Madrid
+books | Do you have anything by Haruki Murakami? | Author=Haruki Murakami
+books | Search for books written by Jane Austen | Author=Jane Austen
+movies | I want to see a western from 1966 directed by Leone | Director=Leone ; Genre=western ; Year=1966
+movies | Look up horror films by Carpenter | Director=Carpenter ; Genre=horror
+password | Give me a password of 32 characters with symbols but no digits | Digits=false ; Length=32 ; Symbols=true
+translate | What is "thank you" in Norwegian? | To=Norwegian ; Type=thank you
+translate | Translate I love you to French | To=French ; Type=I love you
+days | How long is it from 10 April 2026 until 1 June 2026? | End=2026-06-01 ; Start=2026-04-10
+days | How many days between Jan 5, 2026 and Feb 9, 2026? | End=2026-02-09 ; Start=2026-01-05
+track | Check the status of my parcel with tracking number 1Z999AA10123456784 | Tracking=1Z999AA10123456784
+flights | Search for a flight to Paris from London leaving 14 June | Departure=2026-06-14 ; From=London ; To=Paris
+books | What are the opening hours of the library? | -
+movies | Which film won the Oscar in 1994? | -
+jobs | Write a cover letter for the job in Oslo | -
+currency | Who is the president of France? | -
+password | Change my password to Rosebud77x | -
+tip | Leave a tip of 5 dollars for Anna | -
+films2 | Search for drama movies directed by Case from year 2007. | Director=Case ; Movie=drama ; Released=2007

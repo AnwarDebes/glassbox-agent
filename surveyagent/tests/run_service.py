@@ -111,9 +111,10 @@ async def main():
         await rig.until("() => E.tasks[0].count > 30", 30)
         await asyncio.sleep(3.2)
         was = await rig.js("() => E.tasks[0].count")
-        folder = rig.folder
+        folder, rig.mine = rig.folder, False  # the profile stays
         await rig.stop()
         rig = await Rig(pw, folder).start()
+        rig.mine = True
         r = await rig.until("() => { const t = E.tasks.find(t => /Repeat/.test(t.text)); return t && t.status === 'done' && !t.old ? {count: t.count, log: JSON.stringify(t.log.slice(-60)), taken: t.taken} : null; }", 60)
         cart = await rig.js("async () => 0") if not r else None
         kept = await rig.js("() => [E.facts.map(f => f.value), E.plans.length, E.set.notify]")

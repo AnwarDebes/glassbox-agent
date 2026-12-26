@@ -1,5 +1,5 @@
 """What the browser tests share: the extension in a real browser, a site on this computer, and the agent in the background."""
-import asyncio, functools, http.server, os, shlex, shutil, tempfile, threading
+import asyncio, base64, functools, http.server, json, os, shlex, shutil, tempfile, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -8,11 +8,26 @@ RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks
   Object.assign(E.set, {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', real: true, timeout: 6, notify: false}); E.set.guard.cookies = 'ask'; E.tally = {day: '', n: 0}; E.changed(); }"""
 
 
-def serve(folder):
+def serve(folder, login=""):
+    """the pages of a folder. With login="name:password" everything under /private/ is asked for it by the browser itself (HTTP login)"""
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *x):
             pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
+
+        def do_GET(self):
+            if login and "/private/" in self.path:
+                if self.headers.get("Authorization") != "Basic " + base64.b64encode(login.encode()).decode():
+                    self.send_response(401)
+                    self.send_header("WWW-Authenticate", 'Basic realm="Members"')
+                    self.send_header("Content-Length", "26")
+                    self.end_headers()
+                    self.wfile.write(b"<h1>401 Unauthorized</h1>\n")
+                    return
+                self.path = self.path.replace("/private/", "/")
+            super().do_GET()
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 128  # several browsers load their pages at the same moment
+    srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
@@ -21,6 +36,7 @@ class Rig:
     """One browser with the extension. js() runs in the background worker, also right after it was killed."""
     def __init__(self, pw, folder=None, shown=False, size=(1280, 900)):
         self.dead = []  # workers that were killed: the driver may go on listing them, and they never answer again
+        self.line = None  # a direct line to a worker that came back while the driver did not notice
         self.pw, self.folder, self.shown, self.size, self.mine = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size, not folder
 
     async def start(self):
@@ -50,17 +66,48 @@ class Rig:
                 alive = [w for w in self.ctx.service_workers if w not in self.dead]
                 if alive:
                     return await alive[-1].evaluate(what, arg)
+                if self.dead and k % 10 == 9:
+                    return await self.direct(what, arg)
+            except LookupError:
+                pass
             except Exception as e:  # noqa: BLE001
                 if not patient or not any(x in str(e) for x in ("closed", "destroyed", "Target", "not defined", "crashed")):
                     raise
             await asyncio.sleep(0.05)
         raise RuntimeError("the background worker did not come back")
 
+    async def direct(self, what, arg):
+        """The same as js(), past the driver: it does not always see a worker that was started again."""
+        if not self.line:
+            cdp = await self.ctx.new_cdp_session(self.ctx.pages[0])
+            t = next((t for t in (await cdp.send("Target.getTargets"))["targetInfos"] if t["type"] == "service_worker" and self.id in t["url"]), None)
+            if not t:
+                raise LookupError
+            line = self.line = {"cdp": cdp, "n": 0, "wait": {}}
+            cdp.on("Target.receivedMessageFromTarget", lambda e: (lambda m: line["wait"].pop(m.get("id")).set_result(m) if m.get("id") in line["wait"] else None)(json.loads(e["message"])))
+            line["id"] = (await cdp.send("Target.attachToTarget", {"targetId": t["targetId"], "flatten": False}))["sessionId"]
+        line = self.line
+        line["n"] += 1
+        n, answer = line["n"], asyncio.get_running_loop().create_future()
+        line["wait"][n] = answer
+        code = f"(async a => {{ await E.ready; return ({what})(a); }})({json.dumps(arg)})"
+        try:
+            await line["cdp"].send("Target.sendMessageToTarget", {"sessionId": line["id"], "message": json.dumps({"id": n, "method": "Runtime.evaluate", "params": {"expression": code, "awaitPromise": True, "returnByValue": True}})})
+            m = await asyncio.wait_for(answer, 30)
+        except Exception:  # noqa: BLE001
+            self.line = None
+            raise LookupError
+        r = m.get("result", {})
+        if r.get("exceptionDetails"):
+            raise RuntimeError(str(r["exceptionDetails"].get("exception", {}).get("description") or r["exceptionDetails"])[:400])
+        return r.get("result", {}).get("value")
+
     async def kill(self):
         """The worker goes away in the middle of whatever it is doing, as in a crash."""
         cdp = await self.ctx.new_cdp_session(self.ctx.pages[0])
         n = 0
         self.dead += [w for w in self.ctx.service_workers if w not in self.dead]
+        self.line = None
         for t in (await cdp.send("Target.getTargets"))["targetInfos"]:
             if t["type"] == "service_worker" and self.id in t["url"]:
                 await cdp.send("Target.closeTarget", {"targetId": t["targetId"]})

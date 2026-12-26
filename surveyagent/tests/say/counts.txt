@@ -1,0 +1,25 @@
+# how many of what from a menu | read as
+Order 3 items that are peanuts | 3 of the peanuts and order
+Order 2 items that are gluten-free | 2 of the gluten-free and order
+Order 3 vegan dishes | 3 of the vegan and order
+Order one of each item: Grilled Pork Tenderloin, Tofu and Vegetable stone pot | Grilled=1 Tofu=1 and order
+Order two of each: Garlic bread and Chocolate cake | Garlic=2 Chocolate=2 and order
+Order two garlic breads and a chocolate cake | Garlic=2 Chocolate=1 and order
+I'd like 3 coffees and one cheese wheel please | Coffee=3 Cheese=1
+Get me 2x Chicken wings, 1x Coffee | Chicken=2 Coffee=1
+Add another coffee | Coffee+1
+Add 2 more blue mugs to my cart | Blue+2
+Remove the garlic bread from my order | Garlic-all
+Remove one coffee | Coffee-1
+Set Coffee to 4 | -
+Buy four blue mugs and check out | Blue=4 and order
+Order Spinach and goat cheese dip x 2, Coffee x3 | Spinach=2 Coffee=3 and order
+Order a couple of ice cream sundaes | Ice=2 and order
+Order a pizza | -
+Order two garlic breads and a pizza | -
+Order the cheapest dish | -
+Add the blue mug to my wish list | -
+How many coffees are there? | -
+Order half a dozen chicken wings | Chicken=6 and order
+Order 3 dairy items and a coffee | -
+Delete the coffee review | -

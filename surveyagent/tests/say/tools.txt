@@ -1,0 +1,15 @@
+# the small tools of fields.txt: name | what the page says | label:kind:options …
+currency | Currency converter. Convert | Amount:number | From:select:EUR – Euro/GBP – British pound/JPY – Japanese yen/NOK – Norwegian krone/USD – US dollar | To:select:EUR – Euro/GBP – British pound/JPY – Japanese yen/NOK – Norwegian krone/USD – US dollar
+bmi | BMI calculator. Calculate | Height (cm):number | Weight (kg):number | Age:number
+track | Follow your parcel. Track | Tracking number
+movies | Movie search. Search | Director | Year | Genre
+loan | Loan calculator. Calculate | Loan amount ($) | Interest rate (% a year) | Term in years
+tip | Split the bill. Work it out | Bill | Tip % | People:number
+days | Days between two dates. Count the days | Start date:date | End date:date
+units | Length converter | Value:number | From:select:kilometres/miles/metres/feet | To:select:kilometres/miles/metres/feet
+jobs | Find your next job. Find jobs | What (title, company) | Where (city, region)
+books | Library catalogue. Search | Title | Author | ISBN
+password | Password generator. Generate | Length:number | Symbols:check | Digits:check
+translate | Translator. Translate | From:select:Detect language/English/German/Norwegian/Spanish | To:select:English/French/German/Norwegian/Spanish | Type or paste a text:area
+films2 | Go! | Movie Genre | Released Date | Director Name
+flights | Search flights. Search | From | To | Departure date:date

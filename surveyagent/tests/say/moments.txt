@@ -1,0 +1,34 @@
+# "do it when …" | what # when (- = no moment)
+Buy RJS stock when the price is less than $42.60. | Buy RJS stock # number price < 42.6 money
+When the timer reaches 10, click Stop | click Stop # number timer = 10
+Click Stop as soon as the timer reaches 0:10 | Click Stop # number timer = 10 time
+Press the button as soon as it turns green | Press the button # color green
+Click Continue once it is enabled | Click Continue # enabled
+Click "Continue" when the Continue button is enabled | Click “Continue” # enabled Continue
+When it says "Ready", press Start | press Start # text Ready
+Wait for the results to appear, then open the first one | open the first one # shown results
+Wait until the download is ready and click Download | click Download # ready download
+Buy it when it is back in stock | Buy it # stock
+Buy the lamp if it costs less than 200 | -
+Buy the lamp if the price is less than 200 | Buy the lamp # number price < 200 once
+Buy the lamp unless the price is above 200 kr | Buy the lamp # number price > 200 money once not
+Sell the shares if the price goes above 120 | Sell the shares # number price > 120 once
+Tell me when the price is below 40 | -
+Pause the video when it reaches 1:30 | Pause the video # number = 90 time
+Book a table as soon as one is available | Book a table # stock one
+Order it when the price drops to 1,299 dollars or less | Order it # number price <= 1299 money
+Refresh the page when the status changes to "Done" | Refresh the page # text status Done
+Close the window when the upload is finished | Close the window # ready upload
+Send Tom a message when you are done | -
+What do I do when the lamp is red? | -
+Click OK when the dialog appears | Click OK # shown dialog
+When the spinner disappears, press Next | press Next # gone spinner
+Add the event when I have time | -
+Press Stop when the counter hits 7 | Press Stop # number counter = 7
+As soon as the temperature rises above 30 degrees, turn on the fan | turn on the fan # number temperature > 30
+Wait until it says Go, then click the button | click the button # text Go
+Show the mails from when I was in Rome | -
+Buy two mugs when there is a sale | -
+If my PayPal Credit balance is over $1,000, make a $500 payment on it. Otherwise just pay the minimum due. Then turn off autopay. | make a $500 payment on it # number PayPal Credit balance > 1000 money once else pay the minimum due after turn off autopay
+If the lamp is in stock, add it to my cart, otherwise add the red mug | add it to my cart # stock lamp once else add the red mug
+Turn off the lights after the movie is over | Turn off the lights # ready movie

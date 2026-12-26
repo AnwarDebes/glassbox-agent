@@ -1,0 +1,15 @@
+# words the website uses for its controls and fields | an order | the same order in the words of the website (- = nothing to change)
+Delete draft, Compose, Inbox, Search mail | Bin the draft to Anna | Delete the draft to Anna
+Remove, Sofa, Lamp, Checkout | Get rid of the couch | Get rid of the sofa
+Edit profile, Display name, Save | Alter my nickname to "Bo couch" | Edit my name to "Bo couch"
+Send, Discard | Dispatch the message | Send the message
+Cancel plan, Upgrade | Terminate my membership | Cancel my membership
+Delete, Invoices | Throw the old invoice away | delete the old invoice 
+Add to cart, Pants, Shirts | Put the trousers in the trolley | Put the pants in the cart
+Play, Start, Pause | Commence the video | Start the video
+Mute, Leave | Silence the group | Mute the group
+Settings | Open settings | -
+Block @sam, Mute @sam, more, Report | click on the Share via DM button | -
+Buy now, Sort by | Order the list by price | -
+Mute, Block | Hush the thread | Mute the thread
+Edit profile, Remove photo | Amend my bio | Edit my bio

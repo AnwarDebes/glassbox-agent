@@ -23,7 +23,7 @@ WAITS = ("needs-you", "waiting", "paused")
 
 async def main():
     ok = Checks()
-    srv, base = serve(HERE / "forms")
+    srv, base = serve(HERE / "forms", login="aiko:secret-9")
     async with async_playwright() as pw:
         rig = await Rig(pw).start()
         store = await rig.ctx.new_page()
@@ -47,7 +47,7 @@ async def main():
             return r
 
         async def run(page, text, limit=60, **o):
-            p, tid = await rig.tab(page if page.startswith("http") else base + "/" + page)
+            p, tid = await rig.tab(page if page.startswith(("http", "chrome:")) else base + "/" + page)
             tk = await rig.js("([text, tid, o]) => { const t = E.create(text, {tabId: tid, interactive: true, ...o}); E.start(t); return t.id; }", [text, tid, o])
             await rig.until("id => !!E.task(id).ended", limit, tk)
             r = await view(tk)
@@ -135,6 +135,36 @@ async def main():
             await begin()
             r = await run("delete.html", "Click Frobnicate")
             silent("a name that does not exist: it ends with a reason", r, r["status"] in ("failed", "done"), await got())
+
+        @test("in the way")
+        async def _():
+            here = "127.0.0.1"
+            await begin(facts=[("username", "aiko", here), ("password", "secret-9", here)])
+            r = await run("home.html", f"Open {base}/private/delete.html and click Publish")
+            silent("a login window of the browser itself: answered from Memory", r, await got("publish") is not None and r["status"] == "done", await got())
+            ok("and never written down", "secret-9" not in json.dumps([r["log"], r["out"]]), r["log"])
+            await begin()
+            r = await run("home.html", f"Open {base}/private/delete.html and click Publish", 40)
+            silent("the same without a login in Memory: closed, and told", r, r["status"] == "failed" and "window of the browser" in said(r), await got())
+            await begin(facts=[("username", "aiko", here), ("password", "wrong-1", here)])
+            r = await run("badlogin.html", "Log in")
+            silent("a wrong password: not tried over and over", r, r["status"] == "failed" and ((await got("times")) or {}).get("tried", 0) <= 2 and "did not take" in said(r), await got())
+            await begin()
+            r = await run("promptly.html", "Rename the folder to Holidays")
+            silent("a page that asks in a box of its own: answered", r, (await got("prompt") or {}).get("n") == "Holidays", await got())
+            await begin()
+            r = await run("alertload.html", "Click Read the story")
+            silent("a message box while the page loads: closed", r, await got("story") is not None, await got())
+            await begin()
+            t0 = time.time()
+            r = await run("sms.html", FILL)
+            silent("a code that went to the phone: it does not wait for it", r, "phone" in said(r) and time.time() - t0 < 20, await got())
+            await begin()
+            r = await run("lamps.html", "For each lamp, open it and read the price")
+            silent("one page of a list wants a human: the others are done", r, "40" in said(r) and "60" in said(r), None)
+            await begin()
+            r = await run("chrome://version/", f"Open {base}/delete.html and click Publish")
+            silent("started on a page that belongs to Chrome", r, await got("publish") is not None, await got())
 
         @test("rules")
         async def _():

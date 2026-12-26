@@ -1,0 +1,84 @@
+# orders for the hands | how they are read (- = the page has to explain it)
+Click the "Save" button | press {t:{kind:button,name:Save,quoted:true}}
+Press the third button | press {t:{nth:3,kind:button}}
+Double-click the photo | press {t:{kind:image},how:doubleclick}
+Right-click the file "Report" | press {t:{kind:file,name:Report,quoted:true},how:rightclick}
+Click the red circle, then the blue square | press {t:{color:red,kind:circle}}  press {t:{color:blue,kind:square}}
+Click the smallest circle | press {t:{size:-2,kind:circle}}
+Click the button in the bottom right corner | press {t:{half:bottom right,kind:button}}
+Tick "Newsletter" and "Offers", then press Submit | tick {t:{name:Newsletter,quoted:true}}  tick {t:{name:Offers,quoted:true}}  submit {name:Submit}
+Untick all the boxes | untick {t:{all:true,kind:box,many:true}}
+Check every box except "Spam" | tick {t:{but:{name:Spam,quoted:true},all:true,kind:box}}
+Choose "Norway" from the list and press Next | choose {v:[Norway],t:{kind:list}}  submit {name:Next}
+Select nothing and press Done | none  submit {name:Done}
+Pick 14 May 2026 as the date and press Submit | choose {v:[14 May 2026],as:date,t:null}  submit {name:Submit}
+Set the slider to 40 | choose {v:[40],t:{kind:slider}}
+Set the volume slider to 7 and press OK | choose {v:[7],t:{kind:slider,name:volume}}  submit {name:OK}
+Drag the small box into the large box | drag {t:{size:-1,kind:box},to:{size:1,kind:box}}
+Drag "Milk" to the "Done" column | drag {t:{name:Milk,quoted:true},to:{kind:column,name:Done,quoted:true}}
+Drag the blue circle to the left | drag {t:{color:blue,kind:circle},dir:left}
+Move the card "Tent" to the top of the list | drag {t:{kind:card,name:Tent,quoted:true},spot:top}
+Drag the smaller box so that it is completely inside the larger box | drag {t:{size:-2,kind:box},to:{size:2,kind:box}}
+Sort the numbers in ascending order | sort {t:{kind:number,many:true},down:false}
+Put the cards in alphabetical order | sort {t:{kind:card,many:true},down:false}
+Type "hello" in the search field and press Enter | type {v:{lit:hello},t:{kind:search}}  press {t:{name:Enter}}
+Enter the username "anna" and the password "x7" and press Log in | type {v:{lit:anna,as:username},t:{kind:text,name:username}}  type {v:{lit:x7,as:password},t:{kind:password,name:password}}  submit {name:Log in}
+Type the word below into the text field and press Submit | type {v:{shown:true},t:{kind:text}}  submit {name:Submit}
+Copy the text in the first box and paste it into the second one | copy {v:{unit:text,from:{nth:1,kind:box}}}  type {v:{that:true},t:{nth:2,kind:text}}
+Enter the 3rd word of the paragraph into the text box | type {v:{unit:word,nth:3,from:{kind:paragraph}},t:{kind:text}}
+Write the text in upper case and press Submit | type {v:{shown:true,letters:upper},t:null}  submit {name:Submit}
+Scroll to the bottom of the page | scroll {t:null,to:bottom}
+Scroll the text area to the top | scroll {t:{kind:area},to:top}
+Select the word "river" in the text and press Done | press {t:{in:{kind:content},kind:word,name:river,quoted:true}}  submit {name:Done}
+Find "Anna" in the list and click the star next to it | find {t:{in:{kind:list},name:Anna,quoted:true}}  press {t:{near:{rel:by,text:Anna},name:star}}
+Open the "Billing" section and click "Invoices" | open {t:{kind:section,name:Billing,quoted:true}}  press {t:{name:Invoices,quoted:true}}
+Expand the tree and click the file "notes.txt" | open {t:{kind:tree}}  press {t:{kind:file,name:notes.txt,quoted:true}}
+Click on tab 2 and then on the link "Prices" | press {t:{kind:tab,name:2}}  press {t:{kind:link,name:Prices,quoted:true}}
+Click File, then Export > PDF | press {t:{name:File}}  path {v:[Export,PDF]}
+Click OK in the dialog | press {t:{in:{kind:dialog},name:OK}}
+Close the dialog with the x | close {t:{kind:dialog},by:x}
+Close the pop-up | close {t:{kind:dialog}}
+Press the button until it says "Ready" | again {t:{kind:button},shows:Ready}
+Draw a line from the top left corner to the bottom right corner | -
+Draw a circle around the red dot | draw {what:circle,way:,t:{color:red,kind:dot}}
+Resize the text area so that it is as wide as possible | -
+Click the numbers in ascending order | row {t:{kind:number,many:true,all:true},down:false}
+How many yellow circles are there? | count {v:{count:{color:yellow,kind:circle,many:true}}}
+Solve the equation and type the answer | copy {v:{solve:true}}  type {v:{solve:true},t:null}
+What is 5 + 7? Enter the result | -
+Turn the dial until it shows 4 | -
+Make the word "big" bold in the editor and press Save | style {v:big,how:bold}  submit {name:Save}
+Guess the number between 1 and 100 | guess {from:1,to:100}
+Click the word "sea" | press {t:{kind:word,name:sea,quoted:true}}
+Hover over the picture | hover {t:{kind:image}}
+Put the cursor in the message box | focus {t:{kind:text,name:message}}
+Choose the colour green in the picker and press Submit | choose {v:[green],t:{kind:color}}  submit {name:Submit}
+Click the picture of the cat | press {t:{near:{rel:of,text:cat},kind:image}}
+Select the 2nd and the 4th item | press {t:{nth:2,kind:item}}  press {t:{nth:4,kind:item}}
+Press + until the number is 5 | again {t:{name:+},shows:5}
+Click on the grid at (2,3) | grid {x:2,y:3}
+Click the 4th result | press {t:{nth:4,kind:result}}
+Click the button 3 times | again {t:{kind:button},times:3}
+Press Next twice | again {t:{name:Next},times:2}
+Keep pressing the button until it turns green | again {t:{kind:button},shows:green}
+Scroll down | scroll {t:null,by:down}
+Scroll to the top | scroll {t:null,to:top}
+Tick all the boxes except "A" and "B" | tick {t:{but:[{name:A,quoted:true},{name:B,quoted:true}],all:true,kind:box,many:true}}
+Click "A", "B" and "C" | press {t:{name:A,quoted:true}}  press {t:{name:B,quoted:true}}  press {t:{name:C,quoted:true}}
+Click the first, third and last checkbox | tick {t:{nth:1,kind:checkbox}}  tick {t:{nth:3,kind:checkbox}}  tick {t:{nth:-1,kind:checkbox}}
+Select the 1st and 3rd options | press {t:{nth:1,kind:option,many:true}}  press {t:{nth:3,kind:option,many:true}}
+Untick "Sound" | untick {t:{name:Sound,quoted:true}}
+Press the button labeled "Go" five times | again {t:{kind:button,name:Go,quoted:true},times:5}
+Hover over "Products" and click "Lamps" | hover {t:{name:Products,quoted:true}}  press {t:{name:Lamps,quoted:true}}
+Click Save then Close | submit {name:Save}  press {t:{name:Close}}
+Click on the trash icon to delete it | press {t:{kind:icon,name:trash}}
+Put "hello" in the text field | type {v:{lit:hello},t:{kind:text}}
+Put 5 in the number field | type {v:{lit:5},t:{kind:spinner}}
+Insert 12/04/2026 in the date field | type {v:{lit:12/04/2026},t:{kind:date}}
+Put "Anna" in "First name" | type {v:{lit:Anna},t:{name:First name,quoted:true}}
+For the user @sam, click on the "Share" button | press {t:{kind:button,name:Share,quoted:true,near:{rel:by,text:@sam}}}
+Click the "Like" button on all posts by @sam and then click Submit | press {t:{on:{near:{rel:by,text:@sam},all:true,kind:post,many:true},kind:button,name:Like,quoted:true}}  submit {name:Submit}
+Switch between the tabs to find and click on the link "Prices" | press {t:{kind:link,name:Prices,quoted:true},through:tab}
+Mark the numbers below as odd or even and press submit when done | class {t:{kind:number,many:true,all:true},as:[odd,even]}  submit {name:submit}
+Select words similar to start and click Submit | like {v:start}  submit {name:Submit}
+Find the word that comes last | -

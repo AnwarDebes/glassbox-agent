@@ -50,11 +50,14 @@
   // Where the browser's own mouse should press: a spot in view where this control is really on top, in the
   // coordinates of the whole tab. Null when it is covered, or in a frame whose place on the page cannot be read.
   // where something is let go: on another thing, before or after it, or some pixels away
-  const dropSpot = (to, from) => { if (!to) return null; if (to.dx !== undefined || to.dy !== undefined) return from && {x: from.x + (to.dx || 0), y: from.y + (to.dy || 0)}; const e = globalThis.gbxEyesEl && gbxEyesEl(to); if (!e) return null; const r = e.target.getBoundingClientRect(); return {x: r.left + r.width / 2, y: to.side === 'before' ? r.top + 3 : to.side === 'after' ? r.bottom - 3 : r.top + r.height / 2}; };
+  const dropSpot = (to, from) => { if (!to) return null; if (to.dx !== undefined || to.dy !== undefined) return from && {x: from.x + (to.dx || 0), y: from.y + (to.dy || 0)}; const e = globalThis.gbxEyesEl && gbxEyesEl(to); if (!e) return null; const r = e.target.getBoundingClientRect(); if (to.x !== undefined) return {x: r.left + to.x, y: r.top + to.y}; return {x: r.left + r.width / 2, y: to.side === 'before' ? r.top + 3 : to.side === 'after' ? r.bottom - 3 : r.top + r.height / 2}; };
   // the same by script: for pages that listen to the pointer, and for those that use the browser's own drag and drop
   const carry = async (el, a, b) => { const at = (type, p, on, o = {}) => (on || el).dispatchEvent(new (/^pointer/.test(type) ? PointerEvent : /^drag|^drop/.test(type) ? DragEvent : MouseEvent)(type, {bubbles: true, cancelable: true, composed: true, view: window, clientX: p.x, clientY: p.y, screenX: p.x, screenY: p.y, buttons: 1, ...o})), wait = ms => new Promise(r => setTimeout(r, ms)), over = p => document.elementFromPoint(p.x, p.y) || document.body, own = el.closest('[draggable=true]');
     at('pointerdown', a); at('mousedown', a); if (own) { const d = new DataTransfer(), o = {dataTransfer: d}; at('dragstart', a, own, o); await wait(30); const x = over(b); at('dragenter', b, x, o); at('dragover', b, x, o); await wait(30); at('dragover', b, x, o); at('drop', b, x, o); at('dragend', b, own, o); return; }
     for (let i = 1; i <= 8; i++) { const p = {x: a.x + (b.x - a.x) * i / 8, y: a.y + (b.y - a.y) * i / 8}, x = over(p); at('pointermove', p, x); at('mousemove', p, x); await wait(16); } const x = over(b); at('pointerup', b, x, {buttons: 0}); at('mouseup', b, x, {buttons: 0}); };
+  // the same press by script, at one place inside a thing
+  const pressAt = p => { const el = document.elementFromPoint(p.x, p.y) || document.body, at = (k, o = {}) => el.dispatchEvent(new (/^pointer/.test(k) ? PointerEvent : MouseEvent)(k, {bubbles: true, cancelable: true, composed: true, view: window, clientX: p.x, clientY: p.y, screenX: p.x, screenY: p.y, ...o})); at('pointermove'); at('mousemove'); at('pointerdown', {buttons: 1}); at('mousedown', {buttons: 1}); at('pointerup'); at('mouseup'); at('click'); };
+  const inside = (t, p) => { const r = t.getBoundingClientRect(); return {x: r.left + p.x, y: r.top + p.y}; };
   globalThis.gbxSpot = t => {
     let dx = 0, dy = 0;
     try { for (let w = window; w !== w.top; w = w.parent) { const f = w.frameElement; if (!f) return null; const r = f.getBoundingClientRect(); dx += r.left + f.clientLeft; dy += r.top + f.clientTop; } } catch (e) { return null; }
@@ -71,9 +74,17 @@
   };
   // Did the press land where it was meant to? The page is asked afterwards; when it moved in between, the control
   // is pressed by script instead, once. A page that has already gone elsewhere answers nothing, which is fine.
-  globalThis.gbxAim = t => { globalThis.__gbxLand = {t, hit: false};
-    addEventListener('mousedown', e => { if (__gbxLand && __gbxLand.t === t && e.isTrusted && e.composedPath().includes(t)) __gbxLand.hit = true; }, {capture: true, once: true}); };
-  globalThis.gbxLanded = () => { const l = globalThis.__gbxLand; globalThis.__gbxLand = null; if (!l || l.hit || !l.t.isConnected) return true; l.t.click(); return false; };
+  globalThis.gbxAim = t => { const l = globalThis.__gbxLand = {t, hit: false, click: false, over: new AbortController()}, o = {capture: true, signal: l.over.signal};
+    addEventListener('mousedown', e => { if (e.isTrusted && e.composedPath().includes(t)) l.hit = true; }, {...o, once: true}); addEventListener('click', e => { if (e.composedPath().includes(t)) l.click = true; }, o); };
+  // Did the press arrive? Leaving a field can move the page (a fault is shown, a line is added) or bring up a box, and the button is gone from under
+  // the mouse before it is let go: then it is pressed once more by script. A box that asks whether to leave the page is told to stay first.
+  const LEAVE = /(?<!\p{L})(?:leave|exit|unsaved|not (?:been )?saved|discard|lose (?:your|all|any|the)|abandon|forlat\w*|ulagre\w+|ikke (?:er )?lagret|l\u00e4mna|ospara\w+|inte sparad\w*|verlassen|ungespeichert\w*|nicht gespeichert\w*|verwerfen|verlaten|niet opgeslagen|quitter|non enregistr\w+|abandonner|salir|sin guardar|descartar|perder\w*|sair|n\u00e3o (?:foram )?(?:salv|guard)\w+|uscire|non (?:\w+ )?salvat\w+|abbandonare)(?!\p{L})/iu;
+  const STAY = /^(?:cancel|no|no,? thanks?|stay.{0,24}|keep \p{L}+|go back|continue editing|avbryt|nei|nej|bli .{0,16}|fortsett .{0,16}|abbrechen|nein|(?:hier )?bleiben|annuler|non|rester.{0,16}|cancelar|quedar\w*.{0,16}|permanecer.{0,16}|seguir .{0,16}|annulla|resta.{0,16}|rimani.{0,16}|n\u00e3o|ficar.{0,16}|continuar .{0,16}|annuleren|nee|blijven)$/iu;
+  globalThis.gbxLanded = async () => { const l = globalThis.__gbxLand; globalThis.__gbxLand = null; if (!l) return true; const end = x => { l.over.abort(); return x; }; if (!l.t.isConnected || (l.hit && l.click)) return end(true); if (!l.hit) { end(); l.t.click(); return false; }
+    await new Promise(f => setTimeout(f, 30)); if (l.click || !l.t.isConnected || l.t.disabled) return end(true); const free = () => { const r = l.t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, e = r.width && document.elementFromPoint(x, y); return !!e && (l.t.contains(e) || (e.contains(l.t) && !e.matches('body,html'))); }; end();
+    if (!free()) { let stay = null; for (const b of document.querySelectorAll('button,[role=button],a,input[type=button],input[type=submit]')) { if (!STAY.test(String(b.value || b.innerText || '').trim())) continue; const r = b.getBoundingClientRect(), e = r.width && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!e || !b.contains(e)) continue; for (let a = b.parentElement, k = 0; a && k < 5 && a !== document.body; a = a.parentElement, k++) { const s = String(a.innerText || ''); if (s.length > 500) break; if (LEAVE.test(s)) { stay = b; break; } } if (stay) break; }
+      if (!stay) return true; stay.click(); for (let k = 0; k < 15 && !free(); k++) await new Promise(f => setTimeout(f, 20)); if (!free()) return true; l.t.click(); return 'stayed'; }
+    l.t.click(); return false; };
   // Is a cookie question lying over this control? The person decides that before the agent goes on.
   globalThis.gbxWall = t => { if (gbxSpot(t)) return ''; const r = t.getBoundingClientRect(); if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) return '';
     let e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
@@ -243,18 +254,23 @@
       // Real input: say where to press, and the engine presses there with the browser's own mouse and keyboard.
       const hard = isSel || (a === 'type' && /^(date|time|month|week|datetime-local|color|range)$/.test(c.itype));
       if (o.real && !hard && a !== 'scrollto') {
-        const spot = gbxSpot(target), what = a === 'check' || a === 'uncheck' ? (c.checked !== (a === 'check') ? 'click' : '') : a === 'select' ? (c.checked && c.kind !== 'combo' ? '' : 'click') : a;
-        if (a === 'drag') { const b = dropSpot(step.to, spot); if (spot && b) return {ok: true, entry, at, real: {do: 'drag', ...spot, to: b, id: c.id}}; }
+        // a menu that slides in, a section that opens: pressed is what stands still
+        if (!document.hidden) { let r0 = target.getBoundingClientRect(); for (let k = 0; k < 28; k++) { await sleep(k ? 30 : 17); const r1 = target.getBoundingClientRect(); if (Math.abs(r0.left - r1.left) + Math.abs(r0.top - r1.top) + Math.abs(r0.width - r1.width) + Math.abs(r0.height - r1.height) < 0.6) break; r0 = r1; } }
+        const spot = step.spot ? inside(target, step.spot) : gbxSpot(target), what = a === 'check' || a === 'uncheck' ? (c.checked !== (a === 'check') ? 'click' : '') : a === 'select' ? (c.checked && c.kind !== 'combo' ? '' : 'click') : a;
+        if (a === 'draw') return {ok: true, entry, at, real: {do: 'draw', path: step.path.map(p => inside(target, p)), id: c.id}};
+        if (a === 'drag') { const b = dropSpot(step.to, spot); if (spot && b && !el.closest('[draggable=true]')) return {ok: true, entry, at, real: {do: 'drag', ...spot, to: b, id: c.id}}; }
         else if (spot && what && what !== 'hover') gbxAim(target);
         if (spot && what && a !== 'drag') return {ok: true, entry, at, real: {do: what, ...spot, id: c.id, pick: a === 'select' && c.kind === 'combo', blank: !!(el.closest && el.closest('a[target=_blank]'))}};
         if (what) entry.note = 'Something covers this control, so it was used by script instead of the mouse.';
       }
       const link = a === 'click' && (el.closest ? el.closest('a[href]') : null);
       if (link && link.target === '_blank' && /^https?:|^file:/.test(link.href)) return {ok: true, entry, at, openTab: link.href};
-      if (a === 'click') click(target);
+      if (a === 'draw') { const p = step.path.map(p => inside(target, p)), at = (k, q, on, b) => (document.elementFromPoint(q.x, q.y) || on).dispatchEvent(new MouseEvent(k, {bubbles: true, cancelable: true, composed: true, view: window, clientX: q.x, clientY: q.y, buttons: b})); at('mousedown', p[0], target, 1); for (const q of p.slice(1)) { at('mousemove', q, target, 1); await sleep(4); } at('mouseup', p[p.length - 1], target, 0); }
+      else if (a === 'click' && step.spot) pressAt(inside(target, step.spot));
+      else if (a === 'click') click(target);
       else if (a === 'doubleclick') { click(target); click(target); mouse(target, 'dblclick'); }
       else if (a === 'rightclick') { const r = target.getBoundingClientRect(); target.dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true, view: window, button: 2, buttons: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2})); }
-      else if (a === 'drag') { const from = center(target), to = dropSpot(step.to, from); if (!to) return {ok: false, why: 'I do not see where to drop it'}; await carry(target, from, to); }
+      else if (a === 'drag') { const from = step.spot ? inside(target, step.spot) : center(target), to = dropSpot(step.to, from); if (!to) return {ok: false, why: 'I do not see where to drop it'}; await carry(target, from, to); }
       else if (a === 'hover') { for (const ev of ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'mousemove']) mouse(target, ev); }
       else if (a === 'scrollto') outline(target, 1500);
       else if (a === 'check' || a === 'uncheck') { if (c.checked !== (a === 'check')) click(el.tagName === 'INPUT' && target === el ? el : target); else entry.note = 'It was already ' + (c.checked ? 'ticked' : 'unticked') + '.'; }

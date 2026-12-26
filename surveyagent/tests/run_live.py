@@ -1,4 +1,6 @@
-"""Everyday requests on real websites, through the real extension:   python tests/run_live.py [--only text] [--headed]
+"""Everyday requests on real websites, through the real extension:   python tests/run_live.py --yes [--only text] [--headed]
+
+It leaves your computer: real search engines and shops are asked. So it only runs with --yes.
 
 Public pages only, nothing is submitted, no accounts. Sites change and may show a cookie or robot question, so a
 failure here is something to look at, not always a fault of the agent; those runs end as "needs you" and are shown so.
@@ -14,7 +16,7 @@ def newest():
     return re.search(r'href="https://www\.youtube\.com/watch\?v=([\w-]+)"', feed)[1]
 
 
-NEWEST = newest()
+NEWEST = newest() if "--yes" in sys.argv else ""
 T = [
     ("find the latest video from mrbeast", "https://example.com", lambda u, o, t: "v=" + NEWEST in u),
     ("navigate to youtube and find the latest youtube video to mester beast", "https://example.com", lambda u, o, t: "v=" + NEWEST in u),
@@ -90,7 +92,11 @@ async def main():
     ap.add_argument("--rounds", type=int, default=1, help="repeat everything, to see how steady it is")
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--shot", default="", help="save a picture of the last page of each task here")
+    ap.add_argument("--yes", action="store_true", help="yes, visit real websites (reading only)")
     a = ap.parse_args()
+    if not a.yes:
+        print("This visits real websites (reading only). Start it with --yes if that is what you want.")
+        return
     from playwright.async_api import async_playwright
     tasks = [(i + 1000 * k, t) for k in range(a.rounds) for i, t in enumerate(T) if a.only.lower() in t[0].lower()]
     out = {}

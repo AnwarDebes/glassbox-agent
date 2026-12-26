@@ -1,0 +1,32 @@
+# what is to happen with which mail | act, who wrote it, who gets it, the words (- = the page has to explain it)
+Delete the mail from Kelli | delete Kelli
+Get rid of the email Kelli sent me | delete Kelli
+I don't want Kelli's email in my inbox any more | delete all Kelli
+Please throw away the message from Anna | delete Anna
+Could you put Kelli's mail in the trash? | delete Kelli
+Forward the mail from Anna to Peter | forward Anna to Peter
+Peter wants to see the mail from Anna | forward Anna to Peter
+Peter needs the message Anna sent me | forward Anna to Peter
+Pass Anna's email on to Peter please | forward Anna to Peter
+Find the email by Kelli and forward it to Anna | forward Kelli to Anna
+Let Peter have the email from Anna | forward Anna to Peter
+Navigate to the message from Kelli and send it to Peter | forward Kelli to Peter
+Reply to Anna with "See you there" | reply Anna “See you there”
+Answer Kelli's email and say "Thank you" | reply Kelli “Thank you”
+Tell Peter "The report is fine" as an answer to his mail | reply Peter “The report is fine”
+Write back to Anna "I will be late" | reply Anna “I will be late”
+Star the mail from Peter | star Peter
+Mark Anna's email as important | star Anna
+Kelli's message is important, flag it | star Kelli
+Find the last email from Peter and delete it | delete latest Peter
+Delete all emails from Kelli | delete all Kelli
+Report the mail "Last chance" as spam | -
+Save the email "Invoice" as PDF | -
+Archive the mail from Anna | -
+Label the mail from Anna as Work | -
+Move the mail from Kelli to Receipts | -
+Delete the contact Kelli | -
+Send Anna the report on Monday | -
+Mark the mail from Peter as unread | -
+Who wrote the last email? | -
+If Anna has written, reply to her | -

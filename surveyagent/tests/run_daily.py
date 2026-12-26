@@ -36,7 +36,7 @@ async def main():
         await rig.js("async b64 => { for (const [name, kind] of [['statement.pdf', 'other'], ['Aiko CV.pdf', 'cv']]) await API.addDoc({name, type: 'application/pdf', kind, b64}); E.facts = [{id: 'f1', key: 'name', value: 'Aiko Tan', site: '', secret: false, keep: 'always'}, {id: 'f2', key: 'email', value: 'aiko@example.com', site: '', secret: false, keep: 'always'}]; }", base64.b64encode(b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF").decode())
         store = await rig.ctx.new_page(); await store.goto(f"{base}/orders.txt")  # reads what the pages noted, wherever the agent went
         for name, order, check in lines:
-            await store.evaluate("() => localStorage.clear()"); page, tab = await rig.tab(f"{base}/{name}.html")
+            await store.evaluate("() => localStorage.clear()"); page, tab = await rig.tab(f"{base}/{name.replace('?', '.html?') if '?' in name else name + '.html'}")
             try: x = await asyncio.wait_for(rig.js(RUN, [order, tab]), 60)
             except Exception as e:
                 x = {"status": "no end", "why": repr(e)[:80], "ms": 60000, "out": "", "map": [], "log": await rig.js("() => E.tasks[0] ? E.tasks[0].log.map(l => [l.t, l.what, l.text, l.label].filter(Boolean).join(' ')) : []")}; await rig.js("() => { for (const t of E.tasks) if (!t.ended) E.stop(t.id); }")
