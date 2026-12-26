@@ -428,3 +428,34 @@ hover?how=script | Delete the message about the library books | deleted City, !K
 hover?how=script | Mark the mail from Omar as unread | marked unread Omar, !deleted, !archived, !Kim
 hover?how=script | Delete all mails except the one from Kim | deleted Bakery, deleted Omar, deleted City, !Kim, !archived
 hover | Archive all mails from Omar and the bakery | archived Omar, archived Bakery, !Kim, !City, !deleted
+# everything an office has: a sheet, a table, a long list, a calendar, a board, sliders, a form in groups, each behind its tab
+office | Put 42 into cell D7 | cell D7 is 42, !A1, !D8
+office | Clear cell C3 | cell C3 is empty, !C2, !C4
+office | Make cells A1 to C1 bold | bold A1 B1 C1, !not bold
+office | Write "Paid" in D2 and make it italic | cell D2 is Paid, italic D2
+office | What is in cell B3? | =Haddad
+office | Select column C | chosen C
+office | Open the Members tab, sort the table by length, longest first, and select the first two | sorted Length down, ticked Lucia, ticked Omar, !ticked Kim, !ticked Nora
+office | Under Members, sort by joined, oldest first | sorted Joined up, !down
+office | On the Members tab, sort the members by boat and tick the first one | sorted Boat, ticked Nora, !ticked Kim
+office | In the Members tab, enter "Vik" in the search bar to filter the list | looked for Vik, !sorted
+office | Open Members and scroll the waiting list to the end | list at its end, !picked
+office | Go to Members, scroll down the waiting list to Karla Dahl and select her | picked Karla Dahl, !picked Karla Falk
+office | Open the calendar, go to the next month and pick the 5th | day 5 of month +1
+office | In the Calendar tab, go back two months and select the 21st | day 21 of month -2
+office | Move the card "New ropes" from Waiting to Finished under Boat repairs | New ropes to done, !Paint, !Check
+office | On the Boat repairs board, drag "Paint the hull" to the In the workshop column | Paint the hull to doing, !ropes
+office | Set the repairs slider to $75K in the Budget tab | Repairs $75K, !party, !Noise
+office | Under Budget, move the summer party slider to its maximum | Summer party 100%, !Repairs
+office | On the Budget tab, set the noise slider to High | Noise High, !Very high x2, !Repairs
+office | In the Trip form, tick the "Breakfast" checkbox in meals | ticked meals breakfast, !crew, !sent
+office | In the Trip form, tick the "Breakfast" checkbox under For the crew | ticked crew breakfast, !meals, !sent
+office | Tick all three checkboxes for the crew in the Trip form | ticked crew breakfast, ticked crew cabin, ticked crew parking, !meals, !sent
+office | Fill in "Weekend at sea" as the Title in the Trip form | title is Weekend at sea, !first, !sent
+office | In the Trip form, set the date from field to 2027-05-03 | from is 2027-05-03, !to is, !sent
+office | Set the date to in the trip form to May 9, 2027 using the date picker | to is 2027-05-09, !from is, !sent
+office | In the Trip form, enter "40" as the price for a ticket | price is 40, !title, !sent
+office | In the Trip form, enter "Ola" in the First name field | first is Ola, !title, !sent
+office | In the Trip form, open the "Add a guest" dialog and tick both letters checkboxes | guest box open, ticked letters weekly, ticked letters races, !guest saved, !crew, !meals
+office | In the Signs tab, click the ladder icon in the house group | sign Ladder of house, !harbour
+office | In the Signs tab, search for "bicycle" and select the found icon | sign Bicycle of road

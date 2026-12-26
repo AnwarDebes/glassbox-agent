@@ -108,7 +108,7 @@
     const tgt = x0 => { let x = ' ' + String(x0 || '') + ' ', near = '', ord = 0, role = '';
       const nm = /\s(?:next to|beside|near|belonging to|in the (?:row|card|section|box|line) (?:of|with|for)|for the (?:item|product|row|entry)|under|ved siden av)\s+(.+)$/i.exec(x);
       if (nm) { near = txt(nm[1]); x = x.slice(0, nm.index) + ' '; }
-      x = x.replace(/\s(first|second|third|fourth|fifth|last|1st|2nd|3rd|4th|5th|f\u00f8rste|andre|tredje|siste)\s/i, (z, o) => { ord = ORD[o.toLowerCase()]; return ' '; });
+      x = x.replace(/\s(first|second|third|fourth|fifth|last|1st|2nd|3rd|4th|5th|f\u00f8rste|andre|tredje|siste)\s(?!(?:and\s+last\s+)?names?(?!\p{L}))/iu, (z, o) => { ord = ORD[o.toLowerCase()]; return ' '; });
       x = x.replace(/^\s*(?:the|a|an|that|this|den|det)\s+/i, ' ');
       for (const [r, rx] of ROLE) {  // "the Save button", "the button Save", "the link called Pricing"
         const a = new RegExp('\\s(' + rx.source + ')\\s*$', 'i').exec(x), b = new RegExp('^\\s*(' + rx.source + ')\\s+(?:that says|called|named|labell?ed|titled|with the text|with text|saying|for|:)?\\s*', 'i').exec(x);

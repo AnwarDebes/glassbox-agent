@@ -1,0 +1,66 @@
+# orders about sheets, tables, long lists and calendars (core/grid.js): sentence | clauses
+Put 42 into B7 | put {v:42,at:[[B7,B7]]}
+Set cell C2 to =SUM(A1:A5) | put {v:=SUM(A1:A5),at:[[C2,C2]]}
+Make A1:D1 bold | style {how:Bold,at:[[A1,D1]]}
+Clear cell B4 | put {v:,at:[[B4,B4]]}
+Delete the content of cells B2 to B5 | put {v:,at:[[B2,B5]]}
+What is in cell B3? | read {at:[[B3,B3]]}
+What does C7 say? | read {at:[[C7,C7]]}
+Copy A1 to B1 | copy {at:[[A1,A1]],to:[[B1,B1]]}
+Copy cells A1:A3 to C1:C3 | copy {at:[[A1,A3]],to:[[C1,C3]]}
+Select row 3 | row {n:3}
+Select column B | col {name:B}
+Select the row with Anna Moen | rowof {name:Anna Moen}
+Sort the table by price, lowest first | order {by:price,dir:1,of:table,press:false}
+Sort by date (newest first) | order {by:date,dir:-1,of:,press:false}
+Order the list by name | -
+Arrange the rows by amount from high to low | order {by:amount,dir:-1,of:rows,press:false}
+Rank the players by score descending and select the top 3 rows | order {by:score,dir:-1,of:players,press:false}  nth {n:1,k:3,what:rows,place:}
+Select the last row in the table | nth {n:-1,k:1,what:row,place:table}
+Open the second entry in the list | nth {n:2,k:1,what:entry,place:list,open:1}
+Scroll the list to the end | scroll {of:list,to:bottom,name:,also:,take:false}
+Scroll down | -
+Scroll to the bottom of the page | -
+Scroll the inbox down until you see "Invoice 88" | scroll {of:inbox,to:,name:Invoice 88,also:,take:false}
+Go to the next month | turn {by:1,unit:month}
+Go back three months and pick the 4th | turn {by:-3,unit:month}  date {d:4}
+Pick the 28th | -
+Search the customer list for Eva Dahl | search {v:Eva Dahl,in:customer list}
+Find "Anna" in the contact list and open the first result | -
+Enter "Ann" into the text field and press Submit | -
+Enter 5 in the quantity field | -
+Order the red lamp by Friday | -
+Order a pizza by phone | -
+Sort out the problem with the printer | -
+Filter the products by brand Sony | -
+Select the green lamp | -
+Search for a cheap flight to Oslo | -
+Buy the 3rd lamp in the list | -
+Delete row 5 | -
+Insert a row above row 3 | -
+List all invoices by Acme | -
+Write "hello" in A1, B1 and C1 | put {v:hello,at:[[A1,A1],[B1,B1],[C1,C1]]}
+Type 1, 2 and 3 in A1 to A3 | put {v:1, 2 and 3,at:[[A1,A3]]}
+In cell D4 write the total | put {v:the total,at:[[D4,D4]]}
+Bold the first row | -
+Underline cell A2 | style {how:Underline,at:[[A2,A2]]}
+Move to cell F10 | take {at:[[F10,F10]]}
+Search for "Oslo" in the search box and press Enter | search {v:Oslo,in:search box}  then press Enter
+Send the report to C3 Logistics | -
+Order by phone | -
+Rank by rating, best first | order {by:rating,dir:-1,of:,press:false}
+Go to October 2027 in the calendar and pick the 3rd | turn {to:{m:10,y:2027}}  date {d:3}
+Open the calendar for May | -
+Go one month back | -
+Choose the 12th day of this month in the calendar | date {d:12,now:1}
+Enter "Lind" in the search box to filter the members | search {v:Lind,in:search box}
+Search for "drill" and select the matching tool | search {v:drill,in:,soft:1}  nth {n:1,k:1,what:tool,place:,right:1}
+Search for "spring sale" and open the matching page | search {v:spring sale,in:,open:1}
+Use the search field to find and open "Garden plan" | search {v:Garden plan,in:search field,open:1}
+Look for "Vik" in the staff list. Only type the text, don't press Enter. | search {v:Vik,in:staff list,dry:1}
+Search for people with "Nurse" in their title using the search field | search {v:Nurse,in:search field}
+Go to the last page of the list | -
+Make cells A1 to C1 bold and centre them | -
+Write "Paid" in cell E4 and press Enter | put {v:Paid,at:[[E4,E4]]}  then press Enter
+Sort by the name of the owner, z to a, and choose the first one | order {by:name of the owner,dir:-1,of:,press:false}  nth {n:1,k:1,what:,place:}
+Tick the first three rows of the table | nth {n:1,k:3,what:rows,place:table}

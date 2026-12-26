@@ -5,7 +5,7 @@
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
 const CORE = ['core/bring.js', 'core/tm.js', 'core/overlay.js',
-              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/point.js', 'core/moment.js', 'core/timegrid.js', 'core/shell.js', 'core/knack.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
+              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/point.js', 'core/moment.js', 'core/timegrid.js', 'core/shell.js', 'core/knack.js', 'core/grid.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const readable = u => /^(https?|file):/.test(u || '');
@@ -13,6 +13,12 @@ const STOP = Symbol('stop');
 // Nothing is waited for without an end: a page with an open message box, or a frame that never loads, would hold a task for ever.
 const late = (p, ms, why) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(why)), ms); })]).finally(() => clearTimeout(t)); };
 const MIN_ = 60000, held = new Set();  // tabs that are being freed from a message box
+// What was typed last is taken by many pages only when the field is left again. A person would press somewhere else now, the agent just leaves the field.
+const ONLYTYPE = /(?<!\p{L})(?:only|just)\s+(?:enter|type|write|input)(?!\p{L})|(?<!\p{L})(?:do\s+not|don['\u2019]?t|without)\s+(?:\p{L}+\s+)?(?:press|hit|perform|start|search|leav|submit|sav)/iu;
+async function leaveField(t) {
+  const last = t.log.slice().reverse().find(x => x.t === 'act'); if (!last || last.what !== 'type' || ONLYTYPE.test(t.text || '')) return;
+  await inject({target: {tabId: t.tabId, allFrames: true}, func: () => { const a = document.activeElement; if (a && a.matches && (a.matches('input,textarea') || a.isContentEditable) && a.getAttribute('role') !== 'combobox' && !/list|both/.test(a.getAttribute('aria-autocomplete') || '') && a.getAttribute('aria-expanded') !== 'true') a.blur(); }}, 1500).catch(() => null);
+}
 async function inject(o, ms = 20000) {
   const p = chrome.scripting.executeScript(o), id = o.target.tabId;
   if (ms > 5000 && !held.has(id) && !await Promise.race([p.then(() => true, () => true), sleep(3000).then(() => false)])) { const t = E.tasks.find(x => !x.ended && x.tabId === id); if (t && await unblock(t)) return late(chrome.scripting.executeScript(o), ms, 'The page does not answer'); }
@@ -145,6 +151,7 @@ const E = globalThis.E = {
       // being on the page is not what was asked for, and neither is all but the last step
       const left = (t.later || []).filter(x => !x.done), WAY = new Set(['open', 'newtab', 'switchtab', 'back', 'forward', 'reload', 'wait', 'waitfor', 'scroll']), real = t.steps.filter(s => s.state !== 'rule'), did = t.steps.some(s => s.state === 'done' && (!WAY.has(s.type) || real.every(x => WAY.has(x.type)))) && !left.some(x => t.steps.indexOf(real[real.length - 1]) <= x.to && t.steps.indexOf(real[real.length - 1]) >= x.i);
       t.outputs = t.outputs.filter(o => o.title !== 'Not done'); if (left.length) t.outputs.push({title: 'Not done', text: left.map(x => '\u2022 ' + t.steps.slice(x.i, x.to + 1).map(y => y.text).join(', then ') + '\n   ' + x.why).join('\n')});
+      if (did) await leaveField(t);
       end(t, !did && (left.length || !t.steps.some(s => s.state === 'rule')) ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' + ((t.check || []).length ? '. Please check: ' + t.check.slice(0, 3).map(x => x.replace(/\.?$/, '.')).join(' ') : '') : t.steps.some(s => s.state === 'rule') ? 'Your rule is noted, but there is no task yet to use it in' : 'I did not understand what to do');
     } catch (e) {
       if (e === STOP) end(t, 'stopped', t.why || 'Stopped by you');
@@ -275,7 +282,7 @@ async function cookieWall(t) {
     else if (/myself/.test(said)) return true; else how = t.cookies = said.toLowerCase(); }
   const gone = async () => { for (const until = Date.now() + 4000; Date.now() < until;) { await sleep(250); const tab = await settle(t.tabId); if (/^consent\./.test(hostOf(tab.url))) continue;
     const rs = await callPage(t, {type: 'observe'}, {}).catch(() => []); if (rs.length && !rs.some(x => x.cookie_wall)) return true; } return false; };
-  for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', k, text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } }
+  let was = ''; for (const way of how === 'pass' ? ['reject', 'accept'] : [how]) for (let k = 0; way && k < 3; k++) { const r = await pageStep(t, {type: 'cookies', yes: way === 'accept', k, text: way === 'accept' ? 'Accept the cookies' : 'Reject the cookies'}, {timeout: 2}); if (r.stop) return false; if (!r.ok) break; if (await gone()) { await calm(t); return true; } const now_ = way + '|' + ((r.entry || {}).label || k); if (now_ === was) break; was = now_; }
   if (how !== 'pass' && await needYou(t, how ? 'this site has no simple \u201c' + how + '\u201d button for cookies. Answer it on the page, then press Continue' : 'the site asks about cookies first. Answer it, then press Continue', async () => !(await callPage(t, {type: 'observe'}, {})).some(x => x.cookie_wall))) return true;
   E.log(t, {t: 'note', text: 'The cookie question has no button I can find, so I work round it.'}); leaveWall(t, hostOf((await chrome.tabs.get(t.tabId)).url));
   return true;
@@ -391,15 +398,18 @@ if (chrome.debugger) chrome.debugger.onEvent.addListener((src, what, p) => {
   if (what === 'Page.fileChooserOpened') { const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (t) t.chooser = {tabId: src.tabId, node: p.backendNodeId, multiple: p.mode === 'selectMultiple'}; return; }
   if (what !== 'Page.javascriptDialogOpening') return; const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (!t) return;
   let mine = ''; if (p.type === 'prompt') try { mine = E.promptFor(t, String(p.message || ''), p.defaultPrompt || ''); } catch (e) { E.trouble('prompt', e); }
-  const yes = p.type === 'alert' || p.type === 'beforeunload' || !!mine || !mayAsk(t); if (p.type === 'prompt') t.prompted = {text: String(p.message || '').slice(0, 200), value: mine || (yes ? p.defaultPrompt || '' : ''), mine: !!mine};
+  // a question for text with nothing to say, and a box that came up while the agent only looked around, get a no
+  const yes = p.type === 'alert' || p.type === 'beforeunload' || !!mine || (!mayAsk(t) && !t.glance && (p.type !== 'prompt' || !!p.defaultPrompt)); if (p.type === 'prompt') t.prompted = {text: String(p.message || '').slice(0, 200), value: mine || (yes ? p.defaultPrompt || '' : ''), mine: !!mine};
   chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: mine || p.defaultPrompt || ''} : {})}).catch(() => {});
   E.log(t, {t: 'note', text: 'The page said \u201c' + String(p.message).slice(0, 200) + '\u201d. I answered ' + (mine ? '\u201c' + mine.slice(0, 80) + '\u201d' : yes ? 'yes' : 'no') + '.'}); });
-async function realMouse(tabId, x, y, press = true, how = '') {
+async function realMouse(tabId, x, y, press = true, how = '', mods = []) {
   await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseMoved', x, y});
-  if (!press) return; const button = how === 'rightclick' ? 'right' : 'left', buttons = how === 'rightclick' ? 2 : 1;
+  if (!press) return; const button = how === 'rightclick' ? 'right' : 'left', buttons = how === 'rightclick' ? 2 : 1, modifiers = mods.reduce((a, k) => a | ({Alt: 1, Control: 2, Meta: 4, Shift: 8}[k] || 0), 0), held = k => ({key: k, code: k + 'Left', windowsVirtualKeyCode: {Shift: 16, Control: 17, Alt: 18, Meta: 91}[k]});
+  for (const k of mods) await cdp(tabId, 'Input.dispatchKeyEvent', {type: 'rawKeyDown', ...held(k), modifiers});
   for (let n = 1; n <= (how === 'doubleclick' ? 2 : 1); n++) {
-    await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mousePressed', x, y, button, buttons, clickCount: n});
-    await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button, clickCount: n}).catch(() => {}); }  // the click may already have closed the page
+    await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mousePressed', x, y, button, buttons, clickCount: n, modifiers});
+    await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button, clickCount: n, modifiers}).catch(() => {}); }  // the click may already have closed the page
+  for (const k of mods) await cdp(tabId, 'Input.dispatchKeyEvent', {type: 'keyUp', ...held(k)}).catch(() => {});
 }
 // Take hold of something, carry it to another spot in small steps, let go.
 // there: () => is it over its place? asked before it is let go; a list makes room when something is carried over it, and each has its own idea of when
@@ -454,7 +464,7 @@ async function realDo(t, step, r) {
   const id = t.tabId, d = r.real, inPage = (func, args) => inject({target: {tabId: id, frameIds: [r.frameId || 0]}, func, args}).then(x => x[0].result);
   if (d.do === 'hover') return realMouse(id, d.x, d.y, false);
   if (d.do === 'drag') { const q = step.slots; return realDrag(id, d, d.to, t.mode !== 'fast', q && (() => inPage(q => { const x = gbxSeekDo(q.l[q.me], 'gap', q); return !x.ok || x.gap === q.to; }, [q]).catch(() => true)), q && [q.at[q.to].w, q.at[q.to].h]); } if (d.do === 'draw') return realPath(id, d.path);
-  await realMouse(id, d.x, d.y, true, d.do); if (d.do === 'rightclick') { r.again = await inPage(() => { const l = globalThis.__gbxLand; return !!l && l.missed && (l.other || !l.t.isConnected); }, []).catch(() => false); return; }
+  await realMouse(id, d.x, d.y, true, d.do, step.mods); if (d.do === 'rightclick') { r.again = await inPage(() => { const l = globalThis.__gbxLand; return !!l && l.missed && (l.other || !l.t.isConnected); }, []).catch(() => false); return; }
   { const hit = await landed(id, r.frameId); if (hit === 'gone') { r.again = true; return; } if (hit === false) r.entry.note = 'The page moved under the mouse, so this was pressed by script.'; else if (hit === 'stayed') r.entry.note = 'The page asked whether to leave it. I stayed, and pressed again.'; }
   if (d.pick) { let spot = null; for (let i = 0; i < 8 && !spot; i++) { await sleep(150); spot = await inPage(v => gbxOption(v), [step.value]); }
     if (!spot) throw new Error('the opened list has no option \u201c' + step.value + '\u201d'); return realMouse(id, spot.x, spot.y); }
@@ -729,6 +739,8 @@ async function reach(t, step, o = {}) {
   if (r.missing && !twin && whole > first && !(still && still.ready === 'complete' && still.idle > 900 && !still.pending)) { r = await pageStep(t, step, {...o, noAsk: true, timeout: whole - first}); twin = r.missing ? twinOf(step.target.text, r.names || [], r.lang) : ''; }
   if (r.ok || r.stop || !r.missing) return r;
   if (twin) { E.log(t, {t: 'note', text: '\u201c' + twin + '\u201d says the same as \u201c' + step.target.text + '\u201d.'}); return pageStep(t, {...step, target: {...step.target, text: twin}}, {...o, timeout: 1}); }
+  // what a mission can do as well is not looked for here by scrolling and loading the page again: it knows where things are kept, and it starts at once
+  if (ANOTHER.has(step.type) && E.steps.mission && !o.alone) return r;
   const g = {goal: 'use', q: step.target.text}, mem = {did: {}, fail: {}}, start = (await chrome.tabs.get(t.tabId)).url;
   globalThis.GBX_BRAIN = t.brain;
   for (let n = 0; n < 12; n++) {
@@ -830,6 +842,7 @@ async function exec(t, s) {
       await moved(t.tabId, was);
       return browser(s.type, tabName(await chrome.tabs.get(t.tabId))); }
     case 'switchtab': case 'closetab': {
+      if (s.type === 'switchtab' && E.hereTab) { const r = await E.hereTab(t, s).catch(e => { if (e && e.halt && e.halt.stop) return e.halt; if (e === STOP || (e && e.cap)) throw e; return null; }); if (r) return r; }
       const tab = await findTab(t, s);
       if (!tab) return {ok: false, why: 'No open tab matches \u201c' + (s.which || s.rel || s.index) + '\u201d'};
       if (!(await ask(s.text + ': ' + tabName(tab)))) return {ok: false, stop: true};

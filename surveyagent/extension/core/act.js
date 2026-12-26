@@ -12,7 +12,7 @@
   const CHECKS = /\/recaptcha\/|\.?recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|arkoselabs\.com|captcha-delivery\.com/;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fire = (el, type, init) => el.dispatchEvent(new Event(type, {bubbles: true, ...init}));
-  const mouse = (el, type) => el.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true, view: window}));
+  const mouse = (el, type, o = {}) => el.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true, view: window, ...o}));
   const low = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
   const pageText = () => (document.body ? document.body.innerText : '') || '';
   const has = text => low(pageText()).includes(low(text));
@@ -43,14 +43,17 @@
   const outline = (t, ms) => { const o = t.style.outline, off = t.style.outlineOffset;
     t.style.outline = '3px solid #0d6b5a'; t.style.outlineOffset = '2px'; setTimeout(() => { t.style.outline = o; t.style.outlineOffset = off; }, ms || 500); };
   const center = t => { const r = t.getBoundingClientRect(); return {x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2}; };
-  const click = t => { for (const ev of ['pointerdown', 'mousedown']) mouse(t, ev); if (t.focus) t.focus({preventScroll: true}); for (const ev of ['pointerup', 'mouseup']) mouse(t, ev); t.click(); };
+  const held = mods => { const o = {}; for (const k of mods || []) o[k === 'Control' ? 'ctrlKey' : k.toLowerCase() + 'Key'] = true; return o; };
+  const click = (t, mods) => { if (mods && mods.length) { const o = held(mods); for (const ev of ['pointerdown', 'mousedown']) mouse(t, ev, o); if (t.focus) t.focus({preventScroll: true}); for (const ev of ['pointerup', 'mouseup', 'click']) mouse(t, ev, o); return; } for (const ev of ['pointerdown', 'mousedown']) mouse(t, ev); if (t.focus) t.focus({preventScroll: true}); for (const ev of ['pointerup', 'mouseup']) mouse(t, ev); t.click(); };
   const key = (el, k, type) => el.dispatchEvent(new KeyboardEvent(type, {key: k, code: k === ' ' ? 'Space' : k.length === 1 ? 'Key' + k.toUpperCase() : k, bubbles: true, cancelable: true}));
   const enter = el => { const go = key(el, 'Enter', 'keydown'); key(el, 'Enter', 'keypress'); key(el, 'Enter', 'keyup');
     if (go && el.form) el.form.requestSubmit ? el.form.requestSubmit() : el.form.submit(); };
   // Where the browser's own mouse should press: a spot in view where this control is really on top, in the
   // coordinates of the whole tab. Null when it is covered, or in a frame whose place on the page cannot be read.
   // where something is let go: on another thing, before or after it, or some pixels away
-  const dropSpot = (to, from) => { if (!to) return null; if (to.dx !== undefined || to.dy !== undefined) return from && {x: from.x + (to.dx || 0), y: from.y + (to.dy || 0)}; const e = globalThis.gbxEyesEl && gbxEyesEl(to); if (!e) return null; const r = e.target.getBoundingClientRect(); if (to.x !== undefined) return {x: r.left + to.x, y: r.top + to.y}; return {x: r.left + r.width / 2, y: to.side === 'before' ? r.top + 3 : to.side === 'after' ? r.bottom - 3 : r.top + r.height / 2}; };
+  const dropSpot = (to, from) => { if (!to) return null; if (to.dx !== undefined || to.dy !== undefined) return from && {x: from.x + (to.dx || 0), y: from.y + (to.dy || 0)}; const e = globalThis.gbxEyesEl && gbxEyesEl(to); if (!e) return null; let r = e.target.getBoundingClientRect(); const at = () => (to.x !== undefined ? {x: r.left + to.x, y: r.top + to.y} : {x: r.left + r.width / 2, y: to.side === 'before' ? r.top + 3 : to.side === 'after' ? r.bottom - 3 : r.top + r.height / 2}), out = p => p.x < 0 || p.y < 0 || p.x > innerWidth || p.y > innerHeight;
+    // a tall column: its middle may lie below the window, and nothing can be let go there. The part of it that is in sight will do
+    let p = at(); if (out(p)) { if (r.bottom < 24 || r.top > innerHeight - 24 || r.right < 24 || r.left > innerWidth - 24) return p; const l = Math.max(r.left, 0), t = Math.max(r.top, 0), w = Math.min(r.right, innerWidth), h = Math.min(r.bottom, innerHeight); p = {x: p.x < 0 || p.x > innerWidth ? (l + w) / 2 : p.x, y: p.y < 0 || p.y > innerHeight ? (t + h) / 2 : p.y}; } return p; };
   // the same by script: for pages that listen to the pointer, and for those that use the browser's own drag and drop
   const carry = async (el, a, b) => { const at = (type, p, on, o = {}) => (on || el).dispatchEvent(new (/^pointer/.test(type) ? PointerEvent : /^drag|^drop/.test(type) ? DragEvent : MouseEvent)(type, {bubbles: true, cancelable: true, composed: true, view: window, clientX: p.x, clientY: p.y, screenX: p.x, screenY: p.y, buttons: 1, ...o})), wait = ms => new Promise(r => setTimeout(r, ms)), over = p => document.elementFromPoint(p.x, p.y) || document.body, own = el.closest('[draggable=true]');
     at('pointerdown', a); at('mousedown', a); if (own) { const d = new DataTransfer(), o = {dataTransfer: d}; at('dragstart', a, own, o); await wait(30); const x = over(b); at('dragenter', b, x, o); at('dragover', b, x, o); await wait(30); at('dragover', b, x, o); at('drop', b, x, o); at('dragend', b, own, o); return; }
@@ -64,11 +67,14 @@
     const root = t.getRootNode().elementFromPoint ? t.getRootNode() : document, says = e => String(e.innerText || e.value || '').replace(/\s+/g, ' ').trim();
     // a press on a whole row must not land on a button that stands in it: that one does something else
     const other = e => { const b = e.closest('a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[contenteditable=true]'); return !!b && b !== t && t.contains(b) && says(b) !== says(t); };
+    // the words are pressed, not the little arrow that stands beside them: some pages only listen to what was hit
+    const word = t.firstElementChild && (() => { for (const n of t.childNodes) if (n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.data)) { const g = document.createRange(); g.selectNodeContents(n); const q = g.getClientRects()[0]; if (q && q.width > 4 && q.height > 4) return {x: q.left + q.width / 2, y: q.top + q.height / 2}; } return null; })();
     for (const r of [...t.getClientRects()].slice(0, 4)) {
       const l = Math.max(r.left, 0), u = Math.max(r.top, 0), w = Math.min(r.right, innerWidth) - l, h = Math.min(r.bottom, innerHeight) - u;
       if (w < 2 || h < 2) continue;
       for (const [fx, fy] of [[.5, .5], [.25, .5], [.75, .5], [.5, .25], [.5, .75], [.1, .5], [.9, .5], [.03, .5], [.97, .5], [.5, .06], [.5, .94]]) {
         const x = l + w * fx, y = u + h * fy, hit = root.elementFromPoint(x, y);
+        if (hit && hit !== t && word && t.contains(hit) && word.x > 0 && word.y > 0 && word.x < innerWidth && word.y < innerHeight && root.elementFromPoint(word.x, word.y) === t) return {x: word.x + dx, y: word.y + dy};
         if (hit && (hit === t || (t.contains(hit) && !other(hit)))) return {x: x + dx, y: y + dy};
       }
     }
@@ -277,13 +283,13 @@
         if (a === 'drag') { const b = dropSpot(step.to, spot); if (spot && b && !el.closest('[draggable=true]')) return {ok: true, entry, at, real: {do: 'drag', ...spot, to: b, id: c.id}}; }
         else if (spot && what && what !== 'hover') gbxAim(target, step.at && (step.at.p || step.at.r));
         if (spot && what && a !== 'drag') return {ok: true, entry, at, real: {do: what, ...spot, id: c.id, pick: a === 'select' && c.kind === 'combo', blank: !!(el.closest && el.closest('a[target=_blank]'))}};
-        if (what) entry.note = 'Something covers this control, so it was used by script instead of the mouse.';
+        if (what && !(a === 'drag' && el.closest('[draggable=true]'))) entry.note = 'Something covers this control, so it was used by script instead of the mouse.';
       }
       const link = a === 'click' && (el.closest ? el.closest('a[href]') : null);
       if (link && link.target === '_blank' && /^https?:|^file:/.test(link.href)) return {ok: true, entry, at, openTab: link.href};
       if (a === 'draw') { const p = step.path.map(p => inside(target, p)), at = (k, q, on, b) => (document.elementFromPoint(q.x, q.y) || on).dispatchEvent(new MouseEvent(k, {bubbles: true, cancelable: true, composed: true, view: window, clientX: q.x, clientY: q.y, buttons: b})); at('mousedown', p[0], target, 1); for (const q of p.slice(1)) { at('mousemove', q, target, 1); await sleep(4); } at('mouseup', p[p.length - 1], target, 0); }
       else if (a === 'click' && step.spot) pressAt(inside(target, step.spot));
-      else if (a === 'click') click(target);
+      else if (a === 'click') click(target, step.mods);
       else if (a === 'doubleclick') { click(target); click(target); mouse(target, 'dblclick'); }
       else if (a === 'rightclick') { const r = target.getBoundingClientRect(); target.dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true, view: window, button: 2, buttons: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2})); }
       else if (a === 'drag') { const from = step.spot ? inside(target, step.spot) : center(target), to = dropSpot(step.to, from); if (!to) return {ok: false, why: 'I do not see where to drop it'}; await carry(target, from, to); }

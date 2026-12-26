@@ -7,7 +7,7 @@ Click the red circle, then the blue square | press {t:{color:red,kind:circle}}  
 Click the smallest circle | press {t:{size:-2,kind:circle}}
 Click the button in the bottom right corner | press {t:{half:bottom right,kind:button}}
 Tick "Newsletter" and "Offers", then press Submit | tick {t:{name:Newsletter,quoted:true}}  tick {t:{name:Offers,quoted:true}}  submit {name:Submit}
-Untick all the boxes | untick {t:{all:true,kind:box,many:true}}
+Untick all the boxes | untick {t:{kind:checkbox,all:true,many:true}}
 Check every box except "Spam" | tick {t:{but:{name:Spam,quoted:true},all:true,kind:box}}
 Choose "Norway" from the list and press Next | choose {v:[Norway],t:{kind:list}}  submit {name:Next}
 Select nothing and press Done | none  submit {name:Done}
@@ -15,7 +15,7 @@ Pick 14 May 2026 as the date and press Submit | choose {v:[14 May 2026],as:date,
 Set the slider to 40 | choose {v:[40],t:{kind:slider}}
 Set the volume slider to 7 and press OK | choose {v:[7],t:{kind:slider,name:volume}}  submit {name:OK}
 Drag the small box into the large box | drag {t:{size:-1,kind:box},to:{size:1,kind:box}}
-Drag "Milk" to the "Done" column | drag {t:{name:Milk,quoted:true},to:{kind:column,name:Done,quoted:true}}
+Drag "Milk" to the "Done" column | drag {t:{name:Milk,quoted:true,kind:},to:{kind:column,name:Done}}
 Drag the blue circle to the left | drag {t:{color:blue,kind:circle},dir:left}
 Move the card "Tent" to the top of the list | drag {t:{kind:card,name:Tent,quoted:true},spot:top}
 Drag the smaller box so that it is completely inside the larger box | drag {t:{size:-2,kind:box},to:{size:2,kind:box}}
@@ -82,3 +82,33 @@ Switch between the tabs to find and click on the link "Prices" | press {t:{kind:
 Mark the numbers below as odd or even and press submit when done | class {t:{kind:number,many:true,all:true},as:[odd,even]}  submit {name:submit}
 Select words similar to start and click Submit | like {v:start}  submit {name:Submit}
 Find the word that comes last | -
+Click the Italic (I) button | press {t:{kind:button,name:Italic (I),alt:[Italic,I]}}
+Tick the "Breakfast" checkbox in extras | tick {t:{in:{name:extras,soft:1},kind:checkbox,name:Breakfast,quoted:true}}
+Tick the "Parking" box under Extras | tick {t:{in:{name:Extras,soft:1},kind:box,name:Parking,quoted:true}}
+Click the bicycle icon in the transport group | press {t:{in:{name:transport group,soft:1},kind:icon,name:bicycle}}
+Pick the Part-time radio button in Working hours | tick {t:{in:{name:Working hours,soft:1},kind:radio,name:Part-time}}
+Type "Trip to Rome" as the Title in the travel form | type {v:{lit:Trip to Rome},t:{in:{name:travel form},name:Title}}
+Enter "40" as the price for a ticket | type {v:{lit:40},t:{name:price for a ticket,alt:[price],in:{name:ticket,soft:1}}}
+Set the delivery date field to 2027-03-04 | type {v:{lit:2027-03-04},t:{kind:date,name:delivery}}
+Set the arrival date to March 4, 2027 using the date picker | type {v:{lit:March 4, 2027},t:{kind:date,name:arrival}}
+Select "2027-01-02" in the Valid From field | type {v:{lit:2027-01-02},t:{kind:text,name:Valid From}}
+Enter "Ola" in the First name field of the guest form | type {v:{lit:Ola},t:{kind:text,name:First name,in:{name:guest form,soft:1}}}
+Enter "Nordmann" in the last name field | type {v:{lit:Nordmann},t:{kind:text,name:last name}}
+Type "Oslo" into the first city field | type {v:{lit:Oslo},t:{nth:1,kind:text,name:city}}
+Open the "Add a guest" dialog | open {t:{name:Add a guest,box:1,alt:[Open Add a guest,New Add a guest,Add Add a guest,Create Add a guest,Show Add a guest]}}
+Bring up the filter panel by clicking the button | open {t:{name:filter,box:1,alt:[Open filter,New filter,Add filter,Create filter,Show filter]}}
+Start adding a reminder | open {t:{name:Add reminder,box:1,alt:[Add new reminder,Add a new reminder,New reminder,Create reminder,Create new reminder,Create a new reminder,Start reminder,Write reminder,Compose reminder,Schedule reminder,Register reminder]}}
+Tick all four newsletter checkboxes | tick {t:{kind:checkbox,all:true,many:true,in:{name:newsletter,must:1},want:4}}
+Turn on every switch under Privacy | tick {t:{kind:checkbox,all:true,many:true,in:{name:Privacy,must:1}}}
+Untick all boxes in the filter | untick {t:{kind:checkbox,all:true,many:true,in:{name:filter,must:1}}}
+Move the card "Paint the door" from Waiting to Done | drag {t:{kind:,name:Paint the door,quoted:true},to:{kind:column,name:Done},from:Waiting}
+Drag "Call the bank" from the Today column to the Later column | drag {t:{name:Call the bank,quoted:true,kind:},to:{kind:column,name:Later},from:Today}
+Slide the volume slider all the way down | slide {t:{kind:slider,name:volume},v:minimum}
+Set the brightness slider to 70% | slide {t:{kind:slider,name:brightness},v:70%}
+Set the budget slider to $20K in the planning tab | slide {t:{kind:slider,name:budget},v:$20K}
+Set the 2nd slider to 7 | choose {v:[7],t:{nth:2,kind:slider}}
+Open the settings and turn off all notifications | -
+Click the button to add a new row | -
+Click the Save button to keep the changes | press {t:{kind:button,name:Save}}
+Move $500 from Checking to Savings | -
+Move the email from Inbox to Archive | -

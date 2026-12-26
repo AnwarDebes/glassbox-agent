@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbour club office</title>
+<style>
+  body { font: 15px system-ui; margin: 0; }
+  header { display: flex; gap: 4px; padding: 10px 20px; background: #e8eef0; }
+  header button { font: inherit; padding: 8px 14px; border: 0; background: none; border-radius: 6px; }
+  header button[aria-selected=true] { background: #fff; font-weight: 600; }
+  main { padding: 16px 20px; max-width: 900px; }
+  section[hidden], dialog:not([open]) { display: none; }
+  table { border-collapse: collapse; }
+  #grid td, #grid th { border: 1px solid #cfd8da; min-width: 74px; height: 24px; padding: 0 4px; }
+  #grid th { background: #f3f6f7; min-width: 34px; font-weight: 400; }
+  #grid td.on { outline: 2px solid #1f6f8b; }
+  #grid input { width: 66px; font: inherit; border: 0; }
+  .bar button { font: inherit; min-width: 32px; }
+  #members th, #members td { padding: 6px 12px; border-bottom: 1px solid #dde4e6; text-align: left; }
+  #members th { cursor: pointer; }
+  #names { height: 180px; overflow: auto; border: 1px solid #cfd8da; width: 260px; }
+  #names div { padding: 7px 10px; }
+  #names .on { background: #d5e8ee; }
+  #month td { width: 38px; height: 32px; text-align: center; border: 1px solid #dde4e6; cursor: pointer; }
+  #month .on { background: #1f6f8b; color: #fff; }
+  .board { display: flex; gap: 12px; align-items: stretch; }
+  .lane { flex: 1; background: #f3f6f7; min-height: 900px; padding: 8px; }
+  .lane h3 { margin: 4px; font-size: 15px; }
+  .card { background: #fff; border: 1px solid #cfd8da; margin: 8px 0; padding: 10px; }
+  label.wide { display: block; margin: 10px 0; }
+  fieldset { border: 1px solid #dde4e6; margin: 12px 0; }
+  .icon { display: inline-block; width: 88px; padding: 10px; text-align: center; cursor: pointer; }
+  .icon.on { background: #d5e8ee; }
+</style>
+</head>
+<body>
+<header role="tablist">
+  <button role="tab" data-tab="sheet" aria-selected="true">Sheet</button>
+  <button role="tab" data-tab="people">Members</button>
+  <button role="tab" data-tab="dates">Calendar</button>
+  <button role="tab" data-tab="board">Boat repairs</button>
+  <button role="tab" data-tab="money">Budget</button>
+  <button role="tab" data-tab="trip">Trip form</button>
+  <button role="tab" data-tab="signs">Signs</button>
+</header>
+<main>
+<p id="said" role="status"></p>
+
+<section id="sheet">
+  <h2>Harbour fees</h2>
+  <p class="bar"><button title="Bold" data-f="bold"><b>B</b></button> <button title="Italic" data-f="italic"><i>I</i></button> <button title="Underline" data-f="underline"><u>U</u></button></p>
+  <table id="grid"></table>
+</section>
+
+<section id="people" hidden>
+  <h2>Members</h2>
+  <p><input id="find" placeholder="Search members"></p>
+  <table id="members"><thead><tr><th></th><th data-k="0" aria-sort="none">Name</th><th data-k="1" aria-sort="none">Boat</th><th data-k="2" aria-sort="none">Length</th><th data-k="3" aria-sort="none">Joined</th></tr></thead><tbody></tbody></table>
+  <h2>Waiting list</h2>
+  <div id="names"></div>
+</section>
+
+<section id="dates" hidden>
+  <h2>Harbour calendar</h2>
+  <p><button id="less" aria-label="Previous month">&#8249;</button> <strong id="which"></strong> <button id="more" aria-label="Next month">&#8250;</button></p>
+  <table id="month"></table>
+</section>
+
+<section id="board" hidden>
+  <h2>Boat repairs</h2>
+  <div class="board">
+    <div class="lane" data-lane="waiting"><h3>Waiting (3)</h3><div class="card" draggable="true">Paint the hull</div><div class="card" draggable="true">Check of the finished mast</div><div class="card" draggable="true">New ropes</div></div>
+    <div class="lane" data-lane="doing"><h3>In the workshop (1)</h3><div class="card" draggable="true">Engine service</div></div>
+    <div class="lane" data-lane="done"><h3>Finished (1)</h3><div class="card" draggable="true">Wash the deck</div></div>
+  </div>
+</section>
+
+<section id="money" hidden>
+  <h2>Budget</h2>
+  <label class="wide">Repairs: <output>$40K</output><br><input type="range" min="0" max="200" step="5" value="40" data-u="$K" aria-label="Repairs"></label>
+  <label class="wide">Summer party: <output>20%</output><br><input type="range" min="0" max="100" step="1" value="20" data-u="%" aria-label="Summer party"></label>
+  <label class="wide">Noise: <output>Low</output><br><input type="range" min="1" max="4" step="1" value="1" data-w="Low,Medium,High,Very high" aria-label="Noise"></label>
+</section>
+
+<section id="trip" hidden>
+  <h2>Trip form</h2>
+  <form id="f">
+    <label class="wide">Title <input name="title" required></label>
+    <label class="wide">First name <input name="first"></label>
+    <label class="wide">Price for one ticket <input name="price" type="number"></label>
+    <label class="wide">Date from <input name="from" type="date"></label>
+    <label class="wide">Date to <input name="to" type="date"></label>
+    <fieldset><legend>Meals</legend><label><input type="checkbox" name="meals" value="breakfast"> Breakfast</label> <label><input type="checkbox" name="meals" value="dinner"> Dinner</label></fieldset>
+    <fieldset><legend>For the crew</legend><label><input type="checkbox" name="crew" value="breakfast"> Breakfast</label> <label><input type="checkbox" name="crew" value="cabin"> Cabin</label> <label><input type="checkbox" name="crew" value="parking"> Parking</label></fieldset>
+    <button>Send application</button> <button type="button" id="guest">Add a guest</button>
+  </form>
+  <dialog id="box"><h3>Add a guest</h3><label>Guest name <input name="guest"></label><div><p>Letters to the guest</p><label><input type="checkbox" value="weekly"> Weekly news</label> <label><input type="checkbox" value="races"> Races</label></div><button type="button" id="keep">Save guest</button></dialog>
+</section>
+
+<section id="signs" hidden>
+  <h2>Signs</h2>
+  <p><input id="sign" type="search" placeholder="Search signs"></p>
+  <div id="icons"></div>
+</section>
+</main>
+
+<script>
+// A page with everything an office has: a sheet, a table, a long list, a calendar, a board with cards, sliders, a form in groups, a box in front.
+// Nothing here is a copy of a page of any benchmark. What was done is noted in localStorage.did, one line each.
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const did = x => { localStorage.setItem('did', JSON.stringify([...JSON.parse(localStorage.getItem('did') || '[]'), x])); $('#said').textContent = x; };
+$('header').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('header button').forEach(x => x.setAttribute('aria-selected', x === b)); $$('main > section').forEach(s => { s.hidden = s.id !== b.dataset.tab; }); });
+
+// the sheet: chosen with the mouse, Shift and Ctrl; typed into with the keyboard
+const V = {A1: 'Berth', B1: 'Owner', C1: 'Fee', A2: '12', B2: 'Lind', C2: '900', A3: '14', B3: 'Haddad', C3: '1150', A4: '15', B4: 'Park', C4: '700'}, F = {}; let on = [], from = '', open = null;
+const draw = () => { $('#grid').innerHTML = '<tr><th></th>' + [...'ABCDEF'].map(c => `<th>${c}</th>`).join('') + '</tr>' + [...Array(9)].map((_, r) => `<tr><th>${r + 1}</th>` + [...'ABCDEF'].map(c => { const k = c + (r + 1), f = F[k] || {}; return `<td data-k="${k}" class="${on.includes(k) ? 'on' : ''}" style="${f.bold ? 'font-weight:700;' : ''}${f.italic ? 'font-style:italic;' : ''}${f.underline ? 'text-decoration:underline' : ''}">${open === k ? '<input>' : V[k] || ''}</td>`; }).join('') + '</tr>').join(''); const i = $('#grid input'); if (i) { i.value = V[open] || ''; i.focus(); i.onkeydown = e => { if (e.key === 'Enter') { e.stopPropagation(); shut(); } }; i.onblur = shut; } };
+const shut = () => { if (!open) return; const k = open, v = $('#grid input').value; open = null; if ((V[k] || '') !== v) { V[k] = v; did(`cell ${k} is ${v || 'empty'}`); } draw(); };
+const span = (a, b) => { const [c1, c2] = [a[0], b[0]].sort(), [r1, r2] = [+a.slice(1), +b.slice(1)].sort((x, y) => x - y), l = []; for (let c = c1.charCodeAt(0); c <= c2.charCodeAt(0); c++) for (let r = r1; r <= r2; r++) l.push(String.fromCharCode(c) + r); return l; };
+$('#grid').addEventListener('mousedown', e => { const t = e.target.closest('td'), h = e.target.closest('th'); if (open && t && t.dataset.k === open) return; shut(); if (h && h.textContent) { on = /\d/.test(h.textContent) ? span('A' + h.textContent, 'F' + h.textContent) : span(h.textContent + 1, h.textContent + 9); did('chosen ' + h.textContent); return draw(); } if (!t) return; const k = t.dataset.k; if (e.shiftKey && from) on = span(from, k); else if (e.ctrlKey) on = [...on, k]; else { on = [k]; from = k; } draw(); });
+$('#grid').addEventListener('dblclick', e => { const t = e.target.closest('td'); if (t) { open = t.dataset.k; draw(); } });
+document.addEventListener('keydown', e => { if (open || !on.length || $('#sheet').hidden || e.ctrlKey || e.metaKey) return; if (e.key === 'Delete' || e.key === 'Backspace') { for (const k of on) if (V[k]) { V[k] = ''; did(`cell ${k} is empty`); } draw(); } else if (e.key.length === 1) { open = on[0]; V[open] = V[open] || ''; const was = V[open]; draw(); $('#grid input').value = ''; if (was) V[open] = was; } });
+$('.bar').addEventListener('mousedown', e => e.preventDefault());
+$('.bar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !on.length) return; const set = !on.every(k => (F[k] || {})[b.dataset.f]); for (const k of on) (F[k] = F[k] || {})[b.dataset.f] = set; did(`${set ? '' : 'not '}${b.dataset.f} ${on.join(' ')}`); draw(); }); draw();
+
+// the table: a press on a head sorts, once more turns it round; the field above it filters
+let P = [['Omar Haddad', 'Zephyr', 11.2, '2019-05-02'], ['Nora Lind', 'Alba', 7.4, '2024-03-11'], ['Kim Park', 'Mistral', 9.8, '2012-08-30'], ['Lucia Rossi', 'Bora', 14.1, '2021-01-19'], ['Emil Vik', 'Levanter', 6.3, '2016-11-07']], by = [1, 1], T = new Set();
+const table = () => { const q = $('#find').value.toLowerCase(); $('#members tbody').innerHTML = P.filter(p => p.join(' ').toLowerCase().includes(q)).map(p => `<tr><td><input type="checkbox" aria-label="Choose ${p[0]}" data-n="${p[0]}" ${T.has(p[0]) ? 'checked' : ''}></td><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]} m</td><td>${p[3]}</td></tr>`).join(''); };
+$('#members thead').addEventListener('click', e => { const h = e.target.closest('th[data-k]'); if (!h) return; const k = +h.dataset.k; by = [k, by[0] === k && h.getAttribute('aria-sort') !== 'none' ? -by[1] : 1]; $$('#members th[data-k]').forEach(x => x.setAttribute('aria-sort', x === h ? (by[1] > 0 ? 'ascending' : 'descending') : 'none')); P.sort((a, b) => (a[k] > b[k] ? 1 : -1) * by[1]); did(`sorted ${h.textContent} ${by[1] > 0 ? 'up' : 'down'}`); table(); });
+$('#members tbody').addEventListener('change', e => { const n = e.target.dataset.n; if (e.target.checked) T.add(n); else T.delete(n); did((e.target.checked ? 'ticked ' : 'unticked ') + n); });
+$('#find').addEventListener('input', () => { table(); }); $('#find').addEventListener('change', () => did('looked for ' + $('#find').value)); table();
+const W = ['Ada', 'Ben', 'Carla', 'Dario', 'Elsa', 'Finn', 'Greta', 'Hugo', 'Ines', 'Jon', 'Karla', 'Leo'].flatMap(a => ['Berg', 'Costa', 'Dahl', 'Evans', 'Falk'].map(b => a + ' ' + b));
+$('#names').innerHTML = W.map(n => `<div>${n}</div>`).join(''); $('#names').addEventListener('click', e => { if (e.target.id === 'names') return; $$('#names .on').forEach(x => x.classList.remove('on')); e.target.classList.add('on'); did('picked ' + e.target.textContent); }); $('#names').addEventListener('scroll', () => { const n = $('#names'); if (n.scrollTop + n.clientHeight > n.scrollHeight - 3) did('list at its end'); });
+
+// the calendar
+const now = new Date(); let y = now.getFullYear(), m = now.getMonth(); const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const month = sel => { $('#which').textContent = MONTHS[m] + ' ' + y; const first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(); let h = '<tr>' + ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => `<th>${d}</th>`).join('') + '</tr><tr>' + '<td></td>'.repeat(first); for (let d = 1; d <= n; d++) h += `<td data-d="${d}" class="${d === sel ? 'on' : ''}">${d}</td>` + ((first + d) % 7 ? '' : '</tr><tr>'); $('#month').innerHTML = h + '</tr>'; };
+const turn = k => { const d = new Date(y, m + k, 1); y = d.getFullYear(); m = d.getMonth(); month(); }; $('#less').onclick = () => turn(-1); $('#more').onclick = () => turn(1); $('#month').onclick = e => { const d = +e.target.dataset.d; if (d) { month(d); const k = (y - now.getFullYear()) * 12 + m - now.getMonth(); did(`day ${d} of month ${k > 0 ? '+' : ''}${k}, ${MONTHS[m]} ${y}`); } }; month();
+
+// the board: cards are carried with the browser's own drag and drop
+let held = null; for (const c of $$('.card')) { c.addEventListener('dragstart', () => { held = c; }); c.addEventListener('dragend', () => { held = null; }); }
+for (const l of $$('.lane')) { l.addEventListener('dragover', e => e.preventDefault()); l.addEventListener('drop', e => { e.preventDefault(); if (held && held.parentElement !== l) { l.append(held); did(`${held.textContent} to ${l.dataset.lane}`); $$('.lane').forEach(x => { const h = x.querySelector('h3'); h.textContent = h.textContent.replace(/\d+/, x.querySelectorAll('.card').length); }); } }); }
+
+// the sliders say beside them what they mean
+for (const s of $$('input[type=range]')) { s.addEventListener('input', () => { const w = s.dataset.w && s.dataset.w.split(','); s.closest('label').querySelector('output').textContent = w ? w[s.value - 1] : s.dataset.u === '%' ? s.value + '%' : '$' + s.value + 'K'; }); s.addEventListener('change', () => did(`${s.getAttribute('aria-label')} ${s.closest('label').querySelector('output').textContent}`)); }
+
+// the form, and the box in front of it
+$('#f').addEventListener('change', e => { const x = e.target; did(x.type === 'checkbox' ? `${x.checked ? 'ticked' : 'unticked'} ${x.name} ${x.value}` : `${x.name} is ${x.value}`); });
+$('#f').addEventListener('submit', e => { e.preventDefault(); did('application sent'); });
+$('#guest').onclick = () => { $('#box').showModal(); did('guest box open'); }; $('#box').addEventListener('change', e => { const x = e.target; did(x.type === 'checkbox' ? `${x.checked ? 'ticked' : 'unticked'} letters ${x.value}` : `guest is ${x.value}`); }); $('#keep').onclick = () => { $('#box').close(); did('guest saved'); };
+
+// signs that belong to a group which only their code knows
+const S = [['anchor', 'harbour'], ['buoy', 'harbour'], ['ladder', 'harbour'], ['shower', 'house'], ['kitchen', 'house'], ['ladder', 'house'], ['bicycle', 'road'], ['parking', 'road']];
+const signs = () => { const q = $('#sign').value.toLowerCase(); $('#icons').innerHTML = S.filter(s => s[0].includes(q)).map(s => `<div class="icon" data-group="${s[1]}">${s[0][0].toUpperCase() + s[0].slice(1)}</div>`).join(''); }; signs(); $('#sign').addEventListener('input', signs);
+$('#icons').addEventListener('click', e => { const i = e.target.closest('.icon'); if (i) { $$('.icon.on').forEach(x => x.classList.remove('on')); i.classList.add('on'); did(`sign ${i.textContent} of ${i.dataset.group}`); } });
+</script>
+</body>
+</html>

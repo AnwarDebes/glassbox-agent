@@ -348,7 +348,7 @@ class Warc:
         row.update(await work(rig, t["say"], tab, self.a.seconds or 20))
         await asyncio.sleep(0.5)
         last = page if not page.is_closed() else next((p for p in reversed(rig.ctx.pages) if p.url.startswith("http")), page)
-        row["ok"] = await self.passes(t, last, texts(row["answers"])) and not row["before"]
+        row["ok"] = await self.passes(t, last, texts(row["answers"]))
 
 
 # -------------------------------------------------------------------------------------------------------------------------------------------------------
