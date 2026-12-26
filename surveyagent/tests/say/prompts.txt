@@ -1,0 +1,19 @@
+# the page's question ~ what stood there | sentence | what is entered
+New name? ~ Folder 1 | Rename the folder to Holidays | Holidays
+Please enter a new name ~ Work | Rename the folder "Work" to Holidays | Holidays
+Folder name: | Create a new folder called Holidays | Holidays
+Enter folder name | Create a folder named "Summer 2026" | Summer 2026
+Enter your note | Add a note "Buy milk" | Buy milk
+Your nickname? ~ Bob | Change my nickname to Rex | Rex
+New budget: ~ 300 | Set the budget to 500 | 500
+Type DELETE to confirm | Delete the folder Work | DELETE
+Please type "alpha" to confirm | Delete the repository "alpha" | alpha
+Tag name | Add the tag urgent to the first task | urgent
+Enter URL ~ https:// | Add a link to https://example.org | https://example.org
+What needs to be done? | Add a new task: Call the bank | Call the bank
+List name? | Make a new list called Groceries | Groceries
+Page number: | Go to page 12 | 12
+How many rows? | Insert a table with 3 rows and 4 columns | 3
+Reason for rejection: | Reject the request because the budget is too small | the budget is too small
+New name? ~ Folder 1 | Click Rename folder, type Holidays and press OK | Holidays
+Who is it for? | Press Add and enter "Ada Lovelace" | Ada Lovelace

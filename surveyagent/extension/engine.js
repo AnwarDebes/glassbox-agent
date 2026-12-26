@@ -12,7 +12,12 @@ const readable = u => /^(https?|file):/.test(u || '');
 const STOP = Symbol('stop');
 // Nothing is waited for without an end: a page with an open message box, or a frame that never loads, would hold a task for ever.
 const late = (p, ms, why) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(why)), ms); })]).finally(() => clearTimeout(t)); };
-const MIN_ = 60000, inject = (o, ms = 20000) => late(chrome.scripting.executeScript(o), ms, 'The page does not answer');
+const MIN_ = 60000, held = new Set();  // tabs that are being freed from a message box
+async function inject(o, ms = 20000) {
+  const p = chrome.scripting.executeScript(o), id = o.target.tabId;
+  if (ms > 5000 && !held.has(id) && !await Promise.race([p.then(() => true, () => true), sleep(3000).then(() => false)])) { const t = E.tasks.find(x => !x.ended && x.tabId === id); if (t && await unblock(t)) return late(chrome.scripting.executeScript(o), ms, 'The page does not answer'); }
+  return late(p, ms, 'The page does not answer');
+}
 const newId = p => p + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36).padStart(3, '0');
 
 const CAT_OF = {open: 'navigate', search: 'navigate', sitesearch: 'navigate', goal: 'navigate', long: 'navigate', openmenu: 'interact', lookfor: 'navigate', channelvideos: 'navigate', translate: 'navigate', pick: 'interact', media: 'interact', cookies: 'interact', closepopup: 'interact', back: 'navigate', forward: 'navigate', reload: 'navigate', newtab: 'tabs', newwindow: 'tabs',
@@ -107,6 +112,7 @@ const E = globalThis.E = {
         const tab = await ownTab(t, 'about:blank', false); if (t.at) await visit(t, t.at);
         if (t.where !== 'new') E.log(t, {t: 'note', text: 'Another task is using this tab, so this one works in a new tab.'});
       } else t.tabId = front.id;
+      if (!goingOn) await unblock(t);
       for (let to = t.steps.length;;) {
       for (; t.i < to; t.i++) {
         const s = t.steps[t.i]; if (s.state === 'later') continue;
@@ -121,6 +127,7 @@ const E = globalThis.E = {
         s.state = 'doing'; t.partAt = t.count; E.log(t, {t: 'step', i: t.i, text: s.text, rule: s.rule});
         await E.saveRun(t);
         let r; try { r = await exec(t, s); } catch (e) { if (e === STOP || e.cap || !goesOn(t)) throw e; r = {ok: false, final: e.final, why: String(e && e.message ? e.message : e)}; if (globalThis.GBX_TRACE) t.stack = String(e && e.stack || '').slice(0, 600); }
+        if (!r.ok && !r.stop && t.shut401) { r = {ok: false, final: true, why: t.shut401}; t.shut401 = ''; }  // the website was closed behind the browser's own login window
         if (t.grew) { to += t.grew; for (const x of t.later || []) if (x.i > t.i) { x.i += t.grew; x.to += t.grew; } t.grew = 0; }  // a step can bring further steps: one for each website it names
         // a simple step that found nothing the short way: the part that reads the whole page looks for it once more
         if (!r.ok && !r.stop && !r.final && !s.again && (ANOTHER.has(s.type) || (s.type === 'switchtab' && !/(?<!\p{L})(?:tabs?|windows?|fane\p{L}*|vindu\p{L}*)(?!\p{L})/iu.test(s.src || ''))) && E.steps.mission && (s.src || s.text)) { s.again = 1; E.log(t, {t: 'note', text: (r.why ? String(r.why).replace(/\.?$/, '. ') : '') + 'I look for another way.'});
@@ -135,7 +142,8 @@ const E = globalThis.E = {
       const k = (t.later || []).findIndex(x => !x.done && x.n < retryAfter().length && x.at <= Date.now() + 200); if (k < 0 || !goesOn(t)) break;
       // what was set aside is tried again when its time has come; until then the task has ended with its report, and the clock (service.js) takes it up
       const x = t.later[k]; x.n++; t.now = k; t.i = x.i; to = x.to + 1; for (const y of t.steps.slice(x.i, to)) y.state = 'todo'; E.log(t, {t: 'note', text: 'Once more: ' + t.steps[x.i].text}); if (x.url) await visit(t, x.url).catch(() => {}); }
-      const left = (t.later || []).filter(x => !x.done), did = t.steps.some(s => s.state === 'done');
+      // being on the page is not what was asked for, and neither is all but the last step
+      const left = (t.later || []).filter(x => !x.done), WAY = new Set(['open', 'newtab', 'switchtab', 'back', 'forward', 'reload', 'wait', 'waitfor', 'scroll']), real = t.steps.filter(s => s.state !== 'rule'), did = t.steps.some(s => s.state === 'done' && (!WAY.has(s.type) || real.every(x => WAY.has(x.type)))) && !left.some(x => t.steps.indexOf(real[real.length - 1]) <= x.to && t.steps.indexOf(real[real.length - 1]) >= x.i);
       t.outputs = t.outputs.filter(o => o.title !== 'Not done'); if (left.length) t.outputs.push({title: 'Not done', text: left.map(x => '\u2022 ' + t.steps.slice(x.i, x.to + 1).map(y => y.text).join(', then ') + '\n   ' + x.why).join('\n')});
       end(t, !did && (left.length || !t.steps.some(s => s.state === 'rule')) ? 'failed' : 'done', left.length ? (did ? 'Finished, except: ' : '') + left.map(x => t.steps[x.i].text + ' (' + x.why.replace(/\.$/, '') + ')').join('; ') : did ? 'Finished' + ((t.check || []).length ? '. Please check: ' + t.check.slice(0, 3).map(x => x.replace(/\.?$/, '.')).join(' ') : '') : t.steps.some(s => s.state === 'rule') ? 'Your rule is noted, but there is no task yet to use it in' : 'I did not understand what to do');
     } catch (e) {
@@ -218,7 +226,7 @@ function end(t, status, why) {
   if (t.again) E.saveRun(t, true); else if (status === 'done' || status === 'failed' || !t.steps.some(s => s.st || s.type === 'repeat')) E.clearRun(t); else { t.resumable = true; E.saveRun(t, true); }
   t.status = status; t.why = why; t.ended = Date.now(); t.ask = null; t.choice = null; t.need = '';
   E.log(t, {t: 'end', text: why, cls: status === 'done' ? 'ok' : status === 'stopped' ? 'idle' : 'bad'});
-  if (t.tabId && t.mode !== 'fast') overlay(t, status === 'done' ? 'done' : 'stopped', 'Tsetlin agent: ' + why.split('.')[0].toLowerCase());
+  if (t.tabId && t.mode !== 'fast') overlay(t, status === 'done' ? 'done' : 'stopped', 'Glassbox Agent: ' + why.split('.')[0].toLowerCase());
   if (t.auto) for (const id of t.own) if (status !== 'failed' || id !== t.tabId) chrome.tabs.remove(id).catch(() => {});  // work nobody watches leaves no tabs behind; a failed page stays, to be looked at
   t.own = []; E.saveTasks(); E.changed(); if (E.onEnd) E.onEnd(t);
 }
@@ -235,7 +243,7 @@ async function gate(t) {
 async function needYou(t, why, done) {
   if (!mayWait(t)) return false;
   t.need = why; t.status = 'needs-you'; E.log(t, {t: 'note', text: 'Waiting for you: ' + why});
-  overlay(t, 'waiting', 'Tsetlin agent needs you: ' + why); let ok = false;
+  overlay(t, 'waiting', 'Glassbox Agent needs you: ' + why); let ok = false;
   const look = done ? setInterval(async () => { if (t.resume && !ok && await done().catch(() => false)) { ok = true; if (t.resume) t.resume(); } }, 2000) : 0;
   await new Promise(res => { t.resume = res; }); clearInterval(look); t.resume = null; t.need = ''; t.status = 'running'; E.changed();
   if (t.stopAsked) throw STOP;
@@ -253,7 +261,7 @@ async function humanWall(t) {
 const shutOut = async t => ({ok: false, human: true, why: hostOf((await chrome.tabs.get(t.tabId)).url).replace(/^www\./, '') + ' wants to see a human first'});
 // Nothing on the page is called quite that: the closest names are offered instead of guessing. Returns a name, or null.
 async function whichOne(t, title, options) {
-  t.status = 'needs-you'; overlay(t, 'waiting', 'Tsetlin agent has a question');
+  t.status = 'needs-you'; overlay(t, 'waiting', 'Glassbox Agent has a question');
   const said = await new Promise(res => { t.choice = {title, options, done: v => { t.choice = null; res(v); }}; E.changed(); });
   t.status = 'running'; E.changed();
   if (t.stopAsked) throw STOP;
@@ -294,7 +302,7 @@ async function permit(t, cat, text, watch, o = {}) {
   if (go === 'allow' || (go === 'ask' && t.allowed.has(cat) && !why)) return true;
   if (go === 'deny') { t.why = 'Stopped: under Limits, \u201c' + nameOf(cat) + '\u201d is set to never'; return false; }
   t.status = 'waiting';
-  overlay(t, 'waiting', 'Tsetlin agent is waiting for approval');
+  overlay(t, 'waiting', 'Glassbox Agent is waiting for approval');
   const said = await new Promise(res => {
     const timer = watch ? setInterval(async () => { const w = await watch().catch(() => 'gone'); if (w && t.ask) t.ask.done(w); }, 800) : null;
     t.ask = {cat, text, why, o, label: nameOf(cat), done: v => { clearInterval(timer); t.ask = null; res(v); }};
@@ -335,6 +343,14 @@ async function visit(t, url) {
   }
   return settle(t.tabId);
 }
+// A message box that was open before the agent came holds the whole page up, and nobody can answer it from outside. The page is loaded once more, now
+// with somebody there to answer. Once the agent is connected to the tab there is no need for this: then it answers such boxes itself.
+async function unblock(t) {
+  const tab = t.tabId ? await chrome.tabs.get(t.tabId).catch(() => null) : null; if (!tab || !E.set.real || !chrome.debugger || steady.has(tab.id) || held.has(tab.id) || !/^(?:https?|file):/.test(tab.url || '')) return false;
+  const alive = ms => Promise.race([chrome.scripting.executeScript({target: {tabId: tab.id}, func: () => 1, injectImmediately: true}).then(() => true, () => true), sleep(ms).then(() => false)]);
+  if (await alive(1500) || await alive(2500)) return false; held.add(tab.id);
+  try { E.log(t, {t: 'note', text: 'A message box holds this page up. I load the page again to get past it.'}); const on = realOn(t).catch(() => false); await sleep(400); await chrome.tabs.reload(tab.id).catch(() => {}); await sleep(200); await settle(tab.id); await on; t.noReal = 0; t.saidScript = false; return true; } finally { held.delete(tab.id); }
+}
 // after asking the browser to go somewhere: wait until it has really left, then until the new page is there
 async function moved(tabId, before) {
   for (let i = 0; i < 80; i++) { const tab = await chrome.tabs.get(tabId); if (tab.url !== before || tab.status === 'loading') break; await sleep(50); }
@@ -345,7 +361,7 @@ async function moved(tabId, before) {
 // keyboard. Chrome shows a bar while it is on; its Cancel button stops the tasks. A tab that is not in front, or in a
 // minimised window, is told that it is looked at (focus emulation and a tiny picture stream), so the input arrives there too.
 // Where Chrome refuses, the control is used by script and the log says so once.
-const wired = new Map();  // tab id -> the promise of being connected
+const wired = new Map(), steady = new Set();  // tab id -> the promise of being connected; the tabs where that is done
 const unseen = new Set();  // tabs that nobody looks at
 let barGone = 0;  // when the last tab was let go: Chrome's bar stays for five seconds more, and while it is there nothing moves
 const cdp = (tabId, method, args = {}) => late(chrome.debugger.sendCommand({tabId}, method, args), unseen.has(tabId) ? 10000 : 3000, 'the browser did not take the input in time');
@@ -358,14 +374,14 @@ async function realOn(t) {
   if (!wired.has(tab.id)) wired.set(tab.id, (async () => { const tall = () => inject({target: {tabId: tab.id}, func: () => innerHeight}, 1500).then(r => (r[0] && r[0].result) || 0, () => 0), was = away || bar ? 0 : await tall(); await chrome.debugger.attach({tabId: tab.id}, '1.3'); const at = Date.now();
     await cdp(tab.id, 'Page.enable').catch(() => {}); await cdp(tab.id, 'Page.setInterceptFileChooserDialog', {enabled: true}).catch(() => {});
     await cdp(tab.id, 'Emulation.setFocusEmulationEnabled', {enabled: true}); await gbxWatch(tab.id).catch(() => {}); if (was) while (Date.now() - at < 300 && await tall() === was) await sleep(15); })());  // the bar moves the page down, once
-  try { await wired.get(tab.id); (t.wires = t.wires || new Set()).add(tab.id);
+  try { await wired.get(tab.id); steady.add(tab.id); (t.wires = t.wires || new Set()).add(tab.id);
     if (away !== unseen.has(tab.id)) { if (away) { unseen.add(tab.id); await cdp(tab.id, 'Page.startScreencast', {format: 'jpeg', quality: 1, maxWidth: 16, maxHeight: 16, everyNthFrame: 1000}).catch(() => {}); } else { unseen.delete(tab.id); cdp(tab.id, 'Page.stopScreencast').catch(() => {}); } }
     return true; }
   catch (e) { wired.delete(tab.id); return say(String(e.message || e)); }
 }
 function unwire(t) { for (const id of t.wires || []) { if (E.tasks.some(x => x !== t && !x.ended && x.wires && x.wires.has(id))) continue;
-  barGone = Date.now(); wired.delete(id); unseen.delete(id); gbxUnwatch(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
-if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { if (wired.has(src.tabId)) barGone = Date.now(); wired.delete(src.tabId); unseen.delete(src.tabId); gbxUnwatch(src.tabId);
+  barGone = Date.now(); wired.delete(id); steady.delete(id); unseen.delete(id); gbxUnwatch(id); chrome.debugger.detach({tabId: id}).catch(() => {}); } }
+if (chrome.debugger) chrome.debugger.onDetach.addListener((src, reason) => { if (wired.has(src.tabId)) barGone = Date.now(); wired.delete(src.tabId); steady.delete(src.tabId); unseen.delete(src.tabId); gbxUnwatch(src.tabId);
   if (reason === 'canceled_by_user') E.tasks.filter(t => !t.ended && t.wires && t.wires.has(src.tabId)).forEach(t => { t.why = 'Stopped by you from the browser\u2019s bar'; E.stop(t); }); });
 // A message box of the page stops the page and everything that waits for it. While the agent holds the tab it answers the box itself: a
 // message is taken note of, "Are you sure?" and "Leave this page?" get a yes when nobody is waited for, a question for text gets what stood there.
@@ -374,9 +390,10 @@ if (chrome.debugger) chrome.debugger.onEvent.addListener((src, what, p) => {
   // a button that opens the computer's window for files: the window stays shut, and the page gets the file the order means (H.press in hands.js)
   if (what === 'Page.fileChooserOpened') { const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (t) t.chooser = {tabId: src.tabId, node: p.backendNodeId, multiple: p.mode === 'selectMultiple'}; return; }
   if (what !== 'Page.javascriptDialogOpening') return; const t = E.tasks.find(x => !x.ended && (x.tabId === src.tabId || (x.wires && x.wires.has(src.tabId)))); if (!t) return;
-  const yes = p.type === 'alert' || p.type === 'beforeunload' || !mayAsk(t);
-  chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: p.defaultPrompt || ''} : {})}).catch(() => {});
-  E.log(t, {t: 'note', text: 'The page said \u201c' + String(p.message).slice(0, 200) + '\u201d. I answered ' + (yes ? 'yes' : 'no') + '.'}); });
+  let mine = ''; if (p.type === 'prompt') try { mine = E.promptFor(t, String(p.message || ''), p.defaultPrompt || ''); } catch (e) { E.trouble('prompt', e); }
+  const yes = p.type === 'alert' || p.type === 'beforeunload' || !!mine || !mayAsk(t); if (p.type === 'prompt') t.prompted = {text: String(p.message || '').slice(0, 200), value: mine || (yes ? p.defaultPrompt || '' : ''), mine: !!mine};
+  chrome.debugger.sendCommand({tabId: src.tabId}, 'Page.handleJavaScriptDialog', {accept: yes, ...(p.type === 'prompt' ? {promptText: mine || p.defaultPrompt || ''} : {})}).catch(() => {});
+  E.log(t, {t: 'note', text: 'The page said \u201c' + String(p.message).slice(0, 200) + '\u201d. I answered ' + (mine ? '\u201c' + mine.slice(0, 80) + '\u201d' : yes ? 'yes' : 'no') + '.'}); });
 async function realMouse(tabId, x, y, press = true, how = '') {
   await cdp(tabId, 'Input.dispatchMouseEvent', {type: 'mouseMoved', x, y});
   if (!press) return; const button = how === 'rightclick' ? 'right' : 'left', buttons = how === 'rightclick' ? 2 : 1;
@@ -542,7 +559,7 @@ async function pageStep(t, step, o = {}) {
     if (ok === 'gone') return {ok: false, why: 'The tab left the page while the agent waited for approval'};
     if (ok !== true) return {ok: false, stop: true};
     if (pace.glide) await cursor(t, good, pace.glide);
-    if (t.mode !== 'fast') overlay(t, 'working', 'Tsetlin agent: ' + step.text.slice(0, 60));
+    if (t.mode !== 'fast') overlay(t, 'working', 'Glassbox Agent: ' + step.text.slice(0, 60));
     const real = ['click', 'type', 'clear', 'select', 'check', 'uncheck', 'hover', 'submit', 'press', 'pick', 'cookies', 'closepopup', 'openmenu', 'doubleclick', 'rightclick', 'drag', 'draw'].includes(step.type) && await realOn(t);
     const presses = ['click', 'pick', 'submit', 'press', 'check', 'uncheck', 'doubleclick'].includes(step.type), sure = !!risk || step.sure; if (presses) await keepOpens(t, good.frameId, sure);
     if (real && step.type === 'press') { await realKey(t.tabId, step.key); act(t, {...good.entry, by: 'mouse'}); await settle(t.tabId, pace.after); return good; }
@@ -745,6 +762,9 @@ const tabName = x => (x.title || x.url || 'tab').slice(0, 60);
 async function exec(t, s) {
   if (t.found) for (const k of ['q', 'value']) if (typeof s[k] === 'string' && /^(?:it|that|this|there)$|\b(?:to|in|for|about|of|from) (?:it|there|that)$|\bits\b/i.test(s[k])) { const was = s[k];
     s = {...s, [k]: /^(?:it|that|this|there)$/i.test(was) ? t.found : was.replace(/\b(to|in|for|about|of|from) (?:it|there|that)$/i, '$1 ' + t.found).replace(/\bits\b/i, t.found)}; E.log(t, {t: 'note', text: '\u201c' + was + '\u201d is read as \u201c' + s[k] + '\u201d.'}); }
+  // "Click Rename, type Holidays and press OK": when Rename asks in a window of the browser, the name was entered there and its OK pressed (promptFor)
+  if (t.kept && ['click', 'submit'].includes(s.type) && E.keptIt(t, (s.target || {}).text || (s.type === 'submit' ? 'Submit' : ''))) return {ok: true};
+  if (t.prompted && t.prompted.mine) { const P = t.prompted, low_ = x => String(x || '').trim().toLowerCase(); if (s.type === 'type' && low_(s.value) === low_(P.value)) { P.typed = true; return {ok: true}; } if (P.typed && (s.type === 'submit' || (s.type === 'press' && /^enter$/i.test(s.key || '')) || (s.type === 'click' && /^(?:ok|okay|enter|confirm|accept)$/i.test((s.target || {}).text || '')))) { t.prompted = null; return {ok: true}; } if (P.typed) t.prompted = null; }
   const cat = CAT_OF[s.type];
   const ask = async text => { const ok = await permit(t, cat, text || s.text); return ok === true; };
   const browser = (what, label) => { act(t, {what, kind: 'browser', label, rule: ''}); return {ok: true}; };
@@ -904,6 +924,17 @@ async function login(t, o = {}) {  // o.wall: met on the way to something else, 
   } finally { t.timeout = quick; for (const c of ['credentials', 'submit']) if (!had.has(c)) t.allowed.delete(c); }
 }
 
+// Some websites ask for name and password in a window of the browser itself. No page shows it, so nobody would answer while the person is away. In a tab that a
+// task works in, the login Memory holds for that website is given once; without one the window is closed, and the task says so. Other tabs are left alone.
+async function doorLogin(d) {
+  const t = d.tabId >= 0 && !d.isProxy && E.tasks.find(t => !t.ended && (t.tabId === d.tabId || (t.own || []).includes(d.tabId))); if (!t) return {};
+  const host = d.challenger.host, any = lim(t).guard.passwords === 'any', pass = E.factFor('password', host, any), user = E.factFor(['username', 'email', 'login'], pass && pass.site ? pass.site : host, any), seen = t.doors = t.doors || {}, again = seen[d.requestId];
+  if (pass && !again && !seen['no ' + host]) { seen[d.requestId] = 1; const yes = seen['yes ' + host] || await permit(t, 'credentials', 'Log in on ' + host + (user ? ' as ' + user.value : '')) === true;
+    if (yes) { if (!seen['yes ' + host]) E.log(t, {t: 'act', what: 'log in', kind: 'browser', label: host, text: '', rule: 'The website asks for it in a window of the browser'}); seen['yes ' + host] = 1; return {authCredentials: {username: user ? user.value : '', password: pass.value}}; } }
+  if (again) seen['no ' + host] = 1; const why = host + (again ? ' did not take the saved login. Look it over under Memory' : ' asks for a login in a window of the browser, and Memory holds none for it');
+  if (mayWait(t)) { E.log(t, {t: 'note', text: why + '. You can answer it there.'}); return {}; } t.shut401 = why; E.log(t, {t: 'note', text: why + '.'}); return {cancel: true}; }
+if (chrome.webRequest && chrome.webRequest.onAuthRequired) chrome.webRequest.onAuthRequired.addListener((d, done) => { doorLogin(d).then(done, () => done({})); }, {urls: ['<all_urls>']}, ['asyncBlocking']);
+
 // ---------------------------------------------------------------- the browser around the tasks
 // A link that opens a new tab is followed; a closed tab is noticed.
 // Which page opened it is told by webNavigation; the opener that chrome.tabs gives is only the tab in front, which may be another task's.
@@ -926,11 +957,11 @@ E.report = t => {
   const rows = t.log.map(e => e.t === 'step' ? `<tr class="run"><td colspan="5"><b>${esc(e.text)}</b>${e.rule ? '<br><code>' + esc(e.rule) + '</code>' : ''}</td></tr>`
     : e.t === 'act' ? `<tr><td>${e.n}</td><td>${clock(e.time)}</td><td>${esc(e.what)} ${esc(e.kind)}${e.question ? '<br>' + esc(e.question) : ''}</td><td><b>${esc(e.label)}</b>${e.text ? ' \u2192 ' + esc(e.text) : ''}${e.guard ? '<br>Guard: ' + esc(e.guard) : ''}${e.note ? '<br>Note: ' + esc(e.note) : ''}</td><td><code>${esc(e.rule)}</code></td></tr>`
     : `<tr class="${e.t}"><td></td><td>${clock(e.time)}</td><td colspan="3">${e.t === 'end' ? '<b>' + esc(e.text) + '</b>' : esc((e.title ? e.title + ': ' : '') + e.text)}</td></tr>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tsetlin Agent task report</title><style>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glassbox Agent task report</title><style>
 body{font:14px/1.45 system-ui,sans-serif;max-width:1100px;margin:24px auto;color:#16203a}h1{font-size:20px}table{border-collapse:collapse;width:100%}
 th,td{border:1px solid #d5dbe6;padding:5px 8px;text-align:left;vertical-align:top}th,tr.run td{background:#eef2fb}tr.note td,tr.out td{color:#5b6477}tr.end td{background:#f6f3e6}
 code{font:11px ui-monospace,Consolas,monospace;color:#555}pre{white-space:pre-wrap;background:#f6f7fa;padding:8px;border-radius:6px}</style></head><body>
-<h1>Tsetlin Agent: task report</h1><p><b>${esc(t.name)}</b><br>Result: ${esc(t.status)}. ${esc(t.why)}<br>Started ${new Date(t.started).toISOString()} \u00b7 ${t.count} actions \u00b7 pace ${esc(t.mode)} \u00b7 limits ${esc((GBX_PRESETS[lim(t).perm] || {name: 'set by hand'}).name)} \u00b7 model ${t.brain === 'nn' ? 'neural baseline' : 'Tsetlin Machine'}</p>
+<h1>Glassbox Agent: task report</h1><p><b>${esc(t.name)}</b><br>Result: ${esc(t.status)}. ${esc(t.why)}<br>Started ${new Date(t.started).toISOString()} \u00b7 ${t.count} actions \u00b7 pace ${esc(t.mode)} \u00b7 limits ${esc((GBX_PRESETS[lim(t).perm] || {name: 'set by hand'}).name)} \u00b7 model ${t.brain === 'nn' ? 'neural baseline' : 'Tsetlin Machine'}</p>
 <pre>${esc(t.text)}</pre><table><tr><th>#</th><th>Time</th><th>Action</th><th>On</th><th>Rule that chose it</th></tr>${rows}</table>
 ${t.outputs.filter(o => !o.img).map(o => '<h3>' + esc(o.title) + '</h3><pre>' + esc(o.text) + '</pre>').join('')}</body></html>`;
 };

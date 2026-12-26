@@ -139,13 +139,13 @@ async def main():
         @test("in the way")
         async def _():
             here = "127.0.0.1"
-            await begin(facts=[("username", "aiko", here), ("password", "secret-9", here)])
-            r = await run("home.html", f"Open {base}/private/delete.html and click Publish")
-            silent("a login window of the browser itself: answered from Memory", r, await got("publish") is not None and r["status"] == "done", await got())
-            ok("and never written down", "secret-9" not in json.dumps([r["log"], r["out"]]), r["log"])
             await begin()
             r = await run("home.html", f"Open {base}/private/delete.html and click Publish", 40)
-            silent("the same without a login in Memory: closed, and told", r, r["status"] == "failed" and "window of the browser" in said(r), await got())
+            silent("a login window of the browser itself, with no login in Memory: closed, and told", r, r["status"] == "failed" and "window of the browser" in said(r), await got())
+            await begin(facts=[("username", "aiko", here), ("password", "secret-9", here)])
+            r = await run("home.html", f"Open {base}/private/delete.html and click Publish")
+            silent("the same with the login in Memory: answered", r, await got("publish") is not None and r["status"] == "done", await got())
+            ok("and never written down", "secret-9" not in json.dumps([r["log"], r["out"]]), r["log"])
             await begin(facts=[("username", "aiko", here), ("password", "wrong-1", here)])
             r = await run("badlogin.html", "Log in")
             silent("a wrong password: not tried over and over", r, r["status"] == "failed" and ((await got("times")) or {}).get("tried", 0) <= 2 and "did not take" in said(r), await got())

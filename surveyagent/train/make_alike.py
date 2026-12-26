@@ -74,7 +74,7 @@ def main():
         for a, b in (('', ''), ('ies', 'y'), ('es', ''), ('s', ''), ('ied', 'y'), ('ed', ''), ('ed', 'e'), ('ing', ''), ('ing', 'e'), ('ly', '')):
             if w.endswith(a) and w[:len(w) - len(a)] + b in ALL: count[w[:len(w) - len(a)] + b] += n; break
     for w, m in Counter(w.lower() for s in syn.values() for w in s[0]).items(): count[w] += m / 2   # and so does every meaning a word has
-    act = {w.lower() for k, s in syn.items() if k[0] != 'n' for w in s[0]}; words = [w for w, _ in count.most_common() if re.fullmatch(r"[a-z][a-z'-]*[a-z]", w)]; rare = [w for w in words[MOST:] if w in act or count[w] >= 1]; words = words[:MOST]; common = {w: i for i, w in enumerate(words)}; base = len(SIGNS); show = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else set(); lines = {}
+    act = {w.lower() for k, s in syn.items() if k[0] != 'n' for w in s[0]}; words = [w for w, _ in count.most_common() if re.fullmatch(r"[a-z][a-z'-]*[a-z]", w)]; rare = [w for w in words[MOST:] if (w in act or count[w] >= 1) and not w.startswith('anthropi')]; words = words[:MOST]; common = {w: i for i, w in enumerate(words)}; base = len(SIGNS); show = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else set(); lines = {}
     code = lambda i: SIGNS[i // base // base] + SIGNS[i // base % base] + SIGNS[i % base]
     for w, l in near(syn, rank, common, words + rare):
         if w in show: print(w, ' '.join(f'{x}:{c:.2f}' for c, x in l))

@@ -75,6 +75,8 @@ click | klikke+på/trykke+på | klicka+på/trycka+på | klikke+på/trykke+på | 
 go to | gå+til/navigere+til | gå+till | gå+til | gehen/navigieren/wechseln | gaan=ga/navigeren | aller+à=va à, allez à, va sur, allez sur | ir+a=ve a, vaya a | andare+a=vai a, vada a, vai su | ir+para=vá para, vai para
 travel | reise=reis/dra | resa=res/åka | rejse | reisen/fahren | reizen/rijden | voyager/aller/partir | viajar/ir | viaggiare/andare | viajar/ir
 fly | fly/flyge | flyga | flyve | fliegen | vliegen | voler | volar | volare | voar
+note | notere/skrive+ned/skrive+opp/notere+ned | notera/anteckna/skriva+ner/skriva+upp | notere/skrive+ned/skrive+op | notieren/auf+schreiben/vermerken | noteren/op+schrijven=schrijf | noter/relever | anotar/apuntar | annotare/appuntare/segnarsi | anotar/apontar
+go through | gå+gjennom/gjennomgå/gå+igjennom | gå+igenom/gå+genom | gå+igennem/gå+gennem/gennemgå | durch+gehen/ab+arbeiten | door+lopen/door+nemen=neem/langs+gaan=ga | parcourir=parcours, parcourez/passer+en revue | recorrer=recorre, recorra/repasar | scorrere/passare+in rassegna | percorrer=percorra, percorre/passar+por
 read | lese | läsa | læse | lesen=lies/vor+lesen=lies | lezen=lees | lire=lis, lisez | leer | leggere | ler=leia, lê
 answer | besvare | besvara | besvare | beantworten | beantwoorden | répondre+à | responder/contestar | rispondere+a | responder
 ask | spørre=spør | fråga | spørge | fragen | vragen=vraag | demander | preguntar/pedir | chiedere | perguntar/pedir
@@ -404,7 +406,7 @@ word | ord | ord | ord | wort/wörter | woord/woorden | mot | palabra | parola |
 work | arbeid/jobb | arbete/jobb | arbejde | arbeit | werk | travail | trabajo | lavoro | trabalho
 workspace | arbeidsområde | arbetsyta | arbejdsområde | arbeitsbereich | werkruimte | espace de travail | espacio de trabajo | area di lavoro/spazio di lavoro | espaço de trabalho
 year | år/året | år | år | jahr/jahre | jaar | an/année | año | anno | ano
-dark mode | mørk modus/mørkt tema | mörkt läge/mörkt tema | mørk tilstand/mørkt tema | dunkelmodus/dunkler modus/dunkles design | donkere modus/donker thema | mode sombre/thème sombre | modo oscuro/tema oscuro | modalità scura/tema scuro | modo escuro/tema escuro
+dark mode | mørk modus/mørkt tema | mörkt läge/mörkt tema | mørk tilstand/mørkt tema | dunkelmodus/dunkler modus/dunkle modus/dunklen modus/dunkles design/dunkle design | donkere modus/donker thema | mode sombre/thème sombre | modo oscuro/tema oscuro | modalità scura/tema scuro | modo escuro/tema escuro
 light mode | lys modus/lyst tema | ljust läge/ljust tema | lys tilstand/lyst tema | heller modus/helles design | lichte modus/licht thema | mode clair/thème clair | modo claro/tema claro | modalità chiara/tema chiaro | modo claro/tema claro
 two-factor authentication | tofaktorautentisering/totrinnsbekreftelse/totrinnspålogging | tvåfaktorsautentisering/tvåstegsverifiering | tofaktorgodkendelse/totrinsbekræftelse | zwei-faktor-authentifizierung/bestätigung in zwei schritten | tweestapsverificatie/tweefactorauthenticatie | authentification à deux facteurs/validation en deux étapes | autenticación de dos factores/verificación en dos pasos | autenticazione a due fattori/verifica in due passaggi | autenticação de dois fatores/verificação em duas etapas
 shopping list | handleliste | inköpslista | indkøbsliste | einkaufsliste | boodschappenlijst | liste de courses | lista de la compra/lista de compras | lista della spesa | lista de compras
@@ -495,7 +497,7 @@ previous | forrige | föregående/förra | forrige | vorherige/vorherigen/vorige
 private | privat | privat | privat | privat/private | privé/besloten | privé/privée | privado | privato | privado
 public | offentlig | offentlig/offentligt | offentlig/offentligt | öffentlich/öffentliche | openbaar/openbare | public/publique | público | pubblico | público
 read | lest/leste | läst/lästa | læst/læste | gelesen | gelezen | lu/lue/lus | leído/leída | letto/letta | lido/lida
-unread | ulest/uleste | oläst/olästa | ulæst/ulæste | ungelesen/ungelesene | ongelezen | non lu/non lue/non lus | no leído/no leída/sin leer | non letto/non letta/da leggere | não lido/não lida
+unread | ulest/uleste | oläst/olästa | ulæst/ulæste | ungelesen/ungelesene | ongelezen | non lu/non lue/non lus | no leído/no leída/no leídos/no leídas/sin leer | non letto/non letta/non letti/non lette/da leggere | não lido/não lida/não lidos/não lidas
 recurring | gjentakende | återkommande | tilbagevendende/gentagen | wiederkehrend/wiederkehrende | terugkerend/terugkerende/herhalend | récurrent/récurrente | recurrente/periódico | ricorrente | recorrente
 required | påkrevd/obligatorisk | obligatorisk | påkrævet/obligatorisk | erforderlich/pflicht | verplicht | obligatoire/requis | obligatorio/requerido | obbligatorio/richiesto | obrigatório
 resolved | løst | löst | løst | gelöst/behoben | opgelost | résolu | resuelto | risolto | resolvido
@@ -544,7 +546,7 @@ please | vær så snill å/vær så snill/vennligst/er du snill/takk/kan du/kunn
 no | andre=other, medarbeider=employee, journal=record, varsel=notification, varsler=notification, vise=show, sted=location, tid=time, sak=issue, lag=team, sum=total, ferdig=done, siste=last, bruke=use, emne=subject, tema=theme, bilde=image, butikk=store
 sv | medarbetare=employee, journal=record, avisering=notification, möte=meeting, tid=time, tjänst=service, plats=location, färdig=done, klar=done, senaste=latest, ta+bort=remove, använda=use, ämne=subject, bild=image, sida=page, butik=store, summa=total
 da | andre=other, anden=second, journal=record, tid=time, skema=schedule, kort=card, sted=location, meddelelse=message, butik=store, emne=subject, færdig=done, aftale=appointment, indtaste=enter
-de | überweisen=transfer, termin=appointment, ein+geben=enter, summe=total, ort=location, geschäft=store, thema=topic, erledigt=done, fertig=done, letzte=last, bewertung=review, zeile=row, kündigen=cancel, tag=day, laden=store, wechseln=change
+de | nachrichten=message, überweisen=transfer, termin=appointment, ein+geben=enter, summe=total, ort=location, geschäft=store, thema=topic, erledigt=done, fertig=done, letzte=last, bewertung=review, zeile=row, kündigen=cancel, tag=day, laden=store, wechseln=change
 nl | agenda=calendar, melding=notification, regel=rule, vorige=previous, nummer=number, onderwerp=subject, winkel=store, laatste=last, plaats=location, verwijderen=remove, abonnement=subscription, maken=create
 fr | suivi=tracking, dossier=folder, service=service, heure=time, échéance=due date, terminé=done, critique=critical, titre=title, note=note, lieu=location, dernier=last, dernière=last, entrer=enter, magasin=store, sujet=subject, demander=request, ligne=line, nouvelles=new, livraison=delivery
 es | ficha=record, ahorros=savings, hora=time, pedir=request, poner=set, clave=password, envío=shipping, tienda=store, último=last, última=last, próximo=next, tema=theme, alto=high, lugar=location, función=feature, presupuesto=budget, introducir=enter, vencido=overdue

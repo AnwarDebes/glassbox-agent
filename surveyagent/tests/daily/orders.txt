@@ -144,3 +144,14 @@ live?t=wake | When it says "Ready", press Continue | continued
 live?t=stock | Add the kettle to my cart when it is back in stock | added the kettle
 live?t=lamp | Add the desk lamp to my cart if it costs less than $200 | added desk lamp, !added floor lamp
 live?t=lamp | If the floor lamp is under $300, add it to my cart, otherwise add the desk lamp | added desk lamp, !added floor lamp
+tickets | For each ticket, open it and note the due date and who it is assigned to | =12 May 2026, =Cleo Diaz
+tickets | Open every ticket and press Close ticket | closed Printer, closed New, closed Wi-Fi, closed Password
+tickets | For each ticket, open it, set the priority to High and press Save | Printer priority High, New priority High, Wi-Fi priority High, Password priority High
+tickets | Open each ticket and tell me the due date and which one is the oldest | =12 May 2026, =1 April 2026
+shop | For each product, open it and read the price | =$25.00, =$30.00, =$28.00, =$80.00
+shop | For each product, add it to the cart | cart Red lamp, cart Blue lamp, cart Green lamp, cart Blue chair, !checkout
+shop | Add every lamp to the cart | cart Red lamp, cart Blue lamp, cart Green lamp, !cart Blue chair
+mail | Open each email and archive it | archive x4, !delete
+tickets | Open the ticket New laptop for Omar, set the priority to High and press Save | New priority High, !Wi-Fi, !Printer, !Password
+tickets | Open the Wi-Fi ticket and tell me who it is assigned to | =Cleo Diaz
+tickets | What is the due date of the printer ticket? | =12 May 2026

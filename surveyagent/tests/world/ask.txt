@@ -1,0 +1,83 @@
+# Questions in many languages and the plain English question each one has to become (tests/bridge_test.cjs). language | question | English ("…" = any words: the far languages have more than one word for a lamp)
+no | Hva koster den røde lampen? | How much does the red lamp cost?
+no | Kan du si meg hvor mange uleste meldinger jeg har? | How many unread messages do I have?
+no | Når er møtet med Tom? | When is the meeting with Tom?
+no | Hvem sendte den siste e-posten? | Who sent the last email?
+no | Hva er telefonnummeret til Anna Keller? | What is the phone number for Anna Keller?
+no | Åpne butikken og si meg hva den blå koppen koster | Open the store and tell me how much does the blue mug cost?
+no | Er mørk modus på? | Is dark mode on?
+sv | Hur mycket kostar den röda lampan? | How much does the red lamp cost?
+sv | Hur många kontakter finns det? | How many contacts are there?
+sv | Vad heter kunden? | What is the name of the customer?
+sv | Vilken lampa är dyrast? | Which lamp is the most expensive?
+da | Hvad koster den røde lampe? | How much does the red lamp cost?
+da | Hvornår begynder mødet med Tom? | When does the meeting with Tom start?
+da | Hvor mange ulæste beskeder har jeg? | How many unread messages do I have?
+de | Was kostet die rote Lampe? | How much does the red lamp cost?
+de | Wie viele ungelesene Nachrichten habe ich? | How many unread messages do I have?
+de | Sag mir, welche Lampe am billigsten ist | Which lamp is the cheapest?
+de | Wann findet das Treffen mit Tom statt? | When is the meeting with Tom?
+de | Wie lautet die Telefonnummer von Anna Keller? | What is the phone number of Anna Keller?
+de | Ist der dunkle Modus an? | Is the dark mode on?
+nl | Hoeveel kost de rode lamp? | How much does the red lamp cost?
+nl | Hoeveel contacten zijn er? | How many contacts are there?
+nl | Wie heeft de laatste e-mail gestuurd? | Who sent the last email?
+nl | Wat is het telefoonnummer van Anna Keller? | What is the phone number of Anna Keller?
+fr | Combien coûte la lampe rouge ? | How much does the red lamp cost?
+fr | Quel est le prix de la lampe rouge ? | How much does the red lamp cost?
+fr | Combien de messages non lus ai-je ? | How many unread messages do I have?
+fr | À quelle heure commence la réunion avec Tom ? | When does the meeting with Tom start?
+fr | Quel est le numéro de téléphone d'Anna Keller ? | What is the phone number of Anna Keller?
+es | ¿Cuánto cuesta la lámpara roja? | How much does the red lamp cost?
+es | ¿Cuántos mensajes no leídos tengo? | How many unread messages do I have?
+es | ¿Cuándo es la reunión con Tom? | When is the meeting with Tom?
+es | Dime cuánto cuesta la lámpara roja | How much does the red lamp cost?
+es | ¿Quién envió el último correo? | Who sent the last email?
+it | Quanto costa la lampada rossa? | How much does the red lamp cost?
+it | Quanti contatti ci sono? | How many contacts are there?
+it | Qual è la lampada più economica? | Which lamp is the cheapest?
+it | Qual è il numero di telefono di Anna Keller? | What is the phone number of Anna Keller?
+pt | Quanto custa a lâmpada vermelha? | How much does the red lamp cost?
+pt | Quantos contatos existem? | How many contacts are there?
+pt | Qual é o número de telefone de Anna Keller? | What is the phone number of Anna Keller?
+pl | Ile kosztuje czerwona lampa? | How much does … cost?
+pl | Która lampa jest najtańsza? | Which … is the cheapest?
+pl | Kiedy jest spotkanie z Tom? | When is …?
+cs | Kolik stojí červená lampa? | How much does … cost?
+cs | Která lampa je nejlevnější? | Which … is the cheapest?
+sk | Koľko stojí červená lampa? | How much does … cost?
+ru | Сколько стоит красная лампа? | How much does … cost?
+ru | Какая лампа самая дешёвая? | Which … is the cheapest?
+ru | Сколько у меня непрочитанных сообщений? | How many … are there?
+uk | Скільки коштує червона лампа? | How much does … cost?
+uk | Яка лампа найдешевша? | Which … is the cheapest?
+bg | Колко струва червената лампа? | How much does … cost?
+hr | Koliko košta crvena lampa? | How much does … cost?
+tr | Kırmızı lamba ne kadar? | How much does … cost?
+tr | Hangi lamba en ucuz? | Which … is the cheapest?
+tr | Kaç okunmamış mesaj var? | How many … are there?
+fi | Paljonko punainen lamppu maksaa? | How much does … cost?
+fi | Mikä lamppu on halvin? | Which … is the cheapest?
+hu | Mennyibe kerül a piros lámpa? | How much does … cost?
+hu | Melyik lámpa a legolcsóbb? | Which … is the cheapest?
+ro | Cât costă lampa roșie? | How much does … cost?
+ro | Care lampă este cea mai ieftină? | Which … is the cheapest?
+el | Πόσο κοστίζει η κόκκινη λάμπα; | How much does … cost?
+el | Ποια λάμπα είναι η φθηνότερη; | Which … is the cheapest?
+id | Berapa harga lampu merah? | How much does … cost?
+id | Lampu mana yang paling murah? | Which … is the cheapest?
+vi | Đèn đỏ giá bao nhiêu? | How much does … cost?
+vi | Đèn nào rẻ nhất? | Which … is the cheapest?
+ar | كم سعر المصباح الأحمر؟ | How much does … cost?
+fa | قیمت چراغ قرمز چقدر است؟ | How much does … cost?
+he | כמה עולה המנורה האדומה? | How much does … cost?
+hi | लाल लैंप की कीमत क्या है? | How much does … cost?
+ja | 赤いランプはいくらですか？ | How much does … cost?
+ja | 一番安いランプはどれですか？ | Which … is the cheapest?
+ko | 빨간 램프는 얼마예요? | How much does … cost?
+ko | 가장 싼 램프는 뭐예요? | Which … is the cheapest?
+zh | 红色的灯多少钱？ | How much does … cost?
+zh | 哪个灯最便宜？ | Which … is the cheapest?
+tw | 紅色的燈多少錢？ | How much does … cost?
+th | โคมไฟสีแดงราคาเท่าไหร่ | How much does … cost?
+ca | Quant costa el llum vermell? | How much does … cost?

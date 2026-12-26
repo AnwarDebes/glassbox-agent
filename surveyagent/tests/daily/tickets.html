@@ -1,0 +1,10 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Helpdesk</title><style>body{font:16px sans-serif;margin:20px;max-width:760px}button,select{font:inherit;margin:4px;padding:6px 12px}.row{display:flex;gap:16px;padding:12px;border-bottom:1px solid #ccc;cursor:pointer}.row b{flex:1}dt{font-weight:bold;margin-top:8px}</style><body><h1>Helpdesk</h1><main id=m></main>
+<script>
+// An app of one page: the rows of the list are no links, a ticket opens in the place of the list, and nothing of it is in the address.
+const did = x => { const l = JSON.parse(localStorage.getItem('did') || '[]'); l.push(x); localStorage.setItem('did', JSON.stringify(l)); };
+const T = [['Printer on floor 2 is jammed', 'Open', 'Ann Lee', '12 May 2026', 'Low'], ['New laptop for Omar', 'Waiting', 'Bo Berg', '3 June 2026', 'Low'], ['Wi-Fi drops in room 14', 'Open', 'Cleo Diaz', '9 April 2026', 'Medium'], ['Password reset for the front desk', 'Open', 'Ann Lee', '1 April 2026', 'Low']].map(([title, status, owner, due, priority]) => ({title, status, owner, due, priority}));
+const list = () => { m.innerHTML = '<h2>Tickets</h2>' + T.map((t, i) => `<div class=row data-i=${i}><b>${t.title}</b><span>${t.status}</span></div>`).join(''); m.querySelectorAll('.row').forEach(r => r.onclick = () => open_(+r.dataset.i)); };
+const open_ = i => { const t = T[i]; m.innerHTML = `<button id=back>Back to the list</button><h2>${t.title}</h2><dl><dt>Status</dt><dd>${t.status}</dd><dt>Assigned to</dt><dd>${t.owner}</dd><dt>Due date</dt><dd>${t.due}</dd></dl><label>Priority <select id=p>${['Low', 'Medium', 'High'].map(x => `<option${x === t.priority ? ' selected' : ''}>${x}</option>`).join('')}</select></label> <button id=s>Save</button> <button id=c>Close ticket</button><p id=say role=status></p>`;
+  back.onclick = list; s.onclick = () => { t.priority = p.value; did(t.title.split(' ')[0] + ' priority ' + p.value); say.textContent = 'Saved.'; }; c.onclick = () => { t.status = 'Closed'; did('closed ' + t.title.split(' ')[0]); open_(i); }; };
+list();
+</script></body></html>

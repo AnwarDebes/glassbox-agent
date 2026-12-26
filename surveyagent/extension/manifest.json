@@ -8,6 +8,8 @@
     "sidePanel",
     "scripting",
     "webNavigation",
+    "webRequest",
+    "webRequestAuthProvider",
     "storage",
     "tabs",
     "tabGroups",

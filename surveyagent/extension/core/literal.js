@@ -32,12 +32,15 @@
 
   // quoted words are taken out before the reading and put back afterwards, so a comma or a verb in them does no harm
   const hold = text => { const q = []; const s = String(text).replace(/\s+/g, ' ').replace(/"([^"]*)"|\u201c([^\u201d]*)\u201d|\u00ab([^\u00bb]*)\u00bb|(?<![\p{L}\p{N}])[\u2018']((?:[^'\u2019]|['\u2019](?=\p{L}))+)['\u2019](?![\p{L}\p{N}])/gu, (m, a, b, c, d) => { q.push(a !== undefined ? a : b !== undefined ? b : c !== undefined ? c : d); return ' \u0001' + (q.length - 1) + '\u0002 '; }).replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim(); return {s, q}; };
-  const HELD = /\u0001(\d+)\u0002/g, back = (s, q) => String(s).replace(HELD, (m, i) => q[+i]).trim(), only = (s, q) => { const m = /^\W*\u0001(\d+)\u0002[\s.,;:!?]*$/.exec(s); return m ? q[+m[1]] : null; };
+  const HELD_ = /\u0001/, HELD = /\u0001(\d+)\u0002/g, back = (s, q) => String(s).replace(HELD, (m, i) => q[+i]).trim(), only = (s, q) => { const m = /^\W*\u0001(\d+)\u0002[\s.,;:!?]*$/.exec(s); return m ? q[+m[1]] : null; };
   const tidy = s => s.trim().replace(/^[\s,;:]+|[\s,;]+$/g, '').replace(/(?<!(?:^|[\s.])\p{Lu})[.!]+$/u, '').trim();
 
   // "the 3rd small red checkbox labeled \u201cX\u201d in the dialog"
+  // "New message", "Send email", "Save image": the words of a button, not a message that is called "Send". No article in front, a word of doing first.
+  const THINGS = KINDS.filter(k => ['mail', 'post', 'file', 'image', 'item', 'row', 'card', 'result', 'option', 'list', 'table', 'column', 'word', 'line', 'letter', 'number', 'shape', 'content', 'paragraph', 'section', 'block'].includes(k[0])).map(k => k[1]).join('|');
+  const ONBUTTON = rx('^(?:add|new|create|send|compose|write|delete|remove|edit|view|open|show|see|hide|save|share|upload|download|print|reply(?:\\s+to)?|forward|copy|move|select|clear|reset|start|stop|play|update|change|manage|report|invite|follow|unfollow|like|rate|buy|order|book|pay|read|post|attach|insert|import|export|browse|search|find|get|load|archive|duplicate|rename|publish|request|schedule|sign|track|use|apply)\\s+(?:(?:all|a|an|the|your|new|more|as)\\s+)?(?:\\p{L}+\\s+)?(?:' + THINGS + ')$');
   const noun = (src, q) => {
-    let s = tidy(src); const o = {}; if (!s) return null;
+    let s = tidy(src); const o = {}; if (!s) return null; if (ONBUTTON.test(s) && !HELD_.test(s)) { o.name = s; o.kind = ''; return done(o); }
     { const ex = rx('^((?:all|every|each|everything|any)' + A + '.*?)\\s*,?\\s+(?:except(?:\\s+for)?|but(?:\\s+not)?|other than|apart from|besides)\\s+(.+)$').exec(s); if (ex) { const l = ex[2].split(/\s*,\s*(?:and\s+)?|\s+(?:and|or)\s+/).map(x => noun(x, q)).filter(Boolean); if (l.length) { o.but = l.length > 1 ? l : l[0]; s = ex[1].replace(/^everything$/i, 'all items'); } } }
     // where the thing is: "in the dialog box", "from the menu", "by Manya", "for the user @sit", "next to Red lamp"
     const PLACE = rx('\\s+(in|on|from|inside|within|of|at)\\s+(?:' + DET + '\\s+)((?:(?!' + B + '(?:in|on|from|of|at|by|for|with)' + A + ')[^,])*?(?:' + KIND + '|page|form|header|footer|sidebar|toolbar|book|calendar|terminal|example|(?:(?:top|upper|bottom|lower)[- ](?:left|right)|top|bottom|left|right|middle|cent(?:er|re))(?:[- ]hand)?(?: (?:corner|side|edge|part|half))?)(?:\\s+(?:labell?ed|named|called|titled)?\\s*\\u0001\\d+\\u0002)?)$');

@@ -23,6 +23,12 @@ for (const l of Object.keys(orders)) { if (l === 'en' || (only.length && !only.i
   // the buttons an app cannot do without
   const at = x => labels.en.indexOf(x), en = x => gbxToEnglish(labels[l][at(x)], l); for (const [x, rx] of [['Settings', /^(?:settings|preferences|options)$/i], ['Save', /^save$/i], ['Cancel', /^cancel$/i], ['Delete', /^(?:delete|remove)$/i], ['Edit', /^(?:edit|change)$/i], ['Add to cart', /^(?:add to (?:the )?cart|add .*cart)$/i], ['Search', /^(?:search|find)$/i], ['Dark mode', /dark/i], ['Add to favourites', /favou?rites/i]]) if (at(x) >= 0) ok(l + ' button ' + x, rx.test(en(x)), labels[l][at(x)] + '  =>  ' + en(x)); }
 
+// questions (tests/world/ask.txt): every one becomes one plain English question
+const bare = s => String(s).toLowerCase().replace(/[\u201c\u201d"']/g, '').replace(/\b(?:the|a|an) /g, '').replace(/[?.!]+$/, '').replace(/\s+/g, ' ').trim();
+for (const x of fs.readFileSync(path.join(__dirname, 'world', 'ask.txt'), 'utf8').split('\n')) { if (!x.trim() || x[0] === '#') continue; const [l, q, want] = x.split(' | ').map(y => y.trim()); if (only.length && !only.includes(l)) continue; const book = path.join(ext, 'data/words', l + '.txt'); if (!gbxHasBook(l) && fs.existsSync(book)) gbxTakeBook(l, fs.readFileSync(book, 'utf8'));
+  const b = gbxBridge(q, {lang: l}), got = b ? b.text : 'not read'; ok(l + ' question', b && b.asks && (want.includes('\u2026') ? new RegExp('^' + bare(want).split('\u2026').map(y => y.trim()).join(' ?\\S.*? ?') + '$').test(bare(got)) : bare(got) === bare(want)), q + '  =>  ' + got + '  instead of  ' + want);
+  if (gbxBridgeLangs.includes(l)) ok(l + ' question, language', gbxOrderLang(q, ['en']) === l || (/^(?:no|da)$/.test(l) && /^(?:no|da)$/.test(gbxOrderLang(q, ['en']))), q + ' read as ' + gbxOrderLang(q, ['en'])); }
+
 // English is left alone, and so is a name
 ok('English stays', !gbxBridge('Delete the contact Maria Silva', {langs: ['en', 'de']}));
 if (!only.length) { ok('Danish or Norwegian by the page', gbxOrderLang('F\u00f8j Peter Novak til favoritter', ['en', 'da']) === 'da'); ok('names of people are not translated', /Maria Silva/.test(gbxToEnglish('Maria Silva', 'de')) && /Anna Keller/.test(gbxToEnglish('Anna Keller', 'fi'))); }

@@ -1,0 +1,45 @@
+# for each of many | thing (how many): what to note; what to do (- = left to others)
+For each lamp, open it and read the price | lamp: price
+For each product, open it and read the price | product: price
+For each product on all pages, open it and read the price | product: price
+Open every lamp and note the price | lamp: price
+Go through all lamps and read the price of each | lamps: price
+Open each article and read the title | article: title
+For every job, open it and read the deadline | job: deadline
+For each job, open it and click Save | job: click Save
+For each product, open it and add it to the cart | product: add it to the cart
+Open every article and press Like | article: press Like
+For each invoice, open it and download the PDF | invoice: download the PDF
+Go through all contacts and delete the ones without a phone number | -
+For each lamp, press Add to cart | -
+For every product under $20, press Buy | -
+Find the cheapest sofa | -
+Find the cheapest flight to Rome | -
+Find the cheapest airpods on finn | -
+Open every job, note the salary and the deadline, and press Save | job: salary, deadline; press Save
+For each article on this page, open it, read the author and the date, and add it to my reading list | article: author, date; add it to my reading list
+Go through the first 5 products and tell me the price and the rating of each | products (5): price, rating
+Open each email and archive it | email: archive it
+For each restaurant, find out the phone number and how much the main course costs | restaurant: phone number, how much the main course costs
+Visit every page and write down the title | page: title
+For every contact, open it and check whether it has a phone number | contact: whether it has a phone number
+Open all invoices and download the PDF | invoices: download the PDF
+Open all tabs | -
+Go to every page | -
+For each lamp open it and read the price | lamp: price
+Check all boxes and click Save | -
+For each day, enter 8 hours | -
+Read all articles and tell me the main points | -
+Open every ticket and set the priority to high | ticket: set the priority to high
+For all posts, like them | -
+Click each star and tell me the number | -
+Check every box and press Submit | -
+For each lamp, open it and read the price. Then tell me which is the cheapest | lamp: price # the cheapest
+Open every job, note the salary, and tell me which one has the highest salary | job: salary # the highest
+Open every mail which is unread and archive it | -
+Open each ticket and tell me the due date and which one is the oldest | ticket: due date # the oldest
+For each hotel, open it and tell me the rating, the price and which one is the best | hotel: rating, price # the best
+For each lamp, open it and tell me the price and which is the cheapest | lamp: price # the cheapest
+For each ticket, open it, set the priority to High and press Save | ticket: set the priority to High; press Save
+Go through every candidate, open the profile and note the phone number | candidate: phone number; open the profile
+Open all lamps, note the price and tell which one is the cheapest | lamps: price # the cheapest

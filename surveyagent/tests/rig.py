@@ -117,6 +117,7 @@ class Rig:
 
     async def tab(self, url):
         page = await self.ctx.new_page()
+        page.on("dialog", lambda d: None)               # else the test driver answers alert, confirm and prompt itself, before the agent can
         await page.goto(url, wait_until="domcontentloaded")
         tid = await self.js("async u => (await chrome.tabs.query({})).filter(t => t.url === u).pop().id", page.url)
         return page, tid

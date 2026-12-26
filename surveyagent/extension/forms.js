@@ -76,6 +76,8 @@ async function putOne(t, w, x, a, c, mem) {
 
 const AGAIN = /(?<!\p{L})(?:re-?send|send (?:it |me )?(?:a |the |another )?(?:new |another )?(?:code|again|e-?mail|one)|new code|another code|send (?:p\u00e5 nytt|kode)|ny kode|neuen? code|erneut|renvoyer|nouveau code|reenviar|nuevo c\u00f3digo|invia di nuovo|opnieuw|skicka igen)(?!\p{L})/iu;  // "send me the code again"
 const lines = s => String(s || '').split(/(?<=[.!?\u3002])\s+|\s[|\u00b7\u2022]\s/).map(x => x.trim()).filter(Boolean);
+// where a code went: to the phone, where nobody here can read it, or to the mailbox
+const PHONED = /(?<!\p{L})(?:sms|text message|texted|by text|your (?:mobile |cell )?(?:phone|mobile|handset)|phone number|tekstmelding|textmeddelande|handynummer|mobilnummer|(?:din|ditt|deinem?|votre|tu) (?:telefo\p{L}*|t\u00e9l\u00e9phone|tel\u00e9fono|mobil\p{L}*|handy))(?!\p{L})/iu, MAILED = /(?<!\p{L})(?:e-?mail|e-?post|inbox|courriel|correo|innboks|mailbox)/iu;
 const THANKS = /(?:thank|received|registered|confirmed|successful|on its way|get back to you|be in touch|order (?:number|no)|reference|receipt|all done|(?:has been|have been|was|is now|were) (?:successfully )?(?:sent|placed|made|booked|submitted|created|shared|posted|published|scheduled|cancell?ed|ordered|paid)|welcome|takk(?!\p{L})|mottatt|motteke|registrert|bekreftet|er sendt|kvittering|velkommen|referanse|ordrenummer)/iu;
 // Look at the page as one stage of the work: the facts for the planner, and what each of its steps would work on.
 // Several forms stand on one page: the one that is meant is the one the instruction speaks of, else the one that asks for most.
@@ -160,7 +162,7 @@ async function pressOn(t, frameId, b, o = {}) {
 }
 // A question with a card of its own in the panel. Nobody there in time: undefined, and the work goes on without an answer.
 async function askCard(t, card, ms = WAIT_FOR_PERSON) {
-  t.status = 'needs-you'; overlay(t, 'waiting', 'Tsetlin agent has a question'); const said = await new Promise(res => { const timer = setTimeout(() => t.choice && t.choice.done(undefined), ms); t.choice = {...card, done: v => { clearTimeout(timer); t.choice = null; res(v); }}; E.changed(); });
+  t.status = 'needs-you'; overlay(t, 'waiting', 'Glassbox Agent has a question'); const said = await new Promise(res => { const timer = setTimeout(() => t.choice && t.choice.done(undefined), ms); t.choice = {...card, done: v => { clearTimeout(timer); t.choice = null; res(v); }}; E.changed(); });
   t.status = 'running'; E.changed(); if (t.stopAsked) throw STOP; return said;
 }
 const cards = l => l.map(({f, ...x}) => x), recOf = mem => [...mem.rec.values()], here = t => t.interactive && seenPanels();
@@ -203,7 +205,7 @@ async function workForm(t, a, o = {}) {
     if (k !== 'wait' && k + w.sig !== was) { was = k + w.sig; const doing = k === 'send' && !job ? LAST[last][2] : k === 'ask_answers' && !mayAsk(t) ? 'leave open what I do not know' : k === 'ask_person' && !mayWait(t) ? 'go on without what only you can do' : gbxApplySay(k); E.log(t, {t: 'step', text: job ? who(a).slice(0, 60) + ': ' + doing : doing[0].toUpperCase() + doing.slice(1), rule: next.rule, facts: facts.join(', ')}); }
 
     // the code the site has sent by mail: read in the person's own mailbox, when the limits let me
-    if (w.code && k !== 'wait' && !mem.pending && !mem.noCode && lim(t).guard.codes === 'mail') { const L = mem.codes = mem.codes || [], again = w.form.buttons.find(b => AGAIN.test(b.text)); let r = L.length > 2 ? {why: 'The page took none of the codes'} : await E.codeFor(t, {host: hostOf(w.url), brand: (w.form.title || '') + ' ' + (w.form.heads || []).join(' '), not: L, ms: again && !mem.resent ? 60000 : 100000});
+    if (w.code && k !== 'wait' && !mem.pending && !mem.noCode && lim(t).guard.codes === 'mail') { const L = mem.codes = mem.codes || [], again = w.form.buttons.find(b => AGAIN.test(b.text)); let r = L.length > 2 ? {why: 'The page took none of the codes'} : PHONED.test(w.form.said || '') && !MAILED.test(w.form.said || '') ? {why: 'The code was sent to your phone, where I cannot read it'} : await E.codeFor(t, {host: hostOf(w.url), brand: (w.form.title || '') + ' ' + (w.form.heads || []).join(' '), not: L, ms: again && !mem.resent ? 60000 : 100000});
       if (!r.code && again && !mem.resent && /^No mail/.test(r.why)) { mem.resent = true; say('No code has come, so I let it send a new one.'); await pressOn(t, w.frameId, again, {rule: 'A new code'}); r = await E.codeFor(t, {host: hostOf(w.url), brand: w.form.title || '', not: L}); }
       if (!r.code) { mem.noCode = r.why; return forYou(r.why + '.'); } L.push(r.code); mem.fixed = mem.presses; const one = w.form.fields.filter(f => f.max === 1 && ['text', 'area'].includes(f.kind)), put = (f, v) => putOne(t, w, {f, a: {do: 'put', value: v, q: f.label || 'Code', from: 'your mailbox', rule: 'The code the site has sent'}}, a, c, mem); if (one.length >= r.code.length) for (let i = 0; i < r.code.length; i++) await put(one[i], r.code[i]); else await put(w.code, r.code); await calm(t); continue; }
     // the same thing on the same page over and over leads nowhere: then something else, and in the end the person

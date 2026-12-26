@@ -1,0 +1,8 @@
+<!doctype html><html lang="en" data-site="goods"><head><meta charset="utf-8"><title>Shop</title></head><body><header><a href="goods.html">Home</a></header><main></main><script src="town.js"></script>
+<script>
+// three small shops, each under a name of its own; the prices of the third are in another currency
+const {el, main, at, did} = TOWN, p = at(), shop = p.get('shop') || 'nord', no = p.get('item'), [name, sign, goods] = {nord: ['Nord Home', '$', [['Arva Kettle 1.7 l', 39], ['Lid for a kettle', 5], ['Toaster', 22]]], sud: ['Sud Kitchen', '$', [['Kettle Copper', 61], ['Kettle Basic', 24.5]]], west: ['West Store', '\u20ac', [['Kettle Mini', 19]]]}[shop];
+const price = n => sign + n.toFixed(2); document.title = name;
+if (no !== null) { const [title, n] = goods[+no]; document.title = title + ' | ' + name; did('looked at ' + title); main([el('h1', {}, title), el('p', {class: 'price'}, price(n)), el('p', {}, 'In stock. Delivery in two days.'), el('button', {onclick: () => did('cart ' + title + ' x1')}, 'Add to cart')]); }
+else main([el('h1', {}, name), el('ul', {class: 'list'}, goods.map(([title, n], i) => el('li', {}, el('h3', {}, el('a', {href: '?shop=' + shop + '&item=' + i}, title)), el('span', {class: 'price'}, price(n)))))]);
+</script></body></html>
