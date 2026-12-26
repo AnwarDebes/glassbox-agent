@@ -130,6 +130,27 @@ async def main():
             g = await got("booking") or {}
             ok("a booking over three pages is carried through", g.get("date") == "2027-03-05" and g.get("guests") == "4" and g.get("name") == "Aiko Tanaka" and not r["asked"], [g, r["asked"], r["why"], r["log"][-16:]])
 
+        @test("free told")
+        async def _():
+            # what the order says goes into the form, whatever the languages of the order and of the form are; the rest comes from Memory
+            BORN = [("first name", "Aiko"), ("last name", "Tanaka"), ("email", "aiko@example.org"), ("birth date", "1990-04-07")]
+            for lang, day, text in (("de", "03.05.2027", "Fill in the form and send it. The start date is 3 May 2027."),
+                                    ("fr", "03/05/2027", "Remplissez le formulaire et envoyez-le. La date de d\u00e9but est le 3 mai 2027."),
+                                    ("de", "03.05.2027", "Fyll ut skjemaet og send det. Startdatoen er 3. mai 2027."),
+                                    ("de", "03.05.2027", "Formu doldur ve g\u00f6nder. Ba\u015flang\u0131\u00e7 tarihi 3 May\u0131s 2027."),
+                                    ("fr", "03/05/2027", "\u30d5\u30a9\u30fc\u30e0\u306b\u8a18\u5165\u3057\u3066\u9001\u4fe1\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u958b\u59cb\u65e5\u306f2027\u5e745\u67083\u65e5\u3067\u3059\u3002")):
+                await begin("bypass", BORN)
+                r = await run("datum.html?lang=" + lang, text)
+                g = await got("datum") or {}
+                ok("the day that was said, the birthday that is known (" + lang + ": " + text[:24] + ")", g.get("from") == day and [g.get("d"), g.get("m"), g.get("y")] == ["7", "April" if lang == "de" else "avril", "1990"] and g.get("first") == "Aiko" and not r["asked"], [g, r["asked"], r["why"], r["log"][-12:]])
+            for text, guests, day, name in (("Book a table for 5 people on 4 May 2027", "5", "2027-05-04", "Aiko Tanaka"),
+                                            ("Remplis le formulaire pour deux personnes, le 3 mai 2027", "2", "2027-05-03", "Aiko Tanaka"),
+                                            ("Reserve a table on 4 May 2027 for five people. The name is Tom Vik and the phone number is 555 1234", "5", "2027-05-04", "Tom Vik")):
+                await begin("bypass")
+                r = await run("booking.html", text)
+                g = await got("booking") or {}
+                ok("a table: " + text[:40], g.get("date") == day and g.get("guests") == guests and g.get("name") == name and not r["asked"], [g, r["asked"], r["why"], r["log"][-12:]])
+
         @test("free unknown")
         async def _():
             await begin("bypass")

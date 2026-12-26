@@ -1,0 +1,14 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Anmeldung</title><style>body{font:16px system-ui;max-width:640px;margin:30px auto;padding:0 16px}label{display:block;margin:12px 0 3px}input,select{font:inherit;padding:6px;width:100%;box-sizing:border-box}fieldset{margin:14px 0;border:1px solid #bbb}fieldset input,fieldset select{width:auto}.bad{color:#b00020}</style><script src="kit.js"></script></head><body>
+<h1 id="h"></h1><form id="f" novalidate></form>
+<script>
+// A registration in German or French. The birthday is asked in three boxes, the first day in one field that takes only the format it shows.
+const fr = new URLSearchParams(location.search).get('lang') === 'fr'; if (fr) document.documentElement.lang = 'fr';
+const W = fr ? {h: 'Inscription', first: 'Prénom', last: 'Nom', mail: 'Adresse e-mail', born: 'Date de naissance', d: 'Jour', m: 'Mois', y: 'Année', from: 'Date de début', like: 'jj/mm/aaaa', send: 'Envoyer', ok: 'Merci ! Votre inscription a été envoyée.', bad: 'Veuillez saisir la date au format jj/mm/aaaa.', need: 'Ce champ est obligatoire.', months: 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre', pick: 'Choisir'}
+  : {h: 'Anmeldung', first: 'Vorname', last: 'Nachname', mail: 'E-Mail-Adresse', born: 'Geburtsdatum', d: 'Tag', m: 'Monat', y: 'Jahr', from: 'Beginn', like: 'TT.MM.JJJJ', send: 'Absenden', ok: 'Vielen Dank! Ihre Anmeldung wurde gesendet.', bad: 'Bitte geben Sie das Datum im Format TT.MM.JJJJ ein.', need: 'Dieses Feld ist erforderlich.', months: 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember', pick: 'Bitte wählen'};
+document.title = document.getElementById('h').textContent = W.h; const opts = l => '<option value="">' + W.pick + '</option>' + l.map(x => '<option>' + x + '</option>').join('');
+document.getElementById('f').innerHTML = `<label>${W.first} * <input name="first"></label><label>${W.last} * <input name="last"></label><label>${W.mail} * <input name="mail"></label>
+<fieldset><legend>${W.born} *</legend><label>${W.d} <select name="d">${opts([...Array(31)].map((_, i) => i + 1))}</select></label><label>${W.m} <select name="m">${opts(W.months.split(' '))}</select></label><label>${W.y} <input name="y" size="4" maxlength="4"></label></fieldset>
+<label>${W.from} * <input name="from" placeholder="${W.like}"></label><p class="bad" id="bad" role="alert"></p><button>${W.send}</button>`;
+document.getElementById('f').addEventListener('submit', e => { const d = read(e.target), like = fr ? /^\d\d\/\d\d\/\d{4}$/ : /^\d\d\.\d\d\.\d{4}$/, b = document.getElementById('bad'); if (Object.values(d).some(v => !v || v === W.pick)) { b.textContent = W.need; e.preventDefault(); e.stopImmediatePropagation(); } else if (!like.test(d.from)) { b.textContent = W.bad; e.preventDefault(); e.stopImmediatePropagation(); } });
+takes('f', 'datum', W.ok);
+</script></body></html>

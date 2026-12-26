@@ -36,10 +36,10 @@ const CELLS = 12, cellOf = set => set.perm === 'ask' ? 1 : set.perm === 'bypass'
 const listed = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
 function mixText({grid}) { const say = v => Object.keys(GBX_ACTS).filter(a => grid[a] === v).map(a => GBX_ACTS[a][0].toLowerCase()), ask = say('ask'), no = say('deny');
   return 'Your own mix.' + (ask.length ? ' It asks before it does this: ' + listed(ask) + '.' : ' It asks before nothing it may do.') + (no.length ? ' It never does this: ' + listed(no) + '.' : ''); }
-function rail(set = E.set) {
+function rail(set = E.set, id = 'presets') {
   const at = cellOf(set);
   return `<div class="cells" aria-hidden="true">${Array.from({length: CELLS}, (_, i) => `<i data-cell="${i}" class="${i < at ? 'on' : ''} ${i === at - 1 ? 'at' : ''}"></i>`).join('')}</div>
-    <div class="stops" id="presets" role="radiogroup" aria-label="How free the agent is">${Object.entries(GBX_PRESETS).map(([p, x]) => `<button type="button" role="radio" data-p="${p}" aria-checked="${set.perm === p}">${esc(x.name)}</button>`).join('')}</div>
+    <div class="stops"${id ? ` id="${id}"` : ''} role="radiogroup" aria-label="How free the agent is">${Object.entries(GBX_PRESETS).map(([p, x]) => `<button type="button" role="radio" data-p="${p}" aria-checked="${set.perm === p}">${esc(x.name)}</button>`).join('')}</div>
     <p>${esc(GBX_PRESETS[set.perm] ? GBX_PRESETS[set.perm].text : mixText(set))}</p>`;
 }
 // the marker walks from cell to cell, as the state of an automaton does

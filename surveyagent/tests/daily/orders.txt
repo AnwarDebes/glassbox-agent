@@ -403,3 +403,28 @@ shop | Añade la lámpara roja al carrito si cuesta menos de $30, si no, añade 
 shop | Legg alle lampene unntatt den røde i handlekurven | blue, green, !red, !chair
 facts?v=team | Send a message to everyone who is online: "Lunch?" | message Anna: Lunch?, message Eva: Lunch?, !message Tom
 facts?v=tasks | Remove all tasks that are done | delete Buy milk, delete Pay rent, !delete Call Eva
+shifty?how=new | Open the printer ticket | opened Printer is jammed, !New, !Wi-Fi, !Password, !Projector
+shifty?how=same | Open the printer ticket | opened Printer is jammed, !New, !Wi-Fi, !Password, !Projector
+shifty?how=new | Archive the password ticket | archived Password reset, !New, !Wi-Fi, !Printer, !Projector
+shifty?how=same | Archive the password ticket | archived Password reset, !New, !Wi-Fi, !Printer, !Projector
+shifty?how=new | Archive the ticket about the new laptop | archived New laptop for Eva, !Password, !Wi-Fi, !Printer, !Projector
+shifty?how=same | Archive the ticket about the new laptop | archived New laptop for Eva, !Password, !Wi-Fi, !Printer, !Projector
+# several things in one box, with buttons of the same name and only one heading
+boxes | Mark the salmon for later | later Smoked salmon, !yoghurt, !eaten
+boxes | Mark the brown rice as eaten | eaten Brown rice, !oil, !tomatoes
+boxes | Remove the coconut milk from the shopping list | removed Coconut, !Cinnamon, !Baking
+boxes | Mark the canned tomatoes for soon | soon Canned, !oil, !rice
+boxes?how=new | Mark the salmon for later | later Smoked salmon, !yoghurt, !eaten
+boxes?how=new | Mark the olive oil as eaten | eaten Olive oil, !rice, !tomatoes
+boxes?how=new | Remove the cinnamon from the shopping list | removed Cinnamon, !Coconut, !Baking
+# buttons that change their words under the mouse, and buttons that are only there while the mouse is on the row
+hover | Unfollow Nora | unfollowed Nora, !Kim, !Omar, !Lucia
+hover | Follow Omar | followed Omar, !unfollowed, !Lucia
+hover | Archive the mail from the bakery | archived Bakery, !deleted, !Kim, !Omar, !City
+hover | Delete the message about the library books | deleted City, !Kim, !Omar, !Bakery, !archived
+hover | Mark the mail from Omar as unread | marked unread Omar, !deleted, !archived, !Kim
+hover?how=script | Archive the mail from the bakery | archived Bakery, !deleted, !Kim, !Omar, !City
+hover?how=script | Delete the message about the library books | deleted City, !Kim, !Omar, !Bakery, !archived
+hover?how=script | Mark the mail from Omar as unread | marked unread Omar, !deleted, !archived, !Kim
+hover?how=script | Delete all mails except the one from Kim | deleted Bakery, deleted Omar, deleted City, !Kim, !archived
+hover | Archive all mails from Omar and the bakery | archived Omar, archived Bakery, !Kim, !City, !deleted

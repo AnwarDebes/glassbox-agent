@@ -41,7 +41,7 @@
     fire(el, 'input');
   };
   const outline = (t, ms) => { const o = t.style.outline, off = t.style.outlineOffset;
-    t.style.outline = '3px solid #2f5bea'; t.style.outlineOffset = '2px'; setTimeout(() => { t.style.outline = o; t.style.outlineOffset = off; }, ms || 500); };
+    t.style.outline = '3px solid #0d6b5a'; t.style.outlineOffset = '2px'; setTimeout(() => { t.style.outline = o; t.style.outlineOffset = off; }, ms || 500); };
   const center = t => { const r = t.getBoundingClientRect(); return {x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2}; };
   const click = t => { for (const ev of ['pointerdown', 'mousedown']) mouse(t, ev); if (t.focus) t.focus({preventScroll: true}); for (const ev of ['pointerup', 'mouseup']) mouse(t, ev); t.click(); };
   const key = (el, k, type) => el.dispatchEvent(new KeyboardEvent(type, {key: k, code: k === ' ' ? 'Space' : k.length === 1 ? 'Key' + k.toUpperCase() : k, bubbles: true, cancelable: true}));
@@ -76,13 +76,27 @@
   };
   // Did the press land where it was meant to? The page is asked afterwards; when it moved in between, the control
   // is pressed by script instead, once. A page that has already gone elsewhere answers nothing, which is fine.
-  globalThis.gbxAim = t => { const l = globalThis.__gbxLand = {t, hit: false, click: false, over: new AbortController()}, o = {capture: true, signal: l.over.signal};
+  // And it only ever reaches the thing it was meant for. Between the look and the press a page may draw its list anew; then something else lies under
+  // the mouse, or the same box shows another thing: then nobody hears of the press, and the agent looks again. The same control drawn anew is let through.
+  const kin = (a, b) => { if (a === b || !a || !b) return true; const x = a.split(' '), y = b.split(' '), [s, l] = x.length > y.length ? [y, x] : [x, y], have = new Set(l); return s.filter(w => have.has(w)).length >= s.length * 0.75; };
+  const saysOn = e => String(e.getAttribute('aria-label') || (/^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && !/^(?:button|submit|reset)$/.test(e.type) ? e.getAttribute('placeholder') || e.name || e.id || e.type : typeof e.value === 'string' && e.value) || e.textContent || e.title || e.id || e.getAttribute('class') || '').replace(/\(\d+\)/g, '(#)').replace(/\s+/g, ' ').trim().slice(0, 160);
+  // The thing a control belongs to is the smallest box round it that says the name of the thing. When no name is known: its row, or the smallest box
+  // that says more than its buttons do. So many steps up, and what stands there.
+  const bare = s => String(s || '').replace(/[\s\u00a0\u2026]+/g, '').toLowerCase(), up = (e, k) => { while (e && k-- > 0) e = e.parentElement; return e && e !== document.body && e !== document.documentElement ? e : null; };
+  const talks = e => { const w = document.createTreeWalker(e, 4); for (let n; (n = w.nextNode());) if (/\p{L}/u.test(n.data) && n.parentElement && !n.parentElement.closest('button,a,[role=button],[role=menuitem],script,style,svg')) return true; return false; };
+  const boxOf = (e, name) => { if (name) for (let k = 1, a; k < 10 && (a = up(e, k)); k++) if (bare(a.textContent).includes(name)) return {k, named: true}; const li = e.parentElement && e.parentElement.closest('tr,li,[role=row],[role=listitem],[role=option],article'); for (let k = 1, a; k < 8 && (a = up(e, k)); k++) if (li ? a === li : talks(a)) return {k}; return {k: 0}; };
+  globalThis.gbxAim = (t, name) => { if (globalThis.__gbxLand) globalThis.__gbxLand.over.abort(); const l = globalThis.__gbxLand = {t, hit: false, click: false, missed: false, over: new AbortController()}, o = {capture: true, signal: l.over.signal}, word = bare(name).slice(0, 40), row = boxOf(t, word), me = [t.tagName, saysOn(t), row.k ? saysOn(up(t, row.k)) : ''], hosts = []; let down = false;
+    const twins = () => [...document.getElementsByTagName(me[0])].filter(x => saysOn(x) === me[1]).length, alone = twins() === 1, holds = (e, strict) => { if (!row.k) return !strict; const b = up(e, row.k); return !!b && (row.named ? bare(b.textContent).includes(word) : strict ? saysOn(b) === me[2] : kin(saysOn(b), me[2])); };
+    for (let r = t.getRootNode(); r && r.host; r = r.host.getRootNode()) hosts.push(r.host);
+    const same = e => { for (let k = 0; e && e.nodeType === 1 && k < 8; e = e.parentElement, k++) if (e.tagName === me[0] && saysOn(e) === me[1]) return holds(e, true) || (alone && !row.named && twins() === 1); return false; };
+    const guard = e => { if (!e.isTrusted || down) return; const p = e.composedPath(), on = p.includes(t) || hosts.some(h => p.includes(h)); if (!l.missed && (on ? kin(saysOn(t), me[1]) && holds(t) : !t.isConnected && same(p[0]))) { down = true; return; } if (on) l.other = true; l.missed = true; e.preventDefault(); e.stopImmediatePropagation(); };
+    for (const k of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu']) addEventListener(k, guard, o); setTimeout(() => l.over.abort(), 3000);
     addEventListener('mousedown', e => { if (e.isTrusted && e.composedPath().includes(t)) l.hit = true; }, {...o, once: true}); addEventListener('click', e => { if (e.composedPath().includes(t)) l.click = true; }, o); };
   // Did the press arrive? Leaving a field can move the page (a fault is shown, a line is added) or bring up a box, and the button is gone from under
   // the mouse before it is let go: then it is pressed once more by script. A box that asks whether to leave the page is told to stay first.
   const LEAVE = /(?<!\p{L})(?:leave|exit|unsaved|not (?:been )?saved|discard|lose (?:your|all|any|the)|abandon|forlat\w*|ulagre\w+|ikke (?:er )?lagret|l\u00e4mna|ospara\w+|inte sparad\w*|verlassen|ungespeichert\w*|nicht gespeichert\w*|verwerfen|verlaten|niet opgeslagen|quitter|non enregistr\w+|abandonner|salir|sin guardar|descartar|perder\w*|sair|n\u00e3o (?:foram )?(?:salv|guard)\w+|uscire|non (?:\w+ )?salvat\w+|abbandonare)(?!\p{L})/iu;
   const STAY = /^(?:cancel|no|no,? thanks?|stay.{0,24}|keep \p{L}+|go back|continue editing|avbryt|nei|nej|bli .{0,16}|fortsett .{0,16}|abbrechen|nein|(?:hier )?bleiben|annuler|non|rester.{0,16}|cancelar|quedar\w*.{0,16}|permanecer.{0,16}|seguir .{0,16}|annulla|resta.{0,16}|rimani.{0,16}|n\u00e3o|ficar.{0,16}|continuar .{0,16}|annuleren|nee|blijven)$/iu;
-  globalThis.gbxLanded = async () => { const l = globalThis.__gbxLand; globalThis.__gbxLand = null; if (!l) return true; const end = x => { l.over.abort(); return x; }; if (!l.t.isConnected || (l.hit && l.click)) return end(true); if (!l.hit) { end(); l.t.click(); return false; }
+  globalThis.gbxLanded = async () => { const l = globalThis.__gbxLand; globalThis.__gbxLand = null; if (!l) return true; const end = x => { l.over.abort(); return x; }; if (l.missed && (l.other || !l.t.isConnected)) return end('gone'); if (!l.t.isConnected || (l.hit && l.click)) return end(true); if (!l.hit) { end(); l.t.click(); return false; }
     await new Promise(f => setTimeout(f, 30)); if (l.click || !l.t.isConnected || l.t.disabled) return end(true); const free = () => { const r = l.t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, e = r.width && document.elementFromPoint(x, y); return !!e && (l.t.contains(e) || (e.contains(l.t) && !e.matches('body,html'))); }; end();
     if (!free()) { let stay = null; for (const b of document.querySelectorAll('button,[role=button],a,input[type=button],input[type=submit]')) { if (!STAY.test(String(b.value || b.innerText || '').trim())) continue; const r = b.getBoundingClientRect(), e = r.width && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!e || !b.contains(e)) continue; for (let a = b.parentElement, k = 0; a && k < 5 && a !== document.body; a = a.parentElement, k++) { const s = String(a.innerText || ''); if (s.length > 500) break; if (LEAVE.test(s)) { stay = b; break; } } if (stay) break; }
       if (!stay) return true; stay.click(); for (let k = 0; k < 15 && !free(); k++) await new Promise(f => setTimeout(f, 20)); if (!free()) return true; l.t.click(); return 'stayed'; }
@@ -261,7 +275,7 @@
         const spot = step.spot ? inside(target, step.spot) : gbxSpot(target), what = a === 'check' || a === 'uncheck' ? (c.checked !== (a === 'check') ? 'click' : '') : a === 'select' ? (c.checked && c.kind !== 'combo' ? '' : 'click') : a;
         if (a === 'draw') return {ok: true, entry, at, real: {do: 'draw', path: step.path.map(p => inside(target, p)), id: c.id}};
         if (a === 'drag') { const b = dropSpot(step.to, spot); if (spot && b && !el.closest('[draggable=true]')) return {ok: true, entry, at, real: {do: 'drag', ...spot, to: b, id: c.id}}; }
-        else if (spot && what && what !== 'hover') gbxAim(target);
+        else if (spot && what && what !== 'hover') gbxAim(target, step.at && (step.at.p || step.at.r));
         if (spot && what && a !== 'drag') return {ok: true, entry, at, real: {do: what, ...spot, id: c.id, pick: a === 'select' && c.kind === 'combo', blank: !!(el.closest && el.closest('a[target=_blank]'))}};
         if (what) entry.note = 'Something covers this control, so it was used by script instead of the mouse.';
       }

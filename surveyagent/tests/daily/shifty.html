@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tickets</title><style>body{font:16px system-ui;max-width:720px;margin:24px auto;padding:0 16px}.row{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ccc;cursor:pointer}.row b{flex:1}.row span{margin:0 16px}button{font:inherit}</style></head><body>
+<h1>Tickets</h1><p id="said"></p><div id="list"></div><section id="open"></section>
+<script>
+// A list that is drawn anew in the very moment the mouse arrives: how=new makes new rows in another order, how=same puts other tickets into the same
+// boxes. What was pressed is kept in localStorage.did; nothing but the ticket that was meant may ever stand there.
+const how = new URLSearchParams(location.search).get('how') || 'new', L = document.getElementById('list'), did = x => localStorage.setItem('did', JSON.stringify([...JSON.parse(localStorage.getItem('did') || '[]'), x]));
+let T = [['Printer is jammed', 'Open'], ['New laptop for Eva', 'Waiting'], ['Wi-Fi in room 4', 'Open'], ['Password reset', 'Open'], ['Projector lamp', 'Waiting']], times = 0;
+const row = t => `<b>${t[0]}</b><span>${t[1]}</span><button data-a="archive">Archive</button>`;
+const draw = () => { if (how === 'same' && L.children.length === T.length) T.forEach((t, i) => { const r = L.children[i]; r.dataset.t = t[0]; r.children[0].textContent = t[0]; r.children[1].textContent = t[1]; }); else L.innerHTML = T.map(t => `<div class="row" data-t="${t[0]}">${row(t)}</div>`).join(''); };
+draw(); L.addEventListener('pointermove', () => { if (times++ < 1) { T = [...T.slice(2), ...T.slice(0, 2)]; draw(); } });
+document.addEventListener('click', e => { const r = e.target.closest('.row'); if (!r) return; const n = r.dataset.t; if (e.target.closest('button')) { did('archived ' + n); T = T.filter(t => t[0] !== n); L.innerHTML = ''; draw(); document.getElementById('said').textContent = n + ' archived'; return; } did('opened ' + n); document.getElementById('open').innerHTML = `<h2>${n}</h2><p>Status: ${T.find(t => t[0] === n)[1]}</p>`; });
+</script></body></html>

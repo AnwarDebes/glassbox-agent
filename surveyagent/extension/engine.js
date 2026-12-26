@@ -454,8 +454,8 @@ async function realDo(t, step, r) {
   const id = t.tabId, d = r.real, inPage = (func, args) => inject({target: {tabId: id, frameIds: [r.frameId || 0]}, func, args}).then(x => x[0].result);
   if (d.do === 'hover') return realMouse(id, d.x, d.y, false);
   if (d.do === 'drag') { const q = step.slots; return realDrag(id, d, d.to, t.mode !== 'fast', q && (() => inPage(q => { const x = gbxSeekDo(q.l[q.me], 'gap', q); return !x.ok || x.gap === q.to; }, [q]).catch(() => true)), q && [q.at[q.to].w, q.at[q.to].h]); } if (d.do === 'draw') return realPath(id, d.path);
-  await realMouse(id, d.x, d.y, true, d.do); if (d.do === 'rightclick') return;
-  { const hit = await landed(id, r.frameId); if (hit === false) r.entry.note = 'The page moved under the mouse, so this was pressed by script.'; else if (hit === 'stayed') r.entry.note = 'The page asked whether to leave it. I stayed, and pressed again.'; }
+  await realMouse(id, d.x, d.y, true, d.do); if (d.do === 'rightclick') { r.again = await inPage(() => { const l = globalThis.__gbxLand; return !!l && l.missed && (l.other || !l.t.isConnected); }, []).catch(() => false); return; }
+  { const hit = await landed(id, r.frameId); if (hit === 'gone') { r.again = true; return; } if (hit === false) r.entry.note = 'The page moved under the mouse, so this was pressed by script.'; else if (hit === 'stayed') r.entry.note = 'The page asked whether to leave it. I stayed, and pressed again.'; }
   if (d.pick) { let spot = null; for (let i = 0; i < 8 && !spot; i++) { await sleep(150); spot = await inPage(v => gbxOption(v), [step.value]); }
     if (!spot) throw new Error('the opened list has no option \u201c' + step.value + '\u201d'); return realMouse(id, spot.x, spot.y); }
   if (d.do !== 'type' && d.do !== 'clear') return;
@@ -555,7 +555,7 @@ async function pageStep(t, step, o = {}) {
       t.boxAt = tab.url; E.log(t, {t: 'note', text: hostOf(tab.url) + ' has a box that only a human may tick. I leave it as it is and go on.'}); }
     const may = async (cat, text) => { if (pace.glide && gbxMay(lim(t), cat).go !== 'allow') await cursor(t, good, 220);
       return permit(t, cat, text, async () => { const tb = await chrome.tabs.get(t.tabId); return readable(tb.url) ? '' : 'gone'; }, cat === 'buy' ? {amount: await costOf(t, e.label)} : {}); };
-    const ok = await may(cat, describe(e));
+    const ok = o.yes && o.yes === describe(e) ? true : await may(cat, describe(e));  // one yes is for one press, and that one has not happened yet
     if (ok === 'gone') return {ok: false, why: 'The tab left the page while the agent waited for approval'};
     if (ok !== true) return {ok: false, stop: true};
     if (pace.glide) await cursor(t, good, pace.glide);
@@ -572,6 +572,8 @@ async function pageStep(t, step, o = {}) {
     if (r.real) {
       try { await realDo(t, step, r); r.entry.by = 'mouse'; }
       catch (err) { if (err === STOP) throw err; const now = await chrome.tabs.get(t.tabId).catch(() => null); if (!now) return {ok: false, why: 'The tab was closed'}; if (now.url !== wasUrl) act(t, r.entry); else if (!t.noReal) { t.noReal = Date.now(); wired.delete(t.tabId); E.log(t, {t: 'note', text: 'The real mouse did not answer, so I do it by script.'}); continue; } else return {ok: false, why: 'The real mouse or keyboard failed: ' + String(err.message || err)}; return r; }
+      // the page drew itself anew in the very moment of the press, and something else lay under the mouse: that one heard nothing of it
+      if (r.again) { if ((o.missed || 0) > 3) return {ok: false, gone: true, why: 'The page kept changing under the mouse'}; if (!o.missed) E.log(t, {t: 'note', text: 'The page changed just as I pressed, so nothing was pressed. I look again.'}); o = {...o, missed: (o.missed || 0) + 1, yes: describe(e)}; deadline = Math.max(deadline, Date.now() + 1200); continue; }
       act(t, r.entry);
       if (r.real.blank) for (let i = 0; i < 20 && t.tabId === wasTab; i++) await sleep(50);  // the new tab is on its way; the task follows it
     } else act(t, r.entry);

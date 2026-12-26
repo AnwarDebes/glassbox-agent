@@ -55,3 +55,43 @@ ms | put: masukkan, letakkan, letak | cart: troli, bakul, troli beli-belah | fav
 vi | put: cho, đặt, bỏ, để | cart: giỏ hàng, giỏ, xe đẩy hàng | favorites: mục yêu thích, danh sách yêu thích, yêu thích, mục ưa thích, ưa thích | by: qua, bằng | mug: cốc, ly, tách | blue: xanh dương, xanh da trời, xanh lam, xanh nước biển | green: xanh lá, xanh lá cây, xanh lục | red: đỏ, màu đỏ | yellow: vàng, màu vàng | black: đen, màu đen | white: trắng, màu trắng | brown: nâu, màu nâu | gray: xám, màu xám | pink: hồng, màu hồng | purple: tím, màu tím | orange: cam, màu cam
 th | put: ใส่, วาง, หยิบ | cart: ตะกร้า, รถเข็น, ตะกร้าสินค้า, รถเข็นสินค้า | favorites: รายการโปรด, รายการที่ชอบ | by: ทาง, ผ่าน | mug: แก้ว, แก้วมัค, ถ้วย | red: แดง, สีแดง | blue: น้ำเงิน, สีน้ำเงิน, สีฟ้า, ฟ้า | green: เขียว, สีเขียว | yellow: เหลือง, สีเหลือง | black: ดำ, สีดำ | white: ขาว, สีขาว | brown: น้ำตาล, สีน้ำตาล | gray: เทา, สีเทา | pink: ชมพู, สีชมพู | purple: ม่วง, สีม่วง | orange: ส้ม, สีส้ม | contact: รายชื่อ, รายชื่อผู้ติดต่อ, ผู้ติดต่อ | new: ใหม่
 ca | put: posa, poseu, col·loca, fica | cart: cistella, carret, cistella de la compra | favorites: preferits, favorits | mug: tassa, tasses | red: vermell, vermella | blue: blau, blava | green: verd, verda | yellow: groc, groga | black: negre, negra | white: blanc, blanca | brown: marró | gray: gris, grisa | pink: rosa | purple: lila, morat, morada | orange: taronja
+
+# Forms: how people ask for one to be filled in
+tr | fill in: doldur, doldurun, doldurur musun, doldurmanı istiyorum | form: form, formu, formunu, formun, başvuru formunu
+ar | fill in: املأ, املئي, املأي, عبئ, قم بملء, قم بتعبئة, ملء, تعبئة | form: نموذج, النموذج, استمارة, الاستمارة
+fa | fill in: پر کن, پر کنید, تکمیل کن, تکمیل کنید | form: فرم, فرم را
+he | fill in: מלא, מלאי, מלאו, תמלא, תמלאי, למלא | form: טופס, הטופס
+hi | fill in: भरें, भरो, भर दें, भर दो, भरिए, भर दीजिए | form: फ़ॉर्म, फॉर्म, फ़ार्म, आवेदन पत्र
+zh | fill in: 填写, 填好, 填一下, 填上, 填完 | form: 表单, 表格, 申请表
+tw | fill in: 填寫, 填好, 填一下, 填上, 填完 | form: 表單, 表格, 申請表
+ja | fill in: 記入して, 記入してください, 記入する, 埋めて, 埋めてください | form: フォーム, 申込書, 申請書
+ko | fill in: 채워줘, 채워 주세요, 채워주세요, 채워서, 채우고, 기입해줘, 기입해 주세요, 기입해서, 기입하고, 작성해서, 작성하고 | form: 양식, 신청서, 폼, 서식
+ru | fill in: заполни, заполните, заполнить, заполни пожалуйста | form: форма, форму, формы, форме, анкета, анкету
+uk | fill in: заповни, заповніть, заповнити | form: форма, форму, форми, формі, анкета, анкету
+pl | fill in: wypełnij, wypełnijcie, uzupełnij, wypełnić | form: formularz, formularza, formularzu
+cs | fill in: vyplň, vyplňte, vyplnit | form: formulář, formuláře, formuláři
+sk | fill in: vyplň, vyplňte, vyplniť | form: formulár, formulára, formulári
+hu | fill in: töltsd ki, töltse ki, tölts ki, töltsük ki | form: űrlap, űrlapot, űrlapon, űrlapra
+fi | fill in: täytä, täyttäkää, täytätkö, täyttää | form: lomake, lomakkeen, lomaketta, lomakkeeseen, kaavake
+ro | fill in: completează, completați, completaţi, completeaza | form: formular, formularul, formularului
+bg | fill in: попълни, попълнете | form: формуляр, формуляра, форма, формата
+hr | fill in: ispuni, ispunite, popuni, popunite | form: obrazac, obrasca, obrascu
+sr | fill in: попуни, попуните, испуни, popuni, popunite, ispuni | form: образац, формулар, obrazac, formular
+el | fill in: συμπλήρωσε, συμπληρώστε | form: φόρμα, φόρμας, έντυπο
+id | fill in: isi, isilah, isikan, lengkapi | form: formulir, formulirnya
+ms | fill in: isi, isikan, lengkapkan | form: borang
+vi | fill in: điền, điền vào, hãy điền | form: biểu mẫu, mẫu đơn, tờ khai
+th | fill in: กรอก, กรอกข้อมูลใน, กรอกข้อมูล | form: แบบฟอร์ม, ฟอร์ม
+ca | fill in: omple, ompliu, emplena, empleneu | form: formulari
+
+# Bought, ordered, put: the forms that stand in front of a second order
+ko | put: 담고, 넣고, 담아서, 넣어서 | order: 주문하고, 주문해줘 | pay: 결제해줘, 결제해 주세요, 결제하고 | add: 추가하고, 추가해서 | change: 변경하고, 바꾸고, 변경해서, 바꿔서 | delete: 삭제하고 | save: 저장하고, 저장해줘
+ja | order: 注文 | put: 入れ | save: 保存 | send: 送信 | fill in: 記入
+hi | order: ऑर्डर करें, ऑर्डर करो, ऑर्डर कर दो | pay: भुगतान करें, भुगतान करो
+tr | order: sipariş ver, sipariş et | pay: öde, ödeme yap
+
+# Dates on forms
+ja | start date: 開始日, 入社日 | end date: 終了日, 退社日 | date of birth: 生年月日, 誕生日 | deadline: 締切日
+ko | start date: 시작일, 시작 날짜, 입사일 | end date: 종료일, 종료 날짜, 퇴사일 | date of birth: 생년월일 | deadline: 마감일
+zh | start date: 开始日期, 入职日期 | end date: 结束日期, 离职日期 | date of birth: 出生日期 | deadline: 截止日期
+tw | start date: 開始日期, 到職日期 | end date: 結束日期, 離職日期 | date of birth: 出生日期 | deadline: 截止日期

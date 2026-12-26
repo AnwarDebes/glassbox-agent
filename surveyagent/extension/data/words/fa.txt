@@ -30,6 +30,8 @@
 تنظیم کن=set
 تنظیمات=settings
 تکثیر کن=duplicate
+تکمیل کن=fill in
+تکمیل کنید=fill in
 جستجو کن=search
 حالت تاریک=dark mode
 حالت تیره=dark mode
@@ -65,6 +67,8 @@
 عوض کن=change
 غیر فعال کن=turn off
 غیرفعال کن=turn off
+فرم=form
+فرم را=form
 فعال کن=turn on
 قالب=template/format
 قرار بده=put
@@ -90,6 +94,8 @@
 ویرایش کن=edit
 پاسخ بده=reply
 پاک کن=delete
+پر کن=fill in
+پر کنید=fill in
 پنهان کن=hide
 پوسته=theme
 کپی کن=copy
@@ -1023,7 +1029,6 @@ chromeos=chromeos/os
 رپ=rap
 شیر=milk/tap
 غیر=disable/otherwise
-فرم=form
 فود=fast/hut
 قایق=boat
 قطعه=track/snippet

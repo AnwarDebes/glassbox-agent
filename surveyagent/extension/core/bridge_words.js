@@ -15,7 +15,7 @@ rename|gi+nytt navn=gi/omdøpe/døpe+om|byta+namn på=byt/döpa+om|omdøbe|um+be
 open|åpne/vise|öppna|åbne|öffnen/auf+machen|openen|ouvrir=ouvre, ouvrez|abrir|aprire|abrir
 close|lukke|stänga|lukke|schließen/zu+machen|sluiten|fermer|cerrar|chiudere|fechar
 save|lagre|spara|gemme|speichern/sichern|opslaan=sla op/bewaren|enregistrer/sauvegarder|guardar/grabar|salvare|salvar/guardar
-send|sende|skicka/sända|sende|senden/schicken/verschicken/ab+schicken|sturen/versturen/verzenden|envoyer|enviar/mandar|inviare/mandare/spedire|enviar/mandar
+send|sende|skicka/sända|sende|senden/schicken/verschicken/ab+schicken/ab+senden|sturen/versturen/verzenden|envoyer|enviar/mandar|inviare/mandare/spedire|enviar/mandar
 write|skrive|skriva|skrive|schreiben|schrijven=schrijf|écrire=écris, écrivez/rédiger|escribir/redactar|scrivere|escrever
 reply|svare|svara|svare|antworten|antwoorden/beantwoorden|répondre|responder/contestar|rispondere|responder
 forward|videresende|vidarebefordra|videresende|weiter+leiten|door+sturen|transférer/faire+suivre|reenviar|inoltrare|encaminhar/reencaminhar
@@ -364,6 +364,7 @@ size|størrelse|storlek|størrelse|größe|grootte/maat|taille|tamaño/talla|dim
 slide|lysbilde/lysark|bild/sida|dias/slide|folie|dia/slide|diapositive/diapo|diapositiva|diapositiva/slide|slide/diapositivo
 song|sang/låt|låt/sång|sang|lied/song|lied/nummer|chanson/morceau|canción|canzone/brano|música/canção
 sound|lyd|ljud|lyd|ton/sound|geluid|son|sonido|suono/audio|som
+start|start/begynnelse|start/början|start/begyndelse|beginn/anfang/start|begin/aanvang|début|inicio/comienzo|inizio|início/começo
 start date|startdato|startdatum|startdato|startdatum/anfangsdatum|startdatum/begindatum|date de début|fecha de inicio|data di inizio|data de início
 status|status|status|status|status|status|statut/état|estado|stato|status/estado
 step|steg/trinn|steg|trin|schritt|stap/stappen|étape|paso|passo/passaggio|passo/etapa

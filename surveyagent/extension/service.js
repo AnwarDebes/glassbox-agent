@@ -47,7 +47,7 @@ function questions() {
     if (q) { n++; if (t._told !== q.text && !seenPanels()) { t._told = q.text; notify('ask:' + t.id, t.name, q.text, q.kind === 'ask' ? [{title: 'Yes'}, {title: 'No, stop'}] : q.kind === 'need' ? [{title: 'Continue'}, {title: 'Stop'}] : undefined); } }
     else if (t._told) { t._told = ''; chrome.notifications.clear('ask:' + t.id, () => void chrome.runtime.lastError); } }
   n += (E.apps || []).filter(a => a.status === 'ready' || a.status === 'question').length;
-  chrome.action.setBadgeText({text: n ? String(n) : ''}).catch(() => {}); chrome.action.setBadgeBackgroundColor({color: '#2f5bea'}).catch(() => {});
+  chrome.action.setBadgeText({text: n ? String(n) : ''}).catch(() => {}); chrome.action.setBadgeBackgroundColor({color: '#0d6b5a'}).catch(() => {});
 }
 async function openPanel() {
   const w = await chrome.windows.getLastFocused().catch(() => null);

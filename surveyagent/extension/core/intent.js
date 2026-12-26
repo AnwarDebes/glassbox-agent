@@ -312,11 +312,14 @@
     }
     return {type: 'unknown', src, standing: false, rule: '', score: order[0][0], text: gbxDescribe({type: 'unknown'})};
   };
+  // "The start date is 3 May.", "I want to start in May.", "It is for 4 people.", "Use 3 May as the start date.": said after "Fill in the form", it goes into it
+  const TOLD = /^\s*(?:(?:and|also|og)[,\s]+)?(?:(?:the|my|our|his|her|their|its|min|mitt|mine|v\u00e5r|v\u00e5rt)\s+[\p{L}\d][\p{L}\d '\u2019-]{1,40}?\s+(?:is|are|was|should be|will be|shall be|must be|er|skal v\u00e6re|=)\s+\S|[\p{L}-]{3,}(?:en|et|a)\s+(?:er|skal v\u00e6re)\s+\S|(?:i|we|jeg|vi)(?:\s+(?:want|need|would|wish|prefer|plan|intend|am|are|have|was|were|will|can|could|started?|live|work|speak|come|arrive|leave|pay|choose|vil|\u00f8nsker|trenger|er|har|skal|bor|kommer)|['\u2019](?:d|m|re|ve|ll))(?!\p{L})(?!\s+(?:like\s+)?(?:you|to\s+(?:know|see|find|open|read|go))(?!\p{L}))|(?:it|this|that|det|dette)(?:\s+(?:is|er|gjelder)|['\u2019]s)\s+(?:for|about|on|at|from|om|fra)?\s*\S|(?:use|enter|put|write|choose|select|pick|give|type|bruk|skriv|velg)\s+.+\s(?:as|for|in|into|under|som|i)\s+|(?:the\s+)?(?:(?:start|end|birth|arrival|departure|check-?in|check-?out|delivery|due|travel|wedding|event)\s+)?(?:date|day|time|name|phone|e-?mail|address|number|city|country|company|size|colou?r)\s*(?::|=|on\s|at\s|from\s|\d)\s*\S|(?:start|begin|arrive|leave|come|depart)(?:s|ing)?\s+(?:on|at|in|from)\s+\S|(?:for|with|med)\s+\S)/iu;
   globalThis.gbxParseTask = text => {
     const steps = parse(text), out = [];
     for (const s of steps) { const last = out[out.length - 1];
       if (last && last.type === 'long' && last.goal === 'each' && !last.read && s.type === 'read') { last.read = low(s.what === 'target' ? s.phrase : s.what).replace(/^(?:its|their|the)\s+/, ''); last.text += ', noting the ' + last.read; continue; }
       if (last && last.type === 'fillform' && /^[^:=\n]{2,40}\s*[:=]\s*(?!\/\/)\S/.test(s.src || '')) { last.src += '\n' + s.src; continue; }  // "Date: 5 May" on a line of its own goes into the form
+      if (last && last.type === 'fillform' && ['unknown', 'remember', 'goal', 'fill', 'select', 'type', 'mission'].includes(s.type) && !s.secret && TOLD.test(s.src || '') && !/https?:|www\./.test(s.src)) { last.src += '\n' + s.src; continue; }
       if (last && last.type === 'fillform' && s.type === 'submit') continue;  // "... and send it": handing it in belongs to it
       if (last && last.type === 'long' && last.goal === 'each' && s.type === 'click' && /^(?:it|them|each)$/i.test((s.target || {}).text || '')) continue;
       out.push(s); }

@@ -140,11 +140,11 @@
       const g = [[k[1], 1 + k[2].length], [k[4], 1 + k[5].length], [k[7], 1 + k[8].length]], years = g.filter(x => x[1] === 4), short = !years.length && g.every(x => x[1] === 2) && g.some(x => MONTHLY.test(x[0])) && k[3];
       const at = years.length ? g.findIndex(x => x[1] === 4 && !MONTHLY.test(x[0])) : short ? (/^[y\u00e5]$/iu.test(g[0][0]) ? 0 : 2) : -1;
       if (at >= 0) { const rest = [0, 1, 2].filter(i => i !== at), mo = rest.find(i => MONTHLY.test(g[i][0])) ?? rest.find(i => MONTH_TOO.test(g[i][0])) ?? 1, da = rest.find(i => i !== mo);
-        if (g[da][1] < 3) { const w = []; w[at] = g[at][1] === 4 ? y : y.slice(2); w[da] = g[da][1] === 1 ? String(+d) : d; w[mo] = [String(+m), m, local(y, m, d, lang, {month: 'short'}), local(y, m, d, lang, {month: 'long'})][g[mo][1] - 1]; const dot = k[6].includes('. ') && s[k.index + k[0].length] === '.' ? '.' : ''; return w[0] + k[3] + w[1] + k[6] + w[2] + dot; } } }
+        if (g[da][1] < 3) { const w = []; w[at] = g[at][1] === 4 ? y : y.slice(2); w[da] = g[da][1] === 1 ? String(+d) : d; w[mo] = [String(+m), m, local(y, m, d, lang, {month: 'short'}), local(y, m, d, lang, {month: 'long'})][g[mo][1] - 1]; const dot = (k[6].includes('. ') || (at === 0 && k[6] === '.')) && s[k.index + k[0].length] === '.' ? '.' : ''; return w[0] + k[3] + w[1] + k[6] + w[2] + dot; } } }
     const two = MONTH_YEAR.exec(s); if (two && !/\d/.test(two[0])) return m + two[2] + y;
     const e = EXAMPLE.exec(s.replace(/\\d\{(\d)\}|\[0-9\]\{(\d)\}/g, (x, a, b) => '0'.repeat(+(a || b))).replace(/\\([.\/-])/g, '$1')); if (!e) return '';
     const [, a, sep, b, c] = e, one = a.length === 1 || b.length === 1, D = one ? String(+d) : d, M = one ? String(+m) : m, Y = c.length === 4 ? y : y.slice(2);
-    if (a.length === 4) return [y, M, D].join(sep); if (a.length === 3) return ''; if (+a > 12) return [D, M, Y].join(sep); if (+b > 12) return [M, D, Y].join(sep);
+    if (a.length === 4) return [y, M, D].join(sep) + (sep === '.' && /^\d{4}\.\d+\.\d+\.(?!\d)/.test(s.slice(s.indexOf(e[0]))) ? '.' : ''); if (a.length === 3) return ''; if (+a > 12) return [D, M, Y].join(sep); if (+b > 12) return [M, D, Y].join(sep);
     const us = local('2026', '03', '22', lang === 'en' ? 'en-US' : lang, {}).startsWith('3'); return sep === '/' && (!lang || lang === 'en') ? '' : (sep === '/' && us ? [M, D, Y] : [D, M, Y]).join(sep); };
   // the short way people who speak this language write a day; in English that would be read in two ways, so there the year comes first
   globalThis.gbxDayShort = (iso, lang) => { const [y, m, d] = iso.split('-'); return !lang || lang === 'en' ? iso : local(y, m, d, lang, {year: 'numeric', month: '2-digit', day: '2-digit'}); };

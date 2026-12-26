@@ -16,6 +16,17 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
   // drawn only while the mouse is over its row: the control has no colour yet, but it is there and can be hit
   const faint = el => { const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return false; let clear = false; for (let e = el, n = 0; e && e !== document.body && n < 7; e = e.parentElement, n++) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || (!n && s.pointerEvents === 'none')) return false; if (s.opacity === '0') clear = true; } if (!clear) return false; const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x > 0 && y > 0 && x < innerWidth && y < innerHeight) { const h = document.elementFromPoint(x, y); return !!h && (el === h || el.contains(h)); } return !!el.closest('li,tr,[class*=row i],[class*=item i],[class*=card i],[class*=field i]'); };
+  // What the page's own rules show only while the mouse is on something: ".row:hover .actions { display: flex }", the links under an entry of a menu.
+  // The rules are read once, as selectors without ":hover"; a hidden control that one of them would show is listed as well (hid), and is pressed by
+  // pointing at its row first.
+  const hovers = () => { const S = [...document.styleSheets, ...(document.adoptedStyleSheets || [])], old = globalThis.__gbxHovers; let len = 0; for (const s of S) { try { len += s.cssRules.length; } catch (e) { len += 0.5; } } if (old && old.n === S.length && old.len === len) return old.sel;
+    const out = new Set(), probe = document.createElement('i'); let left = 30000;
+    const parts = t => { const l = []; let deep = 0, at = 0; for (let i = 0; i < t.length; i++) { const c = t[i]; if (c === '(' || c === '[') deep++; else if (c === ')' || c === ']') deep--; else if (c === ',' && !deep) { l.push(t.slice(at, i)); at = i + 1; } } l.push(t.slice(at)); return l; };
+    const take = (rules, above) => { for (const r of rules) { if (left-- < 0 || out.size > 400) return; const own = r.selectorText ? (above && r.selectorText.includes('&') ? r.selectorText.replace(/&/g, ':is(' + above + ')') : r.selectorText) : ''; if (own && own.includes(':hover') && r.style && ((r.style.display && r.style.display !== 'none') || r.style.visibility === 'visible')) for (const p of parts(own)) { if (!/:hover(?![\w-])[^]*?[\s>+~]\s*[^\s>+~)]/.test(p)) continue; const s = p.replace(/:hover(?![\w-])/g, '').trim().replace(/^(?=[>+~])/, '*').replace(/([>+~\s(])(?=\s*[>+~])/g, (m, a) => a === '(' || /[>+~]/.test(a) ? a + '*' : a); try { probe.matches(s); out.add(s); } catch (e) { /* not a selector any more */ } } if (r.cssRules && r.cssRules.length) take(r.cssRules, own || above); } };
+    for (const s of S) { let l = null; try { l = s.cssRules; } catch (e) { continue; } if (l) take(l, ''); }
+    const sel = [...out].join(','); globalThis.__gbxHovers = {n: S.length, len, sel}; return sel; };
+  const HOV = opts && opts.hidden ? hovers() : '', revealed = el => { let any = false; for (let a = el, k = 0; a && a !== document.body && k < 8; a = a.parentElement, k++) { const s = getComputedStyle(a), off = s.display === 'none' || (s.visibility === 'hidden' && !!a.parentElement && getComputedStyle(a.parentElement).visibility !== 'hidden'); if (off) { if (!a.matches(HOV)) return false; any = true; } } return any; };
+  let hidden = 0;
   const vw = innerWidth, vh = innerHeight;
   const byId = ids => clip(ids.split(/\s+/).map(i => txt(document.getElementById(i))).join(' '), 120);
   const kindOf = el => {
@@ -168,8 +179,8 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     if (drawnOn) kind = 'switch'; const tick = !drawnOn && (kind === 'other' || kind === 'button') ? tickBox(el) : null; if (tick) kind = tick.kind;
     const list = !drawnOn && !tick && (kind === 'other' || kind === 'button') ? drop(el) : null;
     if (list && list.menu) { kind = 'button'; } else if (list) kind = 'combo';
-    let target = el, dim = 0; const veiled = el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true});
-    if (veiled && /^(?:button|link|menuitem|other|tab|option|combo)$/.test(kind)) { if (!faint(el)) continue; dim = 1; }
+    let target = el, dim = 0, hid = 0; const veiled = el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true});
+    if (veiled && /^(?:button|link|menuitem|other|tab|option|combo)$/.test(kind)) { if (faint(el)) dim = 1; else if (HOV && hidden < 160 && revealed(el)) { hid = 1; hidden++; } else continue; }
     else if (!shown(el)) {  // a real box hidden behind a drawn one: its label is what gets clicked
       if (kind !== 'checkbox' && kind !== 'radio' && kind !== 'switch' && kind !== 'file') continue;
       target = el.labels && [...el.labels].find(shown);
@@ -190,7 +201,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
       options: kind === 'select' ? [...el.options].map(o => clip(o.text, 80)) : null,
       submit: (el.tagName === 'INPUT' && el.type === 'submit') || (el.tagName === 'BUTTON' && el.type !== 'button' && el.type !== 'reset' && !!el.form),
       focused: document.activeElement === el, dlg: false, href: kind === 'link' ? el.href || '' : ''};
-    c.dlg = c.region === 'dialog'; if (dim) c.dim = 1;
+    c.dlg = c.region === 'dialog'; if (dim) c.dim = 1; if (hid) { c.hid = 1; c.inView = true; }
     if (c.kind === 'password') c.value = c.value ? '\u2022' : '';  // a typed password never leaves the page
     if (list && list.menu) c.pop = 1; else if (list) { if (c.label && c.label !== list.name && low(c.label) !== low(list.value)) c.alts.push(c.label); c.label = list.name; c.value = list.value; c.drawn = 1; if (list.place) c.place = list.place; drops.set(el, list); }
     els[c.id] = {el, target};
