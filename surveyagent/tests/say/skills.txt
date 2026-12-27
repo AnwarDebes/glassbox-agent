@@ -1,0 +1,62 @@
+# reader | what is said | what must stand in the result (JSON parts, divided by " & ")
+# a sentence is claimed by its reader and by no other one of the list; "none" is claimed by nobody
+entry | Log a 5k in 27:30 | "n":5 & "sec":1650
+entry | I ran 10.5 kilometres yesterday and it took me 58 minutes and 20 seconds, write that down | "n":10.5 & "sec":3500 & "day":"2026-12-26"
+entry | I stood on the scales this morning and they said 73.9, note that down | "kind":"weight" & "n":73.9
+entry | Bench press, 4 sets of 8 with 60 kilos, put that in my diary | "sets":4 & "reps":8 & "name":"Bench press"
+entry | Log a run for today: 12 km in 1 hour 8 minutes, it felt great and I had the Trail Fox shoes on | "sec":4080 & "feel":"great" & "gear":"Trail Fox"
+entry | Record a swim of 1500 metres in 40 minutes | "act":"swim" & "n":1500 & "sec":2400
+entry | Log a 45 minute walk | "act":"walk" & "sec":2700
+fix | Yesterday's run was 8.6 km, not 8.2 | "old":"8.2" & "now":"8.6" & "day":"2026-12-26"
+fix | The 84.9 in my weight list is a typo, it should be 74.9 | "old":"84.9" & "now":"74.9"
+fix | Remind me of the morning run at 7 instead of half past six | "kind":"time" & "now":"7"
+timer | Start a two minute rest | "seconds":120
+timer | Set a timer for 10 minutes | "seconds":600
+inner | In my leg day routine put the squats up to 85 kilos and throw out the lunges | "thing":"leg day routine" & "n":85 & "do":"out"
+inner | In the pancake recipe, change the milk to 300 ml and leave out the salt | "row":"milk" & "n":300
+share | I need a link for the party hats photo, but don't send it to anyone | "act":"on" & "thing":"party hats photo"
+share | Strangers can still look at our Summer at the lake pictures, please switch that link off | "act":"off" & "thing":"Summer at the lake"
+share | The link to Emil turns six should stop working in a week | "act":"end" & "days":7
+share | Let the link to the offer expire on 15 January | "date":"2027-01-15"
+share | Let other people put their own pictures into the Emil turns six album | "act":"right" & "right":"add"
+share | Stop sharing the budget file | "act":"off"
+share | Copy the link to the Q3 report | "act":"copy"
+share | Everyone may comment on the project plan | "right":"comment"
+share | If the Recipes album is not shared yet, make a link for it, otherwise leave it as it is | "act":"on"
+caption | Write "Our first evening" under the photo of the campfire | "text":"Our first evening" & "thing":"campfire"
+caption | Write "Sold" under this photo | "this_":true
+caption | Set the description of the garden chair to "Hardly used" | "field":"description"
+turn | This photo is upside down, put it the right way up | "times":2
+turn | Turn the fishing boats photo to the right | "dir":"right" & "times":1
+filter | I only want to see places where my dog can come along | "has":["dog"]
+filter | Show me only cabins for at most 110 a night and put the best rated ones on top | "kind":["cabins"] & "max":110 & "sort":"put the best rated ones on top"
+filter | Only show vegetarian recipes | "kind":["vegetarian recipes"]
+filter | Show me only flats with at least 2 bedrooms under 900 euros | "n":2 & "max":900
+bulk | Delete everything from yesterday except First snow | "act":"delete" & "but":["First snow"]
+bulk | Put everything from 1 November into a new album called Cake day | "act":"put" & "to":"Cake day"
+bulk | Send both lighthouse pictures to Nora | "act":"send" & "to":"Nora"
+bulk | Heart the campfire and the sunset over the lake | "act":"love"
+save | Save Dune Cabin for Summer with Grandma | "list":"Summer with Grandma"
+save | Put this one on my list for the weekend | "list":"weekend"
+save | Make a new list called Autumn break and put Miller's House on it | "do":"new" & "list":"Autumn break"
+save | Take everything off the list Summer with Grandma except Moss Cottage | "do":"off" & "but":"Moss Cottage"
+none | Turn off the lights in the kitchen |
+none | Change my phone number to 555 0142 |
+none | Delete the invoice from Hansen |
+none | What does the green lamp cost? |
+none | Send Tom a link to the article |
+none | Move the dentist to Thursday at 2 pm |
+none | Add two tacos, no onion, and a large lemonade |
+none | Buy 2 kilos of potatoes |
+none | Pay 120 euros to Nordic Power |
+none | Turn the heating down to 19 degrees |
+none | Rename the group Q3 Review to Q4 |
+none | Create a contact Tom Hale, 555 0199 |
+none | Find a flight from Lima to Quito on 3 May for two |
+none | Write to Anna that I will be late |
+none | Mark the geography homework as done |
+none | Reply to the last mail from Anna: that worked, thanks |
+none | If the kettle is in stock, add it, otherwise add the red mug |
+none | Share the photo with Nora |
+none | Play the next song |
+none | Open the newest invoice |
