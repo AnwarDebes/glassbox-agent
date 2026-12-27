@@ -119,7 +119,7 @@ trash | kaste+i papirkurven/legge+i papirkurven/legge+i søpla | slänga+i pappe
 order | bestille/kjøpe | beställa | bestille | bestellen | bestellen | commander | pedir=pide, pida, pídeme/ordenar/encargar | ordinare | pedir=peça, pede/encomendar
 order again | bestille+på nytt/bestille+igjen | beställa+igen | bestille+igen | erneut+bestellen/noch einmal+bestellen/nochmal+bestellen | opnieuw+bestellen | commander+à nouveau/recommander | volver a+pedir/pedir+de nuevo/repetir+el pedido | ordinare+di nuovo/riordinare | pedir+novamente/repetir+o pedido
 deliver | levere/bringe | leverera | levere/udbringe | liefern/zu+stellen | bezorgen/leveren | livrer | entregar/repartir | consegnare | entregar
-tip | tipse/gi+tips til | dricksa/ge+dricks till | give+drikkepenge til | trinkgeld+geben | fooi+geven | laisser+un pourboire à/donner+un pourboire à | dar=da, dé+propina a/dejar=deja, deje+propina a | dare=da', dai+la mancia a/lasciare+la mancia a | dar=dá, dê+gorjeta a
+tip | tipse/gi+tips til | dricksa/ge+dricks till | give+drikkepenge til | trinkgeld+geben | fooi+geven | laisser+un pourboire à/donner+un pourboire à | dar=da+propina a/dejar=deja, deje+propina a | dare=da', dai+la mancia a/lasciare+la mancia a | dar=dá+gorjeta a
 rate | vurdere/gi+stjerner til | betygsätta | bedømme/vurdere | bewerten | beoordelen | noter/évaluer | calificar/valorar/puntuar | valutare/votare | avaliar/classificar
 arrive | ankomme/komme+fram | anlända/komma+fram | ankomme/komme+frem | an+kommen | aan+komen | arriver | llegar | arrivare | chegar
 expire | utløpe/gå+ut | löpa+ut/gå+ut | udløbe | ab+laufen=läuft ab | verlopen | expirer | vencer=vence, venció/caducar/expirar | scadere=scade, scaduto | expirar/vencer

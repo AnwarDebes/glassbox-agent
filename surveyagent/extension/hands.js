@@ -42,7 +42,7 @@ E.hands = (t, M) => {
     if (E.getIn && !M.noGate && !X.gate) { X.gate = true; try { X.L = L; if (await E.getIn(t, M, L, H)) { X.gate = false; X.L = null; return H.see(); } } finally { X.gate = false; } }
     if (M.inEn) await H.english(L); return (X.L = L); };
   // The part that reads the page itself knows English: it gets every label and line in English. What it chooses goes back into the words of the page, what it types into the words of the person.
-  H.english = async L => { gbxAlsoSame(M.bridge && M.bridge.also); gbxSameWords(M.bridge); if (!L || L.own !== undefined) return; const l = (L.langs || [])[0]; if (l && l !== 'en') await E.book(l); L.own = globalThis.gbxPageInEnglish ? gbxPageInEnglish(L) : null; };
+  H.english = async L => { if (globalThis.gbxKeepNames) gbxKeepNames(M.bridge ? '' : M.order || ''); gbxAlsoSame(M.bridge && M.bridge.also); gbxSameWords(M.bridge); if (!L || L.own !== undefined) return; const l = (L.langs || [])[0]; if (l && l !== 'en') await E.book(l); L.own = globalThis.gbxPageInEnglish ? gbxPageInEnglish(L) : null; };
   H.asItWas = L => { if (L && L.own) L.own.undo(); if (L) L.own = undefined; };
   H.mine = (f, v) => { if (typeof v !== 'string' || !M.inEn) return v; const o = X.L && X.L.own; if (!['text', 'area', 'rich'].includes(f.kind)) return o && o.own.has(v) ? o.own.get(v) : v; return M.bridge && M.bridge.back ? M.bridge.back(v) : v; };
   // a day and a time in one field ("MM/DD/YYYY hh:mm aa"): written the way the field wants it

@@ -44,7 +44,7 @@ no | Finnes det en gul lampe? | Is there a yellow lamp?
 no | Er den røde lampen billigere enn den blå? | Is the red lamp cheaper than the blue one?
 no | Har hotellet basseng? | Does the hotel have pool?
 no | Koster den røde lampen mer enn 20 dollar? | Does the red lamp cost more than 20 dollar?
-no | Bestill hotellet hvis det har basseng, ellers bestill det billigste | Book the hotel if it has pool, otherwise book the cheapest
+no | Bestill hotellet hvis det har basseng, ellers bestill det billigste | Book the hotel if it has pool, otherwise book the cheapest one
 no | Er mørk modus på? | Is dark mode on?
 sv | Kostar den röda lampan mindre än 30 kronor? | Does the red lamp cost less than 30 kronor?
 sv | Ta bort alla mejl utom det från Tom | Remove all emails except the one from Tom
@@ -56,7 +56,7 @@ da | Slet alle mails undtagen den fra Tom | Delete all mails except the one from
 da | Læg den røde lampe i kurven, hvis den koster under 30 kroner | Add the red lamp to the cart if it costs less than 30 kroner
 de | Gibt es eine gelbe Lampe? | Is there a yellow lamp?
 de | Hat das Hotel einen Pool? | Does the hotel have a pool?
-de | Wenn das Hotel einen Pool hat, buche es, sonst buche das günstigste | If the hotel has a pool, book it, otherwise book the cheapest
+de | Wenn das Hotel einen Pool hat, buche es, sonst buche das günstigste | If the hotel has a pool, book it, otherwise book the cheapest one
 de | Lege alle Lampen, die weniger als 30 Euro kosten, in den Warenkorb | Add all lamps that cost less than 30 Euro to cart
 de | Kostet die rote Lampe mehr als 20 Euro? | Does the red lamp cost more than 20 Euro?
 de | Schicke Anna eine Nachricht, wenn sie online ist | Send Anna a message if she is online
