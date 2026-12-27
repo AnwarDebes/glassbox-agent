@@ -608,7 +608,7 @@ coffee | Put the cheapest cup in my cart | added 1 Red cup/back Red cup, !added 
 coffee | Replace the enamel kettle in my cart with the stovetop kettle | removed Enamel kettle, added 1 Stovetop kettle
 coffee | Is my cart empty? | =No
 coffee | Order the hand grinder and three blue cups | added 1 Hand grinder, Blue cup
-coffee | Add two more blue cups | added 1 Blue cup x2, !Red, !Travel
+coffee | Add two more blue cups | Blue cup x2, !removed, !Red, !Travel
 coffee | Add another hand grinder | added 1 Hand grinder, !added 1 Blue
 coffee | Apply the voucher WINTER5 | code WINTER5, !code SPRING10, !ordered
 coffee | Add a small sand French press to the cart | added 1 French press Small Sand
