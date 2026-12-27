@@ -1,0 +1,53 @@
+# Orders in a shop in nine languages, read by their own words (core/shop_words.js): language | sentence | what is to be done
+es | Agrega dos tacos de suadero a mi pedido, sin cebolla | add ; 2 ; tacos de suadero ; -cebolla
+es | Quita el guacamole del carrito | remove ; guacamole
+es | Ponle 15% de propina al repartidor | tip ; 15%
+es | Agrega La Esquina Verde a mis favoritos | fav ; La Esquina Verde
+es | Dile al repartidor que estoy en la entrada de atrás | tell ; estoy en la entrada de atrás
+es | Voy a pagar en efectivo | payby ; efectivo
+es | Agrega una jamaica grande | add ; 1 ; jamaica ; large
+es | Quiero un refresco de toronja también, pero todavía no hagas el pedido | add ; 1 ; refresco de toronja ; ban
+es | Sube los tacos al pastor a 5 | set ; 5 ; tacos al pastor
+es | Mándalo a la oficina, no a la casa | to ; oficina ; not casa
+es | Quita Burger Barrio de mis favoritos | unfav ; Burger Barrio
+es | Paga con la tarjeta que termina en 9082 | payby ; tarjeta que termina en 9082
+es | haz el pedido | place
+es | Quita una de las horchatas del pedido | less ; 1 ; horchatas
+es | Pide la misma pizza que la última vez | again ; pizza
+es | Dale 4 estrellas a Burger Barrio | stars ; 4 ; Burger Barrio
+fr | Ajoute deux pizzas margherita à mon panier, sans oignons | add ; 2 ; pizzas margherita ; -oignons
+fr | Enlève le tiramisu du panier | remove ; tiramisu
+fr | Je paie en espèces | payby ; espèces
+fr | Livre la commande au bureau, pas à la maison | to ; bureau ; not maison
+fr | Dis au livreur que je suis à l'entrée de derrière | tell ; je suis à l'entrée de derrière
+fr | Donne 5 étoiles à Chez Marcel | stars ; 5 ; Chez Marcel
+de | Leg zwei Pizza Margherita in den Warenkorb, ohne Zwiebeln | add ; 2 ; Pizza Margherita ; -Zwiebeln
+de | Füge eine große Cola zu meiner Bestellung hinzu | add ; 1 ; Cola ; large
+de | Nimm das Tiramisu aus dem Warenkorb | remove ; Tiramisu
+de | Ich zahle bar | payby ; bar
+de | Gib dem Fahrer 5 Euro Trinkgeld | tip ; 5 Euro
+de | Sag dem Fahrer, dass ich am Hintereingang warte | tell ; ich am Hintereingang warte
+de | Liefere es ins Büro, nicht nach Hause | to ; Büro ; not Hause
+de | Setze die Pizza Margherita auf 3 | set ; 3 ; Pizza Margherita
+de | Bestell die gleiche Pizza wie letztes Mal | again ; Pizza
+it | Aggiungi due pizze margherita al carrello, senza cipolla | add ; 2 ; pizze margherita ; -cipolla
+it | Togli il tiramisù dal carrello | remove ; tiramisù
+it | Pago in contanti | payby ; contanti
+pt | Adiciona duas pizzas margherita ao carrinho, sem cebola | add ; 2 ; pizzas margherita ; -cebola
+pt | Tira o pudim do carrinho | remove ; pudim
+pt | Vou pagar em dinheiro | payby ; dinheiro
+nl | Voeg twee pizza margherita toe aan mijn winkelwagen | add ; 2 ; pizza margherita
+nl | Haal de tiramisu uit mijn winkelwagen | remove ; tiramisu
+nl | Ik betaal contant | payby ; contant
+sv | Lägg två pizza margherita i varukorgen, utan lök | add ; 2 ; pizza margherita ; -lök
+sv | Ta bort tiramisun från varukorgen | remove ; tiramisun
+sv | Säg till budet att jag står vid bakdörren | tell ; jag står vid bakdörren
+da | Læg to pizza margherita i kurven, uden løg | add ; 2 ; pizza margherita ; -løg
+da | Fjern tiramisuen fra kurven | remove ; tiramisuen
+no | Legg to pizza margherita i handlekurven, uten løk | add ; 2 ; pizza margherita ; -løk
+no | Ta tiramisuen ut av handlekurven | remove ; tiramisuen
+no | Jeg vil betale med kort | payby ; kort
+no | Si til budet at jeg er ved bakinngangen | tell ; jeg er ved bakinngangen
+no | Lever det til kontoret, ikke hjem | to ; kontoret ; not hjem
+no | Gi budet 20 kroner i tips | tip ; 20 kroner
+no | Bestill den samme pizzaen som sist | again ; pizzaen

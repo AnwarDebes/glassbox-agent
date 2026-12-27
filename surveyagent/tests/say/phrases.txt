@@ -1,0 +1,92 @@
+# [shop] What people say in a shop, at a food stall, at the checkout (core/shop.js)
+shop | Add two suadero tacos to my order, no onion | {"do":"add","n":2,"what":"suadero tacos","size":"","opts":[{"no":1,"t":"onion"}],"cart":1}
+shop | Take the guacamole out of my basket | {"do":"remove","what":"guacamole"}
+shop | Please could you have it delivered to my mum's place instead of home | {"do":"to","what":"mum's place","not":"home"}
+shop | Give the driver a 15% tip | {"do":"tip","sum":"15%"}
+shop | Tip the driver 40 pesos | {"do":"tip","sum":"40 pesos"}
+shop | I want the food to come tomorrow at 2:30 pm | {"do":"when","at":"tomorrow at 2:30 pm"}
+shop | Deliver it on Friday at 18:00 | {"do":"when","at":"on Friday at 18:00"}
+shop | Make it five al pastor tacos | {"do":"set","n":5,"what":"al pastor tacos"}
+shop | Raise the al pastor tacos to 5 | {"do":"set","n":5,"what":"al pastor tacos","soft":1}
+shop | Take one of the horchatas off my order | {"do":"less","n":1,"what":"horchatas"}
+shop | One less lemonade | {"do":"less","n":1,"what":"lemonade"}
+shop | Another horchata please | {"do":"more","n":1,"what":"horchata","size":"","opts":[]}
+shop | Two more flans | {"do":"more","n":2,"what":"flans","size":"","opts":[]}
+shop | Add La Esquina Verde to my favourites | {"do":"fav","what":"La Esquina Verde"}
+shop | Take Burger Barrio off my favourites | {"do":"unfav","what":"Burger Barrio"}
+shop | Order the same pizza as last time | {"do":"again","what":"pizza"}
+shop | Get me the usual again | {"do":"again","what":""}
+shop | Tell the driver that I am at the back entrance | {"do":"tell","who":"driver","body":"I am at the back entrance"}
+shop | Give the burger place 4 stars for my last order | {"do":"stars","what":"burger place","n":4,"of":"my last order","body":""}
+shop | Rate Sushi Kobo with 5 stars | {"do":"stars","what":"Sushi Kobo","n":5,"of":"","body":""}
+shop | I will pay in cash | {"do":"payby","by":"cash","said":"I will pay in cash"}
+shop | Pay with the card ending in 9082 | {"do":"payby","by":"card ending in 9082","said":"Pay with the card ending in 9082"}
+shop | Send it to the office, not home | {"do":"to","what":"office","not":"home"}
+shop | Please ask them to put in napkins and cutlery | {"do":"include","what":"napkins and cutlery"}
+shop | Tell them my last burger order arrived cold | {"do":"problem","what":"last burger order","why":"arrived cold"}
+shop | Add a large pineapple pizza with extra cheese to my basket | {"do":"add","n":1,"what":"pineapple pizza","size":"large","opts":[{"no":0,"t":"extra cheese"}],"cart":1}
+shop | Pay 40 euros to Tilda | null
+shop | Send it to Anna | {"do":"to","what":"Anna","not":""}
+shop | Add milk to my shopping list | null
+shop | Add a comment to the card | null
+shop | Give Ines the editor role | null
+
+# [reply] What is written under a post (core/reply.js)
+reply | Reply to Suri: Thank you, the clamp was loose indeed | {"how":"reply","who":"Suri","body":"Thank you, the clamp was loose indeed"}
+reply | Quote Marta Quist and write under it: The hole is fine | {"how":"quote","who":"Marta Quist","body":"The hole is fine"}
+reply | Write the answer "Look at the hinge too because mine was bent" but don't post it yet, only keep it as a draft | {"how":"answer","who":"","body":"Look at the hinge too because mine was bent","draft":1}
+reply | Answer Old Bertil's comment with "I will try that" | {"how":"reply","who":"Old Bertil","body":"I will try that"}
+reply | Reply to Jonas Pell: I will try that, but don't send it yet | {"how":"reply","who":"Jonas Pell","body":"I will try that","hold":1}
+reply | Add a comment: Nice work | {"how":"answer","who":"","body":"Nice work"}
+reply | Answer the question about the squeaky floorboards: Use screws | {"how":"answer","who":"","thing":"squeaky floorboards","body":"Use screws"}
+reply | Write the answer "Check the belt" to the question about the vacuum cleaner | {"how":"answer","who":"","body":"Check the belt","thing":"vacuum cleaner"}
+reply | Reply to Suri in the thread about the winter coat: Soap works too | {"how":"reply","who":"Suri","body":"Soap works too","thing":"winter coat"}
+reply | Reply to Anna: "Yes". Then archive the mail | {"how":"reply","who":"Anna","body":"Yes","more":"archive the mail"}
+reply | Answer yes to the invitation | null
+reply | Reply to the mail | null
+
+# [typo] A slip of the pen (core/reply.js)
+typo | Fix the typo in my answer, "teh same" should be "the same" | {"where":"my answer","old":"teh same","now":"the same"}
+typo | In my last post "recieve" should be "receive" | {"where":"my last post","old":"recieve","now":"receive"}
+typo | Change "teh" to "the" in my comment | {"old":"teh","now":"the","where":"my comment"}
+typo | Change the colour to blue | null
+
+# [idiom] What people say that means a plain order (core/idioms.js)
+idiom | Thumbs up for Old Bertil and Suri Vane and thumbs down for the advert | {"text":"Upvote Old Bertil. Upvote Suri Vane. Downvote the advert"}
+idiom | Give Marta Quist and Tom Arden a like | {"text":"Like Marta Quist. Like Tom Arden"}
+idiom | Give the salt and pepper set a star | {"text":"Star the salt and pepper set"}
+idiom | Report what Old Bertil wrote and choose dangerous advice as the reason | {"text":"Report the post by Old Bertil as dangerous advice"}
+idiom | Report the post by Old Bertil because it is dangerous advice | {"text":"Report the post by Old Bertil as dangerous advice"}
+idiom | Delete what I wrote in the thread about the cold radiator | {"text":"Delete my post in the thread about the cold radiator"}
+idiom | Show me the answers with the most votes first | {"text":"Sort the answers by votes, the most first","marks":{"act":1}}
+idiom | Show me the fastest restaurants first | {"text":"Sort the restaurants by speed, the fastest first","marks":{"act":1}}
+idiom | Put the cheapest shoes on top | {"text":"Sort the shoes by price, the cheapest first","marks":{"act":1}}
+idiom | thank him with "Thanks I will be careful" | {"text":"Reply to him: \"Thanks I will be careful\""}
+idiom | Print the programme is finished: move it to Done and take off the urgent label | {"text":"Move Print the programme to Done and remove the urgent label from Print the programme"}
+idiom | Change the name of the card Flyer draft to First flyer | {"text":"Rename the card Flyer draft to First flyer"}
+idiom | I worked an hour and a half on the brass band, please write that down | {"text":"Log 90 minutes on the brass band","marks":{"act":1}}
+idiom | Play Night Bus next | null
+idiom | Put Otto on the soup stand | {"text":"Assign the soup stand to Otto"}
+idiom | Bring back the choir practice | {"text":"Restore the choir practice"}
+idiom | Put the gym membership on hold | {"text":"Pause the gym membership"}
+
+# [orders] One sentence, several orders (core/deed.js)
+orders | Take Ines off the posters and put Otto on it | ["Take Ines off the posters","add Otto to the posters"]
+orders | Remove the sale label from Alder Chair and add the new label to it | ["Remove the sale label from Alder Chair","add the new label to Alder Chair"]
+orders | Add Ines and Priya to the face painting corner and give it the Shopping label | ["Add Ines and Priya to the face painting corner","add the Shopping label to the face painting corner"]
+orders | Report the post by Fixit Deals as advertising and then block him | ["Report the post by Fixit Deals as advertising","block Fixit Deals"]
+orders | Upvote Old Bertil and Suri Vane | ["Upvote Old Bertil","Upvote Suri Vane"]
+orders | Follow Ines Falk, Otto Berg and Sam Kowal | ["Follow Ines Falk","Follow Otto Berg","Follow Sam Kowal"]
+orders | Follow this thread and upvote the question | ["Follow this thread","upvote the question"]
+orders | Add the red mug to my cart and put a note on it | ["Add the red mug to my cart","put a note on it [red mug]"]
+orders | Delete the draft from the folder Old and rename it to New | ["Delete the draft from the folder Old","rename it to New [draft]"]
+orders | Download the statements for October and November | ["Download the statement for October","Download the statement for November"]
+
+# [sort] How a list is to stand (siftwork.js)
+sort | Sort the list by hours, the most first | {"things":"list","by":"hours","dir":"desc","word":"most"}
+sort | Sort the cards by due date | {"things":"cards","by":"due date","dir":"","word":""}
+sort | Sort the restaurants by speed, the fastest first | {"things":"restaurants","by":"speed","dir":"asc","word":"fastest"}
+sort | Order the results by price, lowest first | {"things":"results","by":"price","dir":"asc","word":"lowest"}
+sort | Sort the list alphabetically | {"things":"list","by":"name","dir":"","word":""}
+sort | Order a pizza by phone | null
+
