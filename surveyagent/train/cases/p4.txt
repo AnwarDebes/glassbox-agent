@@ -1,0 +1,539 @@
+# 1. Fewer e-mails from {x} (Unsubscribe from {x})
+too many emails from {x} | Unsubscribe from {x} ; Receive fewer emails from {x} ; Stop emails from {x}
+{x} keeps emailing me | Unsubscribe from {x} ; Stop emails from {x}
+I don't want mail from {x} | Unsubscribe from {x} ; Stop emails from {x}
+how do I stop the emails from {x}? | Unsubscribe from {x} ; Stop emails from {x}
+{x} won't stop emailing me | Unsubscribe from {x} ; Stop emails from {x}
+my inbox is full of mail from {x} | Unsubscribe from {x} ; Stop emails from {x}
+I get emails from {x} every single day | Unsubscribe from {x} ; Receive fewer emails from {x} ; Change how often {x} emails me
+I never asked for the newsletter from {x} | Unsubscribe from {x} ; Cancel the newsletter from {x}
+could {x} stop writing to me? | Unsubscribe from {x} ; Stop emails from {x}
+one mail a month from {x} is enough, not one a day | Receive fewer emails from {x} ; Change how often {x} emails me ; Unsubscribe from {x}
+I want off the mailing list of {x} | Unsubscribe from {x} ; Leave the mailing list of {x}
+bruh, {x} is spamming me | Unsubscribe from {x} ; Stop emails from {x}
+every day comes a mail from {x} | Unsubscribe from {x} ; Stop emails from {x}
+I should be obliged if {x} ceased sending me circulars | Unsubscribe from {x} ; Stop emails from {x}
+ever since I bought something at {x} they send me offers | Unsubscribe from {x} ; Stop offers from {x} by email
+{x} writes to me far too often | Unsubscribe from {x} ; Receive fewer emails from {x} ; Change how often {x} emails me
+
+# 2. Turn off notifications for {x}
+too many notifications from {x} | Turn off notifications for {x} ; Stop alerts from {x} ; Mute {x}
+{x} keeps sending me notifications | Turn off notifications for {x} ; Mute {x}
+I don't need notifications from {x} | Turn off notifications for {x} ; Stop alerts from {x} ; Mute {x}
+how do I mute {x}? | Turn off notifications for {x} ; Mute {x} ; Silence {x}
+can {x} stop notifying me? | Turn off notifications for {x} ; Stop alerts from {x} ; Mute {x}
+my phone buzzes because of {x} | Turn off notifications for {x} ; Mute {x}
+the alerts from {x} are annoying | Turn off notifications for {x} ; Stop alerts from {x} ; Mute {x}
+{x} wakes me up at night | Turn off notifications for {x} ; Mute {x} ; Silence {x}
+{x} beeps all the time | Turn off notifications for {x} ; Mute {x}
+I'd like some peace from {x} | Turn off notifications for {x} ; Mute {x}
+calls should ring, but {x} shouldn't | Turn off notifications for {x} ; Mute {x}
+{x} is blowing up my phone | Turn off notifications for {x} ; Mute {x}
+always it beeps when {x} has something new | Turn off notifications for {x} ; Turn off the notification sound for {x} ; Mute {x}
+Pray spare me the announcements from {x} | Turn off notifications for {x} ; Stop alerts from {x}
+omg, {x} needs to chill with the pings | Turn off notifications for {x} ; Mute {x}
+from now on {x} stays on silent | Turn off notifications for {x} ; Mute {x} ; Silence {x}
+
+# 3. Turn on notifications for {x}
+tell me when {x} changes | Turn on notifications for {x} ; Notify me about changes to {x}
+let me know when there's news about {x} | Turn on notifications for {x} ; Notify me about {x} ; Get alerts for {x}
+why don't I get notifications for {x}? | Turn on notifications for {x} ; Allow notifications from {x} ; Unmute {x}
+I heard about {x} too late | Turn on notifications for {x} ; Get alerts for {x}
+nobody told me about {x} | Turn on notifications for {x} ; Notify me about {x}
+I want notifications from {x} | Turn on notifications for {x} ; Get alerts for {x}
+I don't want to miss {x} | Turn on notifications for {x} ; Get alerts for {x}
+could I get a ping for {x}? | Turn on notifications for {x} ; Get alerts for {x}
+keep me posted on {x} | Turn on notifications for {x} ; Notify me about {x} ; Get updates on {x}
+yes please, alerts for {x} | Turn on notifications for {x} ; Get alerts for {x}
+I always miss {x} | Turn on notifications for {x} ; Get alerts for {x}
+the alerts for {x} should be on, not off | Turn on notifications for {x} ; Get alerts for {x} ; Unmute {x}
+hit me up when {x} drops | Turn on notifications for {x} ; Notify me about {x}
+I would like that my phone says me when {x} is new | Turn on notifications for {x} ; Notify me about {x}
+I wish to be informed of any news about {x} | Turn on notifications for {x} ; Notify me about {x}
+how will I know when {x} is ready? | Turn on notifications for {x} ; Notify me when {x} is ready
+
+# 4. Turn on dark mode
+the screen is too bright | Turn on dark mode ; Use the dark theme
+all this white hurts my eyes | Turn on dark mode ; Use the dark theme
+I'd like it dark | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
+could it be darker? | Turn on dark mode ; Use the dark theme
+is there a dark version? | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
+how do I make the background black? | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
+black instead of white, please | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
+ew, light mode | Turn on dark mode ; Turn off light mode ; Use the dark theme
+not the light one, the dark one | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
+{p} is asleep and this screen lights up the room | Turn on dark mode ; Switch to night mode
+Too much light for my eyes, please to make dark | Turn on dark mode ; Use the dark theme
+I find all this glare most disagreeable | Turn on dark mode ; Use the dark theme
+I'm in bed and the light is blinding me | Turn on dark mode ; Switch to night mode
+my eyes hurt from the bright screen | Turn on dark mode ; Use the dark theme
+it's too bright in the evening | Turn on dark mode ; Switch to night mode
+night mode would be easier on the eyes | Turn on dark mode ; Switch to night mode ; Use the dark theme
+
+# 5. Make the text larger
+the text is too small | Make the text larger ; Increase the text size ; Change the font size
+it's so small I can't read it | Make the text larger ; Increase the text size
+bigger letters, please | Make the text larger ; Increase the text size ; Change the font size
+could the text be bigger? | Make the text larger ; Increase the text size ; Change the font size
+I forgot my glasses | Make the text larger ; Increase the text size ; Zoom in
+I have to squint | Make the text larger ; Increase the text size ; Zoom in
+how do I make this bigger? | Make the text larger ; Zoom in ; Increase the text size
+my eyes are bad | Make the text larger ; Increase the text size
+everything is too small | Make the text larger ; Increase the text size
+is there a large-print version? | Make the text larger ; Use large print ; Increase the text size
+why is this font so smol | Make the text larger ; Change the font size ; Increase the text size
+The letters are for me too tiny | Make the text larger ; Increase the text size
+no, that's smaller, I wanted bigger text | Make the text larger ; Increase the text size
+I can hardly read this | Make the text larger ; Increase the text size
+{p} wants to read it too, but the writing is too small | Make the text larger ; Increase the text size
+The print is regrettably too fine for these old eyes | Make the text larger ; Increase the text size
+
+# 6. Change the language to {x}
+I only speak {x} | Change the language to {x} ; Set the display language to {x}
+I don't speak {y}, only {x} | Change the language to {x} ; Switch the language from {y} to {x}
+is the site available in {x}? | Change the language to {x} ; Show the page in {x} ; Translate the page into {x}
+do you have a version in {x}? | Change the language to {x} ; Show the page in {x} ; Translate the page into {x}
+{p} can only read {x} | Change the language to {x} ; Show the page in {x}
+I need this page in {x} | Change the language to {x} ; Show the page in {x} ; Translate the page into {x}
+the whole page in {x}, please | Change the language to {x} ; Show the page in {x}
+my first language is {x} | Change the language to {x} ; Set the display language to {x}
+the language should be {x}, not {y} | Change the language to {x} ; Switch the language from {y} to {x}
+I'd understand it better in {x} | Change the language to {x} ; Show the page in {x} ; Translate the page into {x}
+any chance of a translation into {x}? | Change the language to {x} ; Translate the page into {x} ; Show the page in {x}
+Is possible also {x}? My English is not so good | Change the language to {x} ; Show the page in {x}
+I should prefer to be addressed in {x} | Change the language to {x} ; Set the preferred language to {x}
+bro, i can't read this, gimme {x} | Change the language to {x} ; Show the page in {x}
+at home we all speak {x} | Change the language to {x} ; Set the preferred language to {x}
+I don't understand {y}, I speak {x} | Change the language to {x} ; Switch the language from {y} to {x} ; Show the page in {x}
+
+# 7. Change my password
+{p} knows my password | Change my password ; Set a new password
+I need a new password | Change my password ; Set a new password ; Update my password
+my password is too old | Change my password ; Set a new password ; Update my password
+my password was leaked | Change my password ; Set a new password
+I've had this password for years | Change my password ; Set a new password ; Update my password
+how do I get a different password? | Change my password ; Set a new password ; Choose a different password
+time for a new password | Change my password ; Set a new password ; Update my password
+I use the same password everywhere | Change my password ; Set a new password ; Choose a different password
+somebody saw my password | Change my password ; Set a new password
+my password runs out on {d} | Change my password ; Update my password
+it's not forgotten, I just want another password | Change my password ; Choose a different password
+my password isn't safe any more | Change my password ; Set a new password ; Choose a stronger password
+could I pick another password? | Change my password ; Choose a different password
+This password is already very old, I must have other | Change my password ; Set a new password
+if I may, I should like to choose another password | Change my password ; Choose a new password
+I told my ex my password, yikes | Change my password ; Set a new password
+
+# 8. Sign out
+I'm finished on this computer | Sign out ; Log out ; Log off
+I don't want to be logged in here | Sign out ; Log out
+this isn't my computer | Sign out ; Log out
+{p} wants to use her own account | Sign out ; Log out
+how do I get out of my account? | Sign out ; Log out ; Log off
+where do I log out? | Sign out ; Log out ; Log off
+nobody else should get into my account here | Sign out ; Log out
+time to log off | Sign out ; Log out ; Log off
+I forgot to log out | Sign out ; Log out ; Log off
+I'm done here, someone else needs the computer | Sign out ; Log out
+no, not switch user, I just want out | Sign out ; Log out ; Log off
+gotta go, don't leave me logged in | Sign out ; Log out
+I have concluded my business and desire to be signed out | Sign out ; Log out
+Please to go out from my account, I am ready | Sign out ; Log out ; Log off
+it's a shared computer | Sign out ; Log out
+am I still logged in? I don't want to be | Sign out ; Log out ; Log off
+
+# 9. Turn on two-step login
+my account should be safer | Turn on two-step login ; Enable two-factor authentication ; Set up two-step verification
+I want a code when I log in | Turn on two-step login ; Turn on login codes ; Enable two-factor authentication
+a password alone isn't enough | Turn on two-step login ; Enable two-factor authentication ; Set up two-step verification
+can I get a code when I sign in? | Turn on two-step login ; Turn on login codes ; Enable two-factor authentication
+{p} got hacked, I don't want that happening to me | Turn on two-step login ; Enable two-factor authentication
+extra security for my account, please | Turn on two-step login ; Enable two-factor authentication ; Set up two-step verification
+how do I set up two factor authentication? | Turn on two-step login ; Set up two-factor authentication ; Set up two-step verification
+everyone says I need two-step verification | Turn on two-step login ; Set up two-step verification ; Enable two-factor authentication
+I'd feel safer with a second step | Turn on two-step login ; Set up two-step verification ; Enable two-factor authentication
+if someone steals my password, they still shouldn't get in | Turn on two-step login ; Enable two-factor authentication
+not just the password, a code too | Turn on two-step login ; Turn on login codes ; Enable two-factor authentication
+work wants two-factor from {d} | Turn on two-step login ; Enable two-factor authentication
+I want more security for my account | Turn on two-step login ; Enable two-factor authentication
+My bank sends me always a code, I want this here also | Turn on two-step login ; Turn on login codes ; Set up two-step verification
+hook me up with that 2fa | Turn on two-step login ; Enable two-factor authentication ; Set up 2FA
+I should like my account to be doubly secured | Turn on two-step login ; Enable two-factor authentication
+
+# 10. Change my phone number to {n}
+my new number is {n} | Change my phone number to {n} ; Update my mobile number to {n}
+I have a new number, {n} | Change my phone number to {n} ; Update my mobile number to {n}
+my phone number is {n} now | Change my phone number to {n} ; Update my phone number to {n}
+my number has changed to {n} | Change my phone number to {n} ; Update my phone number to {n}
+you have the wrong number, it's {n} | Change my phone number to {n} ; Correct my phone number to {n}
+my old number doesn't work any more | Change my phone number ; Update my phone number
+you can reach me on {n} from now on | Change my phone number to {n} ; Update my mobile number to {n}
+ring me on {n}, not on the old number | Change my phone number to {n} ; Update my phone number to {n}
+could you use {n} from now on? | Change my phone number to {n} ; Update my phone number to {n}
+where do I put my new mobile number, {n}? | Change my phone number to {n} ; Update my mobile number to {n}
+got new digits, {n} | Change my phone number to {n} ; Update my phone number to {n}
+here's my new cell, {n} | Change my phone number to {n} ; Update my cell phone number to {n}
+Since {d} I have other telephone number: {n} | Change my phone number to {n} ; Update my phone number to {n}
+My telephone number is no longer correct, kindly note {n} | Change my phone number to {n} ; Update my phone number to {n}
+my number changed, it's {n} | Change my phone number to {n} ; Update my mobile number to {n}
+I'd rather be called on {n} | Change my phone number to {n} ; Set {n} as my phone number
+
+# 11. Change my address to {q} (moved house)
+we moved to {q} | Change my address to {q} ; Report a move to {q}
+I live at {q} now | Change my address to {q} ; Update my address to {q}
+my new address is {q} | Change my address to {q} ; Update my address to {q}
+moving to {q} on {d} | Change my address to {q} from {d} ; Change my address to {q} ; Report a move to {q} on {d}
+my address has changed to {q} | Change my address to {q} ; Update my address to {q}
+my post still goes to the old address | Change my address ; Update my postal address
+the right address is {q}, not the old one | Change my address to {q} ; Correct my address to {q}
+could my letters come to {q} from now on? | Change my address to {q} ; Update my postal address to {q}
+new flat, new address: {q} | Change my address to {q} ; Update my address to {q}
+I don't live there any more | Change my address ; Update my address ; Report a move
+you've still got my old address | Change my address ; Update my address
+where do I put my new address? | Change my address ; Update my address
+got my own place at last, address is {q} | Change my address to {q} ; Update my address to {q}
+I have changed the flat, the new street is {q} | Change my address to {q} ; Update my address to {q}
+Kindly note that we have removed to {q} | Change my address to {q} ; Report a move to {q}
+I'd like my parcels sent to {q} in future | Change my address to {q} ; Change my delivery address to {q}
+
+# 12. Change my e-mail address
+my new email is {q} | Change my e-mail address to {q} ; Update my email to {q}
+I have a new email address | Change my e-mail address ; Update my email
+I don't use that email any more | Change my e-mail address ; Update my email ; Use another email address
+that's my old email | Change my e-mail address ; Update my email
+could the mails go to {q} instead? | Change my e-mail address to {q} ; Update my email to {q}
+there's a typo in my email, it should be {q} | Change my e-mail address to {q} ; Correct my email to {q}
+how do I use a different email? | Change my e-mail address ; Use another email address ; Update my email
+new job, so my work email stops on {d} | Change my e-mail address ; Update my email
+I'd rather use my private email | Change my e-mail address ; Use another email address
+I signed up with the wrong email | Change my e-mail address ; Correct my email ; Use another email address
+i was twelve when i made that email | Change my e-mail address ; Update my email ; Use another email address
+I have now another mail, it is {q} | Change my e-mail address to {q} ; Update my email to {q}
+I beg to inform you that my electronic address is now {q} | Change my e-mail address to {q} ; Update my email to {q}
+I changed my email to {q} | Change my e-mail address to {q} ; Update my email to {q}
+I don't have access to my old email | Change my e-mail address ; Update my email ; Use another email address
+my email address is wrong | Change my e-mail address ; Correct my email
+
+# 13. Change my name (married)
+I got married, so my name is {x} | Change my name to {x} ; Change my last name to {x}
+my name is spelled wrong | Change my name ; Correct my name ; Edit my name
+my new last name is {x} | Change my last name to {x} ; Change my name to {x} ; Update my surname to {x}
+my name has changed to {x} | Change my name to {x} ; Update my name to {x}
+I've taken my husband's name | Change my name ; Change my last name ; Update my surname
+that's my maiden name | Change my name ; Change my last name ; Update my surname
+since the divorce I'm {x} again | Change my name to {x} ; Change my last name to {x}
+I'm married and called {x} now | Change my name to {x} ; Update my name to {x}
+my passport says {x}, not {y} | Change my name to {x} ; Correct my name to {x}
+could my surname be {x} from now on? | Change my surname to {x} ; Change my name to {x} ; Change my last name to {x}
+I go by {x}, not by my full name | Change my name to {x} ; Change my display name to {x}
+goodbye deadname, it's {x} | Change my name to {x} ; Update my name to {x}
+I am married since {d}, my new family name is {x} | Change my name to {x} ; Change my last name to {x}
+Please be advised that I now bear the name {x} | Change my name to {x} ; Update my name to {x}
+first name and surname are the wrong way round | Change my name ; Correct my name ; Edit my name
+I'd like to be listed as {x} | Change my name to {x} ; Change my display name to {x}
+
+# 14. Change the profile picture
+my profile picture is years old | Change the profile picture ; Upload a new profile photo
+I don't look like my photo any more | Change the profile picture ; Upload a new profile photo
+I don't like my profile picture | Change the profile picture ; Upload a new profile photo
+I have a better photo of me | Change the profile picture ; Upload a new profile photo
+new haircut, new profile pic | Change the profile picture ; Upload a new profile photo
+could {x} be my profile picture? | Change the profile picture to {x} ; Set {x} as my profile picture ; Upload {x} as my profile photo
+how do I get a new profile picture? | Change the profile picture ; Upload a new profile photo ; Edit profile picture
+that's an old photo of me | Change the profile picture ; Upload a new profile photo
+there's no photo of me on my profile | Change the profile picture ; Add a profile picture ; Upload a profile photo
+I want a different profile picture | Change the profile picture ; Upload a new profile photo
+that's the wrong photo, it should be {x} | Change the profile picture to {x} ; Set {x} as my profile picture
+I look awful in my profile picture | Change the profile picture ; Upload a new profile photo
+we broke up, so {p} can't stay on my profile photo | Change the profile picture ; Upload a new profile photo
+My photo is not more actual, I have newer | Change the profile picture ; Upload a new profile photo
+A more recent likeness of me would be in order | Change the profile picture ; Upload a new profile photo
+my pfp is so last year | Change the profile picture ; Change my avatar ; Upload a new profile photo
+
+# 15. Use kilometres / miles, kilos / pounds
+I don't understand miles | Use kilometres ; Show distances in kilometres ; Change the units to metric
+I don't know what a mile is | Use kilometres ; Show distances in kilometres ; Change the units to metric
+could I have that in kilometres? | Use kilometres ; Show distances in kilometres ; Change the units to metric
+we use kilometres here | Use kilometres ; Show distances in kilometres ; Change the units to metric
+it should say kilometres, not miles | Use kilometres ; Show distances in kilometres ; Change the units to metric
+km pls, what even is a mile | Use kilometres ; Show distances in kilometres ; Change the units to metric
+I'm used to miles | Use miles ; Show distances in miles ; Change the units to imperial
+why is this in kilometres? I'm American | Use miles ; Show distances in miles ; Change the units to imperial
+I'd rather have miles | Use miles ; Show distances in miles ; Change the units to imperial
+I'm too old to think in kilometres | Use miles ; Show distances in miles ; Change the units to imperial
+I only know my weight in kilos | Use kilos ; Show weights in kilograms ; Change the units to metric
+kilos, not pounds | Use kilos ; Show weights in kilograms ; Change the units to metric
+Pounds I do not know, only the kilogram | Use kilos ; Show weights in kilograms ; Change the units to metric
+I don't know how much a pound is | Use kilos ; Show weights in kilograms ; Change the units to metric
+I've always weighed myself in pounds | Use pounds ; Show weights in pounds ; Change the units to imperial
+everyone at my gym talks in pounds | Use pounds ; Show weights in pounds ; Change the units to imperial
+
+# 16. Turn off the sound
+everyone can hear this | Turn off the sound ; Mute the sound ; Mute
+I don't want any sound | Turn off the sound ; Mute the sound ; Mute
+{p} is sleeping, so no noise | Turn off the sound ; Mute the sound
+I'm in a meeting, this has to be silent | Turn off the sound ; Mute the sound ; Switch to silent
+no sound, please | Turn off the sound ; Mute the sound ; Mute
+could we have it without the noise? | Turn off the sound ; Mute the sound
+I forgot my headphones | Turn off the sound ; Mute the sound
+it keeps making noise | Turn off the sound ; Mute the sound
+the sound is annoying | Turn off the sound ; Mute the sound
+not quieter, completely silent | Turn off the sound ; Mute the sound ; Set the volume to zero
+I'd rather have silence | Turn off the sound ; Mute the sound
+shh, im in class | Turn off the sound ; Mute the sound ; Switch to silent
+The tone must away, my colleagues hear everything | Turn off the sound ; Mute the sound
+that dreadful din must cease at once | Turn off the sound ; Mute the sound
+if {p} hears this, I'm in trouble | Turn off the sound ; Mute the sound
+suddenly there's music playing | Turn off the sound ; Stop the music ; Mute the sound
+
+# 17. Turn off autoplay
+the next episode starts by itself | Turn off autoplay ; Turn off autoplay of the next episode
+why do videos start by themselves? | Turn off autoplay ; Stop videos from playing automatically
+videos shouldn't play automatically | Turn off autoplay ; Stop videos from playing automatically
+it keeps playing one after another | Turn off autoplay ; Turn off autoplay of the next episode
+I don't want the next video | Turn off autoplay ; Turn off autoplay of the next video
+I'd rather press play myself | Turn off autoplay ; Turn off automatic playback
+could it stop after each episode? | Turn off autoplay ; Turn off autoplay of the next episode
+one episode is enough | Turn off autoplay ; Turn off autoplay of the next episode
+it always plays the next video | Turn off autoplay ; Turn off autoplay of the next video
+I scroll past and it starts playing | Turn off autoplay ; Stop videos from playing automatically
+It plays always the next film alone, I want not this | Turn off autoplay ; Turn off automatic playback of the next film
+I am quite capable of choosing the next film myself | Turn off autoplay ; Turn off automatic playback of the next film
+autoplay is evil ngl | Turn off autoplay ; Disable autoplay
+not automatically, only when I tap on it | Turn off autoplay ; Turn off automatic playback
+videos play without me clicking | Turn off autoplay ; Stop videos from playing automatically
+no more videos that start on their own | Turn off autoplay ; Stop videos from playing automatically
+
+# 18. Hide when I was last online
+people can see when I was last online | Hide when I was last online ; Turn off last seen
+nobody should see when I was online | Hide when I was last online ; Turn off last seen
+I don't want anyone to know when I'm online | Hide when I was last online ; Hide my online status ; Turn off activity status
+can people see that I'm online? | Hide when I was last online ; Hide my online status ; Turn off activity status
+no "last seen" under my name, please | Hide when I was last online ; Turn off last seen
+{p} always knows when I was last on | Hide when I was last online ; Turn off last seen
+I'd rather be invisible | Hide when I was last online ; Hide my online status ; Appear offline
+everybody sees that I'm online | Hide when I was last online ; Hide my online status ; Turn off activity status
+how do I go invisible? | Hide when I was last online ; Hide my online status ; Appear offline
+let me lurk in peace | Hide when I was last online ; Hide my online status ; Turn off activity status
+The others must not see when I was the last time inside | Hide when I was last online ; Turn off last seen
+My comings and goings are no one's concern | Hide when I was last online ; Hide my online status
+not my photo, only the time I was last online | Hide when I was last online ; Turn off last seen
+I don't like being seen online | Hide when I was last online ; Hide my online status ; Turn off activity status
+can I hide that I'm online? | Hide when I was last online ; Hide my online status ; Turn off activity status
+{p} keeps asking why I was online so late | Hide when I was last online ; Turn off last seen
+
+# 19. Who can see {x}? / Let only friends see {x}
+can strangers see {x}? | Who can see {x}? ; Is {x} public?
+wait, is {x} public?? | Who can see {x}? ; Is {x} public?
+did I share {x} with everybody? | Who can see {x}? ; Is {x} public? ; Who is {x} shared with?
+who gets to look at {x}? | Who can see {x}? ; Who has access to {x}?
+I wonder whether {p} sees {x} | Who can see {x}? ; Can {p} see {x}?
+not sure who I shared {x} with | Who can see {x}? ; Who is {x} shared with?
+Please, which persons have sight on {x}? | Who can see {x}? ; Who has access to {x}?
+is {x} visible to everyone? | Who can see {x}? ; Is {x} public?
+only friends should see {x} | Let only friends see {x} ; Share {x} with friends only ; Change the audience of {x} to friends
+{x} isn't for everybody | Let only friends see {x} ; Share {x} with friends only ; Change the audience of {x} to friends
+I don't want everybody to see {x} | Let only friends see {x} ; Hide {x} from strangers ; Change the audience of {x} to friends
+not public, {x} is only for my friends | Let only friends see {x} ; Share {x} with friends only ; Change the audience of {x} to friends
+could {x} stay between me and my friends? | Let only friends see {x} ; Share {x} with friends only
+{x} is too personal for strangers | Let only friends see {x} ; Hide {x} from strangers ; Change the audience of {x} to friends
+the whole internet can see {x} | Let only friends see {x} ; Hide {x} from the public ; Change the audience of {x} to friends
+I should prefer {x} to remain among friends | Let only friends see {x} ; Share {x} with friends only
+
+# 20. Block {p}
+{p} won't leave me alone | Block {p} ; Stop {p} from contacting me
+{p} keeps writing to me | Block {p} ; Block messages from {p}
+I don't want {p} to contact me | Block {p} ; Block messages from {p} ; Stop {p} from contacting me
+how do I get rid of {p}? | Block {p} ; Add {p} to the blocked list
+no more messages from {p} | Block {p} ; Block messages from {p}
+{p} is bothering me | Block {p} ; Stop {p} from contacting me
+I don't want messages from {p} | Block {p} ; Block messages from {p}
+{p} sends me horrible messages | Block {p} ; Block messages from {p}
+we split up and {p} keeps texting me | Block {p} ; Block messages from {p}
+could {p} be kept away from me? | Block {p} ; Stop {p} from contacting me
+{p} gives me the creeps | Block {p} ; Stop {p} from contacting me
+not muted, {p} should be gone completely | Block {p} ; Add {p} to the blocked list
+i'm so done with {p} | Block {p} ; Add {p} to the blocked list
+Always is {p} disturbing me, he shall not write more | Block {p} ; Block messages from {p}
+I wish to have no further dealings with {p} | Block {p} ; Stop {p} from contacting me
+{p} is a troll and a bully | Block {p} ; Add {p} to the blocked list
+
+# 21. Unblock {p}
+{p} and I are friends again | Unblock {p} ; Remove {p} from the blocked list
+I blocked {p} by mistake | Unblock {p} ; Remove {p} from the blocked list
+{p} can write to me again | Unblock {p} ; Allow messages from {p} again
+why is {p} blocked? | Unblock {p} ; Remove {p} from the blocked list
+I shouldn't have blocked {p} | Unblock {p} ; Remove {p} from the blocked list
+I didn't mean to block {p} | Unblock {p} ; Remove {p} from the blocked list
+can I talk to {p} again? | Unblock {p} ; Allow messages from {p} again
+wrong person, it wasn't {p} I wanted to block | Unblock {p} ; Remove {p} from the blocked list
+take {p} off my blocked list | Unblock {p} ; Remove {p} from the blocked list
+I am good again with {p}, he can write me | Unblock {p} ; Allow messages from {p} again
+Let bygones be bygones, {p} may write to me once more | Unblock {p} ; Allow messages from {p} again
+fine, {p} can slide into my messages again | Unblock {p} ; Allow messages from {p} again
+{p} apologised to me | Unblock {p} ; Remove {p} from the blocked list
+{p} doesn't need to be blocked any more | Unblock {p} ; Remove {p} from the blocked list
+I'd like to hear from {p} again | Unblock {p} ; Allow messages from {p} again
+how do I let {p} back in? | Unblock {p} ; Remove {p} from the blocked list
+
+# 22. Follow {p} ; Unfollow {p}
+I want to see what {p} posts | Follow {p} ; Subscribe to {p}
+I don't want to miss anything from {p} | Follow {p} ; Subscribe to {p} ; Turn on notifications for {p}
+such great posts from {p} | Follow {p} ; Subscribe to {p}
+I like what {p} writes | Follow {p} ; Subscribe to {p}
+I'd like more posts from {p} | Follow {p} ; Subscribe to {p} ; Show more posts from {p}
+why am I not following {p} yet? | Follow {p} ; Subscribe to {p}
+I would like to read from {p} regularly | Follow {p} ; Subscribe to {p}
+could {p} show up in my feed? | Follow {p} ; Subscribe to {p} ; Show posts from {p} in my feed
+I'm tired of what {p} posts | Unfollow {p} ; Stop following {p}
+{p} posts too much | Unfollow {p} ; Stop following {p} ; See fewer posts from {p}
+{p} has become so boring | Unfollow {p} ; Stop following {p}
+I don't want to see posts from {p} | Unfollow {p} ; Stop following {p} ; See fewer posts from {p}
+I don't care what {p} is up to | Unfollow {p} ; Stop following {p}
+I no longer wish to read what {p} writes | Unfollow {p} ; Stop following {p} ; Remove {p} from my feed
+turns out I'm following the wrong {p} | Unfollow {p} ; Stop following {p}
+if {p} posts one more selfie, I'm out | Unfollow {p} ; Stop following {p}
+
+# 23. Report {x} (spam, rude)
+{x} is spam | Report {x} ; Report {x} as spam ; Mark {x} as spam
+I'm shocked, {x} is offensive | Report {x} ; Report {x} as abusive ; Flag {x} as offensive
+can someone look at {x}? that's not okay | Report {x} ; Flag {x}
+how is {x} even allowed? | Report {x} ; Flag {x} as inappropriate
+{x} shouldn't be on here | Report {x} ; Flag {x} as inappropriate
+I stopped reading because {x} is really rude | Report {x} ; Report {x} as abusive ; Flag {x} as rude
+I'd like a moderator to look at {x} | Report {x} ; Report {x} to a moderator
+{x} breaks the rules | Report {x} ; Flag {x} as against the rules
+I find {x} most objectionable and wish to complain | Report {x} ; Report {x} as offensive
+In {x} they write ugly things, this is forbidden I think | Report {x} ; Report {x} as abusive
+{x} is a scam, don't fall for it | Report {x} ; Report {x} as a scam ; Report {x} as fraud
+yikes, {x} is straight up racist | Report {x} ; Report {x} as hate speech
+there's nothing funny about {x}, that's bullying | Report {x} ; Report {x} as bullying
+it says genuine but {x} is fake | Report {x} ; Report {x} as fake ; Flag {x} as false
+{x} is full of hate | Report {x} ; Report {x} as hate speech
+somebody ought to take {x} down | Report {x} ; Flag {x}
+
+# 24. Like {x} ; Upvote {x}
+{x} is really good | Like {x} ; Give {x} a thumbs up ; Upvote {x}
+thumbs up for {x} | Like {x} ; Give {x} a thumbs up ; Upvote {x}
+{x} is really funny, I nearly cried | Like {x} ; Upvote {x}
+I like {x} | Like {x} ; Give {x} a heart
+how do I show that I like {x}? | Like {x} ; Give {x} a thumbs up ; Upvote {x}
+the best answer by far is {x} | Upvote {x} ; Vote up {x} ; Like {x}
+I agree with {x} | Upvote {x} ; Like {x} ; Vote up {x}
+{x} was helpful, just what I needed | Upvote {x} ; Mark {x} as helpful ; Like {x}
+credit where it's due, {x} is brilliant | Like {x} ; Upvote {x}
+absolutely obsessed with {x} | Like {x} ; Give {x} a heart
+I wish to express my approval of {x} | Like {x} ; Give {x} a thumbs up ; Upvote {x}
+To me {x} pleases very much | Like {x} ; Upvote {x}
+wrong button, {x} was meant to get a like | Like {x} ; Give {x} a thumbs up
+that's a lovely {x} | Like {x} ; Give {x} a heart
+I forgot to like {x} | Like {x} ; Upvote {x}
+could I leave a little heart on {x}? | Like {x} ; Give {x} a heart
+
+# 25. Reply to {p}: {q}
+{p} is waiting for my answer: {q} | Reply to {p}: {q} ; Answer {p}: {q}
+{p} asked, and the answer is {q} | Reply to {p}: {q} ; Answer {p}: {q}
+{p} wrote, tell her {q} | Reply to {p}: {q} ; Write back to {p}: {q}
+my answer to {p} is {q} | Reply to {p}: {q} ; Answer {p}: {q}
+quick reply for {p}: {q} | Reply to {p}: {q} ; Answer {p}: {q}
+could {p} get {q} as an answer? | Reply to {p}: {q} ; Answer {p}: {q}
+hit {p} back with {q} | Reply to {p}: {q} ; Write back to {p}: {q}
+I must give {p} answer, please write {q} | Reply to {p}: {q} ; Answer {p}: {q}
+I still owe {p} a reply: {q} | Reply to {p}: {q} ; Write back to {p}: {q}
+In reply to the kind letter of {p}: {q} | Reply to {p}: {q} ; Answer {p}: {q} ; Write back to {p}: {q}
+no, don't thank {p}, write back {q} | Reply to {p}: {q} ; Write back to {p}: {q}
+I'd like to reply to {p} that {q} | Reply to {p}: {q} ; Answer {p}: {q}
+what do I say to {p}? ah yes, {q} | Reply to {p}: {q} ; Answer {p}: {q}
+leaving {p} on read would be mean, so {q} | Reply to {p}: {q} ; Write back to {p}: {q}
+{p} wants an answer: {q} | Reply to {p}: {q} ; Answer {p}: {q}
+{q}, that's all I have to say to {p} | Reply to {p}: {q} ; Answer {p}: {q}
+
+# 26. Send {p} a message: {q}
+{p} should know that {q} | Send {p} a message: {q} ; Write to {p}: {q}
+can somebody tell {p} that {q}? | Send {p} a message: {q} ; Write to {p}: {q}
+I have to tell {p} that {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
+let {p} know {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
+a quick word to {p}: {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
+{p} hasn't heard yet: {q} | Send {p} a message: {q} ; Write to {p}: {q}
+gotta text {p} real quick: {q} | Send {p} a message: {q} ; Text {p}: {q} ; Send {p} a direct message: {q}
+{p} could use a heads-up that {q} | Send {p} a message: {q} ; Text {p}: {q}
+{p} must become from me a message: {q} | Send {p} a message: {q} ; Write to {p}: {q}
+Be so good as to inform {p} that {q} | Send {p} a message: {q} ; Write to {p}: {q}
+if {p} is online, ask her {q} | Send {p} a message: {q} ; Start a chat with {p}: {q}
+I can't get {p} on the phone, so in writing: {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
+{p} never reads emails, so a text instead: {q} | Send {p} a message: {q} ; Text {p}: {q}
+I want to write to {p} that {q} | Send {p} a message: {q} ; Write to {p}: {q}
+{p} always forgets, remind him {q} | Send {p} a message: {q} ; Text {p}: {q}
+{q}, and that goes to {p} | Send {p} a message: {q} ; Write to {p}: {q}
+
+# 27. Edit my post {x}
+there's a typo in my post | Edit my post ; Correct my post
+my post about {x} is wrong | Edit my post about {x} ; Correct my post about {x}
+I made a mistake in my post about {x} | Edit my post about {x} ; Correct my post about {x}
+can I still change what I wrote about {x}? | Edit my post about {x} ; Change my post about {x}
+what I posted about {x} isn't true any more | Edit my post about {x} ; Update my post about {x}
+my post says {y}, I meant {x} | Edit my post ; Replace {y} with {x} in my post
+I forgot to mention {x} in my post | Edit my post ; Add {x} to my post
+I wrote the wrong {x} in my post | Edit my post ; Correct {x} in my post
+In my text about {x} is a fault, I must correct | Edit my post about {x} ; Correct my post about {x}
+autocorrect got {x} wrong in my post | Edit my post ; Correct {x} in my post
+Upon reflection, my remarks on {x} require amending | Edit my post about {x} ; Revise my post about {x}
+nobody understands my post about {x} | Edit my post about {x} ; Change the wording of my post about {x}
+{p} keeps correcting me about {x} in the comments | Edit my post about {x} ; Correct my post about {x}
+I posted too early, it isn't finished | Edit my post ; Finish my post
+don't delete it, I only want to fix my post about {x} | Edit my post about {x} ; Correct my post about {x}
+I want to change something in my post | Edit my post ; Change my post
+
+# 28. Delete my comment
+I regret my comment | Delete my comment ; Remove my comment
+I didn't mean to write that comment | Delete my comment ; Remove my comment
+my comment on {x} was a mistake | Delete my comment on {x} ; Remove my comment on {x}
+my comment was stupid | Delete my comment ; Remove my comment
+I don't want my comment there any more | Delete my comment ; Remove my comment
+any way to make my comment vanish? | Delete my comment ; Remove my comment
+I commented on the wrong video | Delete my comment ; Remove my comment
+away with my comment on {x} | Delete my comment on {x} ; Remove my comment on {x}
+I shouldn't have written that comment | Delete my comment ; Remove my comment
+I want my comment gone | Delete my comment ; Remove my comment
+only my comment has to go, not the photo | Delete my comment ; Remove my comment
+posted the same comment twice | Delete my comment ; Remove the duplicate comment
+How I can make away my silly comment? | Delete my comment ; Remove my comment
+i was so drunk when i commented that | Delete my comment ; Remove my comment
+I should like to withdraw my remark under {x} | Delete my comment on {x} ; Withdraw my comment on {x}
+if {p} sees my comment, I'm finished | Delete my comment ; Remove my comment
+
+# 29. Mark {x} as the solution
+{x} solved my problem | Mark {x} as the solution ; Accept {x} as the answer
+{x} fixed it | Mark {x} as the solution ; Accept {x} as the answer
+{x} worked | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as helpful
+it works now thanks to {x} | Mark {x} as the solution ; Accept {x} as the answer
+{x} was exactly right | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as the best answer
+nothing helped until I tried {x} | Mark {x} as the solution ; Accept {x} as the answer
+my problem is solved thanks to {x} | Mark {x} as the solution ; Accept {x} as the answer
+could {x} be the official answer? | Mark {x} as the solution ; Accept {x} as the answer
+no, {x} solved it, not {y} | Mark {x} as the solution ; Accept {x} as the answer
+{x} ftw, problem gone | Mark {x} as the solution ; Accept {x} as the answer
+With {x} is my problem away | Mark {x} as the solution ; Accept {x} as the answer
+{x} has settled the matter | Mark {x} as the solution ; Accept {x} as the answer
+{x} did the trick | Mark {x} as the solution ; Accept {x} as the answer
+the right answer is {x} | Mark {x} as the solution ; Accept {x} as the answer ; Choose {x} as the best answer
+how do I show everyone that {x} was the answer? | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as the best answer
+{x} gets the green tick | Mark {x} as the solution ; Accept {x} as the answer
+
+# 30. What is new? ; Do I have unread messages?
+did I miss anything? | What is new? ; What did I miss? ; Which notifications are new?
+what happened while I was away? | What is new? ; What did I miss? ; Which notifications are new?
+catch me up | What is new? ; What did I miss?
+I've been away for {n}, bring me up to speed | What is new? ; What happened in the last {n}? ; What did I miss?
+is there anything new? | What is new? ; Which notifications are new?
+what happened {d}? | What is new {d}? ; What happened {d}? ; Which notifications are new {d}?
+what did I miss? | What is new? ; Which notifications are new?
+What gives it for news? | What is new? ; Which notifications are new?
+Might I enquire whether there are any tidings? | What is new? ; Which notifications are new?
+has anyone written to me? | Do I have unread messages? ; Are there new messages? ; How many unread messages do I have?
+did anyone message me? | Do I have unread messages? ; Are there new messages? ; How many unread messages do I have?
+{p} was going to write, has she? | Do I have unread messages from {p}? ; Is there a new message from {p}?
+my phone was off all day, who tried to reach me? | Do I have unread messages? ; Who wrote to me today? ; Are there new messages?
+any new dms | Do I have unread messages? ; Are there new direct messages?
+I'd like to know if I have new messages | Do I have unread messages? ; Are there new messages?
+not the old ones, only messages I haven't opened | Do I have unread messages? ; Which messages are unread?

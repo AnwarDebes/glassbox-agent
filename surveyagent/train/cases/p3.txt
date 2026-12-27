@@ -1,0 +1,510 @@
+# Pay {x}
+I still have to pay {x} | Pay {x} ; Settle {x} ; Make a payment for {x}
+{x} is due on {d} | Pay {x} by {d} ; Schedule the payment of {x} for {d} ; Pay {x}
+I haven't paid {x} yet | Pay {x} ; Settle {x} ; Make a payment for {x}
+{x} is overdue, they've added a fee | Pay {x} ; Pay {x} now ; Settle {x}
+I forgot to pay {x}, silly me | Pay {x} ; Pay {x} now ; Make a payment for {x}
+{x} has to be paid by {d} | Pay {x} by {d} ; Schedule the payment of {x} for {d} ; Make a payment for {x}
+{x}, still not paid | Pay {x} ; Settle {x} ; Pay {x} now
+a bill from {x}, lying here unpaid | Pay the bill from {x} ; Pay {x} ; Settle the bill from {x}
+I'm behind on {x}, I'm ashamed to say | Pay {x} ; Settle {x} ; Make a payment for {x}
+how can I pay {x}? | Pay {x} ; Make a payment for {x} ; Pay {x} online
+no, {x} gets paid first, the rest can wait | Pay {x} ; Pay {x} now ; Settle {x}
+I should like to settle {x} | Pay {x} ; Settle {x} ; Make a payment for {x}
+they'll cut us off if {x} isn't paid | Pay {x} ; Pay {x} now ; Settle {x}
+gotta get {x} paid asap | Pay {x} ; Pay {x} now ; Settle {x}
+Until {d} I must pay {x} | Pay {x} by {d} ; Schedule the payment of {x} for {d} ; Pay {x}
+a letter came in the post, {x} is due | Pay {x} ; Settle {x} ; Make a payment for {x}
+# Send {m} to {p}
+I owe {p} {m} | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+{p} lent me {m}, time to pay it back | Send {m} to {p} ; Transfer {m} to {p} ; Pay back {m} to {p}
+I borrowed {m} from {p} and want to give it back | Send {m} to {p} ; Pay back {m} to {p} ; Transfer {m} to {p}
+{p} needs {m}, not fifty | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+{p} should get {m} from me | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+I still have to pay {p} {m} | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+{p} wants her {m} back | Send {m} to {p} ; Pay back {m} to {p} ; Transfer {m} to {p}
+{m} for {p}, same account as always | Send {m} to {p} ; Transfer {m} to {p} ; Make a transfer of {m} to {p}
+could {p} have {m}? | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+I'd like to give {p} {m} | Send {m} to {p} ; Transfer {m} to {p} ; Make a payment of {m} to {p}
+{p} asked me for {m}, she's a bit skint | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+I wish to remit {m} to {p} | Send {m} to {p} ; Remit {m} to {p} ; Transfer {m} to {p}
+gotta shoot {p} {m} real quick | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+How I can give {m} to {p}? | Send {m} to {p} ; Transfer {m} to {p} ; Make a transfer of {m} to {p}
+{p} never got the {m} I promised | Send {m} to {p} ; Transfer {m} to {p} ; Pay {m} to {p}
+{m} needs to be wired to {p} | Send {m} to {p} ; Wire {m} to {p} ; Transfer {m} to {p}
+# Stop the payment to {x}
+{x} is still charging me | Stop the payment to {x} ; Block payments to {x} ; Cancel the direct debit to {x}
+I don't want to pay {x} any more | Stop the payment to {x} ; Cancel the payment to {x} ; Block payments to {x}
+no more money for {x} | Stop the payment to {x} ; Block payments to {x} ; Cancel the payment to {x}
+the payment to {x} was a mistake | Stop the payment to {x} ; Cancel the payment to {x} ; Recall the payment to {x}
+the standing order for {x} has to stop | Stop the payment to {x} ; Cancel the standing order to {x} ; End the standing order to {x}
+{x} takes money from my account, and I never agreed to it | Stop the payment to {x} ; Block payments to {x} ; Cancel the direct debit to {x}
+I've paid the wrong {x}, {y} should have had it | Stop the payment to the wrong {x} ; Recall the payment to the wrong {x} ; Cancel the payment to the wrong {x}
+can the payment to {x} still be stopped? | Stop the payment to {x} ; Cancel the payment to {x} ; Withdraw the payment to {x}
+I wish {x} would stop taking my money | Stop the payment to {x} ; Block payments to {x} ; Cancel the direct debit to {x}
+one payment is plenty, I've paid {x} twice | Stop one payment to {x} ; Cancel the duplicate payment to {x} ; Recall one payment to {x}
+I wish to countermand the payment to {x} | Stop the payment to {x} ; Cancel the payment to {x} ; Withdraw the payment to {x}
+lol no way {x} gets my money | Stop the payment to {x} ; Block payments to {x} ; Cancel the payment to {x}
+The money for {x} must not go, I have made error | Stop the payment to {x} ; Cancel the payment to {x} ; Withdraw the payment to {x}
+there should be a stop on the check to {x} | Stop the payment to {x} ; Stop the check to {x} ; Cancel the check to {x}
+the direct debit for {x} isn't needed any more | Stop the payment to {x} ; Cancel the direct debit to {x} ; Delete the direct debit to {x}
+I paid {x} by mistake, that has to come back | Stop the payment to {x} ; Recall the payment to {x} ; Cancel the payment to {x}
+# Add an expense of {m} for {x} paid by {p}
+{p} paid {m} for {x} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+{p} bought {x} for {m} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a bill of {m} for {x} paid by {p}
+{x} was {m}, {p} paid | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a bill of {m} for {x} paid by {p}
+{m} for {x}, paid by {p} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+{p} picked up the tab for {x}, {m} | Add an expense of {m} for {x} paid by {p} ; Add a bill of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p}
+{p} spent {m} on {x}, that's for all of us | Add an expense of {m} for {x} paid by {p} ; Add a shared expense of {m} for {x} ; Record {m} for {x} paid by {p}
+it was {p} who paid the {m} for {x}, not me | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Enter {p} as the payer of {m} for {x}
+we were short, so {p} put in {m} for {x} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+I paid {m} for {x}, we're all in on it | Add an expense of {m} for {x} paid by me ; Record {m} for {x} paid by me ; Add a shared expense of {m} for {x}
+{p} was good enough to advance {m} for {x} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+{p} got {x}, {m} or so | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+From {p} is the money for {x}, {m} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a bill of {m} for {x} paid by {p}
+may I put {x} down as {m} from {p}? | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+I'd like {x} on the list, {p} paid {m} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a bill of {m} for {x} paid by {p}
+{p} is {m} out of pocket for {x} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+we had {x} and {p} spotted us the {m} | Add an expense of {m} for {x} paid by {p} ; Record {m} for {x} paid by {p} ; Add a shared expense of {m} for {x}
+# Split {x} between {y}
+{y} share {x} | Split {x} between {y} ; Split {x} equally between {y} ; Share the cost of {x} between {y}
+{p} and I want to split {x} | Split {x} between {p} and me ; Split {x} equally with {p} ; Share the cost of {x} with {p}
+{x} should be split between {y} | Split {x} between {y} ; Divide {x} between {y} ; Share the cost of {x} between {y}
+{p} pays half of {x} and I pay the rest | Split {x} between {p} and me ; Split {x} equally with {p} ; Share the cost of {x} with {p}
+everybody should pay their share of {x} | Split {x} between everyone ; Split {x} equally ; Share the cost of {x} with everyone
+{x} was {m} and there were {n} of us | Split {x} between {n} people ; Split {m} for {x} between {n} people ; Divide {x} by {n}
+what if {p} and I went halves on {x}? | Split {x} between {p} and me ; Split {x} equally with {p} ; Split {x} in half with {p}
+{x} isn't only on me, {p} has to chip in | Split {x} between {p} and me ; Split {x} with {p} ; Share the cost of {x} with {p}
+I don't want to pay for {x} alone | Split {x} between everyone ; Split {x} equally ; Share the cost of {x} with everyone
+we all ate {x}, so we all pay for it | Split {x} between everyone ; Split {x} equally ; Share the cost of {x} with everyone
+{x} is to be shared by {y} | Split {x} between {y} ; Split {x} equally between {y} ; Divide {x} between {y}
+me and {p} are going dutch on {x} | Split {x} between {p} and me ; Split {x} equally with {p} ; Split {x} with {p}
+{x} we pay all together, we are {n} | Split {x} between {n} ; Divide {x} by {n} ; Split {x} equally
+fifty-fifty on {x} with {p} | Split {x} between {p} and me ; Split {x} equally with {p} ; Split {x} in half with {p}
+let's split {x} {n} ways | Split {x} between {n} people ; Split {x} {n} ways ; Divide {x} by {n}
+we share {x}, all {n} of us | Split {x} between {n} people ; Split {x} equally ; Divide {x} by {n}
+# Record a payment from {p} of {m}
+{p} paid me back {m} | Record a payment from {p} of {m} ; Settle up with {p} ; Mark {m} from {p} as paid
+I got {m} from {p} | Record a payment from {p} of {m} ; Enter {m} received from {p} ; Settle up with {p}
+{p} gave me {m}, in cash | Record a payment from {p} of {m} ; Record a cash payment from {p} of {m} ; Settle up with {p}
+the {m} from {p} has arrived | Record a payment from {p} of {m} ; Mark {m} from {p} as paid ; Enter {m} received from {p}
+{m} came in from {p} today | Record a payment from {p} of {m} ; Enter {m} received from {p} ; Mark {m} from {p} as paid
+{p} doesn't owe me anything any more | Record a payment from {p} ; Settle up with {p} ; Mark the debt of {p} as paid
+{m} from {p}, all sorted now | Record a payment from {p} of {m} ; Settle up with {p} ; Mark {m} from {p} as paid
+where do I put that {p} has paid {m}? | Record a payment from {p} of {m} ; Mark {m} from {p} as paid ; Enter {m} received from {p}
+I'd like it noted that {p} paid {m} | Record a payment from {p} of {m} ; Enter {m} received from {p} ; Mark {m} from {p} as paid
+{p} has paid me, so we're quits | Record a payment from {p} ; Settle up with {p} ; Mark the debt of {p} as paid
+received {m} from {p}, with thanks | Record a payment from {p} of {m} ; Enter {m} received from {p} ; Mark {m} from {p} as paid
+{p} transferred the money, we're good | Record a payment from {p} ; Settle up with {p} ; Mark the debt of {p} as paid
+From {p} I have become {m} back | Record a payment from {p} of {m} ; Settle up with {p} ; Enter {m} received from {p}
+about time too, {p} paid the {m} | Record a payment from {p} of {m} ; Mark {m} from {p} as paid ; Settle up with {p}
+{p} and I are even now | Record a payment from {p} ; Settle up with {p} ; Mark the debt of {p} as paid
+I gave {p} the {m} I owed her | Record a payment to {p} of {m} ; Settle up with {p} ; Mark {m} to {p} as paid
+# What do I owe {p}? ; What does {p} owe me?
+how much do I owe {p}? | What do I owe {p}? ; How much do I owe {p}? ; What is my balance with {p}?
+do I still owe {p} anything? | What do I owe {p}? ; How much do I owe {p}? ; What is my debt to {p}?
+I'd like to know what {p} owes me | What does {p} owe me? ; Show my balance with {p} ; How much does {p} owe me?
+does {p} owe me anything? | What does {p} owe me? ; How much does {p} owe me? ; What is my balance with {p}?
+I'm not sure what {p} owes me | What does {p} owe me? ; Show my balance with {p} ; How much does {p} owe me?
+I don't know how much I owe {p} | What do I owe {p}? ; Show my balance with {p} ; How much do I owe {p}?
+how do {p} and I stand? | What do I owe {p}? ; What does {p} owe me? ; What is my balance with {p}?
+{p} owes me money, no clue how much tho | What does {p} owe me? ; Show my balance with {p} ; How much does {p} owe me?
+balance with {p}? | What do I owe {p}? ; What does {p} owe me? ; What is my balance with {p}?
+is it really {m} that I owe {p}? | What do I owe {p}? ; How much do I owe {p}? ; What is my debt to {p}?
+may I ask what I owe {p}? | What do I owe {p}? ; How much do I owe {p}? ; Show my balance with {p}
+it's payday, so how much does {p} get from me? | What do I owe {p}? ; How much do I owe {p}? ; What is my debt to {p}?
+what is outstanding between {p} and myself? | What do I owe {p}? ; What does {p} owe me? ; What is my balance with {p}?
+what's {p} into me for? | What does {p} owe me? ; How much does {p} owe me? ; What is the debt of {p}?
+How much money {p} owes me? | What does {p} owe me? ; How much does {p} owe me? ; What is the debt of {p}?
+are {p} and I quits yet? | What do I owe {p}? ; What does {p} owe me? ; What is my balance with {p}?
+# How much have I spent on {x}?
+how much did I spend on {x}? | How much have I spent on {x}? ; What is my total spending on {x}? ; What are my expenses for {x}?
+{x} in {d}, what did that come to? | How much did I spend on {x} in {d}? ; What are my expenses for {x} in {d}? ; What is my total spending on {x} in {d}?
+I'd like to know how much I've spent on {x} | How much have I spent on {x}? ; Show my spending on {x} ; What is my total spending on {x}?
+what did {x} cost me? | How much have I spent on {x}? ; What did I pay for {x} in total? ; What are my expenses for {x}?
+how much went on {x}? | How much have I spent on {x}? ; What are my expenses for {x}? ; What is my total spending on {x}?
+total for {x} so far? | How much have I spent on {x}? ; What is my total spending on {x}? ; What are my expenses for {x}?
+no, not the budget, what I really spent on {x} | How much have I spent on {x}? ; Show my spending on {x} ; What are my expenses for {x}?
+could I see what I've paid for {x}? | How much have I spent on {x}? ; What did I pay for {x} in total? ; What are my expenses for {x}?
+I spend too much on {x}, my wife says | How much have I spent on {x}? ; Show my spending on {x} ; What is my total spending on {x}?
+what sum have I laid out on {x}? | How much have I spent on {x}? ; What is my total spending on {x}? ; What did I pay for {x} in total?
+lowkey scared to see what i spent on {x} | How much have I spent on {x}? ; Show my spending on {x} ; What is my total spending on {x}?
+How much money I gave already for {x}? | How much have I spent on {x}? ; What did I pay for {x} in total? ; What is my total spending on {x}?
+I must have dropped a fortune on {x} | How much have I spent on {x}? ; Show my spending on {x} ; What did I pay for {x} in total?
+what do we spend on {x} every month? | How much do I spend on {x} per month? ; What are my monthly expenses for {x}? ; What is my monthly spending on {x}?
+I've no idea what I spend on {x} | How much have I spent on {x}? ; Show my spending on {x} ; What is my total spending on {x}?
+{x} is eating up all my money | How much have I spent on {x}? ; Show my spending on {x} ; What are my expenses for {x}?
+# Return {x} and get a refund
+{x} doesn't fit | Return {x} ; Start a return for {x} ; Request a refund for {x}
+{x} has to go back | Return {x} ; Send {x} back ; Start a return for {x}
+I want my money back for {x} | Return {x} and get a refund ; Request a refund for {x} ; Start a return for {x}
+can I still return {x}? | Return {x} ; Start a return for {x} ; Send {x} back
+{x} isn't what I expected, so back it goes | Return {x} ; Start a return for {x} ; Request a refund for {x}
+not happy with {x}, and I kept the receipt | Return {x} and get a refund ; Start a return for {x} ; Request a refund for {x}
+how do I return {x}? | Return {x} ; Start a return for {x} ; Send {x} back
+I don't want another {x}, I want a refund | Return {x} and get a refund ; Request a refund for {x} ; Return {x}
+we got {x} twice, so one can go back | Return one {x} ; Return {x} ; Start a return for {x}
+I regret to say, {x} does not suit me | Return {x} ; Start a return for {x} ; Request a refund for {x}
+{x} is trash, sending it right back | Return {x} ; Send {x} back ; Start a return for {x}
+I want to give {x} back and become my money again | Return {x} and get a refund ; Start a return for {x} ; Request a refund for {x}
+not keeping this one, {x} is no good | Return {x} ; Start a return for {x} ; Request a refund for {x}
+I'd like to take {x} back to the store | Return {x} ; Return {x} to the store ; Start a return for {x}
+I don't like {x} | Return {x} ; Start a return for {x} ; Request a refund for {x}
+I haven't even opened {x}, it can go back | Return {x} ; Start a return for {x} ; Send {x} back
+# Report {x} as damaged
+{x} arrived broken | Report {x} as damaged ; Report a problem with {x} ; File a complaint about {x}
+there's a hole in {x}, and it's brand new | Report {x} as damaged ; Report a problem with {x} ; File a complaint about {x}
+{x} has a stain, it won't come out | Report {x} as damaged ; Report a problem with {x} ; File a complaint about {x}
+{x} is scratched, you see it in the light | Report {x} as damaged ; Report damage to {x} ; File a complaint about {x}
+who do I tell that {x} is damaged? | Report {x} as damaged ; Report damage to {x} ; Report a problem with {x}
+I didn't break {x}, it came like that | Report {x} as damaged ; Report a problem with {x} ; File a complaint about {x}
+I wish {x} had reached me in one piece | Report {x} as damaged ; Report damage to {x} ; File a complaint about {x}
+{x} got squashed because of the bad packing | Report {x} as damaged ; Report shipping damage to {x} ; File a complaint about {x}
+I'm sorry to say {x} did not survive the journey | Report {x} as damaged ; Report shipping damage to {x} ; Report a problem with {x}
+bro what happened to {x}, it's wrecked | Report {x} as damaged ; Report a problem with {x} ; File a complaint about {x}
+It is something broken on {x} | Report {x} as damaged ; Report damage to {x} ; Report a problem with {x}
+{x} was smashed to bits when I got it | Report {x} as damaged ; Report damage to {x} ; File a complaint about {x}
+{x} got dinged up in shipping | Report {x} as damaged ; Report shipping damage to {x} ; File a damage claim for {x}
+{n} of {x} are in pieces | Report {n} of {x} as damaged ; Report {x} as damaged ; Report damage to {x}
+the parcel was soaking wet and so is {x} | Report {x} as damaged ; Report shipping damage to {x} ; Report a problem with {x}
+a big dent in {x}, I took a photo | Report {x} as damaged ; Report damage to {x} ; File a damage claim for {x}
+# Report that the wrong {x} arrived
+I ordered {x} and got {y} | Report that {y} arrived instead of {x} ; Report {y} as the wrong item ; Report a wrong item
+they've sent me the wrong {x} | Report that the wrong {x} arrived ; Report a wrong item ; Report the wrong {x}
+this isn't the {x} I ordered | Report that the wrong {x} arrived ; Report a wrong item ; Report the wrong {x}
+they sent me {y} instead of {x} | Report that {y} arrived instead of {x} ; Report {y} as the wrong item ; Report a wrong item
+{x} isn't what I ordered | Report {x} as the wrong item ; Report a wrong item ; Report a problem with {x}
+the wrong {x}, for the second time | Report that the wrong {x} arrived ; Report a wrong item ; Report the wrong {x}
+did somebody mix up {x} with {y}? | Report that {y} arrived instead of {x} ; Report a wrong item ; Report a mix-up of {x} and {y}
+I asked for {x}, not {y} | Report that {y} arrived instead of {x} ; Report {y} as the wrong item ; Report a wrong item
+I wish this were {x}, but it's {y} | Report that {y} arrived instead of {x} ; Report {y} as the wrong item ; Report a wrong item
+the label says {x} but there's {y} inside | Report that {y} arrived instead of {x} ; Report a wrong item ; Report a mix-up of {x} and {y}
+there must be some mistake, {x} is not mine | Report {x} as the wrong item ; Report a wrong item ; Report a wrong delivery
+why did i get {y}, i ordered {x} | Report that {y} arrived instead of {x} ; Report {y} as the wrong item ; Report a wrong item
+The {x} is false, I have ordered another one | Report that the wrong {x} arrived ; Report a wrong item ; Report the wrong {x}
+{y} turned up, but I'd paid for {x} | Report that {y} arrived instead of {x} ; Report a wrong item ; Report a wrong delivery
+somebody else's {x} got shipped to me | Report that the wrong {x} arrived ; Report a wrong item ; Report a wrong delivery
+{x} came in the wrong colour | Report that {x} arrived in the wrong colour ; Report {x} as the wrong item ; Report a wrong item
+# Where is my order?
+{x} hasn't arrived yet | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+I haven't received {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+{x} was supposed to be here on {d} | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+when will {x} get here? | Where is my order for {x}? ; When will {x} arrive? ; What is the status of the order for {x}?
+waiting for {x}, no sign of it | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+has {x} been sent yet, by any chance? | Where is my order for {x}? ; Has {x} been shipped? ; What is the status of the order for {x}?
+it says delivered, but I never got {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+I'd love to know where {x} is | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+where on earth is my {x}? | Where is my order for {x}? ; When will my {x} arrive? ; What is the status of the order for {x}?
+I have yet to receive {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+yo where's my {x} at | Where is my order for {x}? ; What is the status of the order for {x}? ; When will my {x} arrive?
+I wait since {d} for {x} | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+my package never showed up | Where is my order? ; Track my order ; What is the status of my order?
+{x} never came, the postman swears he's been | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+it's been {n} and {x} isn't here | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+{x} is late | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+# Change the size of {x} to {y}
+{x} is too small, I need {y} | Change the size of {x} to {y} ; Exchange {x} for {y} ; Exchange {x} for a larger size
+I need {x} in {y} | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for {y}
+{x} should be {y}, not a medium | Change the size of {x} to {y} ; Exchange {x} for {y} ; Choose {y} for {x}
+I ordered {x} in the wrong size, {y} is right | Change the size of {x} to {y} ; Exchange {x} for {y} ; Change the size of {x}
+{x} one size bigger, that should do it | Change the size of {x} to one size bigger ; Exchange {x} for a larger size ; Choose a larger size for {x}
+would {y} be possible for {x}? | Change the size of {x} to {y} ; Exchange {x} for {y} ; Choose {y} for {x}
+{p} needs {x} in {y}, he's grown again | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for {y}
+I fear {x} will be too snug in that size | Change the size of {x} to a larger one ; Exchange {x} for a larger size ; Choose a larger size for {x}
+gotta be {y}, {x} is too big | Change the size of {x} to {y} ; Exchange {x} for {y} ; Exchange {x} for a smaller size
+{x} is me too tight, better {y} | Change the size of {x} to {y} ; Exchange {x} for {y} ; Exchange {x} for a larger size
+{x} comes up small, so make it {y} | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for a larger size
+guess I need to size up, {y} for {x} | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for {y}
+I wish I'd ordered {x} in {y} | Change the size of {x} to {y} ; Exchange {x} for {y} ; Choose {y} for {x}
+my size for {x} is {y} | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for {y}
+{x} doesn't fit, it has to be {y} | Change the size of {x} to {y} ; Exchange {x} for {y} ; Choose {y} for {x}
+{y} would be better, {x} is too long | Change the size of {x} to {y} ; Exchange {x} for {y} ; Exchange {x} for a shorter one
+# Tell me when {x} is available again
+{x} is sold out | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+gutted, {x} is out of stock | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+I'll wait then, {x} isn't available | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
+could I get an email when {x} is available? | Tell me when {x} is available again ; Email me when {x} is back in stock ; Notify me when {x} is back in stock
+I'd like to know when {x} is back | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+nothing similar, I'll wait for {x} | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
+a message when {x} is back, that would do | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+{x} is gone and {p} had her heart set on it | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
+I'd be obliged for word once {x} is in again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Email me when {x} is back in stock
+hmu when {x} restocks | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+You must say me when {x} is available again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+give me a shout if {x} ever turns up again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+I want in on the next batch of {x} | Tell me when {x} is available again ; Join the waiting list for {x} ; Notify me when {x} is back in stock
+I missed out on {x} | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
+they've run out of {x} | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+waiting for {x} to come back in stock | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
+# Deliver to {y} instead
+{x} should go to {y} | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Send {x} to {y}
+we've moved, the new address is {y} | Deliver to {y} instead ; Change the delivery address to {y} ; Update the delivery address to {y}
+I'm at {y} this week | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
+not to my apartment, to {y} | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
+can {x} be sent to {y}? | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Send {x} to {y}
+the address is wrong, it's {y} | Deliver to {y} instead ; Change the delivery address to {y} ; Correct the delivery address to {y}
+I'd like {x} to go to {y} | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Send {x} to {y}
+I won't be home, bring {x} to {y} | Deliver {x} to {y} instead ; Bring {x} to {y} ; Change the delivery address of {x} to {y}
+kindly have {x} conveyed to {y} | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Send {x} to {y}
+crashing at {y} rn, so {x} should come here | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Change the delivery address to {y}
+{x} must come to {y}, not in my house | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Send {x} to {y}
+drop {x} round at {y} | Deliver {x} to {y} instead ; Change the delivery address of {x} to {y} ; Send {x} to {y}
+I need {x} delivered to {y} | Deliver {x} to {y} instead ; Ship {x} to {y} ; Change the delivery address of {x} to {y}
+{x} is a gift for someone in {y} | Deliver {x} to {y} instead ; Send {x} to {y} ; Change the delivery address of {x} to {y}
+{y} would be better for the delivery | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
+I'm not at home, I'm at {y} | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
+# Deliver on {d} at {t}
+I'm home on {d} at {t} | Deliver on {d} at {t} ; Change the delivery time to {d} at {t} ; Choose the delivery slot on {d} at {t}
+{d} at {t} suits me | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+{x} should come on {d} at {t} | Deliver {x} on {d} at {t} ; Change the delivery time to {d} at {t} ; Schedule the delivery of {x} for {d} at {t}
+I can only take {x} in on {d} at {t} | Deliver {x} on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+would {d} at {t} be possible? | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+no, {d} at {t}, not in the morning | Deliver on {d} at {t} ; Change the delivery time to {d} at {t} ; Choose the delivery slot on {d} at {t}
+I'd prefer {d} at {t} | Deliver on {d} at {t} ; Change the delivery time to {d} at {t} ; Choose the delivery slot on {d} at {t}
+guests come on {d} at {t}, {x} has to be here by then | Deliver {x} on {d} by {t} ; Schedule the delivery of {x} for {d} by {t} ; Bring {x} on {d} by {t}
+we should be glad to receive {x} on {d} at {t} | Deliver {x} on {d} at {t} ; Schedule the delivery of {x} for {d} at {t} ; Choose the delivery slot on {d} at {t}
+i'm free {d} at {t}, so swing by with {x} | Deliver {x} on {d} at {t} ; Schedule the delivery of {x} for {d} at {t} ; Bring {x} on {d} at {t}
+For me is good {d} at {t} | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+could the driver pop round on {d} at {t}? | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+let's shoot for {d} at {t} | Deliver on {d} at {t} ; Schedule the delivery for {d} at {t} ; Choose the delivery slot on {d} at {t}
+we need {x} on {d} by {t} | Deliver {x} on {d} by {t} ; Schedule the delivery of {x} for {d} by {t} ; Choose the delivery slot on {d} by {t}
+{d}, {t}, that would be good | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+I've taken {d} off for {x}, {t} would be ideal | Deliver {x} on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
+# Leave the parcel with a neighbour / at the door
+my neighbour can take {x} | Leave {x} with a neighbour ; Deliver {x} to a neighbour ; Allow delivery to a neighbour
+{x} can stay by the door | Leave {x} at the door ; Allow delivery without signature ; Set the front door as safe place
+they can leave {x} at the door | Leave {x} at the door ; Allow delivery without signature ; Set the front door as safe place
+leaving {x} with the neighbours is fine | Leave {x} with a neighbour ; Deliver {x} to a neighbour ; Allow delivery to a neighbour
+{x} can go in {y} | Leave {x} in {y} ; Set {y} as safe place ; Allow delivery without signature
+is it all right to leave {x} with {p}? | Leave {x} with {p} ; Deliver {x} to {p} ; Choose {p} as preferred neighbour
+not back to the depot, next door will have it | Leave the parcel with a neighbour ; Deliver to a neighbour ; Allow delivery to a neighbour
+I'd feel better if {p} looked after {x} | Leave {x} with {p} ; Deliver {x} to {p} ; Choose {p} as preferred neighbour
+I'm not home, but {p} can take {x} | Leave {x} with {p} ; Deliver {x} to {p} ; Choose {p} as preferred neighbour
+my good neighbour {p} will gladly accept {x} | Leave {x} with {p} ; Deliver {x} to {p} ; Choose {p} as preferred neighbour
+chuck {x} on the porch, nobody cares | Leave {x} on the porch ; Leave {x} at the door ; Set the porch as safe place
+Is possible the neighbour takes {x}? | Leave {x} with a neighbour ; Deliver {x} to a neighbour ; Allow delivery to a neighbour
+in front of the door, nobody takes anything here | Leave the parcel at the door ; Allow delivery without signature ; Set the front door as safe place
+no need to ring, the doorstep is fine | Leave the parcel at the door ; Allow delivery without signature ; Set the front door as safe place
+the neighbours are in all day, I'm not | Leave the parcel with a neighbour ; Deliver to a neighbour ; Allow delivery to a neighbour
+if I don't answer, try {p} across the hall | Leave the parcel with {p} ; Deliver to {p} ; Choose {p} as preferred neighbour
+# Order {x} again
+I need more {x} | Order {x} again ; Buy {x} again ; Reorder {x}
+we're nearly out of {x} | Order {x} again ; Reorder {x} ; Buy {x} again
+{x} is almost empty | Order {x} again ; Buy {x} again ; Reorder {x}
+same {x} as last time | Order {x} again ; Repeat the order for {x} ; Buy {x} again
+may I have {x} once more? | Order {x} again ; Buy {x} again ; Reorder {x}
+the same {x} again, not the new kind | Order {x} again ; Repeat the order for {x} ; Buy {x} again
+I'd like to have {x} again | Order {x} again ; Buy {x} again ; Repeat the order for {x}
+the kids got through {x} in a day | Order {x} again ; Buy {x} again ; Reorder {x}
+I should be glad of a further supply of {x} | Order {x} again ; Reorder {x} ; Repeat the order for {x}
+went through all my {x} already | Order {x} again ; Reorder {x} ; Buy {x} again
+{x} is finish, I must have new one | Order {x} again ; Buy {x} again ; Reorder {x}
+time to restock on {x} | Order {x} again ; Reorder {x} ; Buy {x} again
+we need another {x}, the last one is worn out | Order {x} again ; Buy {x} again ; Order another {x}
+I buy {x} every month and it's about that time | Order {x} again ; Reorder {x} ; Repeat the order for {x}
+{p} needs more {x}, it's nearly all gone | Order {x} again ; Buy {x} again ; Reorder {x}
+everything from my last order once more | Order everything from my last order again ; Repeat my last order ; Reorder my last order
+# Use the voucher {x}
+I've got a voucher, {x} | Use the voucher {x} ; Redeem the voucher {x} ; Enter the voucher code {x}
+my code is {x} | Use the voucher {x} ; Enter the code {x} ; Apply the code {x}
+a {m} gift card, never used | Use the {m} gift card ; Redeem the {m} gift card ; Pay with the {m} gift card
+minus the voucher {x} | Use the voucher {x} ; Redeem the voucher {x} ; Apply the voucher {x}
+where do I put the discount code {x}? | Use the voucher {x} ; Enter the discount code {x} ; Apply the discount code {x}
+that's the full price, my discount {x} is missing | Use the voucher {x} ; Apply the discount {x} ; Enter the discount code {x}
+gift card number {x}, I'd like to use it up | Use the gift card {x} ; Redeem the gift card {x} ; Pay with the gift card {x}
+voucher {x} runs out on {d}, so I'd better spend it | Use the voucher {x} ; Redeem the voucher {x} ; Enter the voucher code {x}
+I hold a coupon bearing the number {x} | Use the voucher {x} ; Apply the coupon {x} ; Enter the coupon code {x}
+got this promo code {x}, hope it still works | Use the voucher {x} ; Enter the promo code {x} ; Apply the promo code {x}
+With this number {x} I become it cheaper | Use the voucher {x} ; Enter the code {x} ; Apply the discount code {x}
+{p} gave me a voucher for my birthday | Use the voucher ; Redeem the voucher ; Enter the voucher code
+my coupon is good for {m} off | Use the voucher for {m} off ; Apply the coupon for {m} off ; Redeem the coupon
+there's still {m} left on my gift card | Use my gift card ; Redeem my gift card ; Pay with my gift card
+I have a coupon | Use the voucher ; Apply the coupon ; Enter the coupon code
+got a discount code | Use the voucher ; Enter the discount code ; Apply the discount code
+# Cancel the order {x}
+I don't want {x} any more | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+I ordered {x} by mistake | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+I changed my mind about {x} | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
+can I still cancel {x}? | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+one is enough, I ordered {x} twice | Cancel one order for {x} ; Cancel the duplicate order for {x} ; Cancel one {x}
+no {x} after all | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
+I wish I hadn't ordered {x} | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+I've found {x} cheaper, so I won't need yours | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+I beg to withdraw my order for {x} | Cancel the order for {x} ; Withdraw the order for {x} ; Cancel {x}
+i accidentally ordered {x}, omg | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
+I want not more {x}, the order must stop | Cancel the order for {x} ; Stop the order for {x} ; Cancel {x}
+don't bother sending {x} | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
+scratch that order for {x} | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+{p} already bought {x}, so mine can stop | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
+order {x} hasn't shipped yet and I want out | Cancel the order {x} ; Stop the order {x} ; Withdraw the order {x}
+{x} isn't needed any more | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+# Remove {x} from the basket
+I don't want {x} in my basket | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+{x} shouldn't be in my cart | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
+everything except {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+how do I get rid of {x} in my cart? | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
+only {y}, not {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+I'd rather do without {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+still enough {x}, the cupboard is full | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+upon reflection I can dispense with {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+nah, {x} is too expensive | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
+{x} I want not in the basket | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+out of the trolley with {x} | Remove {x} from the basket ; Take {x} out of the trolley ; Remove {x} from the cart
+lose {x}, I'm over budget | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
+{x} can go | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+I put {x} in there by mistake | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
+we already have {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+I don't need {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+# Change the way of paying to {x}
+I'd rather pay by {x} | Change the way of paying to {x} ; Pay by {x} ; Choose {x} as the payment method
+can I pay with {x}? | Change the way of paying to {x} ; Pay with {x} ; Choose {x} as the payment method
+my card has expired | Change the way of paying ; Change the payment method ; Update my card details
+{x} is the card I always use | Change the way of paying to {x} ; Change the payment method to {x} ; Pay with {x}
+{x} instead of {y} for the payment | Change the way of paying to {x} ; Change the payment method to {x} ; Pay with {x}
+wrong card, it should be {x} | Change the way of paying to {x} ; Change the payment method to {x} ; Update the payment method to {x}
+{y} is empty, so it has to be {x} | Change the way of paying to {x} ; Change the payment method to {x} ; Pay with {x}
+I should prefer to settle by {x} | Change the way of paying to {x} ; Pay by {x} ; Choose {x} as the payment method
+{y} got declined lol, {x} then | Change the way of paying to {x} ; Change the payment method to {x} ; Pay with {x}
+With {x} I want to pay, it is possible? | Change the way of paying to {x} ; Pay with {x} ; Choose {x} as the payment method
+stick it on {x} | Change the way of paying to {x} ; Pay with {x} ; Charge {x}
+go ahead and charge {x} | Change the way of paying to {x} ; Charge {x} ; Pay with {x}
+no credit card here, only {x} | Change the way of paying to {x} ; Pay with {x} ; Choose {x} as the payment method
+paying by {x} feels safer to me | Change the way of paying to {x} ; Pay by {x} ; Choose {x} as the payment method
+do you take {x} as well? | Change the way of paying to {x} ; Pay with {x} ; Choose {x} as the payment method
+I've changed banks, {x} is my new account | Change the way of paying to {x} ; Change the payment method to {x} ; Update the payment method to {x}
+# Cancel the subscription {x}
+I don't use {x} any more | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+I haven't used {x} in months | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+no more {x} from {d} | Cancel the subscription for {x} from {d} ; Cancel {x} from {d} ; End {x} from {d}
+how do I get out of {x}? | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
+I only wanted the free trial of {x} | Cancel the subscription for {x} ; Cancel the free trial of {x} ; Turn off automatic renewal for {x}
+I want to get rid of {x} | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
+{x} isn't worth the money | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+I hereby give notice on {x} | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
+i never go to {x}, so i'm out | Cancel the subscription for {x} ; End the membership for {x} ; Cancel {x}
+I want to finish my contract with {x} | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
+I can't be bothered with {x} any longer | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+time to quit {x} | Cancel the subscription for {x} ; End the membership for {x} ; Cancel {x}
+{x} renews on {d} and I don't want it to | Cancel the subscription for {x} by {d} ; Turn off automatic renewal for {x} ; Cancel {x}
+I can't justify the cost, {x} is too expensive | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
+nobody watches {x} these days | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+I'm done with {x} | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+# Pause the subscription {x}
+I won't be using {x} for {n} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
+I need a break from {x} | Pause the subscription for {x} ; Pause {x} ; Put {x} on hold
+not here until {d}, so leave out {x} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Put {x} on hold until {d}
+{x} can pause for {n} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
+no {x} for {n}, I've hurt my knee | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Freeze {x} for {n}
+can {x} be put on hold? | Pause the subscription for {x} ; Put {x} on hold ; Pause {x}
+I don't want to end {x}, only stop it for a while | Pause the subscription for {x} ; Pause {x} ; Suspend {x}
+I'd like {x} to start again on {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
+I'm away for {n}, so no {x} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
+I shall have to forgo {x} until {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
+got no time for {x} right now | Pause the subscription for {x} ; Pause {x} ; Freeze {x}
+I make holiday from {d}, {x} must sleep | Pause the subscription for {x} from {d} ; Pause {x} from {d} ; Suspend {x} from {d}
+I can't use {x} at the moment | Pause the subscription for {x} ; Pause {x} ; Freeze {x}
+could {x} skip a month? | Pause the subscription for {x} for a month ; Skip a month of {x} ; Pause {x} for a month
+I can't go to {x} for {n} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Freeze {x} for {n}
+we won't need {x} in {d}, we're off on our hols | Pause the subscription for {x} in {d} ; Pause {x} in {d} ; Skip {x} in {d}
+# Change the plan to {x}
+the {x} plan is enough, we never use the rest | Change the plan to {x} ; Switch to the {x} plan ; Downgrade to the {x} plan
+{y} isn't enough, I need {x} | Change the plan to {x} ; Upgrade from {y} to {x} ; Switch from {y} to {x}
+{x}, no longer {y} | Change the plan to {x} ; Switch from {y} to {x} ; Choose {x}
+can I be moved to {x}? | Change the plan to {x} ; Switch to {x} ; Move to {x}
+I'm down as {y}, but it should be {x} | Change the plan to {x} ; Switch from {y} to {x} ; Choose {x}
+I want the {x} plan | Change the plan to {x} ; Switch to the {x} plan ; Choose the {x} plan
+my plan is more than I need | Change the plan to a smaller one ; Downgrade the plan ; Choose a smaller plan
+I am minded to take {x} from {d} | Change the plan to {x} from {d} ; Switch to {x} from {d} ; Choose {x} from {d}
+wanna go {x}, the free one's so basic | Change the plan to {x} ; Upgrade to {x} ; Go {x}
+I want change from {y} into {x} | Change the plan to {x} ; Switch from {y} to {x} ; Change from {y} to {x}
+there's no point in {y} when {x} does the job | Change the plan to {x} ; Downgrade to {x} ; Switch from {y} to {x}
+bump me up to {x} | Change the plan to {x} ; Upgrade to {x} ; Switch to {x}
+the {x} plan would save us money | Change the plan to {x} ; Switch to the {x} plan ; Choose the {x} plan
+I only need the {x} version | Change the plan to {x} ; Switch to the {x} version ; Downgrade to {x}
+if the {x} plan is only {m}, I'll take it | Change the plan to {x} ; Switch to the {x} plan ; Choose the {x} plan
+I'd be better off on {x} | Change the plan to {x} ; Switch to {x} ; Choose {x}
+# Raise or lower the limit of {x} to {m}
+{x} limit is too low, I need {m} | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Raise the limit of {x}
+{m} is enough for {x} | Lower the limit of {x} to {m} ; Set the limit of {x} to {m} ; Reduce the limit of {x} to {m}
+{x}, {m} tops | Lower the limit of {x} to {m} ; Set the limit of {x} to {m} ; Change the limit of {x} to {m}
+can {x} go up to {m}? | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Change the limit of {x} to {m}
+the limit on {x} should be {m}, not a thousand | Change the limit of {x} to {m} ; Set the limit of {x} to {m} ; Lower the limit of {x} to {m}
+I'd like {x} to stop at {m} | Lower the limit of {x} to {m} ; Set the limit of {x} to {m} ; Reduce the limit of {x} to {m}
+{x} stops at {m}, and I'm buying a car | Raise the limit of {x} ; Increase the limit of {x} ; Raise the limit of {x} above {m}
+I should feel safer with no more than {m} on {x} | Lower the limit of {x} to {m} ; Reduce the limit of {x} to {m} ; Set the limit of {x} to {m}
+{x} keeps maxing out, {m} would help | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Raise the limit of {x}
+With {x} I can not pay {m}, it must be higher | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Change the limit of {x} to {m}
+{x} should only allow {m} | Lower the limit of {x} to {m} ; Set the limit of {x} to {m} ; Change the limit of {x} to {m}
+I need {x} bumped to {m} | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Change the limit of {x} to {m}
+I want to spend at most {m} with {x} | Lower the limit of {x} to {m} ; Set the limit of {x} to {m} ; Change the limit of {x} to {m}
+I'd need to be able to pay {m} with {x} | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Change the limit of {x} to {m}
+I need a limit of {m} on {x} | Change the limit of {x} to {m} ; Set the limit of {x} to {m} ; Raise the limit of {x} to {m}
+{x} needs a higher limit, {m} or so | Raise the limit of {x} to {m} ; Increase the limit of {x} to {m} ; Raise the limit of {x}
+# Block the card
+I've lost my card | Block my card ; Report my card as lost ; Freeze my card
+somebody stole my card | Block my card ; Report my card as stolen ; Freeze my card
+card gone, no idea where | Block my card ; Report my card as lost ; Freeze my card
+who do I ring when my card is missing? | Block my card ; Report my card as lost ; Report my card as missing
+no, it's not in the car either, my card is gone | Block my card ; Report my card as lost ; Freeze my card
+I don't want anybody paying with my card | Block my card ; Freeze my card ; Lock my card
+there are payments on my card that I didn't make | Block my card ; Report misuse of my card ; Freeze my card
+I seem to have mislaid my card | Block my card ; Report my card as lost ; Lock my card
+omg help, my card got stolen | Block my card ; Report my card as stolen ; Freeze my card
+My card is away, I don't know where | Block my card ; Report my card as lost ; Freeze my card
+they've nicked my bag with the card in it | Block my card ; Report my card as stolen ; Freeze my card
+somebody took my wallet, cards and all | Block my cards ; Report my cards as stolen ; Freeze my cards
+I left my card in {y} | Block my card ; Report my card as lost ; Freeze my card
+someone is using my card, and it isn't me | Block my card ; Report misuse of my card ; Freeze my card
+I must have dropped my card somewhere | Block my card ; Report my card as lost ; Freeze my card
+I can't find my card | Block my card ; Report my card as lost ; Freeze my card
+# Is {x} paid?
+have I paid {x}? | Is {x} paid? ; Has {x} been paid? ; When was {x} paid?
+has {x} been paid? | Is {x} paid? ; What is the payment status of {x}? ; When was {x} paid?
+{x}, paid or not? | Is {x} paid? ; Has {x} been paid? ; What is the payment status of {x}?
+did the payment for {x} go through? | Is {x} paid? ; Has the payment for {x} gone through? ; What is the payment status of {x}?
+any chance of checking whether {x} is paid? | Is {x} paid? ; What is the payment status of {x}? ; Has {x} been paid?
+they claim {x} is unpaid, but I'm sure it isn't | Is {x} paid? ; Show the payment status of {x} ; Has {x} been paid?
+I'd like to be certain {x} is settled | Is {x} paid? ; Check the payment status of {x} ; Has {x} been settled?
+another reminder for {x}, haven't I paid that? | Is {x} paid? ; Has {x} been paid? ; What is the payment status of {x}?
+I trust {x} has been attended to | Is {x} paid? ; Check the payment status of {x} ; Has {x} been paid?
+are we good on {x} | Is {x} paid? ; Has {x} been paid? ; Is {x} still unpaid?
+Is it paid already, {x}? | Is {x} paid? ; Has {x} been paid? ; When was {x} paid?
+is {x} still unpaid? | Is {x} paid? ; Has {x} been paid? ; What is the payment status of {x}?
+does {x} still need paying? | Is {x} paid? ; Is {x} still unpaid? ; What is still to be paid for {x}?
+did {p} pay {x}? | Is {x} paid? ; Has {p} paid {x}? ; Has {x} been paid?
+I don't remember paying {x} | Is {x} paid? ; Show the payment status of {x} ; When was {x} paid?
+I'm not sure if I paid {x} | Is {x} paid? ; Show the payment status of {x} ; Has {x} been paid?
+# What does {x} cost?
+how much is {x}? | What does {x} cost? ; What is the price of {x}?
+what do you want for {x}? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
+price of {x}? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
+may I ask what you charge for {x}? | What does {x} cost? ; What is the price of {x}? ; What is the fee for {x}?
+not per month, what's {x} for the whole year? | What does {x} cost per year? ; What is the yearly price of {x}? ; How much is {x} per year?
+I'd like to know what {x} costs | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
+I've only got {m}, is that enough for {x}? | What does {x} cost? ; What is the price of {x}? ; Does {x} cost more than {m}?
+I should like to know the price of {x} | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
+how much we talking for {x} | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
+How much it costs, {x}? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
+is {x} expensive? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
+what does {x} run these days? | What does {x} cost? ; What is the current price of {x}? ; How much is {x}?
+I can't see the price of {x} | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
+{x} would set me back how much? | What does {x} cost? ; What is the price of {x}? ; What is the total price of {x}?
+{x}, how many quid are we looking at? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
+it doesn't say what {x} costs | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
+# When is {x} due?
+when do I have to pay {x}? | When is {x} due? ; What is the due date of {x}? ; What is the payment deadline for {x}?
+can I leave {x} a bit longer? | When is {x} due? ; Until when can {x} be paid? ; What is the due date of {x}?
+last day for {x}? | When is {x} due? ; What is the deadline for {x}? ; What is the due date of {x}?
+when would {x} have to be paid? | When is {x} due? ; What is the due date of {x}? ; What is the payment deadline for {x}?
+not the date it was sent, the date {x} is due | When is {x} due? ; Show the due date of {x} ; What is the due date of {x}?
+I'd like to know how much time I have for {x} | When is {x} due? ; Show the due date of {x} ; What is the deadline for {x}?
+I get paid on {d}, is that soon enough for {x}? | When is {x} due? ; What is the due date of {x}? ; What is the payment deadline for {x}?
+on what day does {x} fall due? | When is {x} due? ; What is the due date of {x}? ; What is the payment deadline for {x}?
+wait when is {x} due again | When is {x} due? ; What is the due date of {x}? ; What is the deadline for {x}?
+Until when I can pay {x}? | When is {x} due? ; Until when can {x} be paid? ; What is the due date of {x}?
+how long do I have for {x}? | When is {x} due? ; What is the due date of {x}? ; How many days are left for {x}?
+what's the deadline for {x}? | When is {x} due? ; What is the due date of {x}? ; Until when can {x} be paid?
+there's no date on {x}, and I don't want to be late | When is {x} due? ; Show the due date of {x} ; What is the deadline for {x}?
+I don't know when {x} is due | When is {x} due? ; Show the due date of {x} ; What is the due date of {x}?
+is {x} due this week? | When is {x} due? ; What is the due date of {x}? ; What is the deadline for {x}?
+can {x} wait until {d}? | When is {x} due? ; What is the due date of {x}? ; What is the deadline for {x}?

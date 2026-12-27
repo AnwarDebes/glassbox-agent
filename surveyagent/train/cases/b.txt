@@ -2,7 +2,7 @@
 {p} has a fever and is staying in bed today | Report {p} as absent today ; Report {p} as ill today ; Write a sick note for {p}
 she was up being sick all night, no school for her | Report my child as absent today ; Report my child as ill today ; Write a sick note
 {p} won't be in {d}, tummy bug | Report {p} as absent {d} ; Report {p} as ill {d}
-both kids are lying flat, nobody's coming today | Report both children as absent today ; Report both children as ill today
+both kids are flat out in bed, nobody's coming today | Report both children as absent today ; Report both children as ill today
 coughing badly, doctor says {n} at home, note to follow | Report my child as ill for {n} ; Report my child as absent for {n}
 My son he is sick, please excuse him for {d} | Excuse my son for {d} ; Report my son as absent {d}
 the doctor gave us a paper for {p} | Upload the doctor's note for {p} ; Attach the medical certificate to the absence of {p}
@@ -74,7 +74,7 @@ i'd rather do {x} than {y} next year | Choose {x} instead of {y} for next year ;
 just so you know, we've got lice at home | Report head lice ; Report a contagious illness ; Write a message to the group
 the little one stays home with me today | Report my child as absent today ; Cancel the care for today
 off to the seaside from {d}, back in {n} | Report my child as absent from {d} for {n} ; Enter our holidays from {d}
-{p} is fetching my daughter today | Authorise {p} to pick up my daughter today ; Enter {p} as the pick-up person for today
+{p} is fetching my daughter {d} | Authorise {p} to pick up my daughter {d} ; Enter {p} as the pick-up person {d}
 we've separated, {p} must not collect him any more | Remove {p} from the pick-up list ; Withdraw the pick-up permission of {p}
 stuck in traffic, I won't be there before {t} | Report a late pick-up at {t} ; Write a message that I am running late
 vaccination on {d}, so I'd fetch {p} at {t} already | Report an early pick-up for {p} on {d} at {t} ; Change the pick-up time of {p} on {d} to {t}
@@ -358,7 +358,7 @@ have I paid this year? | Is my membership fee paid? ; When did I last pay the me
 who still hasn't paid? | Which members have not paid? ; Who has unpaid membership fees?
 {p} gave me {m} in cash, that's her fee | Mark the fee of {p} as paid ; Enter a payment of {m} from {p}
 you've taken {m} from my account twice | Report a double charge of {m} ; Request a refund of {m} ; Write a message to the treasurer
-what would you take from us as a family of {n}? | How much is the family membership? ; What does a family membership cost?
+the whole family might join, if it isn't too dear | How much is the family membership? ; Is there a discount for families?
 {p} is a student now, so she pays less, right? | Change the membership of {p} to the student rate ; Apply for a reduced fee for {p}
 no time for sport, but I want to stay with the club | Change my membership to passive ; Switch to a supporting membership
 that was my last season, time to stop | Cancel my membership at the end of the season ; Cancel my membership ; Leave the club
@@ -374,7 +374,7 @@ is anything on during the holidays? | Is there training during the holidays? ; W
 court {n} at {t} would be perfect | Book court {n} at {t} ; Reserve court {n} at {t}
 {p} and I want to hit a few balls on {d} | Book a court on {d} for me and {p} ; Reserve a tennis court on {d}
 it's pouring, we won't need the court | Cancel the court booking ; Cancel my reservation for the court
-the tournament in {y}, I'm up for that | Register for the tournament in {y} ; Sign up for the tournament in {y} ; Show the tournament in {y}
+the tournament in {y}, I'm up for that | Register for the tournament in {y} ; Sign up for the tournament in {y}
 half the team is ill, we can't play the tournament | Withdraw the team from the tournament ; Cancel our registration for the tournament
 whose turn is it to wash the shirts? | Who is on kit duty? ; Who is washing the shirts this week?
 can't do the bar on {d}, who'll swap with me? | Swap my bar shift on {d} ; Find a replacement for my shift on {d}
@@ -421,7 +421,7 @@ waited half an hour, {p} never showed up | Report that {p} missed the lesson ; R
 I'm {n} and want to learn {x}, who has the patience? | Find a teacher of {x} for adult beginners ; Search for lessons in {x} for adults
 I'd want to meet {p} before I decide | Book a trial lesson with {p} ; Request a trial lesson with {p}
 who gives {x} lessons near {y}? | Which teachers of {x} are there near {y}? ; Where can I take lessons in {x} near {y}?
-what does {p} take for an hour? | How much does a lesson with {p} cost? ; What is the hourly rate of {p}?
+how much does {p} want for an hour? | How much does a lesson with {p} cost? ; What is the hourly rate of {p}?
 we have no {x} at home for {p} to practise on | Rent {x} for {p} ; Show rental instruments
 ok sitting at the piano, start the clock | Start the practice timer ; Start a practice session
 a string on {x} has snapped | Report {x} as damaged ; Order new strings for {x}
@@ -494,7 +494,7 @@ is {x} really on, in this weather? | Does {x} take place? ; Is {x} cancelled?
 when do they let you in at {x}? | When do the doors open for {x}? ; When does admission start for {x}?
 how long does {x} go on? last train's at {t} | How long is {x}? ; When does {x} end?
 what's the cheapest way into {x}? | How much is the cheapest ticket for {x}? ; What are the ticket prices for {x}?
-{m} a head, more than that is not on | Show tickets up to {m} ; Filter the tickets up to {m} ; Set the maximum price to {m}
+{m} a head, we can't go higher than that | Show tickets up to {m} ; Filter the tickets up to {m} ; Set the maximum price to {m}
 I'm over {n}, do I get it cheaper? | Is there a discount for seniors? ; How much is the reduced ticket?
 our little one is {n}, does he need a ticket? | Do children aged {n} need a ticket? ; What is the price for children?
 can I take a {n} year old to {x} or is it too scary? | What is the age rating of {x}? ; Is {x} suitable for children aged {n}?
@@ -502,7 +502,7 @@ my colleagues gave me a voucher when I left | Redeem my voucher ; Enter my vouch
 no idea what to give {p}, maybe an evening at the theatre | Show gift vouchers ; Buy a gift voucher for the theatre
 shout as soon as {x} goes on sale | Set a ticket alert for {x} ; Set a reminder for the ticket sale of {x}
 from when can I buy tickets for {x}? | When does the ticket sale for {x} start? ; When is the presale for {x}?
-does {p} come to {y} this year? | When does {p} play in {y}? ; Are there concerts by {p} in {y}?
+is {p} coming to {y} this year? | When does {p} play in {y}? ; Are there concerts by {p} in {y}?
 I've loved {p} since I was fifteen | Follow {p} ; Add {p} to my favourites ; Show concerts by {p}
 isn't there a day when the museum costs nothing? | When is admission free? ; On which day is entry to the museum free?
 we'd be at the museum on {d}, are they open? | What are the opening hours of the museum on {d}? ; Is the museum open on {d}?

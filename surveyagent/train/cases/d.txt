@@ -13,17 +13,17 @@ somebody watched me type my code at the till | Change my PIN ; Choose a new PIN
 we fly to {y} on {d}, the card had better work there | Add a travel notice for {y} from {d} ; Allow card payments in {y} ; Turn on card use abroad
 don't like this tapping business, I'd rather type my code | Turn off contactless payments ; Disable contactless
 i keep shopping online at 2am, save me from myself | Turn off online payments ; Block online purchases ; Lower my online spending limit
-they only take cash for the car and it's {m} | Raise my cash withdrawal limit to {m} ; Change my withdrawal limit ; Order {m} in cash
 # payments
 {p} is still waiting for her {m}, let's get that done | Transfer {m} to {p} ; Send {m} to {p} ; Make a payment of {m} to {p}
 {p} must have {m} by {d}, but please not earlier | Schedule a transfer of {m} to {p} for {d} ; Set up a future payment of {m} to {p} on {d}
 same again to {p} as last time | Repeat the last transfer to {p} ; Use the last payment to {p} as a template
-sick of typing that long number every time I pay {p} | Save {p} as a payee ; Add {p} to my favourites ; Create a transfer template for {p}
+sick of typing that long number every time I pay {p} | Save {p} as a payee ; Add {p} as a recipient ; Add {p} to my favourites ; Create a transfer template for {p}
 {p} changed banks, the new number is {q} | Change the account number of {p} to {q} ; Update the bank details of {p} ; Edit payee {p}
 sorry, {m}, I put a nought too many | Change the amount of the transfer to {m} ; Edit the transfer amount
 oh no, {m} went to the wrong person | Recall the transfer of {m} ; Cancel the transfer of {m} ; Report a payment to the wrong account
 bill from {x}, {m}, reference {n}, that one has to go out | Transfer {m} to {x} with the reference {n} ; Pay the bill from {x} ; Create a payment of {m} to {x}
 I never bought anything for {m} at {y} | Dispute the payment of {m} to {y} ; Report the payment to {y} as fraud ; Report an unknown transaction
+yes, that was me at {y}, {m} is right | Confirm the payment of {m} at {y} ; Approve the payment at {y} ; Mark the payment at {y} as recognised
 {x} took the money twice | Dispute the duplicate payment to {x} ; Report a double charge from {x} ; Request a refund from {x}
 # standing orders and direct debits
 landlord wants {m} from {d} on | Change the standing order for the rent to {m} from {d} ; Edit the standing order for the rent ; Set up a standing order of {m} from {d}
@@ -37,7 +37,7 @@ I'd like to see in one place what goes out by itself every month | Show my stand
 we're saving up for {x}, {m} a month should do | Create a savings goal for {x} with {m} a month ; Set up a monthly standing order of {m} to savings ; Open a savings pot for {x}
 {x} will cost {m} and we want it by {d} | Create a savings goal for {x} of {m} by {d} ; Open a savings pot for {x} with a target of {m} ; Set a savings target of {m}
 finally bought {x}, the pot for it isn't needed any more | Move the money from the pot for {x} to my current account ; Close the savings pot for {x} ; Mark the savings goal for {x} as reached
-boiler broke, I have to go to my savings for {m} | Transfer {m} from savings to my current account ; Withdraw {m} from savings
+boiler broke, I have to go to my savings for {m} | Transfer {m} from savings to my current account ; Withdraw {m} from savings ; Move {m} from savings to my checking account
 whatever is left at the end of the month can go to savings | Turn on automatic saving ; Set up a savings rule ; Move the remaining balance to savings every month
 bit extra came in, {m} of it for a rainy day | Transfer {m} to savings ; Add {m} to my savings pot ; Move {m} to my savings account
 that thing where it keeps the pennies from every coffee, I want that | Turn on round-ups ; Round up card payments and save the difference
@@ -65,9 +65,10 @@ why did the till say no to my card? | Why was my card declined? ; Is my card blo
 does it cost extra when I pay in {y}? | What are the card fees in {y}? ; What does it cost to pay by card abroad?
 my new card isn't here yet, where is it? | When will my new card arrive? ; What is the status of my card order?
 if I leave {m} for a year, what do I get for it? | How much interest does {m} earn in one year? ; What is the interest rate on savings?
+and if I borrowed {m}, what would that be a month? | What is the monthly repayment on a loan of {m}? ; What is the interest rate on a loan?
 how far are we with {x}? | How much have I saved for {x}? ; What is the progress of the savings goal for {x}?
-where do I get money out in {y} | Where is the nearest cash machine in {y}? ; Which branches are in {y}?
-got a cheque from my nan, what do I do with it? | How do I pay in a cheque? ; Where can I deposit a cheque?
+where do I get money out in {y} | Where is the nearest cash machine in {y}? ; Where is the nearest ATM in {y}? ; Which branches are in {y}?
+got a cheque from my nan, what do I do with it? | How do I pay in a cheque? ; Where can I deposit a cheque? ; How do I deposit a check?
 someone texted that my account is locked, was that you? | Is my account locked? ; How do I report a suspicious message? ; How do I recognise a fake message?
 please, what is this long number with letters of my account? | What is my IBAN? ; What are my account details?
 why are you taking {m} a month off me for nothing? | What is the monthly account fee? ; What is the fee of {m} for?
@@ -107,13 +108,13 @@ the tip isn't in there yet, {m} more | Add {m} for the tip ; Increase the expens
 already sent {p} the money, tick it off | Record a payment to {p} ; Mark my debt to {p} as paid ; Settle up with {p}
 {p} and me, we're quits | Mark all debts with {p} as settled ; Settle up with {p}
 still nothing from {p} for {x}, give her a little nudge | Send {p} a reminder about {x} ; Remind {p} to pay for {x} ; Request the money for {x} from {p}
-holiday's over, let's work out who pays whom | Show who owes whom ; Settle up the group ; Calculate the final balances
+holiday's over, let's work out who pays whom | Show who owes whom ; Calculate the final balances ; Settle up the group
 all this back and forth, there must be a simpler way | Simplify debts ; Turn on simplified group debts ; Show the fewest payments needed
 kitty's nearly empty, another {m} from everybody | Request {m} from each member for the kitty ; Top up the kitty by {m} per person ; Add a deposit of {m} for each member
 # groups and people
 off to {y} with five mates, everyone pays for something | Create a group for {y} ; Start a new trip to {y} ; Add members to the group
 {p} is coming to {y} after all | Add {p} to the group for {y} ; Invite {p} to the trip to {y}
-{p} moved out, no more bills for him from {d} | Remove {p} from recurring expenses from {d} ; Remove {p} from the group ; Settle up with {p}
+{p} moved out, no more bills for him from {d} | Remove {p} from recurring expenses from {d} ; Remove {p} from the group
 everyone gives {m} for the present for {p} | Create a collection for {p} with {m} per person ; Start a group gift for {p} ; Set the amount per person to {m}
 put me down for {m} for the leaving present | Enter {m} as my contribution ; Add my share of {m} to the collection ; Contribute {m} to the leaving present
 not everyone has the app, i'd rather give them a link | Invite members with a link ; Copy the invitation link ; Share the group link
@@ -145,6 +146,7 @@ when did we last settle up with {p}? | When was the last settlement with {p}? ; 
 # the household budget
 {m} gone at the supermarket again | Add an expense of {m} for groceries ; Record {m} under groceries ; Log a supermarket purchase of {m}
 forgot to write down the coffee on {d}, {m} | Add an expense of {m} for coffee on {d} ; Record {m} for coffee on {d}
+rent's out for this month, {m} | Add an expense of {m} for rent ; Record {m} for rent ; Mark the rent as paid this month
 no more than {m} a month for {x} from now on | Set the budget for {x} to {m} a month ; Create a budget of {m} for {x} ; Limit {x} to {m} a month
 we never manage with so little for {x}, let's say {m} | Raise the budget for {x} to {m} ; Change the budget for {x} to {m} ; Edit the budget for {x}
 I don't need that much for {x} any more | Lower the budget for {x} ; Reduce the budget for {x} ; Edit the budget for {x}
@@ -169,7 +171,7 @@ the receipt for {x} went through the wash | Mark the receipt for {x} as missing 
 lunch with two people from {y}, {m} altogether | Add a business meal of {m} with guests from {y} ; Enter {m} for client entertainment ; Add guests from {y} to the meal
 breakfast was in the hotel price | Mark breakfast as included ; Deduct breakfast from the daily allowance
 {m} of the hotel bill was the minibar, that's on me | Mark {m} of the hotel bill as private ; Split the hotel bill into business and private ; Deduct {m} from the hotel expense
-{x} goes on {y}, not on our department | Assign {x} to the cost centre {y} ; Change the cost centre of {x} to {y} ; Book {x} to {y}
+{x} goes on {y}, not on our department | Assign {x} to the cost centre {y} ; Change the cost centre of {x} to {y} ; Allocate {x} to {y}
 oh, and parking, {m} | Add a parking expense of {m} ; Add {m} for parking to the expense report
 paid in Swiss francs, my bank made {m} out of it | Enter {m} as the converted amount ; Edit the exchange rate ; Change the currency to Swiss francs
 {m} on the company card was the printer paper | Assign the card payment of {m} to office supplies ; Add a description to the card payment of {m} ; Attach a receipt to the card payment of {m}
@@ -204,7 +206,7 @@ why did I only get {m}? | Why was only {m} reimbursed? ; Which items were reject
 what do you still need from me for {y}? | Which receipts are missing for {y}? ; What is still open in the expense report for {y}?
 is there any money left for {x} this year? | Is there budget left for {x} this year? ; How much of the yearly budget for {x} is left?
 anything waiting for my okay? | Which expense reports need my approval? ; Are there requests waiting for approval?
-what did {p} get through in {y}? | What are the expenses of {p} for {y}? ; What is the total of the expense report from {p}?
+what did {p} spend in {y}, all in all? | What are the expenses of {p} for {y}? ; What is the total of the expense report from {p}?
 can I put {x} on expenses? | Is {x} reimbursable? ; What does the expense policy say about {x}?
 # 4. Invoices and small business accounting
 # writing invoices and quotes
@@ -219,7 +221,7 @@ without order number {n} they won't pay | Add the order number {n} to the invoic
 too dear for {p}, I'll come down to {m} | Change the quote for {p} to {m} ; Add a discount to the quote for {p} ; Edit the quote for {p}
 the offer is fine, says {p}, we can start | Mark the quote for {p} as accepted ; Convert the quote for {p} into an invoice ; Create an order confirmation for {p}
 such a loyal customer, {p} gets {n} off | Add a discount of {n} for {p} ; Set the customer discount for {p} to {n} ; Apply {n} discount to the invoice for {p}
-{p} is old-fashioned and wants it on paper | Print the invoice for {p} ; Download the invoice for {p} as a PDF ; Set the delivery of invoices to {p} to post
+{p} is old-fashioned and wants it on paper | Print the invoice for {p} ; Download the invoice for {p} as a PDF ; Set post as the delivery method for {p}
 nobody can find my bank number on the bills | Add my bank details to the invoice ; Edit the invoice footer ; Edit the invoice template
 we've got a new logo, the old one is embarrassing | Upload a new logo ; Change the logo on invoices ; Edit the invoice template
 # getting paid
@@ -246,7 +248,7 @@ new laptop for {m}, that one has to last for years | Add the laptop as a fixed a
 that was private, I used the wrong card | Mark the payment as private ; Record a private withdrawal ; Change the category to private
 had to put {m} of my own money into the firm | Record an owner contribution of {m} ; Add a private deposit of {m}
 {x} is only {n} tax, not the full whack | Change the VAT rate of {x} to {n} ; Set the tax rate for {x} to {n}
-I'm too small for VAT | Set my business as exempt from VAT ; Turn off VAT on invoices ; Choose the small business scheme
+I'm too small for VAT | Mark my business as exempt from VAT ; Turn off VAT on invoices ; Choose the small business scheme
 quarter's over, the tax office wants its numbers | Create the VAT return for the last quarter ; Prepare the VAT report ; Show the VAT summary
 my accountant keeps asking for the papers from {d} | Export the accounts for {d} ; Download all documents for {d} ; Share the accounts for {d} with my accountant
 {p} does the books now, she has to be able to get in | Invite {p} as an accountant ; Add {p} as a user ; Give {p} access to the accounts
@@ -291,11 +293,12 @@ new job wants to see that I've never been in trouble | Apply for a criminal reco
 please, my permit to stay finishes on {d} | Extend my residence permit ; Apply for a residence permit extension ; Book an appointment at the immigration office
 my father passed away on {d} | Register a death ; Order a death certificate ; Report a bereavement
 # car and street
-the old car belongs to {p} now | Report the sale of my car to {p} ; Change the vehicle owner to {p} ; Deregister my car
+the old car belongs to {p} now | Report the sale of my car ; Change the vehicle owner to {p} ; Deregister my car
 bought a used car, now it needs plates | Register a car ; Book an appointment for vehicle registration ; Order number plates
 never a spot in front of my own house any more | Apply for a residents' parking permit ; Request a parking permit
 my mother can hardly walk, we need to park near the door | Apply for a disabled parking permit ; Request a blue badge
 my driving licence is from {y} and I live here now | Exchange my driving licence ; Convert a driving licence from {y} ; Apply for a local driving licence
+failed my driving theory, gotta do it again | Book a driving theory test ; Rebook my theory test
 got a ticket although my permit was in the window | Appeal the parking fine ; Object to the parking ticket ; Upload my parking permit as proof
 fair enough, I was too fast, let's get it over with | Pay the speeding fine ; Accept the fine
 massive hole in the road at {y} | Report a pothole at {y} ; Report road damage at {y} ; Report a problem at {y}
@@ -303,7 +306,7 @@ street light by {y} has been out for weeks | Report a broken street light at {y}
 somebody tipped old tyres into the woods near {y} | Report illegal dumping at {y} ; Report fly-tipping near {y}
 we'd love to close the street for a party on {d} | Apply for a street party permit for {d} ; Request a road closure for {d} ; Register an event on {d}
 # tax and fees
-oh god, the taxes for {d} | Start the tax return for {d} ; Open my tax return for {d} ; Continue my tax return
+ugh, the taxes for {d} | Start the tax return for {d} ; Open my tax return for {d} ; Continue my tax return
 I won't get the tax form done in time | Apply for more time for my tax return ; Request a deadline extension for my tax return
 they've got my income wrong on the tax letter | Object to the tax assessment ; Appeal the tax bill ; Correct my income details
 {n} days a week I work at my kitchen table | Enter {n} home office days a week ; Add home office days to my tax return ; Claim the home office allowance
@@ -315,9 +318,9 @@ finally got the yearly paper from my boss | Upload my annual wage statement ; Ad
 we have a puppy now | Register my dog ; Register for dog tax ; Apply for a dog licence
 the dog died in spring and they still want money | Deregister my dog ; Cancel the dog tax ; Report the death of my dog
 {x} has to go, but it won't fit in any bin | Book a bulky waste collection for {x} ; Order a pick-up for {x} ; Find the nearest recycling centre
-they drove right past our bin again | Report a missed bin collection ; Report a missed waste collection
+they drove right past our bin again | Report a missed bin collection ; Report a missed waste collection ; Report a missed trash pickup
 I'd like to put a little shed in the garden | Check whether a shed needs a permit ; Apply for a building permit for a shed ; Submit a building notice
-{p} turns three in {d}, we need a place for her | Register {p} for a nursery place ; Apply for childcare from {d} ; Put {p} on the nursery waiting list
+{p} turns three in {d}, we need a place for her | Register {p} for a nursery place ; Register {p} for kindergarten ; Apply for childcare from {d} ; Put {p} on the nursery waiting list
 {p} starts school after the summer | Register {p} for school ; Enrol {p} at a primary school ; Book a school registration appointment
 I'm on a boat on election day | Apply for a postal vote ; Request postal voting documents
 lost my job and the rent eats everything | Apply for housing benefit ; Apply for unemployment benefit ; Check my entitlement to benefits
@@ -354,16 +357,17 @@ what's this letter with the {m} about? | What is the charge of {m} for? ; Which 
 # repairs
 no hot water since this morning and three kids to wash | Report no hot water ; Report a heating fault as urgent ; Create an urgent repair request
 it's dripping through the ceiling from upstairs | Report water damage ; Report a leak in the ceiling ; Contact the emergency repair service
+something on the ceiling beeps every minute | Report a beeping smoke alarm ; Report a smoke alarm with a low battery ; Create a repair request for the smoke alarm
 {x} won't shut properly any more | Report {x} as broken ; Create a repair request for {x} ; Report damage to {x}
 {x} has given up the ghost | Report {x} as broken ; Create a repair request for {x} ; Report a fault with {x}
 sorry for my English, the water in the bath doesn't go away | Report a blocked drain in the bath ; Create a repair request for the bath
 black spots in the corner of {y} and it smells | Report mould in {y} ; Create a repair request for {y} ; Upload a photo of the mould
 no light on the stairs, my wife nearly fell | Report a broken light in the stairwell ; Report a defect in the common areas
-lift's dead again and I live on the fifth | Report the lift as out of order ; Report a fault with the lift
+lift's dead again and I live on the fifth | Report the lift as out of order ; Report a broken elevator ; Report a fault with the lift
 the plumber was here, {x} is still leaking | Reopen the repair request for {x} ; Report that {x} is still leaking ; Add a comment to the repair request for {x}
 fixed {x} myself in the end | Mark the repair request for {x} as done ; Close the repair request for {x} ; Cancel the repair request for {x}
 nobody home on {d} when the man comes for {x} | Reschedule the repair appointment for {x} on {d} ; Change the appointment for {x} ; Cancel the repair appointment on {d}
-they can get in without me, {p} has a key | Allow access to the flat through {p} ; Add {p} as the contact for the repair ; Add a note about access
+they can get in without me, {p} has a key | Add {p} as the contact for the repair ; Allow access to the flat through {p} ; Add a note about access
 # keys and handover
 locked myself out, standing here in my socks | Contact the caretaker ; Request a door opening ; Contact the locksmith service
 one of the keys is gone, no idea where | Report a lost key ; Order a replacement key
@@ -386,17 +390,17 @@ the kids are begging for a cat | Request permission to keep a cat ; Ask the land
 we'd love a blue kitchen | Request permission to paint the kitchen ; Ask the landlord about changes to the flat
 # neighbours and house
 upstairs had the music on until {t} again | Report a noise disturbance until {t} ; File a noise complaint ; Add an entry to the noise log
-people over on {d}, might get loud, better warn the neighbours | Post a notice to the neighbours about {d} ; Send the neighbours a message about {d}
+people over on {d}, might get loud, better warn the neighbours | Post a notice for the neighbours about {d} ; Send the neighbours a message about {d}
 parcel for {p} is at mine, she should know | Notify {p} about the parcel ; Post a notice about a parcel for {p} ; Send {p} a message about the parcel
-somebody keeps parking in my spot | Report a car in my parking space ; Report unauthorised parking ; Contact the caretaker
+somebody keeps parking in my spot | Report a car in my parking space ; Report unauthorised parking ; Contact the property manager
 can't get to my cellar for all the bikes | Report blocked access to the cellar ; Report a problem in the common areas ; Contact the caretaker
 I need the machine in the basement on {d}, four loads | Book the laundry room for {d} ; Reserve a laundry slot on {d} ; Show free laundry times on {d}
 # looking for a flat
 two kids, so {n} rooms at least | Filter by at least {n} rooms ; Search for flats with {n} rooms ; Set the minimum number of rooms to {n}
 more than {m} warm is not possible for me | Set the maximum rent to {m} ; Filter by rent up to {m} including bills
 I've got no car, so near {y} please | Search for flats near {y} ; Filter by distance to {y} ; Filter by public transport
-ground floor or a lift, my knees, you know | Filter by ground floor ; Filter by lift ; Show flats without stairs
-we come with a big dog | Filter by pets allowed ; Show flats where dogs are allowed
+ground floor or a lift, my knees, you know | Filter by ground floor ; Filter by flats with a lift ; Show step-free flats
+we come with a big dog | Filter by pets allowed ; Show pet-friendly apartments ; Show flats where dogs are allowed
 ooh, this one! don't let me lose it | Save the listing ; Add the flat to my favourites ; Bookmark the flat
 the good ones are always gone within the hour | Create a search alert ; Turn on notifications for new listings ; Save my search
 could come and see {x} on {d} after {t} | Book a viewing of {x} on {d} after {t} ; Request a viewing of {x} on {d}
@@ -411,19 +415,19 @@ we'd like {p} to have the flat, lovely people | Accept the application from {p} 
 # questions
 when's somebody finally coming about {x}? | When is the repair appointment for {x}? ; What is the status of the repair of {x}?
 who pays for {x}, me or the landlord? | Who has to pay for the repair of {x}? ; What does the lease say about repairs?
-is the one in {y} still going? | Is the flat in {y} still available? ; What is the status of the listing in {y}?
+is the place in {y} still going? | Is the flat in {y} still available? ; What is the status of the listing in {y}?
 is that with the bills or without? | Are utilities included in the rent? ; What is the total rent including bills?
 how long before do I have to tell them I'm leaving | What is the notice period? ; When can I end the lease?
 how much do they want up front? | How much is the deposit? ; What has to be paid before moving in?
 who do I ring when the heating dies at night? | What is the emergency repair number? ; Who is the contact for emergencies?
 can we barbecue on the balcony? | Is barbecuing allowed on the balcony? ; What do the house rules say about barbecues?
 did my rent arrive? | Has my rent been received? ; What is the status of my rent payment?
-why is it {m} more from {d}? | What is the reason for the rent increase of {m}? ; Why does the rent go up from {d}?
+why is my rent {m} more from {d}? | What is the reason for the rent increase of {m}? ; Why does the rent go up from {d}?
 when were we going to look at {x}? | When is the viewing of {x}? ; What are the details of the viewing of {x}?
 where do I put the car there? | Is there a parking space with the flat? ; How much is a parking space?
 am I the only one without {x}? | Is there a known problem with {x}? ; Are other residents without {x}?
 did they even look at my application for {x}? | What is the status of my application for {x}? ; Has my application for {x} been viewed?
-how big is the one in {y}, really? | How many square metres does the flat in {y} have? ; What is the size of the flat in {y}?
+how big is the place in {y}, really? | How many square metres does the flat in {y} have? ; What is the size of the flat in {y}?
 what needs doing before I give the keys back? | What has to be done before the handover? ; What does the lease say about moving out?
 when are they coming to read the meters? | When will the meters be read? ; What is the date of the meter reading?
 whose turn is it with the stairs | Who has to clean the stairs this week? ; What is the cleaning rota?
@@ -432,7 +436,7 @@ where do I find my contract | Where is my lease? ; Which documents are in my ten
 # 7. Jobs: search, applications, CV, interviews
 # looking
 anything with {x} around {y} would make me happy | Search for jobs with {x} in {y} ; Search for jobs near {y}
-I'm {x} by trade but my English is not so good | Search for jobs as {x} ; Filter by jobs without language requirements
+I'm {x} by trade but my English is not so good | Search for jobs as {x} ; Search for jobs without language requirements
 only mornings, the kids are home at one | Filter by part-time ; Filter by morning shifts ; Search for part-time jobs in the morning
 no driving licence, so it has to be in {y} | Set the location to {y} ; Filter jobs by {y} ; Filter by distance from {y}
 two hours on the train every day, never again | Filter by remote jobs ; Search for jobs from home ; Reduce the search radius
@@ -446,11 +450,11 @@ you keep showing me {x} and I can't stand it | Exclude {x} from my search ; Hide
 {x} sounds good, I'll sleep on it | Save {x} ; Add {x} to my saved jobs ; Bookmark {x}
 I've got a job now, no more adverts please | Turn off job alerts ; Unsubscribe from job emails ; Set my status to not looking
 # applying
-{x}, that's the one, let's go for it | Apply for {x} ; Start an application for {x}
+{x}, that's the job for me, let's go for it | Apply for {x} ; Start an application for {x}
 it closes on {d} and my letter isn't finished | Save the application as a draft ; Continue my application ; Set a reminder before {d}
 why they should take me: {q} | Write {q} in the cover letter ; Enter {q} as my motivation ; Add {q} to my application
-{x} isn't for me after all | Withdraw my application for {x} ; Cancel the application for {x} ; Remove {x} from my saved jobs
-sent them the old CV, silly me | Replace the CV in my application ; Upload the new CV ; Update my application
+{x} isn't the job for me after all | Withdraw my application for {x} ; Cancel the application for {x} ; Remove {x} from my saved jobs
+sent them the old CV, silly me | Upload the new CV ; Replace the CV in my application ; Update my resume
 could start on {d} at the earliest | Set my earliest start date to {d} ; Enter {d} as my start date ; Set my availability to {d}
 I have to give {n} notice where I am now | Set my notice period to {n} ; Enter {n} as my notice period
 about {m} a year would be right for me | Set my desired salary to {m} a year ; Enter {m} as my salary expectation
@@ -515,10 +519,10 @@ still coughing, {d} won't work either | Extend my sick leave to {d} ; Report sic
 I'm fit again, see you on {d} | Report back to work from {d} ; End my sick leave ; Mark me as available from {d}
 my daughter has a temperature and nobody can watch her | Report absence for a sick child ; Report child sick leave ; Request a day off to care for a child
 on {d} I cannot come, my wife goes to hospital | Report absence on {d} ; Request a day off on {d} ; Request special leave for {d}
-was ill for half of my holiday | Convert holiday days into sick leave ; Report sick during my holiday ; Request my holiday days back
+was ill for half of my holiday | Convert holiday days into sick leave ; Report sick during my holiday ; Reclaim my holiday days
 cut my hand in the warehouse on {d} | Report a work accident on {d} ; Fill in an accident report
 # time off
-flights are booked, {n} from {d} | Request {n} of holiday from {d} ; Apply for leave from {d} ; Request time off from {d}
+flights are booked, {n} from {d} | Request {n} of holiday from {d} ; Request time off from {d} ; Request vacation from {d} ; Apply for leave from {d}
 I'd be so grateful for a long weekend around {d} | Request a day off around {d} ; Request time off for {d} ; Apply for leave on {d}
 trip fell through, I can work after all | Cancel my holiday request ; Withdraw my leave request ; Cancel my time off
 we're not flying on {d}, it's a week later now | Move my holiday by one week ; Change the start of my holiday ; Edit my holiday request
@@ -537,9 +541,9 @@ can't do {d}, does anybody want my shift? | Offer my shift on {d} ; Give away my
 I'll jump in for {p} on {d} | Take over the shift of {p} on {d} ; Accept the shift on {d} ; Confirm cover for {p} on {d}
 {p} gets my early one and I get hers on {d} | Request a shift swap with {p} for {d} ; Swap shifts with {p} on {d}
 i'm skint, i'd take any extra shift | Show open shifts ; Apply for open shifts ; Set me as available for extra shifts
-no early shifts please, I've got the school run | Set early shifts as not possible ; Change my shift preferences ; Update my availability
-never on {d}, that's when I have choir | Set me as unavailable on {d} ; Block {d} in my availability ; Change my availability
-I've got lectures in the mornings from {d} on | Set mornings as unavailable from {d} ; Change my availability from {d} ; Update my availability
+no early shifts please, I've got the school run | Mark early shifts as unavailable ; Change my shift preferences ; Update my availability
+never on {d}, that's when I have choir | Mark me as unavailable on {d} ; Block {d} in my availability ; Change my availability
+I've got lectures in the mornings from {d} on | Mark mornings as unavailable from {d} ; Change my availability from {d}
 {p} is off until {d} and there's nobody for the nights | Find a replacement for {p} until {d} ; Mark the night shifts as open ; Offer the night shifts to other employees
 we need {n} more hands on {d} | Add {n} open shifts on {d} ; Create {n} extra shifts for {d} ; Increase the staffing on {d}
 next week's plan is done, they can all have a look | Publish the rota for next week ; Release the shift plan for next week ; Share the schedule for next week
@@ -556,25 +560,25 @@ dentist at {t} on {d}, can't be helped | Enter a medical appointment on {d} at {
 have to go at {t}, nursery closes early | Request to leave early at {t} ; Enter an early finish at {t}
 I'll be working from the sofa on {d} | Set {d} as a home office day ; Request to work from home on {d} ; Change my work location on {d}
 was at a customer in {y} the whole of {d} | Enter a business trip to {y} on {d} ; Record off-site work on {d} ; Add {y} as the work location on {d}
-{n} of that was {x}, the rest just office stuff | Enter {n} for {x} ; Book {n} to {x} ; Record {n} of working time on {x}
+{n} of that was {x}, the rest just office stuff | Enter {n} for {x} ; Log {n} on {x} ; Record {n} of working time on {x}
 month's over, my hours are right, off they go | Submit my timesheet ; Confirm my hours ; Send my timesheet for approval
 I'm going down to {n} a week from {d} | Change my weekly hours to {n} from {d} ; Request part-time work from {d} ; Update my contract hours to {n}
 # saying yes and no
 {p} can have his week off, no problem | Approve the holiday request of {p} ; Approve the leave request of {p}
 too many are away then, {p} can't go as well | Decline the holiday request of {p} ; Reject the leave request of {p}
 you two can swap, as long as somebody's there | Approve the shift swap ; Confirm the shift swap
-new girl starts on {d}, her name is {p} | Add {p} as a new employee from {d} ; Create an employee account for {p} ; Add {p} to the rota from {d}
+new colleague starts on {d}, her name is {p} | Add {p} as a new employee from {d} ; Create an employee account for {p} ; Add {p} to the rota from {d}
 # questions
-when am I on this week | Which shifts do I have this week? ; What is my rota for this week?
+when am I on this week | Which shifts do I have this week? ; What is my schedule for this week? ; What is my rota for this week?
 do I have to get up early tomorrow? | When does my shift start tomorrow? ; What is my shift tomorrow?
 who am I stuck with on {d}? | Who is on shift with me on {d}? ; Which colleagues work on {d}?
-how many days off have I still got? | How many holiday days do I have left? ; What is my holiday balance?
+how many days off have I still got? | How many holiday days do I have left? ; How many vacation days are left? ; What is my leave balance?
 did they say yes to my week in {d}? | Has my holiday request for {d} been approved? ; What is the status of my leave request for {d}?
 is {p} in today? | Is {p} working today? ; Is {p} absent today?
 what's my overtime by now? | How many overtime hours do I have? ; What is my flexitime balance?
 who could cover for me on {d}? | Who is available on {d}? ; Which colleagues are free on {d}?
 one day in bed, do they want a note for that? | From which day is a sick note required? ; What are the rules for sick leave?
-who else is away in {d}? | Who is on holiday in {d}? ; What does the team calendar show for {d}?
+who else is away in {d}? | Who is on holiday in {d}? ; Who has time off in {d}? ; What does the team calendar show for {d}?
 do we have to work on {d}? | Is {d} a public holiday? ; Is {d} a working day?
 has {p} said yes to the swap? | Has {p} accepted the shift swap? ; What is the status of the swap with {p}?
 do I still get paid when I'm ill? | Is sick leave paid? ; How long is sick pay paid?
@@ -585,4 +589,4 @@ how long was I here on {d} | How many hours did I work on {d}? ; What are my clo
 do I get more for nights? | What is the bonus for night shifts? ; What is the pay for night shifts?
 have I been put down for Christmas again? | Am I on shift at Christmas? ; What is the rota for Christmas?
 any shifts going that I could grab? | Are there open shifts? ; Which shifts are still free?
-what did they pay me last month, is there a paper? | Where is my payslip for last month? ; How much was my pay last month?
+what did they pay me last month, is there a paper? | Where is my payslip for last month? ; Where is my pay stub for last month? ; How much was my pay last month?

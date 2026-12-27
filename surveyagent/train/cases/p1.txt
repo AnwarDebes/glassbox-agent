@@ -1,0 +1,510 @@
+# Mark {x} as done
+{x} is finished | Mark {x} as done ; Tick off {x} ; Complete {x}
+I already did {x} | Mark {x} as done ; Check off {x} ; Mark {x} as completed
+that's {x} sorted | Mark {x} as done ; Tick off {x} ; Set {x} to done
+got {x} done | Mark {x} as done ; Check off {x} ; Complete {x}
+{p} took care of {x} on {d} | Mark {x} as done ; Tick off {x} ; Close {x}
+why is {x} still open when I did it {d}? | Mark {x} as done ; Set {x} to done ; Close {x}
+how about a tick for {x}? | Mark {x} as done ; Tick off {x} ; Tick {x}
+I am ready with {x} since {d} | Mark {x} as done ; Tick off {x} ; Complete {x}
+{x} has been duly attended to | Mark {x} as done ; Mark {x} as completed ; Close {x}
+it would be nice to see {x} crossed out | Mark {x} as done ; Cross off {x} ; Tick off {x}
+nailed {x} today | Mark {x} as done ; Complete {x} ; Check off {x}
+I've finished {x} | Mark {x} as done ; Complete {x} ; Tick off {x}
+nothing left to do on {x} | Mark {x} as done ; Complete {x} ; Close {x}
+{x} isn't outstanding, I saw to it {d} | Mark {x} as done ; Mark {x} as completed ; Set {x} to done
+{x} went off to {p} this morning, so that's that | Mark {x} as done ; Tick off {x} ; Complete {x}
+all done with {x} | Mark {x} as done ; Check off {x} ; Complete {x}
+# Mark {x} as not done
+{x} isn't done yet | Mark {x} as not done ; Untick {x} ; Reopen {x}
+I ticked {x} too soon | Mark {x} as not done ; Untick {x} ; Remove the tick from {x}
+{x} got checked off by accident | Mark {x} as not done ; Uncheck {x} ; Mark {x} as incomplete
+{x} isn't finished, whatever it says here | Mark {x} as not done ; Reopen {x} ; Set {x} back to open
+{x} still need doing | Mark {x} as not done ; Untick {x} ; Mark {x} as open
+I haven't done {x} yet | Mark {x} as not done ; Uncheck {x} ; Mark {x} as incomplete
+the hook by {x} is wrong, I must still make it | Mark {x} as not done ; Untick {x} ; Reopen {x}
+{p} sent {x} back, so I have to do it over | Mark {x} as not done ; Reopen {x} ; Set {x} back to open
+can I take the tick off {x} again? | Mark {x} as not done ; Untick {x} ; Remove the tick from {x}
+steady on, {x} is only half finished | Mark {x} as not done ; Reopen {x} ; Mark {x} as incomplete
+I'd rather see {x} open again | Mark {x} as not done ; Reopen {x} ; Set {x} back to open
+lol nope, never did {x} | Mark {x} as not done ; Uncheck {x} ; Reopen {x}
+it was premature to call {x} complete | Mark {x} as not done ; Mark {x} as incomplete ; Reopen {x}
+back to square one with {x} | Mark {x} as not done ; Reopen {x} ; Set {x} back to open
+thought I was through with {x}, but no | Mark {x} as not done ; Reopen {x} ; Untick {x}
+{x} has to be done again | Mark {x} as not done ; Reopen {x} ; Untick {x}
+# Add {x} to {y}
+{x} is missing from {y} | Add {x} to {y} ; Put {x} in {y} ; Insert {x} in {y}
+{x} wouldn't go amiss in {y} | Add {x} to {y} ; Put {x} in {y} ; Include {x} in {y}
+I forgot {x} when I made {y} | Add {x} to {y} ; Include {x} in {y} ; Put {x} in {y}
+is there room for {x} in {y}? | Add {x} to {y} ; Put {x} in {y} ; Enter {x} in {y}
+{x} should be on {y} too | Add {x} to {y} ; Put {x} on {y} ; Include {x} in {y}
+{x}, one more for {y} | Add {x} to {y} ; Save {x} to {y} ; Put {x} on {y}
+I'd love {x} to be part of {y} | Add {x} to {y} ; Put {x} in {y} ; Include {x} in {y}
+in {y} it lacks {x} | Add {x} to {y} ; Insert {x} in {y} ; Put {x} in {y}
+let's chuck {x} in {y} | Add {x} to {y} ; Put {x} in {y} ; Save {x} to {y}
+{x} isn't on {y} yet | Add {x} to {y} ; Put {x} on {y} ; Include {x} in {y}
+I should be obliged if {x} were entered in {y} | Add {x} to {y} ; Enter {x} in {y} ; Insert {x} in {y}
+{y} has everything except {x} | Add {x} to {y} ; Include {x} in {y} ; Put {x} in {y}
+I mustn't forget {x} for {y} | Add {x} to {y} ; Put {x} on {y} ; Enter {x} in {y}
+{p} loves {x}, so {y} ought to have it | Add {x} to {y} ; Include {x} in {y} ; Put {x} on {y}
+{x} would be perfect for {y} | Add {x} to {y} ; Save {x} to {y} ; Put {x} in {y}
+omg {y} so needs {x} | Add {x} to {y} ; Save {x} to {y} ; Put {x} on {y}
+# Remove {x} from {y}
+{x} doesn't belong on {y} | Remove {x} from {y} ; Take {x} off {y} ; Delete {x} from {y}
+{x} aren't needed on {y} any more | Remove {x} from {y} ; Take {x} off {y} ; Delete {x} from {y}
+who on earth put {x} in {y}? | Remove {x} from {y} ; Take {x} out of {y} ; Delete {x} from {y}
+{y} would be better without {x} | Remove {x} from {y} ; Leave {x} out of {y} ; Take {x} out of {y}
+no more {x} in {y} | Remove {x} from {y} ; Take {x} out of {y} ; Exclude {x} from {y}
+{x} got into {y} by mistake | Remove {x} from {y} ; Delete {x} from {y} ; Take {x} out of {y}
+how do I get {x} out of {y}? | Remove {x} from {y} ; Take {x} out of {y} ; Delete {x} from {y}
+{x} must go away from {y} | Remove {x} from {y} ; Take {x} off {y} ; Delete {x} from {y}
+{p} already has {x}, so it needn't stay on {y} | Remove {x} from {y} ; Take {x} off {y} ; Delete {x} from {y}
+{y} can stay as it is, only {x} has to leave | Remove {x} from {y} ; Take {x} out of {y} ; Delete {x} from {y}
+{x} is getting kicked out of {y} | Remove {x} from {y} ; Take {x} out of {y} ; Delete {x} from {y}
+kindly strike {x} from {y} | Remove {x} from {y} ; Cross {x} off {y} ; Delete {x} from {y}
+we've decided against {x} for {y} | Remove {x} from {y} ; Leave {x} out of {y} ; Take {x} off {y}
+I don't want {x} on {y} | Remove {x} from {y} ; Take {x} off {y} ; Exclude {x} from {y}
+{y}, hold {x} | Remove {x} from {y} ; Leave {x} out of {y} ; Take {x} off {y}
+why is {x} still in {y}? | Remove {x} from {y} ; Take {x} out of {y} ; Delete {x} from {y}
+# {x} is used up at home
+we're out of {x} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+there's no {x} left | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+the last of {x} went into {y} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+{x} is all gone | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+I used up {x} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+not a drop of {x} in the house | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+{p} polished off {x} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+the box was empty when I went to get {x} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+empty for {x} since {d} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+any chance somebody brings {x}, ours is finished? | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+our supply of {x} is exhausted, I fear | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+bruh who ate all {x}? | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+we can't make {y} because {x} ran out | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+thought we had {x}, but the shelf is bare | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+no more {x} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+I wish there was still some {x} | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+# Change the amount of {x} to {n}
+{n} of {x} is enough | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+{n} {x}, not one | Change the amount of {x} to {n} ; Change the quantity of {x} to {n} ; Set {x} to {n}
+it should be {n} {x} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+{n} of {x} this time | Change the amount of {x} to {n} ; Change the quantity of {x} to {n} ; Set {x} to {n}
+I'd rather have {n} of {x} | Change the amount of {x} to {n} ; Change the quantity of {x} to {n} ; Set {x} to {n}
+is it too late to have {n} of {x} instead? | Change the amount of {x} to {n} ; Change the quantity of {x} to {n} ; Set {x} to {n}
+make it {n} {x} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+{p} is eating with us, so {n} of {x} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Increase {x} to {n}
+from {x} I would like {n} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+kindly let me have {n} of {x} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+{n} {x} and we're good | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+{x} times {n} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+the recipe says {n} of {x} | Change the amount of {x} to {n} ; Set the quantity of {x} to {n} ; Set {x} to {n}
+I miscounted {x}, it's {n} | Change the amount of {x} to {n} ; Correct the quantity of {x} to {n} ; Set {x} to {n}
+let's bump {x} up to {n} | Change the amount of {x} to {n} ; Increase the quantity of {x} to {n} ; Set {x} to {n}
+there are only {n} of {x} left | Change the amount of {x} to {n} ; Set the stock of {x} to {n} ; Set {x} to {n}
+# One more {x} ; One less {x}
+we're one {x} short | Add one more {x} ; Increase the quantity of {x} by one ; Increase {x} by one
+one more {x} wouldn't hurt | Add one more {x} ; Increase the quantity of {x} by one ; Add another {x}
+{p} wants a {x} too | Add one more {x} ; Increase the quantity of {x} by one ; Increase {x} by one
+might I trouble you for one {x} more? | Add one more {x} ; Increase the quantity of {x} by one ; Add another {x}
+still one {x} please, that was not enough | Add one more {x} ; Increase the quantity of {x} by one ; Add another {x}
+I counted wrong, {x} goes up by one | Increase the quantity of {x} by one ; Increase {x} by one ; Add one more of {x}
+hit me with another {x} | Add one more {x} ; Increase the quantity of {x} by one ; Add another {x}
+plus one {x} | Add one more {x} ; Increase the quantity of {x} by one ; Increase {x} by one
+that's one {x} too many | Remove one {x} ; Reduce the quantity of {x} by one ; Reduce {x} by one
+we'd be fine with one less {x} | Remove one {x} ; Reduce the quantity of {x} by one ; Reduce {x} by one
+{p} isn't coming, so there's one {x} over | Remove one {x} ; Reduce the quantity of {x} by one ; Reduce {x} by one
+is it OK to drop one {x}? | Remove one {x} ; Reduce the quantity of {x} by one ; Reduce {x} by one
+I pressed plus once too often on {x} | Reduce the quantity of {x} by one ; Reduce {x} by one ; Remove one of {x}
+one {x} please away, it is too much | Remove one {x} ; Reduce the quantity of {x} by one ; Take away one {x}
+I'd be happier without that last {x} | Remove one {x} ; Reduce the quantity of {x} by one ; Take away one {x}
+you can knock one off {x} | Reduce the quantity of {x} by one ; Reduce {x} by one ; Remove one of {x}
+# Delete {x}
+I don't need {x} any more | Delete {x} ; Remove {x} ; Move {x} to the bin
+{x} can go | Delete {x} ; Remove {x} ; Move {x} to the bin
+I want to get rid of {x} | Delete {x} ; Remove {x} ; Move {x} to trash
+nobody will miss {x} | Delete {x} ; Remove {x} ; Move {x} to the bin
+{x} are just taking up space | Delete {x} ; Remove {x} ; Move {x} to trash
+away with {x} | Delete {x} ; Remove {x} ; Discard {x}
+would anybody mind if {x} went? | Delete {x} ; Remove {x} ; Move {x} to the bin
+I need {x} not more, please to throw away | Delete {x} ; Remove {x} ; Throw {x} away
+dump {x}, it's trash | Delete {x} ; Move {x} to trash ; Erase {x}
+{x} was only a test | Delete {x} ; Remove {x} ; Discard {x}
+{x} should never have existed | Delete {x} ; Remove {x} ; Erase {x}
+I never want to see {x} again | Delete {x} ; Remove {x} ; Move {x} to trash
+the bin is the right place for {x} | Delete {x} ; Move {x} to the bin ; Remove {x}
+{x} has served its purpose | Delete {x} ; Remove {x} ; Discard {x}
+why do I still have {x}? | Delete {x} ; Remove {x} ; Move {x} to trash
+no point in keeping {x} | Delete {x} ; Remove {x} ; Move {x} to the bin
+# Restore {x} (deleted by mistake)
+I didn't mean to delete {x} | Restore {x} ; Undelete {x} ; Undo the deletion of {x}
+I need {x} back | Restore {x} ; Recover {x} ; Bring back {x}
+where has {x} disappeared to? | Restore {x} ; Recover {x} ; Undelete {x}
+is {x} gone for good or can I still save it? | Restore {x} ; Recover {x} ; Undelete {x}
+not {x}, the other one was meant to go | Restore {x} ; Undelete {x} ; Undo the deletion of {x}
+{p} deleted {x} by mistake | Restore {x} ; Undelete {x} ; Undo the deletion of {x}
+how to recuperate {x}? | Restore {x} ; Recover {x} ; Undelete {x}
+what's {x} doing in the trash? | Restore {x} ; Restore {x} from trash ; Move {x} out of trash
+turns out we do need {x} | Restore {x} ; Recover {x} ; Bring back {x}
+omg I accidentally deleted {x} | Restore {x} ; Undelete {x} ; Undo the deletion of {x}
+if only I hadn't thrown {x} away | Restore {x} ; Recover {x} ; Undelete {x}
+{x} back where it was | Restore {x} ; Put {x} back ; Undo the deletion of {x}
+could {x} be fished out of the bin? | Restore {x} ; Restore {x} from the bin ; Move {x} out of the bin
+I regret having discarded {x} | Restore {x} ; Recover {x} ; Undelete {x}
+I binned {x} too early, {p} still needs it | Restore {x} ; Restore {x} from the bin ; Recover {x}
+{x} is gone | Restore {x} ; Bring back {x} ; Recover {x}
+# Archive {x}
+{x} is over, but I want to keep it | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+not the bin, {x} only has to get out of the way | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+{x} can go with the old stuff | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+I won't need {x} for a while | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+let's file {x} away | Archive {x} ; File {x} away ; Move {x} to the archive
+is there somewhere to store {x} out of sight? | Archive {x} ; Move {x} to the archive ; Store {x} in the archive
+{x}, just for the records | Archive {x} ; Move {x} to the archive ; Store {x} in the archive
+I'd like to hang on to {x} without seeing it | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+that was {x}, chapter closed | Archive {x} ; Move {x} to the archive ; Close {x}
+{x} ended on {d} and only clutters up the list | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+I should like {x} laid by for posterity | Archive {x} ; Move {x} to the archive ; File {x} away
+{x} is so last year, into the vault | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+I use {x} not more but want not to lose it | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+the law says {x} have to be kept for {n} | Archive {x} ; Move {x} to the archive ; Store {x} in the archive
+time to mothball {x} | Archive {x} ; Move {x} to the archive ; Put {x} in the archive
+nobody looks at {x} any more, storage will do | Archive {x} ; Move {x} to the archive ; Store {x} in the archive
+# Rename {x} to {y}
+{x} should be called {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Change the title of {x} to {y}
+from now on {x} goes by {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Change the display name of {x} to {y}
+{y} would be a better name for {x} | Rename {x} to {y} ; Change the name of {x} to {y} ; Edit the name of {x} to {y}
+{x} is a silly name, I'd go for {y} | Rename {x} to {y} ; Change the name {x} to {y} ; Edit the name {x} to {y}
+what about {y} as a title for {x}? | Rename {x} to {y} ; Change the title of {x} to {y} ; Edit the title of {x} to {y}
+it isn't called {x}, it's called {y} | Rename {x} to {y} ; Change the name {x} to {y} ; Edit the name {x} to {y}
+we don't say {x} any more, we say {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Replace the name {x} with {y}
+how I can give {x} the name {y}? | Rename {x} to {y} ; Change the name of {x} to {y} ; Change the title of {x} to {y}
+{x} with the new name {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Edit the name of {x} to {y}
+henceforth let {x} bear the name {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Change the title of {x} to {y}
+she got married, so {x} becomes {y} | Rename {x} to {y} ; Change the name {x} to {y} ; Edit the name {x} to {y}
+nobody finds {x} under that name, {y} says what it is | Rename {x} to {y} ; Change the title of {x} to {y} ; Change the name of {x} to {y}
+lol who named it {x}, should've been {y} | Rename {x} to {y} ; Change the name {x} to {y} ; Edit the name {x} to {y}
+as a heading I'd prefer {y} over {x} | Rename {x} to {y} ; Change the heading {x} to {y} ; Change the title {x} to {y}
+we have two of {x}, so this one is {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Change the title of {x} to {y}
+everybody knows {x} as {y} | Rename {x} to {y} ; Change the name of {x} to {y} ; Change the display name of {x} to {y}
+# Move {x} to {y}
+{x} belongs in {y} | Move {x} to {y} ; Put {x} in {y} ; Transfer {x} to {y}
+any chance {x} could go to {y}? | Move {x} to {y} ; Transfer {x} to {y} ; Put {x} in {y}
+{x} is in the wrong place, it should be in {y} | Move {x} to {y} ; Put {x} in {y} ; Change the location of {x} to {y}
+I'd rather have {x} under {y} | Move {x} to {y} ; Put {x} under {y} ; Drag {x} to {y}
+{x} would be better off in {y} | Move {x} to {y} ; Put {x} in {y} ; Transfer {x} to {y}
+off to {y} with {x} | Move {x} to {y} ; Transfer {x} to {y} ; Put {x} in {y}
+{x} shall lie in {y}, not here | Move {x} to {y} ; Put {x} in {y} ; Change the location of {x} to {y}
+why is {x} here and not in {y}? | Move {x} to {y} ; Put {x} in {y} ; Transfer {x} to {y}
+{y} is where {x} should live | Move {x} to {y} ; Put {x} in {y} ; Change the location of {x} to {y}
+{p} always looks for {x} in {y} | Move {x} to {y} ; Put {x} in {y} ; Transfer {x} to {y}
+let's scoot {x} over to {y} | Move {x} to {y} ; Drag {x} to {y} ; Put {x} in {y}
+{x} wants shifting to {y} | Move {x} to {y} ; Transfer {x} to {y} ; Put {x} in {y}
+{x} is to be transferred to {y} | Move {x} to {y} ; Transfer {x} to {y} ; Put {x} in {y}
+I put {x} here, my bad, meant {y} | Move {x} to {y} ; Put {x} in {y} ; Change the location of {x} to {y}
+it's getting crowded here, {x} can sit in {y} | Move {x} to {y} ; Put {x} in {y} ; Transfer {x} to {y}
+from today {x} is kept in {y} | Move {x} to {y} ; Put {x} in {y} ; Change the location of {x} to {y}
+# Swap {x} and {y}
+{x} and {y} are the wrong way round | Swap {x} and {y} ; Switch {x} and {y} ; Change the order of {x} and {y}
+I got {x} and {y} backwards | Swap {x} and {y} ; Switch {x} and {y} ; Reverse {x} and {y}
+{y} where {x} is and the other way about | Swap {x} and {y} ; Exchange {x} and {y} ; Swap the places of {x} and {y}
+could {x} and {y} trade places? | Swap {x} and {y} ; Switch {x} and {y} ; Swap the places of {x} and {y}
+{x} should be where {y} is, and vice versa | Swap {x} and {y} ; Exchange {x} and {y} ; Swap the places of {x} and {y}
+I'd prefer {x} and {y} in reverse order | Swap {x} and {y} ; Change the order of {x} and {y} ; Reverse {x} and {y}
+{p} has {x} and would rather have my {y} | Swap {x} and {y} ; Exchange {x} and {y} ; Swap {x} with {y}
+{x} and {y} must change their place with each other | Swap {x} and {y} ; Exchange {x} and {y} ; Swap the places of {x} and {y}
+{x} and {y}, switcheroo | Swap {x} and {y} ; Switch {x} and {y} ; Exchange {x} and {y}
+{x} for {y}, straight swap | Swap {x} and {y} ; Swap {x} with {y} ; Exchange {x} and {y}
+it ought to be {y} in place of {x}, and conversely | Swap {x} and {y} ; Exchange {x} and {y} ; Switch {x} and {y}
+{x} and {y} got mixed up | Swap {x} and {y} ; Switch {x} and {y} ; Exchange {x} and {y}
+can we flip {x} and {y}? | Swap {x} and {y} ; Switch {x} and {y} ; Reverse {x} and {y}
+my mistake, {x} comes after {y}, not before it | Swap {x} and {y} ; Change the order of {x} and {y} ; Move {x} after {y}
+it only works if {x} and {y} change seats | Swap {x} and {y} ; Swap the places of {x} and {y} ; Switch {x} and {y}
+somebody put {x} where {y} goes and the reverse | Swap {x} and {y} ; Exchange {x} and {y} ; Swap the places of {x} and {y}
+# Make a copy of {x}
+I need a copy of {x} | Make a copy of {x} ; Duplicate {x} ; Copy {x}
+another one just like {x} | Make a copy of {x} ; Duplicate {x} ; Clone {x}
+I want to change {x} without spoiling the original | Make a copy of {x} ; Duplicate {x} ; Save {x} as a copy
+is there a way to get {x} twice? | Make a copy of {x} ; Duplicate {x} ; Copy {x}
+the same {x} again, this time for {p} | Make a copy of {x} ; Duplicate {x} ; Copy {x}
+{x} needs a twin | Make a copy of {x} ; Clone {x} ; Duplicate {x}
+I'd like {x} in duplicate | Make a copy of {x} ; Duplicate {x} ; Copy {x}
+a spare of {x} might save me one day | Make a copy of {x} ; Duplicate {x} ; Save a copy of {x}
+leave the original alone, a copy of {x} will do | Make a copy of {x} ; Duplicate {x} ; Save {x} as a copy
+the new one is almost the same as {x} | Make a copy of {x} ; Duplicate {x} ; Use {x} as a template
+{x} please two times, one stays how it is | Make a copy of {x} ; Duplicate {x} ; Copy {x}
+ctrl c ctrl v {x} | Make a copy of {x} ; Copy {x} ; Duplicate {x}
+{x} is a good starting point for the next one | Make a copy of {x} ; Use {x} as a template ; Duplicate {x}
+why start from scratch when I have {x}? | Make a copy of {x} ; Duplicate {x} ; Use {x} as a template
+it should be {x} all over again, with new dates | Make a copy of {x} ; Duplicate {x} ; Clone {x}
+a facsimile of {x}, if I may be so bold | Make a copy of {x} ; Duplicate {x} ; Copy {x}
+# Share {x} with {p}
+{p} wants to see {x} | Share {x} with {p} ; Give {p} access to {x} ; Send {x} to {p}
+{p} is waiting for {x} from me | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+{p} can't get into {x} | Share {x} with {p} ; Give {p} access to {x} ; Invite {p} to {x}
+may {p} have a look at {x}? | Share {x} with {p} ; Give {p} access to {x} ; Send {x} to {p}
+{p} should have access to {x} as well | Share {x} with {p} ; Give {p} access to {x} ; Add {p} to {x}
+{x} isn't just for me, it's for {p} too | Share {x} with {p} ; Give {p} access to {x} ; Add {p} to {x}
+{p} keeps asking me for {x} | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+{p} and I are working on {x} together | Share {x} with {p} ; Invite {p} to {x} ; Add {p} to {x}
+{x}, for {p} to look through | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+I should like {p} to be shown {x} | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+lol {p} will die when she sees {x} | Share {x} with {p} ; Send {x} to {p} ; Send a link to {x} to {p}
+I want from you that {p} sees {x} | Share {x} with {p} ; Give {p} access to {x} ; Send {x} to {p}
+without {x} {p} can't get started | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+we should loop {p} in on {x} | Share {x} with {p} ; Invite {p} to {x} ; Add {p} to {x}
+{p} will have to use my {x}, she forgot hers | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+how can {p} get hold of {x}? | Share {x} with {p} ; Send {x} to {p} ; Give {p} access to {x}
+# Stop sharing {x}
+I don't want to share {x} | Stop sharing {x} ; Unshare {x} ; Turn off sharing for {x}
+{x} are just for me again | Stop sharing {x} ; Unshare {x} ; Remove access to {x}
+{p} shouldn't see {x} any more | Stop sharing {x} with {p} ; Remove {p} from {x} ; Remove the access of {p} to {x}
+how do I take {x} back from everyone? | Stop sharing {x} ; Unshare {x} ; Remove access to {x}
+the others have had {x} long enough | Stop sharing {x} ; Unshare {x} ; Remove access to {x}
+too many people have access to {x} | Stop sharing {x} ; Remove access to {x} ; Restrict access to {x}
+{x} was never meant for all of them | Stop sharing {x} ; Unshare {x} ; Remove access to {x}
+{p} and I broke up, so no more {x} for him | Stop sharing {x} with {p} ; Remove {p} from {x} ; Remove the access of {p} to {x}
+{x} no longer for the group | Stop sharing {x} ; Stop sharing {x} with the group ; Unshare {x}
+the link to {x} shouldn't work any more | Stop sharing {x} ; Turn off the link to {x} ; Disable link sharing for {x}
+I must withdraw {x} from general view | Stop sharing {x} ; Unshare {x} ; Remove access to {x}
+ew why can they all still see {x} | Stop sharing {x} ; Unshare {x} ; Turn off sharing for {x}
+I want not that the others have still {x} | Stop sharing {x} ; Unshare {x} ; Remove access to {x}
+might {x} go back to being mine alone? | Stop sharing {x} ; Unshare {x} ; Turn off sharing for {x}
+we're finished, so nobody else needs to open {x} | Stop sharing {x} ; Remove access to {x} ; Unshare {x}
+time to cut the others off from {x} | Stop sharing {x} ; Remove access to {x} ; Unshare {x}
+# Make {x} private
+{x} are nobody's business | Make {x} private ; Set {x} to private ; Limit {x} to only me
+for my eyes only, {x} | Make {x} private ; Limit {x} to only me ; Set {x} to private
+everyone can see {x} | Make {x} private ; Set {x} to private ; Change the visibility of {x} to private
+is there a way only I can see {x}? | Make {x} private ; Limit {x} to only me ; Change who can see {x} to only me
+I don't want {x} to be public | Make {x} private ; Set {x} to private ; Hide {x} from others
+nobody should see {x}, not even my family | Make {x} private ; Hide {x} from others ; Set {x} to private
+{x} behind closed doors | Make {x} private ; Set {x} to private ; Limit {x} to only me
+{x} should be private | Make {x} private ; Set {x} to private ; Change the visibility of {x} to private
+I'd feel safer with {x} hidden | Make {x} private ; Hide {x} from others ; Set {x} to private
+{x} shouldn't be public, my boss is on here too | Make {x} private ; Hide {x} from others ; Set {x} to private
+{x} should see only I | Make {x} private ; Limit {x} to only me ; Change who can see {x} to only me
+{x} is to be kept in confidence | Make {x} private ; Set {x} to private ; Set {x} to confidential
+lowkey embarrassed about {x} | Make {x} private ; Hide {x} from others ; Set {x} to private
+{x} is public, that can't be right | Make {x} private ; Set {x} to private ; Change the visibility of {x} to private
+the whole world can see {x} and I hate it | Make {x} private ; Set {x} to private ; Change who can see {x} to only me
+I keep {x} to myself | Make {x} private ; Limit {x} to only me ; Set {x} to private
+# Make {x} public
+everybody is welcome to see {x} | Make {x} public ; Share {x} with everyone ; Set {x} to public
+{x} is no secret | Make {x} public ; Set {x} to public ; Change the visibility of {x} to public
+I wish more people could find {x} | Make {x} public ; Publish {x} ; Share {x} with everyone
+nobody can see {x} | Make {x} public ; Set {x} to public ; Change who can see {x} to everyone
+{x} is ready to go live | Make {x} public ; Publish {x} ; Post {x}
+I was wondering if {x} could be open to all | Make {x} public ; Open {x} to everyone ; Set {x} to public
+green light for {x} to go public | Make {x} public ; Publish {x} ; Set {x} to public
+not just for my friends, {x} is for anybody | Make {x} public ; Change who can see {x} to everyone ; Set {x} to public
+{x} should be public | Make {x} public ; Set {x} to public ; Change the visibility of {x} to public
+{x} deserves to go viral | Make {x} public ; Publish {x} ; Share {x} with everyone
+all people must can open {x} | Make {x} public ; Set {x} to public ; Change who can see {x} to everyone
+let {x} be known far and wide | Make {x} public ; Publish {x} ; Set {x} to public
+time to put {x} out there | Make {x} public ; Publish {x} ; Post {x}
+no need to keep {x} under wraps | Make {x} public ; Publish {x} ; Set {x} to public
+people without an account ought to get to {x} as well | Make {x} public ; Share {x} with everyone ; Set {x} to public
+{x} shouldn't be private, anyone may look | Make {x} public ; Set {x} to public ; Change the visibility of {x} to public
+# Search for {x}
+I'm looking for {x} | Search for {x} ; Find {x} ; Look for {x}
+it's {x} I'm after | Search for {x} ; Find {x} ; Show {x}
+have you got {x}? | Search for {x} ; Find {x} ; Show {x}
+where would I find {x}? | Search for {x} ; Find {x} ; Look for {x}
+there must be {x} here somewhere | Search for {x} ; Find {x} ; Look for {x}
+I can't find {x} anywhere | Search for {x} ; Find {x} ; Look for {x}
+something with {x} | Search for {x} ; Find something with {x} ; Show results for {x}
+I find myself in need of {x} | Search for {x} ; Find {x} ; Look for {x}
+{p} told me about {x}, now I'm curious | Search for {x} ; Find {x} ; Show {x}
+I'd love to know what there is on {x} | Search for {x} ; Show results for {x} ; Find {x}
+I search {x}, where it is? | Search for {x} ; Find {x} ; Look for {x}
+need {x} asap | Search for {x} ; Find {x} ; Look for {x}
+not {y}, I meant {x} | Search for {x} ; Find {x} ; Show results for {x}
+has anybody seen {x}? | Search for {x} ; Find {x} ; Look for {x}
+{x} is what I came for | Search for {x} ; Find {x} ; Show {x}
+{x}, or something close to it | Search for {x} ; Find something like {x} ; Show results for {x}
+# Sort by price, by date, by name, by rating
+cheapest first | Sort by price, lowest first ; Sort by price from low to high ; Sort by lowest price
+skint this month, so start with the cheap ones | Sort by price, lowest first ; Sort by price from low to high ; Sort by lowest price
+could it go from cheap to expensive? | Sort by price, lowest first ; Sort by price from low to high ; Sort by lowest price
+the most expensive first, money is no object | Sort by price, highest first ; Sort by price from high to low ; Sort by highest price
+not by date, I want it by price | Sort by price ; Change the sort order to price ; Order by price
+I'd like to see the newest first | Sort by date, newest first ; Sort by newest ; Sort by most recent
+why are the oldest ones up here? | Sort by date, newest first ; Sort by newest ; Sort by most recent
+from oldest to newest | Sort by date, oldest first ; Sort by oldest ; Sort from oldest to newest
+{x} should be in order of date | Sort {x} by date ; Order {x} by date ; Sort by date
+A to Z would be easier | Sort by name ; Sort alphabetically ; Sort from A to Z
+by the alphabet I find it more easy | Sort by name ; Sort alphabetically ; Sort from A to Z
+everything in alphabetical order | Sort by name ; Sort alphabetically ; Sort from A to Z
+the ones with the most stars at the top | Sort by rating, highest first ; Sort by highest rating ; Sort by best rated
+whatever people liked most goes first | Sort by rating, highest first ; Sort by best rated ; Sort by highest rating
+the best rated ones have to come first | Sort by rating, highest first ; Sort by best rated ; Sort by top rated
+bad reviews belong at the bottom | Sort by rating, highest first ; Sort by highest rating ; Sort by best rated
+# Show only {x} (a filter)
+I'm only interested in {x} | Show only {x} ; Filter by {x} ; Hide everything except {x}
+nothing but {x} | Show only {x} ; Filter by {x} ; Hide everything except {x}
+whatever isn't {x} can disappear | Show only {x} ; Hide everything except {x} ; Filter by {x}
+can we narrow it down to {x}? | Show only {x} ; Filter by {x} ; Narrow the results to {x}
+{x} only | Show only {x} ; Filter by {x} ; Select {x} as a filter
+too many results, {x} is all I need | Show only {x} ; Filter by {x} ; Narrow the results to {x}
+is there a way to see {x} by itself? | Show only {x} ; Filter by {x} ; Hide everything except {x}
+not all of them, the ones with {x} | Show only {x} ; Filter by {x} ; Show only results with {x}
+it has to be {x} or it's no good to me | Show only {x} ; Filter by {x} ; Select {x} as a filter
+{p} will only take {x} | Show only {x} ; Filter by {x} ; Select {x} as a filter
+I only want to see {x} | Show only {x} ; Filter by {x} ; Hide everything except {x}
+only which have {x}, the others no | Show only {x} ; Filter by {x} ; Show only results with {x}
+{x} or bust | Show only {x} ; Filter by {x} ; Select {x} as a filter
+I care for none save {x} | Show only {x} ; Filter by {x} ; Hide everything except {x}
+{x} is a must | Show only {x} ; Filter by {x} ; Show only results with {x}
+we can't do without {x} | Show only {x} ; Filter by {x} ; Show only results with {x}
+# Hide {x}
+I don't want to see {x} | Hide {x} ; Stop showing {x} ; Show everything except {x}
+{x} is in the way | Hide {x} ; Collapse {x} ; Close {x}
+{x} gets on my nerves | Hide {x} ; Stop showing {x} ; Turn off {x}
+do I have to look at {x} all the time? | Hide {x} ; Stop showing {x} ; Turn off {x}
+anything but {x} | Hide {x} ; Show everything except {x} ; Exclude {x}
+{p} is looking over my shoulder and mustn't see {x} | Hide {x} ; Hide {x} from view ; Stop showing {x}
+spare me the sight of {x} | Hide {x} ; Stop showing {x} ; Hide {x} from view
+{x} are so annoying | Hide {x} ; Stop showing {x} ; Turn off {x}
+could {x} vanish from the screen? | Hide {x} ; Hide {x} from view ; Collapse {x}
+{x} please make unvisible, not delete | Hide {x} ; Set {x} to hidden ; Stop showing {x}
+I'd rather not have {x} on show | Hide {x} ; Stop showing {x} ; Set {x} to hidden
+too much on this page, {x} can fold away | Hide {x} ; Collapse {x} ; Fold {x}
+I can't even with {x} | Hide {x} ; Stop showing {x} ; Turn off {x}
+I can do without {x} here | Hide {x} ; Stop showing {x} ; Turn off {x}
+let's tuck {x} away | Hide {x} ; Collapse {x} ; Minimize {x}
+{x} just shouldn't show, no need to delete it | Hide {x} ; Set {x} to hidden ; Stop showing {x}
+# Pin {x} ; Star {x}
+{x} should always be at the top | Pin {x} ; Pin {x} to the top ; Keep {x} at the top
+I have to scroll down for {x} every time | Pin {x} ; Pin {x} to the top ; Keep {x} at the top
+{x} mustn't slip down the list | Pin {x} ; Keep {x} at the top ; Pin {x} to the top
+could {x} stay up there for good? | Pin {x} ; Pin {x} to the top ; Keep {x} at the top
+{x} first, before everything else | Pin {x} ; Pin {x} to the top ; Put {x} at the top
+I keep losing sight of {x} | Pin {x} ; Pin {x} to the top ; Keep {x} at the top
+{x} deserves the place of honour | Pin {x} ; Pin {x} to the top ; Feature {x}
+I want that {x} stays always above | Pin {x} ; Pin {x} to the top ; Keep {x} at the top
+{x} is one of my favourites | Star {x} ; Add {x} to favourites ; Mark {x} as a favourite
+I love {x} | Star {x} ; Add {x} to favourites ; Like {x}
+definitely a keeper, {x} | Star {x} ; Add {x} to favorites ; Save {x}
+{x} is important, it mustn't get lost among the others | Star {x} ; Mark {x} as important ; Flag {x}
+where do I put the little star on {x}? | Star {x} ; Mark {x} with a star ; Add {x} to favourites
+obsessed with {x} | Star {x} ; Add {x} to favorites ; Like {x}
+I'll want to come back to {x} | Star {x} ; Bookmark {x} ; Save {x} for later
+not just any old thing, {x} is special | Star {x} ; Mark {x} as a favourite ; Mark {x} as important
+# Add a note to {x}: {q}
+{x} needs a comment, {q} | Add a note to {x}: {q} ; Add the comment {q} to {x} ; Comment {q} on {x}
+{q}, make a note of that for {x} | Add a note to {x}: {q} ; Write {q} in the notes for {x} ; Add the note {q} to {x}
+next to {x} it should say {q} | Add a note to {x}: {q} ; Write {q} next to {x} ; Add the note {q} to {x}
+is there space to write {q} beside {x}? | Add a note to {x}: {q} ; Write {q} next to {x} ; Write {q} in the notes for {x}
+whoever does {x} should know {q} | Add a note to {x}: {q} ; Add the comment {q} to {x} ; Add {q} to the description of {x}
+{p} says {q}, that has to do with {x} | Add a note to {x}: {q} ; Add the comment {q} to {x} ; Write {q} in the notes for {x}
+about {x} btw, {q} | Add a note to {x}: {q} ; Add the comment {q} to {x} ; Add the note {q} to {x}
+{q} goes in the remarks of {x}, not in the title | Add a note to {x}: {q} ; Add the remark {q} to {x} ; Write {q} in the notes for {x}
+to {x} I would write also {q} | Add a note to {x}: {q} ; Write {q} in the notes for {x} ; Add the comment {q} to {x}
+let it be recorded under {x} that {q} | Add a note to {x}: {q} ; Add the remark {q} to {x} ; Enter {q} as a note for {x}
+if I don't jot down {q} for {x}, I'll forget it | Add a note to {x}: {q} ; Write {q} in the notes for {x} ; Add the note {q} to {x}
+sticky note on {x} saying {q} | Add a note to {x}: {q} ; Attach the note {q} to {x} ; Add the note {q} to {x}
+when I open {x} I want to read {q} | Add a note to {x}: {q} ; Add {q} to the description of {x} ; Write {q} in the notes for {x}
+{x} with the words {q} underneath | Add a note to {x}: {q} ; Add the caption {q} to {x} ; Write {q} under {x}
+a note for {x}: {q} | Add a note to {x}: {q} ; Add the note {q} to {x} ; Write {q} in the notes for {x}
+people keep asking about {x}, so write {q} there | Add a note to {x}: {q} ; Write {q} in the notes for {x} ; Add {q} to the description of {x}
+# Download {x} ; Print {x}
+{x} should be on my computer | Download {x} ; Save {x} to my computer ; Export {x}
+{x} has to work without internet on {d} | Download {x} ; Make {x} available offline ; Save {x} for offline use
+how do I get {x} onto my laptop? | Download {x} ; Save {x} to my computer ; Export {x}
+{x} for keeps, on my own drive | Download {x} ; Save {x} to my computer ; Save a copy of {x}
+may I have {x} in PDF form? | Download {x} as a PDF ; Export {x} as a PDF ; Save {x} as a PDF
+gonna need {x} saved on my phone | Download {x} ; Save {x} to my phone ; Make {x} available offline
+I would like to load {x} down on my PC | Download {x} ; Save {x} to my computer ; Export {x}
+looking at {x} online isn't enough, I want the file | Download {x} ; Save {x} as a file ; Export {x}
+I need {x} on paper | Print {x} ; Print out {x} ; Open the print view of {x}
+a hard copy of {x} | Print {x} ; Print a copy of {x} ; Print out {x}
+I want to hang {x} on the fridge | Print {x} ; Print out {x} ; Print a copy of {x}
+could the printer spit out {x}? | Print {x} ; Print out {x} ; Send {x} to the printer
+at the door they want {x} printed | Print {x} ; Print out {x} ; Open the print view of {x}
+how can I write {x} out on paper? | Print {x} ; Print out {x} ; Send {x} to the printer
+we could run off {n} copies of {x} | Print {n} copies of {x} ; Print {x} {n} times ; Print {x}
+call me old-fashioned, I want {x} in ink | Print {x} ; Print out {x} ; Print a copy of {x}
+# Undo the last change
+I liked it better before | Undo the last change ; Undo ; Revert the last change
+that wasn't what I wanted | Undo the last change ; Undo ; Cancel the last change
+I wish I'd left it as it was | Undo the last change ; Revert the last change ; Undo
+I didn't mean to do that | Undo the last change ; Undo ; Cancel the last change
+one step back | Undo the last change ; Go back one step ; Undo
+can we go back to how it was? | Undo the last change ; Revert the last change ; Restore the previous version
+I take that back | Undo the last change ; Undo ; Cancel the last change
+my hand slipped just now | Undo the last change ; Undo ; Revert the last change
+ctrl z | Undo the last change ; Undo ; Go back one step
+make it again like it was before | Undo the last change ; Restore the previous version ; Undo
+that was a mistake | Undo the last change ; Undo ; Revert the last change
+I pressed the wrong button | Undo the last change ; Undo ; Cancel the last change
+that only made it worse | Undo the last change ; Revert the last change ; Undo
+scratch that | Undo the last change ; Undo ; Cancel the last change
+I fear I acted in haste | Undo the last change ; Undo ; Revert the last change
+{p} doesn't like what I just changed | Undo the last change ; Revert the last change ; Restore the previous version
+# Tick everything in {x} except {y}
+I've got everything on {x} apart from {y} | Tick everything on {x} except {y} ; Check everything on {x} except {y} ; Mark everything on {x} except {y} as done
+only {y} is still open in {x} | Tick everything in {x} except {y} ; Mark everything in {x} except {y} as done ; Check everything in {x} except {y}
+everything in {x} except {y} | Tick everything in {x} except {y} ; Select everything in {x} except {y} ; Tick all of {x} but not {y}
+{x} is complete, bar {y} | Tick everything in {x} except {y} ; Mark everything in {x} except {y} as done ; Check everything in {x} except {y}
+{y} is the only thing in {x} we haven't got | Tick everything in {x} except {y} ; Mark everything in {x} except {y} as done ; Check everything in {x} except {y}
+can all of {x} get a tick, just not {y}? | Tick everything in {x} except {y} ; Tick all of {x} but not {y} ; Select everything in {x} except {y}
+I'd like the lot from {x}, minus {y} | Tick everything in {x} except {y} ; Select everything in {x} except {y} ; Choose everything in {x} except {y}
+no, not {y}, but the rest of {x} yes | Tick everything in {x} except {y} ; Select everything in {x} except {y} ; Tick all of {x} but not {y}
+{p} can't have {y}, the others in {x} are OK | Tick everything in {x} except {y} ; Select everything in {x} except {y} ; Choose everything in {x} except {y}
+we got through {x} from top to bottom, {y} has to wait | Tick everything in {x} except {y} ; Mark everything in {x} except {y} as done ; Check everything in {x} except {y}
+in {x} a cross everywhere, only not by {y} | Tick everything in {x} except {y} ; Check everything in {x} except {y} ; Tick all of {x} but not {y}
+I say yes to {x} but never to {y} | Tick everything in {x} except {y} ; Accept everything in {x} except {y} ; Select everything in {x} except {y}
+{y} stays empty, the other boxes in {x} get filled | Tick everything in {x} except {y} ; Check everything in {x} except {y} ; Tick all of {x} but not {y}
+{y} excepted, I approve of {x} | Tick everything in {x} except {y} ; Accept everything in {x} except {y} ; Approve everything in {x} except {y}
+{x} all good, {y} hard pass | Tick everything in {x} except {y} ; Accept everything in {x} except {y} ; Select everything in {x} except {y}
+checkmarks all the way down {x}, skip {y} | Tick everything in {x} except {y} ; Check everything in {x} except {y} ; Select everything in {x} except {y}
+# Change the number of people for {x} to {n}
+we'll be {n} for {x} | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Set the party size for {x} to {n}
+there are {n} of us for {x}, not four | Change the number of people for {x} to {n} ; Change the number of guests for {x} to {n} ; Set the party size for {x} to {n}
+{p} is joining us for {x}, that makes {n} | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Update the headcount for {x} to {n}
+would {n} be all right for {x}? | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Set the party size for {x} to {n}
+{x}, party of {n} | Change the number of people for {x} to {n} ; Set the party size for {x} to {n} ; Set the number of guests for {x} to {n}
+{n} at the table for {x} | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Set the number of servings for {x} to {n}
+only {n} are coming to {x} | Change the number of people for {x} to {n} ; Reduce the number of guests for {x} to {n} ; Update the headcount for {x} to {n}
+I booked {x} for too few, it should be {n} | Change the number of people for {x} to {n} ; Change the booking for {x} to {n} ; Set the party size for {x} to {n}
+we become {n} to {x} | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Set the party size for {x} to {n}
+the squad is {n} strong for {x} | Change the number of people for {x} to {n} ; Set the party size for {x} to {n} ; Update the headcount for {x} to {n}
+kindly expect {n} of us at {x} | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Set the number of participants for {x} to {n}
+{x} has grown, we're {n} altogether | Change the number of people for {x} to {n} ; Increase the number of guests for {x} to {n} ; Update the headcount for {x} to {n}
+I'd like to bring the family to {x}, so {n} | Change the number of people for {x} to {n} ; Set the number of guests for {x} to {n} ; Set the number of tickets for {x} to {n}
+the headcount for {x} is {n} | Change the number of people for {x} to {n} ; Update the headcount for {x} to {n} ; Set the number of participants for {x} to {n}
+{x} needs {n} chairs | Change the number of people for {x} to {n} ; Set the number of seats for {x} to {n} ; Set the number of guests for {x} to {n}
+I'm cooking {x} for {n} | Change the number of people for {x} to {n} ; Set the number of servings for {x} to {n} ; Change the portions for {x} to {n}
+# Give {x} {n} stars
+{x} deserves {n} stars | Give {x} {n} stars ; Rate {x} {n} stars ; Rate {x} with {n} stars
+{n} stars for {x} | Give {x} {n} stars ; Rate {x} {n} stars ; Set the rating of {x} to {n} stars
+{x} was great, {n} out of 5 | Give {x} {n} stars ; Rate {x} {n} stars ; Rate {x} {n} out of 5
+{x} is a solid {n} | Give {x} {n} stars ; Rate {x} {n} stars ; Set the rating of {x} to {n} stars
+{n} stars is what {x} gets from me | Give {x} {n} stars ; Rate {x} with {n} stars ; Rate {x} {n} stars
+may I leave {x} {n} stars? | Give {x} {n} stars ; Rate {x} {n} stars ; Leave a rating of {n} stars for {x}
+not five, {x} was {n} at best | Give {x} {n} stars ; Change the rating of {x} to {n} stars ; Rate {x} {n} stars
+I was going to give {x} five, but {n} is fairer | Give {x} {n} stars ; Rate {x} {n} stars ; Set the rating of {x} to {n} stars
+{x} took ages to arrive, so only {n} stars | Give {x} {n} stars ; Rate {x} {n} stars ; Rate {x} with {n} stars
+I put {n} stars to {x} | Give {x} {n} stars ; Rate {x} with {n} stars ; Rate {x} {n} stars
+{n} stars would be no more than {x} merits | Give {x} {n} stars ; Rate {x} {n} stars ; Rate {x} with {n} stars
+{n} stars, {x} is straight fire | Give {x} {n} stars ; Rate {x} {n} stars ; Rate {x} with {n} stars
+I'd rate {x} a {n} | Give {x} {n} stars ; Rate {x} {n} stars ; Set the rating of {x} to {n} stars
+where do I click to score {x} {n}? | Give {x} {n} stars ; Rate {x} {n} stars ; Score {x} {n}
+my verdict on {x}: {n} | Give {x} {n} stars ; Rate {x} with {n} stars ; Leave a rating of {n} stars for {x}
+if you ask me, {x} is worth {n} stars | Give {x} {n} stars ; Rate {x} {n} stars ; Rate {x} with {n} stars
+# Correct {x}: it is {y} and not what stands there
+{x} is wrong, it should be {y} | Correct {x} to {y} ; Change {x} to {y} ; Update {x} to {y}
+{x} is {y}, not what it says here | Correct {x} to {y} ; Change {x} to {y} ; Set {x} to {y}
+I misspelled {x}, it's {y} | Correct {x} to {y} ; Change {x} to {y} ; Edit {x} to {y}
+they've got {x} down wrong, make that {y} | Correct {x} to {y} ; Change {x} to {y} ; Update {x} to {y}
+{x} has a typo, {y} is right | Correct {x} to {y} ; Change {x} to {y} ; Edit {x} to {y}
+that's my old {x}, the new one is {y} | Correct {x} to {y} ; Update {x} to {y} ; Change {x} to {y}
+shouldn't {x} read {y}? | Correct {x} to {y} ; Change {x} to {y} ; Edit {x} to {y}
+{y} for {x}, not that rubbish there | Correct {x} to {y} ; Change {x} to {y} ; Enter {y} as {x}
+it is not the good {x}, the good one is {y} | Correct {x} to {y} ; Change {x} to {y} ; Update {x} to {y}
+pardon me, {x} ought to be {y} | Correct {x} to {y} ; Change {x} to {y} ; Set {x} to {y}
+lol that's not {x}, it's {y} | Correct {x} to {y} ; Change {x} to {y} ; Edit {x} to {y}
+I'd like {x} to say {y} | Correct {x} to {y} ; Change {x} to {y} ; Set {x} to {y}
+since I moved, {x} is {y} | Correct {x} to {y} ; Update {x} to {y} ; Change {x} to {y}
+why does it say something else for {x} when it's {y}? | Correct {x} to {y} ; Change {x} to {y} ; Update {x} to {y}
+a slip of the pen in {x}, I meant {y} | Correct {x} to {y} ; Change {x} to {y} ; Edit {x} to {y}
+{y} is the correct {x} | Correct {x} to {y} ; Set {x} to {y} ; Enter {y} as {x}

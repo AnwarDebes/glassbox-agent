@@ -1,0 +1,510 @@
+# 1. Play {x}
+haven't heard {x} in ages | Play {x} ; Listen to {x}
+I've got {x} stuck in my head | Play {x} ; Listen to {x}
+could we have {x} on while we cook? | Play {x} ; Put on {x}
+the song I asked for was {x}, not this | Play {x} ; Listen to {x}
+can't work without {x} in the background | Play {x} ; Stream {x}
+I feel like listening to {x} | Play {x} ; Listen to {x}
+I'd love to hear {x} | Play {x} ; Listen to {x}
+some {x} would be nice | Play {x} ; Put on {x}
+{x} is such a banger, need it in my ears rn | Play {x} ; Stream {x}
+The music of {x} pleases me very much | Play {x} ; Listen to {x}
+who fancies {x} on the telly tonight? | Play {x} ; Watch {x}
+let's put some {x} on, shall we? | Play {x} ; Put on {x}
+the little ones want to dance to {x} | Play {x} ; Put on {x}
+how about some {x} for the drive home? | Play {x} ; Listen to {x}
+we want to watch {x} now | Play {x} ; Watch {x}
+a spot of {x} on the wireless, if you please | Play {x} ; Listen to {x}
+# 2. Pause
+hold on a second, someone's at the door | Pause ; Pause playback
+the phone's ringing, I have to take this | Pause ; Pause playback ; Stop the music
+just nipping to the loo | Pause ; Pause the film
+I'll be right back, don't let it run on | Pause ; Stop playback
+can we stop there for a moment? | Pause ; Stop playback
+gimme a sec, gotta use the bathroom | Pause ; Pause playback
+hold your horses, {p} isn't back yet | Pause ; Pause the film
+I only meant stop for a bit, not switch it off | Pause ; Pause playback
+dinner's on the table, we'll watch the rest afterwards | Pause ; Pause the film ; Stop playback
+one moment's silence, if you please | Pause ; Pause the music ; Stop the music
+It must wait a little, my child is calling me | Pause ; Pause playback
+quick snack break | Pause ; Pause the film
+everyone's talking, nobody can follow the film | Pause ; Pause the film
+freeze it right there | Pause ; Freeze the picture
+I'd rather not go on before {p} is here | Pause ; Stop playback
+enough music for the moment | Pause ; Pause the music ; Stop the music
+# 3. Make it louder / quieter
+I can barely make out what they're saying | Make it louder ; Turn up the volume ; Increase the volume
+my ears aren't what they used to be | Make it louder ; Turn up the volume
+any chance of a little more sound? | Make it louder ; Turn up the volume ; Raise the volume
+this is my jam, blast it | Make it louder ; Turn up the music ; Turn up the volume
+too quiet | Make it louder ; Turn up the volume ; Increase the volume
+wrong way, now I can't hear anything | Make it louder ; Turn up the volume
+The sound is too weak for me, it must be more strong | Make it louder ; Turn up the volume ; Increase the volume
+a bit louder, please | Make it louder ; Turn up the volume ; Raise the volume
+this racket will wake the baby | Make it quieter ; Turn down the volume ; Lower the volume
+it's too loud | Make it quieter ; Turn down the volume ; Reduce the volume
+not so loud, please | Make it quieter ; Turn down the volume ; Lower the volume
+we can't hear ourselves think | Make it quieter ; Turn down the volume ; Lower the volume
+quite deafening, if I may say so | Make it quieter ; Reduce the volume
+it hurts my ears | Make it quieter ; Turn down the volume
+{p} is asleep next door | Make it quieter ; Turn down the volume
+rip my eardrums | Make it quieter ; Turn down the music ; Turn down the volume
+# 4. Skip this one
+not this song again | Skip this one ; Skip this song ; Play the next song
+I don't like this song | Skip this one ; Skip this song ; Play the next song
+I've heard this one far too often | Skip this one ; Go to the next track
+mind if we jump to the one after this? | Skip this one ; Play the next song ; Skip to the next
+I'd sooner hear what comes next | Skip this one ; Play the next song
+nah, hard pass on this one | Skip this one ; Skip to the next
+this tune is getting on my nerves | Skip this one ; Skip this song ; Go to the next track
+I know already this song, other one please | Skip this one ; Play the next song
+this really isn't my cup of tea | Skip this one ; Play the next one
+do spare me this one | Skip this one ; Go to the next track
+{p} can't stand this one | Skip this one ; Play the next song
+how do I get past this one? | Skip this one ; Skip to the next ; Jump to the next track
+too slow for dancing, what's next? | Skip this one ; Play the next song
+no no, the one after this | Skip this one ; Go to the next track
+another song, please | Skip this one ; Play the next song
+this song is boring, moving on | Skip this one ; Skip this song ; Skip to the next
+# 5. Play {x} next
+{x} next, please | Play {x} next ; Add {x} to the queue
+could {x} go straight after this song? | Play {x} next ; Play {x} after this song
+not at the end of the queue, {x} comes right after this | Play {x} next ; Move {x} to the top of the queue
+I promised {p} that {x} would be the next one | Play {x} next ; Queue {x}
+let this one finish, {x} can play afterwards | Play {x} next ; Play {x} after this song
+{x} would follow on nicely from this song | Play {x} next ; Add {x} to the queue
+to be followed by {x}, if you'd be so good | Play {x} next ; Queue {x}
+if {x} isn't next i'm leaving this party | Play {x} next ; Move {x} to the top of the queue
+When this song ends I want {x} after, please | Play {x} next ; Play {x} after this song
+bump {x} to the front of the line | Play {x} next ; Move {x} to the top of the queue
+how about {x} once this song is over? | Play {x} next ; Add {x} to the queue
+everybody's shouting for {x}, but don't cut this one off | Play {x} next ; Add {x} to the queue
+before I forget, {x} is up after this song | Play {x} next ; Queue {x}
+after this I'd like to hear {x} | Play {x} next ; Play {x} after this song
+is {x} coming up after this? it ought to be | Play {x} next ; Add {x} to the queue
+we'll dance to {x} the minute this is done | Play {x} next ; Queue {x}
+# 6. Add {x} to the playlist {y}
+{x} should be in the playlist {y} | Add {x} to the playlist {y} ; Save {x} to {y}
+how come {x} isn't on my {y} playlist? | Add {x} to the playlist {y} ; Put {x} in the playlist {y}
+is there room for {x} in the playlist {y}? | Add {x} to the playlist {y} ; Save {x} to the playlist {y}
+my playlist {y} isn't complete without {x} | Add {x} to the playlist {y} ; Put {x} in the playlist {y}
+heard {x} on the radio, that's one for the playlist {y} | Add {x} to the playlist {y} ; Save {x} to {y}
+I'd love to have {x} on my {y} playlist | Add {x} to the playlist {y} ; Save {x} to {y}
+wrong list, {x} belongs in the playlist {y} | Add {x} to the playlist {y} ; Put {x} in the playlist {y}
+{x} is so going on my {y} playlist | Add {x} to the playlist {y} ; Save {x} to the playlist {y}
+Please, the song {x} also in my list {y} | Add {x} to the playlist {y} ; Save {x} to {y}
+pop {x} in with the {y} songs | Add {x} to the playlist {y} ; Put {x} in {y}
+{p} says the playlist {y} has to have {x} | Add {x} to the playlist {y} ; Save {x} to the playlist {y}
+{x} deserves a place of honour in my playlist {y} | Add {x} to the playlist {y} ; Save {x} to {y}
+one more song for {y}: {x} | Add {x} to the playlist {y} ; Put {x} in {y}
+we'll want {x} in the {y} mix at the party | Add {x} to the playlist {y} ; Save {x} to {y}
+every time I run I miss {x} in my playlist {y} | Add {x} to the playlist {y} ; Save {x} to the playlist {y}
+the playlist {y} could do with a bit of {x} | Add {x} to the playlist {y} ; Put {x} in the playlist {y}
+# 7. Turn on subtitles in {x}
+I read {x} far better than I hear it | Turn on subtitles in {x} ; Set the subtitles to {x}
+can I get the words in {x} at the bottom? | Turn on subtitles in {x} ; Show {x} captions
+{p} only understands {x}, how is she supposed to follow this? | Turn on subtitles in {x} ; Set the subtitles to {x}
+not English, the subtitles should be in {x} | Turn on subtitles in {x} ; Set the subtitles to {x} ; Change the subtitle language to {x}
+I'd like to read along in {x} | Turn on subtitles in {x} ; Show {x} subtitles
+where are the {x} subs at | Turn on subtitles in {x} ; Show {x} subtitles
+{x} captions, please | Turn on subtitles in {x} ; Turn on {x} captions
+How I can have the text in {x} under the film? | Turn on subtitles in {x} ; Set the subtitles to {x}
+might one have the dialogue written out in {x}? | Turn on subtitles in {x} ; Show {x} subtitles
+we watch everything with {x} subtitles | Turn on subtitles in {x} ; Set the subtitle language to {x}
+the original sound, but with {x} underneath | Turn on subtitles in {x} ; Set the subtitles to {x}
+my {x} is rusty, seeing the words would help | Turn on subtitles in {x} ; Turn on {x} captions
+I can't understand a word they're saying | Turn on subtitles ; Turn on captions ; Show subtitles
+granddad's hearing aid has packed up, we need words on the screen | Turn on subtitles ; Turn on closed captions
+I need {x} subtitles | Turn on subtitles in {x} ; Show {x} subtitles
+any chance of subtitles in {x}? | Turn on subtitles in {x} ; Set the subtitles to {x}
+# 8. Continue watching {x}
+where were we in {x} last night? | Continue watching {x} ; Resume {x}
+I never got to the end of {x} | Continue watching {x} ; Resume {x} ; Finish watching {x}
+there's still {n} of {x} to go | Continue watching {x} ; Resume {x}
+we were right in the middle of {x} | Continue watching {x} ; Resume {x} ; Play {x} from where I left off
+could we pick up {x} where we left off? | Continue watching {x} ; Play {x} from where I left off
+dying to know how {x} ends | Continue watching {x} ; Finish watching {x}
+not from the start again, I was well into {x} | Continue watching {x} ; Resume {x} ; Play {x} from where I left off
+{x} had me on a cliffhanger, gotta see the rest | Continue watching {x} ; Resume {x} ; Finish watching {x}
+Yesterday I have seen only the half of {x} | Continue watching {x} ; Finish watching {x}
+the kids are finally down, time for the rest of {x} | Continue watching {x} ; Resume {x}
+shall we return to {x} this evening? | Continue watching {x} ; Resume {x}
+we haven't finished {x} yet | Continue watching {x} ; Finish watching {x} ; Resume {x}
+half of {x} still left | Continue watching {x} ; Resume {x}
+I paused {x} on {d} and never got back to it | Continue watching {x} ; Resume {x} ; Unpause {x}
+I want to finish {x} | Continue watching {x} ; Finish watching {x}
+{p} and I are only on episode {n} of {x} | Continue watching {x} ; Resume {x}
+# 9. Put {x} on the watch list
+{x} looks like a good film, just not tonight | Put {x} on the watch list ; Save {x} for later
+everyone keeps telling me to watch {x} | Put {x} on the watch list ; Add {x} to my list
+{x}, one for a rainy weekend | Put {x} on the watch list ; Watch {x} later ; Save {x} for later
+no time to watch {x} today, but I do want to | Put {x} on the watch list ; Save {x} for later
+could {x} wait for a free evening? | Put {x} on the watch list ; Save {x} for later ; Add {x} to my list
+still haven't seen {x}, shame on me | Put {x} on the watch list ; Add {x} to my list
+{p} swears {x} is the best thing on telly | Put {x} on the watch list ; Add {x} to my list
+lowkey need to watch {x} at some point | Put {x} on the watch list ; Watch {x} later
+{x} is for me a film for another day | Put {x} on the watch list ; Save {x} for later
+{x} is said to be well worth an evening | Put {x} on the watch list ; Add {x} to my list
+we should watch {x} some time | Put {x} on the watch list ; Watch {x} later
+the trailer for {x} got me hooked | Put {x} on the watch list ; Add {x} to my list
+I'd like to keep {x} up my sleeve for the holidays | Put {x} on the watch list ; Save {x} for later
+I only meant to save {x}, not to start it | Put {x} on the watch list ; Save {x} for later ; Bookmark {x}
+I want to watch {x} later | Put {x} on the watch list ; Watch {x} later ; Save {x} for later
+{x} came highly recommended | Put {x} on the watch list ; Add {x} to my list ; Bookmark {x}
+# 10. Renew {x}
+{x} expires on {d} | Renew {x} ; Extend {x}
+any chance I could hang on to {x}? | Renew {x} ; Extend the loan of {x}
+{x} for another {n}, please | Renew {x} ; Extend {x} by {n}
+still reading {x} | Renew {x} ; Extend the loan of {x}
+{x} has expired, the gate won't open | Renew {x} ; Extend {x}
+{x} is overdue at the library and I still need it | Renew {x} ; Extend the loan of {x}
+I need {x} a bit longer | Renew {x} ; Extend {x} ; Extend the loan of {x}
+another year of {x}, same as always | Renew {x} ; Extend {x} by another year
+{x} is due back {d} and {p} hasn't finished it | Renew {x} ; Extend the loan of {x}
+haven't even opened {x} yet, need way more time | Renew {x} ; Extend the loan of {x} ; Change the due date of {x}
+The date on {x} is over, what I have to do? | Renew {x} ; Extend {x}
+might I keep {x} a fortnight more? | Renew {x} ; Extend {x} by two weeks ; Extend the loan of {x}
+{x} is up for renewal this month | Renew {x} ; Extend {x}
+we travel on {d} and {x} won't be valid by then | Renew {x} ; Extend {x}
+two weeks weren't enough for {x}, it's thick as a brick | Renew {x} ; Extend the loan of {x}
+I haven't finished reading {x} yet | Renew {x} ; Extend the loan of {x} ; Change the due date of {x}
+# 11. Reserve {x}
+any chance you could put {x} aside? | Reserve {x} ; Place a hold on {x} ; Hold {x}
+hands off {x}, that one's mine | Reserve {x} ; Claim {x}
+don't want to miss out on {x} | Reserve {x} ; Hold {x} ; Book {x}
+keep {x} back for {p}, she's on her way | Reserve {x} for {p} ; Hold {x} for {p}
+I'd like my name down for {x} | Reserve {x} ; Place a hold on {x} ; Book {x}
+dibs on {x} | Reserve {x} ; Claim {x}
+I'd take {x} if it's still free on {d} | Reserve {x} on {d} ; Book {x} for {d}
+{x} on {d}, party of {n} | Reserve {x} on {d} for {n} people ; Book {x} on {d} for {n} people
+we need {x} for {n} on {d} | Reserve {x} on {d} for {n} people ; Book {x} for {n} people on {d}
+the one I wanted kept for me was {x}, not {y} | Reserve {x} ; Place a hold on {x}
+It is possible that {x} stays for me until {d}? | Reserve {x} until {d} ; Hold {x} until {d}
+do keep {x} by for me, I shall collect it on {d} | Reserve {x} ; Hold {x} until {d}
+I'm next in line when {x} comes back | Reserve {x} ; Place a hold on {x} ; Join the waiting list for {x}
+{p} is visiting on {d} and will need {x} | Reserve {x} on {d} ; Book {x} for {d}
+if {x} sells out i'll literally cry | Reserve {x} ; Book {x}
+how do I make sure nobody else gets {x}? | Reserve {x} ; Place a hold on {x}
+# 12. What do I still have to give back?
+I've lost track of what I borrowed | What do I still have to give back? ; Which items do I have on loan? ; Show my loans
+is there anything of yours left at my place? | What do I still have to give back? ; Which items do I have on loan?
+do I have any overdue books? | What do I still have to give back? ; Which loans are overdue?
+hope I haven't forgotten to return anything | What do I still have to give back? ; Show my current loans ; What is due back?
+the books, the films, everything I haven't returned yet | What do I still have to give back? ; Show my borrowed items
+which of my books are due? | What do I still have to give back? ; Which books are due back? ; Show my loans
+we're moving on {d} and everything borrowed has to go back first | What do I still have to give back? ; Show my borrowed items
+what stuff of yours am i still sitting on | What do I still have to give back? ; Which items do I have on loan?
+Which things I must still bring back, please? | What do I still have to give back? ; What is due back?
+have I any volumes of yours still in my possession? | What do I still have to give back? ; Which books have I borrowed?
+I thought I'd returned the lot, haven't I? | What do I still have to give back? ; Show my current loans
+how many books have I got out? | What do I still have to give back? ; How many books do I have on loan? ; Show my loans
+a list of what I've got checked out would help | What do I still have to give back? ; Show my checked out items ; Show my loans
+{p} took things out on my card, what's still missing? | What do I still have to give back? ; Show the loans on my card
+what needs to go back before {d}? | What do I still have to give back before {d}? ; What is due back before {d}?
+I'd like to know what's still on my library card | What do I still have to give back? ; Show the loans on my library card
+# 13. Renew the prescription for {x}
+my {x} will only last until {d} | Renew the prescription for {x} ; Order a repeat prescription for {x} ; Request a refill of {x}
+took my last {x} this morning | Renew the prescription for {x} ; Request a refill of {x}
+could {p} write me up for {x} again? | Renew the prescription for {x} ; Request a prescription for {x} from {p}
+my prescription for {x} has run out | Renew the prescription for {x} ; Order a repeat prescription for {x}
+no refills left on {x} | Renew the prescription for {x} ; Request a refill of {x}
+the doctor should write down {x} again, not {y} | Renew the prescription for {x} ; Order a repeat prescription for {x}
+I need a new prescription for {x} | Renew the prescription for {x} ; Order a repeat prescription for {x} ; Request a prescription for {x}
+I'm running low on {x} again | Renew the prescription for {x} ; Order a repeat prescription for {x} ; Request a refill of {x}
+My medicine {x} is soon finished, I need again a paper | Renew the prescription for {x} ; Order a repeat prescription for {x}
+all out of my {x} meds | Renew the prescription for {x} ; Request a refill of {x}
+I should be much obliged for a further supply of {x} | Renew the prescription for {x} ; Order a repeat prescription for {x} ; Request more {x}
+{p} has one strip of {x} left | Renew the prescription for {x} ; Request a refill of {x} for {p}
+without {x} the pain comes straight back | Renew the prescription for {x} ; Order a repeat prescription for {x}
+the doctor wants me to stay on {x} | Renew the prescription for {x} ; Request a follow-up prescription for {x}
+am I due another lot of {x} yet? | Renew the prescription for {x} ; Order a repeat prescription for {x} ; Request a refill of {x}
+same {x} as last time, same dose | Renew the prescription for {x} ; Order a repeat prescription for {x}
+# 14. Show me the test results
+my bloods should be back by now | Show me the test results ; Show my blood test results
+still waiting for the lab results | Show me the test results ; Show my lab results
+how was my {x} test? | Show me the results of the {x} test ; Open the {x} test results
+am I positive or negative? | Show me the test results ; Open my test result
+they took blood on {d} and I've heard nothing | Show me the test results ; Show my blood test results ; Show my lab results
+cholesterol, sugar, iron, all my lab values | Show me the test results ; Show my lab values ; Open the lab report
+lowkey stressing about my test results | Show me the test results ; Open my results
+I'd love to see my numbers from the clinic | Show me the test results ; Show my lab values
+I got a message about my results | Show me the test results ; Open my results
+are my test results in yet? | Show me the test results ; Open my results
+What says the laboratory about my blood? | Show me the test results ; Show my blood test results
+might I learn the outcome of my examination? | Show me the test results ; Show my examination results
+where are the findings? I only see the appointment | Show me the test results ; Show my findings ; Open the medical report
+{p} had a swab on {d}, is there anything yet? | Show me the test results of {p} ; Show the lab results of {p}
+is everything all right with my blood work? | Show me the test results ; Show my blood test results
+what did the test say? | Show me the test results ; Show my lab results ; Open the lab report
+# 15. Log a workout {x} of {n}
+I did {n} of {x} today | Log a workout {x} of {n} ; Record {n} of {x} ; Add an activity {x} of {n}
+I ran {n}, my knee held up | Log a run of {n} ; Record a run of {n} ; Add an activity running of {n}
+just back from {x}, {n} all told | Log a workout {x} of {n} ; Record {n} of {x}
+my watch died, but it was {n} of {x} | Log a workout {x} of {n} ; Add a manual activity {x} of {n}
+may I enter {n} of {x} in my training diary? | Log a workout {x} of {n} ; Record {n} of {x} ; Add {n} of {x} to the training diary
+{n} of {x}, done and dusted | Log a workout {x} of {n} ; Mark {n} of {x} as done
+absolutely crushed {x} today, {n} no cap | Log a workout {x} of {n} ; Add an activity {x} of {n}
+Today I have made sport, {n} of {x} | Log a workout {x} of {n} ; Record {n} of {x}
+went {x} with {p} for {n} | Log a workout {x} of {n} ; Add an activity {x} of {n}
+spent {n} on the {x} machine at the gym | Log a workout {x} of {n} ; Record {n} of {x}
+a constitutional of {n} before breakfast, {x} as ever | Log a workout {x} of {n} ; Add {x} of {n} to the training diary
+I want today's {x} to count, all {n} of it | Log a workout {x} of {n} ; Add an activity {x} of {n} for today
+we went for a {n} {x} | Log a workout {x} of {n} ; Add {x} of {n} to the training diary
+just finished {n} of {x} | Log a workout {x} of {n} ; Record {n} of {x}
+my {x} from {d} isn't in here yet, that was {n} | Log a workout {x} of {n} on {d} ; Add an activity {x} of {n} on {d}
+that was proper {x}, {n}, not a stroll | Log a workout {x} of {n} ; Record {n} of {x}
+# 16. Set the goal for {x} to {n}
+I want to get up to {n} {x} a day | Set the goal for {x} to {n} a day ; Set the daily goal for {x} to {n}
+doctor's orders, {n} of {x} every day | Set the goal for {x} to {n} a day ; Set the daily target for {x} to {n}
+my {x} goal is far too low, make it {n} | Set the goal for {x} to {n} ; Raise the goal for {x} to {n}
+would {n} be all right as my target for {x}? | Set the goal for {x} to {n} ; Set the target for {x} to {n}
+the target for {x} should read {n}, not what's there now | Set the goal for {x} to {n} ; Change the target for {x} to {n}
+by {d} I'd like to manage {n} of {x} | Set the goal for {x} to {n} by {d} ; Create a goal of {n} for {x} by {d}
+from now on {n} of {x} a day | Set the goal for {x} to {n} a day ; Set the daily goal for {x} to {n}
+gonna hit {n} {x}, watch me | Set the goal for {x} to {n} ; Change the goal for {x} to {n}
+Every day I must make {n} {x}, is my goal | Set the goal for {x} to {n} a day ; Set the daily target for {x} to {n}
+I have resolved upon {n} of {x} daily | Set the goal for {x} to {n} a day ; Set the daily goal for {x} to {n}
+{p} does {n} of {x}, so I ought to as well | Set the goal for {x} to {n} ; Change the goal for {x} to {n}
+let's aim for {n} of {x} | Set the goal for {x} to {n} ; Set the target for {x} to {n}
+anything less than {n} of {x} would be cheating | Set the goal for {x} to {n} ; Set the minimum for {x} to {n}
+I'm overdoing it with {x}, {n} will do | Set the goal for {x} to {n} ; Lower the goal for {x} to {n}
+my goal is {n} {x} | Set the goal for {x} to {n} ; Create a goal of {n} for {x}
+what if I went for {n} of {x}? | Set the goal for {x} to {n} ; Change the goal for {x} to {n}
+# 17. Enter my weight {n}
+I weigh {n} now | Enter my weight {n} ; Log my weight as {n} ; Add a weight entry of {n}
+the scale says {n} | Enter my weight {n} ; Log a weight of {n}
+{n} on an empty stomach | Enter my weight {n} ; Log my weight as {n}
+down to {n}, the diet's working | Enter my weight {n} ; Update my weight to {n}
+I've put on a few kilos, {n} it is | Enter my weight {n} ; Update my weight to {n}
+lost another two pounds, now weighing {n} | Enter my weight {n} ; Log my weight as {n}
+may I give you my new weight of {n}? | Enter my weight {n} ; Add a weight entry of {n}
+{n} is my real weight, not what it says there | Enter my weight {n} ; Change my weight to {n} ; Update my weight to {n}
+they weighed me at the clinic, {n} | Enter my weight {n} ; Record my weight as {n}
+tipping the scales at {n} | Enter my weight {n} ; Log a weight of {n}
+{n}, the holidays did me dirty | Enter my weight {n} ; Log my weight as {n}
+My weight today it is {n} | Enter my weight {n} ; Record my weight as {n}
+I am pleased to report {n} on the bathroom scales | Enter my weight {n} ; Add a weight entry of {n}
+my trousers fit again, I'm {n} | Enter my weight {n} ; Update my weight to {n}
+I'd like {n} in my weight diary for {d} | Enter my weight {n} for {d} ; Add a weight entry of {n} for {d}
+no change on the scales, still {n} | Enter my weight {n} ; Log my weight as {n}
+# 18. How many {x} are left?
+what's left of the {x}? | How many {x} are left? ; How many {x} remain?
+are the {x} nearly gone? | How many {x} are left? ; How many {x} are still available?
+have you still got enough {x} for {n} of us? | How many {x} are left? ; Are there {n} {x} available?
+we'll only come if we can get {n} {x} | How many {x} are left? ; Are there {n} {x} available?
+don't tell me the {x} are sold out already | How many {x} are left? ; Are there any {x} left?
+how low are we on {x}? | How many {x} are left? ; How many {x} remain?
+remaining {x} | How many {x} are left? ; How many {x} remain? ; Show the remaining {x}
+do you happen to know how many {x} are still there? | How many {x} are left? ; How many {x} are in stock?
+hope there's still {x} when i get there | How many {x} are left? ; How many {x} are in stock?
+I asked about the {x} we've still got, not what's gone | How many {x} are left? ; Show the remaining {x}
+are there any {x} left? | How many {x} are left? ; How many {x} are still available?
+How much {x} there is still, please? | How many {x} are left? ; How many {x} are still available?
+I trust there are still {x} enough to go round | How many {x} are left? ; How many {x} are still available?
+I've lost count of the {x} we have | How many {x} are left? ; How many {x} do we have?
+any {x} going spare? | How many {x} are left? ; How many {x} are free?
+the whole class is coming, will the {x} hold out? | How many {x} are left? ; How many {x} are in stock?
+# 19. How long does {x} take?
+will {x} be over by {t}? | How long does {x} take? ; When does {x} end?
+I've only got {n}, is {x} doable in that? | How long does {x} take? ; How much time does {x} need?
+is {x} a quick job or an all-day thing? | How long does {x} take? ; What is the duration of {x}?
+would an hour do for {x}? | How long does {x} take? ; How many hours does {x} take?
+if I start {x} at {t}, when am I done? | How long does {x} take? ; When does {x} end?
+how much time do I need for {x}? | How long does {x} take? ; How much time does {x} need?
+wish I knew how long {x} drags on | How long does {x} take? ; What is the length of {x}?
+it's the length of {x} I asked about, not the start | How long does {x} take? ; What is the length of {x}?
+how long will {x} be, i got plans | How long does {x} take? ; What is the duration of {x}?
+{x} needs how much time? | How long does {x} take? ; How much time does {x} need?
+I do hope {x} will not detain us long | How long does {x} take? ; What is the duration of {x}?
+am I looking at minutes or hours for {x}? | How long does {x} take? ; How much time does {x} take?
+{x} seems to take forever, is that normal? | How long does {x} take? ; How long does {x} usually take?
+{p} wants to know how long I'll be gone for {x} | How long does {x} take? ; What is the duration of {x}?
+does {x} take long? | How long does {x} take? ; How much time does {x} take?
+{x} from start to finish, roughly? | How long does {x} take? ; What is the total time for {x}?
+# 20. What did I do last time?
+where did I leave off? | What did I do last time? ; Where did I stop last time?
+I can't remember my last session | What did I do last time? ; Show my last session
+same as last time, but what was that? | What did I do last time? ; What was my last entry?
+any chance of jogging my memory about last time? | What did I do last time? ; Show my last session
+would be nice to see my previous entry | What did I do last time? ; Show my previous entry
+today's isn't the one I mean, it's the one before | What did I do last time? ; Show the previous session
+haven't been here for {n}, what was I up to? | What did I do last time? ; What was my last activity?
+don't want to repeat myself, so what was it on {d}? | What did I do on {d}? ; What was my entry on {d}?
+what was i even doing last time | What did I do last time? ; What was my last activity?
+What I have made the last time? | What did I do last time? ; Show my last entry
+what were we about when last we met? | What did I do last time? ; Show the last session
+last workout? | What did I do last time? ; What was my last workout? ; Show my last workout
+I've forgotten what I did last time | What did I do last time? ; Show my history
+was it {x} or {y} last time? | What did I do last time? ; What was my last entry?
+I did write it down last time, didn't I? | What did I do last time? ; Show my last notes ; What was my last entry?
+what did we do in the last lesson? | What did I do last time? ; What was covered in the last lesson? ; Show the last lesson
+# 21. Which one is the newest?
+that's last year's {x}, I meant the current one | Which {x} is the newest? ; Show the latest {x}
+what's new since I was last here? | Which one is the newest? ; What is new? ; Show the newest
+anything new? | Which one is the newest? ; What is new? ; Show new releases
+the most recent {x} | Which {x} is the newest? ; What is the latest {x}?
+which of these came out last? | Which one is the newest? ; Show the newest first
+I only ever go for the latest thing | Which one is the newest? ; Show the latest
+these look ancient, is there nothing newer? | Which one is the newest? ; Show the newest first
+can I see which {x} was added last? | Which {x} is the newest? ; What is the most recently added {x}?
+what {x} just dropped | Which {x} is the newest? ; Show new {x}
+Please, which {x} is the most new? | Which {x} is the newest? ; What is the latest {x}?
+I should like to see the last word in {x} | Which {x} is the newest? ; Show the latest {x}
+so many versions, and I need the up-to-date one | Which one is the newest? ; What is the latest version?
+mine's three years old, what's come out since? | Which one is the newest? ; Show the newest ; Show new releases
+I'd rather have the one that's only just out | Which one is the newest? ; Show the newest
+is this the latest {x}? | Which {x} is the newest? ; What is the latest {x}?
+has {p} brought out a newer {x}? | Which {x} by {p} is the newest? ; What is the latest {x} by {p}?
+# 22. How far am I with {x}?
+am I nearly done with {x}? | How far am I with {x}? ; What is my progress in {x}?
+how's my {x} coming along? | How far am I with {x}? ; What is the progress of {x}?
+it feels like {x} will never end | How far am I with {x}? ; How much of {x} is left?
+I've been at {x} for {n}, am I getting anywhere? | How far am I with {x}? ; What is my progress in {x}? ; Show my progress in {x}
+{x}, how many percent by now? | How far am I with {x}? ; What percentage of {x} is completed?
+could I see where I stand with {x}? | How far am I with {x}? ; Show my progress in {x}
+{p} keeps asking when {x} will be finished | How far am I with {x}? ; What is the progress of {x}?
+that's the whole group, I meant my own progress in {x} | How far am I with {x}? ; Show my progress in {x}
+halfway through {x}, or further? | How far am I with {x}? ; How much of {x} have I completed?
+is my {x} even half done yet | How far am I with {x}? ; What percentage of {x} is completed?
+At which point I am with {x}? | How far am I with {x}? ; What is my progress in {x}?
+how does my {x} prosper, if one may ask? | How far am I with {x}? ; What is the status of {x}?
+what's still missing before {x} is complete? | How far am I with {x}? ; What is left to do in {x}?
+I'm worried I've fallen behind with {x} | How far am I with {x}? ; What is my progress in {x}?
+there can't be much of {x} left to do | How far am I with {x}? ; How much of {x} is left?
+what have I got done on {x} so far? | How far am I with {x}? ; How much of {x} have I completed?
+# 23. What do I have to do today?
+what's on my plate today? | What do I have to do today? ; Which tasks are due today? ; Show my tasks for today
+no idea where to start today | What do I have to do today? ; Show my tasks for today
+today's to-dos | What do I have to do today? ; Show today's tasks
+do I have anything to do today? | What do I have to do today? ; What is planned for today?
+I've got a feeling I'm forgetting something today | What do I have to do today? ; What is due today?
+could I have my list for today? | What do I have to do today? ; Show my to-do list for today
+not the whole week, only what's due today | What do I have to do today? ; What is due today? ; Show today's tasks
+I want to be finished by {t}, so what is there to do? | What do I have to do today? ; Which tasks are due before {t}?
+is there anything that can't wait till tomorrow? | What do I have to do today? ; Which tasks are due today?
+brain's fried, what did i have to do today | What do I have to do today? ; Show my tasks for today
+What is for me to do today, please? | What do I have to do today? ; Which tasks are due today?
+what duties await me this day? | What do I have to do today? ; What is on my schedule today?
+with {p} away, what lands on my desk today? | What do I have to do today? ; Which tasks are assigned to me today?
+anything urgent today? | What do I have to do today? ; Which tasks are due today?
+if nothing's due today I'm going back to bed | What do I have to do today? ; What is due today?
+a quick rundown of my day | What do I have to do today? ; Show my day ; Show today's agenda
+# 24. Who is coming to {x}?
+how many chairs do I need to put out for {x}? | Who is coming to {x}? ; How many guests are coming to {x}? ; Show the guest list for {x}
+will I see any familiar faces at {x}? | Who is coming to {x}? ; Show the guest list for {x}
+hope I won't be the only one at {x} | Who is coming to {x}? ; Who else is going to {x}?
+names of everybody at {x} | Who is coming to {x}? ; Show the list of participants of {x}
+any idea who's signed up for {x}? | Who is coming to {x}? ; Who has signed up for {x}? ; Show the participants of {x}
+the caterer needs a number for {x} | Who is coming to {x}? ; How many people are coming to {x}?
+I know who's invited, but who's turning up to {x}? | Who is coming to {x}? ; Who has accepted the invitation to {x}?
+is {x} gonna be packed or just us | Who is coming to {x}? ; How many people are coming to {x}?
+At {x}, which persons they will come? | Who is coming to {x}? ; Show the guest list for {x}
+whom may we expect at {x}? | Who is coming to {x}? ; Who has accepted the invitation to {x}?
+has everyone answered about {x} yet? | Who is coming to {x}? ; Who has replied to the invitation to {x}? ; Show the replies for {x}
+it would be good to know who I'm meeting at {x} | Who is coming to {x}? ; Show the attendees of {x}
+is anyone else coming to {x}? | Who is coming to {x}? ; Who else is going to {x}?
+I'd only go to {x} if {p} is going too | Who is coming to {x}? ; Is {p} coming to {x}?
+headcount for {x} | Who is coming to {x}? ; How many people are coming to {x}?
+who's said yes to {x}? | Who is coming to {x}? ; Who has accepted the invitation to {x}? ; Show the replies for {x}
+# 25. Which grade did {p} get in {x}?
+{p} won't tell me how {x} went | Which grade did {p} get in {x}? ; What is the grade of {p} in {x}?
+what did {p} get in {x}? | Which grade did {p} get in {x}? ; What is the mark of {p} in {x}?
+another A for {p} in {x}? | Which grade did {p} get in {x}? ; What is the grade of {p} in {x}?
+am I allowed to see the {x} mark for {p}? | Which grade did {p} get in {x}? ; Show the mark of {p} in {x}
+{p} says {x} went fine, I'd like to see that in writing | Which grade did {p} get in {x}? ; Show the grade of {p} in {x}
+should I be worried about {p} in {x}? | Which grade did {p} get in {x}? ; Show the grades of {p} in {x}
+wrong kid, I meant the {x} grade for {p} | Which grade did {p} get in {x}? ; Show the grade of {p} in {x}
+{p} must have got the {x} exam back by now | Which grade did {p} get in {x}? ; What is the result of {p} in {x}?
+did {p} pass {x}? | Which grade did {p} get in {x}? ; What is the result of {p} in {x}?
+{p} totally bombed {x}, didn't she | Which grade did {p} get in {x}? ; What is the result of {p} in {x}?
+Please, which note has {p} in {x}? | Which grade did {p} get in {x}? ; What is the grade of {p} in {x}?
+I trust {p} has acquitted himself well in {x} | Which grade did {p} get in {x}? ; What is the result of {p} in {x}?
+{p} gets {m} from me if {x} is an A, so is it? | Which grade did {p} get in {x}? ; What is the grade of {p} in {x}?
+was {x} any better for {p} this time? | Which grade did {p} get in {x}? ; What is the result of {p} in {x}?
+has the teacher marked {p} down in {x} again? | Which grade did {p} get in {x}? ; What is the latest grade of {p} in {x}?
+I'd like to know how {p} did in {x} | Which grade did {p} get in {x}? ; What is the grade of {p} in {x}?
+# 26. What is for dinner / lunch on {d}?
+I'm starving, what are we having {d}? | What is for dinner {d}? ; What is on the menu {d}?
+what can I look forward to at lunch {d}? | What is for lunch {d}? ; What is on the lunch menu {d}?
+it's not {x} again on {d}, is it? | What is for dinner on {d}? ; What is on the menu on {d}?
+lunch {d}? | What is for lunch {d}? ; What is on the lunch menu {d}?
+what's {p} making for dinner {d}? | What is for dinner {d}? ; What is {p} cooking {d}?
+might one enquire what is being served on {d}? | What is for dinner on {d}? ; What is on the menu on {d}?
+that's today's menu, what about {d}? | What is for lunch {d}? ; What is on the menu {d}? ; Show the menu for {d}
+worth coming home for dinner {d}? | What is for dinner {d}? ; What is planned for dinner {d}?
+is it just leftovers {d} or something proper? | What is for dinner {d}? ; What is planned for dinner {d}?
+what we eating {d} | What is for dinner {d}? ; Which meal is planned for {d}?
+What gives it for lunch {d}? | What is for lunch {d}? ; What is on the lunch menu {d}?
+the canteen on {d}, anything decent? | What is for lunch on {d}? ; What is on the canteen menu on {d}?
+should I eat before I come {d}, or is there supper? | What is for dinner {d}? ; What is planned for dinner {d}?
+nobody told me what we're eating on {d} | What is for dinner on {d}? ; Show the meal plan for {d}
+if it's {x} on {d} I'm eating out | What is for dinner on {d}? ; Show the meal plan for {d}
+is there anything nice for dinner {d}? | What is for dinner {d}? ; What is on the menu {d}?
+# 27. What do I need for {x}?
+standing in the shop, no clue what {x} is made of | What do I need for {x}? ; What are the ingredients of {x}?
+making {x} on {d}, what should be in the house? | What do I need for {x}? ; Which ingredients does {x} need?
+have I got everything for {x}? | What do I need for {x}? ; What are the ingredients of {x}?
+{x} ingredients | What do I need for {x}? ; What are the ingredients of {x}? ; Show the ingredients of {x}
+I'd love to cook {x}, but what does it take? | What do I need for {x}? ; What are the ingredients of {x}?
+what all goes into {x} | What do I need for {x}? ; What are the ingredients of {x}?
+just what I have to buy for {x}, not the cooking | What do I need for {x}? ; Show the ingredients of {x}
+Which things I must have for {x}? | What do I need for {x}? ; What do I have to bring to {x}?
+what provisions does {x} call for? | What do I need for {x}? ; Which ingredients does {x} need?
+imma make {x}, hit me with the list | What do I need for {x}? ; What do I have to buy for {x}? ; Show the ingredients of {x}
+what should I pack for {x}? | What do I need for {x}? ; What do I have to bring to {x}? ; Show the packing list for {x}
+do I have to bring anything to {x}? | What do I need for {x}? ; What do I have to bring to {x}?
+can't turn up empty-handed at {x} | What do I need for {x}? ; What should I bring to {x}?
+is there a packing list for {x}? | What do I need for {x}? ; Show the packing list for {x}
+what does {p} have to have when {x} starts? | What do I need for {x}? ; What does {p} need for {x}?
+my bag for {x} is still empty | What do I need for {x}? ; What should I pack for {x}? ; Show the packing list for {x}
+# 28. How much of {x} do I need for {n} people?
+we'll be {n} at the table, how much {x} is that? | How much {x} do I need for {n} people? ; What amount of {x} is needed for {n} people?
+is one packet of {x} enough for {n}? | How much {x} do I need for {n} people? ; What amount of {x} is needed for {n} people?
+the recipe says {x} for four, but we're {n} | How much {x} do I need for {n} people? ; Show the amount of {x} for {n} people
+I always cook too much {x}, there are only {n} of us | How much {x} do I need for {n} people? ; Show the amount of {x} for {n} people
+{x} for {n}, how many grams? | How much {x} do I need for {n} people? ; How many grams of {x} are needed for {n} people?
+how many pounds of {x} should I get for {n}? | How much {x} do I need for {n} people? ; How many pounds of {x} are needed for {n} people?
+any way to work out the {x} for {n} guests? | How much {x} do I need for {n} people? ; Calculate the amount of {x} for {n} guests
+that's the {x} for one person, I'm feeding {n} | How much {x} do I need for {n} people? ; Show the amount of {x} for {n} people
+I'd hate to be short of {x} with {n} coming | How much {x} do I need for {n} people? ; What amount of {x} is needed for {n} people?
+{p} and the kids are eating with us, so {x} for {n} | How much {x} do I need for {n} people? ; Show the amount of {x} for {n} people
+how much {x} does a party of {n} even eat | How much {x} do I need for {n} people? ; Calculate the amount of {x} for {n} people
+For {n} persons I take how much {x}? | How much {x} do I need for {n} people? ; What amount of {x} is needed for {n} people?
+what quantity of {x} would suffice for {n}? | How much {x} do I need for {n} people? ; What quantity of {x} is needed for {n} people?
+I can never judge the amount of {x} for {n} | How much {x} do I need for {n} people? ; Show the amount of {x} for {n} people
+how much {x} for {n}? | How much {x} do I need for {n} people? ; Calculate the amount of {x} for {n} people
+do I have to double the {x} for {n}? | How much {x} do I need for {n} people? ; Show the amount of {x} for {n} people
+# 29. Do we still have {x}?
+do I need to pick up {x} at the store? | Do we still have {x}? ; Is {x} in stock?
+is the {x} all gone? | Do we still have {x}? ; Is there any {x} left?
+there should be some {x} left somewhere | Do we still have {x}? ; Is there any {x} left?
+any {x} in the cupboard? | Do we still have {x}? ; Is there any {x} left? ; Is {x} in the pantry?
+is there any {x} left? | Do we still have {x}? ; How much {x} is left?
+did {p} finish off the {x}? | Do we still have {x}? ; Is there any {x} left?
+I'd rather not buy {x} twice | Do we still have {x}? ; Is {x} in the pantry?
+I meant whether we've got {x}, not what it costs | Do we still have {x}? ; Is {x} in stock?
+pls tell me we have {x} | Do we still have {x}? ; Is {x} in stock?
+At home we have still {x}? | Do we still have {x}? ; Is {x} in the pantry?
+might there be a morsel of {x} left in the larder? | Do we still have {x}? ; Is there any {x} left? ; Is {x} in the pantry?
+want to bake tonight, provided there's {x} | Do we still have {x}? ; Is {x} in the pantry?
+I could have sworn we had {x} | Do we still have {x}? ; Is {x} in the pantry?
+are we out of {x}? | Do we still have {x}? ; Is there any {x} left?
+have we got any {x}? | Do we still have {x}? ; Is there any {x} left? ; Is {x} in stock?
+saw {x} in the fridge on {d}, or has somebody eaten it? | Do we still have {x}? ; Is {x} in the fridge?
+# 30. What is the best before / which has to be used first?
+is {x} still good? | What is the best-before date of {x}? ; When does {x} expire? ; Is {x} still safe to eat?
+{x} smells a bit funny, how old is it? | What is the best-before date of {x}? ; When does {x} expire?
+can't read the date on {x} | What is the best-before date of {x}? ; What is the expiry date of {x}?
+how long will {x} keep? | What is the best-before date of {x}? ; How long does {x} keep?
+I'd rather not poison {p} with {x} | What is the best-before date of {x}? ; Is {x} still good?
+lowkey scared to eat {x} | What is the best-before date of {x}? ; Is {x} still good?
+Until which day is {x} good? | What is the best-before date of {x}? ; When does {x} expire?
+has the {x} turned sour, do you suppose? | What is the best-before date of {x}? ; Is the {x} still good?
+when does {x} go off? | What is the best-before date of {x}? ; When does {x} expire?
+the use-by date of {x}, not the price | What is the best-before date of {x}? ; What is the use-by date of {x}?
+what's gonna go bad first? | Which has to be used first? ; What expires first? ; Which items expire soon?
+the fridge is bursting, what won't last the week? | Which has to be used first? ; Which items expire this week?
+I hate throwing food away, so oldest first | Which has to be used first? ; What expires first? ; Show items that expire soon
+which {x} should I open first? | Which {x} has to be used first? ; Which {x} expires first?
+what has to be eaten before we leave on {d}? | Which has to be used before {d}? ; What expires before {d}?
+anything in there that needs eating up today? | Which has to be used first? ; What expires today?
