@@ -34,6 +34,9 @@ const PACE = {fast: {gap: 0, glide: 0, after: 60}, human: {gap: 650, glide: 450,
 
 const E = globalThis.E = {
   tasks: [], facts: [], rules: '', autos: [], rev: {}, steps: {},  // steps: what other files add to exec(), by type
+  // what other files add to a mission: skills for orders, readers for questions. {name, at, run: async (t, M, H, text) => null when it is none of theirs}; the smallest `at` comes first (mission.js)
+  skills: [], askers: [],
+  skill(k) { E.skills.push(k); E.skills.sort((a, b) => (a.at || 50) - (b.at || 50)); }, asker(k) { E.askers.push(k); E.askers.sort((a, b) => (a.at || 50) - (b.at || 50)); },
   set: {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', showRules: true, group: true, real: true, ways: true, timeout: 6, sites: {}},  // perm, grid and guard: see limits.js
   tally: {day: '', n: 0},  // how many things went out today
   listeners: new Set(),

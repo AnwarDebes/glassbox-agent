@@ -24,4 +24,5 @@
       // the list is made, but the thing is not in it yet
       if (L && L.front) { const z = pick(); if (z && !(z.checked || z.on)) { await press(z, 'Choose ' + q_(H.label(z)), 'It is the new list'); await see(); } } }
     if (L && L.front && !L.front.menu) { const e = L.cands.filter(c => c.f && !c.disabled && ['button', 'other'].includes(c.kind) && DONE_.test(H.label(c))).sort((a, b) => /close/i.test(H.label(a)) - /close/i.test(H.label(b)))[0]; if (e) { await press(e, 'Press ' + q_(H.label(e)), 'The list is chosen'); await see(); } } const err = L ? H.errors(L, before) : []; if (err.length) return fail('The page says: ' + err[0]); const rec = L && H.receipt(L, before); return {ok: true, said: typeof rec === 'string' && rec || q_(name) + ' is saved to ' + q_(list)}; };
+  E.skill({name: 'save', at: 50, run: E.saveWork});
 }

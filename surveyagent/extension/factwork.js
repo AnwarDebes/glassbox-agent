@@ -16,4 +16,6 @@
       if (X.L.front && !X.L.front.menu && !read(X.L)) { /* the box had nothing: it is put away before the next door */ const more = X.L.cands.some(c => c.f && use.some(f => gbxFactDoor(f.f, H.label(c)) > 0.7)); if (!more) { await H.closeFront(X.L); await H.see(); } } }
     if (X.L && X.L.front) { await H.closeFront(X.L); await H.see(); } return best && best.v >= 0.56 ? best : null; };
   E.factSay = r => r.yes !== undefined || r.type === 'yesno' ? (r.yes ? 'Yes' : 'No') + ', the page says \u201c' + r.says + '\u201d.' : r.value + (low(r.says) !== low(r.value) && r.says.length < 130 ? ' (' + r.says + ')' : '');
+  E.asker({name: 'fact', at: 50, run: async (t, M, H, text) => { const r = await E.factAsk(t, M, H, text, {here: true, min: 0.72, good: 0.8}); return r && {value: E.factSay(r)}; }});
+  E.asker({name: 'fact-look', at: 50, late: true, run: async (t, M, H, text) => { const r = await E.factAsk(t, M, H, text, {}); return r && (r.stop ? r : {value: E.factSay(r)}); }});
 }
