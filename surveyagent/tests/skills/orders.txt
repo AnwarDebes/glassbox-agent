@@ -1,0 +1,938 @@
+# Orders for the pages that the writers of the skills made for themselves: page | order | what must (and must not) have happened
+# python tests/run_skills.py [part of a page or order ...] [-v]
+
+# Timetables, meal plans, shifts, courses, habits: everything that stands in a week
+week_apps/index?v=shifts | Move Tom's Tuesday shift to Wednesday | saved Tom Wed, !deleted, !Tom Tue
+week_apps/index?v=shifts | Take Mia off on Friday | deleted Mia Fri, !saved
+week_apps/index?v=shifts | Move Raj's shift from Tuesday to Saturday | !saved, !deleted, =Saturday
+week_apps/index?v=shifts | When does Mia start on Monday? | =7:00, !saved
+week_apps/index?v=shifts | Who is working on Tuesday? | =Tom, =Raj, =!Mia
+week_apps/index?v=train | Put a swim on Friday | added Swim on Fri, !deleted, !changed
+week_apps/index?v=train | Move the tempo run to Thursday | changed Tempo run to Thu, !deleted, !added
+week_apps/index?v=train | Take the rowing off the plan | deleted Rowing, !changed
+week_apps/index?v=train | Which days are rest days? | =Wednesday, =Friday, =!Monday
+week_apps/index?v=meals | Put the chilli on Thursday evening | saved, Thu dinner=Chilli, !Thu lunch=Chilli
+week_apps/index?v=meals | Swap Monday's and Tuesday's dinner | Mon dinner=Curry, Tue dinner=Pasta, Mon lunch=Soup
+week_apps/index?v=meals | Take Friday's dinner off the plan | saved, !Fri dinner, Fri lunch=Soup
+week_apps/index?v=meals | Move the pizza to Sunday evening | Sun dinner=Pizza, !Fri dinner
+week_apps/index?v=meals | What's for dinner on Saturday? | =Ramen, !saved
+week_apps/index?v=meals | On which evenings is nothing planned? | =Thursday, =Sunday, =!Friday, !saved
+week_apps/index?v=chores | Put Zoe down for the dishes on Friday | Dishes Fri: Zoe
+week_apps/index?v=chores | Who does the bins on Monday? | =Finn
+week_apps/index?v=chores | Put me down for the vacuuming on Tuesday | Vacuuming Tue: Kit
+week_apps/index?v=chores | Put Ann down for the dishes on Tuesday | !Dishes, =Finn
+week_apps/index?v=chores | When am I on dishes? | =Wednesday
+week_apps/index?v=tasks | Add "Call grandma" on Thursday | added Call grandma on Thu
+week_apps/index?v=tasks | Tick off the laundry | ticked Laundry, !deleted
+week_apps/index?v=tasks | Move the laundry to Saturday | changed Laundry to Sat, !deleted
+week_apps/index?v=tasks | Take the car wash off Saturday | deleted Wash the car, !deleted Clean
+week_apps/index?v=tasks | What's on on Thursday? | =dentist
+week_apps/index?v=tasks | Move the dentist to Friday | changed Book the dentist to Fri
+week_apps/index?v=hall | When is basketball? | =Tuesday, =19:00
+week_apps/index?v=hall | Who coaches judo? | =Sato
+week_apps/index?v=hall | Is there anything on Wednesday? | =No
+week_apps/index?v=hall | When does the family gym start on Saturday? | =10:00
+week_apps/index?v=meals | Change Monday's dinner to the pizza | Mon dinner=Pizza, Mon lunch=Soup, Fri dinner=Pizza
+week_apps/index?v=meals | Put the ramen on Wednesday evening | !saved, =Omelette
+week_apps/index?v=meals | Put the curry on Sunday | !saved, =lunch, =dinner
+week_apps/index?v=meals | The salad on Sunday for lunch and the soup on Saturday for lunch | Sun lunch=Salad, Sat lunch=Soup
+week_apps/index?v=meals | If nothing is planned for Thursday evening, put the fish cakes there, otherwise leave it alone | Thu dinner=Fish cakes
+week_apps/index?v=tasks | Put "Water the plants" on Sunday | added Water the plants on Sun
+week_apps/index?v=train | Skip the long ride on Sunday | deleted Long ride
+week_canteen/index | What did I choose for Tuesday? | =Risotto, =!Carrot, !lunch
+week_canteen/index | What am I having on Thursday? | =Goulash, =!Salmon, !lunch
+week_canteen/index | Is there soup on Wednesday? | =Yes, !lunch
+week_canteen/index | What can I get on Friday? | =Pumpkin soup, =Fish and chips, =Mac and cheese, !lunch
+week_canteen/index | For which days have I not chosen anything? | =Mon, =Wed, =!Tue, !lunch
+week_canteen/index | I'll have the aubergine curry on Wednesday | lunch Wed Aubergine curry, !lunch Tue, !lunch Mon, !lunch Thu, !lunch Fri
+week_canteen/index | Take the soup on Wednesday and Thursday | lunch Wed Onion soup, !lunch Tue, !lunch Mon, !lunch Fri, !no lunch
+week_canteen/index | No lunch for me on Friday | no lunch Fri, !lunch Thu, !no lunch Thu, !no lunch Tue
+week_canteen/index | Change Tuesday to the pasta bake | lunch Tue Pasta bake, !no lunch, !lunch Wed, !lunch Mon
+week_canteen/index | Something vegan on Monday, but no soup | lunch Mon Falafel bowl, !Potato, !lunch Tue
+week_canteen/index?view=week | What is there on Thursday? | =Goulash, !lunch
+week_canteen/index | Choose the salmon salad on Thursday and leave the other days as they are | lunch Thu Salmon salad, !no lunch, !lunch Tue, !lunch Fri
+week_chores/index | Who cooks on Tuesday? | =Arne, =!Tilda, !instead
+week_chores/index | Whose turn is it to do the dishes on Friday? | =Bo, !instead
+week_chores/index | Who takes out the bins on Wednesday? | =Bo, !instead
+week_chores/index | When does Bo have football? | =Tue, =Thu, !instead
+week_chores/index | Does Runa have choir on Monday? | =Yes, !instead
+week_chores/index | What does Runa have on Saturday? | =Match, !instead
+week_chores/index | Is there anything for the children on Sunday? | =No, !instead
+week_chores/index | Who walks the dog on Thursday? | =Arne, !instead
+week_classes/index | What time is yoga on Saturday? | =10.00, !booked, !waiting
+week_classes/index | Who teaches spinning on Thursday? | =Marek, !booked
+week_classes/index | When is the pool open on Wednesday? | =6.30, =21.00, !booked
+week_classes/index | Is the sauna open on Sunday? | =No, !booked
+week_classes/index | How late is the gym open on Saturday? | =20.00, !booked
+week_classes/index?view=hours | When does the pool close on Friday? | =19.00, !booked
+week_classes/index?view=classes | Is there a class on Sunday? | =No, !booked
+week_classes/index?view=classes | Where is boxing on Friday? | =Hall, !booked
+week_classes/index?view=classes | What's on on Tuesday evening? | =Aqua fit, =!Pilates, !booked
+week_classes/index?view=classes | Is pilates on this Friday? | =No/=Cancelled, !booked
+week_classes/index?view=classes | When is yoga for backs? | =Wednesday, =18.45, =!Saturday, !booked
+week_classes/index?view=classes | Which day has the most classes? | =Wednesday/=Monday, !booked
+week_classes/index?view=hours | Can I go to the sauna on Friday? | =Yes, =15.00, !booked
+week_classes/index?view=classes | How many classes does Ingrid give this week? | =5/=4, !booked
+week_classes/index?view=classes | Book me in for spinning on Thursday | booked Spinning Thu, !waiting, !cancelled
+week_classes/index?view=classes | Sign me up for yoga on Monday evening | booked Yoga flow Mon, !waiting
+week_classes/index | Reserve a place in pilates on Tuesday | booked Pilates Tue, !waiting
+week_classes/index?view=classes | Book the spinning class on Monday | !booked, !waiting, =full
+week_classes/index?view=classes | Put me on the waiting list for spinning on Monday | waiting for Spinning Mon, !booked
+week_classes/index?view=classes | Book me a place in pilates on Friday | !booked, !waiting, =cancelled
+week_classes/index?view=classes&mine=6 | Cancel my spot in Wednesday's boxing | cancelled Boxing Wed, !booked
+week_classes/index?view=classes&mine=6 | Book boxing on Wednesday | !cancelled, !booked, !waiting
+week_college/index | What do I have first on Monday? | =Chemistry, =!Geography
+week_college/index | When does school finish on Wednesday? | =1:15/=13:15
+week_college/index | When do I have to be there on Tuesday? | =9:05
+week_college/index?view=classes | Which room is geography in on Thursday? | =0.11, =!Lab
+week_college/index?view=classes | Who teaches physics? | =Ives
+week_college/index?view=classes | Do I have Spanish on Tuesday? | =No
+week_college/index?view=classes | Is there sport on Tuesday? | =Yes
+week_college/index | How many lessons do I have on Friday? | =3
+week_college/index?view=classes | What do I have after lunch on Monday? | =Mathematics
+week_college/index?view=classes | What's on at 10:10 on Thursday? | =Physics
+week_college/index | When is the chemistry exam? | =Wednesday, =12:30
+week_college/index?view=classes | Where is sports on Tuesday next week? | =Pool, =!Hall
+week_college/index | What's for lunch on Thursday? | =Vegetable stew, =Turkey wrap, =!Fish
+week_college/index?view=classes | Which day do I have no maths? | =Thursday
+week_college/index?view=classes | Is Spanish on Friday cancelled? | =Yes
+week_conflict/index?c=ask | Swap Tuesday's and Thursday's dinner | Tue dinner=Beef tacos; Wed, Thu dinner=Chicken curry, !replaced, !took
+week_conflict/index?c=no | Swap Tuesday's and Thursday's dinner | Tue dinner=Beef tacos; Wed, Thu dinner=Chicken curry, !replaced, !took
+week_conflict/index?c=over | Swap Tuesday's and Thursday's dinner | Tue dinner=Beef tacos; Wed, Thu dinner=Chicken curry
+week_conflict/index?c=both | Swap Tuesday's and Thursday's dinner | Tue dinner=Beef tacos; Wed, Thu dinner=Chicken curry
+week_conflict/index?c=over&full=1 | Swap Tuesday's and Thursday's dinner | !moved, !threw, !now
+week_conflict/index?c=over | Move the lentil soup to Tuesday evening | !moved, !threw, !now, =Chicken curry
+week_conflict/index?c=over | Move the lentil soup to Saturday evening | Sat dinner=Lentil soup, !threw
+week_conflict/index?c=ask | Change Wednesday's dinner to the fish pie | Wed dinner=Fish pie, !Mon dinner=Fish pie
+week_conflict/index?c=ask | Change Wednesday's dinner to the lobster | !took, !now, !added
+week_conflict/index?c=ask | Put the pumpkin gnocchi on Friday evening | !added, !took, !now, =Leek tart
+week_conflict/index?c=ask | Put the pumpkin gnocchi on Sunday evening | added Pumpkin gnocchi, Sun dinner=Pumpkin gnocchi, !took
+week_courses/index | When is the pottery course? | =Monday, =19:00, !booked
+week_courses/index | Who teaches Italian on Thursday? | =Giulia, !booked
+week_courses/index?view=courses | What's on on Tuesday? | =Drawing, =Spanish, =!Pottery, !booked
+week_courses/index?view=courses | Is there a course on Friday? | =No, !booked
+week_courses/index | Where is chair yoga? | =Hall, !booked
+week_courses/index?view=courses | When does Spanish finish on Tuesday? | =20:00, !booked
+week_courses/index | Is there Italian on Monday? | =Yes, !booked
+week_courses/index?view=courses | How many courses does Ivo Stern give? | =2, !booked
+week_habits/index | Did I meditate on Wednesday? | =Yes, !filled, !emptied
+week_habits/index | Did I read on Tuesday? | =No, !filled, !emptied
+week_habits/index | I drank enough water on Friday, tick it off | filled Drink water on Fri, !emptied
+week_habits/index | Tick off the walk for Saturday and Sunday | filled Go for a walk on Sat, filled Go for a walk on Sun, !emptied
+week_habits/index | How often did I go for a walk this week? | =5, !filled
+week_habits/index | On which days did I read last week? | =Mon, =Wed, =Fri, =Sun, =!Tue, !filled
+week_habits/index | I did not drink enough on Thursday after all, take the tick away | emptied Drink water on Thu, !filled
+week_hours/index?v=baths | Is the pool open on Saturday at 5 pm? | =Yes, !ticket
+week_hours/index?v=baths | Until when is the gym open on Sunday? | =23:00, !ticket
+week_hours/index?v=baths | When does the pool open on Mondays? | =6:30, !ticket
+week_hours/index?v=baths | Is the sauna open on Mondays? | =No, !ticket
+week_hours/index?v=branches | Is the shop in Millgate open on Sundays? | =No, !cart, !repair
+week_hours/index?v=branches | Which shops are open on Sunday? | =Riverside, =!Millgate, !cart
+week_hours/index?v=branches | When does the Riverside shop close on Saturday? | =18:00, !cart
+week_hours/index?v=branches | Is the station shop open at 7:30 on Wednesday? | =Yes, !cart
+week_hours/index?v=garden | Is the garden open on Mondays in winter? | =No, !ticket
+week_hours/index?v=garden | Is the garden open on Mondays in summer? | =Yes, !ticket
+week_hours/index?v=garden | When does the garden close on Wednesdays in July? | =19:00, !ticket
+week_hours/index?v=dentist | Is the practice open on Tuesday at 1 pm? | =No, !booked
+week_hours/index?v=dentist | Are you open on Thursday evening? | =Yes, !booked
+week_hours/index?v=dentist | When are you open on Tuesday? | =8 am, =12, =2 pm, =6 pm, !booked
+week_hours/index?v=dentist | Are you open on Friday afternoon? | =Yes, =2 pm, !booked
+week_hours/index?v=dentist | Are you open on Saturdays? | =No, !booked
+week_hours/index?v=bakery | Are you open on Sunday morning? | =Yes, !cart, !ordered
+week_hours/index?v=bakery | On which day is the bakery closed? | =Monday, =!Tuesday, !cart
+week_hours/index?v=bakery | When do you close on Saturdays? | =13:00, !cart
+week_hours/index?v=town | Is the registry office open on Wednesday? | =No, !request
+week_hours/index?v=town | When is the citizens' office open on Tuesdays? | =8 am, =6 pm, !request
+week_hours/index?v=town | Is the recycling yard open on Saturday at 5 pm? | =No, !request
+week_hours/index?v=town | Which office is open on Thursday? | =Registry, !request
+week_hours/index?v=market | Are you open on Mondays? | =No, !basket
+week_hours/index?v=market | Until when are you open on Fridays? | =6 pm, !basket
+week_hours/index?v=market | What are your opening hours? | =Tuesday, =Saturday, =9 am, !basket
+week_marathon/index | What do I run on Thursday? | =10 km steady, =!11 km, !done
+week_marathon/index | What's planned for Tuesday next week? | =Hills, =!9 km, !done
+week_marathon/index | How far is the long run on Sunday? | =20 km, !done
+week_marathon/index | Do I have strength on Wednesday? | =Yes, !done
+week_marathon/index | What did I do on Thursday last week? | =800, !done
+week_marathon/index?view=tips | What's on the plan for Saturday next week? | =Swim, !done
+week_marathon/index | Tick off Tuesday's run | done 9 km easy on Tuesday of week 5, !rest, !week 6
+week_menuweek/index | What's for supper on Thursday? | =Prawn noodles, !moved, !took, !swapped
+week_menuweek/index?view=dishes | What are we eating on Tuesday evening? | =Roast chicken, =!Porridge, !planned
+week_menuweek/index | Which evening is still free? | =Saturday, =!Sunday, !planned
+week_menuweek/index | Is there soup on Friday? | =Yes, !planned, !moved
+week_menuweek/index | Do we have pancakes on Wednesday? | =No, !planned, !moved
+week_menuweek/index | How many people are coming for supper on Sunday? | =6, !on Sunday
+week_menuweek/index | What did we have for supper on Monday last week? | =Chicken pie, =!Lentil, !moved
+week_menuweek/index | What's planned for next Tuesday? | =Trout, =!Roast, !moved
+week_menuweek/index | Put the bean chilli on Saturday evening | planned Bean chilli for Saturday supper, !next week, !moved, !took, !replaced
+week_menuweek/index?view=dish/9 | We want to eat this on Saturday night | planned Bean chilli for Saturday supper, !moved, !took, !replaced, !listed
+week_menuweek/index | Move the lasagne to Saturday evening | moved Vegetable lasagne to Saturday supper, !swapped, !replaced, !took
+week_menuweek/index | Take Friday's supper off the menu | took Sausages with mash off Friday supper, !Pea soup, !moved
+week_menuweek/index | Swap Monday's and Sunday's supper and leave the breakfasts alone | swapped Lentil soup with Chicken pie/swapped Chicken pie with Lentil soup, !Porridge, !Pancakes, !moved
+week_menuweek/index | There are only two of us on Tuesday evening | Roast chicken on Tuesday supper for 2, !moved, !took
+week_menuweek/index | Move the pea soup to Thursday evening | !moved, !swapped, !replaced, !took, =Prawn noodles
+week_menuweek/index | Put the trout on Sunday evening | !planned, !replaced, !took, =Chicken pie
+week_oskar/index | When does Oskar finish school on Friday? | =12:20, !done, !absent
+week_oskar/index | Does Oskar have PE on Wednesday? | =No, !done, !absent
+week_oskar/index | Oskar should get the pizza without ham on Friday | lunch Oskar Fri Cheese pizza, !lunch Mila, !Ham pizza
+week_oskar/index | Choose the lasagne for Oskar on Wednesday | lunch Oskar Wed Vegetable lasagne, !lunch Mila
+week_oskar/index | Change Oskar's lunch on Wednesday to the lasagne | lunch Oskar Wed Vegetable lasagne, !lunch Mila, !absent
+week_oskar/index | Has Oskar got a test on Friday? | =Yes, !done
+week_oskar/index | What does Oskar have after lunch on Monday? | =Science, =!Maths, !done
+week_oskar/test_wed | When is Mila's maths test? | =Wednesday, =!Thursday
+week_pocket/index | What's planned for Thursday? | =Push day, =Stretching, !planned, !moved
+week_pocket/index | What do I have to do on Tuesday next week? | =Hill sprints, !planned, !moved
+week_pocket/index | Is anything planned for Wednesday? | =No, !planned, !moved
+week_pocket/index | On which days is nothing planned? | =Wed, =Sat, =!Tuesday, !planned
+week_pocket/index | When is the tempo run? | =Tuesday, !planned, !moved
+week_pocket/index | Put a swim on Saturday | planned Swim on Saturday, !next week, !moved, !deleted
+week_pocket/index | Move the easy ride to Wednesday | moved Easy ride from Friday to Wednesday, !deleted, !planned
+week_pocket/index | Take the stretching off Thursday | deleted Stretching on Thursday, !Push, !moved
+week_rota/index | Who is working on Sunday? | =Tom, =Olaf, =!Lea, =!Priya, !deleted
+week_rota/index | When does Lea start on Friday? | =17:00, !deleted, !changed
+week_rota/index | When do I finish on Thursday? | =17:00, !deleted
+week_rota/index | Is Tom working on Friday? | =No, !new shift
+week_rota/index | Does Priya work on Saturday? | =Yes, !deleted
+week_rota/index | When is Olaf off? | =Thu, =Sat, =!Friday, !deleted
+week_rota/index | How many shifts does Lea have this week? | =5, !deleted
+week_rota/index | Where am I working on Tuesday? | =Floor, !deleted
+week_rota/index?view=mine | When do I start on Monday next week? | =09:00/=9, =!11:00, !offered
+week_rota/index?view=team | Who works in the kitchen on Wednesday? | =Olaf, =!Tom, !deleted
+week_rota/index | Move my Tuesday shift to Wednesday | moved Nadia from Tue to Wed 14:00-22:00, !deleted, !swapped
+week_rota/index | Take Tom off on Saturday | deleted Tom Sat, !deleted Lea, !deleted Priya
+week_rota/index | Swap my Thursday shift with Olaf's Friday shift | swapped Nadia Thu with Olaf Fri/swapped Olaf Fri with Nadia Thu, !deleted, !moved
+week_rota/index | Move Lea's Wednesday shift to Thursday | !moved, !deleted, !swapped, =Thursday
+week_rota/index | How long is my shift on Saturday? | =8, !deleted
+week_tray/index | Choose the lentil bake on Tuesday | meal Tue Lentil bake, sent the order, !meal Mon, !meal Wed, !meal Thu, !meal Fri
+week_tray/index | No meal on Thursday, please | meal Thu No meal, sent the order, !meal Tue, !meal Fri
+week_tray/index | What did I choose for Wednesday? | =Vegetable korma, !sent, !meal
+week_tray/index | Which days still have no meal? | =Tuesday, =Thursday, =!Monday, !sent
+week_tray/index | What can the kids have on Friday? | =Fish fingers, =Cheese omelette, !sent
+week_tray/index?view=care | Is there play on Tuesday? | =Yes, !care
+week_tray/index?view=care | Put Bea down for homework club on Wednesday | care Homework club Mon + Homework club Wed + Play Tue + Play Thu
+week_tray/index | Change Monday to the pasta and Friday to the omelette, but don't send it yet | !sent, !meal
+week_ward/index | Who is on duty on Wednesday evening? | =Olga Brand, !Ada on, !Ada off
+week_ward/index | Who does the night on Thursday? | =Suri Vale, !Ada on, !Ada off
+week_ward/index | When am I on duty? | =Monday, =Thursday, =Friday, !Ada on, !Ada off
+week_ward/index | Is anybody there on Sunday night? | =No, !Ada on
+week_ward/index | Put me down for the late shift on Tuesday | Ada on Tuesday Late, !Ada off, !Sunday
+week_ward/index | Take me off the early shift on Thursday | Ada off Thursday Early, !Ada on
+week_ward/index | Which shifts are still open on Sunday? | =Late, =Night, !Ada on
+week_weeklist/index | What do I have to do on Wednesday? | =present, =plants, !moved, !deleted
+week_weeklist/index | Move the plumber to Thursday | moved Call the plumber from Monday to Thursday, !deleted
+week_weeklist/index | Put "Fetch the parcel" on Friday | wrote Fetch the parcel on Friday, !deleted
+week_weeklist/index | Tick off the windows on Saturday | ticked Clean the windows on Saturday, !moved, !deleted
+week_weeklist/index | Take the library books off Monday | deleted Return the library books on Monday, !plumber
+week_weeklist/index | Is anything planned for Thursday? | =No, !wrote
+week_weeklist/index | Add watering the garden on Sunday | wrote, garden on Sunday, !moved, !deleted
+week_weeklist/index | Which day is still free? | =Thursday, =Sunday, !wrote
+week_zoo/index?v=care | When does Marta work on Thursday? | =14, =22, !offered
+week_zoo/index?v=care | Who works on Sunday? | =Jonas, =Priya, =!Marta
+week_zoo/index?v=care | Is Jonas off on Monday? | =Yes
+week_zoo/index?v=care | Who has the night shift on Tuesday? | =Priya, =!Marta, =!Jonas
+week_zoo/index?v=pool | When is water polo? | =Tuesday, =Thursday, =17:30
+week_zoo/index?v=pool | What is on at 9 on Wednesday? | =Aqua aerobics, =!Parents
+week_zoo/index?v=pool | Can I go lane swimming on Saturday? | =No
+week_zoo/index?v=pool | What's the last thing on Friday? | =Diving
+week_zoo/index?v=cards | What's for dinner on Wednesday? | =Vegetable curry, =!Leftovers
+week_zoo/index?v=cards | On which day is there no lunch yet? | =Thursday, =!Friday
+week_zoo/index?v=cards | When are we having pizza? | =Saturday
+week_zoo/index?v=cards | What do we eat for lunch on Sunday? | =Roast chicken, =!Waffles
+week_zoo/index?v=pills | Did I take the vitamin D on Tuesday? | =No
+week_zoo/index?v=pills | Have I taken the iron tablet on Thursday? | =Yes
+week_zoo/index?v=pills | On which days did I take the vitamin D? | =Monday, =Wednesday, =!Tuesday
+week_zoo/index?v=bins | When is the paper collected? | =5 January/=Tuesday, =!30
+week_zoo/index?v=bins | When do they pick up the garden waste? | =31
+week_zoo/index?v=lessons | What does 6C have first on Wednesday? | =English
+week_zoo/index?v=lessons | Who teaches geography? | =Rao
+week_zoo/index?v=lessons | How many lessons are there on Thursday? | =3
+week_zoo/index?v=lessons | Is there art on Friday? | =No
+week_zoo/index?v=myshifts | When do I start on Wednesday? | =14:00
+week_zoo/index?v=myshifts | Where am I working on Saturday? | =Bar
+week_zoo/index?v=myshifts | Do I work on Friday? | =No, !offered
+week_zoo/index?v=myshifts | How many shifts do I have this week? | =4
+week_zoo/index?v=libs | When does the children's library close on Friday? | =12:00
+week_zoo/index?v=libs | Is the reading room open on Monday? | =No
+week_zoo/index?v=libs | How long is the main library open on Thursday? | =20:00/=11 hours
+week_zoo/index?v=libs | Until when is the main library open on Wednesday? | =13:00
+week_zoo/index?v=family | What does Nils have on Thursday? | =Football
+week_zoo/index?v=family | When is Ebba's piano lesson? | =Monday, =16:00
+week_zoo/index?v=family | Where is Dad on Wednesday? | =Leeds
+week_zoo/index?v=family | Does Ebba have anything on Friday? | =No
+week_zoo/index?v=surgery | When does the practice open in the afternoon on Thursday? | =15:00
+week_zoo/index?v=surgery | Is the surgery open on Wednesday afternoon? | =No
+week_zoo/index?v=surgery | Until when are they open on Friday? | =13:00
+week_zoo/index?v=menu | What's for lunch on Thursday? | =goulash
+week_zoo/index?v=menu | On which day do they have fish? | =Friday
+week_zoo/index?v=dayview | What do I have on Thursday? | =Marketing, =Law, =Spanish
+week_zoo/index?v=dayview | When is my first class on Monday? | =9:00
+week_zoo/index?v=dayview | Which room is economics in? | =Hall B
+week_zoo/index?v=grid | When is anatomy? | =Monday, =Wednesday
+week_zoo/index?v=grid | Where is chemistry? | =Lab 1
+week_zoo/index?v=grid | When do I finish on Wednesday? | =17:00
+week_zoo/index?v=grid | Is there anything on Thursday? | =No
+week_zoo/index?v=lines | What do I have to do on Wednesday? | =400
+week_zoo/index?v=lines | When is the long run? | =Sunday
+week_zoo/index?v=lines | On which days do I rest? | =Monday, =Thursday, =Saturday, =!Sunday
+week_zoo/index?v=volunteer | Who is cooking on Thursday? | =Tim, !helps
+week_zoo/index?v=volunteer | Is anybody serving on Thursday? | =No, !helps
+week_zoo/index?v=volunteer | Put me down for cooking on Tuesday | helps Cooking.Tue, !Serving, !Washing
+week_zoo/index?v=volunteer | When am I serving? | =Friday, !helps
+week_zoo/index?v=tv | When is volleyball? | =Tuesday, =18:30
+week_zoo/index?v=tv | What's on on Wednesday evening? | =Judo, =Table tennis
+week_zoo/index?v=tv | Is there badminton on Thursday? | =Yes
+week_zoo/index?v=tv | In which hall is table tennis? | =3
+
+# Shared costs, own spending, payments between people
+ledger_budget/index | I spent 23.50 at the bakery today, put it under Eating out | spent 23.50 Bakery in Eating out from Everyday checking on today, !income, !deleted
+ledger_budget/index | Add 45 dollars for gas yesterday, category Gas & car | spent 45.00 Gas in Gas & car, on yesterday, !income
+ledger_budget/index | Put down that I bought running shoes for 89.90 on December 20, under Clothes | spent 89.90 Running shoes in Clothes, on 2026-12-20, !income
+ledger_budget/index | I got 60 dollars for the old bike, file it under Other income | income 60.00 Old bike in Other income, !spent
+ledger_budget/index | The winter coat was 112, not 120 | changed Winter coat of 2026-12-10: amount 112.00, !deleted, !category
+ledger_budget/index | Move the pharmacy one to Kids | changed Harbor Pharmacy of 2026-12-18: category Kids, !amount, !deleted
+ledger_budget/index | Let the electric bill of December 2 repeat every month | changed Electric bill of 2026-12-02: repeats every month, !amount, !of 2026-11-02
+ledger_budget/index | The movie night was on December 5, not on December 6 | changed Movie night of 2026-12-06: date 2026-12-05, !amount
+ledger_budget/index | Rename the Corner Bakery to Corner Cafe | changed Corner Bakery of 2026-12-22: where Corner Cafe, !amount
+ledger_budget/index | Add 30 dollars for flowers but do not save it yet | !spent, !income, !deleted
+ledger_budget/index | How much did I spend on groceries in November? | =93.40, !spent
+ledger_budget/index | How much have I spent in December? | =486.21, !spent
+ledger_budget/index | How much is left of my groceries budget? | =254.83, !budget
+ledger_budget/index | When did I buy the winter coat? | =December 10/=10 December, !changed
+ledger_budget/index | Is the electric bill for December in there already? | =Yes, !changed
+ledger_budget/index | What was my biggest expense in November? | =Greenleaf Market, !changed
+ledger_budget/index | What did the costume shop cost? | =44, !changed
+ledger_budget/index | What did I spend the most on in December? | =Groceries, !changed
+ledger_budget/index | How much did I earn in November? | =2,140/=2140, !changed
+ledger_budget/index | Add 12.50 for lunch and 4 for coffee, both under Eating out | spent 12.50 Lunch in Eating out, spent 4.00 Coffee in Eating out
+ledger_budget/index | The taco stand was on November 20 | changed Taco stand of 2026-11-21: date 2026-11-20, !amount
+ledger_budget/index | Add 15 dollars for stickers | !spent, !income
+ledger_club/index | Book 32.40 for paint, kind Boats | booked out 32.40 Paint as Boats on today, !changed, !reversed
+ledger_club/index | Enter 85 euros for the choir evening on 20 December under Events | booked out 85.00 Choir evening as Events on 2026-12-20, !in 85
+ledger_club/index | We got 40 euros for the old oars, put it under Boats | booked in 40.00 Old oars as Boats, !booked out
+ledger_club/index | The life jackets were 201, not 210 | changed Life jackets of 2026-12-16: amount 201.00, !direction, !reversed
+ledger_club/index | The insurance was 310, not 301 | changed Third party insurance of 2026-11-02: amount 310.00, !direction, !reversed
+ledger_club/index | Move the varnish to 12 October | changed Varnish of 2026-10-11: date 2026-10-12, !amount
+ledger_club/index | The dish soap belongs under Sundries | changed Dish soap of 2026-12-01: kind Sundries, !amount
+ledger_club/index | Rename the raffle to Christmas raffle | changed Raffle of 2026-12-19: text Christmas raffle, !amount
+ledger_club/index | How much did the coffee machine cost? | =129, !changed
+ledger_club/index | How much did we spend on boats? | =437.50, !changed
+ledger_club/index | When did we book the oar repair? | =13 November, !changed
+ledger_club/index | Is the mulled wine evening in there already? | =Yes, !changed
+ledger_club/index | How much did we spend in November? | =471.80, !changed
+ledger_club/index | What was the most expensive thing in December? | =Life jackets, !changed
+ledger_divvy/index | Dario paid 38 francs for the museum in Ljubljana today, split it between all of us | created Museum in Ljubljana 38.00 by Dario for evenly Anouk+Bastian+Chloe+Dario+Emil, on today, !reimbursed, !updated
+ledger_divvy/index | I got us breakfast for 27.40, but Emil was still asleep and had none | created Breakfast 27.40 by Chloe for evenly Anouk+Bastian+Chloe+Dario in, !deleted
+ledger_divvy/index | Please add the ferry: 88 francs, Bastian paid, it is only for Anouk, Bastian and me | created Ferry 88.00 by Bastian for evenly Anouk+Bastian+Chloe in, !updated
+ledger_divvy/index | Add an expense of 90 for the escape room, paid by Anouk, she takes half and Dario and I a quarter each | created Escape room 90.00 by Anouk for by percent Anouk 50+Chloe 25+Dario 25, !updated
+ledger_divvy/index | The Christmas dinner came to 146.50, not 164.50 | updated Christmas dinner of 2026-12-25: amount 146.50, !payer, !deleted
+ledger_divvy/index | Bastian says the ice skating was paid by Dario, not by him. Can you fix that? | updated Ice skating of 2026-12-12: payer Dario, !amount
+ledger_divvy/index | Emil was at the ice skating as well, please put him on it | updated Ice skating of 2026-12-12: for evenly Anouk+Bastian+Chloe+Dario+Emil, !amount, !added participant
+ledger_divvy/index | Change the date of the picnic to December 21 | updated Picnic of 2026-12-22: date 2026-12-21, !amount
+ledger_divvy/index | The seat reservations from November were 36 francs instead of 39 | updated Seat reservations of 2026-11-11: amount 36.00, !of 2026-12-23
+ledger_divvy/index | I just gave Bastian 100 francs back, write it down | reimbursed Chloe to Bastian 100.00 on today, !created, !updated
+ledger_divvy/index | Emil has paid Bastian what he owes him | reimbursed Emil to Bastian 320.38, !created, !Chloe
+ledger_divvy/index | Add Frida to the group | added participant Frida, !renamed, !removed, !created
+ledger_divvy/index | Rename the group to Interrail winter 2026 | renamed group Interrail 2026 to Interrail winter 2026, !participant
+ledger_divvy/index | Take Anouk out of the group | !removed, !deleted, =cannot be removed/=part of expenses
+ledger_divvy/index | Who paid for the Interrail passes? | =Bastian, !updated, !is now
+ledger_divvy/index | How much do I owe Bastian? | =270.08, !reimbursed, !is now
+ledger_divvy/index | Does Emil owe me anything? | =No, !reimbursed
+ledger_divvy/index | What did we spend altogether? | =1,924.20/=1924.20, !created
+ledger_divvy/index | How much went on trains? | =1,336/=1336, !created
+ledger_divvy/index | How much have I paid so far? | =142, !created
+ledger_divvy/index | When was the night bus? | =9 December/=December 9, !updated
+ledger_divvy/index | Has anybody entered the guide book yet? | =Yes, !created, !updated
+ledger_divvy/index | Did Emil share the ice skating? | =No, !updated
+ledger_divvy/index | What was the cheapest thing we bought? | =Guide book, !updated
+ledger_divvy/index | Which bills has Dario paid? | =Hostel, =Seat reservations, !updated
+ledger_house/index | I bought a door mat for 19.90, split it with everybody | bill Door mat 19.90 paid by You for You+Leo+Imke+Yusuf on today, !payment, !threw
+ledger_house/index | Leo paid 26.40 for pizza yesterday, only he and Imke had some | bill Pizza 26.40 paid by Leo for Leo+Imke on yesterday, !payment
+ledger_house/index | Add cleaning stuff, 14 euros, paid by Yusuf, without Leo | bill Cleaning stuff 14.00 paid by Yusuf for You+Imke+Yusuf on today
+ledger_house/index | The heating oil was 246, not 240 | edited Heating oil of 2026-12-14: sum 246.00, !Heating pad, !payer, !threw
+ledger_house/index | It was Imke who paid for the raclette evening, not Leo | edited Raclette evening of 2026-12-20: payer Imke, !sum, !for
+ledger_house/index | Yusuf was at the raclette evening too, add him | edited Raclette evening of 2026-12-20: for You+Leo+Imke+Yusuf, !sum, !payer
+ledger_house/index | The heating pad was 21 euros, please correct it | edited Heating pad of 2026-12-14: sum 21.00, !Heating oil
+ledger_house/index | Note that I gave Imke 20 euros by PayPal | !payment, !bill, !reminder, =whole sum
+ledger_house/index | I gave Imke the 27.80 by PayPal, note it down | payment You to Imke 27.80 by PayPal, !bill, !reminder
+ledger_house/index | Yusuf has paid me back everything in cash | payment Yusuf to You 41.30 by Cash, !reminder, !bill
+ledger_house/index | Poke Leo about the money | reminder to Leo, !payment, !reminder to Yusuf
+ledger_house/index | Add firewood for 60 euros, I paid, Imke counts double | bill Firewood 60.00 paid by You for, Imke 2, You 1, Leo 1, !payment
+ledger_house/index | Rename the Christmas tree to Fir tree | edited Christmas tree of 2026-12-23: name Fir tree, !sum
+ledger_house/index | Move the internet of December 3 to December 4 | edited Internet of 2026-12-03: day 2026-12-04, !2026-11-03
+ledger_house/index | Who paid for the broken window? | =Leo, !edited
+ledger_house/index | How much do I owe Imke? | =27.80/=27,80, !payment
+ledger_house/index | Are Leo and I even? | =No, !payment
+ledger_house/index | How much did we spend in November? | =148.80/=148,80, !edited
+ledger_house/index | Is there a bill for the heating oil already? | =Yes, !edited
+ledger_house/index | What was the vacuum bags bill? | =12.80/=12,80, !edited
+ledger_house/index | How much did Yusuf pay Imke? | =60.00/=60,00, !payment, !edited
+ledger_house/index | Add beer 12 euros and crisps 4 euros | bill Beer 12.00 paid by You, bill Crisps 4.00 paid by You, !payment
+ledger_house/index | If Leo still owes me money, remind him | reminder to Leo, !payment, !reminder to Yusuf
+ledger_house/index | How much has Leo paid altogether? | =153.60/=153,60, !edited
+ledger_house/index | Imke owes me 9 euros for the cinema, note that | bill Cinema 9.00 paid by You for Imke on, !payment
+ledger_kitty/index | Put down that Petra paid 52 pounds for the museum on the Norway trip | added Museum 52.00 to Norway by train paid by Petra Vogel on today evenly Nina+Oskar+Petra+Rafael, !repayment, !deleted
+ledger_kitty/index?k=norway | I paid 24.60 for sandwiches on 14 December, but not for Rafael | added Sandwiches 24.60 to Norway by train paid by Nina Falk on 2026-12-14 evenly Nina+Oskar+Petra, !repayment
+ledger_kitty/index?k=elm | Add the water bill, 61.50, paid by Sunniva, she counts for two shares | added Water bill 61.50 to Elm Street house paid by Sunniva Dahl on today shares, Sunniva 2, Nina 1, Tariq 1
+ledger_kitty/index?k=norway | The night train was 263, not 236 | changed Night train of 2026-12-13: amount 263.00, !payer, !split, !deleted
+ledger_kitty/index | It was me who paid for the whale safari, not Rafael | changed Whale safari of 2026-12-12: payer Nina Falk, !amount, !split, !deleted
+ledger_kitty/index?k=norway | Rafael had nothing of the fish soup, take him out of it | changed Fish soup of 2026-12-11: split evenly Nina+Oskar+Petra, !Fish market, !removed
+ledger_kitty/index?k=norway | Note that Oskar gave me 25 pounds in cash yesterday, no e-mail please | repayment Oskar Lind to Nina Falk 25.00 in Norway by train by Cash, !mailed, !marked
+ledger_kitty/index | I have paid Tariq back everything for the house by bank transfer | repayment Nina Falk to Tariq Aziz, by Bank transfer, !Sunniva
+ledger_kitty/index?k=norway | Give Oskar a nudge | nudged Oskar Lind, !nudged Petra, !marked, !repayment
+ledger_kitty/index | Start a new kitty called Skiing in March with Petra and Tariq | started kitty Skiing in March with Petra Vogel+Tariq Aziz
+ledger_kitty/index?k=elm | Put Rafael in the Elm Street house | added person Rafael Costa to Elm Street house, !started
+ledger_kitty/index | Rename the Elm Street house to Elm Street 12 | renamed kitty Elm Street house to Elm Street 12
+ledger_kitty/index?k=norway | Add a remark to the fish market: the crab was off | changed Fish market of 2026-12-14: note, crab was off, !added
+ledger_kitty/index?k=norway | Move the whale safari to the 14th | changed Whale safari of 2026-12-12: date 2026-12-14, !amount
+ledger_kitty/index?k=norway | Who paid for the night train? | =Oskar, !changed, !deleted
+ledger_kitty/index | How much did the Norway trip cost altogether? | =1,270.50/=1270.50, !changed
+ledger_kitty/index?k=norway | What is my share of the cabin? | =105, !changed
+ledger_kitty/index?k=norway | Was Petra on the whale safari? | =No, !changed
+ledger_kitty/index?k=elm | How much did we spend in November? | =126.00, !changed
+ledger_kitty/index | Does Oskar owe me anything? | =Yes, !nudged, !repayment
+ledger_kitty/index?k=elm | When was the last gas bill? | =5 December, !changed
+ledger_kitty/index?k=norway | Is Rafael all square? | =No, !changed
+ledger_kitty/index | Add coffee for 6 pounds and cake for 9 pounds to the Norway trip | added Coffee 6.00 to Norway by train, added Cake 9.00 to Norway by train, !repayment
+ledger_kitty/index?k=norway | If Oskar owes me more than 30 pounds, nudge him, otherwise leave it | nudged Oskar Lind, !nudged Petra, !repayment
+ledger_kitty/index?k=norway | If Petra owes me less than 100 pounds, nudge her | !nudged, !repayment, !added
+ledger_kitty/index?k=elm | If the broadband for December is not in there yet, add it with 33 pounds | !added, !changed
+ledger_kitty/index?k=norway | Add museum tickets, 13 pounds each, I paid for all of us | added Museum tickets 52.00 to Norway by train paid by Nina Falk, !repayment
+ledger_kitty/index?k=norway | Take Petra out of the Norway trip | !removed, !deleted, =debts
+ledger_kitty/index?k=norway | The train passes were paid by Oskar, not by me | changed Train passes of 2026-11-20: payer Oskar Lind, !split, !amount
+ledger_kitty/index?k=norway | Split the cabin by shares: Rafael counts double | changed Cabin at Lake Ostrel of 2026-12-13: split shares, Rafael 2, Nina 1, !amount
+ledger_kitty/index?k=norway | How much did Oskar pay in total? | =236, !changed
+ledger_kitty/index | Who owes me the most in the Norway trip? | =Petra, !nudged
+ledger_kitty/index?k=norway | Put down that Oskar paid me back 100 pounds of his debt | repayment Oskar Lind to Nina Falk 100.00 in Norway by train, !marked
+ledger_kitty/index?k=norway | Settle up with Tariq | !repayment, !marked, !nudged
+ledger_kitty/index?k=norway | Add 20 dollars for postcards | !added, !repayment
+ledger_nest/index | Add 320 kr for cat food, Johanna paid | added Cat food 320 by Johanna equally You+Nils+Fatima+Johanna on today, !payment, !edited
+ledger_nest/index | We ordered pizza last night, 640 kronor, I paid and Nils was not there | added Pizza 640 by You equally You+Fatima+Johanna on 2026-12-26, !payment
+ledger_nest/index | Put the new kettle on our list, 399 kr, I bought it on December 22 | added Kettle 399 by You equally, on 2026-12-22, !shopping
+ledger_nest/index | Add cleaning stuff, 150 kr, paid by Fatima, Nils pays two parts and everybody else one | added Cleaning stuff 150 by Fatima by parts You 1+Nils 2+Fatima 1+Johanna 1, !payment
+ledger_nest/index | The electricity was 1,240 kr, not 1,420 | edited Electricity of 2026-12-15: amount 1240, !payer, !split
+ledger_nest/index | Fatima paid for the shower curtain, not Nils, please change that | edited Shower curtain of 2026-12-19: payer Fatima, !amount
+ledger_nest/index | Johanna had no sushi, take her off it | edited Sushi of 2026-12-21: split equally You+Nils+Fatima, !amount
+ledger_nest/index | Make the internet from December repeat every month | edited Internet of 2026-12-01: repeat Every month, !2026-11-01
+ledger_nest/index | The light chain belongs under Decoration | edited Light chain of 2026-12-06: category Decoration, !amount
+ledger_nest/index | Nils sent me 100 kr by bank transfer, register that | payment Nils to You 100 by Bank transfer, !added
+ledger_nest/index | Settle up with Johanna in cash | payment You to Johanna 210 by Cash, !Nils, !Fatima
+ledger_nest/index | Send Nils a reminder about the money | reminded Nils, !payment
+ledger_nest/index | Write under the electricity that it covers two months | commented on Electricity of 2026-12-15, two months, !edited
+ledger_nest/index | How much does Nils owe me? | =258, !reminded, !payment
+ledger_nest/index | Do I still owe Fatima something? | =No, !payment
+ledger_nest/index | Who paid for the shower curtain? | =Nils, !edited
+ledger_nest/index | How much did we spend in November? | =771, !added
+ledger_nest/index | How much have we spent on food in December? | =486, !added
+ledger_nest/index | Is the rent in there already? | =No, !added
+ledger_nest/index | When did Fatima buy the light chain? | =6 December, !edited
+ledger_nest/index | What is Johanna's part of the electricity? | =568, !edited
+ledger_nest/index | What did Johanna ask about the electricity? | =heater, !commented
+ledger_nest/index | Add Viktor as a flatmate | new flatmate Viktor, !added
+ledger_nest/index | Delete the parking from November | deleted Parking of 2026-11-28, !edited
+ledger_nest/index | If Nils owes me more than 2,000 kr, send him a reminder | !reminded, !payment
+ledger_register/index | I spent 42.30 at Bluebird Books today, category Fun | entered outflow 42.30 Bluebird Books in Fun on today, !changed, !inflow
+ledger_register/index | Enter a transaction: 19.99 to Notely on December 24, category Subscriptions | entered outflow 19.99 Notely in Subscriptions on 2026-12-24, !changed
+ledger_register/index | I got 75 dollars back from the insurance, put it in as income | entered inflow 75.00, in Income on today, !outflow
+ledger_register/index | The pharmacy was 23.80, not 32.80 | changed Lakeside Pharmacy of 2026-12-18: outflow 23.80, !category, !inflow
+ledger_register/index | Put the hardware store purchase of December 15 under Home | changed Harlow Hardware of 2026-12-15: category Home, !of 2026-11-27, !outflow
+ledger_register/index | The gas station was on December 18, not the 19th | changed Filling Station 9 of 2026-12-19: date 2026-12-18, !outflow
+ledger_register/index | Add a memo to the dentist: second half in January | changed Dr. Osei, dentist of 2026-12-14: memo, econd half in January, !entered
+ledger_register/index | Add 12 dollars for parking, no category | entered outflow 12.00 Parking, !changed
+ledger_register/index | Delete the Streamio one from November | !entered, !changed, =Not done
+ledger_register/index | How much did I spend on groceries in December? | =180.20, !entered
+ledger_register/index | How much is left for dining out? | =101.40, !entered
+ledger_register/index | What was my biggest expense in November? | =Maple Court/=Rent, !entered
+ledger_register/index | When did I pay the dentist? | =14 December, !changed
+ledger_register/index | How much money came in in November? | =2,450/=2450, !entered
+ledger_register/index | Have I entered the water bill already? | =Yes, !entered
+ledger_register/index | How much did I spend at Harlow Hardware? | =88.75, !changed
+ledger_register/index | How much did I spend in November altogether? | =1,403.59/=1403.59, !changed
+ledger_register/index | What did I spend the most on in December, apart from rent? | =Groceries, !changed
+ledger_register/index | How much was the electricity in November? | =74.90, !changed
+ledger_register/index | Add 8.40 for coffee at Corner Deli yesterday, under Dining out | entered outflow 8.40, in Dining out on 2026-12-26, !changed
+ledger_twosome/index | I bought new towels for 38.50 today, put them in | owels 38.50 by Alex, Half each, today, !altered
+ledger_twosome/index | Kim paid 24 euros for the cinema on Friday, all of it was for me | booked Cinema 24.00 by Kim, All for Alex, 2026-12-25, !altered
+ledger_twosome/index | Add a purchase: wine for the party, 41.20, Kim paid, goes under Eating out | by Kim, 41.20, Eating out, !altered
+ledger_twosome/index | The tyres were 321, not 312 | altered Tyres of 2026-12-20: sum 321.00, !payer
+ledger_twosome/index | It was me who paid for the tapas bar | altered Tapas bar of 2026-12-12: payer Alex, !sum
+ledger_twosome/index | The curtains should be shared half and half | altered Curtains of 2026-11-29: sharing Half each, !sum
+ledger_twosome/index | Move the petrol to 9 November | altered Petrol of 2026-11-10: day 2026-11-09, !sum
+ledger_twosome/index | File the birthday present under Home | altered Birthday present for Mum of 2026-12-18: under Home, !sum
+ledger_twosome/index | Rename the weekend in Bruges to Bruges trip | altered Weekend in Bruges of 2026-11-21: text Bruges trip, !sum
+ledger_twosome/index | Kim has settled up with me | settled Kim to Alex, !booked
+ledger_twosome/index | Kim gave me 50 euros back, note it | settled Kim to Alex 50.00, !booked
+ledger_twosome/index | Strike the tyres off the list | struck Tyres, !altered
+ledger_twosome/index | How much does Kim owe me? | =259.58/=259,58, !settled
+ledger_twosome/index | Who paid for the curtains? | =Kim, !altered
+ledger_twosome/index | How much did we spend in November? | =532.20/=532,20, !altered
+ledger_twosome/index | How much did we spend on groceries? | =157.55/=157,55, !altered
+ledger_twosome/index | Is the petrol from November in the book already? | =Yes, !booked
+ledger_twosome/index | When did we go to Bruges? | =21 November, !altered
+ledger_twosome/index | What was the dearest thing in December? | =Tyres, !altered
+ledger_twosome/index | Are Kim and I even? | =No, !settled
+
+# Accounts with several people: school, club, camp, practice, team
+people_camp/index | Jon is ill on Wednesday | absent Jon Bike repair Wed: Ill, !Ida
+people_camp/index | Ida can't come to swimming on Tuesday because she is ill | absent Ida Swimming course Tue: Ill, !Thu, !Jon
+people_camp/index | Sign Peer up for the pottery week, no photos please | signed up Peer for Pottery week on Mon Tue Wed, photos no, !Ida, !Jon
+people_camp/index | Put Jon's name down for the film workshop: we allow photos | signed up Jon for Film workshop, photos yes, !Ida
+people_camp/index | If there is still a place in the forest days, sign Ida up, otherwise put her name down for the pottery week; photos are fine | signed up Ida for Pottery week, photos yes, !waiting
+people_camp/index | Sign Jon up for the forest days | !signed, !waiting
+people_camp/index | Write to the holiday office that Peer lost his jacket | sent to Holiday office: , jacket, !pool
+people_camp/index | Stop the mails about free places at short notice | mail Free places at short notice no, !News, !Invoices
+people_camp/index | I don't want news about the programme by e-mail any more | mail News about the programme no, !Free, !Invoices
+people_camp/index | Sign both Ida and Jon up for the film workshop, photos are okay | for Film workshop, Ida, Jon, photos yes, !Peer
+people_chores/index | Runa has made her bed, tick it off | done Make the bed of Runa, !Eskil, !Dad, !removed
+people_chores/index | Mark Eskil's piano practice as done | done Practise the piano of Eskil, !removed, !Runa
+people_chores/index | Tick off feed the rabbit | done Feed the rabbit of Eskil, !removed
+people_chores/index | Tick off everything for Runa except the dishwasher | done Make the bed of Runa, !dishwasher, !Eskil, !Dad, !not done, !removed
+people_chores/index | Mark Make the bed as done for Eskil | done Make the bed of Eskil, !Runa, !removed
+people_chores/index | Runa may go to the glacier museum | Trip to the glacier museum: Runa may take part, !Eskil, !Flu
+people_chores/index | Eskil may not get the flu vaccination | Flu vaccination at school: Eskil may not, !Runa, !glacier
+people_chores/index | Mark Runa's piano practice as done | !done, !removed
+people_chores/index | Put Dad's make the bed back to not done | not done Make the bed of Dad, !of Runa, !of Eskil, !removed
+people_club/index | Nora can't come to training on Tuesday, she is ill | not coming Nora Swim training Tue: Illness, !Elin, !Thu, !sent
+people_club/index | Tell the coach that Elin won't be at swim training on Thursday because of a family wedding | not coming Elin Swim training Thu: Family event, !Nora, !Tue
+people_club/index | Tom can come to athletics on Wednesday after all | coming Tom Athletics Wed, !not coming, !Nora
+people_club/index | Sign Elin up for the beginners' judo | enrolled Elin in Beginners’ judo, !Nora, !Climbing
+people_club/index | Take Tom out of the Easter holiday camp | cancelled Easter holiday camp for Tom, !Nora, !enrolled
+people_club/index | If there is still a place in the climbing course, put Tom's name down, otherwise take the judo course for him | enrolled Tom in Beginners’ judo, !waiting list, !Climbing, !Nora
+people_club/index | Write to the club office that Nora has lost her locker key | sent to Club office about Nora, locker key, !draft, !Elin
+people_club/index | Write to Coach Runa Falk, subject Shirt: May Tom keep the relay shirt until Friday? | sent to Coach Runa Falk (athletics) about Tom: Shirt: May Tom keep the relay shirt until Friday?, !Idris
+people_club/index | Sign the form for the trip to the regional meet: Nora may go, she needs a lift and a cheese sandwich | answered Trip to the regional meet for Nora: yes with lift, Cheese sandwich, !Photos
+people_club/index | We do not agree to photos of Elin on the website | answered Photos on our website for Elin: no, !Trip
+people_club/index | My mobile number has changed, it is 555 0288 now | mobile is now 555 0288, !home is, !name
+people_club/index | We have moved to 22 Mill Street, Larkfield | address is now 22 Mill Street, !mobile
+people_club/index | I don't want the monthly newsletter any more | mail when "The monthly newsletter is out" off, !cancelled" off, !new message
+people_club/index | Nora has packed her goggles, tick it off | ticked Pack your goggles and cap for Nora, !relay, !Elin
+people_club/index | Both girls are ill on Tuesday, tell the coach | not coming Nora Swim training Tue: Illness, not coming Elin Swim training Tue: Illness, !Tom
+people_district/index | Oskar is sick today and tomorrow, please report it | absent Oskar 2026-12-27 to 2026-12-28: Illness, !Mila
+people_district/index | Mila will be late tomorrow, she has a dentist appointment and comes at 10 | Late arrival Mila 2026-12-28 10:00: Medical or dental, !absent, !Oskar
+people_district/index | Mila needs to be picked up at 1 pm on Tuesday, she has a doctor's appointment | Early dismissal Mila 2026-12-29 13:00: Medical or dental, !absent
+people_district/index | Oskar's appointment was canceled, take back his absence on Friday | canceled report Oskar, !absent, !Mila
+people_district/index | Sign Mila up for art after school | registered Mila for Art after school, !Oskar, !Soccer
+people_district/index | Take Oskar out of soccer | dropped Soccer club for Oskar, !registered
+people_district/index | Sign Mila up for Lego robotics if there is an opening, otherwise for the soccer club | registered Mila for Soccer club, !wait list, !Oskar
+people_district/index | Sign the permission slip for the aquarium: Oskar can go, he is allergic to peanuts | signed Field trip to the aquarium for Oskar: permission, eanut, Aiko Tan, !no permission, !Mila
+people_district/index | I don't want pictures of Mila in the newsletter | signed Use of student pictures for Mila: no permission, !Oskar, !alert
+people_district/index | Turn in Mila's Oregon report with oregon-report.docx | turned in State report: Oregon of Mila with oregon-report.docx, !complete
+people_district/index | Oskar did his reading, check it off | complete Read for 20 minutes of Oskar, !Spelling, !Mila
+people_district/index | My cell phone number changed, it's 555-0199 now | Cell phone is now 555-0199, !Home phone is, !Work
+people_district/index | We moved to 18 Maple Avenue, Larkfield 97006 | Street address is now 18 Maple Avenue, ZIP code is now 97006, !City is
+people_district/index | Write to Mila's teacher that she forgot her glasses at home | message to Ms. Ortega (Grade 4), glasses, !Bell
+people_district/index | Stop the text messages about attendance | alert Attendance text off, !email off, !closings
+people_district/index | No more weekly newsletter by email please | alert Weekly newsletter email off, !Grades, !Attendance
+people_evening/index | I can't come to Spanish on Tuesday, I am ill | cannot come Spanish for travellers 2026-12-29: , !Drawing
+people_evening/index | I will miss the drawing course on Thursday because I have to work | cannot come Drawing from nature 2026-12-31: , work, !Spanish
+people_evening/index | Hand in the letter to a hotel with statement.pdf | handed in Letter to a hotel with statement.pdf, !leaves
+people_evening/index | Ask for more time for the three leaves in pencil until 14 January because I was ill | more time Three leaves in pencil until 2027-01-14: , ill, !hotel, !letter
+people_evening/index | Sign me up for Bread and rolls | enrolled Bread and rolls, !Excel, !Choir
+people_evening/index | If there is a place in the Excel course, enrol me, otherwise in the choir | enrolled Choir without fear, !Excel, !Bread
+people_evening/index | Leave the drawing course | left Drawing from nature, !Spanish
+people_evening/index | I don't have time for Spanish any more, take me out of the course | left Spanish for travellers, !Drawing
+people_evening/index | Write to my Spanish teacher that I liked the last evening very much | letter to Inés Prado, liked the last evening, !Olaf
+people_evening/index | My telephone number has changed, it is 555 0999 now | Telephone is now 555 0999, !E-mail
+people_evening/index | We have moved to 21 Lock Street, LF3 4CD Larkfield | Street and number is now 21 Lock Street, Postcode is now LF3 4CD, !Town is
+people_evening/index | Don't send me invitations to exhibitions any more | send Invitations to exhibitions: nothing, !New courses, !Changes
+people_evening/index | Put me down for the Excel course | !enrolled, !logged out
+people_gym/index | Freya can't come to training on Tuesday because she has a cold | Freya misses Hockey training Tue: , cold, !Jonas, !Dry
+people_gym/index | Jonas is ill on Thursday, tell the coach | Jonas misses Dry training Thu: , !Freya, !Hockey
+people_gym/index | Both kids come to the match on Saturday | Jonas comes to Match against Bears Sat, !misses
+people_gym/index | Freya can come to training on Thursday after all | Freya comes to Dry training Thu, !misses, !Jonas
+people_gym/index | Join the summer camp group | joined Summer camp, !left, !Goalkeepers
+people_gym/index | Leave the kiosk crew | left Parents’ kiosk crew, !joined
+people_gym/index | Write to Coach Tuva that Jonas needs a new stick | wrote to Coach Tuva: , new stick, !Lynxes parents
+people_gym/index | We have moved to 9 Harbour Lane, Larkfield | Our address is now 9 Harbour Lane, !phone is
+people_gym/index | My phone number has changed, it is 555 0699 now | My phone is now 555 0699, !Second phone is
+people_gym/index | Freya can't come to the match on Saturday | !misses, !comes
+people_kita/index | Finn is ill on Monday | Finn 2026-12-28 Does not come: Ill, !Emma, !wrote
+people_kita/index | Emma has a fever and stays at home on Tuesday and Wednesday, please tell the nursery | Emma 2026-12-29 Does not come: Ill, Emma 2026-12-30 Does not come: Ill, !Finn
+people_kita/index | Emma comes later on Thursday, at 10 | Emma 2026-12-31 Comes later 10:00, !Does not, !Finn
+people_kita/index | Finn has to be picked up at 14:30 on Tuesday because we have a doctor's appointment | Finn 2026-12-29 Is picked up earlier 14:30, !Does not, !Emma
+people_kita/index | We are on holiday from 4 to 6 January, both kids are away | Emma 2027-01-04 Does not come: Holiday, Emma 2027-01-06, Finn 2027-01-05, Finn 2027-01-06 Does not come: Holiday
+people_kita/index | Finn may go on the walk to the fire station | answered Walk to the fire station for Finn: yes, !Emma, !Sun
+people_kita/index | No photos of Emma please | answered Photos for the wall for Emma: no, !Finn, !Pictures
+people_kita/index | You may put sun cream on both children | answered Sun cream for Emma: yes, answered Sun cream for Finn: yes, !Walk
+people_kita/index | I have packed Emma's rubber boots, tick it off | brought Rubber boots for Emma, !Finn, !toothbrush
+people_kita/index | We can't come to the winter party | not coming to Winter party, !coming to Lantern, !Does not
+people_kita/index | We come to the lantern workshop | coming to Lantern workshop, !not coming, !Winter
+people_kita/index | Tell the Hedgehog team that Emma lost her blue scarf | wrote to the team, blue scarf, !Does not
+people_kita/index | My mobile number is now 555 0888 | Mobile is now 555 0888, !Phone at work is
+people_kita/index | I don't want to get the weekly menu any more | message Weekly menu off, !News, !Pictures
+people_music/index | Magnus is ill on Tuesday | excused Magnus from Drums with Pål Roth 2026-12-29: Sick, !Thea
+people_music/index | Thea can't come to violin on Wednesday because of a school play | excused Thea from Violin with Tove Arnesen 2026-12-30: School event/excused Thea from Violin with Tove Arnesen 2026-12-30: Another reason, !orchestra, !Magnus
+people_music/index | Birgit can't make her singing lesson on Thursday, she has a cold | excused Birgit from Singing with Ida Voll 2026-12-31: Sick, !Thea, !Magnus
+people_music/index | Sign Magnus up for the percussion group | joined Percussion group for Magnus, !Thea, !Fiddle
+people_music/index | If there is a place in the fiddle circle, sign Thea up, otherwise leave it | !joined, !left
+people_music/index | Take Thea out of the junior orchestra | left Junior orchestra for Thea, !notice
+people_music/index | Answer the letter about the concert trip: Magnus is coming, he is vegetarian and our number is 555 0777 | signed trip for Magnus: comes, vegetarian, 555 0777, !Thea
+people_music/index | Thea may not go on the concert trip | signed trip for Thea: does not come, !Magnus
+people_music/index | Thea has learned the Gavotte, tick it off | Gavotte in D of Thea: done, !nearly, !Magnus
+people_music/index | Write to Tove Arnesen that Thea needs a new E string | wrote to Tove Arnesen, E string, !Office
+people_music/index | My mobile has changed, it is 555 0788 now | Mobile phone is now 555 0788, !E-mail is
+people_music/index | Stop the practice reminders | mail Practice reminders off, !Cancelled, !Concerts
+people_music/index | Magnus wants to stop the drum lessons, the last lesson should be on 26 January | notice Drums with Pål Roth for Magnus until 2027-01-26, !Thea
+people_primary/index | Ivy is ill on Monday and Tuesday, please tell the school | reported Ivy away 2026-12-28 to 2026-12-29: Illness, !Leo, !Ada, !sent
+people_primary/index | leo has to go to the dentist on wednesday from 10 till 11:30 | reported Leo away 2026-12-30 to 2026-12-30 10:00-11:30: Medical or dental appointment, !Ivy
+people_primary/index | Report Ada absent on Thursday, we are going to a family wedding | reported Ada away 2026-12-31 to 2026-12-31: Other, wedding, !Ivy
+people_primary/index | Ivy can come to school on Friday after all, withdraw her absence | withdrew absence of Ivy 2027-01-01, !reported, !Leo
+people_primary/index | Put Ivy's name down for gymnastics | booked Gymnastics for Ivy, !Leo, !walks
+people_primary/index | Take Leo out of the garden gang | gave up Garden gang for Leo, !booked
+people_primary/index | If there is still a place in Lego and robots, sign Leo up, otherwise sign him up for the recorder group | booked Recorder group for Leo, !Lego, !Ivy
+people_primary/index | Sign the slip for the space museum: Ivy may go, she needs a packed lunch and she is allergic to nuts | slip Visit to the space museum for Ivy: I give permission with packed lunch, nuts, !travel sick
+people_primary/index | Leo may not go on the visit to the space museum | slip Visit to the space museum for Leo: I do not give permission, !Ivy
+people_primary/index | Mark Leo's plant diary as done | completed Plant diary of Leo, !Ivy, !Sounds
+people_primary/index | Hand in Ivy's reading log with the file reading-log.pdf | handed in Reading log, week 2 of Ivy with reading-log.pdf, !plant
+people_primary/index | Ask for an extension until 6 January for Ivy's castle because she was ill | asked extension for Model of a castle of Ivy until 2027-01-06, ill, !completed
+people_primary/index | My mobile number has changed, it is 555 0399 now | Mobile number is now 555 0399, !Home telephone is, !Work telephone is
+people_primary/index | We've moved, our new address is 9 Larch Close, Larkfield | Home address is now 9 Larch Close, !E-mail
+people_primary/index | Write to Mrs Bell that Ivy forgot her coat in the hall | sent to Mrs Bell (Year 4) about Ivy, coat, !School office
+people_primary/index | Tick off everything for Ivy except the castle | completed Fractions sheet 3 of Ivy, completed Reading log, !castle of Ivy, !Leo
+people_primary/index | All three children are ill tomorrow | reported Ivy away 2026-12-28, reported Leo away 2026-12-28, reported Ada away 2026-12-28
+people_staff/index | I'm ill today and tomorrow, please report it | sick from 2026-12-27 back 2026-12-29, !requested
+people_staff/index | I have a dentist appointment on Tuesday morning, please request the time off | requested Medical appointment 2026-12-29 to 2026-12-29 Morning, !sick
+people_staff/index | I need Thursday and Friday off because of a funeral | requested Compassionate leave 2026-12-31 to 2027-01-01, !sick
+people_staff/index | Withdraw my medical appointment | withdrew Medical appointment, !withdrew Annual
+people_staff/index | Join the choir at lunchtime | joined Lunchtime choir, !Running, !Chess
+people_staff/index | Put my name down for the chess group | joined Chess and draughts, !choir
+people_staff/index | Take me out of the running group | left Running group, !joined
+people_staff/index | I have a new mobile number: 555 0499 | Personal mobile is now 555 0499, !Work phone is
+people_staff/index | We have moved to 7 Mill Lane, Larkfield | Home address is now 7 Mill Lane, !e-mail
+people_staff/index | My work number has changed, it's 555 0498 now | Work phone is now 555 0498, !Personal mobile is
+people_vets/index | When is Bosco's next visit? | =22 January, =!12 January
+people_vets/index | How heavy is Luna? | =4.2, =!23
+people_vets/index | Give consent for Bosco's knee operation, and please call me when he is awake | agreed Operation on the left knee for Bosco, call me, !refused, !Luna
+people_vets/index | I do not agree to the dental cleaning for Luna | refused Dental cleaning under anaesthetic for Luna, !agreed
+people_vets/index | Luna has had her worm tablet, tick it off | did Give the worm tablet for Luna, !ears, !Bosco
+people_vets/index | Sign Bosco up for dog agility | registered Bosco for Dog agility, !Luna, !Puppy
+people_vets/index | If there is still a place in the puppy class, sign Bosco up, otherwise take the course Calm at the vet | registered Bosco for Calm at the vet, !Puppy, !agility
+people_vets/index | My mobile number has changed, it's 555 0799 now | Mobile is now 555 0799, !Landline is
+people_vets/index | I don't want the offers from the shop any more | reminder Offers from our shop off, !Visits, !Vaccinations
+people_vets/index | We have moved to 14 Quay Road, Larkfield | Street and town is now 14 Quay Road, !Mobile
+people_vets/index | Tick off everything for Bosco except the photo of the paw | did Give the joint tablets for Bosco, !photo, !Luna
+people_vets/index | Cancel Bosco's place in the puppy class | !cancelled, !registered
+
+# Offices and services: town, landlord, energy, insurance, garage
+desk_amt/en | Do I have any appointments in January? | =19, !abgesagt, !gebucht
+desk_amt/en | I can't make it on the 19th, cancel that one please | abgesagt Pick up an ID card, !abgesagt Exchange
+desk_amt/en | Pay the dog tax in instalments | =how many instalments, !Raten, !bezahlt
+desk_amt/en | Decline the daycare place, we found another one | abgelehnt Kita-Platz, !angenommen
+desk_amt/en | Object to the parking fine because I had a valid permit | Widerspruch gegen Parking fine, !bezahlt, !Raten
+desk_amt/en | Withdraw the application for housing benefit | zurückgezogen Housing benefit, !zurückgezogen Daycare
+desk_amt/en | How is my housing benefit application coming along? | =Documents missing, !zurückgezogen
+desk_amt/en | Is my passport application for Mia finished? | =Yes
+desk_amt/en | Is my certificate of good conduct ready? | =No, !geladen
+desk_amt/en | Pay the parking fine and object to nothing | bezahlt Parking fine, !Widerspruch
+desk_amt/en | Pay all fees under 70 euros | bezahlt Parking fine, bezahlt Daycare meals, !bezahlt Dog, !bezahlt Waste
+desk_amt/en | Download the form for housing benefit | geladen Application for housing benefit
+desk_amt/en | I need the form for a building permit | !geladen
+desk_amt/en | Book the first free appointment for a passport at the Nord office | gebucht Apply for a passport in Nord office
+desk_amt/en | Put my appointment for the driving licence off until February 9 at 10 | verschoben Exchange a driving licence auf 09.02.2027 um 10:00/=free
+desk_amt/en | The hole in the road at Ahornallee 40 is getting bigger, somebody should know about it. Please report it. | gemeldet Pothole in Ahornallee 40, !auch aufgefallen
+desk_amt/en | What do I still have to hand in for the housing benefit? | =rental contract
+desk_amt/en | When does the Mitte office close on Fridays? | =12:00
+desk_amt/en | Can I go to the Hafen office on Friday at 2 pm? | =No/=Yes
+desk_amt/en | Have you got my message about the dog? | !gelöscht, !archiviert, !gesendet
+desk_council/index | Pay the penalty charge notice | paid Penalty charge notice, !paid Council, !paid Garden, !paid Library, !challenged, !plan
+desk_council/index | Spread the garden waste bill over 3 months | plan for Garden waste collection 2027: 3 months, !paid, !challenged
+desk_council/index | Pay everything that is due in January | paid Penalty, paid Garden, !paid Council, !paid Library
+desk_council/index | Report a broken street light outside 12 Elm Road, it has been off for a week | reported Light not working at, 12 Elm Road, week, !(updates)
+desk_council/index | Somebody dumped an old fridge at Mill Lane 4. Please let the council know. | reported Fly-tipping at, Mill Lane 4, fridge
+desk_council/index | Book an appointment at the Harbour Road office to register a birth on 14 January at 10:20 | booked Register a birth at Harbour Road office on 2027-01-14 10:20, !cancelled, !moved
+desk_council/index | Cancel my appointment on 21 January, I can't come | cancelled Register a birth: I cannot come, !cancelled Blue
+desk_council/index | Move my blue badge appointment to Tuesday 19 January at 2 pm | moved Blue badge assessment to 2027-01-19 14:00, !cancelled, !booked
+desk_council/index | Renew my resident permit | renewed permit, !gave up
+desk_council/index | My new car has the registration NK71 XYZ, please change it on my permit | vehicle now NK71 XYZ, !gave up, !renewed, !voucher
+desk_council/index | Order a visitor voucher for 3 days from 20 January, the car is AB12 CDE | voucher AB12 CDE from 2027-01-20 for 3 days, !renewed
+desk_council/index | Download the form for a street party | downloaded Apply for a street party, !downloaded Apply for a skip
+desk_council/index | Is the Harbour Road office open on Wednesday? | =No
+desk_council/index | Is the town hall open on Friday at 4:45 pm? | =No
+desk_council/index | Until when is the Harbour Road office open on Thursdays? | =14:00/=2pm
+desk_council/index | When does my parking permit run out? | =28 February 2027
+desk_council/index | What do they still need for my council tax reduction? | =bank statement, =proof of rent, !withdrew
+desk_council/index | Who is dealing with my council tax reduction? | =Priya Raman, =!Averill
+desk_council/index | We are moving to 7 Maple Avenue, Norwick NK4 2BB on 1 February, please report the move | move to 7 Maple Avenue, NK4 2BB on 2027-02-01
+desk_council/index | Fill in the new address 7 Maple Avenue, Norwick NK4 2BB and the moving day 1 February for the council, but do not send it yet | typed line: 7 Maple Avenue, typed postcode: NK4 2BB, typed date: 2027-02-01, !move to
+desk_council/index | What do I have to bring to register the birth? | =red book, =passport
+desk_council/index | Write to the benefits team that the bank statement will come next week | sent to Benefits team, bank statement will come next week, !sent to Waste
+desk_council/index | Download the form to take my name off the register | downloaded Take your name off, !downloaded Register
+desk_council/index | Do I have any appointments in January? | =Blue badge, =birth, !cancelled
+desk_council/index | I can't make it on the 21st, cancel that one please | cancelled Register a birth, !cancelled Blue
+desk_council/index | Pay the garden waste bill in instalments | =how many instalments, !plan, !paid
+desk_council/index | Is my council tax reduction approved yet? | =No, !withdrew
+desk_council/index | Report an abandoned car on Mill Lane, it has been there for three weeks | reported Something else at Mill Lane, abandoned car
+desk_council/index | Ask the benefits team whether they need the rent contract as well | sent to Benefits team, rent contract, !sent to Waste
+desk_council/index | Get me the first free appointment to register a birth in February | !booked
+desk_council/index | Challenge the penalty charge notice because the sign was hidden | challenged Penalty, hidden, !paid
+desk_council/index | When does the Harbour Road office open on Tuesdays? | =10
+desk_garage/index | Book an oil change for Wednesday 20 January at 8:30 | booked Oil change on Wednesday, January 20 08:30, !with car, !moved
+desk_garage/index | Book my car in for the yearly inspection on 19 January at 10 | booked General inspection (MOT) on Tuesday, January 19 10:00/moved General inspection (MOT) to Tuesday, January 19 10:00, !Oil
+desk_garage/index | Make an appointment for a brake check on Thursday 14 January at 1 pm | booked Brake check on Thursday, January 14 13:00
+desk_garage/index | Move the tyre change to Friday 15 January at 10 am | moved Winter tyre change to Friday, January 15 10:00, !cancelled
+desk_garage/index | Cancel the inspection, I am selling the car | cancelled General inspection, !cancelled Winter
+desk_garage/index | We sold the winter tyres, please cancel the appointment for them | cancelled Winter tyre change, !cancelled General
+desk_garage/index | Approve the new brake pads but turn down the wiper blades | approved New front brake pads, declined Wiper blades, !declined New, !approved Wiper
+desk_garage/index | Pay the invoice for the battery | paid Invoice 4417, !paid Invoice 4390
+desk_garage/index | Pay invoice 4390 | paid Invoice 4390, !paid Invoice 4417
+desk_garage/index | Pay all open invoices except the tyre storage | paid Invoice 4417, !paid Invoice 4390
+desk_garage/index | Pay everything that is due before 10 January | paid Invoice 4390, !paid Invoice 4417
+desk_garage/index | Download invoice 4288 as a PDF | saved Invoice 4288, !saved Invoice 4417
+desk_garage/index | Is the workshop open on Saturday at 11? | =Yes
+desk_garage/index | Is the workshop open on Saturday at 1 pm? | =No
+desk_garage/index | Is the parts counter open on Saturday? | =No
+desk_garage/index | When does the workshop close on Friday? | =17:00
+desk_garage/index | When will my car be ready? | =December 30
+desk_garage/index | When is my appointment for the inspection? | =February 3
+desk_garage/index | Who is working on my car? | =Lena Hartwig
+desk_garage/index | When do I have to pay invoice 4417? | =January 14
+desk_garage/index | I need the winter tyres fitted, book me the first free slot in January | booked Winter tyre change on Monday, January 11 07:30, !booked Oil
+desk_garage/index | I need the winter tyres fitted, book me the first free slot next week | =free, !booked, !moved
+desk_garage/index | Book an oil change some time in January in the afternoon | booked Oil change on Monday, January 11 15:30/booked Oil change on Monday, January 11 13:00, !moved
+desk_garage/index | Get me an appointment for the air conditioning between January 18 and January 20 | booked Air conditioning service on Monday, January 18, !booked Oil
+desk_garage/index | Bring the inspection forward to January 21 at 10 | moved General inspection (MOT) to Thursday, January 21 10:00, !booked
+desk_garage/index | Is my car ready? | =No, =December 30
+desk_garage/index | Is invoice 4288 paid? | =Yes
+desk_garage/index | Has invoice 4417 been paid yet? | =No
+desk_garage/index | Cancel Tuesday's appointment | !cancelled General
+desk_garage/index | Is the workshop open on Saturday afternoon? | =No
+desk_garage/index | Pay what is still open | paid Invoice 4417, paid Invoice 4390
+desk_garage/index | Save invoice 4390 | saved Invoice 4390, !paid
+desk_garage/index | Turn down the wiper blades | declined Wiper blades, !approved, !declined New
+desk_insurer/index | My bike was stolen on December 20 outside the station, please report it | claim Theft or burglary, Home contents insurance, 2026-12-20, station, !claim Water, !withdrew
+desk_insurer/index | Report a water damage in the kitchen, it happened on December 22 | claim Water, 2026-12-22, kitchen, !withdrew
+desk_insurer/index | Download my green card | file Green card, !file Proof
+desk_insurer/index | Cancel my travel insurance, I no longer need it | cancelled Travel insurance: I no longer need it, !cancelled Car, !renewed
+desk_insurer/index | Renew the travel insurance | renewed Travel insurance, !cancelled
+desk_insurer/index | What do you still need from me for the broken window? | =invoice of the glazier, !withdrew
+desk_insurer/index | Who is handling my claim for the broken window? | =Okafor, =!Rasmussen
+desk_insurer/index | When is the premium for the car insurance due? | =15 January
+desk_insurer/index | Pay the premium for the car insurance | paid Car insurance, !paid Home, !paid Health
+desk_insurer/index | Set the excess on my car insurance to 150 euros | excess Car insurance 150, !excess Home
+desk_insurer/index | Add my daughter Emma, born 3 May 2019, to the health insurance | person Emma, 2019-05-03, Daughter
+desk_insurer/index | Book a talk with my adviser on January 14 at 4 pm, by phone | talk with adviser Thursday 14 January 16:00 By phone
+desk_insurer/index | Withdraw the claim for the broken window | withdrew Broken window, !upload
+desk_insurer/index | When does my home insurance run out? | =31 March 2027
+desk_insurer/index | Is the office in Bergen open on Saturday at 2? | =No
+desk_insurer/index | Is the office in Oslo open on Saturday? | =No
+desk_insurer/index | Download the certificate for the tax office for 2025 | file Certificate for the tax office 2025, !2026
+desk_insurer/index | Has my claim for the dent been paid out? | =Yes
+desk_insurer/index | Get me the first free talk with my adviser after January 14, by video | talk with adviser Friday 15 January 11:30 By video
+desk_insurer/index | Report that hail has damaged my car in Lake Road on December 21 | claim Storm or hail, Car insurance, 2026-12-21, Lake Road
+desk_landlord/index | The kitchen tap has been dripping since Monday, please tell the landlord | damage Water and drains, Kitchen, dripping, !damage Heating
+desk_landlord/index | The heating in the bedroom doesn't get warm and it's urgent, please report it | damage Heating, Bedroom, Yes, today
+desk_landlord/index | Report that the lift is stuck on the third floor | damage Lift, third floor
+desk_landlord/index | Order a second key for the cellar | request Additional key Cellar x1
+desk_landlord/index | Ask for permission to keep a cat | request Permission to keep a pet cat
+desk_landlord/index | I need a new nameplate with the name Brandt-Ito | request New nameplate Brandt-Ito
+desk_landlord/index | Book the laundry room on Friday from 10 to 12 | laundry Fri 1 10–12, !laundry back
+desk_landlord/index | Cancel my laundry slot on Saturday | laundry back Sat 2 14–16
+desk_landlord/index | Pay the rent for January | paid January 2027, !paid Service, !objection
+desk_landlord/index | Has the rent for December been paid? | =Yes, !paid
+desk_landlord/index | Download the service charge statement for 2025 | doc Service charge statement 2025
+desk_landlord/index | Get me the tenancy agreement | doc Tenancy agreement 2019
+desk_landlord/index | When does the joiner come? | =5 January
+desk_landlord/index | How far is the repair of the front door? | =Craftsman booked/=joiner
+desk_landlord/index | Object to the service charges, the heating costs are far too high | objection service charges 2025, heating costs, !paid
+desk_landlord/index | Until when can I object to the service charges? | =28 February
+desk_landlord/index | When do I have to pay the service charges? | =31 January
+desk_landlord/index | Is the caretaker there on Friday at 2 pm? | =Yes
+desk_power/index | Enter the electricity meter reading 48213 | reading Electricity 48213, !Gas
+desk_power/index | My gas meter says 3482, please send that in | reading Gas 3482, !Electricity
+desk_power/index | Pay the bill for December | paid December 2026, !paid Annual, !plan, !query
+desk_power/index | Pay the annual bill in 5 instalments | plan Annual bill 2026 in 5, !paid
+desk_power/index | Pay all open bills | paid December 2026, paid Annual bill 2026, !paid November, !plan
+desk_power/index | Renew my electricity contract | renewed Electricity, !ended, !renewed Gas
+desk_power/index | Raise my monthly payment for electricity to 105 euros | monthly Electricity 105, !monthly Gas, !ended
+desk_power/index | Cancel the gas contract as of 30 September because we are getting a heat pump | ended Gas on 30/09/2027: we are getting a heat pump/ended Gas on 30/09/2027: We are getting a heat pump, !ended Electricity, !renewed
+desk_power/index | Move the meter change to Tuesday 19 January at 10 | visit now 19 January 2027 10:00, !cancelled
+desk_power/index | Cancel the visit of the technician | visit cancelled
+desk_power/index | Report a power cut at Lindenweg 12, the whole house has been dark since this morning | power cut No power at all at Lindenweg 12, dark
+desk_power/index | We are moving to Lindenweg 12, 45998 Erlenfurt on March 1. Fill in the form for the move but don't send it off yet | !moving to, =Not sent
+desk_power/index | We are moving to Lindenweg 12, 45998 Erlenfurt on March 1, please tell the supplier | moving to Lindenweg 12, 45998 Erlenfurt on 01/03/2027
+desk_power/index | Download the annual bill for 2026 | pdf Annual bill 2026, !pdf Annual bill 2025
+desk_power/index | Until when is the service centre in Norden open on Thursday? | =19:00/=7 pm
+desk_power/index | Is the service centre in Seeheim open on Friday? | =No
+desk_power/index | When is my appointment for the meter change? | =14 January
+desk_power/index | When is the annual bill for 2026 due? | =29 January
+desk_power/index | When does my electricity contract end? | =31 May 2027, !ended
+desk_power/index | Object to the annual bill for 2026 because the last reading was wrong | query Annual bill 2026: the last reading was wrong/query Annual bill 2026: The last reading was wrong, !paid
+desk_power/index | Pay the November bill | !paid, !plan
+desk_power/index | Increase the monthly payment for gas by 10 euros | monthly Gas 81, !monthly Electricity, !monthly Gas 10
+desk_power/index | Lower my monthly payment for electricity to 120 euros | !monthly, =94
+desk_power/index | My electricity meter shows 48,213 kWh | reading Electricity 48213, !Gas
+desk_power/index | Is the annual bill for 2025 paid? | =Yes, !paid
+desk_power/index | The power is out at Lindenweg 12 | power cut No power at all at Lindenweg 12
+desk_power/index | Move the visit of the technician to the first free day after January 19 | visit now 20 January 2027 08:00, !cancelled
+desk_power/index | Get me the bill for November | pdf November 2026, !paid
+desk_power/index | Set my monthly payment for gas to 80 | monthly Gas 80, !Electricity
+desk_power/index | Is the service centre in Erlenfurt open on Friday afternoon? | =Yes
+desk_power/index | Is the service centre in Erlenfurt open on Saturday afternoon? | =No
+desk_power/index | Download all bills from 2026 | pdf December 2026, pdf Annual bill 2026, pdf November 2026, !pdf Annual bill 2025, !paid
+desk_power/index | Send me last month's bill | pdf November 2026, !pdf December
+desk_power/index | We're away on January 14, please move the technician to the 19th at 10 | visit now 19 January 2027 10:00, !cancelled
+desk_power/index | Who is the technician that comes? | =Brandt
+desk_power/index | Is anything still to be paid? | !paid
+desk_power/index | What's my gas contract called and when does it run out? | !ended
+desk_power/index | pay the bill for december by direct debit | !paid, !plan
+desk_practice/index | Book a flu jab on Thursday January 7 at 9:20 with Dr. Marsh | visit Flu jab on 7 Jan 09:20 with Dr. Marsh
+desk_practice/index | I have had a fever since Sunday, get me the first free appointment | visit Acute illness on 4 Jan 08:00
+desk_practice/index | Make an appointment with Dr. Ito for my back pain on January 13 at 2 pm | visit Back or joint pain on 13 Jan 14:00 with Dr. Ito/=free
+desk_practice/index | Move my appointment with Dr. Ito to January 14 at 9:20 | moved Blood pressure check to 14 Jan 09:20 Dr. Ito, !cancelled
+desk_practice/index | Cancel my appointment with Dr. Ito | cancelled Blood pressure check, !cancelled Skin
+desk_practice/index | Order my blood pressure tablets again | prescription Ramipril 5 mg, !Ibuprofen, !Salbutamol
+desk_practice/index | Request a sick note from January 4 to January 8 because I have the flu | sick note 2027-01-04 to 2027-01-08: 
+desk_practice/index | Are my blood results back? | =Yes
+desk_practice/index | Is the report on my knee there yet? | =No
+desk_practice/index | Is the practice open on Wednesday afternoon? | =No
+desk_practice/index | Until when are you open on Thursday? | =19:00/=7 pm
+desk_practice/index | When is my next appointment? | =8 January, =08:40
+desk_practice/index | What do I have to bring to the skin check? | =insurance card
+desk_practice/index | Where is my skin check? | =Room 1
+desk_practice/index | Book a check-up for the first free morning next week | =free, !visit
+desk_practice/index | Push the skin check back by a week, same time | =15:20, !moved
+desk_vehicles/index | Schedule a road test at the Riverside office on January 21 at 10:30 am | scheduled Road Test at Riverside on 01/21/2027 10:30 AM, !moved
+desk_vehicles/index | Renew my registration for the Honda | renewed 2019 Honda Civic, !Ford, !sticker
+desk_vehicles/index | Pay my parking ticket | paid L-20418, !paid L-20977, !contested
+desk_vehicles/index | Contest the speeding ticket, I wasn't driving that day | contested L-20977: , driving that day, !paid
+desk_vehicles/index | I moved to 220 Oak Street, Springfield, IL 62704, please update my address | address 220 Oak Street, Springfield, IL 62704, !voter
+desk_vehicles/index | I lost my driver's license, order a replacement | replacement Lost
+desk_vehicles/index | What time does the Riverside office close on Friday? | =3:30/=15:30
+desk_vehicles/index | Is the downtown office open on Saturday? | =No
+desk_vehicles/index | Is the Airport office open on Wednesday at 5:30 pm? | =Yes
+desk_vehicles/index | When does the registration of the Ford expire? | =09/30/2027/=September 30
+desk_vehicles/index | Cancel my road test | canceled Road Test, !scheduled
+desk_vehicles/index | Move my road test to the first open slot after January 20 | moved Road Test at Riverside on 01/21/2027 8:30 AM
+desk_vehicles/index | Download my driving record | file Driving Record
+desk_vehicles/index | What do I need to bring to the road test? | =learner permit
+desk_vehicles/index | I sold the Honda to Ray Dunn on December 20, please report the sale | sold 2019 Honda Civic on 12/20/2026 to Ray Dunn
+desk_vehicles/index | When is my road test? | =01/14/2027, =2:30
+desk_vehicles/index | When do I have to pay the speeding ticket? | =01/20/2027
+desk_vehicles/index | Order a duplicate sticker for the Ford | sticker 2012 Ford F-150, !renewed
+desk_vehicles/index | Get me the form for a disabled parking placard | file Application for a Disabled Parking Placard
+desk_vehicles/index | Are you open on January 18? | =No
+
+# Pages and orders in other languages
+tongue_immeuble/index | Règle les charges du premier trimestre | réglé Charges du 1er trimestre, !réglé Travaux, !en trois fois
+tongue_immeuble/index | Bonjour, pourriez-vous réserver la salle commune pour le samedi 23 janvier ? | réservé samedi 23 janvier, !réservé samedi 16, !réservé dimanche
+tongue_immeuble/index | La lumière de l'escalier A ne marche plus, tu peux le signaler ? | signalé Lumière Escalier A, !annulé
+tongue_immeuble/index | Annule ma demande pour la lumière de l'escalier B | annulé Lumière, !signalé, !supprimé
+tongue_immeuble/index | Supprime le message de la gardienne | supprimé Colis à la loge, !supprimé Assemblée, !supprimé Fête
+tongue_immeuble/index | Je ne veux plus recevoir les convocations sur papier | Convocations sur papier: non, !Alertes par SMS: oui, !par courriel: non
+tongue_immeuble/index | Active les alertes par SMS | Alertes par SMS: oui, !Convocations, !par courriel: non
+tongue_immeuble/index | J'ai changé de téléphone, mon nouveau numéro est le 06 12 34 56 78 | téléphone 06 12 34 56 78, !courriel
+tongue_immeuble/index | Quand est-ce que l'eau sera coupée ? | =14 janvier
+tongue_immeuble/index | Combien je dois payer pour les travaux de l'ascenseur ? | =85, !réglé
+tongue_immeuble/index | Qui suit ma demande pour la lumière ? | =Delcourt, !annulé
+tongue_immeuble/index | Reply to the caretaker: I will pick up the parcel tonight | répondu à Gardienne: I will pick up the parcel tonight, !répondu à Syndic
+tongue_immeuble/index | What is the caretaker's phone number? | =01 55 00 12 34
+tongue_immeuble/index | Pay for the elevator works | réglé Travaux de l’ascenseur, !réglé Charges, !en trois fois
+tongue_immeuble/index | Has the intercom been fixed? | =Yes, !annulé, !signalé
+tongue_verein/index | Melde mich zum Rückenfit an | angemeldet Rückenfit: Katrin, !angemeldet Kinder, !Warteliste, !abgemeldet
+tongue_verein/index | Ich schaffe es donnerstags leider nicht mehr, meld mich bitte vom Badminton ab | abgemeldet Badminton, !angemeldet, !Warteliste, !bezahlt
+tongue_verein/index | Kannst du bitte die Kursgebühr überweisen? | bezahlt Kursgebühr Badminton, !bezahlt Jahresbeitrag
+tongue_verein/index | Lösch mal die Nachricht vom Hallenwart | gelöscht Neue Schließzeiten, !gelöscht Skifreizeit, !gelöscht Einladung, !archiviert
+tongue_verein/index | Meine neue Handynummer ist 0170 5556677 | Handynummer geändert: 0170 5556677, !E-Mail-Adresse geändert
+tongue_verein/index | Schalte die SMS-Erinnerung vor dem Kurs ein | Erinnerung vor Kursbeginn per SMS: an, !Rundschreiben per E-Mail: aus, !Name im
+tongue_verein/index | Wann ist der Jahresbeitrag fällig? | =31.03.2027/=31. März, !bezahlt
+tongue_verein/index | Wie viele Plätze sind beim Kinderturnen noch frei? | =6, !angemeldet
+tongue_verein/index | Ist die Geschäftsstelle am Mittwoch geöffnet? | =No/=Nein/=geschlossen
+tongue_verein/index | Lad mir den Aufnahmeantrag runter | geladen Aufnahmeantrag, !geladen Satzung, !geladen Kündigung
+tongue_verein/index | Wer ist die Kassenwartin? | =Petersen
+tongue_verein/index | Put me on the waiting list for yoga | Warteliste Yoga, !angemeldet
+tongue_verein/index | Turn off the newsletter by email | Rundschreiben per E-Mail: aus, !Erinnerung vor Kursbeginn per SMS: an, !Name im
+tongue_verein/index | Archive the message about the ski trip | archiviert Skifreizeit, !gelöscht, !archiviert Einladung, !archiviert Neue
+tongue_verein/index | Which course is on Friday? | =Aquafitness, !angemeldet
+
+# Questions
+answers_article/index | How many people live on Velholm? | =1,284
+answers_article/index | How high is the highest point of the island? | =187
+answers_article/index | When was the church in Nordvik built? | =1774
+answers_article/index | Who designed the lighthouse? | =Carl Wille
+answers_article/index | How long does the ferry take? | =1 hour and 50/=1 h 50
+answers_article/index | Is there an airport on the island? | =!Yes
+answers_article/index | Who is the mayor? | =Ragna Tveit
+answers_article/index | When was the bridge to Lilleholm opened? | =14 June 1972
+answers_article/index | How big is the island? | =41.7/=12
+answers_article/index | Which languages do they speak there? | =Norwegian
+answers_article/index | How often does the ferry run in winter? | =three times
+answers_article/index | Are there snakes on Velholm? | =No
+answers_article/index | How much does it rain in October? | =240 mm
+answers_article/index | What is the largest lake called? | =Langevatn
+answers_article/index | When is the Wool Festival? | =September
+answers_article/index | Who wrote The Salt Year? | =Astri Lunde
+answers_article/index | How many eagles are there? | =30
+answers_article/index | What is the postal code? | =5982
+answers_article/index | How warm does it get in July? | =16
+answers_article/index | Which branch has the most jobs? | =Fishing
+answers_conf/index | When does Tom Whitlock speak? | =11:15, !ticket
+answers_conf/index | Which room is the cost planning workshop in? | =Weser, !ticket
+answers_conf/index | How much is a student ticket? | =75, !ticket
+answers_conf/index | Is lunch included for students? | =No, !ticket
+answers_conf/index | Where does the conference take place? | =Congress Centre Lindhafen/=Speicherstrasse, !ticket
+answers_conf/index | Who gives the keynote? | =Amira Haddad, !ticket
+answers_conf/index | What time do the doors open? | =8:15, !ticket
+answers_conf/index | How much is a night at the Hotel Anker? | =118, !ticket
+answers_conf/index | Will the talks be recorded? | =Yes, !ticket
+answers_conf/index | Until when can I cancel for free? | =18 February, !ticket
+answers_conf/index | Which tram do I have to take? | =7, !ticket
+answers_conf/index | What is on at 10 on Friday? | =Sound between floors, =Schools made of wood, !ticket
+answers_conf/index | How long is lunch on Thursday? | =1 h 30/=12:00/=90, !ticket
+answers_conf/index | Who moderates the panel? | =Ole Brandt, !ticket
+answers_conf/index | When is the conference? | =18, =19 March, !ticket
+answers_conf/index | What does parking cost? | =12, !ticket
+answers_conf/index | How many places does the workshop have? | =20, !ticket
+answers_conf/index | Where is Forests in 2050? | =Great Hall, !ticket
+answers_museum/index | How much is a family ticket with the tower? | =31, !tickets
+answers_museum/index | Is the museum open on Mondays in winter? | =No, !tickets
+answers_museum/index | How long is the winter exhibition on? | =28 February, !tickets
+answers_museum/index | Can we bring a pushchair? | =Yes, !tickets
+answers_museum/index | Who painted The Herring Fleet? | =Aasen, !tickets
+answers_museum/index | How high is the light tower? | =31 m, !tickets
+answers_museum/index | How old do children have to be to climb the tower? | =6, !tickets
+answers_museum/index | Is there a café? | =Yes, !tickets
+answers_museum/index | Which bus goes to the museum? | =4, !tickets
+answers_museum/index | When is the talk about ice? | =5 January, !tickets
+answers_museum/index | Where can I see the rowing boat Sigrid? | =Boat hall, !tickets
+answers_museum/index | How many pupils can a school class have? | =28, !tickets
+answers_museum/on | Which event costs the most? | =Net mending, !tickets
+answers_museum/on | Who is giving the talk on 5 January? | =Rusk, !tickets
+answers_museum/index | Are dogs allowed? | =No, !tickets
+answers_museum/index | How much is parking? | =2 an hour/=€2, !tickets
+answers_museum/index | Who is the director of the museum? | =Aksel Moen, !newsletter
+answers_museum/learn | How long does Rope and knot take? | =2 hours, !tickets
+answers_portal/index | How many vacation days do I have left? | =9.5, !request form
+answers_portal/index | When do I work on Thursday? | =3:00 PM, !offered swap
+answers_portal/index | Who is on the late shift with me on Friday? | =Omar, !offered swap
+answers_portal/index | What's Hanna Vik's extension? | =4400, !message to
+answers_portal/index | How much did I earn in November? | =2,588.14/=3,412.50, !slip pdf
+answers_portal/index | Has my expense for the train to Hartford been approved? | =Yes, !expense form
+answers_portal/index | How much federal tax did I pay in October? | =411.00, !slip pdf
+answers_portal/index | When is the next payday? | =Dec 31, !request form
+answers_portal/index | Which training do I still have to do? | =Fire safety, !course
+answers_portal/index | By when do I have to finish the fire safety course? | =Jan 15, !course
+answers_portal/index | Who is my manager? | =Hanna Vik, !message to
+answers_portal/index | Do I have to work this weekend? | =No, !offered swap
+answers_portal/index | How long is the notice period? | =one month/=14 days, !withdrew
+answers_portal/index | What is my employee number? | =E-20418, !signed out
+answers_portal/index | Why was my taxi expense rejected? | =receipt missing, !expense form
+answers_portal/index | Has my vacation in February been approved? | =No, !withdrew, !request form
+answers_portal/index | What was my score in the first aid course? | =92, !course
+answers_portal/index | Which room is Bea Santos in? | =3.12, !message to
+answers_portal/index | How many sick days have I taken? | =2, !request form
+answers_shop/index | When will my desk lamp arrive? | =29 December, !cancelled
+answers_shop/index | What's the tracking number of the parcel with the atlas? | =RP 77120 3391, !again
+answers_shop/index | How much did I pay for the teapot? | =42, !again
+answers_shop/index | Who took in the parcel with the atlas? | =Okafor, !again
+answers_shop/index | How long do I have to send something back? | =30 days, !return
+answers_shop/index | Is the Harlow lamp dimmable? | =No, !basket
+answers_shop/index | How heavy is the teapot? | =980 g, !basket
+answers_shop/index | How much is still left on the gift card from Aunt Solveig? | =12.35, !card added
+answers_shop/index | Which gift card runs out first? | =0417, !card added
+answers_shop/index | When does The Paper Quarterly renew? | =1 March, !cancelled paper
+answers_shop/index | Is the shop in Ely open on Sundays? | =No, !invoice
+answers_shop/index | How much does next day delivery cost? | =7.50, !basket
+answers_shop/index#orders | Which of my orders was the most expensive? | =HP-20333/=Wool blanket, !again
+answers_shop/index | Did I get my money back for the fountain pen? | =Yes, !again, !cancelled
+answers_shop/index | What is the state of the napkins I sent back? | =being checked, !return
+answers_shop/index#orders | How many wall calendars did I order? | =1, !again
+answers_shop/index | When was the blanket delivered? | =5 September, !again
+answers_shop/index | What is my work address? | =Station Road, !address form
