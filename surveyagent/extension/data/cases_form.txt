@@ -3665,18 +3665,18 @@ a slip of the pen in {x}, @mean {y}
 @want {x} on {d}
 @can {d} for {x} @instead?
 no {x} today, {d} @instead
-{d} would be better for {x}, we are all free then	{d} would be better for {x}
+{x} would be better on {d}, we are all free then	{x} would be better on {d}
 {x} should only come on {d}, nobody is home tomorrow	{x} should only come on {d}
 it was {d} we agreed on for {x}, not this week	it was {d} we agreed on for {x}
-i should be most grateful if {x} were deferred to {d}
+i should be most grateful if {x} were brought forward to {d}
 ugh can {x} be like {d} or something
 please, is possible to make {x} in {d}?	is possible to make {x} in {d}?
 let us push {x} out to {d}, i am swamped	let us push {x} out to {d}
-the oven's @broken, so {x} will have to wait till {d}	so {x} will have to wait till {d}
-{x} clashes with {y}, but {d} is wide open
+the oven's @broken, {x} can wait till {d}	{x} can wait till {d}
+{d} suits me better for {x}, this week's a nightmare	{d} suits me better for {x}
 {x} got moved to {d}, nobody asked me	{x} got moved to {d}
 we are having {x} on {d} @instead, the kids @want pizza	we are having {x} on {d} @instead
-they have brought {x} forward to {d}
+we have put {x} off till {d}
 {x} is at {t} now
 @want {x} at {t}, i am no use earlier	@want {x} at {t}
 @can start {x} at {t}?
@@ -3692,7 +3692,7 @@ how does {t} sound for {x}?
 {x} will be at {t} today, not at six
 by the way, {x} has been moved to {t}	{x} has been moved to {t}
 they have put {x} back to {t}
-what if {x} began at {t}, would that bother anyone?	what if {x} began at {t}
+{x} is not until {t}, no @want to hurry	{x} is not until {t}
 it is pouring, so {x} on {d} is cancelled	so {x} on {d} is cancelled
 there will not be any {x} on {d}
 @nomore {x} on {d} any more
@@ -3701,12 +3701,12 @@ no {x} on {d} @afterall
 we are not doing {x} on {d}, it is far too hot	we are not doing {x} on {d}
 nobody is coming to {x} on {d}, so what is the point	nobody is coming to {x} on {d}
 with regret, {x} will not take place on {d}	{x} will not take place on {d}
-our plans for {x} on {d} have fallen through
+{x} on {d} has fallen through, what a shame	{x} on {d} has fallen through
 i put {x} on {d} in @mistake
 @can get @out {x} on {d} somehow?
 {d} without {x} would be heaven
 on {d} it gives no {x}, the cook has holidays	on {d} it gives no {x}
-word is, {x} on {d} has been called off	{x} on {d} has been called off
+they have called off {x} on {d}, word just came	they have called off {x} on {d}
 {x} on {d} is off
 would it be very rude to drop {x} on {d}?
 i am seeing {x} on {d} at {t}
@@ -3719,11 +3719,11 @@ finally got a slot for {x}, {d} at {t}
 we have been invited to {x} on {d} at {t}
 on {d} at {t} we are meeting up for {x}
 i am expected at {x} on {d} at {t}, kindly note it	i am expected at {x} on {d} at {t}
-yo {x} on {d} at {t}, lock it in	yo {x} on {d} at {t}
+so down for {x} {d} at {t}
 on {d} at {t} i must to {x}, please write it
 according to the letter, {x} starts on {d} at {t}	{x} starts on {d} at {t}
 why is not {x} on {d} at {t} in here yet?
-mom's coming over {d} at {t} for {x}
+it is {x} with mom {d} at {t}
 {x}, we settled on {d} at {t}
 i must not forget {x} on {d}
 i will never think of {x} on {d} by myself
@@ -3739,7 +3739,7 @@ i forget {x} always, please say me it on {d}
 i have got to {q} on {d}, do not let me forget
 @want a reminder for {x} on {d}
 who is going to remember {x} on {d} if i do not?
-@want a knot in my hankie for {x} on {d}
+a knot in my hankie for {x} on {d}
 {d} is when i should think of {x}, not before
 so sorry, i @nocome {x}	i @nocome {x}
 i do not @want going to {x}
@@ -3782,7 +3782,7 @@ i am a solid maybe for {x}
 @can leave it open whether i come to {x}?
 still unsure about {x}, ask me later	still unsure about {x}
 i am @broken minds about {x}
-perhaps i shall come to {x}, health permitting	perhaps i shall come to {x}
+health permitting, i may look in on {x}	i may look in on {x}
 i know not yet if i can come to {x}
 i still @want my boss's okay before i commit to {x}
 if my back behaves, i will be at {x}
@@ -3800,14 +3800,14 @@ it would be handy if {x} came round every week by itself
 doing {x} once will not help, @want it weekly	doing {x} once will not help
 henceforth i shall attend {x} weekly
 all the weeks i have {x}, not only this	all the weeks i have {x}
-could {x} become a standing date, once a week?	could {x} become a standing date
+could {x} become a standing date?
 going to be doing {x} weekly, new year new me	going to be doing {x} weekly
 they have turned {x} into a weekly meeting
 every week till {d} there is {x}
 {x} is weekly, it was never a one-off	{x} is weekly
-we are not doing {x} this week, the hall is closed	we are not doing {x} this week
+the hall is closed, so we are not doing {x} this week	so we are not doing {x} this week
 @nomore {x} this week, the fridge is still full	@nomore {x} this week
-{x} has a break this week, back as usual next week	{x} has a break this week
+{x} is cancelled this week, back as usual next week	{x} is cancelled this week
 i am giving {x} a miss this week
 just this once, a week without {x}	a week without {x}
 @can leave {x} out this week?
@@ -3825,11 +3825,11 @@ does anyone mind if we jump over {x} this week?
 brace yourselves, {x} will last until {t}	{x} will last until {t}
 {x} ends at {t} already, hooray	{x} ends at {t} already
 {x} takes {n}, not just the one	{x} takes {n}
-another {n} for {x} would do us good
+{x} is {n} longer than planned
 {t} is plenty for {x}, nobody wants to sit there longer	{t} is plenty for {x}
 could {x} wrap up by {t}?
 i have to leave at {t}, so {x} must be over then
-{x} only lasts {n}, they have cut it short	{x} only lasts {n}
+they have cut it short, {x} only lasts {n}	{x} only lasts {n}
 {x} is not so long, at {t} is finish
 {x} always overruns, so better say {t}
 no rush with {x}, the sitter's here till {t}
@@ -3848,7 +3848,7 @@ would it be alright if {p} tagged along to {x}?
 {p} would be hurt if nobody asked her to {x}
 and {p} on the list too, for {x}
 it would be an honour to welcome {p} at {x}
-the more the merrier, so {p} can join us for {x}	so {p} can join us for {x}
+i am bringing {p} along to {x}, the more the merrier	i am bringing {p} along to {x}
 {p} still has no invitation to {x}
 please, also {p} is welcome at {x}	also {p} is welcome at {x}
 how come {p} never got an invite to {x}?
@@ -3857,7 +3857,7 @@ how come {p} never got an invite to {x}?
 {p} does @nomore to come to {x}
 {p} is no longer part of {x}
 {p} has nothing to do with {x} any more
-{p} has left {x}, new job	{p} has left {x}
+new job, {p} has left {x}	{p} has left {x}
 {x} without {p}, that is what we agreed	{x} without {p}
 does {p} really have to sit through {x}?
 i would feel better if {p} stayed away from {x}
@@ -3873,7 +3873,7 @@ why is {p} still down for {x}?
 {p} @ill and @nocome school on {d}
 {p} @nocome on {d}, she is running @ill	{p} @nocome on {d}
 {d} in bed for {p}, doctor's orders	{d} in bed for {p}
-may {p} @nocome on {d}, her ears hurt?	may {p} @nocome on {d}
+her ears hurt, may {p} @nocome on {d}?	may {p} @nocome on {d}?
 i can not send {p} in on {d} with that rash
 {p} is contagious till {d}, says the doctor	{p} is contagious till {d}
 {p} @ill, so do not expect her on {d}
@@ -3887,7 +3887,7 @@ it is {p} who @ill on {d}, not his brother	it is {p} who @ill on {d}
 you should hear {p} @ill, i am keeping her home {d}	you should hear {p} @ill
 {p} has {x} on {d} and @nocome school
 {p} @nocome on {d} because {q}
-there is {x} on {d} and {p} has to be with us
+we are at {x} on {d}, so {p} @nocome to school
 {p} will not be at school on {d}, we are off to {y}	{p} will not be at school on {d}
 {p} gets her braces on {d}, no lessons then	{p} gets her braces on {d}
 would it be all right to keep {p} off on {d}?
@@ -3896,7 +3896,7 @@ absent but not @ill, {p} is at {x} on {d}
 for {d} i beg leave of absence for {p}
 stealing {p} from you on {d}, it is her birthday	stealing {p} from you on {d}
 on {d} must {p} to {x}, please to excuse
-the county team needs {p} on {d}, so school can not have him	the county team needs {p} on {d}
+{p} has to go to {x} on {d}
 @want {p} at home on {d} for the move
 {p} is away on {d}, family trip to {y}	{p} is away on {d}
 snowed in at {y}, {p} can not get to you on {d}
@@ -3906,7 +3906,7 @@ i will not be at {x} on {d}
 on {d} i @nocome {x}, we have got visitors	on {d} i @nocome {x}
 {x} on {d} clashes with {y}
 {x} on {d} will have to start without me
-my car's @broken down, i will never get to {x} on {d}	i will never get to {x} on {d}
+i have hurt my knee, no {x} for me on {d}
 is it bad if i am not at {x} on {d}?
 i am on nights {d}, so {x} is out
 gutted, i have no time for {x} on {d}	i have no time for {x} on {d}
@@ -3917,9 +3917,9 @@ soz, {x} on {d} is a no from me
 i said i would be at {x} on {d}, well, i will not
 my name should come off {x} for {d}
 please do not wait for me with {x} on {d}
-{p} is coming on {d} @afterall
+{p} is coming to school on {d} @afterall
 {p} is well again and will be at school on {d}
-false alarm, {p} feels better and can come on {d}
+false alarm, {p} is better and can come on {d}
 you can expect {p} on {d}, @ill's gone	you can expect {p} on {d}
 i should not have reported {p} @ill for {d}
 could you forget i said {p} would be away on {d}?
@@ -3930,29 +3930,29 @@ back to school {d} for {p}, she is bouncing off the walls	back to school {d} for
 {p} comes on {d} anyway, he is again healthy	{p} comes on {d} anyway
 plot twist, {p} is showing up {d}	{p} is showing up {d}
 i am glad to report that {p} will attend on {d}
-no @want to excuse {p} on {d}, the trip fell through	no @want to excuse {p} on {d}
+the trip fell through, no @want to excuse {p} on {d}	no @want to excuse {p} on {d}
 absent on {d} @wrong, {p} will be there
 we got home early, so {p} can come in on {d}	so {p} can come in on {d}
 {p} @late
 {p} will be {n} @late, roughly	{p} will be {n} @late
 {p} will only be there at {t}, start without her	{p} will only be there at {t}
 {p} @nocome before {t}
-we overslept, so {p} is coming later	so {p} is coming later
+we missed the bus, so {p} is coming later	so {p} is coming later
 {p} is stuck in traffic, bumper to bumper	{p} is stuck in traffic
-{p} missed the train, the next one's at {t}	{p} missed the train
+{p} overslept and will be there at {t}
 can {p} come in a bit later on {d}?
 it will be {t} by the time {p} turns up
 {p} comes in at {t}, she has {x} first	{p} comes in at {t}
 omg, {p} will not be on time again	{p} will not be on time again
 pray excuse {p}, who has been held up on the road	pray excuse {p}
 {p} comes today with {n} of delay, excuse us	{p} comes today with {n} of delay
-the alarm never rang, {p} is still brushing her teeth	{p} is still brushing her teeth
+first lesson without {p}, the alarm never rang	first lesson without {p}
 we have got a flat tyre, so {p} needs a bit longer	so {p} needs a bit longer
 not at eight, {p} gets there around {t}	{p} gets there around {t}
 {p} gets picked up by {y} on {d}
 {y} is picking up {p} on {d}, not me	{y} is picking up {p} on {d}
-{p} may go home with {y} from now on
-it will not be me collecting {p} on {d}
+{p} goes home with {y} on {d}, it is all arranged	{p} goes home with {y} on {d}
+i can not collect {p} on {d}, {y} is coming
 {p} will be at the gate on {d} @instead me
 {p} is collecting the kids on {d}, i am stuck at work	{p} is collecting the kids on {d}
 would it be okay if {p} picked him up on {d}?
@@ -3980,15 +3980,15 @@ the doctor recommends {x} for {p}, the sooner the better	the doctor recommends {
 deadline's today and {p} still is not registered for {x}	{p} still is not registered for {x}
 @want {p} to learn to swim, so {x} it is
 we have talked it over, {p} is doing {x} this fall	{p} is doing {x} this fall
-not a day goes by without {p} asking about {x}
+ever since the open day, {p} has been mad about {x}	{p} has been mad about {x}
 {p} does @nomore to go to {x} any more
 exams come first, so {p} is quitting {x}	so {p} is quitting {x}
 {p} has no time for {x} any more
 {p} has @nomore {x}
 no more {x} for {p}
 {p} has given up {x}, too much homework	{p} has given up {x}
-{p} comes home in tears from {x}, that is enough	{p} comes home in tears from {x}
-{p} can not manage {x} on top of @all else
+too many tears, {p} has stopped going to {x}	{p} has stopped going to {x}
+{x} is too much for {p}
 can {p} still get @out {x}?
 we never signed {p} up for {x}, that is an error	we never signed {p} up for {x}
 @want {p} stopped {x} after this term
@@ -4012,7 +4012,7 @@ lol, {x} is nowhere near done	{x} is nowhere near done
 i become not ready with {x}, please more days	i become not ready with {x}
 is the deadline for {x} set in stone?
 i was promised until {d} for {x}
-we are @notyet {p}, so {x} will take longer	so {x} will take longer
+{x} will not be ready by {d}, we are @notyet {p}	{x} will not be ready by {d}
 here is {x}
 {x} is ready, the teacher can have it	{x} is ready
 i have written {x}, now somebody should read it	i have written {x}
@@ -4036,7 +4036,7 @@ rest assured, {p} takes care of {x}	{p} takes care of {x}
 i am swamped, maybe {p} could do {x}	maybe {p} could do {x}
 who else but {p} should do {x}?
 {p} drew the short straw for {x}
-{p} kindly offered to handle {x}
+she offered, so {p} is doing {x}	so {p} is doing {x}
 not me, {p} is in charge of {x}	{p} is in charge of {x}
 i would sleep better with {x} in the hands of {p}
 i would gladly entrust {x} to {p}
@@ -4059,16 +4059,16 @@ with {p} @want make change of the shift on {d}
 if {p} does {d}, i will do her weekend
 is {p} up for a swap on {d}?
 nights kill me, {p} would trade me a day shift for {d}	{p} would trade me a day shift for {d}
-the rota has me down for {d}, but {p} and i switched
+i have swapped {d} with {p}, the rota is @out date	i have swapped {d} with {p}
 {p} can have my {d} in exchange for one of hers
 @want {d} off
 i have got {x} on {d} and can @broken
-i will not be at work on {d}, just so you know	i will not be at work on {d}
+i @nocome to work on {d}, just so you know	i @nocome to work on {d}
 would anyone mind if i @notyet in on {d}?
 a day off on {d}, if at all possible	a day off on {d}
 i have still got leave left and @want {d}
 @can have {d} free?
-no work for me on {d}, the boiler man's coming	no work for me on {d}
+the boiler man's coming, so i will not be at work on {d}	so i will not be at work on {d}
 i humbly beg a day's leave on {d}
 i just can not adult on {d}, @want the day off	i just can not adult on {d}
 @want to make the bridge on {d}
@@ -4090,12 +4090,12 @@ the client will have to pay for {n} of {x}
 {n} of honest toil went into {x}
 today i have {n} worked at {x}
 my timesheet does not show the {n} i put into {x}
-i needed {n} for {x}, no idea how others do it	i needed {n} for {x}
+no idea how others do it, i needed {n} for {x}	i needed {n} for {x}
 after {n} of {x} i called it a day
 where do i enter {n} for {x}?
 do i have time on {d}, or am i kidding myself?	do i have time on {d}
 i do not know if i am free on {d}
-have i got anything on {d}?
+have i got anything planned on {d}?
 is {d} free, or must i somewhere?	is {d} free
 {d} looks empty, does not it?	{d} looks empty
 @can squeeze something in on {d}?
@@ -4123,13 +4123,13 @@ is there a lot waiting for me on {d}?
 my engagements for {d}, if you would be so kind	my engagements for {d}
 so what is the plan {d}?
 what stands on {d} in my calendar?
-@want ready for {d}, so what is coming?	@want ready for {d}
+what is coming up on {d}, @want ready	what is coming up on {d}
 what else is on {d} besides {x}?
 when does {x} start?
 what date is {x} again?
 i have forgotten when {x} is, how embarrassing	i have forgotten when {x} is
 nobody is told me when {x} is
-i can not for the life of me remember the date of {x}
+it must be old age, i can not remember when {x} is	i can not remember when {x} is
 how long have we got until {x}?
 has {x} already been, or is it still to come?
 {x}, was that this week or next?
@@ -4357,7 +4357,7 @@ i will wait then, {x} is not available	{x} is not available
 nothing similar, i will wait for {x}	i will wait for {x}
 a message when {x} is back, that would do	a message when {x} is back
 {x} @out and {p} had her heart set on it
-i would be obliged for word once {x} is in again
+kindly send word once {x} is in again
 hmu when {x} restocks
 you must say me when {x} is available again
 give me a shout if {x} ever turns up again
@@ -4380,7 +4380,7 @@ drop {x} round at {y}
 @want {x} delivered to {y}
 {x} is a gift for someone in {y}
 {y} would be better for the delivery
-i am not at home, i am at {y}
+you will find me at {y}, not at home	you will find me at {y}
 i am home on {d} at {t}
 {d} at {t} suits me
 {x} should come on {d} at {t}
@@ -4473,6 +4473,7 @@ nah, {x} is too expensive	{x} is too expensive
 {x} @want not in the basket
 @out the trolley with {x}
 lose {x}, i am over budget
+no {x} this time
 i put {x} in there @mistake
 @have {x}
 @nomore {x}
@@ -4497,16 +4498,17 @@ i have not used {x} in months
 no more {x} from {d}
 how do i get @out {x}?
 i only wanted the free trial of {x}
+@want rid of {x}
 {x} is not worth the money
 i hereby give notice on {x}
 i never go to {x}, so i am out	i never go to {x}
 @want to finish my contract with {x}
 i can not be bothered with {x} any longer
 time to quit {x}
-{x} renews on {d} and @nomore it to	{x} renews on {d}
+@nomore {x} to renew on {d}
 i can not justify the cost, {x} is too expensive	{x} is too expensive
 nobody watches {x} these days
-i @nomore {x}
+i @nomore paying for {x}
 i will not be using {x} for {n}
 @want a break from {x}
 @notyet until {d}, so leave out {x}
@@ -4514,7 +4516,7 @@ i will not be using {x} for {n}
 no {x} for {n}, i have hurt my knee
 can {x} be put on hold?
 @nomore to end {x}, only stop it for a while	@nomore to end {x}
-@want {x} to start again on {d}
+@want to go without {x} until {d}
 i am away for {n}, so no {x}
 i shall have to forgo {x} until {d}
 got no time for {x} right now
@@ -4531,7 +4533,7 @@ i am down as {y}, but it should be {x}
 @want the {x} plan
 my plan is more than @want
 i am minded to take {x} from {d}
-@want to go {x}, the free one's so basic	@want to go {x}
+ready to level up to {x}
 @want change from {y} into {x}
 there is no point in {y} when {x} does the job
 bump me up to {x}
@@ -4594,7 +4596,7 @@ price of {x}?
 not per month, what is {x} for the whole year?	what is {x} for the whole year?
 @want to know what {x} costs
 i have only got {m}, is that enough for {x}?	is that enough for {x}?
-i should like to know the price of {x}
+what might {x} come to, if i may ask?	what might {x} come to
 how much we talking for {x}
 how much it costs, {x}?
 is {x} expensive?
@@ -4661,7 +4663,7 @@ nobody told me about {x}
 @can get a ping for {x}?
 keep me posted on {x}
 yes please, alerts for {x}	alerts for {x}
-i always miss {x}
+@want to know when {x} is available
 the alerts for {x} should be on, not off	the alerts for {x} should be on
 hit me up when {x} drops
 @want that my phone says me when {x} @change
@@ -4671,7 +4673,7 @@ the screen is too bright
 all this white hurts my eyes
 @want it dark
 could it be darker?
-is there a dark version?
+is there a night mode?
 how do i make the background black?
 black @instead white, please	black @instead white
 ew, light mode
@@ -4681,8 +4683,8 @@ too much light for my eyes, please to make dark	too much light for my eyes	pleas
 i find all this glare most disagreeable
 i am in bed and the light is blinding me	the light is blinding me
 my eyes hurt from the bright screen
-it is too bright in the evening
-night mode would be easier on the eyes
+the light bothers me at night
+a dark background would be easier on the eyes
 the text is too small
 it is so small i can @nomore it	small i can @nomore it
 bigger letters, please
@@ -4691,9 +4693,9 @@ i forgot my glasses
 i have to squint
 how do i make this bigger?
 my eyes are bad
-@all is too small
+why is @all so small?
 is there a large-print version?
-why is this font so smol
+literally can @nomore this font
 the letters are for me too tiny
 no, that is smaller, i wanted bigger text	i wanted bigger text
 i can hardly read this
@@ -4706,7 +4708,7 @@ do you have a version in {x}?
 {p} can only read {x}
 @want this page in {x}
 the whole page in {x}, please	the whole page in {x}
-my first language is {x}
+my language is {x}
 the language should be {x}, not {y}	the language should be {x}
 i would understand it better in {x}
 @can a translation into {x}?
@@ -4714,7 +4716,7 @@ is possible also {x}? my english is not so good
 i should @want addressed in {x}
 bro, i can @nomore this, gimme {x}
 at home we all speak {x}
-i do not understand {y}, i speak {x}	i speak {x}
+my {y} is bad, i speak {x}	i speak {x}
 {p} knows my password
 @want a new password
 my password is too old
@@ -4740,7 +4742,7 @@ where do i log out?
 nobody else should get into my account here
 time to log off
 i forgot to log out
-i @nomore here, someone else needs the computer	i @nomore here	someone else needs the computer
+all finished here, someone else needs the computer	all finished here	someone else needs the computer
 no, not switch user, i just @want out	not switch user
 got to go, do not leave me logged in	do not leave me logged in
 i have concluded my business and desire to be signed out	i have concluded my business	desire to be signed out
@@ -4750,7 +4752,7 @@ am i still logged in? @nomore
 my account should be safer
 @want a code when i log in
 a password alone is not enough
-@can get a code when i sign in?
+@can get a text message with a code?
 {p} got hacked, @nomore that happening to me
 extra security for my account, please	extra security for my account
 how do i set up two factor authentication?
@@ -4765,24 +4767,24 @@ hook me up with that 2fa
 i should like my account to be doubly secured
 my new number is {n}
 i have a new number, {n}
-my phone number is {n} now
+i switched my number to {n}
 my number @change to {n}
 you have the wrong number, it is {n}
 my old number @broken any more
-you can reach me on {n} from now on
+you can reach me on {n}
 ring me on {n}, not on the old number	ring me on {n}
-could you use {n} from now on?
-where do i put my new mobile number, {n}?
+could the text messages go to {n}?
+use {n} from now on, the old one @broken	use {n} from now on
 got new digits, {n}
 here is my new cell, {n}
 since {d} i have other telephone number: {n}
 my telephone number is no longer correct, kindly note {n}	kindly note {n}
-my number changed, it is {n}
+changed my number, it is {n} now
 @want be called on {n}
 we moved to {q}
 i live at {q} now
 my new address is {q}
-moving to {q} on {d}
+we sold the house and we are moving to {q}	we are moving to {q}
 my address @change to {q}
 my post still goes to the old address
 the right address is {q}, not the old one	the right address is {q}
@@ -4794,7 +4796,7 @@ where do i put my new address?
 got my own place at last, address is {q}	address is {q}
 i @change the flat, the new street is {q}	the new street is {q}
 kindly note that we have removed to {q}
-@want my parcels sent to {q} in future
+from {d} i live at {q}
 my new email is {q}
 i have a new email address
 @nomore that email any more
@@ -4804,7 +4806,7 @@ there is a typo in my email, it should be {q}
 how do i use a different email?
 new job, so my work email stops on {d}
 @want use my private email
-i signed up with the wrong email
+my email @change
 i was twelve when i made that email
 i have now another mail, it is {q}
 i beg to inform you that my electronic address @change {q}
@@ -4839,7 +4841,7 @@ there is no photo of me on my profile
 @want a different profile picture
 that is the wrong photo, it should be {x}
 i look awful in my profile picture
-we @broken up, so {p} can not stay on my profile photo
+@want {x} as my profile picture
 my photo is not more actual, i have newer	my photo is not more actual
 a more recent likeness of me would be in order
 my pfp is so last year
@@ -4853,11 +4855,11 @@ i am used to miles
 why is this in kilometres? i am american
 @want miles
 i am too old to think in kilometres
-i only know my weight in kilos
+i weigh myself in kilos
 kilos, not pounds
 pounds i do not know, only the kilogram	only the kilogram
-i do not know how much a pound is
-i have always weighed myself in pounds
+pounds @mean nothing to me
+i only know my weight in pounds
 everyone at my gym talks in pounds
 everyone can hear this
 @nomore any sound
@@ -4887,34 +4889,34 @@ it always plays the next video
 i scroll past and it starts playing	i scroll past	it starts playing
 it plays always the next film alone, @want not this	it plays always the next film alone
 i am quite capable of choosing the next film myself
-autoplay is evil ngl
+ngl, i hate autoplay	i hate autoplay
 not automatically, only when i tap on it	only when i tap on it
 videos play without me clicking
 no more videos that start on their own
-people can see when i was last online
-nobody should see when i was online
+it shows when i was last online
+nobody should see my last seen
 @nomore anyone to know when i am online
 can people see that i am online?
 no "last seen" under my name, please	no "last seen" under my name
-{p} always knows when i was last on
+{p} can see when i was online
 @want be invisible
-everybody sees that i am online
+my online status is nobody is business
 how do i go invisible?
 let me lurk in peace
 the others must not see when i was the last time inside
 my comings and goings are no one's concern	goings are no one's concern
 not my photo, only the time i was last online	only the time i was last online
 @nomore being seen online
-@can hide that i am online?
+@can appear offline?
 {p} keeps asking why i was online so @late
-can strangers see {x}?
+can everyone see {x}?
 wait, is {x} public??	is {x} public??
 did i share {x} with everybody?
 who gets to look at {x}?
 i wonder whether {p} sees {x}
 not sure who i shared {x} with
 please, which persons have sight on {x}?	which persons have sight on {x}?
-is {x} visible to everyone?
+is {x} visible to strangers?
 only friends should see {x}
 {x} is not for everybody
 @nomore everybody to see {x}
@@ -4925,8 +4927,8 @@ the whole internet can see {x}
 i should @want {x} to remain among friends
 {p} will not leave me alone
 {p} keeps writing to me
-@nomore {p} to contact me
-how do i get rid of {p}?
+{p} should not be able to contact me
+how do i stop {p} writing to me?
 no more messages from {p}
 {p} is bothering me
 @nomore messages from {p}
@@ -4956,12 +4958,12 @@ fine, {p} can slide into my messages again	{p} can slide into my messages again
 @want to hear from {p} again
 how do i let {p} back in?
 @want what {p} posts
-@nomore to miss anything from {p}
+i would hate to miss a post from {p}
 such great posts from {p}
 i like what {p} writes
 @want more posts from {p}
 why am i not following {p} yet?
-@want to read from {p} regularly
+it interests me always what {p} writes
 could {p} show up in my feed?
 i @nomore what {p} posts
 {p} posts too much
@@ -4989,10 +4991,10 @@ it says genuine but {x} is fake	{x} is fake
 somebody ought to take {x} down
 {x} is really good
 thumbs up for {x}
-{x} is really funny, i nearly cried	{x} is really funny
+i nearly cried, {x} is so funny	{x} is so funny
 i like {x}
 how do i show that i like {x}?
-the best answer by far is {x}
+great answer from {p}
 i agree with {x}
 {x} was helpful, just what i needed	{x} was helpful
 credit where it is due, {x} is brilliant	{x} is brilliant
@@ -5003,7 +5005,7 @@ wrong button, {x} was @mean to get a like	{x} was @mean to get a like
 that is a lovely {x}
 i forgot to like {x}
 @can leave a little heart on {x}?
-{p} is waiting for my answer: {q}
+{p} is waiting for a reply: {q}
 {p} asked, and the answer is {q}
 {p} wrote, tell her {q}
 my answer to {p} is {q}
@@ -5020,9 +5022,9 @@ leaving {p} on read would be @mean, so {q}
 {p} wants an answer: {q}
 {q}, that is all i have to say to {p}
 {p} should know that {q}
-can somebody tell {p} that {q}?
-i have to tell {p} that {q}
-let {p} know {q}
+could {p} be told that {q}?
+someone needs to tell {p} that {q}
+let {p} know that {q}
 a quick word to {p}: {q}
 {p} has not heard yet: {q}
 got to text {p} real quick: {q}
@@ -5032,28 +5034,28 @@ be so good as to inform {p} that {q}	to inform {p} that {q}
 if {p} is online, ask her {q}
 i can not get {p} on the phone, so in writing: {q}
 {p} never reads emails, so a text @instead: {q}
-@want to write to {p} that {q}
+@want {p} to hear from me that {q}
 {p} always forgets, remind him {q}
 {q}, and that goes to {p}
 there is a typo in my post
-my post about {x} @wrong
+@want to word my post differently
 i made a mistake in my post about {x}
 @can still change what i wrote about {x}?
 what i posted about {x} is not true any more
 my post says {y}, @mean {x}
 i forgot to mention {x} in my post
-i wrote the wrong {x} in my post
+{x} in my post @wrong
 in my text about {x} is a fault, i must correct	in my text about {x} is a fault
 autocorrect got {x} wrong in my post
 upon reflection, my remarks on {x} require amending	my remarks on {x} require amending
-nobody understands my post about {x}
+my post came out wrong
 {p} keeps correcting me about {x} in the comments
 i posted too early, it is not finished	i posted too early
 do not delete it, i only @want to fix my post about {x}	i only @want to fix my post about {x}
 @want to change something in my post
 i regret my comment
 i did not @mean to write that comment
-my comment on {x} @wrong
+it @wrong to comment on {x}
 my comment was stupid
 @nomore my comment there any more
 @can make my comment vanish?
@@ -5069,36 +5071,516 @@ i should like to withdraw my remark under {x}
 if {p} sees my comment, i am finished
 {x} solved my problem
 {x} fixed it
-{x} worked
-it works now thanks to {x}
-{x} was exactly right
+in the end {x} worked
+now it works, {x} was right	{x} was right
+{x} really helped
 nothing helped until i tried {x}
 my problem is solved thanks to {x}
 could {x} be the official answer?
 no, {x} solved it, not {y}	{x} solved it
 {x} ftw, problem gone
 with {x} is my problem away
-{x} has settled the matter
+i consider the matter settled by {x}
 {x} did the trick
 the right answer is {x}
 how do i show everyone that {x} was the answer?
-{x} gets the green tick
+{p} had the right answer
 did i miss anything?
 what happened while i was away?
 catch me up
 i have been away for {n}, bring me up to speed	i have been away for {n}
 is there anything new?
-what happened {d}?
+what have people posted {d}?
 what did i miss?
 what gives it for news?
 @can enquire whether there are any tidings?
 has anyone written to me?
-did anyone message me?
+i am expecting a message
 {p} was going to write, has she?	{p} was going to write
 my phone was off all day, who tried to reach me?	my phone was off all day	who tried to reach me?
 any new dms
 @want to know if i have new messages
 not the old ones, only messages i have not opened	only messages i have not opened
+@want to reserve {x} on {d}, there is {n} of us	@want to reserve {x} on {d}
+@can have {x} for {n} on {d}, or is it taken?	@can have {x} for {n} on {d}
+a table for {n} on {d}, somewhere quiet	a table for {n} on {d}
+we are {n} and @want {x} on {d}
+is {x} free on {d} for {n}?
+{n} of us are going to {x} on {d}
+it is our anniversary on {d}, so {x} for {n}
+my folks are in town, so a room for {n} on {d}	so a room for {n} on {d}
+me and the girls @want {x} {d}, we are {n} btw
+kindly keep {x} free on {d}, we are a party of {n}
+we are {n}, it is possible {x} for {d}?
+{d}, {n} of us, put us down for {x}
+no, i said {x} on {d}, and for {n}
+all {n} of us have {d} off, so let us do {x}
+hope {x} is not full on {d}, we are {n}
+{x} for {n}, and it has to be {d}
+@want to sit {x}
+@can sit {x}?
+@can have seats together, the kids are small?	@can have seats together	the kids are small?
+a window seat, the clouds are half the fun	a window seat	the clouds are half the fun
+i have to get up a lot, so an aisle seat	so an aisle seat
+my legs are too long, @want more legroom	my legs are too long	@want more legroom
+the front row, @want something	the front row
+not at the back, {x}
+are the seats {x} free?
+{p} has to be near {y}, her knee is bad	{p} has to be near {y}
+bagsy {x}
+might my wife and i be seated {x}?	i be seated {x}?
+for me is better to sit {x}
+can y'all move us to {x}?
+we have got tickets but no seats yet
+somewhere {x}
+@want breakfast too
+breakfast would be great, we get up early	breakfast would be great
+@can eat breakfast there?
+an extra bag, my suitcase is full	an extra bag	my suitcase is full
+i have got two suitcases, not one	i have got two suitcases
+i will be checking a bag
+@can still add {x}?
+we also @want {x}
+{x} is not in the booking yet
+one bag is not enough, we are staying two weeks	one bag is not enough	we are staying two weeks
+the little one can not sleep without {x}
+{m} for {x}, go on then
+gimme {x} too
+is possible also {x}?
+@can take breakfast at the house?
+with breakfast
+@can change it to {d}, something came up?	@can change it to {d}
+we can only come on {d}
+{d} would be better for us, the forecast is good	{d} would be better for us
+{d} @instead
+i got the date wrong, it should be {d}
+would {d} work for you?
+we are coming on {d} now, our plans changed	we are coming on {d} now
+@want come on {d}
+{p} has to work that day, {d} is fine	{d} is fine
+we have to move it to {d}
+let us take a rain check till {d}
+got to push it to {d}, i am so @broken rn	got to push it to {d}
+the date is not good for us, better is {d}	better is {d}
+we must postpone to {d}, i fear	we must postpone to {d}
+@can shift it to {d}?
+make it {d}, if that is all right	make it {d}
+@want to cancel {x}, money's short	@want to cancel {x}
+we are no longer coming to {x}
+{x} is cancelled, {p} @ill	{x} is cancelled
+{x} @nocome to happen
+no {x} for us this year
+our plans @change, {x} is off
+i booked {x} @mistake
+@can still get @out {x}?
+we have found something better than {x}
+i would sooner @nocome than go to {x}
+it is {x} that has to go, not the other booking
+we regret that we can not take {x}
+bailing on {x}
+it is not possible for us to come to {x}
+going to have to pull the plug on {x}
+we have decided to call off {x}
+does the host know {q}?
+@want to ask the owner {q}
+i have got a question for the host: {q}
+only the owner can tell us {q}
+the host has not told us {q}
+can someone ask the landlady {q}?
+before we book, the host should tell us {q}	the host should tell us {q}
+nothing from the host about {x}
+what @mean to ask the host is {q}
+{p} will not book until the host tells us {q}
+a quick one for the owner: {q}
+got to check with the host {q}
+i should like to enquire of our hostess {q}
+lowkey @want the host to tell me {q}
+how i can ask the host {q}?
+the landlord is the one to ask {q}
+we @late, {t} or so
+we arrive at {t}, the traffic is awful	we arrive at {t}
+our flight @late, we will be there at {t}
+expect us at {t}, not at six	expect us at {t}
+@can arrive at {t}?
+{t} at the earliest
+@want eat first and get there at {t}
+will anybody still be there at {t}?
+we are stuck on the motorway, maybe {t}
+{p} finishes work @late, so we will get there around {t}	so we will get there around {t}
+it will be {t} when we arrive, the train is slow	it will be {t} when we arrive
+do not wait up, {t} is the best we can promise	{t} is the best we can promise
+going to be super @late, like {t}
+we will come more @late, at {t}
+got a flat tire, figure on {t}	figure on {t}
+we will not reach you before {t}
+we are bringing {p} to {x}
+{p} wants to join us at {x}
+one more person for {x}
+{p} is coming to {x} too
+can {p} come with us to {x}?
+is there room for one more in {x}?
+we are three at {x} now, not two	we are three at {x} now
+@want to bring {p} to {x}
+{p} would be all alone, so she is coming to {x}	so she is coming to {x}
+we forgot to count {p} for {x}
+got a plus-one for {x}
+we should be so glad of our niece's company at {x}	glad of our niece's company at {x}
+my cousin comes also with to {x}
+looks like {p} is tagging along to {x}
+room for {p} at {x}, if we budge up	room for {p} at {x}
+we will have a baby with us at {x}
+i have not checked in for {x} yet
+we fly tomorrow, @want to check in	we fly tomorrow	@want to check in
+boarding pass for {x}, that is all i @nocome	boarding pass for {x}
+@can check in for {x} already?
+we have just arrived at {x}
+@nomore to queue for {x}
+@want my boarding pass now, the printer is on	@want my boarding pass now
+not the return flight, the one to {y}
+they gave my seat away last time, so i am early for {x}	so i am early for {x}
+omg i nearly forgot to check in for {x}
+how i can make the check-in for {x}?
+i wish to announce my arrival for {x}
+the airline says online check-in is open
+i am at the front desk for {x}
+ready to board {x}
+i have to check in for {x}, it leaves soon	i have to check in for {x}
+@can bring {x}?
+do you take {x}?
+we have {x} with us, is that a problem?
+@want to bring {x}, hope that is all right	@want to bring {x}
+@can smoke on the balcony?
+what is your policy on {x}?
+do we have to leave {x} at home?
+{x} is okay, is not it?	{x} is okay
+is {x} welcome, or should we stay away?	is {x} welcome
+i would only book if {x} is allowed
+i do not @mean cats but {x}
+nobody can look after {x} while we are away
+would {x} be frowned upon?
+asking for a friend, is {x} cool	is {x} cool
+it is forbidden {x}?
+house rules on {x}?
+is {y} included in {x}, or is that extra?	is {y} included in {x}
+what is part of {x}?
+does {x} come with {y}?
+do i have to pay extra for {y}?
+{m} for {x}, and what is in it?
+i do not know what {x} covers
+@want to know what comes with {x}
+{x} includes {y}, right?	{x} includes {y}
+there were extra costs last time, so what does {x} include?	so what does {x} include?
+i do not @mean the price of {x} but the contents	i do not @mean the price of {x}
+@can trouble you for the particulars of {x}?
+{x} sounds sus, what is the catch	{x} sounds sus
+what is inside of {x}?
+for that price {x} better have it all
+the website does not say what is in {x}
+the drinks are free with {x}, are not they?	the drinks are free with {x}
+what time is check-in, @can come in the morning?	what time is check-in	@can come in the morning?
+how early @can come?
+when @can get into the apartment?
+we arrive at {t}, is that too early?	we arrive at {t}
+@want into the room early
+when is the room ready, it does not say anywhere	when is the room ready
+from when is the room free?
+we land early, so when @can have the key?	we land early	so when @can have the key?
+when do we have to be @out the room?
+how long @can stay, our flight is in the evening?	how long @can stay	our flight is in the evening?
+a lie-in on the last day would be lovely
+is {t} too @late to leave?
+keys back by when?
+not when we arrive, when we have to leave
+at what hour must one vacate the room?
+checkout's at what time, @want to sleep in	checkout's at what time	@want to sleep in
+that is too expensive
+anything cheaper?
+@want something cheaper
+i can not afford that
+we only have {m} to spend
+{m} is my limit
+not those, the cheaper ones
+what is the cheapest?
+i just @want the cheapest one
+we are on a tight budget, money's short	we are on a tight budget
+too dear for a pensioner like me
+i am @broken, whatever's cheapest	i am @broken
+it is too much money for us
+cheap and cheerful will do
+{m} for {x}, you have got to be kidding
+is there a cheaper one?
+which one is best?
+something with good reviews, the last one was awful	something with good reviews	the last one was awful
+who has the best rating?
+what is the most popular one?
+are any of these good?
+five stars or nothing
+not the cheapest, the best
+what do the reviews say?
+@want the one with the most stars
+i just @want a good one
+what would others recommend?
+which of these is held in the highest regard?
+ngl @want the one that slaps
+the critics are good for which one?
+the pick of the bunch, going by the guests	the pick of the bunch
+got any with rave reviews?
+it is dark in {y}, i can not find the switch	it is dark in {y}
+@want {x} on
+{x} should be on by now
+{x} is not on yet
+why is {x} switched off?
+@can have {x} on for a while?
+{x} on, i am home
+i can @nomore without {x}
+somebody turned {x} off, i still @want it	somebody turned {x} off
+no, {x} needs to be on, not the other one	{x} needs to be on
+@want light in {y}
+pop {x} on, would you	pop {x} on
+let us fire up {x}
+let there be {x}
+it is giving cave, {x} on
+the light must be opened in {y}
+{x} is still on
+nobody needs {x} now
+that is enough {x} for today
+the lights are still on in {y}, nobody is there	the lights are still on in {y}
+could {x} be switched off now?
+we are off out and i forgot to turn off {x}	i forgot to turn off {x}
+it is warm enough without {x}
+i can not sleep with {x} on
+who left {x} on?
+{x} has to stop, it is eating electricity	{x} has to stop
+not the fan, {x} is still running	{x} is still running
+@want it dark in {y}
+be a dear and put out {x}	put out {x}
+kill {x}, the movie's starting
+{x} off, my eyes are dying
+the light must be closed in {y}
+it @ill in {x}, you can see your breath	it @ill in {x}
+could {x} be a bit warmer?
+i am freezing in {x}
+{x} @ill, {p} has her coat on
+it should be warmer in {x}, the baby sleeps there	it should be warmer in {x}
+bit nippy in {x}
+it makes @ill in {x}
+there is rather a chill in {x}
+too warm in {x}, i am falling asleep	too warm in {x}
+we are sweating in {x}
+@want it cooler in {x}
+nobody can sleep, {x} is too hot	{x} is too hot
+{x} is an oven rn
+i said colder in {x}, not warmer	i said colder in {x}
+boiling in {x}, absolutely boiling	boiling in {x}
+can y'all cool {x} down?
+i forgot to lock the door, silly me	i forgot to lock the door
+we are in bed and the door's unlocked	the door's unlocked
+anybody could just walk in
+{x} is not locked
+i would feel safer with {x} locked
+the door should be locked at night
+the door is not closed with key
+{p} is at the door, i @nocome down	{p} is at the door
+{p} forgot the key
+could somebody let {p} in?
+let me in, it is raining
+no, {p} wants to come in, not go out	{p} wants to come in
+locked myself out again, duh	locked myself out again
+buzz {p} in
+be so good as to admit {p}	to admit {p}
+i am stood outside with the shopping
+time for {x}
+i am in the mood for {x}
+could the house do {x} now?
+these are the wrong lights for {x}
+the lights for {x}, we have got guests	the lights for {x}
+it should look like {x} in here
+{x} mode
+the kids are in bed, so {x}
+{x} lights like yesterday
+@want {x} vibes
+the evening calls for {x}
+@want that the light is like {x}
+{x} while the telly's on
+let us roll with {x}
+why is not {x} running yet?
+it is {x} tonight, the popcorn's ready	it is {x} tonight
+our meter shows {n}
+our reading is {n}
+the meter says {n}, i have just checked	the meter says {n}
+here is our meter reading: {n}
+@want to give you our reading, {n}
+the number on the meter is {n}, you asked for it	the number on the meter is {n}
+is it all right to send you {n} as our reading?	is it all right to send you {n}
+not what i said before, the meter's at {n}	the meter's at {n}
+gas is at {n}
+electric, {n}
+i have just read the meter, {n}
+down in the basement it says {n}
+the counter of the electricity stands on {n}
+i beg to report a reading of {n}
+lol who even reads meters, {n}
+the reading from {d} is {n}
+there is something wrong with {x}
+{x} is making noises, that can not be right	{x} is making noises
+the floor is wet, {x} must be leaking	{x} must be leaking
+nothing moves, {x} got stuck	{x} got stuck
+why will not {x} work?
+could somebody have a look at {x}?
+@want {x} fixed
+it is not the plug, it is {x}
+somebody will get hurt with {x}
+problem with {x}
+{x} is down again
+on the blink again, {x}
+{x} has been acting up all day
+{x} does not function
+i regret to say that {x} is @out order
+{x} just died on me
+the street lights in {x} are out
+it is really dark in {x}, the lamps are out	it is really dark in {x}
+the lamp in {x} @broken, it keeps flickering	the lamp in {x} @broken
+could the council fix the light in {x}?
+{p} is scared to walk through {x} in the dark
+in {x} the lamp makes no light
+a lamp post has come down in {x}
+no street light in {x}, again	no street light in {x}
+there is a hole in {x}, a big one	there is a hole in {x}
+the pothole in {x}, somebody ought to fill it	the pothole in {x}
+{x} is full of potholes
+i nearly fell into a hole in {x}
+@want to drive down {x} without wrecking my tires
+not the pavement, the road in {x} @broken	the road in {x} @broken
+{x} is basically the moon rn
+the road in {x} is in a deplorable state
+we have just moved to {q}
+my new address: {q}
+we live at {q} now
+we are moving to {q} on {d}
+my address @wrong, it should be {q}
+@can register at {q} already?
+new place, {q}
+@want my post to come to {q} from now on
+the old one was too small, our new flat is {q}	our new flat is {q}
+we have bought a house at {q}
+i have taken up residence at {q}
+crashing at {q} from now on
+i @change house, now it is {q}
+finally upped sticks, home is {q} now	home is {q} now
+relocated to {q} for work
+our address is {q} from {d}
+where @can apply for {x}?
+@want to apply for {x}, if i still can	@want to apply for {x}
+{x} is no longer valid
+do i qualify for {x}?
+@can still get {x} this year?
+the form for {x}
+it is the first time @want {x}, not a renewal	it is the first time @want {x}
+without {x} i can @broken here
+what do i have to do to get {x}?
+it would help us a lot to have {x}
+i wish to be considered for {x}
+trying to get {x}, where do i even start	trying to get {x}
+i must have {x}, which office is for this?
+sign me up for {x}
+@want to put in for {x}
+i am finally old enough for {x}
+@want an appointment for {x} {d} at {t}
+@want a slot for {x} {d}, {t}
+{d} at {t} is good for {x}
+@can come {d} at {t} for {x}?
+i could come in for {x} {d} at {t}
+any time free for {x}, {d} at {t}?
+{x}, preferably {d}, {t}
+not nine, {t}, and {x} is on {d}
+{x} has to be {d}, i am only free at {t}
+{d}, {t}, could someone squeeze me in for {x}?
+y'all got an opening {d} at {t} for {x}?
+nothing in my diary {d} at {t}, so {x}
+@can call on you {d} at {t} about {x}?
+lemme get {x} {d} like {t}
+it is possible {x} {d} at {t}?
+{x} is overdue, say {d} at {t}
+any news about {x}?
+what is happening with {x}?
+i have been waiting for {x} for weeks
+is {x} ready?
+did you receive {x}?
+i have heard nothing about {x}
+{x}, still nothing?
+@want an update on {x}
+you said {d}, so @notyet {x}?	so @notyet {x}?
+how long will {x} take?
+not the invoice, i am asking about {x}	i am asking about {x}
+nothing can start until {x} is done
+@can enquire after {x}?
+{x} update when
+since three weeks i wait for {x}
+has {x} been approved yet?
+what should i bring for {x}?
+is {y} enough for {x}?
+do @want {y} for {x}?
+payslips, photos, what else for {x}?	what else for {x}?
+no idea what to take along for {x}
+@want @all ready for {x}
+they sent me home because something was missing for {x}	something was missing for {x}
+not the price, the papers for {x}	the papers for {x}
+@can ask what you @want from me for {x}?
+a checklist for {x} would be a godsend
+which certificates must one produce for {x}?
+{x} tomorrow and i have zero papers
+for {x} i must show which papers?
+which papers do you @want for {x}?
+what is the paperwork for {x}?
+going in for {x}, am i missing anything?
+open on {d}, yes or no?	open on {d}
+is anybody there on {d}?
+is it worth coming on {d}?
+are you closed on {d}?
+what time do y'all close {d}?
+how @late @can still come on {d}?
+i am only in town on {d}
+@want to come by on {d}
+i work all week, so only {d} is possible	so only {d} is possible
+what about your hours on {d}, not today?	what about your hours on {d}
+{d} is a bank holiday, are you still open?	{d} is a bank holiday
+the sign says nothing about {d}
+at what hour do you open on {d}?
+you guys open {d}?
+on {d} you have open?
+i might nip in on {d}
+how do i get to your office?
+is it far from the station?
+@want directions, we got lost last time	we got lost last time
+is there a bus to your place?
+we are coming from {y} by car
+@want to know the way before i leave
+how i can arrive to you?
+kindly direct us to your door
+where @can find you?
+what do i type into the satnav?
+street and number
+where should i send the letter?
+not the phone number, where you are	not the phone number
+drop the addy
+what is the zip code there?
+the taxi driver wants to know where to go
+@want to speak to someone about {x}
+who deals with {x}?
+somebody must be in charge of {x}
+i have got a question about {x}
+nobody can tell me anything about {x}
+wrong department, i am calling about {x}	i am calling about {x}
+who do i @ill about {x}
+there is somebody for {x}?
+@can speak to whoever handles {x}?
+how @can contact {x} by phone?
+@want to call {x}
+got a number for {x}?
+{x} does not answer my emails
+the number i have for {x} @wrong
+the number of {x}, that is all @want	the number of {x}
+@want ring {x} than write
 have not heard {x} in ages
 i have got {x} stuck in my head
 @can have {x} on while we cook?

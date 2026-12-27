@@ -3667,18 +3667,18 @@ a slip of the pen in {x}, I meant {y} | Correct {x} to {y} ; Change {x} to {y} ;
 I'd rather have {x} on {d} | Move {x} to {d} ; Change the date of {x} to {d} ; Reschedule {x} to {d}
 any chance of {d} for {x} instead? | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
 no {x} today, {d} instead | Move {x} to {d} ; Postpone {x} to {d} ; Change the day of {x} to {d}
-{d} would be better for {x}, we're all free then | Move {x} to {d} ; Change the date of {x} to {d} ; Reschedule {x} to {d}
+{x} would be better on {d}, we're all free then | Move {x} to {d} ; Change the date of {x} to {d} ; Reschedule {x} to {d}
 {x} should only come on {d}, nobody's home tomorrow | Move {x} to {d} ; Change the delivery date of {x} to {d} ; Reschedule the delivery of {x} to {d}
 it was {d} we agreed on for {x}, not this week | Move {x} to {d} ; Correct the date of {x} to {d} ; Change the date of {x} to {d}
-I should be most grateful if {x} were deferred to {d} | Move {x} to {d} ; Defer {x} to {d} ; Postpone {x} to {d}
+I should be most grateful if {x} were brought forward to {d} | Move {x} to {d} ; Bring {x} forward to {d} ; Change the date of {x} to {d}
 ugh can {x} be like {d} or something | Move {x} to {d} ; Reschedule {x} to {d} ; Change the day of {x} to {d}
 Please, is possible to make {x} in {d}? | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
 let's push {x} out to {d}, I'm swamped | Move {x} to {d} ; Push {x} back to {d} ; Postpone {x} to {d}
-the oven's packed up, so {x} will have to wait till {d} | Move {x} to {d} ; Postpone {x} to {d} ; Plan {x} for {d}
-{x} clashes with {y}, but {d} is wide open | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
-{x} got moved to {d}, nobody asked me | Move {x} to {d} ; Reschedule {x} to {d} ; Rebook {x} for {d}
+the oven's packed up, {x} can wait till {d} | Move {x} to {d} ; Postpone {x} to {d} ; Plan {x} for {d}
+{d} suits me better for {x}, this week's a nightmare | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
+{x} got moved to {d}, nobody asked me | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
 we're having {x} on {d} instead, the kids want pizza | Move {x} to {d} ; Plan {x} for {d} ; Change the day of {x} to {d}
-they've brought {x} forward to {d} | Move {x} to {d} ; Bring {x} forward to {d} ; Change the date of {x} to {d}
+we've put {x} off till {d} | Move {x} to {d} ; Put {x} off until {d} ; Postpone {x} to {d}
 {x} is at {t} now | Move {x} to {t} ; Change the time of {x} to {t} ; Reschedule {x} to {t}
 I'd rather have {x} at {t}, I'm no use earlier | Move {x} to {t} ; Change the time of {x} to {t} ; Reschedule {x} to {t}
 could we possibly start {x} at {t}? | Move {x} to {t} ; Change the start time of {x} to {t} ; Start {x} at {t}
@@ -3691,10 +3691,10 @@ bro nobody's awake for {x}, do {t} | Move {x} to {t} ; Change the time of {x} to
 {x} please at {t}, before that I must work | Move {x} to {t} ; Change the time of {x} to {t} ; Set the time of {x} to {t}
 how does {t} sound for {x}? | Move {x} to {t} ; Reschedule {x} to {t} ; Change the time of {x} to {t}
 {x} is far too early for us, make it {t} | Move {x} to {t} ; Change the time of {x} to {t} ; Set the time of {x} to {t}
-{x} will be at {t} today, not at six | Move {x} to {t} ; Serve {x} at {t} ; Change the time of {x} to {t}
-by the way, {x} has been moved to {t} | Move {x} to {t} ; Delay {x} until {t} ; Change the time of {x} to {t}
+{x} will be at {t} today, not at six | Move {x} to {t} ; Change the time of {x} to {t} ; Correct the time of {x} to {t}
+by the way, {x} has been moved to {t} | Move {x} to {t} ; Reschedule {x} to {t} ; Change the time of {x} to {t}
 they've put {x} back to {t} | Move {x} to {t} ; Put {x} back to {t} ; Delay {x} until {t}
-what if {x} began at {t}, would that bother anyone? | Move {x} to {t} ; Change the start time of {x} to {t} ; Start {x} at {t}
+{x} isn't until {t}, no need to hurry | Move {x} to {t} ; Delay {x} until {t} ; Change the start time of {x} to {t}
 it's pouring, so {x} on {d} is cancelled | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
 there won't be any {x} on {d} | Cancel {x} on {d} ; Call off {x} on {d} ; Delete {x} on {d}
 we don't need {x} on {d} any more | Cancel {x} on {d} ; Cancel the booking of {x} on {d} ; Cancel the order of {x} for {d}
@@ -3703,12 +3703,12 @@ no {x} on {d} after all | Cancel {x} on {d} ; Remove {x} from {d} ; Delete {x} o
 we're not doing {x} on {d}, it's far too hot | Cancel {x} on {d} ; Call off {x} on {d} ; Remove {x} from {d}
 nobody's coming to {x} on {d}, so what's the point | Cancel {x} on {d} ; Call off {x} on {d} ; Delete {x} on {d}
 With regret, {x} will not take place on {d} | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
-our plans for {x} on {d} have fallen through | Cancel {x} on {d} ; Call off {x} on {d} ; Cancel the booking of {x} on {d}
+{x} on {d} has fallen through, what a shame | Cancel {x} on {d} ; Call off {x} on {d} ; Cancel the booking of {x} on {d}
 i put {x} on {d} in by mistake | Cancel {x} on {d} ; Delete {x} on {d} ; Remove {x} from the calendar on {d}
 can we get out of {x} on {d} somehow? | Cancel {x} on {d} ; Call off {x} on {d} ; Cancel the booking of {x} on {d}
 {d} without {x} would be heaven | Cancel {x} on {d} ; Remove {x} from {d} ; Delete {x} on {d}
 On {d} it gives no {x}, the cook has holidays | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
-word is, {x} on {d} has been called off | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
+they've called off {x} on {d}, word just came | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
 {x} on {d} is off | Cancel {x} on {d} ; Call off {x} on {d} ; Delete {x} on {d}
 would it be very rude to drop {x} on {d}? | Cancel {x} on {d} ; Call off {x} on {d} ; Drop {x} on {d}
 I'm seeing {x} on {d} at {t} | Create an appointment {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t} ; Create an event {x} on {d} at {t}
@@ -3721,11 +3721,11 @@ finally got a slot for {x}, {d} at {t} | Create an appointment {x} on {d} at {t}
 we've been invited to {x} on {d} at {t} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t}
 on {d} at {t} we're meeting up for {x} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Schedule {x} for {d} at {t}
 I am expected at {x} on {d} at {t}, kindly note it | Create an appointment {x} on {d} at {t} ; Note {x} on {d} at {t} ; Enter {x} on {d} at {t}
-yo {x} on {d} at {t}, lock it in | Create an appointment {x} on {d} at {t} ; Schedule {x} for {d} at {t} ; Add {x} to the calendar on {d} at {t}
+so down for {x} {d} at {t} | Create an appointment {x} on {d} at {t} ; Schedule {x} for {d} at {t} ; Add {x} to the calendar on {d} at {t}
 On {d} at {t} I must to {x}, please write it | Create an appointment {x} on {d} at {t} ; Enter {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t}
 according to the letter, {x} starts on {d} at {t} | Create an appointment {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t} ; Create an event {x} on {d} at {t}
 why isn't {x} on {d} at {t} in here yet? | Create an appointment {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t} ; Enter {x} on {d} at {t}
-mom's coming over {d} at {t} for {x} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Plan {x} for {d} at {t}
+it's {x} with mom {d} at {t} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Plan {x} for {d} at {t}
 {x}, we settled on {d} at {t} | Create an appointment {x} on {d} at {t} ; Schedule {x} for {d} at {t} ; Create an event {x} on {d} at {t}
 I mustn't forget {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Add a reminder for {x} on {d}
 I'll never think of {x} on {d} by myself | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
@@ -3741,7 +3741,7 @@ I forget {x} always, please say me it on {d} | Remind me of {x} on {d} ; Set a r
 I've got to {q} on {d}, don't let me forget | Remind me to {q} on {d} ; Set a reminder to {q} on {d} ; Add a reminder for {d}: {q}
 I'd like a reminder for {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
 who's going to remember {x} on {d} if I don't? | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Add a reminder for {x} on {d}
-I need a knot in my hankie for {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
+a knot in my hankie for {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
 {d} is when I should think of {x}, not before | Remind me of {x} on {d} ; Change the reminder for {x} to {d} ; Set a reminder for {x} on {d}
 so sorry, I won't be able to come to {x} | Decline the invitation to {x} ; Reply no to {x} ; Mark me as not attending {x}
 I don't feel like going to {x} | Decline the invitation to {x} ; Reply no to {x} ; Turn down {x}
@@ -3784,7 +3784,7 @@ I'm a solid maybe for {x} | Answer maybe to {x} ; Reply maybe to {x} ; Mark me a
 may I leave it open whether I come to {x}? | Answer maybe to {x} ; Reply maybe to {x} ; Accept {x} tentatively
 still unsure about {x}, ask me later | Answer maybe to {x} ; Reply maybe to {x} ; Mark me as undecided for {x}
 I'm in two minds about {x} | Answer maybe to {x} ; Mark me as undecided for {x} ; Reply maybe to {x}
-perhaps I shall come to {x}, health permitting | Answer maybe to {x} ; Accept {x} tentatively ; Reply maybe to {x}
+health permitting, I may look in on {x} | Answer maybe to {x} ; Accept {x} tentatively ; Reply maybe to {x}
 I know not yet if I can come to {x} | Answer maybe to {x} ; Reply maybe to {x} ; Mark me as undecided for {x}
 I still need my boss's okay before I commit to {x} | Answer maybe to {x} ; Accept {x} tentatively ; Mark {x} as tentative
 if my back behaves, I'll be at {x} | Answer maybe to {x} ; Accept {x} tentatively ; Reply maybe to {x}
@@ -3802,14 +3802,14 @@ it'd be handy if {x} came round every week by itself | Repeat {x} every week ; S
 doing {x} once won't help, I need it weekly | Repeat {x} every week ; Set {x} to repeat weekly ; Make {x} a weekly event
 henceforth I shall attend {x} weekly | Repeat {x} every week ; Set {x} to repeat weekly ; Create a weekly series of {x}
 All the weeks I have {x}, not only this | Repeat {x} every week ; Set {x} to repeat weekly ; Change the repetition of {x} to weekly
-could {x} become a standing date, once a week? | Repeat {x} every week ; Make {x} a weekly event ; Create a weekly series of {x}
+could {x} become a standing date? | Repeat {x} every week ; Make {x} a weekly event ; Create a weekly series of {x}
 gonna be doing {x} weekly, new year new me | Repeat {x} every week ; Set {x} to repeat weekly ; Make {x} a weekly event
 they've turned {x} into a weekly meeting | Repeat {x} every week ; Make {x} a weekly event ; Change the repetition of {x} to weekly
 every week till {d} there's {x} | Repeat {x} every week until {d} ; Set {x} to repeat weekly until {d} ; Create a weekly series of {x} until {d}
 {x} is weekly, it was never a one-off | Repeat {x} every week ; Set {x} to repeat weekly ; Change the repetition of {x} to weekly
-we're not doing {x} this week, the hall is closed | Skip {x} this week ; Cancel {x} this week ; Leave out {x} this week
+the hall is closed, so we're not doing {x} this week | Skip {x} this week ; Cancel {x} this week ; Leave out {x} this week
 we don't need {x} this week, the fridge is still full | Skip {x} this week ; Pause {x} this week ; Skip the delivery of {x} this week
-{x} has a break this week, back as usual next week | Skip {x} this week ; Cancel {x} this week ; Remove {x} this week
+{x} is cancelled this week, back as usual next week | Skip {x} this week ; Cancel {x} this week ; Remove {x} this week
 I'm giving {x} a miss this week | Skip {x} this week ; Leave out {x} this week ; Pause {x} this week
 just this once, a week without {x} | Skip {x} this week ; Leave out {x} this week ; Pause {x} for a week
 could we leave {x} out this week? | Skip {x} this week ; Leave out {x} this week ; Cancel {x} this week
@@ -3827,11 +3827,11 @@ does anyone mind if we jump over {x} this week? | Skip {x} this week ; Leave out
 brace yourselves, {x} will last until {t} | Change the end of {x} to {t} ; Extend {x} until {t} ; Set the end time of {x} to {t}
 {x} ends at {t} already, hooray | Change the end of {x} to {t} ; End {x} at {t} ; Shorten {x} to {t}
 {x} takes {n}, not just the one | Change the duration of {x} to {n} ; Set the length of {x} to {n} ; Extend {x} to {n}
-another {n} for {x} would do us good | Extend {x} by {n} ; Make {x} {n} longer ; Add {n} to {x}
+{x} is {n} longer than planned | Extend {x} by {n} ; Make {x} {n} longer ; Add {n} to {x}
 {t} is plenty for {x}, nobody wants to sit there longer | Change the end of {x} to {t} ; End {x} at {t} ; Shorten {x} to {t}
 could {x} wrap up by {t}? | Change the end of {x} to {t} ; End {x} at {t} ; Set the end time of {x} to {t}
 I have to leave at {t}, so {x} must be over then | Change the end of {x} to {t} ; End {x} at {t} ; Shorten {x} to {t}
-{x} only lasts {n}, they've cut it short | Shorten {x} to {n} ; Change the duration of {x} to {n} ; Set the length of {x} to {n}
+they've cut it short, {x} only lasts {n} | Shorten {x} to {n} ; Change the duration of {x} to {n} ; Set the length of {x} to {n}
 {x} is not so long, at {t} is finish | Change the end of {x} to {t} ; End {x} at {t} ; Set the end time of {x} to {t}
 {x} always overruns, so better say {t} | Change the end of {x} to {t} ; Extend {x} until {t} ; Set the end time of {x} to {t}
 no rush with {x}, the sitter's here till {t} | Change the end of {x} to {t} ; Extend {x} until {t} ; Set the end time of {x} to {t}
@@ -3850,7 +3850,7 @@ I'd love {p} to come to {x} | Invite {p} to {x} ; Send {p} an invitation to {x} 
 {p} would be hurt if nobody asked her to {x} | Invite {p} to {x} ; Send {p} an invitation to {x} ; Add {p} to the guest list of {x}
 and {p} on the list too, for {x} | Invite {p} to {x} ; Add {p} to {x} ; Add {p} as a participant of {x}
 it would be an honour to welcome {p} at {x} | Invite {p} to {x} ; Send {p} an invitation to {x} ; Add {p} as a guest of {x}
-the more the merrier, so {p} can join us for {x} | Invite {p} to {x} ; Add {p} as a guest of {x} ; Add {p} to {x}
+I'm bringing {p} along to {x}, the more the merrier | Invite {p} to {x} ; Add {p} as a guest of {x} ; Add {p} to {x}
 {p} still has no invitation to {x} | Invite {p} to {x} ; Add {p} to the guest list of {x} ; Send {p} an invitation to {x}
 Please, also {p} is welcome at {x} | Invite {p} to {x} ; Add {p} as a guest of {x} ; Send {p} an invitation to {x}
 how come {p} never got an invite to {x}? | Invite {p} to {x} ; Send {p} an invitation to {x} ; Add {p} to {x}
@@ -3859,7 +3859,7 @@ how come {p} never got an invite to {x}? | Invite {p} to {x} ; Send {p} an invit
 {p} doesn't need to come to {x} | Remove {p} from {x} ; Take {p} off the list for {x} ; Excuse {p} from {x}
 {p} is no longer part of {x} | Remove {p} from {x} ; Delete {p} from {x} ; Remove {p} as a member of {x}
 {p} has nothing to do with {x} any more | Remove {p} from {x} ; Take {p} off {x} ; Delete {p} from {x}
-{p} has left {x}, new job | Remove {p} from {x} ; Delete {p} from {x} ; Withdraw the access of {p} to {x}
+new job, {p} has left {x} | Remove {p} from {x} ; Delete {p} from {x} ; Withdraw the access of {p} to {x}
 {x} without {p}, that's what we agreed | Remove {p} from {x} ; Take {p} off the list for {x} ; Uninvite {p} from {x}
 does {p} really have to sit through {x}? | Remove {p} from {x} ; Take {p} off the guest list of {x} ; Excuse {p} from {x}
 I'd feel better if {p} stayed away from {x} | Remove {p} from {x} ; Uninvite {p} from {x} ; Take {p} off the guest list of {x}
@@ -3875,7 +3875,7 @@ may I have {p} struck from the list for {x}? | Remove {p} from {x} ; Take {p} of
 {p} has caught a cold and can't come to school on {d} | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Write a sick note for {p}
 {p} won't be in on {d}, she's running a temperature | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Call in sick for {p} on {d}
 {d} in bed for {p}, doctor's orders | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Submit a sick note for {p} for {d}
-may {p} stay at home on {d}, her ears hurt? | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Excuse {p} on {d}
+her ears hurt, may {p} stay at home on {d}? | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Excuse {p} on {d}
 I can't send {p} in on {d} with that rash | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Write a sick note for {p}
 {p} is contagious till {d}, says the doctor | Report {p} as absent until {d} ; Report {p} as ill until {d} ; Submit a sick note for {p} until {d}
 {p} is poorly, so don't expect her on {d} | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Call in sick for {p} on {d}
@@ -3889,7 +3889,7 @@ it's {p} who's ill on {d}, not his brother | Report {p} as absent on {d} ; Repor
 you should hear {p} cough, I'm keeping her home {d} | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Write a sick note for {p}
 {p} has {x} on {d} and can't come to school | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
 {p} can't come in on {d} because {q} | Report {p} as absent on {d} ; Excuse {p} on {d} because {q} ; Request leave for {p} on {d}
-there's {x} on {d} and {p} has to be with us | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Excuse {p} on {d} because of {x}
+we're at {x} on {d}, so {p} isn't coming to school | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
 {p} won't be at school on {d}, we're off to {y} | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Ask for a day off school for {p} on {d}
 {p} gets her braces on {d}, no lessons then | Report {p} as absent on {d} ; Excuse {p} from lessons on {d} ; Request leave for {p} on {d}
 would it be all right to keep {p} off on {d}? | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Ask for a day off school for {p} on {d}
@@ -3898,7 +3898,7 @@ absent but not ill, {p} is at {x} on {d} | Report {p} as absent on {d} ; Excuse 
 for {d} I beg leave of absence for {p} | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Apply for leave of absence for {p} on {d}
 stealing {p} from you on {d}, it's her birthday | Report {p} as absent on {d} ; Ask for a day off school for {p} on {d} ; Excuse {p} on {d}
 On {d} must {p} to {x}, please to excuse | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
-the county team needs {p} on {d}, so school can't have him | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Excuse {p} from lessons on {d}
+{p} has to go to {x} on {d} | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
 we need {p} at home on {d} for the move | Report {p} as absent on {d} ; Ask for a day off school for {p} on {d} ; Request leave for {p} on {d}
 {p} is away on {d}, family trip to {y} | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Excuse {p} on {d}
 snowed in at {y}, {p} can't get to you on {d} | Report {p} as absent on {d} ; Excuse {p} on {d} ; Enter an absence for {p} on {d}
@@ -3908,7 +3908,7 @@ I won't be at {x} on {d} | Sign off from {x} on {d} ; Report me as absent from {
 on {d} I can't come to {x}, we've got visitors | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Decline {x} on {d}
 {x} on {d} clashes with {y} | Sign off from {x} on {d} ; Decline {x} on {d} ; Cancel my attendance at {x} on {d}
 {x} on {d} will have to start without me | Sign off from {x} on {d} ; Report me as absent from {x} on {d} ; Decline {x} on {d}
-my car's broken down, I'll never get to {x} on {d} | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Report me as absent from {x} on {d}
+I've hurt my knee, no {x} for me on {d} | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Report me as absent from {x} on {d}
 is it bad if I'm not at {x} on {d}? | Sign off from {x} on {d} ; Report me as absent from {x} on {d} ; Decline {x} on {d}
 I'm on nights {d}, so {x} is out | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Decline {x} on {d}
 gutted, I've no time for {x} on {d} | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Report me as absent from {x} on {d}
@@ -3919,9 +3919,9 @@ I'm out of town on {d} and have to miss {x} | Sign off from {x} on {d} ; Report 
 I said I'd be at {x} on {d}, well, I won't | Sign off from {x} on {d} ; Withdraw my sign-up for {x} on {d} ; Cancel my attendance at {x} on {d}
 my name should come off {x} for {d} | Sign off from {x} on {d} ; Remove me from {x} on {d} ; Withdraw my sign-up for {x} on {d}
 please don't wait for me with {x} on {d} | Sign off from {x} on {d} ; Report me as absent from {x} on {d} ; Cancel my attendance at {x} on {d}
-{p} is coming on {d} after all | Take back the absence of {p} on {d} ; Cancel the absence of {p} on {d} ; Report {p} as present on {d}
+{p} is coming to school on {d} after all | Take back the absence of {p} on {d} ; Cancel the absence of {p} on {d} ; Report {p} as present on {d}
 {p} is well again and will be at school on {d} | Take back the absence of {p} on {d} ; Report {p} as healthy again on {d} ; Report {p} as present on {d}
-false alarm, {p} feels better and can come on {d} | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Report {p} as present on {d}
+false alarm, {p} is better and can come on {d} | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Report {p} as present on {d}
 you can expect {p} on {d}, the fever's gone | Take back the absence of {p} on {d} ; End the sick note of {p} on {d} ; Report {p} as healthy again on {d}
 I shouldn't have reported {p} ill for {d} | Take back the absence of {p} on {d} ; Withdraw the sick note of {p} for {d} ; Delete the absence of {p} on {d}
 could you forget I said {p} would be away on {d}? | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Cancel the absence of {p} on {d}
@@ -3932,29 +3932,29 @@ back to school {d} for {p}, she's bouncing off the walls | Take back the absence
 {p} comes on {d} anyway, he is again healthy | Take back the absence of {p} on {d} ; Report {p} as healthy again on {d} ; Report {p} as present on {d}
 plot twist, {p} is showing up {d} | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Report {p} as present on {d}
 I am glad to report that {p} will attend on {d} | Take back the absence of {p} on {d} ; Report {p} as present on {d} ; Cancel the absence of {p} on {d}
-no need to excuse {p} on {d}, the trip fell through | Take back the absence of {p} on {d} ; Withdraw the leave request for {p} on {d} ; Cancel the absence of {p} on {d}
+the trip fell through, no need to excuse {p} on {d} | Take back the absence of {p} on {d} ; Withdraw the leave request for {p} on {d} ; Cancel the absence of {p} on {d}
 absent on {d} is wrong, {p} will be there | Take back the absence of {p} on {d} ; Correct the absence of {p} on {d} ; Report {p} as present on {d}
 we got home early, so {p} can come in on {d} | Take back the absence of {p} on {d} ; Withdraw the leave request for {p} on {d} ; Report {p} as present on {d}
 {p} is running late | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
 {p} will be {n} late, roughly | Report {p} as late ; Report a delay of {n} for {p} ; Report a late arrival of {p}
 {p} will only be there at {t}, start without her | Report {p} as late ; Report a late arrival of {p} at {t} ; Change the arrival time of {p} to {t}
 {p} won't be there before {t} | Report {p} as late ; Report a late arrival of {p} ; Report a delay for {p}
-we overslept, so {p} is coming later | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
+we missed the bus, so {p} is coming later | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
 {p} is stuck in traffic, bumper to bumper | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
-{p} missed the train, the next one's at {t} | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
+{p} overslept and will be there at {t} | Report {p} as late ; Report a late arrival of {p} at {t} ; Report a delay for {p}
 can {p} come in a bit later on {d}? | Report {p} as late on {d} ; Report a late arrival of {p} on {d} ; Ask for a later start for {p} on {d}
 it'll be {t} by the time {p} turns up | Report {p} as late ; Report a late arrival of {p} at {t} ; Change the arrival time of {p} to {t}
 {p} comes in at {t}, she has {x} first | Report {p} as late ; Report a late arrival of {p} at {t} ; Excuse {p} until {t} because of {x}
 omg, {p} won't be on time again | Report {p} as late ; Mark {p} as late ; Report a delay for {p}
 pray excuse {p}, who has been held up on the road | Report {p} as late ; Excuse the late arrival of {p} ; Report a delay for {p}
 {p} comes today with {n} of delay, excuse us | Report {p} as late ; Report a delay of {n} for {p} ; Report a late arrival of {p}
-the alarm never rang, {p} is still brushing her teeth | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
+first lesson without {p}, the alarm never rang | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
 we've got a flat tyre, so {p} needs a bit longer | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
 not at eight, {p} gets there around {t} | Report {p} as late ; Change the arrival time of {p} to {t} ; Report a late arrival of {p} at {t}
 {p} gets picked up by {y} on {d} | Change the pick-up person for {p} on {d} to {y} ; Enter {y} as the pick-up person for {p} on {d} ; Allow {y} to pick up {p} on {d}
 {y} is picking up {p} on {d}, not me | Enter {y} as the pick-up person for {p} on {d} ; Change the pick-up person for {p} on {d} to {y} ; Allow {y} to pick up {p} on {d}
-{p} may go home with {y} from now on | Allow {p} to go home with {y} ; Allow {y} to pick up {p} ; Add {y} to the pick-up list for {p}
-it won't be me collecting {p} on {d} | Change the pick-up person for {p} on {d} ; Allow somebody else to pick up {p} on {d} ; Enter another pick-up person for {p} on {d}
+{p} goes home with {y} on {d}, it's all arranged | Change the pick-up person for {p} on {d} to {y} ; Allow {p} to go home with {y} on {d} ; Enter {y} as the pick-up person for {p} on {d}
+I can't collect {p} on {d}, {y} is coming | Change the pick-up person for {p} on {d} to {y} ; Enter {y} as the pick-up person for {p} on {d} ; Allow {y} to pick up {p} on {d}
 {p} will be at the gate on {d} instead of me | Enter {p} as the pick-up person on {d} ; Allow {p} to pick up my child on {d} ; Change the pick-up person on {d} to {p}
 {p} is collecting the kids on {d}, I'm stuck at work | Enter {p} as the pick-up person on {d} ; Allow {p} to pick up my children on {d} ; Change the pick-up person on {d} to {p}
 would it be okay if {p} picked him up on {d}? | Enter {p} as the pick-up person on {d} ; Allow {p} to pick up my child on {d} ; Authorise {p} for the pick-up on {d}
@@ -3982,15 +3982,15 @@ the doctor recommends {x} for {p}, the sooner the better | Sign {p} up for {x} ;
 deadline's today and {p} still isn't registered for {x} | Sign {p} up for {x} ; Register {p} for {x} ; Enrol {p} in {x}
 I'd like {p} to learn to swim, so {x} it is | Sign {p} up for {x} ; Register {p} for {x} ; Book a place in {x} for {p}
 we've talked it over, {p} is doing {x} this fall | Sign {p} up for {x} ; Enroll {p} in {x} ; Register {p} for {x}
-not a day goes by without {p} asking about {x} | Sign {p} up for {x} ; Register {p} for {x} ; Enrol {p} in {x}
+ever since the open day, {p} has been mad about {x} | Sign {p} up for {x} ; Register {p} for {x} ; Enrol {p} in {x}
 {p} doesn't want to go to {x} any more | Take {p} off {x} ; Unregister {p} from {x} ; Remove {p} from {x}
 exams come first, so {p} is quitting {x} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
 {p} has no time for {x} any more | Take {p} off {x} ; Unregister {p} from {x} ; Cancel the place of {p} in {x}
 {p} has had enough of {x} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
 no more {x} for {p} | Take {p} off {x} ; Unregister {p} from {x} ; Remove {p} from {x}
 {p} has given up {x}, too much homework | Take {p} off {x} ; Unregister {p} from {x} ; Cancel the place of {p} in {x}
-{p} comes home in tears from {x}, that's enough | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
-{p} can't manage {x} on top of everything else | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
+too many tears, {p} has stopped going to {x} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
+{x} is too much for {p} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
 can {p} still get out of {x}? | Take {p} off {x} ; Cancel the registration of {p} for {x} ; Withdraw {p} from {x}
 we never signed {p} up for {x}, that's an error | Take {p} off {x} ; Cancel the registration of {p} for {x} ; Remove {p} from {x}
 I'd rather {p} stopped {x} after this term | Take {p} off {x} ; Unregister {p} from {x} ; Cancel the place of {p} in {x}
@@ -4014,7 +4014,7 @@ lol, {x} is nowhere near done | Ask for more time for {x} ; Request an extension
 I become not ready with {x}, please more days | Ask for more time for {x} ; Request an extension for {x} ; Ask for a later deadline for {x}
 is the deadline for {x} set in stone? | Ask for more time for {x} ; Ask for a later deadline for {x} ; Request an extension for {x}
 I was promised until {d} for {x} | Ask for more time for {x} until {d} ; Request an extension for {x} until {d} ; Correct the deadline of {x} to {d}
-we're still waiting for {p}, so {x} will take longer | Ask for more time for {x} ; Request an extension for {x} ; Extend the deadline of {x}
+{x} won't be ready by {d}, we're still waiting for {p} | Ask for more time for {x} ; Request an extension for {x} ; Extend the deadline of {x}
 here's {x} | Hand in {x} ; Submit {x} ; Upload {x}
 {x} is ready, the teacher can have it | Hand in {x} ; Submit {x} ; Send {x} to the teacher
 I've written {x}, now somebody should read it | Hand in {x} ; Submit {x} ; Send in {x}
@@ -4038,7 +4038,7 @@ rest assured, {p} takes care of {x} | Assign {x} to {p} ; Make {p} responsible f
 I'm swamped, maybe {p} could do {x} | Assign {x} to {p} ; Reassign {x} to {p} ; Delegate {x} to {p}
 who else but {p} should do {x}? | Assign {x} to {p} ; Give {x} to {p} ; Set {p} as the assignee of {x}
 {p} drew the short straw for {x} | Assign {x} to {p} ; Give {x} to {p} ; Put {p} down for {x}
-{p} kindly offered to handle {x} | Assign {x} to {p} ; Set {p} as the assignee of {x} ; Put {p} down for {x}
+she offered, so {p} is doing {x} | Assign {x} to {p} ; Set {p} as the assignee of {x} ; Put {p} down for {x}
 not me, {p} is in charge of {x} | Assign {x} to {p} ; Change the assignee of {x} to {p} ; Make {p} responsible for {x}
 I'd sleep better with {x} in the hands of {p} | Assign {x} to {p} ; Hand over {x} to {p} ; Make {p} responsible for {x}
 I would gladly entrust {x} to {p} | Assign {x} to {p} ; Delegate {x} to {p} ; Hand over {x} to {p}
@@ -4061,16 +4061,16 @@ With {p} I want make change of the shift on {d} | Swap the shift on {d} with {p}
 if {p} does {d}, I'll do her weekend | Swap the shift on {d} with {p} ; Offer {p} my shift on {d} ; Trade my shift on {d} with {p}
 is {p} up for a swap on {d}? | Swap the shift on {d} with {p} ; Request a shift swap with {p} on {d} ; Offer {p} my shift on {d}
 nights kill me, {p} would trade me a day shift for {d} | Swap the shift on {d} with {p} ; Trade my shift on {d} with {p} ; Offer {p} my shift on {d}
-the rota has me down for {d}, but {p} and I switched | Swap the shift on {d} with {p} ; Switch shifts with {p} on {d} ; Correct the rota on {d} to {p}
+I've swapped {d} with {p}, the rota is out of date | Swap the shift on {d} with {p} ; Enter a shift swap with {p} on {d} ; Correct the rota on {d} to {p}
 {p} can have my {d} in exchange for one of hers | Swap the shift on {d} with {p} ; Offer {p} my shift on {d} ; Exchange the shift on {d} with {p}
 I need {d} off | Request a day off on {d} ; Apply for leave on {d} ; Book a day off on {d}
 I've got {x} on {d} and can't work | Request a day off on {d} ; Apply for leave on {d} ; Request time off on {d} for {x}
-I won't be at work on {d}, just so you know | Request a day off on {d} ; Submit a leave request for {d} ; Request time off on {d}
+I'm not coming to work on {d}, just so you know | Request a day off on {d} ; Submit a leave request for {d} ; Request time off on {d}
 would anyone mind if I didn't come in on {d}? | Request a day off on {d} ; Ask for time off on {d} ; Request leave on {d}
 a day off on {d}, if at all possible | Request a day off on {d} ; Ask for time off on {d} ; Apply for leave on {d}
 I've still got leave left and fancy {d} | Request a day off on {d} ; Book annual leave on {d} ; Apply for leave on {d}
 could I have {d} free? | Request a day off on {d} ; Ask for time off on {d} ; Submit a leave request for {d}
-no work for me on {d}, the boiler man's coming | Request a day off on {d} ; Take a day off on {d} ; Request time off on {d}
+the boiler man's coming, so I won't be at work on {d} | Request a day off on {d} ; Take a day off on {d} ; Request time off on {d}
 I humbly beg a day's leave on {d} | Request a day off on {d} ; Apply for leave on {d} ; Request leave on {d}
 I just can't adult on {d}, need the day off | Request a day off on {d} ; Take a day off on {d} ; Request time off on {d}
 I want to make the bridge on {d} | Request a day off on {d} ; Take a bridging day on {d} ; Apply for leave on {d}
@@ -4092,12 +4092,12 @@ the client will have to pay for {n} of {x} | Log {n} on {x} ; Add {n} of billabl
 {n} of honest toil went into {x} | Log {n} on {x} ; Enter {n} of work on {x} ; Record {n} for {x}
 Today I have {n} worked at {x} | Log {n} on {x} ; Enter {n} of work on {x} ; Add a time entry of {n} to {x}
 my timesheet doesn't show the {n} I put into {x} | Log {n} on {x} ; Add {n} for {x} to the timesheet ; Add a time entry of {n} to {x}
-I needed {n} for {x}, no idea how others do it | Log {n} on {x} ; Record {n} for {x} ; Book {n} on {x}
+no idea how others do it, I needed {n} for {x} | Log {n} on {x} ; Record {n} for {x} ; Book {n} on {x}
 after {n} of {x} I called it a day | Log {n} on {x} ; Enter {n} of work on {x} ; Add a time entry of {n} to {x}
 where do I enter {n} for {x}? | Log {n} on {x} ; Enter {n} of work on {x} ; Add {n} for {x} to the timesheet
 do I have time on {d}, or am I kidding myself? | Am I free on {d}? ; Do I have time on {d}? ; What is in my calendar on {d}?
 I don't know if I'm free on {d} | Am I free on {d}? ; Do I have time on {d}? ; What is in my calendar on {d}?
-have I got anything on {d}? | Am I free on {d}? ; Do I have anything on {d}? ; What is in my calendar on {d}?
+have I got anything planned on {d}? | Am I free on {d}? ; Do I have anything on {d}? ; What is in my calendar on {d}?
 Is {d} free, or must I somewhere? | Am I free on {d}? ; Is {d} free? ; Do I have any appointments on {d}?
 {d} looks empty, doesn't it? | Am I free on {d}? ; Is {d} free? ; Do I have anything on {d}?
 could I squeeze something in on {d}? | Am I free on {d}? ; Which times are free on {d}? ; Do I have time on {d}?
@@ -4125,13 +4125,13 @@ is there a lot waiting for me on {d}? | What do I have on {d}? ; How many appoin
 my engagements for {d}, if you'd be so kind | What do I have on {d}? ; Show my appointments on {d} ; Which appointments do I have on {d}?
 so what's the plan {d}? | What do I have on {d}? ; What is planned for {d}? ; What is my schedule for {d}?
 What stands on {d} in my calendar? | What do I have on {d}? ; What is in my calendar on {d}? ; Which events are on {d}?
-I want to get ready for {d}, so what's coming? | What do I have on {d}? ; What is planned for {d}? ; Which appointments do I have on {d}?
+what's coming up on {d}, I want to be ready | What do I have on {d}? ; What is planned for {d}? ; Which appointments do I have on {d}?
 what else is on {d} besides {x}? | What do I have on {d}? ; Which other events are on {d}? ; What is in my calendar on {d}?
 when does {x} start? | When is {x}? ; When does {x} begin? ; What time does {x} start?
 what date is {x} again? | When is {x}? ; What is the date of {x}? ; Which day is {x}?
 I've forgotten when {x} is, how embarrassing | When is {x}? ; What is the date of {x}? ; What time is {x}?
 nobody's told me when {x} is | When is {x}? ; What is the date of {x}? ; What time is {x}?
-I can't for the life of me remember the date of {x} | When is {x}? ; What is the date of {x}? ; Which day is {x}?
+it must be old age, I can't remember when {x} is | When is {x}? ; What is the date of {x}? ; Which day is {x}?
 how long have we got until {x}? | When is {x}? ; How many days are left until {x}? ; What is the date of {x}?
 has {x} already been, or is it still to come? | When is {x}? ; When does {x} take place? ; What is the date of {x}?
 {x}, was that this week or next? | When is {x}? ; Which week is {x}? ; What is the date of {x}?
@@ -4319,22 +4319,22 @@ The {x} is false, I have ordered another one | Report that the wrong {x} arrived
 {y} turned up, but I'd paid for {x} | Report that {y} arrived instead of {x} ; Report a wrong item ; Report a wrong delivery
 somebody else's {x} got shipped to me | Report that the wrong {x} arrived ; Report a wrong item ; Report a wrong delivery
 {x} came in the wrong colour | Report that {x} arrived in the wrong colour ; Report {x} as the wrong item ; Report a wrong item
-{x} hasn't arrived yet | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-I haven't received {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-{x} was supposed to be here on {d} | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
-when will {x} get here? | Where is my order for {x}? ; When will {x} arrive? ; What is the status of the order for {x}?
-waiting for {x}, no sign of it | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
-has {x} been sent yet, by any chance? | Where is my order for {x}? ; Has {x} been shipped? ; What is the status of the order for {x}?
-it says delivered, but I never got {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-I'd love to know where {x} is | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
-where on earth is my {x}? | Where is my order for {x}? ; When will my {x} arrive? ; What is the status of the order for {x}?
-I have yet to receive {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-yo where's my {x} at | Where is my order for {x}? ; What is the status of the order for {x}? ; When will my {x} arrive?
-I wait since {d} for {x} | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+{x} hasn't arrived yet | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+I haven't received {x} | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+{x} was supposed to be here on {d} | Where is {x}? ; When will {x} arrive? ; Track the order for {x}
+when will {x} get here? | Where is {x}? ; When will {x} arrive? ; What is the status of {x}?
+waiting for {x}, no sign of it | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+has {x} been sent yet, by any chance? | Where is {x}? ; Has {x} been shipped? ; What is the status of {x}?
+it says delivered, but I never got {x} | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+I'd love to know where {x} is | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+where on earth is my {x}? | Where is my {x}? ; When will my {x} arrive? ; What is the status of my {x}?
+I have yet to receive {x} | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+yo where's my {x} at | Where is my {x}? ; What is the status of my {x}? ; When will my {x} arrive?
+I wait since {d} for {x} | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
 my package never showed up | Where is my order? ; Track my order ; What is the status of my order?
-{x} never came, the postman swears he's been | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-it's been {n} and {x} isn't here | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-{x} is late | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+{x} never came, the postman swears he's been | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+it's been {n} and {x} isn't here | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+{x} is late | Where is {x}? ; When will {x} arrive? ; Track the order for {x}
 {x} is too small, I need {y} | Change the size of {x} to {y} ; Exchange {x} for {y} ; Exchange {x} for a larger size
 I need {x} in {y} | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for {y}
 {x} should be {y}, not a medium | Change the size of {x} to {y} ; Exchange {x} for {y} ; Choose {y} for {x}
@@ -4359,7 +4359,7 @@ I'd like to know when {x} is back | Tell me when {x} is available again ; Notify
 nothing similar, I'll wait for {x} | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
 a message when {x} is back, that would do | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
 {x} is gone and {p} had her heart set on it | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
-I'd be obliged for word once {x} is in again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Email me when {x} is back in stock
+kindly send word once {x} is in again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Email me when {x} is back in stock
 hmu when {x} restocks | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
 You must say me when {x} is available again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
 give me a shout if {x} ever turns up again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
@@ -4382,7 +4382,7 @@ drop {x} round at {y} | Deliver {x} to {y} instead ; Change the delivery address
 I need {x} delivered to {y} | Deliver {x} to {y} instead ; Ship {x} to {y} ; Change the delivery address of {x} to {y}
 {x} is a gift for someone in {y} | Deliver {x} to {y} instead ; Send {x} to {y} ; Change the delivery address of {x} to {y}
 {y} would be better for the delivery | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
-I'm not at home, I'm at {y} | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
+you'll find me at {y}, not at home | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
 I'm home on {d} at {t} | Deliver on {d} at {t} ; Change the delivery time to {d} at {t} ; Choose the delivery slot on {d} at {t}
 {d} at {t} suits me | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
 {x} should come on {d} at {t} | Deliver {x} on {d} at {t} ; Change the delivery time to {d} at {t} ; Schedule the delivery of {x} for {d} at {t}
@@ -4450,7 +4450,7 @@ got a discount code | Use the voucher ; Enter the discount code ; Apply the disc
 I don't want {x} any more | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
 I ordered {x} by mistake | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
 I changed my mind about {x} | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
-can I still cancel {x}? | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+can I still cancel {x}? | Cancel {x} ; Cancel the order for {x} ; Withdraw the order for {x}
 one is enough, I ordered {x} twice | Cancel one order for {x} ; Cancel the duplicate order for {x} ; Cancel one {x}
 no {x} after all | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
 I wish I hadn't ordered {x} | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
@@ -4475,6 +4475,7 @@ nah, {x} is too expensive | Remove {x} from the basket ; Remove {x} from the car
 {x} I want not in the basket | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
 out of the trolley with {x} | Remove {x} from the basket ; Take {x} out of the trolley ; Remove {x} from the cart
 lose {x}, I'm over budget | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
+no {x} this time | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
 I put {x} in there by mistake | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
 we already have {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
 I don't need {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
@@ -4499,16 +4500,17 @@ I haven't used {x} in months | Cancel the subscription for {x} ; Cancel {x} ; En
 no more {x} from {d} | Cancel the subscription for {x} from {d} ; Cancel {x} from {d} ; End {x} from {d}
 how do I get out of {x}? | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
 I only wanted the free trial of {x} | Cancel the subscription for {x} ; Cancel the free trial of {x} ; Turn off automatic renewal for {x}
+I'd love to be rid of {x} | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
 {x} isn't worth the money | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
 I hereby give notice on {x} | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
 i never go to {x}, so i'm out | Cancel the subscription for {x} ; End the membership for {x} ; Cancel {x}
 I want to finish my contract with {x} | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
 I can't be bothered with {x} any longer | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
 time to quit {x} | Cancel the subscription for {x} ; End the membership for {x} ; Cancel {x}
-{x} renews on {d} and I don't want it to | Cancel the subscription for {x} by {d} ; Turn off automatic renewal for {x} ; Cancel {x}
+I don't want {x} to renew on {d} | Cancel the subscription for {x} by {d} ; Turn off automatic renewal for {x} ; Cancel {x}
 I can't justify the cost, {x} is too expensive | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
 nobody watches {x} these days | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
-I'm done with {x} | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+I'm done paying for {x} | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
 I won't be using {x} for {n} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
 I need a break from {x} | Pause the subscription for {x} ; Pause {x} ; Put {x} on hold
 not here until {d}, so leave out {x} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Put {x} on hold until {d}
@@ -4516,7 +4518,7 @@ not here until {d}, so leave out {x} | Pause the subscription for {x} until {d} 
 no {x} for {n}, I've hurt my knee | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Freeze {x} for {n}
 can {x} be put on hold? | Pause the subscription for {x} ; Put {x} on hold ; Pause {x}
 I don't want to end {x}, only stop it for a while | Pause the subscription for {x} ; Pause {x} ; Suspend {x}
-I'd like {x} to start again on {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
+I'd like to go without {x} until {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
 I'm away for {n}, so no {x} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
 I shall have to forgo {x} until {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
 got no time for {x} right now | Pause the subscription for {x} ; Pause {x} ; Freeze {x}
@@ -4528,12 +4530,12 @@ we won't need {x} in {d}, we're off on our hols | Pause the subscription for {x}
 the {x} plan is enough, we never use the rest | Change the plan to {x} ; Switch to the {x} plan ; Downgrade to the {x} plan
 {y} isn't enough, I need {x} | Change the plan to {x} ; Upgrade from {y} to {x} ; Switch from {y} to {x}
 {x}, no longer {y} | Change the plan to {x} ; Switch from {y} to {x} ; Choose {x}
-can I be moved to {x}? | Change the plan to {x} ; Switch to {x} ; Move to {x}
+can I be moved to {x}? | Change the plan to {x} ; Switch to {x} ; Upgrade to {x}
 I'm down as {y}, but it should be {x} | Change the plan to {x} ; Switch from {y} to {x} ; Choose {x}
 I want the {x} plan | Change the plan to {x} ; Switch to the {x} plan ; Choose the {x} plan
 my plan is more than I need | Change the plan to a smaller one ; Downgrade the plan ; Choose a smaller plan
 I am minded to take {x} from {d} | Change the plan to {x} from {d} ; Switch to {x} from {d} ; Choose {x} from {d}
-wanna go {x}, the free one's so basic | Change the plan to {x} ; Upgrade to {x} ; Go {x}
+ready to level up to {x} | Change the plan to {x} ; Upgrade to {x} ; Switch to {x}
 I want change from {y} into {x} | Change the plan to {x} ; Switch from {y} to {x} ; Change from {y} to {x}
 there's no point in {y} when {x} does the job | Change the plan to {x} ; Downgrade to {x} ; Switch from {y} to {x}
 bump me up to {x} | Change the plan to {x} ; Upgrade to {x} ; Switch to {x}
@@ -4596,7 +4598,7 @@ may I ask what you charge for {x}? | What does {x} cost? ; What is the price of 
 not per month, what's {x} for the whole year? | What does {x} cost per year? ; What is the yearly price of {x}? ; How much is {x} per year?
 I'd like to know what {x} costs | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
 I've only got {m}, is that enough for {x}? | What does {x} cost? ; What is the price of {x}? ; Does {x} cost more than {m}?
-I should like to know the price of {x} | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
+what might {x} come to, if I may ask? | What does {x} cost? ; What is the price of {x}? ; What is the total price of {x}?
 how much we talking for {x} | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
 How much it costs, {x}? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
 is {x} expensive? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
@@ -4663,7 +4665,7 @@ I don't want to miss {x} | Turn on notifications for {x} ; Get alerts for {x}
 could I get a ping for {x}? | Turn on notifications for {x} ; Get alerts for {x}
 keep me posted on {x} | Turn on notifications for {x} ; Notify me about {x} ; Get updates on {x}
 yes please, alerts for {x} | Turn on notifications for {x} ; Get alerts for {x}
-I always miss {x} | Turn on notifications for {x} ; Get alerts for {x}
+I want to know when {x} is available | Turn on notifications for {x} ; Notify me when {x} is available
 the alerts for {x} should be on, not off | Turn on notifications for {x} ; Get alerts for {x} ; Unmute {x}
 hit me up when {x} drops | Turn on notifications for {x} ; Notify me about {x}
 I would like that my phone says me when {x} is new | Turn on notifications for {x} ; Notify me about {x}
@@ -4673,7 +4675,7 @@ the screen is too bright | Turn on dark mode ; Use the dark theme
 all this white hurts my eyes | Turn on dark mode ; Use the dark theme
 I'd like it dark | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
 could it be darker? | Turn on dark mode ; Use the dark theme
-is there a dark version? | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
+is there a night mode? | Turn on dark mode ; Switch to night mode ; Use the dark theme
 how do I make the background black? | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
 black instead of white, please | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
 ew, light mode | Turn on dark mode ; Turn off light mode ; Use the dark theme
@@ -4683,8 +4685,8 @@ Too much light for my eyes, please to make dark | Turn on dark mode ; Use the da
 I find all this glare most disagreeable | Turn on dark mode ; Use the dark theme
 I'm in bed and the light is blinding me | Turn on dark mode ; Switch to night mode
 my eyes hurt from the bright screen | Turn on dark mode ; Use the dark theme
-it's too bright in the evening | Turn on dark mode ; Switch to night mode
-night mode would be easier on the eyes | Turn on dark mode ; Switch to night mode ; Use the dark theme
+the light bothers me at night | Turn on dark mode ; Switch to night mode
+a dark background would be easier on the eyes | Turn on dark mode ; Use the dark theme ; Change the appearance to dark
 the text is too small | Make the text larger ; Increase the text size ; Change the font size
 it's so small I can't read it | Make the text larger ; Increase the text size
 bigger letters, please | Make the text larger ; Increase the text size ; Change the font size
@@ -4693,9 +4695,9 @@ I forgot my glasses | Make the text larger ; Increase the text size ; Zoom in
 I have to squint | Make the text larger ; Increase the text size ; Zoom in
 how do I make this bigger? | Make the text larger ; Zoom in ; Increase the text size
 my eyes are bad | Make the text larger ; Increase the text size
-everything is too small | Make the text larger ; Increase the text size
+why is everything so small? | Make the text larger ; Increase the text size
 is there a large-print version? | Make the text larger ; Use large print ; Increase the text size
-why is this font so smol | Make the text larger ; Change the font size ; Increase the text size
+literally can't read this font | Make the text larger ; Change the font size ; Increase the text size
 The letters are for me too tiny | Make the text larger ; Increase the text size
 no, that's smaller, I wanted bigger text | Make the text larger ; Increase the text size
 I can hardly read this | Make the text larger ; Increase the text size
@@ -4708,7 +4710,7 @@ do you have a version in {x}? | Change the language to {x} ; Show the page in {x
 {p} can only read {x} | Change the language to {x} ; Show the page in {x}
 I need this page in {x} | Change the language to {x} ; Show the page in {x} ; Translate the page into {x}
 the whole page in {x}, please | Change the language to {x} ; Show the page in {x}
-my first language is {x} | Change the language to {x} ; Set the display language to {x}
+my language is {x} | Change the language to {x} ; Set the display language to {x}
 the language should be {x}, not {y} | Change the language to {x} ; Switch the language from {y} to {x}
 I'd understand it better in {x} | Change the language to {x} ; Show the page in {x} ; Translate the page into {x}
 any chance of a translation into {x}? | Change the language to {x} ; Translate the page into {x} ; Show the page in {x}
@@ -4716,7 +4718,7 @@ Is possible also {x}? My English is not so good | Change the language to {x} ; S
 I should prefer to be addressed in {x} | Change the language to {x} ; Set the preferred language to {x}
 bro, i can't read this, gimme {x} | Change the language to {x} ; Show the page in {x}
 at home we all speak {x} | Change the language to {x} ; Set the preferred language to {x}
-I don't understand {y}, I speak {x} | Change the language to {x} ; Switch the language from {y} to {x} ; Show the page in {x}
+my {y} is bad, I speak {x} | Change the language to {x} ; Switch the language from {y} to {x} ; Show the page in {x}
 {p} knows my password | Change my password ; Set a new password
 I need a new password | Change my password ; Set a new password ; Update my password
 my password is too old | Change my password ; Set a new password ; Update my password
@@ -4742,7 +4744,7 @@ where do I log out? | Sign out ; Log out ; Log off
 nobody else should get into my account here | Sign out ; Log out
 time to log off | Sign out ; Log out ; Log off
 I forgot to log out | Sign out ; Log out ; Log off
-I'm done here, someone else needs the computer | Sign out ; Log out
+all finished here, someone else needs the computer | Sign out ; Log out
 no, not switch user, I just want out | Sign out ; Log out ; Log off
 gotta go, don't leave me logged in | Sign out ; Log out
 I have concluded my business and desire to be signed out | Sign out ; Log out
@@ -4752,7 +4754,7 @@ am I still logged in? I don't want to be | Sign out ; Log out ; Log off
 my account should be safer | Turn on two-step login ; Enable two-factor authentication ; Set up two-step verification
 I want a code when I log in | Turn on two-step login ; Turn on login codes ; Enable two-factor authentication
 a password alone isn't enough | Turn on two-step login ; Enable two-factor authentication ; Set up two-step verification
-can I get a code when I sign in? | Turn on two-step login ; Turn on login codes ; Enable two-factor authentication
+could I get a text message with a code? | Turn on two-step login ; Turn on codes by text message ; Enable two-factor authentication
 {p} got hacked, I don't want that happening to me | Turn on two-step login ; Enable two-factor authentication
 extra security for my account, please | Turn on two-step login ; Enable two-factor authentication ; Set up two-step verification
 how do I set up two factor authentication? | Turn on two-step login ; Set up two-factor authentication ; Set up two-step verification
@@ -4767,24 +4769,24 @@ hook me up with that 2fa | Turn on two-step login ; Enable two-factor authentica
 I should like my account to be doubly secured | Turn on two-step login ; Enable two-factor authentication
 my new number is {n} | Change my phone number to {n} ; Update my mobile number to {n}
 I have a new number, {n} | Change my phone number to {n} ; Update my mobile number to {n}
-my phone number is {n} now | Change my phone number to {n} ; Update my phone number to {n}
+I switched my number to {n} | Change my phone number to {n} ; Update my phone number to {n}
 my number has changed to {n} | Change my phone number to {n} ; Update my phone number to {n}
 you have the wrong number, it's {n} | Change my phone number to {n} ; Correct my phone number to {n}
 my old number doesn't work any more | Change my phone number ; Update my phone number
-you can reach me on {n} from now on | Change my phone number to {n} ; Update my mobile number to {n}
+you can reach me on {n} | Change my phone number to {n} ; Update my mobile number to {n}
 ring me on {n}, not on the old number | Change my phone number to {n} ; Update my phone number to {n}
-could you use {n} from now on? | Change my phone number to {n} ; Update my phone number to {n}
-where do I put my new mobile number, {n}? | Change my phone number to {n} ; Update my mobile number to {n}
+could the text messages go to {n}? | Change my phone number to {n} ; Use {n} for text messages
+use {n} from now on, the old one is dead | Change my phone number to {n} ; Update my phone number to {n}
 got new digits, {n} | Change my phone number to {n} ; Update my phone number to {n}
 here's my new cell, {n} | Change my phone number to {n} ; Update my cell phone number to {n}
 Since {d} I have other telephone number: {n} | Change my phone number to {n} ; Update my phone number to {n}
 My telephone number is no longer correct, kindly note {n} | Change my phone number to {n} ; Update my phone number to {n}
-my number changed, it's {n} | Change my phone number to {n} ; Update my mobile number to {n}
+changed my number, it's {n} now | Change my phone number to {n} ; Update my mobile number to {n}
 I'd rather be called on {n} | Change my phone number to {n} ; Set {n} as my phone number
 we moved to {q} | Change my address to {q} ; Report a move to {q}
 I live at {q} now | Change my address to {q} ; Update my address to {q}
 my new address is {q} | Change my address to {q} ; Update my address to {q}
-moving to {q} on {d} | Change my address to {q} from {d} ; Change my address to {q} ; Report a move to {q} on {d}
+we sold the house and we're moving to {q} | Change my address to {q} ; Report a move to {q}
 my address has changed to {q} | Change my address to {q} ; Update my address to {q}
 my post still goes to the old address | Change my address ; Update my postal address
 the right address is {q}, not the old one | Change my address to {q} ; Correct my address to {q}
@@ -4796,7 +4798,7 @@ where do I put my new address? | Change my address ; Update my address
 got my own place at last, address is {q} | Change my address to {q} ; Update my address to {q}
 I have changed the flat, the new street is {q} | Change my address to {q} ; Update my address to {q}
 Kindly note that we have removed to {q} | Change my address to {q} ; Report a move to {q}
-I'd like my parcels sent to {q} in future | Change my address to {q} ; Change my delivery address to {q}
+from {d} I live at {q} | Change my address to {q} from {d} ; Change my address to {q} ; Report a move to {q} on {d}
 my new email is {q} | Change my e-mail address to {q} ; Update my email to {q}
 I have a new email address | Change my e-mail address ; Update my email
 I don't use that email any more | Change my e-mail address ; Update my email ; Use another email address
@@ -4806,7 +4808,7 @@ there's a typo in my email, it should be {q} | Change my e-mail address to {q} ;
 how do I use a different email? | Change my e-mail address ; Use another email address ; Update my email
 new job, so my work email stops on {d} | Change my e-mail address ; Update my email
 I'd rather use my private email | Change my e-mail address ; Use another email address
-I signed up with the wrong email | Change my e-mail address ; Correct my email ; Use another email address
+my email has changed | Change my e-mail address ; Update my email
 i was twelve when i made that email | Change my e-mail address ; Update my email ; Use another email address
 I have now another mail, it is {q} | Change my e-mail address to {q} ; Update my email to {q}
 I beg to inform you that my electronic address is now {q} | Change my e-mail address to {q} ; Update my email to {q}
@@ -4841,7 +4843,7 @@ there's no photo of me on my profile | Change the profile picture ; Add a profil
 I want a different profile picture | Change the profile picture ; Upload a new profile photo
 that's the wrong photo, it should be {x} | Change the profile picture to {x} ; Set {x} as my profile picture
 I look awful in my profile picture | Change the profile picture ; Upload a new profile photo
-we broke up, so {p} can't stay on my profile photo | Change the profile picture ; Upload a new profile photo
+I want {x} as my profile picture | Change the profile picture to {x} ; Set {x} as my profile picture ; Upload {x} as my profile photo
 My photo is not more actual, I have newer | Change the profile picture ; Upload a new profile photo
 A more recent likeness of me would be in order | Change the profile picture ; Upload a new profile photo
 my pfp is so last year | Change the profile picture ; Change my avatar ; Upload a new profile photo
@@ -4855,11 +4857,11 @@ I'm used to miles | Use miles ; Show distances in miles ; Change the units to im
 why is this in kilometres? I'm American | Use miles ; Show distances in miles ; Change the units to imperial
 I'd rather have miles | Use miles ; Show distances in miles ; Change the units to imperial
 I'm too old to think in kilometres | Use miles ; Show distances in miles ; Change the units to imperial
-I only know my weight in kilos | Use kilos ; Show weights in kilograms ; Change the units to metric
+I weigh myself in kilos | Use kilos ; Show weights in kilograms ; Change the units to metric
 kilos, not pounds | Use kilos ; Show weights in kilograms ; Change the units to metric
 Pounds I do not know, only the kilogram | Use kilos ; Show weights in kilograms ; Change the units to metric
-I don't know how much a pound is | Use kilos ; Show weights in kilograms ; Change the units to metric
-I've always weighed myself in pounds | Use pounds ; Show weights in pounds ; Change the units to imperial
+pounds mean nothing to me | Use kilos ; Show weights in kilograms ; Change the units to metric
+I only know my weight in pounds | Use pounds ; Show weights in pounds ; Change the units to imperial
 everyone at my gym talks in pounds | Use pounds ; Show weights in pounds ; Change the units to imperial
 everyone can hear this | Turn off the sound ; Mute the sound ; Mute
 I don't want any sound | Turn off the sound ; Mute the sound ; Mute
@@ -4889,34 +4891,34 @@ it always plays the next video | Turn off autoplay ; Turn off autoplay of the ne
 I scroll past and it starts playing | Turn off autoplay ; Stop videos from playing automatically
 It plays always the next film alone, I want not this | Turn off autoplay ; Turn off automatic playback of the next film
 I am quite capable of choosing the next film myself | Turn off autoplay ; Turn off automatic playback of the next film
-autoplay is evil ngl | Turn off autoplay ; Disable autoplay
+ngl, i hate autoplay | Turn off autoplay ; Disable autoplay
 not automatically, only when I tap on it | Turn off autoplay ; Turn off automatic playback
 videos play without me clicking | Turn off autoplay ; Stop videos from playing automatically
 no more videos that start on their own | Turn off autoplay ; Stop videos from playing automatically
-people can see when I was last online | Hide when I was last online ; Turn off last seen
-nobody should see when I was online | Hide when I was last online ; Turn off last seen
+it shows when I was last online | Hide when I was last online ; Turn off last seen
+nobody should see my last seen | Hide when I was last online ; Turn off last seen
 I don't want anyone to know when I'm online | Hide when I was last online ; Hide my online status ; Turn off activity status
 can people see that I'm online? | Hide when I was last online ; Hide my online status ; Turn off activity status
 no "last seen" under my name, please | Hide when I was last online ; Turn off last seen
-{p} always knows when I was last on | Hide when I was last online ; Turn off last seen
+{p} can see when I was online | Hide when I was last online ; Turn off last seen
 I'd rather be invisible | Hide when I was last online ; Hide my online status ; Appear offline
-everybody sees that I'm online | Hide when I was last online ; Hide my online status ; Turn off activity status
+my online status is nobody's business | Hide when I was last online ; Hide my online status ; Turn off activity status
 how do I go invisible? | Hide when I was last online ; Hide my online status ; Appear offline
 let me lurk in peace | Hide when I was last online ; Hide my online status ; Turn off activity status
 The others must not see when I was the last time inside | Hide when I was last online ; Turn off last seen
 My comings and goings are no one's concern | Hide when I was last online ; Hide my online status
 not my photo, only the time I was last online | Hide when I was last online ; Turn off last seen
 I don't like being seen online | Hide when I was last online ; Hide my online status ; Turn off activity status
-can I hide that I'm online? | Hide when I was last online ; Hide my online status ; Turn off activity status
+can I appear offline? | Hide when I was last online ; Hide my online status ; Appear offline
 {p} keeps asking why I was online so late | Hide when I was last online ; Turn off last seen
-can strangers see {x}? | Who can see {x}? ; Is {x} public?
+can everyone see {x}? | Who can see {x}? ; Is {x} public?
 wait, is {x} public?? | Who can see {x}? ; Is {x} public?
 did I share {x} with everybody? | Who can see {x}? ; Is {x} public? ; Who is {x} shared with?
 who gets to look at {x}? | Who can see {x}? ; Who has access to {x}?
 I wonder whether {p} sees {x} | Who can see {x}? ; Can {p} see {x}?
 not sure who I shared {x} with | Who can see {x}? ; Who is {x} shared with?
 Please, which persons have sight on {x}? | Who can see {x}? ; Who has access to {x}?
-is {x} visible to everyone? | Who can see {x}? ; Is {x} public?
+is {x} visible to strangers? | Who can see {x}? ; Is {x} public?
 only friends should see {x} | Let only friends see {x} ; Share {x} with friends only ; Change the audience of {x} to friends
 {x} isn't for everybody | Let only friends see {x} ; Share {x} with friends only ; Change the audience of {x} to friends
 I don't want everybody to see {x} | Let only friends see {x} ; Hide {x} from strangers ; Change the audience of {x} to friends
@@ -4927,8 +4929,8 @@ the whole internet can see {x} | Let only friends see {x} ; Hide {x} from the pu
 I should prefer {x} to remain among friends | Let only friends see {x} ; Share {x} with friends only
 {p} won't leave me alone | Block {p} ; Stop {p} from contacting me
 {p} keeps writing to me | Block {p} ; Block messages from {p}
-I don't want {p} to contact me | Block {p} ; Block messages from {p} ; Stop {p} from contacting me
-how do I get rid of {p}? | Block {p} ; Add {p} to the blocked list
+{p} shouldn't be able to contact me | Block {p} ; Block messages from {p} ; Stop {p} from contacting me
+how do I stop {p} writing to me? | Block {p} ; Add {p} to the blocked list
 no more messages from {p} | Block {p} ; Block messages from {p}
 {p} is bothering me | Block {p} ; Stop {p} from contacting me
 I don't want messages from {p} | Block {p} ; Block messages from {p}
@@ -4958,12 +4960,12 @@ fine, {p} can slide into my messages again | Unblock {p} ; Allow messages from {
 I'd like to hear from {p} again | Unblock {p} ; Allow messages from {p} again
 how do I let {p} back in? | Unblock {p} ; Remove {p} from the blocked list
 I want to see what {p} posts | Follow {p} ; Subscribe to {p}
-I don't want to miss anything from {p} | Follow {p} ; Subscribe to {p} ; Turn on notifications for {p}
+I'd hate to miss a post from {p} | Follow {p} ; Subscribe to {p}
 such great posts from {p} | Follow {p} ; Subscribe to {p}
 I like what {p} writes | Follow {p} ; Subscribe to {p}
 I'd like more posts from {p} | Follow {p} ; Subscribe to {p} ; Show more posts from {p}
 why am I not following {p} yet? | Follow {p} ; Subscribe to {p}
-I would like to read from {p} regularly | Follow {p} ; Subscribe to {p}
+It interests me always what {p} writes | Follow {p} ; Subscribe to {p}
 could {p} show up in my feed? | Follow {p} ; Subscribe to {p} ; Show posts from {p} in my feed
 I'm tired of what {p} posts | Unfollow {p} ; Stop following {p}
 {p} posts too much | Unfollow {p} ; Stop following {p} ; See fewer posts from {p}
@@ -4991,10 +4993,10 @@ it says genuine but {x} is fake | Report {x} ; Report {x} as fake ; Flag {x} as 
 somebody ought to take {x} down | Report {x} ; Flag {x}
 {x} is really good | Like {x} ; Give {x} a thumbs up ; Upvote {x}
 thumbs up for {x} | Like {x} ; Give {x} a thumbs up ; Upvote {x}
-{x} is really funny, I nearly cried | Like {x} ; Upvote {x}
+I nearly cried, {x} is so funny | Like {x} ; Upvote {x}
 I like {x} | Like {x} ; Give {x} a heart
 how do I show that I like {x}? | Like {x} ; Give {x} a thumbs up ; Upvote {x}
-the best answer by far is {x} | Upvote {x} ; Vote up {x} ; Like {x}
+great answer from {p} | Upvote the answer from {p} ; Vote up the answer from {p} ; Like the answer from {p}
 I agree with {x} | Upvote {x} ; Like {x} ; Vote up {x}
 {x} was helpful, just what I needed | Upvote {x} ; Mark {x} as helpful ; Like {x}
 credit where it's due, {x} is brilliant | Like {x} ; Upvote {x}
@@ -5002,10 +5004,10 @@ absolutely obsessed with {x} | Like {x} ; Give {x} a heart
 I wish to express my approval of {x} | Like {x} ; Give {x} a thumbs up ; Upvote {x}
 To me {x} pleases very much | Like {x} ; Upvote {x}
 wrong button, {x} was meant to get a like | Like {x} ; Give {x} a thumbs up
-that's a lovely {x} | Like {x} ; Give {x} a heart
+that's a lovely {x} | Like this {x} ; Give this {x} a heart
 I forgot to like {x} | Like {x} ; Upvote {x}
 could I leave a little heart on {x}? | Like {x} ; Give {x} a heart
-{p} is waiting for my answer: {q} | Reply to {p}: {q} ; Answer {p}: {q}
+{p} is waiting for a reply: {q} | Reply to {p}: {q} ; Answer {p}: {q}
 {p} asked, and the answer is {q} | Reply to {p}: {q} ; Answer {p}: {q}
 {p} wrote, tell her {q} | Reply to {p}: {q} ; Write back to {p}: {q}
 my answer to {p} is {q} | Reply to {p}: {q} ; Answer {p}: {q}
@@ -5022,9 +5024,9 @@ leaving {p} on read would be mean, so {q} | Reply to {p}: {q} ; Write back to {p
 {p} wants an answer: {q} | Reply to {p}: {q} ; Answer {p}: {q}
 {q}, that's all I have to say to {p} | Reply to {p}: {q} ; Answer {p}: {q}
 {p} should know that {q} | Send {p} a message: {q} ; Write to {p}: {q}
-can somebody tell {p} that {q}? | Send {p} a message: {q} ; Write to {p}: {q}
-I have to tell {p} that {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
-let {p} know {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
+could {p} be told that {q}? | Send {p} a message: {q} ; Write to {p}: {q}
+someone needs to tell {p} that {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
+let {p} know that {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
 a quick word to {p}: {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
 {p} hasn't heard yet: {q} | Send {p} a message: {q} ; Write to {p}: {q}
 gotta text {p} real quick: {q} | Send {p} a message: {q} ; Text {p}: {q} ; Send {p} a direct message: {q}
@@ -5034,28 +5036,28 @@ Be so good as to inform {p} that {q} | Send {p} a message: {q} ; Write to {p}: {
 if {p} is online, ask her {q} | Send {p} a message: {q} ; Start a chat with {p}: {q}
 I can't get {p} on the phone, so in writing: {q} | Send {p} a message: {q} ; Write to {p}: {q} ; Text {p}: {q}
 {p} never reads emails, so a text instead: {q} | Send {p} a message: {q} ; Text {p}: {q}
-I want to write to {p} that {q} | Send {p} a message: {q} ; Write to {p}: {q}
+I'd like {p} to hear from me that {q} | Send {p} a message: {q} ; Write to {p}: {q}
 {p} always forgets, remind him {q} | Send {p} a message: {q} ; Text {p}: {q}
 {q}, and that goes to {p} | Send {p} a message: {q} ; Write to {p}: {q}
 there's a typo in my post | Edit my post ; Correct my post
-my post about {x} is wrong | Edit my post about {x} ; Correct my post about {x}
+I'd like to word my post differently | Edit my post ; Change the wording of my post
 I made a mistake in my post about {x} | Edit my post about {x} ; Correct my post about {x}
 can I still change what I wrote about {x}? | Edit my post about {x} ; Change my post about {x}
 what I posted about {x} isn't true any more | Edit my post about {x} ; Update my post about {x}
 my post says {y}, I meant {x} | Edit my post ; Replace {y} with {x} in my post
 I forgot to mention {x} in my post | Edit my post ; Add {x} to my post
-I wrote the wrong {x} in my post | Edit my post ; Correct {x} in my post
+{x} in my post is wrong | Edit my post ; Correct {x} in my post
 In my text about {x} is a fault, I must correct | Edit my post about {x} ; Correct my post about {x}
 autocorrect got {x} wrong in my post | Edit my post ; Correct {x} in my post
 Upon reflection, my remarks on {x} require amending | Edit my post about {x} ; Revise my post about {x}
-nobody understands my post about {x} | Edit my post about {x} ; Change the wording of my post about {x}
+my post came out wrong | Edit my post ; Change the wording of my post
 {p} keeps correcting me about {x} in the comments | Edit my post about {x} ; Correct my post about {x}
 I posted too early, it isn't finished | Edit my post ; Finish my post
 don't delete it, I only want to fix my post about {x} | Edit my post about {x} ; Correct my post about {x}
 I want to change something in my post | Edit my post ; Change my post
 I regret my comment | Delete my comment ; Remove my comment
 I didn't mean to write that comment | Delete my comment ; Remove my comment
-my comment on {x} was a mistake | Delete my comment on {x} ; Remove my comment on {x}
+it was a mistake to comment on {x} | Delete my comment on {x} ; Remove my comment on {x}
 my comment was stupid | Delete my comment ; Remove my comment
 I don't want my comment there any more | Delete my comment ; Remove my comment
 any way to make my comment vanish? | Delete my comment ; Remove my comment
@@ -5071,36 +5073,516 @@ I should like to withdraw my remark under {x} | Delete my comment on {x} ; Withd
 if {p} sees my comment, I'm finished | Delete my comment ; Remove my comment
 {x} solved my problem | Mark {x} as the solution ; Accept {x} as the answer
 {x} fixed it | Mark {x} as the solution ; Accept {x} as the answer
-{x} worked | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as helpful
-it works now thanks to {x} | Mark {x} as the solution ; Accept {x} as the answer
-{x} was exactly right | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as the best answer
+in the end {x} worked | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as helpful
+now it works, {x} was right | Mark {x} as the solution ; Accept {x} as the answer
+{x} really helped | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as helpful
 nothing helped until I tried {x} | Mark {x} as the solution ; Accept {x} as the answer
 my problem is solved thanks to {x} | Mark {x} as the solution ; Accept {x} as the answer
 could {x} be the official answer? | Mark {x} as the solution ; Accept {x} as the answer
 no, {x} solved it, not {y} | Mark {x} as the solution ; Accept {x} as the answer
 {x} ftw, problem gone | Mark {x} as the solution ; Accept {x} as the answer
 With {x} is my problem away | Mark {x} as the solution ; Accept {x} as the answer
-{x} has settled the matter | Mark {x} as the solution ; Accept {x} as the answer
+I consider the matter settled by {x} | Mark {x} as the solution ; Accept {x} as the answer
 {x} did the trick | Mark {x} as the solution ; Accept {x} as the answer
 the right answer is {x} | Mark {x} as the solution ; Accept {x} as the answer ; Choose {x} as the best answer
 how do I show everyone that {x} was the answer? | Mark {x} as the solution ; Accept {x} as the answer ; Mark {x} as the best answer
-{x} gets the green tick | Mark {x} as the solution ; Accept {x} as the answer
+{p} had the right answer | Mark the answer from {p} as the solution ; Accept the answer from {p} ; Choose the answer from {p} as the best answer
 did I miss anything? | What is new? ; What did I miss? ; Which notifications are new?
 what happened while I was away? | What is new? ; What did I miss? ; Which notifications are new?
 catch me up | What is new? ; What did I miss?
 I've been away for {n}, bring me up to speed | What is new? ; What happened in the last {n}? ; What did I miss?
 is there anything new? | What is new? ; Which notifications are new?
-what happened {d}? | What is new {d}? ; What happened {d}? ; Which notifications are new {d}?
+what have people posted {d}? | What is new {d}? ; What are the latest posts {d}? ; What was posted {d}?
 what did I miss? | What is new? ; Which notifications are new?
 What gives it for news? | What is new? ; Which notifications are new?
 Might I enquire whether there are any tidings? | What is new? ; Which notifications are new?
 has anyone written to me? | Do I have unread messages? ; Are there new messages? ; How many unread messages do I have?
-did anyone message me? | Do I have unread messages? ; Are there new messages? ; How many unread messages do I have?
+I'm expecting a message | Do I have unread messages? ; Are there new messages?
 {p} was going to write, has she? | Do I have unread messages from {p}? ; Is there a new message from {p}?
 my phone was off all day, who tried to reach me? | Do I have unread messages? ; Who wrote to me today? ; Are there new messages?
 any new dms | Do I have unread messages? ; Are there new direct messages?
 I'd like to know if I have new messages | Do I have unread messages? ; Are there new messages?
 not the old ones, only messages I haven't opened | Do I have unread messages? ; Which messages are unread?
+we'd like to reserve {x} on {d}, there's {n} of us | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d} ; Reserve {x} on {d}
+could we have {x} for {n} on {d}, or is it taken? | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d} ; Request {x} for {n} people on {d}
+a table for {n} on {d}, somewhere quiet | Book a table for {n} people on {d} ; Reserve a table for {n} people on {d}
+we're {n} and need {x} on {d} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+is {x} free on {d} for {n}? | Book {x} for {n} people on {d} ; Check availability of {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+{n} of us are going to {x} on {d} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d} ; Sign up {n} people for {x} on {d}
+it's our anniversary on {d}, so {x} for {n} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+my folks are in town, so a room for {n} on {d} | Book a room for {n} people on {d} ; Reserve a room for {n} people on {d}
+me and the girls want {x} {d}, we're {n} btw | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+Kindly keep {x} free on {d}, we are a party of {n} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+We are {n}, it is possible {x} for {d}? | Book {x} for {n} people on {d} ; Check availability of {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+{d}, {n} of us, put us down for {x} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d} ; Sign up {n} people for {x} on {d}
+no, I said {x} on {d}, and for {n} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+all {n} of us have {d} off, so let's do {x} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+hope {x} isn't full on {d}, we're {n} | Book {x} for {n} people on {d} ; Check availability of {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+{x} for {n}, and it has to be {d} | Book {x} for {n} people on {d} ; Reserve {x} for {n} people on {d}
+we'd like to sit {x} | Choose seats {x} ; Select seats {x} ; Reserve seats {x}
+could we sit {x}? | Choose seats {x} ; Select seats {x} ; Request seats {x}
+can we have seats together, the kids are small? | Choose seats together ; Choose seats next to each other ; Select adjacent seats
+a window seat, the clouds are half the fun | Choose seats by the window ; Choose a window seat ; Select a window seat
+I have to get up a lot, so an aisle seat | Choose seats on the aisle ; Choose an aisle seat ; Select an aisle seat
+my legs are too long, I need more legroom | Choose seats with extra legroom ; Select extra legroom seats ; Choose a seat with more legroom
+the front row, we want to see something | Choose seats in the front row ; Select seats at the front ; Reserve seats in the front row
+not at the back, {x} | Choose seats {x} ; Change seats to {x} ; Select seats {x}
+are the seats {x} free? | Choose seats {x} ; Select seats {x} ; Reserve seats {x}
+{p} has to be near {y}, her knee is bad | Choose seats near {y} ; Choose a seat near {y} for {p} ; Select seats close to {y}
+bagsy {x} | Choose seats {x} ; Reserve seats {x}
+Might my wife and I be seated {x}? | Choose seats {x} ; Select seats {x} ; Request seats {x}
+For me is better to sit {x} | Choose seats {x} ; Select seats {x}
+can y'all move us to {x}? | Choose seats {x} ; Change seats to {x}
+we've got tickets but no seats yet | Choose seats ; Select seats ; Open the seat map
+somewhere {x} | Choose seats {x} ; Select seats {x}
+we'd like breakfast too | Add breakfast ; Include breakfast ; Book breakfast
+breakfast would be great, we get up early | Add breakfast ; Include breakfast ; Book breakfast
+can we eat breakfast there? | Add breakfast ; Include breakfast ; Book breakfast
+an extra bag, my suitcase is full | Add a bag ; Add an extra bag ; Add checked baggage
+I've got two suitcases, not one | Add a bag ; Add a second bag ; Add checked baggage
+I'll be checking a bag | Add a bag ; Add checked baggage ; Add a checked bag
+can I still add {x}? | Add {x} ; Add {x} to the booking ; Book {x} as an extra
+we also need {x} | Add {x} ; Request {x} ; Add {x} to the booking
+{x} isn't in the booking yet | Add {x} ; Add {x} to the booking ; Include {x}
+one bag isn't enough, we're staying two weeks | Add a bag ; Add a second bag ; Add checked baggage
+the little one can't sleep without {x} | Add {x} ; Request {x} ; Add {x} to the booking
+{m} for {x}, go on then | Add {x} ; Add {x} for {m} ; Book {x} as an extra
+gimme {x} too | Add {x} ; Add {x} to the booking
+Is possible also {x}? | Add {x} ; Add {x} to the booking ; Request {x}
+Might we take breakfast at the house? | Add breakfast ; Include breakfast ; Book breakfast
+with breakfast | Add breakfast ; Include breakfast ; Book breakfast
+can we change it to {d}, something came up? | Change the booking to {d} ; Move the booking to {d} ; Reschedule for {d}
+we can only come on {d} | Change the booking to {d} ; Rebook for {d} ; Move the booking to {d}
+{d} would be better for us, the forecast is good | Change the booking to {d} ; Move the booking to {d} ; Change the date to {d}
+{d} instead | Change the booking to {d} ; Change the date to {d} ; Move the booking to {d}
+I got the date wrong, it should be {d} | Change the booking to {d} ; Correct the date to {d} ; Change the date to {d}
+would {d} work for you? | Change the booking to {d} ; Request a new date: {d} ; Change the date to {d}
+we're coming on {d} now, our plans changed | Change the booking to {d} ; Move the booking to {d} ; Change the arrival date to {d}
+we'd rather come on {d} | Change the booking to {d} ; Rebook for {d} ; Move the booking to {d}
+{p} has to work that day, {d} is fine | Change the booking to {d} ; Move the booking to {d} ; Change the date to {d}
+we have to move it to {d} | Change the booking to {d} ; Move the booking to {d} ; Change the travel date to {d}
+let's take a rain check till {d} | Change the booking to {d} ; Reschedule for {d} ; Postpone the booking to {d}
+gotta push it to {d}, i'm so dead rn | Change the booking to {d} ; Move the booking to {d} ; Reschedule for {d}
+The date is not good for us, better is {d} | Change the booking to {d} ; Change the date to {d} ; Move the booking to {d}
+we must postpone to {d}, I fear | Change the booking to {d} ; Postpone the booking to {d} ; Change the reservation to {d}
+any chance we could shift it to {d}? | Change the booking to {d} ; Move the booking to {d} ; Change the date to {d}
+make it {d}, if that's all right | Change the booking to {d} ; Change the date to {d}
+we need to cancel {x}, money's short | Cancel the booking for {x} ; Cancel the reservation for {x} ; Cancel {x}
+we're no longer coming to {x} | Cancel the booking for {x} ; Cancel the reservation for {x} ; Cancel {x}
+{x} is cancelled, {p} is ill | Cancel the booking for {x} ; Cancel {x} ; Cancel the reservation for {x}
+{x} is not going to happen | Cancel the booking for {x} ; Cancel {x} ; Cancel the reservation for {x}
+no {x} for us this year | Cancel the booking for {x} ; Cancel the reservation for {x} ; Cancel {x}
+our plans have changed, {x} is off | Cancel the booking for {x} ; Cancel {x} ; Cancel the reservation for {x}
+I booked {x} by mistake | Cancel the booking for {x} ; Cancel the reservation for {x} ; Remove the booking for {x}
+can I still get out of {x}? | Cancel the booking for {x} ; Cancel {x} ; Withdraw from the booking for {x}
+we've found something better than {x} | Cancel the booking for {x} ; Cancel the reservation for {x} ; Cancel {x}
+I'd sooner stay home than go to {x} | Cancel the booking for {x} ; Cancel {x} ; Cancel the reservation for {x}
+it's {x} that has to go, not the other booking | Cancel the booking for {x} ; Cancel the reservation for {x} ; Remove the booking for {x}
+We regret that we cannot take {x} | Cancel the booking for {x} ; Cancel the reservation for {x}
+bailing on {x} | Cancel the booking for {x} ; Cancel {x}
+It is not possible for us to come to {x} | Cancel the booking for {x} ; Cancel the reservation for {x} ; Cancel {x}
+gonna have to pull the plug on {x} | Cancel the booking for {x} ; Cancel {x} ; Call off {x}
+we've decided to call off {x} | Cancel the booking for {x} ; Cancel {x} ; Cancel the reservation for {x}
+does the host know {q}? | Ask the host {q} ; Ask the owner {q} ; Message the host to ask {q}
+I want to ask the owner {q} | Ask the host {q} ; Ask the owner {q} ; Message the host to ask {q}
+I've got a question for the host: {q} | Ask the host: {q} ; Send the host the message: {q} ; Write to the host: {q}
+only the owner can tell us {q} | Ask the host {q} ; Message the host to ask {q} ; Contact the host to ask {q}
+the host hasn't told us {q} | Ask the host {q} ; Ask the owner {q} ; Contact the host to ask {q}
+can someone ask the landlady {q}? | Ask the host {q} ; Ask the landlady {q} ; Message the host to ask {q}
+before we book, the host should tell us {q} | Ask the host {q} ; Message the host to ask {q} ; Contact the host to ask {q}
+nothing from the host about {x} | Ask the host about {x} ; Message the host about {x} ; Contact the host about {x}
+what I meant to ask the host is {q} | Ask the host {q} ; Send the host the message: {q} ; Message the host to ask {q}
+{p} won't book until the host tells us {q} | Ask the host {q} ; Message the host to ask {q} ; Contact the host to ask {q}
+a quick one for the owner: {q} | Ask the host: {q} ; Ask the owner: {q} ; Send the host the message: {q}
+gotta check with the host {q} | Ask the host {q} ; Message the host to ask {q} ; Contact the host to ask {q}
+I should like to enquire of our hostess {q} | Ask the host {q} ; Write to the host to ask {q} ; Send the host an enquiry: {q}
+lowkey need the host to tell me {q} | Ask the host {q} ; Message the host to ask {q}
+How I can ask the host {q}? | Ask the host {q} ; Ask the owner {q} ; Message the host to ask {q}
+the landlord is the one to ask {q} | Ask the host {q} ; Ask the landlord {q} ; Contact the host to ask {q}
+we'll be late, {t} or so | Change the arrival time to {t} ; Report a late arrival at {t} ; Update the arrival time to {t}
+we arrive at {t}, the traffic is awful | Change the arrival time to {t} ; Set the arrival time to {t} ; Report a late arrival at {t}
+our flight is delayed, we'll be there at {t} | Change the arrival time to {t} ; Report a late arrival at {t} ; Tell the host that we arrive at {t}
+expect us at {t}, not at six | Change the arrival time to {t} ; Correct the arrival time to {t} ; Tell the host that we arrive at {t}
+would it be okay to arrive at {t}? | Change the arrival time to {t} ; Request a late arrival at {t} ; Tell the host that we arrive at {t}
+{t} at the earliest | Change the arrival time to {t} ; Set the arrival time to {t} ; Report a late arrival at {t}
+we'd rather eat first and get there at {t} | Change the arrival time to {t} ; Request a late arrival at {t} ; Set the arrival time to {t}
+will anybody still be there at {t}? | Change the arrival time to {t} ; Request a late arrival at {t} ; Tell the host that we arrive at {t}
+we're stuck on the motorway, maybe {t} | Change the arrival time to {t} ; Update the arrival time to {t} ; Report a late arrival at {t}
+{p} finishes work late, so we'll get there around {t} | Change the arrival time to {t} ; Set the arrival time to {t} ; Report a late arrival at {t}
+it'll be {t} when we arrive, the train is slow | Change the arrival time to {t} ; Report a late arrival at {t} ; Tell the host that we arrive at {t}
+Do not wait up, {t} is the best we can promise | Change the arrival time to {t} ; Report a late arrival at {t} ; Tell the host that we arrive at {t}
+gonna be super late, like {t} | Change the arrival time to {t} ; Update the arrival time to {t} ; Report a late arrival at {t}
+We will come more late, at {t} | Change the arrival time to {t} ; Set the arrival time to {t} ; Request a late arrival at {t}
+got a flat tire, figure on {t} | Change the arrival time to {t} ; Update the arrival time to {t} ; Tell the host that we arrive at {t}
+we won't reach you before {t} | Change the arrival time to {t} ; Report a late arrival at {t} ; Set the arrival time to {t}
+we're bringing {p} to {x} | Add one more guest to {x} ; Add {p} to {x} ; Add {p} as a guest to {x}
+{p} wants to join us at {x} | Add one more guest to {x} ; Add {p} to {x} ; Increase the number of guests for {x} by one
+one more person for {x} | Add one more guest to {x} ; Add a person to {x} ; Increase the number of guests for {x} by one
+{p} is coming to {x} too | Add one more guest to {x} ; Add {p} to {x} ; Increase the number of guests for {x} by one
+can {p} come with us to {x}? | Add one more guest to {x} ; Add {p} to {x} ; Request an extra guest for {x}
+is there room for one more in {x}? | Add one more guest to {x} ; Request an extra guest for {x} ; Increase the number of guests for {x} by one
+we're three at {x} now, not two | Add one more guest to {x} ; Change the number of guests for {x} to 3 ; Increase the number of guests for {x} by one
+I'd like to bring {p} to {x} | Add one more guest to {x} ; Add {p} to {x} ; Add {p} as a guest to {x}
+{p} would be all alone, so she's coming to {x} | Add one more guest to {x} ; Add {p} to {x} ; Add {p} as a guest to {x}
+we forgot to count {p} for {x} | Add one more guest to {x} ; Add {p} to {x} ; Correct the number of guests for {x}
+got a plus-one for {x} | Add one more guest to {x} ; Add a plus-one to {x} ; Add a companion to {x}
+We should be so glad of our niece's company at {x} | Add one more guest to {x} ; Add a guest to {x} ; Increase the number of guests for {x} by one
+My cousin comes also with to {x} | Add one more guest to {x} ; Add a guest to {x} ; Increase the number of guests for {x} by one
+looks like {p} is tagging along to {x} | Add one more guest to {x} ; Add {p} to {x} ; Add {p} as a guest to {x}
+room for {p} at {x}, if we budge up | Add one more guest to {x} ; Add {p} to {x} ; Increase the number of guests for {x} by one
+we'll have a baby with us at {x} | Add one more guest to {x} ; Add a child to {x} ; Add an infant to {x}
+I haven't checked in for {x} yet | Check in for {x} ; Check in online for {x} ; Check in now for {x}
+we fly tomorrow, I need to check in | Check in ; Check in online ; Get the boarding pass
+boarding pass for {x}, that's all I'm missing | Check in for {x} ; Get the boarding pass for {x} ; Check in online for {x}
+can I check in for {x} already? | Check in for {x} ; Check in online for {x} ; Check in now for {x}
+we've just arrived at {x} | Check in for {x} ; Check in now for {x} ; Confirm the arrival for {x}
+I don't want to queue for {x} | Check in for {x} ; Check in online for {x} ; Check in now for {x}
+I'd like my boarding pass now, the printer is on | Check in ; Check in online ; Print the boarding pass
+not the return flight, the one to {y} | Check in for the flight to {y} ; Check in online for the flight to {y} ; Get the boarding pass for the flight to {y}
+they gave my seat away last time, so I'm early for {x} | Check in for {x} ; Check in now for {x} ; Check in online for {x}
+omg i nearly forgot to check in for {x} | Check in for {x} ; Check in online for {x} ; Check in now for {x}
+How I can make the check-in for {x}? | Check in for {x} ; Check in online for {x} ; Check in now for {x}
+I wish to announce my arrival for {x} | Check in for {x} ; Confirm the arrival for {x} ; Register the arrival for {x}
+the airline says online check-in is open | Check in ; Check in online ; Check in now
+I'm at the front desk for {x} | Check in for {x} ; Check in now for {x} ; Confirm the arrival for {x}
+ready to board {x} | Check in for {x} ; Get the boarding pass for {x} ; Check in now for {x}
+I have to check in for {x}, it leaves soon | Check in for {x} ; Check in online for {x} ; Check in now for {x}
+can we bring {x}? | Is {x} allowed? ; Can I bring {x}? ; Is {x} welcome?
+do you take {x}? | Is {x} allowed? ; Is {x} welcome? ; What are the rules on {x}?
+we have {x} with us, is that a problem? | Is {x} allowed? ; What are the rules on {x}? ; Can I bring {x}?
+we'd like to bring {x}, hope that's all right | Is {x} allowed? ; Can I bring {x}? ; What are the rules on {x}?
+can one smoke on the balcony? | Is smoking allowed? ; Is smoking allowed on the balcony? ; What do the house rules say about smoking?
+what's your policy on {x}? | Is {x} allowed? ; What are the rules on {x}? ; What do the house rules say about {x}?
+do we have to leave {x} at home? | Is {x} allowed? ; Can I bring {x}? ; Is {x} welcome?
+{x} is okay, isn't it? | Is {x} allowed? ; Is {x} permitted? ; What are the rules on {x}?
+is {x} welcome, or should we stay away? | Is {x} allowed? ; Can I bring {x}? ; What are the rules on {x}?
+I'd only book if {x} is allowed | Is {x} allowed? ; Is {x} permitted? ; What are the rules on {x}?
+I don't mean cats but {x} | Is {x} allowed? ; What are the rules on {x}? ; Can I bring {x}?
+nobody can look after {x} while we're away | Is {x} allowed? ; Can I bring {x}? ; Is {x} welcome?
+would {x} be frowned upon? | Is {x} allowed? ; Is {x} permitted? ; What do the house rules say about {x}?
+asking for a friend, is {x} cool | Is {x} allowed? ; Is {x} okay? ; What are the rules on {x}?
+It is forbidden {x}? | Is {x} allowed? ; Is {x} forbidden? ; Is {x} permitted?
+house rules on {x}? | Is {x} allowed? ; Is {x} permitted? ; What are the rules on {x}?
+is {y} included in {x}, or is that extra? | What is included in {x}? ; Is {y} included in {x}? ; Does {x} include {y}?
+what's part of {x}? | What is included in {x}? ; What does {x} include? ; Show everything included in {x}
+does {x} come with {y}? | What is included in {x}? ; Is {y} included in {x}? ; Does {x} include {y}?
+do I have to pay extra for {y}? | What is included? ; Is {y} included? ; What costs extra?
+{m} for {x}, and what's in it? | What is included in {x}? ; What does {x} include? ; What do I get with {x}?
+I don't know what {x} covers | What is included in {x}? ; What does {x} cover? ; Show the details of {x}
+I'd like to know what comes with {x} | What is included in {x}? ; What does {x} include? ; Show everything included in {x}
+{x} includes {y}, right? | What is included in {x}? ; Is {y} included in {x}? ; Does {x} include {y}?
+there were extra costs last time, so what does {x} include? | What is included in {x}? ; What does {x} contain? ; What costs extra with {x}?
+I don't mean the price of {x} but the contents | What is included in {x}? ; What does {x} include? ; What does {x} contain?
+Might I trouble you for the particulars of {x}? | What is included in {x}? ; What are the details of {x}? ; Show the details of {x}
+{x} sounds sus, what's the catch | What is included in {x}? ; What is not included in {x}? ; What costs extra with {x}?
+What is inside of {x}? | What is included in {x}? ; What does {x} include? ; What does {x} contain?
+for that price {x} better have it all | What is included in {x}? ; What is not included in {x}? ; What does {x} include?
+the website doesn't say what's in {x} | What is included in {x}? ; What does {x} include? ; Show the details of {x}
+the drinks are free with {x}, aren't they? | What is included in {x}? ; Are drinks included in {x}? ; What does {x} include?
+what time is check-in, can we come in the morning? | When is check-in? ; What is the check-in time? ; When can we check in?
+how early can we come? | When is check-in? ; Is early check-in possible? ; What is the check-in time?
+when can we get into the apartment? | When is check-in? ; When can we check in? ; When is the apartment ready?
+we arrive at {t}, is that too early? | When is check-in? ; Is check-in possible at {t}? ; What is the check-in time?
+we'd love to get into the room early | When is check-in? ; Is early check-in possible? ; When can we check in?
+when's the room ready, it doesn't say anywhere | When is check-in? ; When is the room ready? ; What is the check-in time?
+From when is the room free? | When is check-in? ; When can we check in? ; When is the room ready?
+we land early, so when can we have the key? | When is check-in? ; When can we collect the key? ; Is early check-in possible?
+when do we have to be out of the room? | When is check-out? ; What is the check-out time? ; When do we have to leave?
+how long can we stay, our flight is in the evening? | When is check-out? ; Is late check-out possible? ; How long can we stay on the last day?
+a lie-in on the last day would be lovely | When is check-out? ; Is late check-out possible? ; What is the check-out time?
+is {t} too late to leave? | When is check-out? ; Is check-out at {t} possible? ; What is the check-out time?
+keys back by when? | When is check-out? ; When do we have to return the key? ; What is the check-out time?
+not when we arrive, when we have to leave | When is check-out? ; What is the check-out time? ; When do we have to leave?
+At what hour must one vacate the room? | When is check-out? ; What is the check-out time? ; When do we have to leave?
+checkout's at what time, i wanna sleep in | When is check-out? ; What is the latest check-out time? ; Is late check-out possible?
+that's too expensive | Show cheaper ones ; Sort by lowest price ; Show lower prices
+anything cheaper? | Show cheaper ones ; Sort by lowest price ; Show budget options
+I'd like something cheaper | Show cheaper ones ; Show budget options ; Sort by lowest price
+I can't afford that | Show cheaper ones ; Show lower prices ; Sort by lowest price
+we only have {m} to spend | Show cheaper ones ; Show results up to {m} ; Filter by price up to {m}
+{m} is my limit | Show cheaper ones ; Show results below {m} ; Filter by price up to {m}
+not those, the cheaper ones | Show cheaper ones ; Show budget options ; Sort by lowest price
+what's the cheapest? | Show the cheapest ; Show the lowest price ; Sort by lowest price
+I just want the cheapest one | Show the cheapest ; Sort by lowest price ; Show the lowest price
+we're on a tight budget, money's short | Show cheaper ones ; Show budget options ; Sort by lowest price
+too dear for a pensioner like me | Show cheaper ones ; Show lower prices ; Sort by lowest price
+im broke, whatever's cheapest | Show the cheapest ; Sort by lowest price ; Show the lowest price
+It is too much money for us | Show cheaper ones ; Sort by lowest price ; Show lower prices
+cheap and cheerful will do | Show cheaper ones ; Show budget options ; Sort by lowest price
+{m} for {x}, you've got to be kidding | Show cheaper ones ; Show offers below {m} ; Sort by lowest price
+is there a cheaper one? | Show cheaper ones ; Sort by lowest price ; Show lower prices
+which one is best? | Which one is the best rated? ; Which one has the best reviews? ; Sort by rating
+something with good reviews, the last one was awful | Which one is the best rated? ; Which one has the best reviews? ; Sort by rating
+who has the best rating? | Which one is the best rated? ; Which one has the highest rating? ; Sort by rating
+what's the most popular one? | Which one is the best rated? ; Which one is the most popular? ; Show the highest rated
+are any of these good? | Which one is the best rated? ; Which one has the best reviews? ; Show the ratings
+five stars or nothing | Which one is the best rated? ; Filter by five stars ; Show the highest rated
+not the cheapest, the best | Which one is the best rated? ; Show the highest rated ; Sort by rating
+what do the reviews say? | Which one is the best rated? ; Which one has the best reviews? ; Sort by rating
+I'd like the one with the most stars | Which one is the best rated? ; Which one has the most stars? ; Sort by rating
+I just want a good one | Which one is the best rated? ; Show the highest rated ; Sort by rating
+what would others recommend? | Which one is the best rated? ; Which one is recommended the most? ; Show the highest rated
+Which of these is held in the highest regard? | Which one is the best rated? ; Which one has the best reviews? ; Show the highest rated
+ngl i want the one that slaps | Which one is the best rated? ; Which one has the best reviews? ; Show the highest rated
+The critics are good for which one? | Which one is the best rated? ; Which one has the best reviews? ; Sort by rating
+the pick of the bunch, going by the guests | Which one is the best rated? ; Which one is the most popular? ; Show the highest rated
+got any with rave reviews? | Which one is the best rated? ; Which one has the best reviews? ; Sort by rating
+it's dark in {y}, I can't find the switch | Turn on the light in {y} ; Switch on the light in {y} ; Turn on the lamps in {y}
+I need {x} on | Turn {x} on ; Switch on {x} ; Activate {x}
+{x} should be on by now | Turn {x} on ; Switch on {x} ; Start {x}
+{x} isn't on yet | Turn {x} on ; Switch on {x} ; Start {x}
+why is {x} switched off? | Turn {x} on ; Switch on {x} ; Activate {x}
+could we have {x} on for a while? | Turn {x} on ; Switch on {x}
+{x} on, I'm home | Turn {x} on ; Switch on {x} ; Activate {x}
+I can't read without {x} | Turn {x} on ; Switch on {x}
+somebody turned {x} off, I still need it | Turn {x} on ; Switch {x} back on ; Reactivate {x}
+no, {x} needs to be on, not the other one | Turn {x} on ; Switch on {x} ; Activate {x}
+I'd like some light in {y} | Turn on the light in {y} ; Switch on the light in {y} ; Turn on the lamps in {y}
+pop {x} on, would you | Turn {x} on ; Switch on {x}
+let's fire up {x} | Turn {x} on ; Start {x} ; Switch on {x}
+let there be {x} | Turn {x} on ; Switch on {x}
+it's giving cave, {x} on | Turn {x} on ; Switch on {x}
+The light must be opened in {y} | Turn on the light in {y} ; Switch on the light in {y} ; Turn on the lamps in {y}
+{x} is still on | Turn {x} off ; Switch off {x} ; Set {x} to off
+nobody needs {x} now | Turn {x} off ; Switch off {x} ; Stop {x}
+that's enough {x} for today | Turn {x} off ; Switch off {x} ; Stop {x}
+the lights are still on in {y}, nobody's there | Turn off the lights in {y} ; Switch off the lights in {y} ; Turn off all lamps in {y}
+could {x} be switched off now? | Turn {x} off ; Switch off {x} ; Set {x} to off
+we're off out and I forgot to turn off {x} | Turn {x} off ; Switch off {x} ; Set {x} to off
+it's warm enough without {x} | Turn {x} off ; Switch off {x} ; Set {x} to off
+I can't sleep with {x} on | Turn {x} off ; Switch off {x} ; Set {x} to off
+who left {x} on? | Turn {x} off ; Switch off {x}
+{x} has to stop, it's eating electricity | Turn {x} off ; Switch off {x} ; Deactivate {x}
+not the fan, {x} is still running | Turn {x} off ; Switch off {x} ; Set {x} to off
+I'd like it dark in {y} | Turn off the light in {y} ; Switch off the light in {y} ; Turn off all lamps in {y}
+be a dear and put out {x} | Turn {x} off ; Switch off {x}
+kill {x}, the movie's starting | Turn {x} off ; Switch off {x}
+{x} off, my eyes are dying | Turn {x} off ; Switch off {x} ; Set {x} to off
+The light must be closed in {y} | Turn off the light in {y} ; Switch off the light in {y} ; Turn off all lamps in {y}
+it's cold in {x}, you can see your breath | Make it warmer in {x} ; Turn up the heating in {x} ; Raise the temperature in {x}
+could {x} be a bit warmer? | Make it warmer in {x} ; Raise the temperature in {x} ; Turn up the heating in {x}
+I'm freezing in {x} | Make it warmer in {x} ; Turn up the heating in {x} ; Raise the temperature in {x}
+{x} is cold, {p} has her coat on | Make it warmer in {x} ; Turn up the heating in {x} ; Increase the temperature in {x}
+it should be warmer in {x}, the baby sleeps there | Make it warmer in {x} ; Turn up the heating in {x} ; Raise the temperature in {x}
+bit nippy in {x} | Make it warmer in {x} ; Turn up the heating in {x} ; Raise the temperature in {x}
+It makes cold in {x} | Make it warmer in {x} ; Turn up the heating in {x} ; Raise the temperature in {x}
+There is rather a chill in {x} | Make it warmer in {x} ; Raise the temperature in {x} ; Turn up the heating in {x}
+too warm in {x}, I'm falling asleep | Make it colder in {x} ; Lower the temperature in {x} ; Turn down the heating in {x}
+we're sweating in {x} | Make it colder in {x} ; Lower the temperature in {x} ; Turn up the cooling in {x}
+I'd like it cooler in {x} | Make it colder in {x} ; Lower the temperature in {x} ; Turn down the heating in {x}
+nobody can sleep, {x} is too hot | Make it colder in {x} ; Lower the temperature in {x} ; Turn down the heating in {x}
+{x} is an oven rn | Make it colder in {x} ; Lower the temperature in {x} ; Turn up the cooling in {x}
+I said colder in {x}, not warmer | Make it colder in {x} ; Lower the temperature in {x} ; Turn down the heating in {x}
+boiling in {x}, absolutely boiling | Make it colder in {x} ; Turn down the heating in {x} ; Lower the temperature in {x}
+can y'all cool {x} down? | Make it colder in {x} ; Turn on the cooling in {x} ; Lower the temperature in {x}
+I forgot to lock the door, silly me | Lock the door ; Lock the front door
+we're in bed and the door's unlocked | Lock the door ; Lock the front door ; Bolt the door
+anybody could just walk in | Lock the door ; Lock the front door ; Lock all doors
+{x} isn't locked | Lock {x} ; Secure {x} ; Bolt {x}
+I'd feel safer with {x} locked | Lock {x} ; Secure {x} ; Bolt {x}
+the door should be locked at night | Lock the door ; Lock the front door ; Bolt the door
+The door is not closed with key | Lock the door ; Lock the front door
+{p} is at the door, I can't come down | Unlock the door ; Open the door for {p} ; Unlock the front door
+{p} forgot the key | Unlock the door ; Open the door for {p} ; Unlock the front door
+could somebody let {p} in? | Unlock the door ; Open the door for {p} ; Unlock the front door
+let me in, it's raining | Unlock the door ; Unlock the front door ; Open the door
+no, {p} wants to come in, not go out | Unlock the door ; Open the door for {p} ; Unlock the front door
+locked myself out again, duh | Unlock the door ; Unlock the front door ; Open the door
+buzz {p} in | Unlock the door ; Open the door for {p} ; Open the front door
+Be so good as to admit {p} | Unlock the door ; Open the door for {p}
+I'm stood outside with the shopping | Unlock the door ; Unlock the front door ; Open the door
+time for {x} | Start the scene {x} ; Activate the scene {x} ; Run the routine {x}
+I'm in the mood for {x} | Start the scene {x} ; Activate the scene {x} ; Choose the scene {x}
+could the house do {x} now? | Start the scene {x} ; Activate the scene {x} ; Run the routine {x}
+these are the wrong lights for {x} | Start the scene {x} ; Change the scene to {x} ; Activate the scene {x}
+the lights for {x}, we've got guests | Start the scene {x} ; Activate the scene {x} ; Set the lights to {x}
+it should look like {x} in here | Start the scene {x} ; Set the scene to {x} ; Change the scene to {x}
+{x} mode | Start the scene {x} ; Activate the scene {x} ; Turn on the mode {x}
+the kids are in bed, so {x} | Start the scene {x} ; Activate the scene {x} ; Run the routine {x}
+{x} lights like yesterday | Start the scene {x} ; Activate the scene {x} ; Set the lights to {x}
+need some {x} vibes | Start the scene {x} ; Activate the scene {x} ; Set the scene to {x}
+The evening calls for {x} | Start the scene {x} ; Activate the scene {x} ; Choose the scene {x}
+I want that the light is like {x} | Start the scene {x} ; Activate the scene {x} ; Set the lights to {x}
+{x} while the telly's on | Start the scene {x} ; Activate the scene {x} ; Set the lights to {x}
+let's roll with {x} | Start the scene {x} ; Activate the scene {x} ; Run the scene {x}
+why isn't {x} running yet? | Start the scene {x} ; Run the routine {x} ; Activate the scene {x}
+it's {x} tonight, the popcorn's ready | Start the scene {x} ; Activate the scene {x} ; Run the routine {x}
+our meter shows {n} | Submit the meter reading {n} ; Enter the meter reading {n} ; Send the meter reading {n}
+our reading is {n} | Submit the meter reading {n} ; Send the meter reading {n} ; Enter the meter reading {n}
+the meter says {n}, I've just checked | Submit the meter reading {n} ; Enter the meter reading {n} ; Report the meter reading {n}
+here's our meter reading: {n} | Submit the meter reading {n} ; Send the meter reading {n} ; Report the meter reading {n}
+I'd like to give you our reading, {n} | Submit the meter reading {n} ; Enter the meter reading {n} ; Send the meter reading {n}
+the number on the meter is {n}, you asked for it | Submit the meter reading {n} ; Send the meter reading {n} ; Enter the meter reading {n}
+is it all right to send you {n} as our reading? | Submit the meter reading {n} ; Send the meter reading {n} ; Enter the meter reading {n}
+not what I said before, the meter's at {n} | Submit the meter reading {n} ; Correct the meter reading to {n} ; Enter the meter reading {n}
+gas is at {n} | Submit the meter reading {n} ; Submit the gas meter reading {n} ; Enter the gas meter reading {n}
+electric, {n} | Submit the meter reading {n} ; Submit the electricity meter reading {n} ; Enter the electricity meter reading {n}
+I've just read the meter, {n} | Submit the meter reading {n} ; Enter the meter reading {n} ; Report the meter reading {n}
+down in the basement it says {n} | Submit the meter reading {n} ; Enter the meter reading {n} ; Send the meter reading {n}
+The counter of the electricity stands on {n} | Submit the meter reading {n} ; Submit the electricity meter reading {n} ; Enter the electricity meter reading {n}
+I beg to report a reading of {n} | Submit the meter reading {n} ; Report the meter reading {n} ; Enter the meter reading {n}
+lol who even reads meters, {n} | Submit the meter reading {n} ; Enter the meter reading {n} ; Send the meter reading {n}
+the reading from {d} is {n} | Submit the meter reading {n} for {d} ; Enter the meter reading {n} for {d} ; Report the meter reading {n} for {d}
+there's something wrong with {x} | Report a fault in {x} ; Report a problem with {x} ; Create a repair request for {x}
+{x} is making noises, that can't be right | Report a fault in {x} ; Report a problem with {x} ; Report {x} as faulty
+the floor is wet, {x} must be leaking | Report a fault in {x} ; Report a leak in {x} ; Report a problem with {x}
+nothing moves, {x} got stuck | Report a fault in {x} ; Report {x} as out of order ; Report a problem with {x}
+why won't {x} work? | Report a fault in {x} ; Report a problem with {x} ; Report {x} as out of order
+could somebody have a look at {x}? | Report a fault in {x} ; Request a repair of {x} ; Create a repair request for {x}
+I'd like {x} fixed | Report a fault in {x} ; Request a repair of {x} ; Create a repair request for {x}
+it's not the plug, it's {x} | Report a fault in {x} ; Report a problem with {x} ; Report {x} as faulty
+somebody will get hurt with {x} | Report a fault in {x} ; Report {x} as dangerous ; Report a safety problem with {x}
+problem with {x} | Report a fault in {x} ; Report a problem with {x} ; Create a repair request for {x}
+{x} is down again | Report a fault in {x} ; Report a problem with {x} ; Report {x} as faulty
+on the blink again, {x} | Report a fault in {x} ; Report {x} as faulty ; Report a problem with {x}
+{x} has been acting up all day | Report a fault in {x} ; Report a problem with {x} ; Report {x} as faulty
+{x} does not function | Report a fault in {x} ; Report {x} as broken ; Report a problem with {x}
+I regret to say that {x} is out of order | Report a fault in {x} ; Report {x} as out of order ; Report a problem with {x}
+{x} just died on me | Report a fault in {x} ; Report {x} as broken ; Report an outage of {x}
+the street lights in {x} are out | Report a broken street lamp in {x} ; Report a street light out in {x} ; Report a faulty street light in {x}
+it's really dark in {x}, the lamps are out | Report a broken street lamp in {x} ; Report a street light out in {x} ; Report a street lighting fault in {x}
+the lamp in {x} is broken, it keeps flickering | Report a broken street lamp in {x} ; Report a flickering street light in {x} ; Report a faulty street light in {x}
+could the council fix the light in {x}? | Report a broken street lamp in {x} ; Report a street light out in {x} ; Report a street lighting fault in {x}
+{p} is scared to walk through {x} in the dark | Report a broken street lamp in {x} ; Report a street light out in {x} ; Report a street lighting fault in {x}
+In {x} the lamp makes no light | Report a broken street lamp in {x} ; Report a street light out in {x} ; Report a faulty street light in {x}
+a lamp post has come down in {x} | Report a broken street lamp in {x} ; Report a damaged lamp post in {x} ; Report a damaged street light in {x}
+no street light in {x}, again | Report a broken street lamp in {x} ; Report a street light out in {x} ; Report a street lighting fault in {x}
+there's a hole in {x}, a big one | Report a hole in the road in {x} ; Report a pothole in {x} ; Report road damage in {x}
+the pothole in {x}, somebody ought to fill it | Report a hole in the road in {x} ; Report a pothole in {x} ; Report road damage in {x}
+{x} is full of potholes | Report a hole in the road in {x} ; Report potholes in {x} ; Report road damage in {x}
+I nearly fell into a hole in {x} | Report a hole in the road in {x} ; Report a pothole in {x} ; Report a danger on the road in {x}
+I'd like to drive down {x} without wrecking my tires | Report a hole in the road in {x} ; Report potholes in {x} ; Report road damage in {x}
+not the pavement, the road in {x} is broken | Report a hole in the road in {x} ; Report road damage in {x} ; Report a pothole in {x}
+{x} is basically the moon rn | Report a hole in the road in {x} ; Report potholes in {x} ; Report road damage in {x}
+The road in {x} is in a deplorable state | Report a hole in the road in {x} ; Report road damage in {x} ; Report potholes in {x}
+we've just moved to {q} | Register a move to {q} ; Report a change of address to {q} ; Change my address to {q}
+my new address: {q} | Register a move to {q} ; Change my address to {q} ; Update my address to {q}
+we live at {q} now | Register a move to {q} ; Register a new address: {q} ; Change my address to {q}
+we're moving to {q} on {d} | Register a move to {q} on {d} ; Report a change of address to {q} on {d} ; Change my address to {q} on {d}
+my address is wrong, it should be {q} | Register a move to {q} ; Correct my address to {q} ; Update my address to {q}
+is it okay to register at {q} already? | Register a move to {q} ; Register a new address: {q} ; Register my residence at {q}
+new place, {q} | Register a move to {q} ; Change my address to {q} ; Register a new address: {q}
+I'd like my post to come to {q} from now on | Register a move to {q} ; Change my address to {q} ; Update my address to {q}
+the old one was too small, our new flat is {q} | Register a move to {q} ; Report a change of address to {q} ; Change my address to {q}
+we've bought a house at {q} | Register a move to {q} ; Report a change of address to {q} ; Change my address to {q}
+I have taken up residence at {q} | Register a move to {q} ; Register my residence at {q} ; Register a new address: {q}
+crashing at {q} from now on | Register a move to {q} ; Change my address to {q} ; Update my address to {q}
+I have changed house, now it is {q} | Register a move to {q} ; Register a new address: {q} ; Register my residence at {q}
+finally upped sticks, home is {q} now | Register a move to {q} ; Report a change of address to {q} ; Change my address to {q}
+relocated to {q} for work | Register a move to {q} ; Report a change of address to {q} ; Update my address to {q}
+our address is {q} from {d} | Register a move to {q} on {d} ; Report a change of address to {q} from {d} ; Change my address to {q} from {d}
+where can I apply for {x}? | Apply for {x} ; Start an application for {x} ; Open the application form for {x}
+I'd like to apply for {x}, if I still can | Apply for {x} ; Submit an application for {x} ; Request {x}
+{x} is no longer valid | Apply for {x} ; Renew {x} ; Extend {x}
+do I qualify for {x}? | Apply for {x} ; Claim {x} ; Check my entitlement to {x}
+can I still get {x} this year? | Apply for {x} ; Request {x} ; Start an application for {x}
+the form for {x} | Apply for {x} ; Open the application form for {x} ; Fill in the application form for {x}
+it's the first time I need {x}, not a renewal | Apply for {x} ; Start a first application for {x} ; Submit an application for {x}
+without {x} I can't work here | Apply for {x} ; Request {x} ; Submit an application for {x}
+what do I have to do to get {x}? | Apply for {x} ; Claim {x} ; Submit an application for {x}
+it would help us a lot to have {x} | Apply for {x} ; Request {x} ; Claim {x}
+I wish to be considered for {x} | Apply for {x} ; Submit an application for {x}
+trying to get {x}, where do i even start | Apply for {x} ; Start an application for {x} ; Submit an application for {x}
+I must have {x}, which office is for this? | Apply for {x} ; Request {x} ; Start an application for {x}
+sign me up for {x} | Apply for {x} ; Register for {x} ; Start an application for {x}
+I want to put in for {x} | Apply for {x} ; Submit an application for {x} ; Request {x}
+I'm finally old enough for {x} | Apply for {x} ; Request {x} ; Start an application for {x}
+I'd like an appointment for {x} {d} at {t} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t}
+I need a slot for {x} {d}, {t} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Schedule {x} for {d} at {t}
+{d} at {t} is good for {x} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Schedule {x} for {d} at {t}
+can I come {d} at {t} for {x}? | Make an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t}
+I could come in for {x} {d} at {t} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Schedule {x} for {d} at {t}
+any time free for {x}, {d} at {t}? | Make an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t}
+{x}, preferably {d}, {t} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t}
+not nine, {t}, and {x} is on {d} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Change the appointment for {x} to {d} at {t}
+{x} has to be {d}, I'm only free at {t} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Schedule {x} for {d} at {t}
+{d}, {t}, could someone squeeze me in for {x}? | Make an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t}
+y'all got an opening {d} at {t} for {x}? | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t}
+nothing in my diary {d} at {t}, so {x} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Schedule {x} for {d} at {t}
+Might I call on you {d} at {t} about {x}? | Make an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t}
+lemme get {x} {d} like {t} | Make an appointment for {x} on {d} at {t} ; Book a slot for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t}
+It is possible {x} {d} at {t}? | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Request an appointment for {x} on {d} at {t}
+{x} is overdue, say {d} at {t} | Make an appointment for {x} on {d} at {t} ; Book an appointment for {x} on {d} at {t} ; Schedule {x} for {d} at {t}
+any news about {x}? | What is the status of {x}? ; Is there an update on {x}? ; Check the status of {x}
+what's happening with {x}? | What is the status of {x}? ; How far along is {x}? ; Check the status of {x}
+I've been waiting for {x} for weeks | What is the status of {x}? ; When will {x} be ready? ; Check the status of {x}
+is {x} ready? | What is the status of {x}? ; When will {x} be ready? ; Check the status of {x}
+did you receive {x}? | What is the status of {x}? ; Has {x} been received? ; Check the status of {x}
+I've heard nothing about {x} | What is the status of {x}? ; Is there an update on {x}? ; Check the status of {x}
+{x}, still nothing? | What is the status of {x}? ; Is there an update on {x}? ; Check the status of {x}
+I'd like an update on {x} | What is the status of {x}? ; Is there an update on {x}? ; Show the progress of {x}
+you said {d}, so where is {x}? | What is the status of {x}? ; Why is {x} delayed? ; Track {x}
+how long will {x} take? | What is the status of {x}? ; When will {x} be ready? ; How far along is {x}?
+not the invoice, I'm asking about {x} | What is the status of {x}? ; Check the status of {x} ; Track {x}
+nothing can start until {x} is done | What is the status of {x}? ; When will {x} be ready? ; Show the progress of {x}
+Might I enquire after {x}? | What is the status of {x}? ; How far along is {x}? ; Check the status of {x}
+{x} update when | What is the status of {x}? ; Is there an update on {x}? ; Check the status of {x}
+Since three weeks I wait for {x} | What is the status of {x}? ; When will {x} be ready? ; Check the status of {x}
+has {x} been approved yet? | What is the status of {x}? ; Has {x} been processed? ; Check the status of {x}
+what should I bring for {x}? | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Show the requirements for {x}
+is {y} enough for {x}? | Which documents do I need for {x}? ; Is {y} enough for {x}? ; Which documents are required for {x}?
+do I need {y} for {x}? | Which documents do I need for {x}? ; Is {y} required for {x}? ; Which documents are required for {x}?
+payslips, photos, what else for {x}? | Which documents do I need for {x}? ; Which documents are required for {x}? ; Show the checklist for {x}
+no idea what to take along for {x} | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Show the checklist for {x}
+I'd like to have everything ready for {x} | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Show the checklist for {x}
+they sent me home because something was missing for {x} | Which documents do I need for {x}? ; Which documents are required for {x}? ; Show the required documents for {x}
+not the price, the papers for {x} | Which documents do I need for {x}? ; Which documents are required for {x}? ; Show the required documents for {x}
+may I ask what you need from me for {x}? | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Show the requirements for {x}
+a checklist for {x} would be a godsend | Which documents do I need for {x}? ; Show the checklist for {x} ; What do I have to bring for {x}?
+Which certificates must one produce for {x}? | Which documents do I need for {x}? ; Which certificates are required for {x}? ; Show the required documents for {x}
+{x} tomorrow and i have zero papers | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Show the required documents for {x}
+For {x} I must show which papers? | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Which documents are required for {x}?
+which papers do you want for {x}? | Which documents do I need for {x}? ; Which papers are required for {x}? ; Show the required documents for {x}
+what's the paperwork for {x}? | Which documents do I need for {x}? ; Which forms are required for {x}? ; Show the required documents for {x}
+going in for {x}, am I missing anything? | Which documents do I need for {x}? ; What do I have to bring for {x}? ; Show the checklist for {x}
+open on {d}, yes or no? | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+is anybody there on {d}? | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+is it worth coming on {d}? | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+are you closed on {d}? | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+what time do y'all close {d}? | When are you open on {d}? ; When do you close on {d}? ; What are the business hours on {d}?
+how late can I still come on {d}? | When are you open on {d}? ; When do you close on {d}? ; What are the opening hours on {d}?
+I'm only in town on {d} | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+I'd like to come by on {d} | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+I work all week, so only {d} is possible | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+what about your hours on {d}, not today? | When are you open on {d}? ; What are the opening hours on {d}? ; Show the opening hours for {d}
+{d} is a bank holiday, are you still open? | When are you open on {d}? ; What are the holiday opening hours on {d}? ; Are you open on {d}?
+the sign says nothing about {d} | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+At what hour do you open on {d}? | When are you open on {d}? ; When do you open on {d}? ; What are the opening hours on {d}?
+u guys open {d}? | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+On {d} you have open? | When are you open on {d}? ; Are you open on {d}? ; What are the opening hours on {d}?
+I might nip in on {d} | When are you open on {d}? ; What are the opening hours on {d}? ; Are you open on {d}?
+how do I get to your office? | How do I get there? ; Show directions ; Show the route
+is it far from the station? | How do I get there? ; Show directions ; Show the route from the station
+we need directions, we got lost last time | How do I get there? ; Show directions ; Show the route
+is there a bus to your place? | How do I get there? ; How do I get there by bus? ; Show directions by public transport
+we're coming from {y} by car | How do I get there from {y}? ; Show directions from {y} ; Show the route from {y}
+I'd like to know the way before I leave | How do I get there? ; Show directions ; Show the route
+How I can arrive to you? | How do I get there? ; Show directions ; Show the route
+Kindly direct us to your door | How do I get there? ; Show directions ; Show the route
+where can I find you? | What is the address? ; Where are you located? ; Show the location on the map
+what do I type into the satnav? | What is the address? ; Show the address ; Show the location on the map
+street and number | What is the address? ; Show the address
+where should I send the letter? | What is the address? ; What is the postal address? ; Show the address
+not the phone number, where you are | What is the address? ; Where are you located? ; Show the location on the map
+drop the addy | What is the address? ; Show the address ; Show the location on the map
+what's the zip code there? | What is the address? ; What is the zip code? ; Show the address
+the taxi driver wants to know where to go | What is the address? ; Show the address ; Show the location on the map
+I need to speak to someone about {x} | Whom do I ask about {x}? ; Who can help me with {x}? ; Show the contact for {x}
+who deals with {x}? | Whom do I ask about {x}? ; Who is responsible for {x}? ; Show the contact for {x}
+somebody must be in charge of {x} | Whom do I ask about {x}? ; Who is responsible for {x}? ; Which department handles {x}?
+I've got a question about {x} | Whom do I ask about {x}? ; Who can answer questions about {x}? ; Show the contact for {x}
+nobody can tell me anything about {x} | Whom do I ask about {x}? ; Who is responsible for {x}? ; Show the contact for {x}
+wrong department, I'm calling about {x} | Whom do I ask about {x}? ; Which department handles {x}? ; Who is responsible for {x}?
+who do i bug about {x} | Whom do I ask about {x}? ; Who is the contact for {x}? ; Show the contact for {x}
+There is somebody for {x}? | Whom do I ask about {x}? ; Who is the contact for {x}? ; Who can help me with {x}?
+Might one speak to whoever handles {x}? | Whom do I ask about {x}? ; Who is responsible for {x}? ; Who is the contact for {x}?
+how can I contact {x} by phone? | What is the phone number of {x}? ; How can I call {x}? ; Show the contact details of {x}
+I want to call {x} | What is the phone number of {x}? ; How can I call {x}? ; Show the phone number of {x}
+got a number for {x}? | What is the phone number of {x}? ; Show the phone number of {x} ; How can I call {x}?
+{x} doesn't answer my emails | What is the phone number of {x}? ; How can I call {x}? ; Show the phone number of {x}
+the number I have for {x} is wrong | What is the phone number of {x}? ; What is the new number of {x}? ; Show the phone number of {x}
+the number of {x}, that's all I want | What is the phone number of {x}? ; How can I reach {x}? ; Show the contact details of {x}
+I'd rather ring {x} than write | What is the phone number of {x}? ; How can I call {x}? ; Show the phone number of {x}
 haven't heard {x} in ages | Play {x} ; Listen to {x}
 I've got {x} stuck in my head | Play {x} ; Listen to {x}
 could we have {x} on while we cook? | Play {x} ; Put on {x}

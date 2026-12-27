@@ -186,22 +186,22 @@ The {x} is false, I have ordered another one | Report that the wrong {x} arrived
 somebody else's {x} got shipped to me | Report that the wrong {x} arrived ; Report a wrong item ; Report a wrong delivery
 {x} came in the wrong colour | Report that {x} arrived in the wrong colour ; Report {x} as the wrong item ; Report a wrong item
 # Where is my order?
-{x} hasn't arrived yet | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-I haven't received {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-{x} was supposed to be here on {d} | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
-when will {x} get here? | Where is my order for {x}? ; When will {x} arrive? ; What is the status of the order for {x}?
-waiting for {x}, no sign of it | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
-has {x} been sent yet, by any chance? | Where is my order for {x}? ; Has {x} been shipped? ; What is the status of the order for {x}?
-it says delivered, but I never got {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-I'd love to know where {x} is | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
-where on earth is my {x}? | Where is my order for {x}? ; When will my {x} arrive? ; What is the status of the order for {x}?
-I have yet to receive {x} | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-yo where's my {x} at | Where is my order for {x}? ; What is the status of the order for {x}? ; When will my {x} arrive?
-I wait since {d} for {x} | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+{x} hasn't arrived yet | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+I haven't received {x} | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+{x} was supposed to be here on {d} | Where is {x}? ; When will {x} arrive? ; Track the order for {x}
+when will {x} get here? | Where is {x}? ; When will {x} arrive? ; What is the status of {x}?
+waiting for {x}, no sign of it | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+has {x} been sent yet, by any chance? | Where is {x}? ; Has {x} been shipped? ; What is the status of {x}?
+it says delivered, but I never got {x} | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+I'd love to know where {x} is | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+where on earth is my {x}? | Where is my {x}? ; When will my {x} arrive? ; What is the status of my {x}?
+I have yet to receive {x} | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+yo where's my {x} at | Where is my {x}? ; What is the status of my {x}? ; When will my {x} arrive?
+I wait since {d} for {x} | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
 my package never showed up | Where is my order? ; Track my order ; What is the status of my order?
-{x} never came, the postman swears he's been | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-it's been {n} and {x} isn't here | Where is my order for {x}? ; Track the order for {x} ; What is the status of the order for {x}?
-{x} is late | Where is my order for {x}? ; Track the order for {x} ; When will {x} arrive?
+{x} never came, the postman swears he's been | Where is {x}? ; Track the order for {x} ; What is the status of the order for {x}?
+it's been {n} and {x} isn't here | Where is {x}? ; Track the order for {x} ; When will {x} arrive?
+{x} is late | Where is {x}? ; When will {x} arrive? ; Track the order for {x}
 # Change the size of {x} to {y}
 {x} is too small, I need {y} | Change the size of {x} to {y} ; Exchange {x} for {y} ; Exchange {x} for a larger size
 I need {x} in {y} | Change the size of {x} to {y} ; Choose {y} for {x} ; Exchange {x} for {y}
@@ -228,7 +228,7 @@ I'd like to know when {x} is back | Tell me when {x} is available again ; Notify
 nothing similar, I'll wait for {x} | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
 a message when {x} is back, that would do | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
 {x} is gone and {p} had her heart set on it | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Join the waiting list for {x}
-I'd be obliged for word once {x} is in again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Email me when {x} is back in stock
+kindly send word once {x} is in again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Email me when {x} is back in stock
 hmu when {x} restocks | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
 You must say me when {x} is available again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
 give me a shout if {x} ever turns up again | Tell me when {x} is available again ; Notify me when {x} is back in stock ; Set a stock alert for {x}
@@ -252,7 +252,7 @@ drop {x} round at {y} | Deliver {x} to {y} instead ; Change the delivery address
 I need {x} delivered to {y} | Deliver {x} to {y} instead ; Ship {x} to {y} ; Change the delivery address of {x} to {y}
 {x} is a gift for someone in {y} | Deliver {x} to {y} instead ; Send {x} to {y} ; Change the delivery address of {x} to {y}
 {y} would be better for the delivery | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
-I'm not at home, I'm at {y} | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
+you'll find me at {y}, not at home | Deliver to {y} instead ; Change the delivery address to {y} ; Send the order to {y}
 # Deliver on {d} at {t}
 I'm home on {d} at {t} | Deliver on {d} at {t} ; Change the delivery time to {d} at {t} ; Choose the delivery slot on {d} at {t}
 {d} at {t} suits me | Deliver on {d} at {t} ; Choose the delivery slot on {d} at {t} ; Change the delivery time to {d} at {t}
@@ -325,7 +325,7 @@ got a discount code | Use the voucher ; Enter the discount code ; Apply the disc
 I don't want {x} any more | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
 I ordered {x} by mistake | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
 I changed my mind about {x} | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
-can I still cancel {x}? | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
+can I still cancel {x}? | Cancel {x} ; Cancel the order for {x} ; Withdraw the order for {x}
 one is enough, I ordered {x} twice | Cancel one order for {x} ; Cancel the duplicate order for {x} ; Cancel one {x}
 no {x} after all | Cancel the order for {x} ; Cancel {x} ; Stop the order for {x}
 I wish I hadn't ordered {x} | Cancel the order for {x} ; Cancel {x} ; Withdraw the order for {x}
@@ -351,7 +351,7 @@ nah, {x} is too expensive | Remove {x} from the basket ; Remove {x} from the car
 {x} I want not in the basket | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
 out of the trolley with {x} | Remove {x} from the basket ; Take {x} out of the trolley ; Remove {x} from the cart
 lose {x}, I'm over budget | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
-{x} can go | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
+no {x} this time | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
 I put {x} in there by mistake | Remove {x} from the basket ; Remove {x} from the cart ; Delete {x} from the cart
 we already have {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
 I don't need {x} | Remove {x} from the basket ; Remove {x} from the cart ; Take {x} out of the basket
@@ -378,17 +378,17 @@ I haven't used {x} in months | Cancel the subscription for {x} ; Cancel {x} ; En
 no more {x} from {d} | Cancel the subscription for {x} from {d} ; Cancel {x} from {d} ; End {x} from {d}
 how do I get out of {x}? | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
 I only wanted the free trial of {x} | Cancel the subscription for {x} ; Cancel the free trial of {x} ; Turn off automatic renewal for {x}
-I want to get rid of {x} | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
+I'd love to be rid of {x} | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
 {x} isn't worth the money | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
 I hereby give notice on {x} | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
 i never go to {x}, so i'm out | Cancel the subscription for {x} ; End the membership for {x} ; Cancel {x}
 I want to finish my contract with {x} | Cancel the subscription for {x} ; End the contract for {x} ; Cancel {x}
 I can't be bothered with {x} any longer | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
 time to quit {x} | Cancel the subscription for {x} ; End the membership for {x} ; Cancel {x}
-{x} renews on {d} and I don't want it to | Cancel the subscription for {x} by {d} ; Turn off automatic renewal for {x} ; Cancel {x}
+I don't want {x} to renew on {d} | Cancel the subscription for {x} by {d} ; Turn off automatic renewal for {x} ; Cancel {x}
 I can't justify the cost, {x} is too expensive | Cancel the subscription for {x} ; Cancel {x} ; End the contract for {x}
 nobody watches {x} these days | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
-I'm done with {x} | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
+I'm done paying for {x} | Cancel the subscription for {x} ; Cancel {x} ; End the membership for {x}
 # Pause the subscription {x}
 I won't be using {x} for {n} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
 I need a break from {x} | Pause the subscription for {x} ; Pause {x} ; Put {x} on hold
@@ -397,7 +397,7 @@ not here until {d}, so leave out {x} | Pause the subscription for {x} until {d} 
 no {x} for {n}, I've hurt my knee | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Freeze {x} for {n}
 can {x} be put on hold? | Pause the subscription for {x} ; Put {x} on hold ; Pause {x}
 I don't want to end {x}, only stop it for a while | Pause the subscription for {x} ; Pause {x} ; Suspend {x}
-I'd like {x} to start again on {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
+I'd like to go without {x} until {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
 I'm away for {n}, so no {x} | Pause the subscription for {x} for {n} ; Pause {x} for {n} ; Suspend {x} for {n}
 I shall have to forgo {x} until {d} | Pause the subscription for {x} until {d} ; Pause {x} until {d} ; Suspend {x} until {d}
 got no time for {x} right now | Pause the subscription for {x} ; Pause {x} ; Freeze {x}
@@ -410,12 +410,12 @@ we won't need {x} in {d}, we're off on our hols | Pause the subscription for {x}
 the {x} plan is enough, we never use the rest | Change the plan to {x} ; Switch to the {x} plan ; Downgrade to the {x} plan
 {y} isn't enough, I need {x} | Change the plan to {x} ; Upgrade from {y} to {x} ; Switch from {y} to {x}
 {x}, no longer {y} | Change the plan to {x} ; Switch from {y} to {x} ; Choose {x}
-can I be moved to {x}? | Change the plan to {x} ; Switch to {x} ; Move to {x}
+can I be moved to {x}? | Change the plan to {x} ; Switch to {x} ; Upgrade to {x}
 I'm down as {y}, but it should be {x} | Change the plan to {x} ; Switch from {y} to {x} ; Choose {x}
 I want the {x} plan | Change the plan to {x} ; Switch to the {x} plan ; Choose the {x} plan
 my plan is more than I need | Change the plan to a smaller one ; Downgrade the plan ; Choose a smaller plan
 I am minded to take {x} from {d} | Change the plan to {x} from {d} ; Switch to {x} from {d} ; Choose {x} from {d}
-wanna go {x}, the free one's so basic | Change the plan to {x} ; Upgrade to {x} ; Go {x}
+ready to level up to {x} | Change the plan to {x} ; Upgrade to {x} ; Switch to {x}
 I want change from {y} into {x} | Change the plan to {x} ; Switch from {y} to {x} ; Change from {y} to {x}
 there's no point in {y} when {x} does the job | Change the plan to {x} ; Downgrade to {x} ; Switch from {y} to {x}
 bump me up to {x} | Change the plan to {x} ; Upgrade to {x} ; Switch to {x}
@@ -482,7 +482,7 @@ may I ask what you charge for {x}? | What does {x} cost? ; What is the price of 
 not per month, what's {x} for the whole year? | What does {x} cost per year? ; What is the yearly price of {x}? ; How much is {x} per year?
 I'd like to know what {x} costs | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
 I've only got {m}, is that enough for {x}? | What does {x} cost? ; What is the price of {x}? ; Does {x} cost more than {m}?
-I should like to know the price of {x} | What does {x} cost? ; Show the price of {x} ; What is the price of {x}?
+what might {x} come to, if I may ask? | What does {x} cost? ; What is the price of {x}? ; What is the total price of {x}?
 how much we talking for {x} | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
 How much it costs, {x}? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?
 is {x} expensive? | What does {x} cost? ; What is the price of {x}? ; How much is {x}?

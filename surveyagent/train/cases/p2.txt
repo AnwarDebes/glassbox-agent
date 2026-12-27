@@ -3,18 +3,18 @@
 I'd rather have {x} on {d} | Move {x} to {d} ; Change the date of {x} to {d} ; Reschedule {x} to {d}
 any chance of {d} for {x} instead? | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
 no {x} today, {d} instead | Move {x} to {d} ; Postpone {x} to {d} ; Change the day of {x} to {d}
-{d} would be better for {x}, we're all free then | Move {x} to {d} ; Change the date of {x} to {d} ; Reschedule {x} to {d}
+{x} would be better on {d}, we're all free then | Move {x} to {d} ; Change the date of {x} to {d} ; Reschedule {x} to {d}
 {x} should only come on {d}, nobody's home tomorrow | Move {x} to {d} ; Change the delivery date of {x} to {d} ; Reschedule the delivery of {x} to {d}
 it was {d} we agreed on for {x}, not this week | Move {x} to {d} ; Correct the date of {x} to {d} ; Change the date of {x} to {d}
-I should be most grateful if {x} were deferred to {d} | Move {x} to {d} ; Defer {x} to {d} ; Postpone {x} to {d}
+I should be most grateful if {x} were brought forward to {d} | Move {x} to {d} ; Bring {x} forward to {d} ; Change the date of {x} to {d}
 ugh can {x} be like {d} or something | Move {x} to {d} ; Reschedule {x} to {d} ; Change the day of {x} to {d}
 Please, is possible to make {x} in {d}? | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
 let's push {x} out to {d}, I'm swamped | Move {x} to {d} ; Push {x} back to {d} ; Postpone {x} to {d}
-the oven's packed up, so {x} will have to wait till {d} | Move {x} to {d} ; Postpone {x} to {d} ; Plan {x} for {d}
-{x} clashes with {y}, but {d} is wide open | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
-{x} got moved to {d}, nobody asked me | Move {x} to {d} ; Reschedule {x} to {d} ; Rebook {x} for {d}
+the oven's packed up, {x} can wait till {d} | Move {x} to {d} ; Postpone {x} to {d} ; Plan {x} for {d}
+{d} suits me better for {x}, this week's a nightmare | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
+{x} got moved to {d}, nobody asked me | Move {x} to {d} ; Reschedule {x} to {d} ; Change the date of {x} to {d}
 we're having {x} on {d} instead, the kids want pizza | Move {x} to {d} ; Plan {x} for {d} ; Change the day of {x} to {d}
-they've brought {x} forward to {d} | Move {x} to {d} ; Bring {x} forward to {d} ; Change the date of {x} to {d}
+we've put {x} off till {d} | Move {x} to {d} ; Put {x} off until {d} ; Postpone {x} to {d}
 # 2. Move {x} to {t}
 {x} is at {t} now | Move {x} to {t} ; Change the time of {x} to {t} ; Reschedule {x} to {t}
 I'd rather have {x} at {t}, I'm no use earlier | Move {x} to {t} ; Change the time of {x} to {t} ; Reschedule {x} to {t}
@@ -28,10 +28,10 @@ bro nobody's awake for {x}, do {t} | Move {x} to {t} ; Change the time of {x} to
 {x} please at {t}, before that I must work | Move {x} to {t} ; Change the time of {x} to {t} ; Set the time of {x} to {t}
 how does {t} sound for {x}? | Move {x} to {t} ; Reschedule {x} to {t} ; Change the time of {x} to {t}
 {x} is far too early for us, make it {t} | Move {x} to {t} ; Change the time of {x} to {t} ; Set the time of {x} to {t}
-{x} will be at {t} today, not at six | Move {x} to {t} ; Serve {x} at {t} ; Change the time of {x} to {t}
-by the way, {x} has been moved to {t} | Move {x} to {t} ; Delay {x} until {t} ; Change the time of {x} to {t}
+{x} will be at {t} today, not at six | Move {x} to {t} ; Change the time of {x} to {t} ; Correct the time of {x} to {t}
+by the way, {x} has been moved to {t} | Move {x} to {t} ; Reschedule {x} to {t} ; Change the time of {x} to {t}
 they've put {x} back to {t} | Move {x} to {t} ; Put {x} back to {t} ; Delay {x} until {t}
-what if {x} began at {t}, would that bother anyone? | Move {x} to {t} ; Change the start time of {x} to {t} ; Start {x} at {t}
+{x} isn't until {t}, no need to hurry | Move {x} to {t} ; Delay {x} until {t} ; Change the start time of {x} to {t}
 # 3. Cancel {x} on {d}
 it's pouring, so {x} on {d} is cancelled | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
 there won't be any {x} on {d} | Cancel {x} on {d} ; Call off {x} on {d} ; Delete {x} on {d}
@@ -41,12 +41,12 @@ no {x} on {d} after all | Cancel {x} on {d} ; Remove {x} from {d} ; Delete {x} o
 we're not doing {x} on {d}, it's far too hot | Cancel {x} on {d} ; Call off {x} on {d} ; Remove {x} from {d}
 nobody's coming to {x} on {d}, so what's the point | Cancel {x} on {d} ; Call off {x} on {d} ; Delete {x} on {d}
 With regret, {x} will not take place on {d} | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
-our plans for {x} on {d} have fallen through | Cancel {x} on {d} ; Call off {x} on {d} ; Cancel the booking of {x} on {d}
+{x} on {d} has fallen through, what a shame | Cancel {x} on {d} ; Call off {x} on {d} ; Cancel the booking of {x} on {d}
 i put {x} on {d} in by mistake | Cancel {x} on {d} ; Delete {x} on {d} ; Remove {x} from the calendar on {d}
 can we get out of {x} on {d} somehow? | Cancel {x} on {d} ; Call off {x} on {d} ; Cancel the booking of {x} on {d}
 {d} without {x} would be heaven | Cancel {x} on {d} ; Remove {x} from {d} ; Delete {x} on {d}
 On {d} it gives no {x}, the cook has holidays | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
-word is, {x} on {d} has been called off | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
+they've called off {x} on {d}, word just came | Cancel {x} on {d} ; Call off {x} on {d} ; Mark {x} on {d} as cancelled
 {x} on {d} is off | Cancel {x} on {d} ; Call off {x} on {d} ; Delete {x} on {d}
 would it be very rude to drop {x} on {d}? | Cancel {x} on {d} ; Call off {x} on {d} ; Drop {x} on {d}
 # 4. Create an appointment {x} on {d} at {t}
@@ -60,11 +60,11 @@ finally got a slot for {x}, {d} at {t} | Create an appointment {x} on {d} at {t}
 we've been invited to {x} on {d} at {t} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t}
 on {d} at {t} we're meeting up for {x} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Schedule {x} for {d} at {t}
 I am expected at {x} on {d} at {t}, kindly note it | Create an appointment {x} on {d} at {t} ; Note {x} on {d} at {t} ; Enter {x} on {d} at {t}
-yo {x} on {d} at {t}, lock it in | Create an appointment {x} on {d} at {t} ; Schedule {x} for {d} at {t} ; Add {x} to the calendar on {d} at {t}
+so down for {x} {d} at {t} | Create an appointment {x} on {d} at {t} ; Schedule {x} for {d} at {t} ; Add {x} to the calendar on {d} at {t}
 On {d} at {t} I must to {x}, please write it | Create an appointment {x} on {d} at {t} ; Enter {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t}
 according to the letter, {x} starts on {d} at {t} | Create an appointment {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t} ; Create an event {x} on {d} at {t}
 why isn't {x} on {d} at {t} in here yet? | Create an appointment {x} on {d} at {t} ; Add {x} to the calendar on {d} at {t} ; Enter {x} on {d} at {t}
-mom's coming over {d} at {t} for {x} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Plan {x} for {d} at {t}
+it's {x} with mom {d} at {t} | Create an appointment {x} on {d} at {t} ; Create an event {x} on {d} at {t} ; Plan {x} for {d} at {t}
 {x}, we settled on {d} at {t} | Create an appointment {x} on {d} at {t} ; Schedule {x} for {d} at {t} ; Create an event {x} on {d} at {t}
 # 5. Remind me of {x} on {d}
 I mustn't forget {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Add a reminder for {x} on {d}
@@ -81,7 +81,7 @@ I forget {x} always, please say me it on {d} | Remind me of {x} on {d} ; Set a r
 I've got to {q} on {d}, don't let me forget | Remind me to {q} on {d} ; Set a reminder to {q} on {d} ; Add a reminder for {d}: {q}
 I'd like a reminder for {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
 who's going to remember {x} on {d} if I don't? | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Add a reminder for {x} on {d}
-I need a knot in my hankie for {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
+a knot in my hankie for {x} on {d} | Remind me of {x} on {d} ; Set a reminder for {x} on {d} ; Create a reminder for {x} on {d}
 {d} is when I should think of {x}, not before | Remind me of {x} on {d} ; Change the reminder for {x} to {d} ; Set a reminder for {x} on {d}
 # 6. Decline the invitation to {x}
 so sorry, I won't be able to come to {x} | Decline the invitation to {x} ; Reply no to {x} ; Mark me as not attending {x}
@@ -127,7 +127,7 @@ I'm a solid maybe for {x} | Answer maybe to {x} ; Reply maybe to {x} ; Mark me a
 may I leave it open whether I come to {x}? | Answer maybe to {x} ; Reply maybe to {x} ; Accept {x} tentatively
 still unsure about {x}, ask me later | Answer maybe to {x} ; Reply maybe to {x} ; Mark me as undecided for {x}
 I'm in two minds about {x} | Answer maybe to {x} ; Mark me as undecided for {x} ; Reply maybe to {x}
-perhaps I shall come to {x}, health permitting | Answer maybe to {x} ; Accept {x} tentatively ; Reply maybe to {x}
+health permitting, I may look in on {x} | Answer maybe to {x} ; Accept {x} tentatively ; Reply maybe to {x}
 I know not yet if I can come to {x} | Answer maybe to {x} ; Reply maybe to {x} ; Mark me as undecided for {x}
 I still need my boss's okay before I commit to {x} | Answer maybe to {x} ; Accept {x} tentatively ; Mark {x} as tentative
 if my back behaves, I'll be at {x} | Answer maybe to {x} ; Accept {x} tentatively ; Reply maybe to {x}
@@ -146,15 +146,15 @@ it'd be handy if {x} came round every week by itself | Repeat {x} every week ; S
 doing {x} once won't help, I need it weekly | Repeat {x} every week ; Set {x} to repeat weekly ; Make {x} a weekly event
 henceforth I shall attend {x} weekly | Repeat {x} every week ; Set {x} to repeat weekly ; Create a weekly series of {x}
 All the weeks I have {x}, not only this | Repeat {x} every week ; Set {x} to repeat weekly ; Change the repetition of {x} to weekly
-could {x} become a standing date, once a week? | Repeat {x} every week ; Make {x} a weekly event ; Create a weekly series of {x}
+could {x} become a standing date? | Repeat {x} every week ; Make {x} a weekly event ; Create a weekly series of {x}
 gonna be doing {x} weekly, new year new me | Repeat {x} every week ; Set {x} to repeat weekly ; Make {x} a weekly event
 they've turned {x} into a weekly meeting | Repeat {x} every week ; Make {x} a weekly event ; Change the repetition of {x} to weekly
 every week till {d} there's {x} | Repeat {x} every week until {d} ; Set {x} to repeat weekly until {d} ; Create a weekly series of {x} until {d}
 {x} is weekly, it was never a one-off | Repeat {x} every week ; Set {x} to repeat weekly ; Change the repetition of {x} to weekly
 # 10. Skip {x} this week
-we're not doing {x} this week, the hall is closed | Skip {x} this week ; Cancel {x} this week ; Leave out {x} this week
+the hall is closed, so we're not doing {x} this week | Skip {x} this week ; Cancel {x} this week ; Leave out {x} this week
 we don't need {x} this week, the fridge is still full | Skip {x} this week ; Pause {x} this week ; Skip the delivery of {x} this week
-{x} has a break this week, back as usual next week | Skip {x} this week ; Cancel {x} this week ; Remove {x} this week
+{x} is cancelled this week, back as usual next week | Skip {x} this week ; Cancel {x} this week ; Remove {x} this week
 I'm giving {x} a miss this week | Skip {x} this week ; Leave out {x} this week ; Pause {x} this week
 just this once, a week without {x} | Skip {x} this week ; Leave out {x} this week ; Pause {x} for a week
 could we leave {x} out this week? | Skip {x} this week ; Leave out {x} this week ; Cancel {x} this week
@@ -173,11 +173,11 @@ does anyone mind if we jump over {x} this week? | Skip {x} this week ; Leave out
 brace yourselves, {x} will last until {t} | Change the end of {x} to {t} ; Extend {x} until {t} ; Set the end time of {x} to {t}
 {x} ends at {t} already, hooray | Change the end of {x} to {t} ; End {x} at {t} ; Shorten {x} to {t}
 {x} takes {n}, not just the one | Change the duration of {x} to {n} ; Set the length of {x} to {n} ; Extend {x} to {n}
-another {n} for {x} would do us good | Extend {x} by {n} ; Make {x} {n} longer ; Add {n} to {x}
+{x} is {n} longer than planned | Extend {x} by {n} ; Make {x} {n} longer ; Add {n} to {x}
 {t} is plenty for {x}, nobody wants to sit there longer | Change the end of {x} to {t} ; End {x} at {t} ; Shorten {x} to {t}
 could {x} wrap up by {t}? | Change the end of {x} to {t} ; End {x} at {t} ; Set the end time of {x} to {t}
 I have to leave at {t}, so {x} must be over then | Change the end of {x} to {t} ; End {x} at {t} ; Shorten {x} to {t}
-{x} only lasts {n}, they've cut it short | Shorten {x} to {n} ; Change the duration of {x} to {n} ; Set the length of {x} to {n}
+they've cut it short, {x} only lasts {n} | Shorten {x} to {n} ; Change the duration of {x} to {n} ; Set the length of {x} to {n}
 {x} is not so long, at {t} is finish | Change the end of {x} to {t} ; End {x} at {t} ; Set the end time of {x} to {t}
 {x} always overruns, so better say {t} | Change the end of {x} to {t} ; Extend {x} until {t} ; Set the end time of {x} to {t}
 no rush with {x}, the sitter's here till {t} | Change the end of {x} to {t} ; Extend {x} until {t} ; Set the end time of {x} to {t}
@@ -197,7 +197,7 @@ I'd love {p} to come to {x} | Invite {p} to {x} ; Send {p} an invitation to {x} 
 {p} would be hurt if nobody asked her to {x} | Invite {p} to {x} ; Send {p} an invitation to {x} ; Add {p} to the guest list of {x}
 and {p} on the list too, for {x} | Invite {p} to {x} ; Add {p} to {x} ; Add {p} as a participant of {x}
 it would be an honour to welcome {p} at {x} | Invite {p} to {x} ; Send {p} an invitation to {x} ; Add {p} as a guest of {x}
-the more the merrier, so {p} can join us for {x} | Invite {p} to {x} ; Add {p} as a guest of {x} ; Add {p} to {x}
+I'm bringing {p} along to {x}, the more the merrier | Invite {p} to {x} ; Add {p} as a guest of {x} ; Add {p} to {x}
 {p} still has no invitation to {x} | Invite {p} to {x} ; Add {p} to the guest list of {x} ; Send {p} an invitation to {x}
 Please, also {p} is welcome at {x} | Invite {p} to {x} ; Add {p} as a guest of {x} ; Send {p} an invitation to {x}
 how come {p} never got an invite to {x}? | Invite {p} to {x} ; Send {p} an invitation to {x} ; Add {p} to {x}
@@ -207,7 +207,7 @@ how come {p} never got an invite to {x}? | Invite {p} to {x} ; Send {p} an invit
 {p} doesn't need to come to {x} | Remove {p} from {x} ; Take {p} off the list for {x} ; Excuse {p} from {x}
 {p} is no longer part of {x} | Remove {p} from {x} ; Delete {p} from {x} ; Remove {p} as a member of {x}
 {p} has nothing to do with {x} any more | Remove {p} from {x} ; Take {p} off {x} ; Delete {p} from {x}
-{p} has left {x}, new job | Remove {p} from {x} ; Delete {p} from {x} ; Withdraw the access of {p} to {x}
+new job, {p} has left {x} | Remove {p} from {x} ; Delete {p} from {x} ; Withdraw the access of {p} to {x}
 {x} without {p}, that's what we agreed | Remove {p} from {x} ; Take {p} off the list for {x} ; Uninvite {p} from {x}
 does {p} really have to sit through {x}? | Remove {p} from {x} ; Take {p} off the guest list of {x} ; Excuse {p} from {x}
 I'd feel better if {p} stayed away from {x} | Remove {p} from {x} ; Uninvite {p} from {x} ; Take {p} off the guest list of {x}
@@ -224,7 +224,7 @@ may I have {p} struck from the list for {x}? | Remove {p} from {x} ; Take {p} of
 {p} has caught a cold and can't come to school on {d} | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Write a sick note for {p}
 {p} won't be in on {d}, she's running a temperature | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Call in sick for {p} on {d}
 {d} in bed for {p}, doctor's orders | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Submit a sick note for {p} for {d}
-may {p} stay at home on {d}, her ears hurt? | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Excuse {p} on {d}
+her ears hurt, may {p} stay at home on {d}? | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Excuse {p} on {d}
 I can't send {p} in on {d} with that rash | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Write a sick note for {p}
 {p} is contagious till {d}, says the doctor | Report {p} as absent until {d} ; Report {p} as ill until {d} ; Submit a sick note for {p} until {d}
 {p} is poorly, so don't expect her on {d} | Report {p} as absent on {d} ; Report {p} as ill on {d} ; Call in sick for {p} on {d}
@@ -239,7 +239,7 @@ you should hear {p} cough, I'm keeping her home {d} | Report {p} as absent on {d
 # 15. Report {p} as absent on {d} for another reason (dentist, family, travel)
 {p} has {x} on {d} and can't come to school | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
 {p} can't come in on {d} because {q} | Report {p} as absent on {d} ; Excuse {p} on {d} because {q} ; Request leave for {p} on {d}
-there's {x} on {d} and {p} has to be with us | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Excuse {p} on {d} because of {x}
+we're at {x} on {d}, so {p} isn't coming to school | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
 {p} won't be at school on {d}, we're off to {y} | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Ask for a day off school for {p} on {d}
 {p} gets her braces on {d}, no lessons then | Report {p} as absent on {d} ; Excuse {p} from lessons on {d} ; Request leave for {p} on {d}
 would it be all right to keep {p} off on {d}? | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Ask for a day off school for {p} on {d}
@@ -248,7 +248,7 @@ absent but not ill, {p} is at {x} on {d} | Report {p} as absent on {d} ; Excuse 
 for {d} I beg leave of absence for {p} | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Apply for leave of absence for {p} on {d}
 stealing {p} from you on {d}, it's her birthday | Report {p} as absent on {d} ; Ask for a day off school for {p} on {d} ; Excuse {p} on {d}
 On {d} must {p} to {x}, please to excuse | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
-the county team needs {p} on {d}, so school can't have him | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Excuse {p} from lessons on {d}
+{p} has to go to {x} on {d} | Report {p} as absent on {d} ; Excuse {p} on {d} because of {x} ; Request leave for {p} on {d}
 we need {p} at home on {d} for the move | Report {p} as absent on {d} ; Ask for a day off school for {p} on {d} ; Request leave for {p} on {d}
 {p} is away on {d}, family trip to {y} | Report {p} as absent on {d} ; Request leave for {p} on {d} ; Excuse {p} on {d}
 snowed in at {y}, {p} can't get to you on {d} | Report {p} as absent on {d} ; Excuse {p} on {d} ; Enter an absence for {p} on {d}
@@ -259,7 +259,7 @@ I won't be at {x} on {d} | Sign off from {x} on {d} ; Report me as absent from {
 on {d} I can't come to {x}, we've got visitors | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Decline {x} on {d}
 {x} on {d} clashes with {y} | Sign off from {x} on {d} ; Decline {x} on {d} ; Cancel my attendance at {x} on {d}
 {x} on {d} will have to start without me | Sign off from {x} on {d} ; Report me as absent from {x} on {d} ; Decline {x} on {d}
-my car's broken down, I'll never get to {x} on {d} | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Report me as absent from {x} on {d}
+I've hurt my knee, no {x} for me on {d} | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Report me as absent from {x} on {d}
 is it bad if I'm not at {x} on {d}? | Sign off from {x} on {d} ; Report me as absent from {x} on {d} ; Decline {x} on {d}
 I'm on nights {d}, so {x} is out | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Decline {x} on {d}
 gutted, I've no time for {x} on {d} | Sign off from {x} on {d} ; Cancel my attendance at {x} on {d} ; Report me as absent from {x} on {d}
@@ -271,9 +271,9 @@ I said I'd be at {x} on {d}, well, I won't | Sign off from {x} on {d} ; Withdraw
 my name should come off {x} for {d} | Sign off from {x} on {d} ; Remove me from {x} on {d} ; Withdraw my sign-up for {x} on {d}
 please don't wait for me with {x} on {d} | Sign off from {x} on {d} ; Report me as absent from {x} on {d} ; Cancel my attendance at {x} on {d}
 # 17. {p} comes after all (Take back the absence of {p} on {d})
-{p} is coming on {d} after all | Take back the absence of {p} on {d} ; Cancel the absence of {p} on {d} ; Report {p} as present on {d}
+{p} is coming to school on {d} after all | Take back the absence of {p} on {d} ; Cancel the absence of {p} on {d} ; Report {p} as present on {d}
 {p} is well again and will be at school on {d} | Take back the absence of {p} on {d} ; Report {p} as healthy again on {d} ; Report {p} as present on {d}
-false alarm, {p} feels better and can come on {d} | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Report {p} as present on {d}
+false alarm, {p} is better and can come on {d} | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Report {p} as present on {d}
 you can expect {p} on {d}, the fever's gone | Take back the absence of {p} on {d} ; End the sick note of {p} on {d} ; Report {p} as healthy again on {d}
 I shouldn't have reported {p} ill for {d} | Take back the absence of {p} on {d} ; Withdraw the sick note of {p} for {d} ; Delete the absence of {p} on {d}
 could you forget I said {p} would be away on {d}? | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Cancel the absence of {p} on {d}
@@ -284,7 +284,7 @@ back to school {d} for {p}, she's bouncing off the walls | Take back the absence
 {p} comes on {d} anyway, he is again healthy | Take back the absence of {p} on {d} ; Report {p} as healthy again on {d} ; Report {p} as present on {d}
 plot twist, {p} is showing up {d} | Take back the absence of {p} on {d} ; Delete the absence of {p} on {d} ; Report {p} as present on {d}
 I am glad to report that {p} will attend on {d} | Take back the absence of {p} on {d} ; Report {p} as present on {d} ; Cancel the absence of {p} on {d}
-no need to excuse {p} on {d}, the trip fell through | Take back the absence of {p} on {d} ; Withdraw the leave request for {p} on {d} ; Cancel the absence of {p} on {d}
+the trip fell through, no need to excuse {p} on {d} | Take back the absence of {p} on {d} ; Withdraw the leave request for {p} on {d} ; Cancel the absence of {p} on {d}
 absent on {d} is wrong, {p} will be there | Take back the absence of {p} on {d} ; Correct the absence of {p} on {d} ; Report {p} as present on {d}
 we got home early, so {p} can come in on {d} | Take back the absence of {p} on {d} ; Withdraw the leave request for {p} on {d} ; Report {p} as present on {d}
 # 18. {p} will be late
@@ -292,23 +292,23 @@ we got home early, so {p} can come in on {d} | Take back the absence of {p} on {
 {p} will be {n} late, roughly | Report {p} as late ; Report a delay of {n} for {p} ; Report a late arrival of {p}
 {p} will only be there at {t}, start without her | Report {p} as late ; Report a late arrival of {p} at {t} ; Change the arrival time of {p} to {t}
 {p} won't be there before {t} | Report {p} as late ; Report a late arrival of {p} ; Report a delay for {p}
-we overslept, so {p} is coming later | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
+we missed the bus, so {p} is coming later | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
 {p} is stuck in traffic, bumper to bumper | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
-{p} missed the train, the next one's at {t} | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
+{p} overslept and will be there at {t} | Report {p} as late ; Report a late arrival of {p} at {t} ; Report a delay for {p}
 can {p} come in a bit later on {d}? | Report {p} as late on {d} ; Report a late arrival of {p} on {d} ; Ask for a later start for {p} on {d}
 it'll be {t} by the time {p} turns up | Report {p} as late ; Report a late arrival of {p} at {t} ; Change the arrival time of {p} to {t}
 {p} comes in at {t}, she has {x} first | Report {p} as late ; Report a late arrival of {p} at {t} ; Excuse {p} until {t} because of {x}
 omg, {p} won't be on time again | Report {p} as late ; Mark {p} as late ; Report a delay for {p}
 pray excuse {p}, who has been held up on the road | Report {p} as late ; Excuse the late arrival of {p} ; Report a delay for {p}
 {p} comes today with {n} of delay, excuse us | Report {p} as late ; Report a delay of {n} for {p} ; Report a late arrival of {p}
-the alarm never rang, {p} is still brushing her teeth | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
+first lesson without {p}, the alarm never rang | Report {p} as late ; Report a late arrival of {p} ; Mark {p} as late
 we've got a flat tyre, so {p} needs a bit longer | Report {p} as late ; Report a delay for {p} ; Report a late arrival of {p}
 not at eight, {p} gets there around {t} | Report {p} as late ; Change the arrival time of {p} to {t} ; Report a late arrival of {p} at {t}
 # 19. {p} is picked up by somebody else
 {p} gets picked up by {y} on {d} | Change the pick-up person for {p} on {d} to {y} ; Enter {y} as the pick-up person for {p} on {d} ; Allow {y} to pick up {p} on {d}
 {y} is picking up {p} on {d}, not me | Enter {y} as the pick-up person for {p} on {d} ; Change the pick-up person for {p} on {d} to {y} ; Allow {y} to pick up {p} on {d}
-{p} may go home with {y} from now on | Allow {p} to go home with {y} ; Allow {y} to pick up {p} ; Add {y} to the pick-up list for {p}
-it won't be me collecting {p} on {d} | Change the pick-up person for {p} on {d} ; Allow somebody else to pick up {p} on {d} ; Enter another pick-up person for {p} on {d}
+{p} goes home with {y} on {d}, it's all arranged | Change the pick-up person for {p} on {d} to {y} ; Allow {p} to go home with {y} on {d} ; Enter {y} as the pick-up person for {p} on {d}
+I can't collect {p} on {d}, {y} is coming | Change the pick-up person for {p} on {d} to {y} ; Enter {y} as the pick-up person for {p} on {d} ; Allow {y} to pick up {p} on {d}
 {p} will be at the gate on {d} instead of me | Enter {p} as the pick-up person on {d} ; Allow {p} to pick up my child on {d} ; Change the pick-up person on {d} to {p}
 {p} is collecting the kids on {d}, I'm stuck at work | Enter {p} as the pick-up person on {d} ; Allow {p} to pick up my children on {d} ; Change the pick-up person on {d} to {p}
 would it be okay if {p} picked him up on {d}? | Enter {p} as the pick-up person on {d} ; Allow {p} to pick up my child on {d} ; Authorise {p} for the pick-up on {d}
@@ -337,7 +337,7 @@ the doctor recommends {x} for {p}, the sooner the better | Sign {p} up for {x} ;
 deadline's today and {p} still isn't registered for {x} | Sign {p} up for {x} ; Register {p} for {x} ; Enrol {p} in {x}
 I'd like {p} to learn to swim, so {x} it is | Sign {p} up for {x} ; Register {p} for {x} ; Book a place in {x} for {p}
 we've talked it over, {p} is doing {x} this fall | Sign {p} up for {x} ; Enroll {p} in {x} ; Register {p} for {x}
-not a day goes by without {p} asking about {x} | Sign {p} up for {x} ; Register {p} for {x} ; Enrol {p} in {x}
+ever since the open day, {p} has been mad about {x} | Sign {p} up for {x} ; Register {p} for {x} ; Enrol {p} in {x}
 # 21. Take {p} off {x}
 {p} doesn't want to go to {x} any more | Take {p} off {x} ; Unregister {p} from {x} ; Remove {p} from {x}
 exams come first, so {p} is quitting {x} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
@@ -345,8 +345,8 @@ exams come first, so {p} is quitting {x} | Take {p} off {x} ; Unregister {p} fro
 {p} has had enough of {x} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
 no more {x} for {p} | Take {p} off {x} ; Unregister {p} from {x} ; Remove {p} from {x}
 {p} has given up {x}, too much homework | Take {p} off {x} ; Unregister {p} from {x} ; Cancel the place of {p} in {x}
-{p} comes home in tears from {x}, that's enough | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
-{p} can't manage {x} on top of everything else | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
+too many tears, {p} has stopped going to {x} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
+{x} is too much for {p} | Take {p} off {x} ; Unregister {p} from {x} ; Withdraw {p} from {x}
 can {p} still get out of {x}? | Take {p} off {x} ; Cancel the registration of {p} for {x} ; Withdraw {p} from {x}
 we never signed {p} up for {x}, that's an error | Take {p} off {x} ; Cancel the registration of {p} for {x} ; Remove {p} from {x}
 I'd rather {p} stopped {x} after this term | Take {p} off {x} ; Unregister {p} from {x} ; Cancel the place of {p} in {x}
@@ -371,7 +371,7 @@ lol, {x} is nowhere near done | Ask for more time for {x} ; Request an extension
 I become not ready with {x}, please more days | Ask for more time for {x} ; Request an extension for {x} ; Ask for a later deadline for {x}
 is the deadline for {x} set in stone? | Ask for more time for {x} ; Ask for a later deadline for {x} ; Request an extension for {x}
 I was promised until {d} for {x} | Ask for more time for {x} until {d} ; Request an extension for {x} until {d} ; Correct the deadline of {x} to {d}
-we're still waiting for {p}, so {x} will take longer | Ask for more time for {x} ; Request an extension for {x} ; Extend the deadline of {x}
+{x} won't be ready by {d}, we're still waiting for {p} | Ask for more time for {x} ; Request an extension for {x} ; Extend the deadline of {x}
 # 23. Hand in {x}
 here's {x} | Hand in {x} ; Submit {x} ; Upload {x}
 {x} is ready, the teacher can have it | Hand in {x} ; Submit {x} ; Send {x} to the teacher
@@ -397,7 +397,7 @@ rest assured, {p} takes care of {x} | Assign {x} to {p} ; Make {p} responsible f
 I'm swamped, maybe {p} could do {x} | Assign {x} to {p} ; Reassign {x} to {p} ; Delegate {x} to {p}
 who else but {p} should do {x}? | Assign {x} to {p} ; Give {x} to {p} ; Set {p} as the assignee of {x}
 {p} drew the short straw for {x} | Assign {x} to {p} ; Give {x} to {p} ; Put {p} down for {x}
-{p} kindly offered to handle {x} | Assign {x} to {p} ; Set {p} as the assignee of {x} ; Put {p} down for {x}
+she offered, so {p} is doing {x} | Assign {x} to {p} ; Set {p} as the assignee of {x} ; Put {p} down for {x}
 not me, {p} is in charge of {x} | Assign {x} to {p} ; Change the assignee of {x} to {p} ; Make {p} responsible for {x}
 I'd sleep better with {x} in the hands of {p} | Assign {x} to {p} ; Hand over {x} to {p} ; Make {p} responsible for {x}
 I would gladly entrust {x} to {p} | Assign {x} to {p} ; Delegate {x} to {p} ; Hand over {x} to {p}
@@ -421,17 +421,17 @@ With {p} I want make change of the shift on {d} | Swap the shift on {d} with {p}
 if {p} does {d}, I'll do her weekend | Swap the shift on {d} with {p} ; Offer {p} my shift on {d} ; Trade my shift on {d} with {p}
 is {p} up for a swap on {d}? | Swap the shift on {d} with {p} ; Request a shift swap with {p} on {d} ; Offer {p} my shift on {d}
 nights kill me, {p} would trade me a day shift for {d} | Swap the shift on {d} with {p} ; Trade my shift on {d} with {p} ; Offer {p} my shift on {d}
-the rota has me down for {d}, but {p} and I switched | Swap the shift on {d} with {p} ; Switch shifts with {p} on {d} ; Correct the rota on {d} to {p}
+I've swapped {d} with {p}, the rota is out of date | Swap the shift on {d} with {p} ; Enter a shift swap with {p} on {d} ; Correct the rota on {d} to {p}
 {p} can have my {d} in exchange for one of hers | Swap the shift on {d} with {p} ; Offer {p} my shift on {d} ; Exchange the shift on {d} with {p}
 # 26. Request a day off on {d}
 I need {d} off | Request a day off on {d} ; Apply for leave on {d} ; Book a day off on {d}
 I've got {x} on {d} and can't work | Request a day off on {d} ; Apply for leave on {d} ; Request time off on {d} for {x}
-I won't be at work on {d}, just so you know | Request a day off on {d} ; Submit a leave request for {d} ; Request time off on {d}
+I'm not coming to work on {d}, just so you know | Request a day off on {d} ; Submit a leave request for {d} ; Request time off on {d}
 would anyone mind if I didn't come in on {d}? | Request a day off on {d} ; Ask for time off on {d} ; Request leave on {d}
 a day off on {d}, if at all possible | Request a day off on {d} ; Ask for time off on {d} ; Apply for leave on {d}
 I've still got leave left and fancy {d} | Request a day off on {d} ; Book annual leave on {d} ; Apply for leave on {d}
 could I have {d} free? | Request a day off on {d} ; Ask for time off on {d} ; Submit a leave request for {d}
-no work for me on {d}, the boiler man's coming | Request a day off on {d} ; Take a day off on {d} ; Request time off on {d}
+the boiler man's coming, so I won't be at work on {d} | Request a day off on {d} ; Take a day off on {d} ; Request time off on {d}
 I humbly beg a day's leave on {d} | Request a day off on {d} ; Apply for leave on {d} ; Request leave on {d}
 I just can't adult on {d}, need the day off | Request a day off on {d} ; Take a day off on {d} ; Request time off on {d}
 I want to make the bridge on {d} | Request a day off on {d} ; Take a bridging day on {d} ; Apply for leave on {d}
@@ -454,13 +454,13 @@ the client will have to pay for {n} of {x} | Log {n} on {x} ; Add {n} of billabl
 {n} of honest toil went into {x} | Log {n} on {x} ; Enter {n} of work on {x} ; Record {n} for {x}
 Today I have {n} worked at {x} | Log {n} on {x} ; Enter {n} of work on {x} ; Add a time entry of {n} to {x}
 my timesheet doesn't show the {n} I put into {x} | Log {n} on {x} ; Add {n} for {x} to the timesheet ; Add a time entry of {n} to {x}
-I needed {n} for {x}, no idea how others do it | Log {n} on {x} ; Record {n} for {x} ; Book {n} on {x}
+no idea how others do it, I needed {n} for {x} | Log {n} on {x} ; Record {n} for {x} ; Book {n} on {x}
 after {n} of {x} I called it a day | Log {n} on {x} ; Enter {n} of work on {x} ; Add a time entry of {n} to {x}
 where do I enter {n} for {x}? | Log {n} on {x} ; Enter {n} of work on {x} ; Add {n} for {x} to the timesheet
 # 28. Am I free on {d}?
 do I have time on {d}, or am I kidding myself? | Am I free on {d}? ; Do I have time on {d}? ; What is in my calendar on {d}?
 I don't know if I'm free on {d} | Am I free on {d}? ; Do I have time on {d}? ; What is in my calendar on {d}?
-have I got anything on {d}? | Am I free on {d}? ; Do I have anything on {d}? ; What is in my calendar on {d}?
+have I got anything planned on {d}? | Am I free on {d}? ; Do I have anything on {d}? ; What is in my calendar on {d}?
 Is {d} free, or must I somewhere? | Am I free on {d}? ; Is {d} free? ; Do I have any appointments on {d}?
 {d} looks empty, doesn't it? | Am I free on {d}? ; Is {d} free? ; Do I have anything on {d}?
 could I squeeze something in on {d}? | Am I free on {d}? ; Which times are free on {d}? ; Do I have time on {d}?
@@ -489,14 +489,14 @@ is there a lot waiting for me on {d}? | What do I have on {d}? ; How many appoin
 my engagements for {d}, if you'd be so kind | What do I have on {d}? ; Show my appointments on {d} ; Which appointments do I have on {d}?
 so what's the plan {d}? | What do I have on {d}? ; What is planned for {d}? ; What is my schedule for {d}?
 What stands on {d} in my calendar? | What do I have on {d}? ; What is in my calendar on {d}? ; Which events are on {d}?
-I want to get ready for {d}, so what's coming? | What do I have on {d}? ; What is planned for {d}? ; Which appointments do I have on {d}?
+what's coming up on {d}, I want to be ready | What do I have on {d}? ; What is planned for {d}? ; Which appointments do I have on {d}?
 what else is on {d} besides {x}? | What do I have on {d}? ; Which other events are on {d}? ; What is in my calendar on {d}?
 # 30. When is {x}?
 when does {x} start? | When is {x}? ; When does {x} begin? ; What time does {x} start?
 what date is {x} again? | When is {x}? ; What is the date of {x}? ; Which day is {x}?
 I've forgotten when {x} is, how embarrassing | When is {x}? ; What is the date of {x}? ; What time is {x}?
 nobody's told me when {x} is | When is {x}? ; What is the date of {x}? ; What time is {x}?
-I can't for the life of me remember the date of {x} | When is {x}? ; What is the date of {x}? ; Which day is {x}?
+it must be old age, I can't remember when {x} is | When is {x}? ; What is the date of {x}? ; Which day is {x}?
 how long have we got until {x}? | When is {x}? ; How many days are left until {x}? ; What is the date of {x}?
 has {x} already been, or is it still to come? | When is {x}? ; When does {x} take place? ; What is the date of {x}?
 {x}, was that this week or next? | When is {x}? ; Which week is {x}? ; What is the date of {x}?
