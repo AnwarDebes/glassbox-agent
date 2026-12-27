@@ -1,0 +1,226 @@
+# look | question | check | me | names   (see week_test.cjs)
+sc_tt | What does Mila have first on Tuesday? | =French, =!Biology |  | Mila
+sc_tt | Which room is history in on Tuesday? | =B09 |  | Mila
+sc_tt | When is Mila's maths test? | =Thursday, =11:30 |  | Mila
+sc_tt | Has Mila got PE on Tuesday? | =Yes |  | Mila
+sc_tt | Does Mila have PE on Wednesday? | =No |  | Mila
+sc_tt | When does Mila finish school on Friday? | =1 |  | Mila
+sc_tt | What does Mila have after lunch on Tuesday? | =English, =Maths, =!History |  | Mila
+sc_tt | What comes after maths on Monday? | =English |  | Mila
+sc_tt | What has she got at 10:35 on Tuesday? | =PE |  | Mila
+sc_tt | Is music cancelled on Monday? | =Yes |  | Mila
+sc_tt | How many lessons does Mila have on Tuesday? | =6 |  | Mila
+sc_tt | Which day has the most lessons? | =Tuesday, =Thursday |  | Mila
+sc_tt | Is the school open on Friday? | null |  | Mila
+sc_tt | When is the art club? | need |  | Mila
+sc_tt | Does Oskar have PE on Wednesday? | null |  | Mila
+sc_table | What does Mila have first on Tuesday? | =French |  | Mila
+sc_table | Which room is history in on Tuesday? | =B09 |  | Mila
+sc_table | When is Mila's maths test? | =Thursday, =11:30 |  | Mila
+sc_table | Has Mila got PE on Tuesday? | =Yes |  | Mila
+sc_lunch | What is Mila having for lunch on Wednesday? | =Fish fingers with peas |  | Mila
+sc_lunch | What did I choose for Friday? | =Cheese pizza |  |
+sc_lunch | Which dish is vegetarian on Thursday? | =Bean burrito |  |
+sc_lunch | Is there fish on Wednesday? | =Yes |  |
+sc_clubs | When is the art club? | =Wednesday, =15:30 |  |
+rc_plan | What are we having for dinner on Wednesday? | =Mushroom risotto, =!Overnight |  |
+rc_plan | On which evening is nothing planned yet? | =Sunday |  |
+rc_plan | How many people is the fish pie for? | =6 |  |
+rc_plan | Which day has no dinner yet? | =Sunday |  |
+rc_plan | When are we having tacos? | =Thursday |  |
+rc_plan | What's for breakfast on Monday? | =Overnight oats |  |
+rc_plan | Is there anything for lunch on Friday? | =No |  |
+rc_plan | What are we cooking on Wednesday next week? | need |  |
+ft_plan | What's planned for Thursday? | =Leg day |  |
+ft_plan | When is the long run? | =Sunday |  |
+ft_plan | Which day is free? | =Saturday |  |
+ft_plan | How far is the long run on Sunday? | =18 km |  |
+ft_plan | Do I have a rest day this week? | =Yes, =Saturday |  |
+ow_menu | What's for supper on Thursday? | =Prawn noodles |  |
+ow_rota | When does Tom work on Saturday? | =10:00, =18:00 |  |
+ow_hrs | Is the gym open on Sunday? | =Yes |  |
+ow_hrs | Which days is the sauna closed? | =Monday, =Thursday |  |
+ow_hrs | When does the pool close on Saturday? | =17.00 |  |
+ow_chores | Who cooks on Tuesday? | =Arne |  |
+ow_chores | Whose turn is it to do the dishes on Friday? | =Bo |  |
+ow_chores | Who takes out the bins on Wednesday? | =Bo |  |
+ow_chores | When does Bo have football? | =Tuesday, =Thursday, =17:30 |  |
+ow_chores | Does Runa have choir on Monday? | =Yes |  |
+ow_chores | Is there anything for the children on Sunday? | =No |  |
+ow_courses | When is the pottery course? | =Monday, =19:00 |  |
+ow_courses | Who teaches Italian on Thursday? | =Ferro |  |
+ow_courses | Where is chair yoga? | =Hall |  |
+ow_courses | When does Spanish finish on Tuesday? | =20:00 |  |
+ow_courses | How many courses does Ivo Stern give? | =2 |  |
+ow_mara | What do I run on Thursday? | =10 km steady |  |
+ow_mara | How far is the long run on Sunday? | =20 km |  |
+ow_mara | Do I have strength on Wednesday? | =Yes |  |
+ow_mara | What's planned for Tuesday next week? | need |  |
+ow_tray | What did I choose for Wednesday? | =Vegetable korma |  |
+ow_tray | Which days still have no meal? | =Tuesday, =Thursday, =!Monday |  |
+ow_tray | What can the kids have on Friday? | =Fish fingers, =Cheese omelette |  |
+ow_care | Is there play on Tuesday? | =Yes |  |
+ow_care | Is Bea in homework club on Monday? | =Yes |  |
+ow_care | Which days is late stay? | =no day |  |
+ow_care | On which days is play? | =Tuesday, =Thursday |  |
+ow_hab | Did I meditate on Wednesday? | =Yes |  |
+ow_hab | Did I read on Tuesday? | =No |  |
+ow_hab | How often did I go for a walk this week? | =5 |  |
+ow_hab | On which days did I read last week? | need |  |
+ow_hab | Which days did I skip the walk? | =Saturday, =Sunday, =!Monday |  |
+ow_habl | On which days did I read last week? | =Monday, =Wednesday, =Friday, =Sunday, =!Tuesday |  |
+ow_wl | What do I have to do on Wednesday? | =present, =plants |  |
+ow_wl | Is anything planned for Thursday? | =No |  |
+ow_wl | Which day is still free? | =Thursday, =Sunday, =!Friday |  |
+ow_wl | When is the plumber? | =Monday |  |
+ow_wl | What's on on Saturday? | =windows |  |
+ow_ward | Who is on duty on Wednesday evening? | need | Ada Moss |
+ow_ward | When am I on duty? | need | Ada Moss |
+ow_ward3 | Who is on duty on Wednesday evening? | =Olga Brand | Ada Moss |
+ow_ward3 | Is anybody there on Wednesday night? | =No | Ada Moss |
+ow_ward3 | Which shifts are still open on Wednesday? | =Night | Ada Moss |
+z_care | When does Marta work on Thursday? | =14, =22 |  |
+z_care | Who works on Sunday? | =Jonas, =Priya, =!Marta |  |
+z_care | Is Jonas off on Monday? | =Yes |  |
+z_care | Who has the night shift on Tuesday? | =Priya, =!Marta, =!Jonas |  |
+z_pool | When is water polo? | =Tuesday, =Thursday, =17:30 |  |
+z_pool | What is on at 9 on Wednesday? | =Aqua aerobics, =!Parents |  |
+z_pool | Can I go lane swimming on Saturday? | =No |  |
+z_pool | What's the last thing on Friday? | =Diving |  |
+z_cards | What's for dinner on Wednesday? | =Vegetable curry, =!Leftovers |  |
+z_cards | On which day is there no lunch yet? | =Thursday, =!Friday |  |
+z_cards | When are we having pizza? | =Saturday |  |
+z_cards | What do we eat for lunch on Sunday? | =Roast chicken, =!Waffles |  |
+z_pills | Did I take the vitamin D on Tuesday? | =No |  |
+z_pills | Have I taken the iron tablet on Thursday? | =Yes |  |
+z_pills | On which days did I take the vitamin D? | =Monday, =Wednesday, =!Tuesday |  |
+z_bins | When is the paper collected? | =5 January/=Tuesday, =!30 |  |
+z_bins | When do they pick up the garden waste? | =31 |  |
+z_lessons | What does 6C have first on Wednesday? | =English |  |
+z_lessons | Who teaches geography? | =Rao |  |
+z_lessons | How many lessons are there on Thursday? | =3 |  |
+z_lessons | Is there art on Friday? | =No |  |
+z_myshifts | When do I start on Wednesday? | =14:00 | Ines |
+z_myshifts | Where am I working on Saturday? | =Bar | Ines |
+z_myshifts | Do I work on Friday? | =No | Ines |
+z_myshifts | How many shifts do I have this week? | =4 | Ines |
+z_libs | When does the children's library close on Friday? | =12:00 |  |
+z_libs | Is the reading room open on Monday? | =No |  |
+z_libs | How long is the main library open on Thursday? | =20:00/=11 hours |  |
+z_libs | Until when is the main library open on Wednesday? | =13:00 |  |
+z_family | What does Nils have on Thursday? | =Football |  |
+z_family | When is Ebba's piano lesson? | =Monday, =16:00 |  |
+z_family | Where is Dad on Wednesday? | =Leeds |  |
+z_family | Does Ebba have anything on Friday? | =No |  |
+z_surgery | When does the practice open in the afternoon on Thursday? | =15:00 |  |
+z_surgery | Is the surgery open on Wednesday afternoon? | =No |  |
+z_surgery | Until when are they open on Friday? | =13:00 |  |
+z_menu | What's for lunch on Thursday? | =goulash |  |
+z_menu | On which day do they have fish? | =Friday |  |
+z_dayview | What do I have on Thursday? | need | Tomas Vale |
+z_dayview | When is my first class on Monday? | need | Tomas Vale |
+z_dayview | Which room is economics in? | need | Tomas Vale |
+z_grid | When is anatomy? | =Monday, =Wednesday |  |
+z_grid | Where is chemistry? | =Lab 1 |  |
+z_grid | When do I finish on Wednesday? | =17:00 |  |
+z_grid | Is there anything on Thursday? | =No |  |
+z_lines | What do I have to do on Wednesday? | =400 |  |
+z_lines | When is the long run? | =Sunday |  |
+z_lines | On which days do I rest? | =Monday, =Thursday, =Saturday, =!Sunday |  |
+z_volunteer | Who is cooking on Thursday? | =Tim | Rosa Lind |
+z_volunteer | Is anybody serving on Thursday? | =No | Rosa Lind |
+z_volunteer | When am I serving? | =Friday | Rosa Lind |
+z_tv | When is volleyball? | =Tuesday, =18:30 |  |
+z_tv | What's on on Wednesday evening? | =Judo, =Table tennis |  |
+z_tv | Is there badminton on Thursday? | =Yes |  |
+z_tv | In which hall is table tennis? | =3 |  |
+z_care | What are Priya's hours on Saturday? | =14, =22 |  |
+z_care | Who is off on Wednesday? | =Marta, =!Jonas, =!Priya |  |
+z_care | Is anyone working on Monday night? | =Yes |  |
+z_care | How many people work on Tuesday? | =3 |  |
+z_care | Which days does Marta work? | =Monday, =Tuesday, =Thursday, =Friday, =!Wednesday |  |
+z_care | When is Priya's first shift this week? | =Monday |  |
+z_care | How many hours does Marta work this week? | =32 |  |
+z_pool | Is the pool open to the public on Saturday? | null |  |
+z_pool | What time is aqua aerobics? | =9, =Monday, =Wednesday |  |
+z_pool | Which days can I do aqua aerobics? | =Monday, =Wednesday, =!Friday |  |
+z_pool | When is there parents and babies? | =Tuesday, =Thursday |  |
+z_pool | What comes after aqua aerobics on Monday? | =Public swimming |  |
+z_cards | What are we having on Wednesday? | =Yoghurt, =Leftovers, =Vegetable curry |  |
+z_cards | Is there soup this week? | =Yes |  |
+z_cards | What's planned for Friday evening? | =Nothing |  |
+z_cards | How often do we have porridge? | =2 |  |
+z_cards | Do we have fish this week? | =Yes |  |
+z_pills | How many days did I take the blood pressure pill? | =5 |  |
+z_bins | What gets collected on Thursday 31 December? | =Garden |  |
+z_bins | When is the next general waste collection? | =29 December |  |
+z_lessons | What do we have on Tuesday? | =PE, =History |  |
+z_lessons | Which teacher takes science? | =Lee |  |
+z_lessons | What is the last lesson on Monday? | =Music |  |
+z_lessons | On which days is there maths? | =Monday, =Wednesday, =Thursday, =!Friday |  |
+z_lessons | What comes after English on Wednesday? | =Maths |  |
+z_lessons | Do they have PE on Tuesday? | =Yes |  |
+z_myshifts | When does my shift end on Monday? | =14:00 | Ines |
+z_myshifts | What shift do I have on Thursday? | =14:00, =Floor | Ines |
+z_myshifts | Am I working on Tuesday? | =No | Ines |
+z_myshifts | When do I work next in the kitchen? | need | Ines |
+z_libs | Which library is open on Saturday? | =Main, =Children, =!Reading |  |
+z_libs | When does the main library open on Saturday? | =10:00 |  |
+z_libs | Is the main library open on Sunday? | =No |  |
+z_libs | On which days is the reading room closed? | =Monday, =Friday, =Saturday, =Sunday, =!Tuesday |  |
+z_family | When does Nils have football? | =Tuesday, =Thursday |  |
+z_family | Is Mum at home on Thursday? | =Yes |  |
+z_family | What is on on Wednesday? | =Dentist, =Scouts |  |
+z_family | Who has swimming on Thursday? | =Ebba |  |
+z_family | When does Mum go to the dentist? | =Wednesday, =15:30 |  |
+z_surgery | When does the surgery close on Friday? | =13:00 |  |
+z_surgery | What are the opening hours on Monday? | =8:00, =18:00 |  |
+z_surgery | Are you open on Saturday? | =No |  |
+z_menu | How much is the lunch on Tuesday? | =12.90 |  |
+z_menu | Is there anything vegetarian on Wednesday? | =does not say, =Spinach |  |
+z_menu | When do they serve schnitzel? | =Tuesday |  |
+z_grid | What do I have first on Monday? | =Anatomy |  |
+z_grid | Do I have ethics on Friday? | =Yes |  |
+z_grid | How long is clinical skills? | =3 hours |  |
+z_grid | What time does my day start on Tuesday? | =8:00 |  |
+z_lines | What's the plan for Friday? | =30 minutes |  |
+z_lines | How far do I run on Sunday? | =9 km |  |
+z_volunteer | Who washes up on Tuesday? | =Kim | Rosa Lind |
+z_volunteer | Where is help still needed? | null | Rosa Lind |
+z_volunteer | Which jobs are still open on Friday? | =Cooking | Rosa Lind |
+z_volunteer | Am I down for anything on Wednesday? | =Yes | Rosa Lind |
+z_tv | What's on on Friday? | =Nothing |  |
+z_tv | When can the kids do judo? | =Monday, =Wednesday, =17:00 |  |
+z_tv | What's on in hall 1 on Monday? | =Judo, =!Badminton |  |
+z_tv | How often is badminton on? | =2 |  |
+ap_shifts | Who is off on Wednesday? | =Tom, =Mia, =Raj |  |
+ap_shifts | Where does Raj work on Saturday? | =Bar |  |
+ap_shifts | How many shifts does Tom have? | =2 |  |
+ap_shifts | When does Tom finish on Thursday? | =20:00 |  |
+ap_shifts | Is anyone in the kitchen on Friday? | =Mia |  |
+ap_shifts | Which days does Raj work? | =Tuesday, =Saturday, =!Monday |  |
+ap_train | What's planned for Thursday? | =Strength |  |
+ap_train | How long is the tempo run? | =50 min |  |
+ap_train | When is my next strength session? | =Thursday |  |
+ap_meals | What's for lunch on Monday? | =Soup, =!Pasta |  |
+ap_meals | How often do we have soup? | =3 |  |
+ap_meals | When do we have pizza? | =Friday |  |
+ap_meals | Is there curry this week? | =Yes, =Tuesday |  |
+ap_chores | Who does the laundry on Sunday? | =Finn |  |
+ap_chores | What does Zoe have to do on Saturday? | =Vacuuming |  |
+ap_chores | Is anybody on dishes on Friday? | =No |  |
+ap_chores | Which chores are still open on Monday? | =Vacuuming, =Laundry, =!Bins |  |
+ap_tasks | What do I still have to do on Monday? | =Laundry |  |
+ap_tasks | Is the cake ordered? | =Yes |  |
+ap_hall2 | Who coaches the handball women? | =Lund |  |
+ap_hall2 | When is toddler gym? | need |  |
+n_calw | What do I have on Tuesday? | =Stand-up, =Dentist, =Swim |  |
+n_calw | When is the haircut? | =Friday, =17:30 |  |
+n_calw | How long is the brunch? | =1 hour, =30 |  |
+n_calw | Am I free on Wednesday at 3 pm? | =Yes |  |
+n_calw | What's on at 11 on Wednesday? | =Budget, =Interview |  |
+rc_plan | Is there overnight oats on Monday? | =Yes |  |
+z_pool | What time do the swimming lessons start on Monday? | =17:30, =!06:30 |  |
+n_clin | When are you open on Fridays? | =8:00, =13:00 |  |
+n_clin | Are you open on Saturday? | =No, =closed |  |
+ow_mine | What's on on Thursday? | =09:30 |  |

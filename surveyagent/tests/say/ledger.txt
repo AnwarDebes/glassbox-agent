@@ -1,0 +1,402 @@
+# Orders and questions about shared costs, own spending and payments between people (tests/ledger_test.cjs). The names that are known: Oskar Lind, Petra Vogel, Rafael Costa, Sunniva Dahl, Tariq Aziz; the groups Norway by train, Norway again 2028, Elm Street house, Film nights; signed in is Nina Falk
+# order: one order    all: several in one sentence    ask: a question    plain: no name is known    null: it is none of this kind
+order | Petra paid 52 euros for the museum on the Norway trip, we share it equally | {"act":"add","thing":"museum","sum":"52EUR","by":"Petra Vogel","split":{"how":"equal","all":true},"group":"Norway by train"}
+order | I bought washing powder for 7.20, put it on our shared bill | {"act":"add","thing":"washing powder","sum":"7.2","by":"me","shared":true}
+order | Add popcorn 14 to Film nights | {"act":"add","thing":"popcorn","sum":"14","group":"Film nights"}
+order | Put down that Petra paid 52 euros for the museum | {"act":"add","thing":"museum","sum":"52EUR","by":"Petra Vogel"}
+order | Put a wine tasting for 90 euros into Norway by train. I paid, Oskar counts for two shares and everybody else for one | {"act":"add","thing":"wine tasting","sum":"90EUR","by":"me","split":{"how":"shares","parts":[["Oskar Lind",2]],"rest":1},"group":"Norway by train"}
+order | Add the February rent for the house: 960 euros, paid by Oskar, 360 for me, 320 for him and 280 for Sunniva | {"act":"add","thing":"February rent","sum":"960EUR","by":"Oskar Lind","split":{"how":"exact","parts":[["me",360],["Oskar Lind",320],["Sunniva Dahl",280]]},"group":"Elm Street house"}
+order | Add dinner at the harbour, 84.50, 60 percent for me and 40 percent for Petra | {"act":"add","thing":"dinner at the harbour","sum":"84.5","split":{"how":"percent","parts":[["me",60],["Petra Vogel",40]]}}
+order | Add a taxi ride for thirty euros, Rafael pays 20 and I pay the rest | {"act":"add","thing":"taxi ride","sum":"30EUR","split":{"how":"exact","parts":[["Rafael Costa",20]],"restTo":["me"]}}
+order | I paid 24.60 for sandwiches on 14 December, but not for Rafael | {"act":"add","thing":"sandwiches","sum":"24.6","by":"me","split":{"how":"equal","but":["Rafael Costa"]},"date":"2026-12-14"}
+order | Rafael paid 26.40 for pizza yesterday, only he and Petra had some | {"act":"add","thing":"pizza","sum":"26.4","by":"Rafael Costa","split":{"how":"equal","only":["Rafael Costa","Petra Vogel"]},"date":"2026-12-26"}
+order | Split 84 euros for the ferry between me, Petra and Oskar | {"act":"add","thing":"ferry","sum":"84EUR","split":{"how":"equal","only":["me","Petra Vogel","Oskar Lind"]}}
+order | Add the internet bill of 39 euros, it repeats every month | {"act":"add","thing":"internet bill","sum":"39EUR","repeat":"month"}
+order | I spent 23.50 at the bakery today, put it under Eating out | {"act":"add","thing":"bakery","sum":"23.5","by":"me","date":"2026-12-27","cat":"Eating out"}
+order | I got 60 dollars for the old bike | {"act":"add","kind":"income","kindCat":"Income","thing":"old bike","sum":"60USD"}
+order | Groceries 54.60, paid by me, split between me and Petra | {"act":"add","thing":"Groceries","sum":"54.6","by":"me","split":{"how":"equal","only":["me","Petra Vogel"]}}
+order | Record an expense of 36 euros for cinema in Film nights, Rafael paid | {"act":"add","thing":"cinema","sum":"36EUR","by":"Rafael Costa","group":"Film nights"}
+order | Spent 14.50 on lunch today | {"act":"add","thing":"lunch","sum":"14.5","by":"me","date":"2026-12-27"}
+order | Sunniva bought candles for 6.60 on 12 December, add that to the house | {"act":"add","thing":"candles","sum":"6.6","by":"Sunniva Dahl","date":"2026-12-12","group":"Elm Street house"}
+order | I gave Oskar 30 euros in cash for the house | {"act":"pay","from":"me","to":"Oskar Lind","sum":"30EUR","group":"Elm Street house","way":"cash"}
+order | Rafael has just paid me back everything by bank transfer, please note that | {"act":"pay","from":"Rafael Costa","to":"me","all":true,"way":"bank transfer"}
+order | Put down that Petra gave me the 5.02 she owed me, but don't send her an e-mail about it | {"act":"pay","from":"Petra Vogel","to":"me","sum":"5.02","quiet":true}
+order | Settle up 30 euros with Oskar | {"act":"pay","mate":"Oskar Lind","sum":"30EUR"}
+order | Settle up with Sunniva but don't tell her by e-mail | {"act":"pay","mate":"Sunniva Dahl","all":true,"quiet":true}
+order | Settle up with Rafael, he paid by bank transfer | {"act":"pay","from":"Rafael Costa","to":"me","all":true,"way":"bank transfer"}
+order | Petra gave me back 3 euros, write that down as a payment | {"act":"pay","from":"Petra Vogel","to":"me","sum":"3EUR"}
+order | Oskar got 47.90 from me by bank transfer, note it down | {"act":"pay","from":"me","to":"Oskar Lind","sum":"47.9","way":"bank transfer"}
+order | Record a payment of 30 euros to Oskar | {"act":"pay","from":"me","to":"Oskar Lind","sum":"30EUR"}
+order | Mark Petra's debt as settled | {"act":"pay","from":"Petra Vogel","to":"me","all":true}
+order | Pay Oskar back in full | {"act":"pay","from":"me","to":"Oskar Lind","all":true}
+order | Rafael and I are quits now, please note that | {"act":"pay","mate":"Rafael Costa","all":true}
+order | Rafael paid me 30 of the 215.96 he owes me | {"act":"pay","from":"Rafael Costa","to":"me","sum":"30"}
+order | Oskar gave Petra 100 euros in cash | {"act":"pay","from":"Oskar Lind","to":"Petra Vogel","sum":"100EUR","way":"cash"}
+order | Give Rafael a little nudge about the money he owes me | {"act":"remind","who":["Rafael Costa"]}
+order | Remind everybody who owes me money except Sunniva | {"act":"remind","every":true,"but":["Sunniva Dahl"]}
+order | Remind Rafael and Petra | {"act":"remind","who":["Rafael Costa","Petra Vogel"]}
+order | Ask Petra for the 5.02 she owes me | {"act":"remind","who":["Petra Vogel"],"sum":"5.02"}
+order | Poke Rafael, he still owes me for the Norway trip | {"act":"remind","who":["Rafael Costa"],"group":"Norway by train"}
+order | The dinner was 94.50, not 84.50 | {"act":"change","sum":"94.5","was":{"sum":"84.5"},"thing":"dinner"}
+order | It was Petra who paid for the museum, not Sunniva. Please correct that. | {"act":"change","by":"Petra Vogel","was":{"by":"Sunniva Dahl"},"thing":"museum"}
+order | The boat tour was paid by Petra, not by Oskar | {"act":"change","by":"Petra Vogel","was":{"by":"Oskar Lind"},"thing":"boat tour"}
+order | Sunniva did not come along on the boat tour, take her out of it | {"act":"change","minus":["Sunniva Dahl"],"thing":"boat tour"}
+order | Sunniva and Rafael were not at the dinner at Casa Alta, leave them out of it | {"act":"change","minus":["Sunniva Dahl","Rafael Costa"],"thing":"dinner at Casa Alta"}
+order | Rafael was at the museum too, add him to the tickets | {"act":"change","plus":["Rafael Costa"],"thing":"museum tickets"}
+order | The surf lesson was only for Petra and Oskar, please change it | {"act":"change","split":{"how":"equal","only":["Petra Vogel","Oskar Lind"]},"thing":"surf lesson"}
+order | The internet bill was 39 euros, please change it | {"act":"change","sum":"39EUR","thing":"internet bill"}
+order | Change the internet bill from 36 to 39 euros | {"act":"change","sum":"39EUR","was":{"sum":"36"},"thing":"internet bill"}
+order | Change the payer of the museum tickets to Petra | {"act":"change","by":"Petra Vogel","thing":"museum tickets"}
+order | Move the surf lesson to 8 December but do not touch the amount | {"act":"change","date":"2026-12-08","thing":"surf lesson","keep":"amount"}
+order | The taxi was on the 10th, not the 9th | {"act":"change","date":"2027-01-10","was":{"date":"2027-01-09"},"thing":"taxi"}
+order | Let the December rent repeat every month | {"act":"change","repeat":"month","thing":"December rent"}
+order | The rent should no longer repeat | {"act":"change","repeat":"never","thing":"rent"}
+order | Move the groceries of 5 December to Elm Street house | {"act":"change","on":"2026-12-05","thing":"groceries","toGroup":"Elm Street house"}
+order | Change the category of the candles to Household | {"act":"change","cat":"Household","thing":"candles"}
+order | Rename the custard tarts to Pastries | {"act":"change","thing":"custard tarts","name":"Pastries"}
+order | Rename the group Film nights to Film evenings | {"act":"rename","group":"Film nights","name":"Film evenings"}
+order | Write under the electricity bill that the next one comes in February | {"act":"comment","thing":"electricity bill","text":"The next one comes in February"}
+order | Start a new group called Book club with Petra and Sunniva | {"act":"group","name":"Book club","who":["Petra Vogel","Sunniva Dahl"]}
+order | Rafael is coming along to Norway in 2028, put him in that group | {"act":"member","who":["Rafael Costa"],"group":"Norway again 2028"}
+order | Take Rafael out of Film nights | {"act":"member","who":["Rafael Costa"],"group":"Film nights","off":true}
+order | If I owe Oskar less than 60 euros, settle up with him, otherwise leave it | {"act":"if","cond":{"ask":"owe","from":"me","to":"Oskar Lind","yes":false,"op":"<","n":60},"not":false,"then":{"act":"pay","mate":"Oskar Lind","all":true},"other":""}
+order | If the gas bill is not entered yet, add it: 96 euros, paid by Sunniva | {"act":"if","cond":{"ask":"there","yes":true,"thing":"gas bill","neg":true},"not":false,"then":{"act":"add","thing":"gas bill","sum":"96EUR","by":"Sunniva Dahl"},"other":""}
+order | The dinner was 94.50 and Petra paid it, not me | {"act":"change","sum":"94.5","by":"Petra Vogel","was":{"by":"me"},"thing":"dinner"}
+all | Add popcorn 14 to Film nights and remind Rafael | [{"act":"add","thing":"popcorn","sum":"14","group":"Film nights"},{"act":"remind","who":["Rafael Costa"]}]
+all | Add 12 euros for coffee and 8 euros for cake to Film nights | [{"act":"add","thing":"coffee","sum":"12EUR","group":"Film nights"},{"act":"add","thing":"cake","sum":"8EUR","group":"Film nights"}]
+all | Settle up with Oskar and Petra | [{"act":"pay","mate":"Oskar Lind","all":true},{"act":"pay","mate":"Petra Vogel","all":true}]
+all | Change the boat tour to 180 euros and the museum tickets to 64 euros | [{"act":"change","sum":"180EUR","thing":"boat tour"},{"act":"change","sum":"64EUR","thing":"museum tickets"}]
+all | Move the surf lesson to 8 December and change the amount to 130 | [{"act":"change","date":"2026-12-08","thing":"surf lesson"},{"act":"change","sum":"130","thing":"surf lesson"}]
+all | Petra gave me 5 euros and Rafael gave me 20 | [{"act":"pay","from":"Petra Vogel","to":"me","sum":"5EUR"},{"act":"pay","from":"Rafael Costa","to":"me","sum":"20"}]
+order | Add milk to the shopping list | null
+order | Send Petra a message: see you tomorrow | null
+order | Book a table for two at Casa Alta | null
+order | Delete the light bulbs | {"act":"delete","thing":"light bulbs"}
+order | Log me out | null
+order | Show me the balances | null
+order | Open the Norway trip | null
+order | Turn off the e-mails when someone adds an expense | null
+order | Leave the group Film nights | null
+order | Copy the invite link of the Norway trip | null
+order | Download the group as a spreadsheet | null
+order | Show only what Petra paid | null
+order | Invite marta@post.example | null
+order | Search for taxi | null
+order | Sort the list by amount | null
+order | Move 200 from everyday to holiday savings | null
+order | Change the rent to 915 and stop the payment to Tilda | null
+order | Give the choir 20 euros a month instead of 15 | null
+order | My monthly payment to Mum should go out on day 5 | null
+order | Buy two tickets for the concert | null
+order | Take the dog off my booking | null
+order | Write a review for the boathouse | null
+order | Set the heating to 21 degrees | null
+order | Put the lamp in the bedroom | null
+order | Remind me tomorrow to buy milk | null
+order | Remind me to pay Oskar tomorrow | null
+order | Give the recipe four stars | null
+order | Reply to Petra: E27 is right | null
+order | Mark all as read | null
+order | Make the title bold | null
+order | Change my name to Nina Lind | null
+order | I want to see the statistics for November | null
+order | Play the next song | null
+order | Translate this page | null
+order | Fill in the form with my address | null
+order | Is the front door locked? | null
+order | What did Petra pay for? | null
+order | Turn on the floor lamp | null
+order | Cancel my subscription | null
+order | Scroll down | null
+ask | How much do I owe Oskar? | {"ask":"owe","from":"me","to":"Oskar Lind"}
+ask | How much does Rafael owe me? | {"ask":"owe","from":"Rafael Costa","to":"me"}
+ask | Does Petra still owe me anything? | {"ask":"owe","from":"Petra Vogel","to":"me","yes":true}
+ask | How much am I owed altogether? | {"ask":"owe","from":"all","to":"me","period":"All time"}
+ask | How much do I owe altogether? | {"ask":"owe","from":"me","to":"all","period":"All time"}
+ask | Do I still owe anybody money? | {"ask":"owe","from":"me","to":"all","yes":true}
+ask | Who owes me the most? | {"ask":"debtors","to":"me","most":1}
+ask | Who do I owe money to? | {"ask":"creditors","from":"me","most":0}
+ask | How much does Sunniva owe Oskar in the Elm Street house? | {"ask":"owe","from":"Sunniva Dahl","to":"Oskar Lind","group":"Elm Street house"}
+ask | Am I settled up with Rafael? | {"ask":"even","who":"Rafael Costa","yes":true}
+ask | Are Rafael and I even? | {"ask":"even","who":"Rafael Costa","yes":true}
+ask | Has Rafael paid me back? | {"ask":"even","who":"Rafael Costa","yes":true,"back":"Rafael Costa"}
+ask | Who paid for the boat tour? | {"ask":"payer","thing":"boat tour"}
+ask | Did Petra pay for the boat tour? | {"ask":"payer","is":"Petra Vogel","yes":true,"thing":"boat tour"}
+ask | What is Sunniva's part of the December rent? | {"ask":"part","who":"Sunniva Dahl","thing":"December rent","period":"December 2026"}
+ask | How much of the rent is Sunniva's? | {"ask":"part","who":"Sunniva Dahl","thing":"rent"}
+ask | How much does Oskar have to pay for the rent? | {"ask":"part","who":"Oskar Lind","thing":"rent"}
+ask | When did we buy the washing machine? | {"ask":"when","thing":"washing machine"}
+ask | When was the last gas bill? | {"ask":"when","last":true,"thing":"gas bill"}
+ask | Is the electricity for December already in the list? | {"ask":"there","yes":true,"thing":"electricity for December","period":"December 2026"}
+ask | Have we already entered the internet bill for November? | {"ask":"there","yes":true,"thing":"internet bill for November","period":"November 2026"}
+ask | How much did the whole Norway trip cost? | {"ask":"total","group":"Norway by train","period":"All time"}
+ask | How much did we spend on the house in November? | {"ask":"total","group":"Elm Street house","period":"November 2026"}
+ask | How much did we spend on food? | {"ask":"total","what":"food"}
+ask | How much did I pay in November? | {"ask":"total","by":"me","paid":true,"period":"November 2026"}
+ask | What did Sunniva want to know about the light bulbs? | {"ask":"said","who":"Sunniva Dahl","thing":"light bulbs"}
+ask | Who is in Film nights? | {"ask":"members","group":"Film nights"}
+ask | Is Rafael in Film nights? | {"ask":"members","group":"Film nights","is":"Rafael Costa","yes":true}
+ask | Was Rafael at the museum? | {"ask":"sharers","is":"Rafael Costa","yes":true,"thing":"museum"}
+ask | Who shares the museum tickets? | {"ask":"sharers","thing":"museum tickets"}
+ask | What did Petra pay for? | {"ask":"items","by":"Petra Vogel"}
+ask | What was the most expensive thing in Norway by train? | {"ask":"biggest","group":"Norway by train"}
+ask | What did we spend the most on? | {"ask":"biggest","cat":true}
+ask | How much is left of my clothes budget? | {"ask":"left","thing":"clothes"}
+ask | How much was the plumber? | {"ask":"price","thing":"plumber"}
+ask | When did I last pay Oskar? | {"ask":"paidwhen","from":"me","to":"Oskar Lind","last":true}
+ask | How much did Oskar pay Petra in December? | {"ask":"paidto","from":"Oskar Lind","to":"Petra Vogel","period":"December 2026"}
+ask | Does the rent repeat? | {"ask":"repeat","yes":true,"thing":"rent"}
+ask | What time is it? | null
+ask | How do I add an expense? | null
+ask | Where is the settings page? | null
+ask | Which film is on tonight? | null
+ask | Why is the sky blue? | null
+ask | Is it raining? | null
+plain | Remind everybody who owes me money except Petra | {"act":"remind","every":true,"but":["Petra"],"new":["Petra"]}
+plain | Petra gave me 25 euros in cash yesterday | {"act":"pay","from":"Petra","to":"me","sum":"25EUR","date":"2026-12-26","way":"cash","new":["Petra"]}
+plain | I paid 45 euros for petrol, split it with Tom and Ada | {"act":"add","thing":"petrol","sum":"45EUR","by":"me","split":{"how":"equal","only":["me","Tom","Ada"]},"new":["Tom","Ada"]}
+plain | Settle up with Petra but do not tell her | {"act":"pay","mate":"Petra","all":true,"quiet":true,"new":["Petra"]}
+plain | It was Tom who paid for the tickets, not Ada | {"act":"change","by":"Tom","was":{"by":"Ada"},"thing":"tickets","new":["Tom"]}
+order | Log that I paid the plumber 120 euros, we split it three ways | {"act":"add","thing":"plumber","sum":"120EUR","by":"me","split":{"how":"equal","all":true,"n":3}}
+order | New expense: firewood, 45 €, Petra paid | {"act":"add","thing":"firewood","sum":"45EUR","by":"Petra Vogel"}
+order | Can you add last night's pizza? 32.50, Oskar paid, everyone shares | {"act":"add","thing":"pizza","sum":"32.5","by":"Oskar Lind","split":{"how":"equal","all":true},"date":"2026-12-26"}
+order | We had ice cream at the beach, 14 euros, I paid | {"act":"add","thing":"ice cream at the beach","sum":"14EUR","by":"me"}
+order | Put 18.90 for detergent on the house bill | {"act":"add","thing":"detergent","sum":"18.9","group":"Elm Street house"}
+order | Enter 60 euros fuel, paid by me, shared by Tariq, Petra and me | {"act":"add","thing":"fuel","sum":"60EUR","by":"me","split":{"how":"equal","only":["Tariq Aziz","Petra Vogel","me"]}}
+order | Tariq fronted 210 for the surfboards. Split it between him, Petra and me. | {"act":"add","thing":"surfboards","sum":"210","by":"Tariq Aziz","split":{"how":"equal","only":["Tariq Aziz","Petra Vogel","me"]}}
+order | I've paid the parking (6 euros), add it please | {"act":"add","thing":"parking","sum":"6EUR","by":"me"}
+order | Record a new bill of 79.99 for the vacuum cleaner from yesterday | {"act":"add","thing":"vacuum cleaner","sum":"79.99","date":"2026-12-26"}
+order | Charge the group 40 euros for the cleaning fee, Sunniva paid it | {"act":"add","thing":"cleaning fee","sum":"40EUR","by":"Sunniva Dahl"}
+order | The tram tickets were 12 euros and I paid for everyone | {"act":"add","stated":true,"thing":"tram tickets","sum":"12EUR","by":"me"}
+order | Add a bill for the heating: 310 euros, paid by Sunniva, due every month | {"act":"add","thing":"heating","sum":"310EUR","by":"Sunniva Dahl","repeat":"month"}
+order | Add petrol, 52.30, me and Tariq only | {"act":"add","thing":"petrol","sum":"52.3","split":{"how":"equal","only":["me","Tariq Aziz"]}}
+order | Dinner 64 euros, paid by Petra, exclude Oskar | {"act":"add","thing":"Dinner","sum":"64EUR","by":"Petra Vogel","split":{"how":"equal","but":["Oskar Lind"]}}
+order | Expense of 25 euros: flowers for Petra's birthday. Everybody except Petra pays. | {"act":"add","thing":"flowers for Petra's birthday","sum":"25EUR","split":{"how":"equal","but":["Petra Vogel"]}}
+order | Split a 96 euro grocery bill so that I pay a third and Rafael pays two thirds | {"act":"add","thing":"grocery bill","sum":"96EUR","split":{"how":"percent","parts":[["me",33.3333],["Rafael Costa",66.6667]]}}
+order | Let's add the deposit for the cabin, 200 euros, which Tariq paid on 3 December | {"act":"add","thing":"deposit for the cabin","sum":"200EUR","by":"Tariq Aziz","date":"2026-12-03"}
+order | I covered the museum for Petra and Oskar, 28 euros | {"act":"add","thing":"museum","sum":"28EUR","by":"me","split":{"how":"equal","only":["Petra Vogel","Oskar Lind"]}}
+order | Petra paid my ticket, 14 euros | {"act":"add","thing":"ticket","sum":"14EUR","by":"Petra Vogel","split":{"how":"equal","only":["me"]}}
+order | Mark my debt to Rafael as paid | {"act":"pay","from":"me","to":"Rafael Costa","all":true}
+order | I transferred 49.90 to Rafael this morning | {"act":"pay","from":"me","to":"Rafael Costa","sum":"49.9","date":"2026-12-27"}
+order | Petra settled her debt with me | {"act":"pay","from":"Petra Vogel","to":"me","all":true}
+order | Oskar paid me 50 of what he owes | {"act":"pay","from":"Oskar Lind","to":"me","sum":"50"}
+order | Rafael got his money back from me, all of it, in cash | {"act":"pay","from":"me","to":"Rafael Costa","all":true,"way":"cash"}
+order | Record that Sunniva returned 20 euros to me | {"act":"pay","from":"Sunniva Dahl","to":"me","sum":"20EUR"}
+order | I'm square with Petra now, mark it | {"act":"pay","mate":"Petra Vogel","all":true}
+order | Log a payment of 15 euros from Tariq to Petra | {"act":"pay","from":"Tariq Aziz","to":"Petra Vogel","sum":"15EUR"}
+order | Clear my debts with Rafael | {"act":"pay","mate":"Rafael Costa","all":true}
+order | Note a cash payment to Rafael, 30 euros | {"act":"pay","from":"me","to":"Rafael Costa","sum":"30EUR"}
+order | The washing machine cost 389, not 398 | {"act":"change","sum":"389","was":{"sum":"398"},"thing":"washing machine"}
+order | Make the boat tour 180 euros | {"act":"change","sum":"180EUR","thing":"boat tour"}
+order | I entered the wrong amount for the taxi, it was 18.50 | {"act":"change","sum":"18.5","thing":"taxi"}
+order | The electricity was paid by Rafael rather than Sunniva | {"act":"change","by":"Rafael Costa","was":{"by":"Sunniva Dahl"},"thing":"electricity"}
+order | Petra should not be in the surf lesson | {"act":"change","minus":["Petra Vogel"],"thing":"surf lesson"}
+order | Include Oskar in the museum tickets | {"act":"change","plus":["Oskar Lind"],"thing":"museum tickets","either":true}
+order | The museum was on Saturday, not Sunday | {"act":"change","date":"2026-12-26","was":{"date":"2026-12-27"},"thing":"museum"}
+order | Change the title of "Dinner at Casa Alta" to "Dinner at Casa Alma" | {"act":"change","thing":"Dinner at Casa Alta","name":"Dinner at Casa Alma"}
+order | Make the internet bill monthly | {"act":"change","repeat":"month","thing":"internet bill"}
+order | Stop the rent from repeating | {"act":"change","repeat":"never","thing":"rent"}
+order | Put the light bulbs in the category Household | {"act":"change","cat":"Household","thing":"light bulbs"}
+order | Change the split of the groceries to 70 percent me and 30 percent Rafael | {"act":"change","split":{"how":"percent","parts":[["me",70],["Rafael Costa",30]]},"thing":"groceries"}
+order | Boat tour: 180 euros instead of 160, please | {"act":"change","sum":"180EUR","was":{"sum":"160"},"thing":"Boat tour"}
+order | Fix the price of the groceries, it should be 45.60 | {"act":"change","sum":"45.6","thing":"groceries"}
+order | Switch the payer of the taxi to me | {"act":"change","by":"me","thing":"taxi"}
+order | Send Oskar a reminder that he owes me money | {"act":"remind","who":["Oskar Lind"]}
+order | Ask everyone who still owes me to pay up | {"act":"remind","every":true}
+order | Chase Oskar and Petra for their debts | {"act":"remind","who":["Oskar Lind","Petra Vogel"]}
+order | Could you remind Petra about the five euros? | {"act":"remind","who":["Petra Vogel"],"sum":"5EUR"}
+order | Create a group for our ski trip and add Petra, Oskar and Sunniva | {"act":"group","name":"Ski trip","who":["Petra Vogel","Oskar Lind","Sunniva Dahl"]}
+order | Make a new group named Garden with Rafael | {"act":"group","name":"Garden","who":["Rafael Costa"]}
+order | Add Tariq to Elm Street house | {"act":"member","who":["Tariq Aziz"],"group":"Elm Street house"}
+order | Remove Rafael from the group Elm Street house | {"act":"member","who":["Rafael Costa"],"group":"Elm Street house","off":true}
+order | Oskar has left the house, take him out of the group | {"act":"member","who":["Oskar Lind"],"group":"Elm Street house","off":true}
+order | Change the name of Elm Street house to Elm Street 12 | {"act":"rename","group":"Elm Street house","name":"Elm Street 12"}
+order | Tariq picked up the bill for the pizzas, 48 euros, split between the four of us | {"act":"add","thing":"pizzas","sum":"48EUR","by":"Tariq Aziz","split":{"how":"equal","all":true,"n":4}}
+order | Please note: Rafael owes Sunniva 15 euros for the taxi | {"act":"add","thing":"taxi","sum":"15EUR","by":"Sunniva Dahl","split":{"how":"equal","only":["Rafael Costa"]}}
+order | I owe Petra 8 euros for the ice cream, put that in | {"act":"add","thing":"ice cream","sum":"8EUR","by":"Petra Vogel","split":{"how":"equal","only":["me"]}}
+order | Could you add a 35 euro expense for drinks to the Norway trip that Oskar paid yesterday? | {"act":"add","thing":"drinks","sum":"35EUR","by":"Oskar Lind","date":"2026-12-26","group":"Norway by train"}
+order | Bought milk and bread, 6.80, for the house | {"act":"add","thing":"milk and bread","sum":"6.8","by":"me","group":"Elm Street house"}
+order | Book 54 euros for the plumber in Elm Street house, paid by Rafael on Monday | {"act":"add","thing":"plumber","sum":"54EUR","by":"Rafael Costa","date":"2026-12-21","group":"Elm Street house"}
+order | Add "Museum of Tiles" for 24 euros, paid by Petra, only Petra and I went | {"act":"add","thing":"Museum of Tiles","sum":"24EUR","by":"Petra Vogel","split":{"how":"equal","only":["Petra Vogel","me"]}}
+order | We spent 130 euros on groceries for the Norway trip, Sunniva paid with her card | {"act":"add","thing":"groceries","sum":"130EUR","by":"Sunniva Dahl","we":true,"group":"Norway by train","way":"card"}
+order | Add another 20 euros to the kitty for snacks | {"act":"add","thing":"snacks","sum":"20EUR","shared":true}
+order | Enter the hotel deposit of 300 euros, paid by me, split it 50/50 with Petra | {"act":"add","thing":"hotel deposit","sum":"300EUR","by":"me","split":{"how":"equal","only":["me","Petra Vogel"]}}
+order | Put in that Sunniva and I shared a cab for 16 euros, she paid | {"act":"add","thing":"cab","sum":"16EUR","by":"Sunniva Dahl","split":{"how":"equal","only":["Sunniva Dahl","me"]}}
+order | Add 5 beers for 25 euros, I paid | {"act":"add","thing":"5 beers","sum":"25EUR","by":"me"}
+order | Record 14,50 € for stamps | {"act":"add","thing":"stamps","sum":"14.5EUR"}
+order | Add the concert, 3 tickets at 40 euros each, paid by me for Petra, Oskar and me | {"act":"add","thing":"concert","sum":"120EUR","by":"me","split":{"how":"equal","only":["Petra Vogel","Oskar Lind","me"]}}
+order | The surfboards were cheaper: 180, not 210 | {"act":"change","sum":"180","was":{"sum":"210"},"thing":"surfboards"}
+order | Change the internet bill to 42 | {"act":"change","sum":"42","thing":"internet bill"}
+order | Set the date of the boat tour to 12 December | {"act":"change","date":"2026-12-12","thing":"boat tour"}
+order | Take me out of the surf lesson, I was ill | {"act":"change","minus":["me"],"thing":"surf lesson"}
+order | Oskar is not part of the museum tickets | {"act":"change","minus":["Oskar Lind"],"thing":"museum tickets"}
+order | Split the dinner at Casa Alta between Petra and Tariq only | {"act":"change","split":{"how":"equal","only":["Petra Vogel","Tariq Aziz"]},"thing":"dinner at Casa Alta"}
+order | Tariq should pay double for the boat tour | {"act":"change","split":{"how":"shares","parts":[["Tariq Aziz",2]]},"thing":"boat tour"}
+order | The groceries on 3 December were paid by Sunniva | {"act":"change","by":"Sunniva Dahl","on":"2026-12-03","thing":"groceries","stated":true}
+order | Rename "Taxi to the hotel" to "Airport taxi" | {"act":"change","thing":"Taxi to the hotel","name":"Airport taxi"}
+order | Correct the taxi: it cost 18.70 and Petra paid it | {"act":"change","sum":"18.7","thing":"taxi","by":"Petra Vogel"}
+order | The light bulbs should be in the group Elm Street house, not in Film nights | {"act":"change","thing":"light bulbs","toGroup":"Elm Street house","group":"Film nights"}
+order | Add a note to the boat tour that the deposit comes back | {"act":"comment","thing":"boat tour","text":"The deposit comes back","kind":"note"}
+order | Petra paid back 5 euros | {"act":"pay","from":"Petra Vogel","to":"me","sum":"5EUR"}
+order | Tariq gave Petra the 12 euros for the bus | {"act":"pay","from":"Tariq Aziz","to":"Petra Vogel","sum":"12EUR","for":"bus"}
+order | I paid my share of the rent to Rafael, 320 euros by bank transfer | {"act":"pay","from":"me","to":"Rafael Costa","sum":"320EUR","for":"rent","way":"bank transfer"}
+order | Rafael and I are even | {"act":"pay","mate":"Rafael Costa","all":true}
+order | Mark everything with Oskar as settled | {"act":"pay","mate":"Oskar Lind","all":true}
+order | Sunniva transferred 173.26, note it as a payment to me | {"act":"pay","from":"Sunniva Dahl","to":"me","sum":"173.26"}
+order | Pay off my debt with Rafael | {"act":"pay","from":"me","to":"Rafael Costa","all":true}
+order | Send everyone who owes money in the Norway trip a reminder | {"act":"remind","every":true}
+order | Ping Petra that she still owes me 5 euros | {"act":"remind","who":["Petra Vogel"],"sum":"5EUR"}
+order | Tell Oskar to pay me back | {"act":"remind","who":["Oskar Lind"]}
+order | Give Sunniva and Oskar a reminder, but not Petra | {"act":"remind","who":["Sunniva Dahl","Oskar Lind"],"but":["Petra Vogel"]}
+order | Make a group "Summer house" with Petra, Oskar and me | {"act":"group","name":"Summer house","who":["Petra Vogel","Oskar Lind"]}
+order | Start a trip called Berlin in May | {"act":"group","name":"Berlin in May","who":[],"kind":"trip"}
+order | Kick Oskar out of the group Film nights | {"act":"member","who":["Oskar Lind"],"group":"Film nights","off":true}
+order | Oskar joins Elm Street house | {"act":"member","who":["Oskar Lind"],"group":"Elm Street house"}
+order | Delete the expense taxi to the hotel | {"act":"delete","thing":"taxi to the hotel"}
+order | Remove the light bulbs from the list | {"act":"delete","thing":"light bulbs"}
+all | Rafael bought wine for 22 and cheese for 13.50 | [{"act":"add","thing":"wine","sum":"22","by":"Rafael Costa"},{"act":"add","thing":"cheese","sum":"13.5","by":"Rafael Costa"}]
+all | I bought bread for 3.20, milk for 1.10 and eggs for 2.90 yesterday | [{"act":"add","thing":"bread","sum":"3.2","by":"me","date":"2026-12-26"},{"act":"add","thing":"milk","sum":"1.1","by":"me","date":"2026-12-26"},{"act":"add","thing":"eggs","sum":"2.9","by":"me","date":"2026-12-26"}]
+all | Put down that I paid 12 euros for bread and 8 euros for cheese | [{"act":"add","thing":"bread","sum":"12EUR","by":"me"},{"act":"add","thing":"cheese","sum":"8EUR","by":"me"}]
+all | Petra bought tickets for 40 euros and Oskar bought drinks for 12 | [{"act":"add","thing":"tickets","sum":"40EUR","by":"Petra Vogel"},{"act":"add","thing":"drinks","sum":"12","by":"Oskar Lind"}]
+ask | What do I owe Rafael? | {"ask":"owe","from":"me","to":"Rafael Costa"}
+ask | Who still has to pay me? | {"ask":"debtors","to":"me","most":0}
+ask | How much does everybody owe me? | {"ask":"owe","from":"all","to":"me"}
+ask | What's my balance? | {"ask":"balance"}
+ask | What's the total for the Norway trip? | {"ask":"total","group":"Norway by train"}
+ask | How much did the taxi to the hotel cost us? | {"ask":"price","thing":"taxi to the hotel"}
+ask | Did I pay for the pizza? | {"ask":"payer","is":"me","yes":true,"thing":"pizza"}
+ask | How much has the house cost us this year? | {"ask":"total","group":"Elm Street house","period":"2026"}
+ask | What did we pay for electricity in December? | {"ask":"total","what":"electricity","paid":true,"period":"December 2026"}
+ask | Who hasn't paid yet? | {"ask":"debtors","to":"me","most":0}
+ask | Which expenses are from November? | {"ask":"items","period":"November 2026"}
+ask | How is the rent divided? | {"ask":"sharers","parts":true,"thing":"rent"}
+ask | How many expenses are there? | null
+ask | How much do Oskar and Sunniva owe me together? | {"ask":"owe","from":"Oskar Lind","more":["Sunniva Dahl"],"to":"me"}
+ask | Do we have the water bill yet? | {"ask":"there","yes":true,"thing":"water bill"}
+ask | What was the last thing Petra paid for? | {"ask":"last","want":"what","by":"Petra Vogel"}
+ask | How much was spent on transport in Norway? | {"ask":"total","what":"transport","group":"Norway by train"}
+ask | Who paid more, Tariq or Petra? | {"ask":"mostpaid","among":["Tariq Aziz","Petra Vogel"]}
+ask | What's Rafael's share of the rent? | {"ask":"part","who":"Rafael Costa","thing":"rent"}
+ask | How much went on trains? | {"ask":"total","what":"trains"}
+ask | What have we spent on food so far? | {"ask":"total","what":"food","period":"All time"}
+ask | How much of the budget is left? | {"ask":"left"}
+ask | Is everything settled in Film nights? | {"ask":"even","who":"all","yes":true,"group":"Film nights"}
+ask | How much do I get back in total? | {"ask":"owe","from":"all","to":"me","period":"All time"}
+ask | Who do we still owe money to? | {"ask":"creditors","from":"we","most":0}
+ask | What does Petra owe? | {"ask":"owe","from":"Petra Vogel","to":"all"}
+ask | How much money does Oskar still owe me for the boat tour? | {"ask":"owe","from":"Oskar Lind","to":"me","thing":"boat tour"}
+ask | Am I square with Petra? | {"ask":"even","who":"Petra Vogel","yes":true}
+ask | Has Sunniva paid me back yet? | {"ask":"even","who":"Sunniva Dahl","yes":true,"back":"Sunniva Dahl"}
+ask | Who has the biggest debt? | {"ask":"debtors","to":"me","most":1}
+ask | What was the last expense? | {"ask":"last","want":"what"}
+ask | How much did each of us pay for the boat tour? | {"ask":"sharers","parts":true,"thing":"boat tour"}
+ask | Did we already add the electricity bill for December? | {"ask":"there","yes":true,"thing":"electricity bill for December","period":"December 2026"}
+ask | What did Tariq pay for the tram passes? | {"ask":"total","by":"Tariq Aziz","what":"tram passes","paid":true}
+ask | Who was at the dinner at Casa Alta? | {"ask":"sharers","thing":"dinner at Casa Alta"}
+ask | How much is my share of the boat tour? | {"ask":"part","who":"me","thing":"boat tour"}
+ask | When was the last time Oskar paid me? | {"ask":"paidwhen","from":"Oskar Lind","to":"me","last":true}
+ask | How much have I spent this month? | {"ask":"total","by":"me","period":"December 2026"}
+ask | What are we spending the most money on? | {"ask":"biggest","cat":true}
+ask | How much did we pay for rent this year? | {"ask":"total","what":"rent","paid":true,"period":"2026"}
+ask | Do I get money back from anyone? | {"ask":"owe","from":"all","to":"me","yes":true}
+ask | Which group cost the most? | null
+ask | Is there an open bill with Rafael? | {"ask":"even","who":"Rafael Costa","yes":true,"open":true}
+ask | How much does the house cost us per month? | null
+ask | Did Petra comment on the light bulbs? | {"ask":"said","who":"Petra Vogel","yes":true,"thing":"light bulbs"}
+ask | What's the note on the cabin? | {"ask":"said","note":true,"thing":"cabin"}
+ask | Is the rent set to repeat? | {"ask":"repeat","yes":true,"thing":"rent"}
+ask | How much did the groceries come to on December 3? | {"ask":"price","thing":"groceries","on":"2026-12-03","period":"December 2026"}
+ask | Who entered the light bulbs? | null
+ask | How much do we all owe Tariq? | {"ask":"owe","from":"all","to":"Tariq Aziz"}
+ask | What did I pay last month? | {"ask":"total","by":"me","paid":true,"period":"November 2026"}
+order | The electricity was 1,240 kr, not 1,420 | {"act":"change","sum":"1240KR","was":{"sum":"1420"},"thing":"electricity"}
+order | Oskar says the ice skating was paid by Petra, not by him. Can you fix that? | {"act":"change","by":"Petra Vogel","thing":"ice skating"}
+order | I got us breakfast for 27.40, but Rafael was still asleep and had none | {"act":"add","thing":"breakfast","sum":"27.4","by":"me","split":{"how":"equal","but":["Rafael Costa"]}}
+order | Oskar had no sushi, take him off it | {"act":"change","minus":["Oskar Lind"],"thing":"sushi"}
+order | Charge the group 40 euros for the cleaning fee, Petra paid it | {"act":"add","thing":"cleaning fee","sum":"40EUR","by":"Petra Vogel"}
+order | Add cleaning stuff, 15 euros, paid by Petra, Oskar pays two parts and everybody else one | {"act":"add","thing":"cleaning stuff","sum":"15EUR","by":"Petra Vogel","split":{"how":"shares","parts":[["Oskar Lind",2]],"rest":1}}
+order | My salary of 2,450 dollars came in today | {"act":"add","kind":"income","kindCat":"Income","thing":"salary","sum":"2450USD","date":"2026-12-27"}
+order | I got 75 dollars back from the insurance, put it in as income | {"act":"add","kind":"income","kindCat":"Income","thing":"insurance","sum":"75USD"}
+order | Delete the parking from November | {"act":"delete","thing":"parking from November"}
+order | Remove Oskar from the house | {"act":"member","who":["Oskar Lind"],"group":"Elm Street house","off":true}
+order | Rename the group to Winter 2026 | {"act":"rename","here":true,"name":"Winter 2026"}
+order | Add a memo to the dentist: second half in January | {"act":"comment","thing":"dentist","text":"Second half in January","kind":"note"}
+order | Add 12 dollars for parking, no category | {"act":"add","thing":"parking","sum":"12USD"}
+order | Add the gym, 45 euros a month, paid by me | {"act":"add","thing":"gym","sum":"45EUR","by":"me","repeat":"month"}
+order | Add Viktor as a flatmate | {"act":"member","who":["Viktor"]}
+ask | What did I spend the most on in December, apart from rent? | {"ask":"biggest","cat":true,"not":"rent","period":"December 2026"}
+ask | How much money came in in November? | {"ask":"total","income":true,"period":"November 2026"}
+ask | How much did I spend in November altogether? | {"ask":"total","by":"me","period":"November 2026"}
+order | Set the budget for groceries to 450 | null
+order | Raise my clothes budget to 200 dollars | null
+order | Create a new budget of 200 dollars for clothes | null
+order | Add a category called Pets | null
+order | Add a new account called Holiday fund with 300 dollars | null
+order | Transfer 200 from checking to savings | null
+order | Transfer 300 euros from Everyday account to Rainy day savings | null
+order | Change the currency of the group to dollars | null
+order | Change my e-mail address to lea@post.example | null
+order | Change the language to German | null
+order | Set the default payer to Tess | null
+order | Turn on simplified debts | null
+order | Switch on dark mode | null
+order | Export the expenses as a spreadsheet | null
+order | Show only the expenses from November | null
+order | Sort the expenses by amount | null
+order | Search for the taxi receipts | null
+order | Leave this group | null
+order | Archive the group Norway by train | null
+order | Delete the group Film nights | null
+order | Invite my sister to the app | null
+order | Copy the link of the group | null
+order | Upload the receipt of the hotel | null
+order | Add a photo to the boat tour | null
+order | Log out | null
+order | Change my password | null
+order | Set a savings goal of 1000 euros for the summer | null
+order | Remind me to pay the rent on Friday | null
+order | Set up a reminder for the rent on the 1st | null
+order | Connect my bank account | null
+order | Import the bookings from the bank | null
+order | Print the list of expenses | null
+order | Mark all notifications as read | null
+order | Upgrade to the paid version | null
+order | Open the balances | null
+order | Show me the statistics | null
+order | Go back to the list | null
+order | Close this window | null
+order | Explain how the split is calculated | null
+order | Delete all expenses from November | null
+order | Remove the filter | null
+order | Ask Petra if she is coming tonight | null
+order | Write to Oskar that the train is late | null
+order | Pay the electricity bill with my card | null
+order | Pay the invoice of 310 euros | null
+order | Buy a gift card for 25 euros | null
+order | Order pizza for 40 euros | null
+order | Book the hotel for 120 euros a night | {"act":"add","thing":"hotel","sum":"120EUR","left":"120 euros a night","grave":true}
+order | Set the volume to 20 percent | null
+order | Turn the heating down a bit | null
+order | Is the window open? | null
+order | Take seats 4 and 5 in row F | null
+order | Add two tacos to my order, no onion | null
+order | Give me the first three results | null
+order | What is the weather like tomorrow? | null
+order | Book a table for four at eight | null
+order | Play the next episode | null
+order | Which train leaves at nine? | null
+order | Put the baby to bed | null
+order | Change my phone number to 555 0134 | null
+order | Oskar still owes me 30 euros, remind him | {"act":"remind","who":["Oskar Lind"],"sum":"30EUR","why":true}
+order | Oskar still owes Petra 20 euros, please remind him | {"act":"remind","who":["Oskar Lind"],"sum":"20EUR","why":true}
+order | I owe Rafael 49.90, pay him back | {"act":"pay","from":"me","to":"Rafael Costa","sum":"49.9","why":true}
+order | Oskar has not paid me back yet. Please give him a nudge | {"act":"remind","who":["Oskar Lind"],"why":true}
+all | Oskar still owes me 30 euros, remind him | [{"act":"remind","who":["Oskar Lind"],"sum":"30EUR","why":true}]
+order | Take Oskar out of the electricity but leave me and Petra in | {"act":"change","minus":["Oskar Lind"],"thing":"electricity"}
+order | Oskar promised to pay me 30 euros | null
+order | I will give Oskar 20 euros on Friday | null
+order | Do not add the taxi | null
+order | I never paid Oskar 30 euros | null
+order | Add a taxi ride | {"act":"add","thing":"taxi ride","nosum":true}
+order | Log the taxi | {"act":"add","thing":"taxi","nosum":true}
+order | Add the electricity bill | {"act":"add","thing":"electricity bill","nosum":true}

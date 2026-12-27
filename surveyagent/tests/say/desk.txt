@@ -1,0 +1,270 @@
+order | There is a deep pothole at 31 Harbour Street, please report it | report «deep pothole» @ 31 Harbour Street
+order | The lamp in front of Mill Lane 14 is broken, can you report that? | report «lamp is broken» @ Mill Lane 14
+order | Report that the lift is stuck on the third floor | report «lift is stuck» near the third floor
+order | Our bin wasn't emptied today, please report that | report «bin wasn't emptied»
+order | The front door doesn't close properly any more. Let the caretaker know | report «front door doesn't close properly any more» to caretaker
+order | Tell the caretaker the hall light is out | report «hall light is out» to caretaker
+order | There's a wasp nest under the roof of the hut in Mill Park, can someone take care of it? | report «wasp nest» near under the roof of the hut in Mill Park
+order | report: broken bench, Riverside Park | report «broken bench» near Riverside Park
+order | Report a claim: someone broke my car window last night in Baker Street | report «broke my car window last night» near Baker Street
+order | The traffic light at the station is out, please pass that on | report «traffic light is out» near the station
+order | I lost my ID card, please report it | report «I lost my ID card»
+order | There has been no power since 6 this morning, report it | report «no power»
+order | The street light opposite 22 Oak Road flickers all night | report «street light opposite flickers all night» @ 22 Oak Road
+order | Book me an appointment for a new ID card at the Mitte office on February 3 at 9 in the morning | book «new ID card» at Mitte office on 2027-02-03 at 09:00
+order | I need a new passport. Please make me an appointment at the Nord office on 12 January at 10 am | book «new passport» at Nord office on 2027-01-12 at 10:00
+order | hey can you get me an appointment for the car registration, thursday around 11 would be great | book «car registration» on 2026-12-31 at 11:00
+order | Book the first free appointment in January at the Nord office for a new passport | book «new passport» at Nord office between 2027-01-01 and 2027-01-31 at first
+order | Get me an appointment for a new passport some time next week in the afternoon | book «new passport» between 2026-12-28 and 2027-01-03 at afternoon
+order | I need winter tyres fitted, book the first free slot next week | book «winter tyres fitted» between 2026-12-28 and 2027-01-03 at first
+order | Book me an appointment with Dr. Klein as soon as possible | book with Dr. Klein between 2026-12-27 and 2027-06-25 at first
+order | Book my car in for a service on Tuesday at 8 | book «service car» on 2026-12-29 at 08:00
+order | Book me in with the registry office for a wedding on May 22 at 11 | book «wedding» at registry office on 2027-05-22 at 11:00
+order | Move my appointment to pick up the ID card to January 21 at 11 am | move «pick up the ID card» on 2027-01-21 at 11:00
+order | Move the appointment on January 19 to January 21 at 11 am | move was 2027-01-19 on 2027-01-21 at 11:00
+order | Push the inspection back by a week | move «inspection» by 7
+order | Bring my MOT appointment forward to Monday | move «MOT» on 2026-12-28
+order | Move my appointment for the passport to next week | move «passport» between 2026-12-28 and 2027-01-03
+order | I'd like to come in on Wednesday instead of Tuesday for my passport | move «passport» was 2026-12-29 on 2026-12-30
+order | I have already exchanged my driving licence, please cancel the appointment for it | cancel it
+order | Cancel Tuesday's appointment | cancel was 2026-12-29 it
+order | I can't make it on the 19th, cancel that one | cancel was 2027-01-19 it
+order | Extend my resident parking permit and pay the parking fine | extend «resident parking permit» + pay «parking fine»
+order | My residence permit runs out in March, please extend it | extend «residence permit»
+order | Renew my travel insurance for another year | extend «travel insurance»
+order | Pay the dog tax in 4 instalments | instal «dog tax» n 4
+order | Spread the garden waste bill over 3 months | instal «garden waste bill» n 3
+order | pay the fine in instalments | instal «fine» n ?
+order | Pay everything that is due in January but leave the rest alone | pay all month 1
+order | Pay all open bills except the rent | pay all but rent
+order | Pay all fees under 50 euros | pay «fees» all of fees under 50
+order | pay the two overdue bills | pay all late
+order | Pay the dog tax and the waste fees, but not the parking fine | pay «dog tax» and waste fees
+order | Object to the parking fine because I had a valid permit | object «parking fine»
+order | Withdraw my application for housing benefit | withdraw «application for housing benefit»
+order | Cancel my electricity contract at the end of the year | end «electricity contract» on 2026-12-31
+order | I don't need the parking space any more, cancel it | end «parking space»
+order | Give notice for my parking space as of March 31 | end «parking space» on 2027-03-31
+order | Say yes to the daycare spot they offered us | accept «daycare spot they offered us»
+order | Approve the new brake pads but turn down the wiper blades | accept «new brake pads» + decline «wiper blades»
+order | Get a visitor permit for my sister, her car is ELF-RS 505, for two days from January 16 | get «visitor permit»
+order | Order two copies of my marriage certificate | get «marriage certificate» copies 2
+order | I've lost my driving licence, order a new one | get «driving licence»
+order | Order a second key for the cellar | get «second key for the cellar»
+order | Switch me to the green tariff | get «green»
+order | Change the number plate on my parking permit to ELF-KM 88 | set «parking permit» field number plate value ELF-KM 88
+order | I have a new car with the number plate ELF-KM 88, please change it on the parking permit | set «parking permit» field number plate value ELF-KM 88
+order | Increase the advance payment for gas by 10 euros | set «gas» field advance payment value 10 dir 1
+order | Raise my monthly payment to 95 euros | set field monthly payment value 95
+order | My gas meter says 3482, please send that in | reading «gas»
+order | put my meter reading in, it's 48213 | reading
+order | Fill in the new address 7 Maple Avenue, 45999 Erlenfurt and the moving day February 1, but do not send anything yet | fill «move» [hold]
+order | We have moved to 12 Elm Street, 10115 Berlin. Please change our address | fill «move»
+order | Download the form to register a dog | download «form to register a dog»
+order | Send me last month's bill | download «bill» month 11
+order | Get me a copy of my contract | download «contract»
+order | Register my dog Bello, he is a beagle, born on 3 May 2025 | get «register dog»
+order | Add my daughter Emma, born 3 May 2019, to the health insurance | add «health insurance» with daughter
+order | Delete the message from the library and archive the one from the tax office | delete «library» + archive «tax office»
+order | Write to the tax office that our dog died in November, but only save it as a draft | write to tax office [draft]
+order | ask the council when the crane will be removed | write to council
+ask | Is the Mitte office still open on Thursday at 5 pm? | open yes «Mitte office» on 2026-12-31 at 17:00
+ask | Is the practice open on Wednesday afternoon? | open yes «practice» on 2026-12-30 in the afternoon
+ask | Until when is the Harbour Road office open on Thursdays? | open to «Harbour Road office» on Thursdays
+ask | What time do you open tomorrow | open from on 2026-12-28
+ask | can I come by on saturday morning | open yes on 2027-01-02 in the morning
+ask | Is the caretaker there on Friday at 2 pm? | open yes «caretaker» on 2027-01-01 at 14:00
+ask | When is my appointment for the driving licence? | when «driving licence»
+ask | Do I have any appointments in January? | when between 2027-01-01 and 2027-01-31
+ask | When is the plumber coming? | when «plumber»
+ask | Where do I have to go for my appointment on January 19? | where on 2027-01-19
+ask | By when do I have to pay the waste fees? | due «waste fees» to pay
+ask | How many days do I have left to appeal the fine? | due «fine» to appeal
+ask | What's the deadline for the tax return? | due «tax return»
+ask | When does my parking permit expire? | expire «parking permit»
+ask | Tell me when my certificate of good conduct will be ready | ready «certificate of good conduct»
+ask | Is my passport ready yet? | is «passport» state ready
+ask | Has my rent for December been paid? | is «rent for December» state paid
+ask | Did my payment for the dog tax go through? | is «payment for the dog tax» state paid
+ask | Which documents are still missing for my housing benefit? | missing «housing benefit»
+ask | what's still missing on my visa application? | missing «visa application»
+ask | What do I have to bring to pick up my ID card? | bring «pick up my ID card»
+ask | Who is handling my certificate of good conduct? | who «certificate of good conduct»
+ask | What's the name of the person handling my visa application? | who «visa application»
+ask | who's my case worker | who «case worker»
+ask | How far along is my claim? | state «claim»
+if | If my certificate of good conduct is ready, download it, otherwise tell me when it will be done | certificate of good conduct ; ready ; download the certificate of good conduct ; when the certificate of good conduct will be done
+if | If the invoice is paid, archive it, otherwise do nothing | invoice ; paid ; archive the invoice ; do nothing
+# what belongs to other skills
+none | Move 200 from everyday to holiday savings
+none | Pay Tilda Brandt 40 euros for the concert
+none | Pay 84.50 to Nordlys Power, reference 220931, due 19 January
+none | Set up a new monthly payment of 45 euros to Harbour Gym on day 10
+none | Cancel the payment to Vinter Insurance
+none | Put down that I gave Ollie 30 euros in cash for the flat
+none | Add an expense: tram passes, 75 euros, paid by Jonas
+none | Change the amount of the dinner at Casa Verde to 94.50
+none | Book a table for two on Friday at 7
+none | Book this from 3 to 6 July for three people
+none | Book the Boathouse from 3 to 6 July for two adults and one child
+none | Get me two adult tickets for The Salt Road on Wednesday at 20:30, seats D8 and D9
+none | When is the last showing of The Salt Road on Monday?
+none | Order two garlic breads and a coffee
+none | Order the same pizza as last time, but don't pay yet
+none | Tell them my last burger order arrived cold, but don't delete anything
+none | Add two suadero tacos to my order, no onion
+none | Change the eggs to 2
+none | Put 2 kg of potatoes on the shopping list
+none | Add it to the planner
+none | What are we having for dinner on Wednesday?
+none | What does Oskar have after lunch on Monday?
+none | When is the art club?
+none | Change Mila's lunch on Wednesday to the lasagne
+none | Please report that Mila is ill on Thursday
+none | Report an absence for Oskar on Monday, the reason is that he is ill
+none | Mila has a fever and stays at home on Tuesday
+none | Put Oskar's name down for the chess club
+none | Tell the coach that Elin won't be at swim training on Thursday because of a family wedding
+none | Freya can't come to training on Tuesday because she has a cold
+none | Who is working on Sunday?
+none | Is Tom working on Friday?
+none | Put a swim on Saturday
+none | Renew both of Théo's loans
+none | Reserve Capitaine Mirabelle volume 3
+none | Put my son and me down for the games night on the 15th
+none | Renew the cookbook please, I haven't tried half of the recipes yet
+none | Move the soup stand to In progress
+none | Move the card "Stove" to the top of the list
+none | archive flyer draft
+none | Take Sam Kowal off the generator
+none | Add "Ask for a discount" to the checklist of the generator
+none | Report this comment as spam
+none | Report the post by Fixit Deals as advertising and then block him
+none | Report back to me when it is done
+none | Accept Lena
+none | Accept Omar and decline Kofi
+none | Accept all the invitations except the website kick-off
+none | If I am free on Thursday at 1 pm, say yes to the quarterly review, otherwise say no
+none | Delete the mail from Groupon if it is unread
+none | Open the ticket New laptop for Omar, set the priority to High and press Save
+none | Apply the voucher WINTER5
+none | Apply the filter Dogs welcome
+none | Add all lamps under $29 to the cart
+none | Move the floor lamp to the bedroom
+none | Set the radiator in the living room to 22 degrees
+none | Turn down the music
+none | Turn off the ceiling light in the kitchen
+none | Is socket 4 in the bedroom switched on?
+none | When does the coffee machine come on in the morning?
+none | Set the volume to 20
+none | Extend the trip to Orchard Barn by one night
+none | Send both lighthouse pictures to Nora
+none | Put everything from 1 November into a new album called Cake day
+none | What is the second step?
+none | Who paid for the broken window?
+none | Who is in this photo?
+none | Write to Marek that we will arrive at six o'clock, but do not send it yet
+none | Get the piano tuner out of the bin
+none | Return a JSON object with the keys name and price
+none | How long do I have to send something back?
+# addresses by their shape
+address | 7 Maple Avenue, 45999 Erlenfurt | Maple Avenue ; 7 ; 45999 ; Erlenfurt
+address | Mill Lane 14 | Mill Lane ; 14
+address | Hafenstraße 31 | Hafenstraße ; 31
+address | We live at Am Stadtgraben 3, 10115 Berlin | Am Stadtgraben ; 3 ; 10115 ; Berlin
+address | 12b baker street, Norwick NK4 2BB | baker street ; 12b ; NK4 2BB ; Norwick
+address | 220 Oak Street, Springfield, IL 62704 | Oak Street ; 220 ; 62704 ; Springfield
+address | the pothole at Birkenhain 3 | Birkenhain ; 3
+address | on February 3 at 9 | null
+address | for 3 nights from July 10 | null
+address | Room 12 on the 2nd floor | null
+# every detail with its kind
+data | Get a visitor permit for my sister, her car is ELF-RS 505, for two days from January 16 | plate=ELF-RS 505, count=2(day), date=2027-01-16(start)
+data | Fill in the street Ahornallee, house number 7, postcode 45999 and town Erlenfurt | street=Ahornallee, nr=7, zip=45999, town=Erlenfurt
+data | the new address 7 Maple Avenue, 45999 Erlenfurt and the moving day February 1 | street=Maple Avenue, nr=7, zip=45999, town=Erlenfurt, date=2027-02-01(moving)
+data | My gas meter says 3 482 m³ | reading=3482(m³)
+data | Register my dog Bello, chip number 276098102345678, born on 3 May 2025 | name=Bello, chip=276098102345678, date=2025-05-03(birth)
+data | from 20 to 22 January, the car is AB12 CDE | date=2027-01-20(start), date=2027-01-22(end), plate=AB12 CDE
+data | call me on 0171 5550188 | phone=0171 5550188
+# the deed a button does
+verb | Pay now | pay
+verb | Pay in instalments | instal
+verb | Request payment plan | instal
+verb | Object | object
+verb | File an objection | object
+verb | Extend permit | extend
+verb | Return the permit | return
+verb | Withdraw application | withdraw
+verb | Cancel contract | end
+verb | Cancel appointment | cancel
+verb | Choose another time | move
+verb | Move home | -
+verb | Download PDF | download
+verb | More actions | more
+verb | ⋮ | more
+verb | Add to calendar | calendar
+verb | Save as draft | draft
+verb | Send report | send
+verb | Report damage | report
+verb | Yes, I accept the place | accept
+verb | No, thank you | decline
+verb | Continue | next
+verb | Back to my appointments | back
+verb | Change number plate | change
+verb | Book this time | book
+verb | Add a person | add
+# is it the one that is meant
+fit | register a dog // Register a dog | 1
+fit | register a dog // Deregister a dog | 0
+fit | driving licence // Exchange a driving licence | 1
+fit | ID card // Apply for a passport | 0
+fit | parking fine // Penalty charge notice | 1
+fit | gas contract // Electricity: Green Flex | 0
+fit | resident permit // Visitor parking permit | 0
+fit | daycare spot // Your place at Regenbogen daycare | 1
+# which entry of a list
+pick | new ID card // Apply for an ID card ; Pick up an ID card ; Apply for a passport | Apply for an ID card
+pick | pick up my ID card // Apply for an ID card ; Pick up an ID card ; Apply for a passport | Pick up an ID card
+pick | kitchen tap is dripping // Heating ; Water and drains ; Electricity ; Doors and windows ; Other | Water and drains
+pick | lamp is broken // Pothole ; Street lamp ; Traffic light ; Waste | Street lamp
+pick | bike was stolen // Car insurance ; Home contents insurance ; Travel insurance | Home contents insurance
+pick | water damage // Theft or burglary ; Water ; Fire ; Glass | Water
+pick | yearly inspection // Oil change ; General inspection (MOT) ; Brake check ; Air conditioning service | General inspection (MOT)
+pick | I have had a fever since Sunday // Check-up ; Flu jab ; Acute illness ; Blood test | Acute illness
+pick | dumped an old fridge // Overflowing bin ; Fly-tipping ; Missed collection | Fly-tipping
+pick | wedding // Register a birth ; Get married ; Certificates | Get married
+# opening hours
+hours | # Mitte office / Monday to Friday 08:00 to 16:00 / Thursday 08:00 to 18:00 / Saturday closed // Is the Mitte office open on Saturday? | No
+hours | # Opening hours / Mon–Thu 8–16 / Fri 8–12 // Are you open on Friday at 1 pm? | No
+hours | # Opening hours / Mon–Thu 8–16 / Fri 8–12 // Are you open on Tuesday at 3 pm? | Yes
+hours | # Opening hours / Mon, Tue 9 am – 12 noon and 2 – 6 pm / Wed closed // Are you open on Tuesday at 1 pm? | No
+hours | # Opening hours / Mon, Tue 9 am – 12 noon and 2 – 6 pm / Wed closed // Is the office open on Tuesday afternoon? | Yes
+hours | # Opening hours / Mon–Fri 7:30–17:00, Sat 8–12 // When do you close on Saturday? | 12:00
+hours | # Nord office / Wednesday closed / # Mitte office / Wednesday 08:00 to 16:00 // Is the Nord office open on Wednesday? | No
+hours | # Nord office / Wednesday closed / # Mitte office / Wednesday 08:00 to 16:00 // Is the Harbour office open on Wednesday? | elsewhere
+hours | * Caretaker / Office hours: Mon, Wed 7:30 – 9:00, Fri 13:00 – 15:00 // Is the caretaker there on Friday at 2 pm? | Yes
+order | We are moving to Lindenweg 12, 45998 Erlenfurt on March 1, please tell the supplier | fill «move»
+order | The water in the shower has been brown since this morning, let the landlord know please | report «water has been brown» to landlord near the shower
+order | Cancel my appointment for tomorrow and book a new one for next week | move was 2026-12-28 between 2026-12-28 and 2027-01-03 it
+order | I sold the Honda to Ray Dunn on December 20, please report the sale | get «sale»
+order | I lost my driver's license, order a replacement | get «driver's license»
+order | cancel both appointments | cancel all
+order | Pay the bill that's due next week | pay all until 2027-01-03
+order | the invoice 4471 is wrong, dispute it | object «invoice 4471»
+order | My tap drips. Can you send a plumber? | report «tap drips»
+order | Don't pay the parking fine, object to it | object «parking fine»
+order | Pay the dog tax, but don't pay yet | pay «dog tax» [hold]
+order | Renew my passport and my ID card | extend «passport» + extend «ID card»
+order | Download the notice about the dog tax and pay it | download «notice about the dog tax» + pay «dog tax»
+order | My name is Jana Hartmann and I'd like an appointment for a passport on January 14 at 9 | book «passport» on 2027-01-14 at 09:00
+order | I need to see an adviser about a mortgage next Tuesday at 10 | book «mortgage» with adviser on 2027-01-05 at 10:00
+order | Swap my appointment on Thursday for one on Friday | move was 2026-12-31 on 2027-01-01
+answer | # Your visit / Thursday 14 January, between 10 and 12 / Technician: K. Brandt // Who is the technician? | K. Brandt
+answer | # Broken window / Waiting for documents / Please send us the invoice of the glazier and two photos of the damage. // What is still missing for the broken window? | invoice of the glazier and two photos of the damage
+answer | # Service charges 2025 / To be paid by 31 January 2027 // When do I have to pay the service charges? | 31 January 2027
+answer | # Service charges 2025 / To be paid by 31 January 2027 // Until when can I object to the service charges? | null
+answer | # Certificate of good conduct / In progress / Expected to be ready on 8 January 2027 // Is my certificate of good conduct ready? | No, it says: “In progress”
+answer | # Blood test / Results are in / Your iron is a little low, no treatment is needed. // Are my blood results back? | Yes, it says: “Results are in”
+fit | check-up // Skin check | 0
+fit | check-up // Check-up | 1
+fit | inspection // General inspection (MOT) | 1

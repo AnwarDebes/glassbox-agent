@@ -1,0 +1,128 @@
+# sentence | reading (see week_test.cjs)
+What does Mila have first on Tuesday? | ASK what: - Tue first who Mila own3
+What's my first lesson tomorrow? | ASK what: - Thu=2026-12-31 first me (lesson) own4
+Which lesson comes last on Thursday? | ASK what: - Thu last (lesson) own4
+What do we have third period on Monday? | ASK what: - Mon nth 3 me (lesson) own5
+What has Tom got after the break on Wednesday? | ASK what: - Wed after break who Tom (lesson) own3
+What comes before PE on Tuesday? | ASK what: - Tue before pe (lesson) own3
+What have I got at half past ten on Monday? | ASK what: - Mon at at 630 me own3
+What does Mila have between 10 and 12 on Tuesday? | ASK what: - Tue at between 600 who Mila own3
+When's her first lesson on Monday? | ASK when: - Mon first (lesson) own4
+When does school start on Monday? | ASK begin: - Mon (lesson) own3
+What time is Ben done on Friday? | ASK end: - Fri who Ben own2
+Until when do I work on Saturday? | ASK end: - Sat me (shift) own3
+From when is the pool open on Sunday? | ASK begin: pool Sun (open) own3
+Are you open on Sundays? | ASK open: - Sun (open) own3
+What are your opening hours on Friday? | ASK hours: - Fri (open) own3
+Does Oskar have PE on Wednesday? | ASK has: pe Wed who Oskar (lesson) own2
+Has Oskar got a test on Friday? | ASK has: test Fri who Oskar (lesson) own3
+Do I have a shift on Sunday? | ASK has: - Sun me (shift) own3
+Am I off on Friday? | ASK off: - Fri me own3
+Is Tom free after lunch on Tuesday? | ASK off: - Tue after lunch who Tom (lesson) own4
+Is Saturday evening still free? | ASK off: - Sat evening own4
+Is there a free period on Wednesday? | ASK off: - Wed (lesson) own3
+Which room is history in on Tuesday? | ASK where: history Tue (lesson) own2
+What's on in hall 1 on Monday? | ASK what: - Mon in hall 1 own2
+Who teaches chemistry? | ASK who: chemistry (lesson) own0
+Who is on the late shift on Friday? | ASK who: - Fri late (shift) own4
+Who is off on Wednesday? | ASK who/off: - Wed own3
+Whose turn is it to cook on Tuesday? | ASK who: - Tue (meal) own3
+Is anybody serving on Thursday? | ASK has: - Thu (meal) own3
+How many lessons does Mila have on Friday? | ASK count: - Fri who Mila (lesson) own3
+How many hours do I work this week? | ASK count: - week0 me (shift) hours own3
+How many people are eating on Saturday evening? | ASK count: - Sat evening (meal) people own4
+How often did I go for a walk this week? | ASK count: walk week0 me times own2
+What's for dinner on Wednesday? | ASK what: - Wed dinner (meal) own4
+What are we eating at the weekend? | ASK what: - Sat,Sun me (meal) own3
+What did we have last Thursday? | ASK what: - Thu=2026-12-24 me own2
+What are we cooking on Wednesday next week? | ASK what: - Wed+1 week+1 me (meal) own3
+What did I choose for Tuesday? | ASK what: - Tue me chosen own2
+What is Mila having for lunch on Wednesday? | ASK what: - Wed lunch who Mila (meal) own4
+Have I already chosen something for Friday? | ASK has: - Fri me chosen own2
+On which evening is nothing planned yet? | ASK day/free: - evening own3
+Which day has no dinner yet? | ASK day/without: - dinner (meal) own3
+Which days am I off next week? | ASK day/free: - week+1 me own4
+Which day has the most lessons? | ASK day/most: - (lesson) own2
+Which jobs are still open on Friday? | ASK day/free: - Fri own4
+On which days do I rest? | ASK day/free: - me own1
+Which days did I skip the walk? | ASK day/not: walk me own1
+When is the maths test? | ASK when: maths test (lesson) own1
+When is the art club? | ASK when: art club (lesson) own1
+When is my next shift? | ASK when: - next me (shift) own1
+When is the library closed? | ASK day/free: library (open) own2
+Is the late shift on Friday cancelled? | ASK state: - Fri late (shift) own4
+Did I read on Tuesday? | ASK has: read Tue me own2
+Put the chickpea curry on Sunday evening | DO put: chickpea curry Sun evening
+Put this on the plan for Friday lunch | DO put: it Fri lunch
+Schedule a rest day on Friday | DO put: rest Fri
+Add watering the garden on Sunday | DO put: watering garden Sun
+Put "Fetch the parcel" on Friday | DO put: fetch parcel Fri
+Move the salmon to Sunday evening | DO move: salmon > - Sun evening
+Move Friday's easy run to Saturday | DO move: easy run Fri > - Sat
+Move the long run from Sunday to Saturday | DO move: long run Sun > - Sat
+Make the risotto on Friday instead of Wednesday | DO move: risotto Wed > - Fri
+Move Tuesday's dinner to Thursday | DO move: - Tue dinner > - Thu
+Bring the long run forward to Saturday | DO move: long run > - Sat
+Swap Tuesday and Thursday dinner | DO swap: - Tue dinner <> - Thu dinner
+swap mon and wed lunch | DO swap: - Mon lunch <> - Wed lunch
+Swap the salmon with the tacos | DO swap: salmon <> tacos
+Swap my Thursday shift with Olaf's Friday shift | DO swap: - Thu <> - Fri who Olaf
+Take Thursday's lunch off the plan | DO off: - Thu lunch
+Remove the shakshuka from the plan | DO off: shakshuka
+We don't need dinner on Friday | DO off: - Fri dinner
+Take the long run off this week's plan | DO off: long run
+Take me off the early shift on Thursday | DO off: - Thu early
+Put me down for the late shift on Tuesday | DO sign: - Tue late
+I can do the night shift on Friday | DO sign: - Fri night
+Choose the vegetarian lunch for Mila on Wednesday and Thursday | DO choose: vegetarian Wed,Thu lunch who Mila
+Change Oskar's lunch on Wednesday to the lasagne | DO choose: lasagne Wed lunch who Oskar
+Oskar should get the pizza without ham on Friday | DO choose: pizza not ham Fri who Oskar
+Order the soup from Monday to Wednesday | DO choose: soup Mon,Tue,Wed
+No lunch for me on Friday | DO none: - Fri lunch
+Something vegan on Monday, but no soup | DO choose: vegan not soup Mon
+For Tuesday I want the soup | DO choose: soup Tue
+There will be eight of us on Saturday evening | DO people: - Sat evening n8
+We are six for dinner on Friday | DO people: - Fri dinner n6
+Make Sunday's supper for eight | DO people: - Sun dinner n8
+Two more people are coming on Friday evening | DO people: - Fri evening more2
+Show me the lentil soup for 6 people | DO people: lentil soup n6
+Make it six servings | DO people: it n6
+Double the recipe | DO people: it x2
+I did the intervals on Tuesday, tick them off | DO tick: intervals Tue
+Mark Monday's workout as done | DO tick: - Mon
+Untick the walk on Monday | DO untick: walk Mon
+If nothing is planned for Saturday, put yoga there, otherwise leave it alone | DO put: yoga Sat only empty
+We are invited on Friday, so please move the salmon to Sunday evening | DO move: salmon > - Sun evening
+Swap Monday's and Wednesday's dinner, but leave the breakfasts where they are | DO swap: - Mon dinner <> - Wed dinner guard the breakfasts
+We are away on Friday. Please take dinner off the plan that day. | DO off: - Fri dinner
+Book me in for the spin class on Thursday | DO sign: spin Thu
+Reserve a place in pilates on Tuesday | DO sign: pilates Tue
+Cancel my spot in Thursday's pilates | DO off: pilates Thu
+Take the tacos off Friday and put the soup there instead | DO choose: soup Fri
+Swap lunch and dinner on Tuesday | DO swap: - Tue lunch <> - Tue dinner
+Postpone the tempo run by one day | DO move: tempo run > -
+Bring forward the long run to Friday | DO move: long run > - Fri
+I want to run on Wednesday instead of Tuesday | DO move: run Tue > - Wed
+Let's skip dinner on Saturday, we are out | DO off: - Sat dinner
+We're having guests on Saturday, make dinner for 10 | DO people: - Sat dinner n10
+I took my vitamin D this morning, tick it off | DO tick: vitamin d Wed=2026-12-30 morning
+Mark the tablets as taken this morning | DO tick: tablets Wed=2026-12-30 morning
+Put Ann down for the dishes on Tuesday | DO sign: dishes Tue who Ann
+Is tomorrow a rest day? | ASK day/free: - Thu=2026-12-31 own3
+What is in B12 at 9 on Monday? | ASK what: - Mon at at 540 in B12 own3
+whats for dinner on wed | ASK what: - Wed dinner (meal) own4
+I'd like to know what's for dinner tomorrow | ASK what: - Thu=2026-12-31 dinner me (meal) own4
+do we have anything planned for friday night | ASK has: - Fri night me own4
+take the yoga off sat | DO off: yoga Sat
+The pasta should be on Tuesday | DO put: pasta Tue
+Can the long run go on Saturday? | DO put: long run Sat
+Lasagne on Friday | DO choose: lasagne Fri
+We want pizza on Saturday | DO choose: pizza Sat
+Have the soup on Monday and the stew on Wednesday | DO choose: soup Mon
+Friday's dinner should be for five | DO people: - Fri dinner n5
+Change the number of people for Sunday lunch to 7 | DO people: - Sun lunch n7
+Mila isn't eating at school on Thursday | DO none: - Thu who Mila
+Put piano on Wednesday | DO put: piano Wed
+Move the trip to Leeds to Thursday | DO move: trip leeds > - Thu
+Swap the salmon with dill potatoes on Friday with the banana pancakes on Sunday | DO swap: salmon dill potatoes Fri <> banana pancakes Sun
+Is there overnight oats on Monday? | ASK has: overnight oats Mon own2
