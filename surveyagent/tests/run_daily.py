@@ -6,6 +6,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 HERE = Path(__file__).parent; sys.path.insert(0, str(HERE))
 os.environ.setdefault("TSETLIN_ARGS", '--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"')  # nothing leaves this computer
+os.environ.setdefault("TSETLIN_DAY", "2026-12-27T10:00")  # a Sunday; with another day the same orders show whether the agent can count days (TSETLIN_DAY="" is the real clock)
 from rig import Rig, serve
 
 RUN = """async ([text, tabId]) => { globalThis.GBX_TRACE = 1; E.limits('bypass'); const x = await E.run(text, {tabId, mode: 'fast', timeout: 3}); const s = E.tasks[0].steps.find(s => s.st && s.st.map);

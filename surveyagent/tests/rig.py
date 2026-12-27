@@ -4,6 +4,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 EXT = os.environ.get("TSETLIN_EXT") or str(HERE / "extension")  # another copy can be tested while this one is being worked on
+# the lists with weekdays and dates mean the same on every day of the year: pages and agent believe that it is this day (TSETLIN_DAY="" is the real clock)
+CLOCK = """() => { if (globalThis.gbxDay_) return; globalThis.gbxDay_ = 1; const R = Date, off = new R('%s').getTime() - R.now(), P = new Proxy(R, {construct: (t, a, n) => a.length ? Reflect.construct(t, a, n === P ? t : n) : new R(R.now() + off),
+  apply: () => new R(R.now() + off).toString(), get: (t, k) => k === 'now' ? () => R.now() + off : t[k]}); globalThis.Date = P; }"""
 RESET = """f => { E.tasks.filter(t => !t.ended).forEach(t => E.stop(t)); E.tasks = []; E.facts = f; E.rules = ''; E.autos = []; E.plans = []; E.inbox = []; E.sites = {}; E.ways = []; E.troubles = []; E.docs = []; E.apps = []; E.likes = []; taste = null;
   Object.assign(E.set, {mode: 'fast', ...gbxPreset('careful'), brain: 'tm', real: true, timeout: 6, notify: false}); E.set.guard.cookies = 'ask'; E.tally = {day: '', n: 0}; E.changed(); }"""
 
@@ -37,11 +40,14 @@ class Rig:
     def __init__(self, pw, folder=None, shown=False, size=(1280, 900)):
         self.dead = []  # workers that were killed: the driver may go on listing them, and they never answer again
         self.line = None  # a direct line to a worker that came back while the driver did not notice
+        self.clock = CLOCK % os.environ["TSETLIN_DAY"] if os.environ.get("TSETLIN_DAY") else ""
         self.pw, self.folder, self.shown, self.size, self.mine = pw, folder or tempfile.mkdtemp(prefix="gbx-"), shown, size, not folder
 
     async def start(self):
         self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]}, timezone_id=os.environ.get("TSETLIN_TZ") or None,
             args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]) + shlex.split(os.environ.get("TSETLIN_ARGS", "")))
+        if self.clock:
+            await self.ctx.add_init_script(f"({self.clock})()")
         for _ in range(100):
             if self.ctx.service_workers:
                 break
@@ -65,6 +71,8 @@ class Rig:
             try:
                 alive = [w for w in self.ctx.service_workers if w not in self.dead]
                 if alive:
+                    if self.clock:
+                        await alive[-1].evaluate(self.clock)
                     return await alive[-1].evaluate(what, arg)
                 if self.dead and k % 10 == 9:
                     return await self.direct(what, arg)
