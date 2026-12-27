@@ -1,0 +1,876 @@
+## how much is in it (balance of {x})
+type: money
+ask: what is the balance of {x} ; how much money is in my {x} ; how much have I got in {x} ; how much do I have left on {x} ; what's in the {x} account right now ; am I in the red on {x} ; is my {x} overdrawn ; what does {x} stand at ; how are we doing for money in {x} ; is there enough in {x} to pay {n} ; check the funds in {x} ; what's my bank balance ; how much cash is sitting in {x} ; how much credit is still on my {x} ; has {x} gone below zero ; what's left on the gift card from {x} ; am I skint or is there something in {x} ; what has the club got in {x}
+page: balance ; current balance ; available balance ; account balance ; present balance ; card balance ; available funds ; money available ; available to spend ; your balance is {v} ; you have {v} available ; {v} in your account ; balance on {d} ; closing balance ; cleared balance ; cash at bank ; funds held ; in credit by {v} ; overdrawn by {v} ; credit remaining
+kept: accounts ; my accounts ; account overview ; account summary ; statements ; wallet ; dashboard ; treasurer's report ; gift cards
+not: opening balance ; credit limit ; statement balance ; minimum payment ; pending ; balance transfer
+## how much went on it (spent on {x} in {d})
+type: money
+ask: how much did I spend on {x} in {d} ; what have we spent on {x} since {d} ; how much went on {x} {d} ; what did {x} set me back in {d} ; how much have I blown on {x} {d} ; add up what I paid for {x} in {d} ; my {x} spending for {d} ; what were our {x} costs in {d} ; did we spend a lot on {x} in {d} ; how much of my money goes on {x} ; {x} expenses {d} ; what am I paying out for {x} each month ; how expensive was {x} for us in {d} ; where did all the {x} money go in {d} ; tally up {x} for {d} ; how much have we handed over to {x} since {d} ; total of the {x} receipts from {d} ; did {x} cost more in {d} than usual
+page: total spent ; spent this month ; spent so far ; you spent {v} on {x} ; {v} spent on {x} ; spending on {x} ; total spend ; money out ; paid out ; outgoings ; expenditure ; outlay ; total expenses ; category total ; {x} total ; month to date ; year to date ; total for {d} ; {v} across {n} transactions ; total debits
+kept: spending ; spending by category ; insights ; trends ; reports ; transactions ; statements ; income and expenditure ; where my money goes
+not: money in ; budget ; left to spend ; average spend ; spending limit ; minimum spend
+## my debt to someone (what I owe {p})
+type: money
+ask: what do I owe {p} ; how much do I still owe {p} ; do I owe {p} anything ; how much should I give back to {p} ; what's my debt to {p} ; how much do I have to pay {p} back ; what does {p} get from me ; what should I send {p} to be even ; how much did {p} lay out for me ; what do I need to transfer to {p} ; how much is {p} waiting for from me ; is there anything outstanding from me to {p} ; how much am I in the hole with {p} ; how much have I borrowed off {p} ; what's my tab with {p} ; {p} wants money from me, how much ; what's left for me to pay {p} for {x} ; how much must I reimburse {p}
+page: you owe {p} {v} ; you owe ; you still owe {v} ; total you owe ; amount owed ; {p} is owed {v} ; {p} lent you {v} ; you borrowed ; pay {p} {v} ; to pay ; your debts ; in debt to {p} ; outstanding to {p} ; your balance with {p} ; payable to {p} ; repay {v} ; {v} to pay back ; you are {v} short ; IOU {v} ; amount to transfer
+kept: balances ; friends ; settle up ; group balances ; who owes whom ; shared expenses ; debts ; activity ; my tab
+not: owes you ; you are owed ; you get back ; you lent ; group total ; settled
+## what I get back from someone (what {p} owes me)
+type: money
+ask: what does {p} owe me ; how much do I get back from {p} ; does {p} still owe me money ; what am I owed by {p} ; how much did I lend {p} ; how much has {p} got to give me ; what should {p} be paying me ; what's still to come from {p} ; is {p} in debt to me ; what can I ask {p} for ; how much money of mine has {p} got ; did {p} pay me everything or is there some left ; how much is {p} short ; amount {p} needs to send me ; how much did I put down for {p} ; {p} owes me for {x}, how much ; has {p} got a tab with me ; what do I collect from {p}
+page: {p} owes you {v} ; owes you ; you are owed ; owed to you ; you get back {v} ; gets back ; you lent {v} ; {p} borrowed {v} from you ; {p} pays you {v} ; to receive ; to collect ; due to you ; due from {p} ; outstanding from {p} ; request {v} from {p} ; receivable ; money owed to me ; you will receive {v} ; {p} has still to pay {v} ; your credit with {p}
+kept: balances ; friends ; settle up ; group balances ; requests ; shared expenses ; who owes what ; debtors ; money lent
+not: you owe ; you borrowed ; your share ; {p} is owed ; total owed ; {p} paid
+## are we even (settled up with {p})
+type: yesno
+ask: am I settled up with {p} ; are {p} and I even ; are we square, {p} and me ; am I quits with {p} ; is everything paid between me and {p} ; have I paid {p} back in full ; are all my debts with {p} cleared ; is there anything left to sort out with {p} ; does {p} still want money from me or not ; is it zero between {p} and me ; are me and {p} all good on money ; are the accounts with {p} closed ; do {p} and I have anything open ; check that {p} and I are straight ; have I got a clean slate with {p} ; nothing owing between {p} and us, right ; did we clear everything with {p} ; are we done paying each other, {p} and I
+page: yes: you are settled up ; yes: all settled up ; yes: you and {p} are all settled ; yes: all square ; yes: no outstanding balances ; yes: nothing to settle ; yes: no debts ; yes: everyone is even ; yes: paid back in full ; yes: you owe nothing ; yes: balance cleared ; no: you owe {p} {n} ; no: {p} owes you {n} ; no: not settled yet ; no: outstanding balance ; no: unsettled expenses ; no: open balance ; no: {n} still to settle ; no: partly repaid ; no: waiting for {p} to pay
+kept: balances ; friends ; group balances ; who owes whom ; debts ; activity ; shared expenses ; overview
+not: settle up ; settlement date ; show settled expenses ; settlement fee ; settings
+## who laid out the money (who paid for {x})
+type: person
+ask: who paid for {x} ; who picked up the bill for {x} ; who put down the money for {x} ; who covered {x} ; who bought {x} ; whose card did {x} go on ; who forked out for {x} ; who treated us to {x} ; who fronted the cash for {x} ; who got {x} last time ; did {p} pay for {x} or somebody else ; who footed the bill for {x} ; find the payer of {x} ; who do we owe for {x} ; who settled up at the till for {x} ; who shelled out for {x} ; who picked up the tab for {x} ; out of whose pocket was {x}
+page: paid by ; paid by {v} ; {v} paid ; {v} paid for {x} ; paid for by {v} ; payer ; who paid ; bought by ; purchased by ; covered by {v} ; payment by {v} ; spent by ; expense by {v} ; ordered by ; cardholder ; account holder ; advanced by ; funded by ; {v} picked up {x} ; courtesy of {v}
+kept: expense details ; expenses ; activity ; transactions ; receipt ; group ; history ; payment details
+not: added by ; paid to ; payee ; approved by ; split between ; paid for
+## how was the bill divided (split of {x})
+type: list
+ask: how was {x} split ; how did we divide {x} ; who pays what for {x} ; was {x} shared equally ; who is in on {x} ; did we go halves on {x} ; did we go Dutch on {x} ; between how many of us was {x} shared ; who chipped in for {x} ; what does everyone pay for {x} ; was {x} fifty-fifty ; breakdown of {x} by person ; who got charged for {x} ; how are the costs of {x} shared out ; did everybody pay the same for {x} ; which of us is {x} for ; how did they carve up {x} ; am I included in {x}
+page: split ; split equally ; split between {v} ; split among {v} ; split by shares ; split by percentage ; split unequally ; shared by ; shared between {v} ; divided between ; exact amounts ; {n} each ; half each ; for whom ; participants ; people involved ; who is included ; everyone's share ; cost split ; {v} take part
+kept: expense details ; split options ; breakdown ; expenses ; edit expense ; group ; receipt ; activity ; cost sharing
+not: split payment ; pay in instalments ; paid by ; split order ; split shipment ; split view
+## one person's part (share of {p} in {x})
+type: money
+ask: what is {p}'s share of {x} ; how much does {p} pay for {x} ; how much of {x} falls on {p} ; what's my cut of {x} ; how much was my bit of {x} ; how much is {x} each ; what does {x} come to per head ; how much is {p} in for on {x} ; what portion of {x} goes to {p} ; how much did {p} have to chip in for {x} ; {p}'s contribution to {x} ; what do I put in for {x} ; how much did {x} cost {p} in the end ; what is {p} down for on {x} ; how much per person was {x} ; what's my half of {x} ; how much of {x} is mine to pay ; part of {p} in the {x} bill
+page: your share ; share ; {p}'s share ; individual share ; your part ; portion ; contribution ; your contribution ; {p} owes {v} ; {v} for {p} ; cost per person ; per person ; {v} per head ; {v} each ; each pays {v} ; you pay {v} ; your half ; amount per member ; cost per household ; pro rata share
+kept: expense details ; split ; breakdown ; group ; balances ; cost sharing ; members ; summary
+not: total ; total amount ; share this ; share link ; share price ; paid by
+## day of buying (when {x} was bought)
+type: date
+ask: when did I buy {x} ; on what day was {x} bought ; how long ago did I get {x} ; when did I order {x} ; what's the purchase date of {x} ; how old is my {x} ; when did we pick up {x} ; in which month did I get {x} ; which year was {x} bought ; when was the order for {x} placed ; what date is on the receipt for {x} ; was {x} bought before {d} ; did I get {x} in {d} ; how long have I had {x} ; since when do we own {x} ; when did {p} purchase {x} ; when did I last stock up on {x} ; I've forgotten when I got {x}
+page: order date ; ordered on {v} ; order placed ; placed on {v} ; date ordered ; date of order ; purchase date ; date of purchase ; purchased on {v} ; bought on {v} ; you bought this on {v} ; you last bought this {v} ; transaction date ; receipt date ; date of sale ; sold on {v} ; date acquired ; first ordered ; in your library since {v} ; owned since {v}
+kept: my orders ; order history ; purchase history ; order details ; receipts ; past orders ; previous purchases ; buy again
+not: delivery date ; dispatch date ; release date ; date first available ; best before ; expiry date
+## day of paying (when {x} was paid)
+type: date
+ask: when did I pay {x} ; when was {x} paid ; when did the money for {x} go out ; when did {x} leave my account ; which day was {x} taken ; when did they charge me for {x} ; how long ago did I pay for {x} ; what day did {x} go through ; date of payment for {x} ; when did {p} pay {x} ; did I pay {x} before {d} ; when did the direct debit for {x} go out ; when was the {x} bill settled ; on which day was {x} debited ; when did the check for {x} clear ; was {x} paid in {d} ; when did I send off the money for {x} ; when did {x} come off my card
+page: payment date ; date paid ; date of payment ; paid on {v} ; payment received on {v} ; payment made {v} ; transaction date ; posting date ; posted on {v} ; value date ; booked on {v} ; debited on {v} ; charged on {v} ; taken on {v} ; collected on {v} ; processed on {v} ; settled on {v} ; cleared on {v} ; money left your account on {v} ; receipt dated {v}
+kept: transactions ; payment history ; billing history ; statements ; receipts ; invoices ; direct debits ; account activity
+not: due date ; pay by ; invoice date ; next payment ; scheduled for ; pending
+## last time they got money (day of the last payment to {x})
+type: date
+ask: when did I last pay {x} ; when was my last payment to {x} ; how long is it since I paid {x} ; when did {x} last take money from me ; when did {x} last get anything from me ; when was the most recent transfer to {x} ; last time I sent money to {x} ; when did {x} last charge my card ; have I paid {x} since {d} ; when was the last standing order to {x} ; how many weeks since {x} had money off me ; did {x} get this month's money yet ; when did we last settle with {x} ; latest {x} payment, which day ; has {x} been paid lately ; when did the rent last go to {x} ; on what date did I top up {x} last ; is it a while since we paid {x}
+page: last payment ; last paid ; last paid on {v} ; last payment date ; date of last payment ; last payment received {v} ; your last payment was on {v} ; most recent payment ; latest payment ; previous payment ; last transfer ; last transaction ; last sent {v} ; last charged {v} ; last billed {v} ; last debit ; last collection ; last top-up ; last donation ; last used {v}
+kept: payment history ; payees ; recipients ; transactions ; billing ; standing orders ; account activity ; people I pay
+not: next payment ; first payment ; last day to pay ; final payment ; last statement ; last login
+## what they got last time (amount of the last payment to {x})
+type: money
+ask: how much did I pay {x} last time ; what was my last payment to {x} ; what was the last amount sent to {x} ; how much did {x} take off me last ; what did I give {x} last month ; how big was the latest payment to {x} ; what did the last {x} bill come to ; how much was {x} the last time round ; how much went to {x} most recently ; what figure did I transfer to {x} last ; what was I charged by {x} last time ; did I pay {x} {n} last time ; was the last {x} payment more than usual ; previous {x} payment ; what did we end up paying {x} in {d} ; how much did {x} cost when I last paid ; the sum I last sent {x} ; how much was my last top-up for {x}
+page: last payment ; last payment amount ; last payment of {v} ; last amount paid ; last time you paid {v} ; most recent payment ; previous payment ; previous amount ; last bill ; previous bill ; last invoice ; last charge ; latest charge ; last transfer ; last debit {v} ; you paid {v} ; you sent {v} ; amount paid ; payment received {v} ; thank you for your payment of {v}
+kept: payment history ; billing ; payees ; transactions ; statements ; my bills ; activity ; receipts
+not: amount due ; next payment ; minimum payment ; total paid to date ; estimated bill ; last four digits
+## next thing to pay (what is due next)
+type: text
+ask: what is due next ; what do I have to pay next ; which bill is coming up ; what's the next thing to go out ; anything I need to pay soon ; what payments are coming up ; what's coming out of my bank next ; which bill comes first ; have I got any bills to pay before {d} ; what's still to go out {d} ; are any payments planned ; what do I need to keep money back for ; upcoming bills ; what is about to be charged ; what have I got to pay by the end of {d} ; what's next in line to be paid ; what money leaves us in {d} ; is something falling due {d}
+page: next payment ; next payment due ; next bill ; due next ; due soon ; due this week ; coming up ; upcoming payments ; upcoming bills ; scheduled payments ; planned payments ; future payments ; expected payments ; payments due ; bills to pay ; going out soon ; still to come ; {v} is due on {d} ; {v} due in {n} days ; your next payment is {v}
+kept: bills ; upcoming ; scheduled ; calendar ; payments ; direct debits ; regular payments ; dashboard ; reminders
+not: overdue ; past due ; last payment ; recent transactions ; next statement ; money in
+## last day to pay (when {x} is due)
+type: date
+ask: when is {x} due ; by when do I have to pay {x} ; what's the deadline for paying {x} ; how long have I got to pay {x} ; when does {x} have to be paid ; what day does {x} go out ; when do they take {x} ; how many days until {x} is due ; what's the last day I can pay {x} ; am I late with {x} ; can {x} wait until {d} ; do I have to pay {x} before {d} ; when do they want the money for {x} ; until when can I leave {x} ; is {x} overdue ; when should the {x} money be in ; due date {x} ; remind me when {x} needs paying
+page: due date ; due {v} ; due by {v} ; due in {v} ; payment due ; pay by {v} ; please pay by {v} ; please pay before {v} ; payable by {v} ; payable on or before {v} ; to be paid by {v} ; no later than {v} ; must reach us by {v} ; payment deadline ; last date for payment ; latest payment date ; payment terms ; will be taken on {v} ; we will collect on {v} ; collection date
+kept: bills ; invoices ; bill details ; billing ; statement ; payments ; upcoming payments ; rates and taxes ; my account
+not: amount due ; bill date ; date of issue ; items due back ; return by ; delivery due
+## has it been paid (is {x} paid)
+type: yesno
+ask: is {x} paid ; did I pay {x} ; have I already paid for {x} ; has {x} been taken care of ; did the payment for {x} go through ; is {x} still open ; do I still have to pay {x} ; has {p} paid {x} yet ; is {x} outstanding ; did {x} go out of my account ; have we dealt with the {x} bill ; is there anything left to pay on {x} ; did they get my money for {x} ; can I tick off {x} ; am I up to date with {x} ; has the cheque for {x} been cashed ; did I forget to pay {x} ; was {x} settled in {d}
+page: yes: paid ; yes: paid in full ; yes: paid on {d} ; yes: payment received ; yes: payment successful ; yes: settled ; yes: nothing to pay ; yes: no payment due ; yes: thank you for your payment ; yes: your account is up to date ; no: unpaid ; no: not yet paid ; no: due ; no: overdue ; no: past due ; no: outstanding ; no: awaiting payment ; no: payment failed ; no: part paid ; no: pay now
+kept: bills ; invoices ; payment history ; my orders ; transactions ; billing ; bookings ; fees ; my account
+not: paid by ; prepaid ; paid parking ; draft ; refunded ; paid holiday
+## amount of a bill (how much {x} is)
+type: money
+ask: how much is the {x} bill ; what do I have to pay for {x} {d} ; what does {x} come to {d} ; how high is {x} this time ; how much will they take for {x} ; how much do they want for {x} ; what's the damage on {x} ; what was I billed for {x} ; amount of the {x} invoice ; did {x} go up ; is {x} more than last time ; how much is due on {x} ; what do I need to cough up for {x} ; what is the {x} charge for {d} ; how much are we paying for {x} now ; what's on the {x} bill ; how much rent is it in {d} ; how big a bill did {x} send
+page: amount due ; total due ; balance due ; sum due ; total now due ; amount payable ; amount owing ; total to pay ; please pay {v} ; {v} due {d} ; your bill ; your bill is {v} ; bill total ; bill amount ; this month's bill ; invoice total ; current charges ; new charges ; total charges ; charge for this period
+kept: bills ; billing ; invoices ; current bill ; view bill ; statements ; my bills ; payments ; account summary
+not: minimum payment ; previous balance ; last payment ; subtotal ; estimated bill ; VAT
+## number of the bank account (account number)
+type: code
+ask: what's my account number ; where do I find my account number ; what are my bank details ; what do I give people so they can pay me ; what's the IBAN of {x} ; sort code for {x} ; routing number and account number ; I need the number of my {x} account ; which account do I pay into for {x} ; what digits do I need for a transfer to {x} ; where should I send the money for {x} ; {x} bank details ; read me my account details ; what do I put on the standing order to {x} ; what's my full account number, not just the last four ; into which account does the {x} fee go ; how do I pay {x} by bank transfer ; number of the club's account
+page: account number ; account no. ; a/c no. ; acct # ; sort code ; IBAN ; BIC ; routing number ; your account number is {v} ; account ending in {v} ; current account {v} ; checking account {v} ; savings account {v} ; bank account ; bank details ; account details ; our bank details are {v} ; pay into account {v} ; transfer to {v} ; beneficiary account
+kept: account details ; bank details ; statements ; how to pay ; payment information ; account information ; my profile ; donate ; receive money
+not: card number ; customer number ; order number ; invoice number ; meter number ; phone number
+## number they know me by (customer number with {x})
+type: code
+ask: what's my customer number with {x} ; what number am I at {x} ; my {x} client number ; which number do I quote when I ring {x} ; account number on my {x} bill ; how do they find me in the system at {x} ; {x} wants my reference, what is it ; what's my membership number ; number on my library card ; what's my {x} ID ; policy number for {x} ; which customer reference do I have at {x} ; my reference with the council ; what's the number of my {x} contract ; what do I type in where {x} asks for a customer number ; member number {x} ; I can't find my {x} number ; what am I registered under at {x}
+page: customer number ; customer no. ; customer ID ; customer reference ; your customer number is {v} ; account number ; account reference ; client number ; client ID ; member number ; member ID ; membership no. ; membership number ; subscriber number ; contract number ; policy number ; library card number ; borrower number ; your reference ; please quote {v} when you contact us
+kept: my account ; my details ; profile ; membership ; my card ; bill ; welcome letter ; contract details ; contact us
+not: order number ; invoice number ; customer service number ; sort code ; meter number ; number of members
+## most I can put on the card (limit of the card)
+type: money
+ask: what's the limit on my card ; what's my credit limit ; how much can I put on the {x} card ; how high is my limit ; how much am I allowed to spend with {x} ; how far can I go on {x} ; is {n} over my limit ; can I spend {n} on my card ; what's the cap on {x} ; how much credit did they give me ; ceiling on my credit card ; how much can I pay contactless ; how large a purchase can I make with {x} ; what's the most {x} lets me charge ; at what amount does my card stop working ; did they raise my limit on {x} ; what have I set as the spending limit on {x} ; daily card limit
+page: credit limit ; card limit ; spending limit ; limit ; total credit limit ; your credit limit is {v} ; credit line ; total line of credit ; approved limit ; agreed limit ; daily limit ; daily purchase limit ; monthly limit ; contactless limit ; online payment limit ; limit per transaction ; maximum per transaction ; up to {v} per day ; you can spend up to {v} ; maximum spend
+kept: card settings ; cards ; manage card ; card details ; limits ; card controls ; credit card summary ; statement ; account details
+not: available credit ; overdraft limit ; current balance ; minimum payment ; amount due ; age limit
+## how much cash can I draw (withdrawal limit)
+type: money
+ask: how much can I take out at the cash machine ; what's my ATM limit ; how much cash can I get out in a day ; what's the most I can withdraw ; can I draw out {n} at once ; cash limit on {x} ; how much money will the machine give me ; why can't I get more than {n} out ; how much am I allowed to take out abroad ; daily withdrawal limit on {x} ; can I get {n} in cash with my card ; how much can I pull out of {x} per week ; maximum cash with {x} ; how much can I get over the counter ; is {n} too much to withdraw ; is there a limit on taking money out of {x} ; can I empty {x} in one go ; how much can I draw from the hole in the wall
+page: withdrawal limit ; cash withdrawal limit ; ATM limit ; ATM withdrawal limit ; cash machine limit ; daily withdrawal limit ; weekly withdrawal limit ; daily cash limit ; cash limit ; limit for cash ; cash allowance ; cash advance limit ; maximum withdrawal ; maximum daily withdrawal ; withdraw up to {v} ; you can take out up to {v} ; {v} per day at ATMs ; up to {v} a day from cash machines ; withdrawal limit abroad ; cash available today
+kept: card settings ; limits ; cards ; manage card ; card controls ; account details ; withdrawals ; help ; fees and limits
+not: credit limit ; available balance ; deposit limit ; minimum withdrawal ; transfer limit ; withdrawal fee
+## what do they charge on top (fees for {x})
+type: money
+ask: what fees are there on {x} ; do I get charged for {x} ; is there a charge for {x} ; what does {x} cost me a month in fees ; any hidden costs with {x} ; is {x} free of charge ; what do I pay extra for {x} ; how much does it cost to use my card abroad ; what do they take for a transfer ; do they add anything on top for {x} ; what's the booking fee ; how much is it if I pay late ; what's the penalty for {x} ; how much is the admin charge ; how much commission do they take on {x} ; service charge for {x} ; what do they sting you for with {x} ; what's the surcharge for {x}
+page: fee ; fees ; charges ; monthly fee ; annual fee ; service charge ; service fee ; booking fee ; admin fee ; administration charge ; handling fee ; processing fee ; transaction fee ; foreign transaction fee ; late payment fee ; surcharge ; commission ; a fee of {v} applies ; plus {v} fee ; {v} per transaction
+kept: fees and charges ; rates and fees ; price list ; schedule of charges ; terms and conditions ; key facts ; pricing ; summary box ; what it costs
+not: interest ; deposit ; delivery fee ; tuition fees ; entry fee
+## price of borrowing or saving (interest on {x})
+type: number
+ask: what interest do I pay on {x} ; how much interest do I get on {x} ; what's the rate on {x} ; what APR is {x} ; how much does it cost to borrow from {x} ; what percentage do they charge on {x} ; what do my savings in {x} earn ; is {x} interest free ; how expensive is the {x} loan ; how many percent is {x} ; is the rate on {x} fixed or can it change ; what's the mortgage at now ; how much do they add if I don't pay it all off ; what's the return on {x} ; has the rate on {x} gone up ; do I get anything for leaving money in {x} ; overdraft rate {x} ; what yield does {x} pay
+page: interest rate ; interest ; APR ; representative APR ; {v} APR ; AER ; APY ; annual percentage rate ; {v} p.a. ; {v} per annum ; {v} variable ; {v} fixed ; variable rate ; fixed rate ; purchase rate ; gross rate ; nominal rate ; borrowing rate ; earn {v} ; {v} interest
+kept: rates ; rates and charges ; account details ; summary box ; savings ; loans ; mortgage details ; representative example ; key features
+not: interest charged ; interest earned to date ; exchange rate ; your interests ; hourly rate ; register your interest
+## what runs on by itself (my subscriptions)
+type: list
+ask: which subscriptions do I have ; what am I subscribed to ; what am I signed up for ; which memberships are running ; what gets taken from me every month ; what am I paying for that I forgot about ; list all my subs ; do I have any active subscriptions ; which services am I paying for ; what regular payments go out ; which apps are charging me ; what standing orders do I have ; am I still subscribed to {x} ; which direct debits are set up ; everything that renews by itself ; what plans am I on ; what are my recurring payments ; which magazines do we get
+page: my subscriptions ; your subscriptions ; active subscriptions ; current subscriptions ; subscribed to ; you are subscribed to {v} ; your memberships ; active memberships ; you are a member of {v} ; your plan ; current plan ; your plan is {v} ; your services ; recurring payments ; regular payments ; direct debits ; standing orders ; repeat orders ; auto-renew on ; {v} renews on {d}
+kept: subscriptions ; memberships ; billing ; account settings ; regular payments ; manage subscription ; payments and subscriptions ; plans ; direct debits and standing orders
+not: subscribe ; newsletter preferences ; expired subscriptions ; cancelled ; recommended plans ; subscribers
+## what it costs every month (price of the {x} subscription)
+type: money
+ask: what does my {x} subscription cost ; how much am I paying for {x} a month ; what do all my subscriptions add up to ; how much do I pay {x} every month ; what's the monthly price of {x} ; how much is {x} per year ; how much is my membership at {x} ; how much is the {x} plan ; is {x} still {n} a month ; did {x} put their price up ; how much would I save without {x} ; what am I forking out for {x} every month ; yearly cost of {x} ; what do I pay at the gym each month ; how much are the annual subs for {x} ; how much does it cost to be a member of {x} ; what does {x} cost after the first month ; what do the {x} people take from me monthly
+page: {v} per month ; {v} a month ; {v}/month ; {v}/mo ; {v} per year ; {v} billed annually ; {v} every {n} weeks ; monthly price ; monthly charge ; monthly total ; price per month ; subscription price ; subscription fee ; annual subscription ; membership fee ; annual membership ; plan price ; renewal price ; recurring charge ; your plan costs {v}
+kept: subscription ; billing ; my plan ; plan details ; membership ; manage plan ; plans and pricing ; join us ; account
+not: first month free ; introductory price ; joining fee ; one-off payment ; pay monthly ; monthly repayments
+## when does it go on for another round (renewal of {x})
+type: date
+ask: when does {x} renew ; when is my {x} up for renewal ; when will {x} charge me again ; when does {x} roll over ; when does my {x} membership run out ; until when is {x} paid up ; when do I have to renew {x} ; when's the next billing for {x} ; how long is my {x} good for ; by when must I cancel {x} so it doesn't go on ; does {x} go on by itself after {d} ; when does the new {x} year start ; until when is my {x} card valid ; is {x} about to renew ; how much longer does {x} run ; when does {x} lapse ; when are the {x} subs due again ; renewal date {x}
+page: renewal date ; next renewal ; renewal due ; renews on {v} ; renews {v} ; auto-renews on {v} ; will renew automatically on {v} ; your plan will renew on {v} ; next billing date ; next payment date ; next charge ; valid until ; valid to ; expires ; expires on {v} ; membership expires ; active until {v} ; paid until {v} ; cover ends ; current period ends
+kept: subscription ; membership ; billing ; my plan ; manage subscription ; renewals ; policy details ; my card ; account
+not: start date ; member since ; trial ends ; renewals remaining ; cancelled on ; issued on
+## end of the free time (when the trial ends)
+type: date
+ask: when does my trial end ; how long is {x} still free ; when do I have to start paying for {x} ; how many days are left of my free trial ; until when can I use {x} for nothing ; when does the free month run out ; when will {x} start charging me ; how long can I try {x} out ; by when do I have to cancel {x} to pay nothing ; is my trial over yet ; when is the test period of {x} finished ; when does the trial for {x} turn into a paid one ; am I still on the free trial ; trial expiry {x} ; when does {x} begin to cost money ; last day of my free {x} ; when does the taster period end ; how long before {x} takes the first payment
+page: trial ends ; trial ends on {v} ; free trial ends {v} ; your free trial ends in {v} ; your trial expires on {v} ; your trial runs until {v} ; trial period ends ; trial end date ; {v} left in your trial ; {v} of free trial left ; free until {v} ; free access until {v} ; try it free until {v} ; first charge on {v} ; first payment on {v} ; first billing date ; billing starts on {v} ; you won't be charged until {v} ; cancel before {v} to avoid being charged ; then {n} a month from {v}
+kept: subscription ; billing ; my plan ; account ; upgrade ; trial status ; settings ; membership ; plan
+not: start free trial ; renewal date ; trial started ; trial lesson ; offer ends ; clinical trials
+## what does it cost (price of {x})
+type: money
+ask: how much is {x} ; what does {x} cost ; what's the price of {x} ; how much do you want for {x} ; how much are the {x} ; what do they charge for {x} ; what would {x} set me back ; how dear is {x} ; what am I looking at for {x} ; what's {x} going for ; how much for {n} {x} ; is {x} under {n} ; can I get {x} for less than {n} ; what do you sell {x} for ; cost of {x} please ; is {x} expensive ; how much money do I need for {x} ; what's the going rate for {x}
+page: price ; our price ; now {v} ; only {v} ; just {v} ; from {v} ; cost ; costs {v} ; {v} each ; {v} incl. VAT ; {v} plus tax ; sale price ; retail price ; asking price ; buy now for {v} ; yours for {v} ; {v} per person ; {v} per hour ; adults {v} ; admission
+kept: product page ; shop ; price list ; pricing ; our prices ; menu ; catalogue ; tickets ; hire charges
+not: was ; RRP ; you save ; postage ; price per 100 g ; deposit
+## lowest price there is (cheapest {x})
+type: text
+ask: what's the cheapest {x} ; which {x} costs the least ; what's the lowest price for {x} ; where can I get {x} for the least money ; any cheap {x} ; least expensive {x} ; how little can I pay for {x} ; most affordable {x} ; where do prices for {x} start ; budget {x} ; who does {x} cheapest ; what's the least I can get {x} for ; is there anything cheaper than {x} ; I want {x} but it mustn't cost much ; bargain {x} ; which {x} is easiest on the wallet ; sort {x} by price and take the first ; what's the rock bottom price for {x}
+page: lowest price ; our lowest price ; cheapest ; cheapest {x} ; cheapest option ; cheapest from {v} ; from {v} ; from only {v} ; prices from {v} ; prices start at {v} ; starting at {v} ; starting from {v} ; as low as {v} ; tickets from {v} ; best price ; best deal ; lowest fare ; least expensive ; entry level ; budget choice
+kept: sort by ; price low to high ; lowest price first ; search results ; price comparison ; filters ; offers ; price range ; compare prices
+not: highest price ; lowest price in the last 30 days ; best seller ; best match ; price match ; recommended
+## top of the price range (dearest {x})
+type: text
+ask: what's the most expensive {x} ; which {x} costs the most ; what's the dearest {x} you have ; what's the priciest {x} ; what's the highest price for {x} ; how much does the top {x} go for ; what's top of the range in {x} ; which {x} is worth the most ; how much can {x} cost at most ; which {x} is the costliest ; what do the best {x} cost ; {x} with the highest price first ; the poshest {x} they sell ; what was my largest {x} expense ; up to how much do {x} go ; what was the biggest thing we paid for {d} ; the fanciest {x}, never mind the price ; what's the upper end for {x}
+page: highest price ; top price ; maximum price ; most expensive ; most expensive {x} ; dearest ; up to {v} ; prices up to {v} ; from {n} to {v} ; top of the range ; top model ; premium ; luxury ; de luxe ; high-end ; our finest ; highest amount ; largest purchase ; largest transaction ; biggest expense
+kept: sort by ; price high to low ; highest price first ; search results ; filters ; price range ; premium collection ; spending ; wine list
+not: lowest price ; top rated ; most popular ; best seller ; top offers ; highest rated
+## is it to be had (is {x} in stock)
+type: yesno
+ask: is {x} in stock ; do you have {x} ; have you got any {x} left ; can I still get {x} ; is {x} available ; are there any {x} ; is {x} sold out ; do they still sell {x} ; can I buy {x} right now ; is there {x} at the {y} branch ; are you out of {x} ; is {x} on the shelf in {y} ; any {x} going ; did {x} come back in ; could I pick up {x} today ; do you carry {x} ; has {x} run out ; how many {x} are left
+page: yes: in stock ; yes: {n} in stock ; yes: only {n} left ; yes: available ; yes: available now ; yes: in store today ; yes: ready to ship ; yes: add to basket ; yes: low stock ; yes: last few remaining ; no: out of stock ; no: temporarily out of stock ; no: sold out ; no: currently unavailable ; no: no longer available ; no: {x} is not available at this store ; no: notify me when available ; no: back in stock soon ; no: on back order ; no: discontinued
+kept: product page ; availability ; check stock ; stock checker ; find in store ; shop ; store availability ; catalogue
+not: stock number ; available colours ; available from ; stock market ; available balance ; stock photo
+## when can I get it again ({x} back in stock)
+type: date
+ask: when will {x} be back in stock ; when do you get more {x} ; when is the next delivery of {x} to the shop ; when can I buy {x} again ; how long will {x} be sold out ; are you getting {x} in again ; when does {x} come back ; will there be more {x} before {d} ; when is {x} available from ; when does {x} come out ; is {x} coming back at all ; when do they restock {x} ; how long do I have to wait for {x} ; when are new {x} coming in ; is there a date for {x} ; {x} next shipment ; how long until they have {x} again ; when will {x} be on the shelves
+page: back in stock {v} ; back in stock on {v} ; expected back in stock ; expected {v} ; expected in store ; due in {v} ; due in stock ; available from {v} ; available again from {v} ; estimated availability ; restock date ; will be restocked on {v} ; more on the way {v} ; more stock due {v} ; new stock arriving {v} ; next delivery ; ships from {v} ; release date ; pre-order for {v} ; out on {v}
+kept: product page ; availability ; notify me ; pre-order ; coming soon ; stock checker ; waiting list ; new arrivals
+not: in stock ; order date ; delivery date ; last chance ; estimated delivery
+## does it come in my size (sizes of {x})
+type: list
+ask: which sizes does {x} come in ; what sizes are there ; do you have {x} in size {n} ; is there a bigger one of {x} ; does {x} come in large ; have you got {x} for wide feet ; how big does {x} go ; what's the smallest {x} you do ; is my size still there for {x} ; does {x} come in half sizes ; any plus sizes in {x} ; are there {x} in petite or tall ; what's left in a {n} ; can I get {x} one size up ; {x} size range ; which waist and leg lengths are there ; would {x} fit a child of {n} ; up to what size is {x} made
+page: size ; sizes ; select size ; choose a size ; pick your size ; available sizes ; sizes {v} ; available in sizes {v} ; size range ; comes in {v} ; fits {v} ; one size fits all ; UK size ; US size ; EU size ; shoe size ; dress size ; collar size ; waist ; age
+kept: product page ; size guide ; size chart ; sizing ; filters ; product options ; fit guide ; find my size
+not: file size ; group size ; pack size ; text size ; dimensions ; plot size
+## what shades it comes in (colours of {x})
+type: list
+ask: which colours does {x} come in ; what colors are there ; do you have {x} in red ; can I get {x} in a darker shade ; does {x} come in black ; what shades of {x} are there ; is there a blue one ; colour choices for {x} ; have they got {x} in something brighter ; is it only white or other colours too ; which finishes can I choose for {x} ; any patterns for {x} ; what colour is {x} ; are all the colors of {x} still there ; which tones can I pick for {x} ; can I have {x} in the same green as {y} ; is {x} painted or natural ; what hues does {x} have
+page: colour ; color ; colours ; colors ; select colour ; choose a color ; pick a shade ; available colours ; choice of colours ; color options ; more colors ; {n} colours ; available in {v} ; also comes in {v} ; shown in {v} ; shade ; finish ; colourway ; pattern ; tone
+kept: product page ; options ; filters ; swatches ; colour chart ; product details ; customise ; colour samples
+not: colour printing ; background colour ; colour temperature ; colour theme ; high contrast ; hair colour
+## cost of sending (delivery fee)
+type: money
+ask: how much is delivery ; what does shipping cost ; is delivery free ; what do I pay for postage ; how much to send {x} to {y} ; do I have to pay for delivery ; what's the postage and packing ; how much more is express ; what do they charge to bring {x} round ; cost of getting {x} to my door ; from how much is delivery free ; what's the extra for next day ; how much do I have to spend to get free shipping ; freight cost for {x} ; any shipping fee on {x} ; what's P&P on {x} ; what do they want for dropping {x} off ; how much is it to have {x} mailed
+page: delivery ; delivery fee ; delivery charge ; delivery costs ; delivery from {v} ; standard delivery {v} ; next day delivery {v} ; free delivery over {v} ; plus {v} delivery ; shipping ; shipping cost ; shipping and handling ; {v} shipping ; free shipping ; postage ; postage and packing ; P&P ; carriage ; courier charge ; freight
+kept: delivery information ; shipping information ; basket ; checkout ; delivery and returns ; shipping rates ; postage costs ; help ; FAQ
+not: delivery date ; delivery address ; delivery time ; return postage ; delivery note ; service fee
+## when does it come (delivery day of {x})
+type: date
+ask: when will {x} be delivered ; when does {x} get here ; what day is {x} coming ; when can I expect {x} ; will {x} be here by {d} ; does {x} arrive before {d} ; when is {x} meant to turn up ; what time is the driver coming with {x} ; is {x} coming today ; when do they bring {x} ; do I need to be in for {x} on {d} ; what's the ETA on {x} ; when is my parcel due ; when will {x} land on my doormat ; has a slot been given for {x} ; when should {x} be at my place ; how much longer for {x} ; will the package come before {t}
+page: estimated delivery ; estimated delivery date ; expected delivery ; scheduled delivery ; delivery date ; delivery by {v} ; delivered on {v} ; arriving {v} ; arrives by {v} ; estimated arrival ; expected by {v} ; get it by {v} ; with you by {v} ; we'll be with you between {v} ; your parcel will arrive on {v} ; we will deliver on {v} ; delivery slot ; your slot is {v} ; delivery window ; ETA
+kept: my orders ; track my order ; order details ; order confirmation ; tracking ; delivery status ; shipment ; my deliveries ; track parcel
+not: order date ; dispatched on ; delivery fee ; delivery address ; return by ; collection date
+## how many days does it take (delivery time)
+type: duration
+ask: how long does delivery take ; how quick is delivery ; how fast can I get {x} ; how many days does shipping take ; do they deliver next day ; how long does {x} take to arrive ; if I order now, when would I have {x} ; how long is the wait for {x} ; how soon can they send {x} out ; is {x} sent the same day ; what's the lead time on {x} ; how long does post to {y} take ; how long does express take ; will it take more than a week to get {x} ; how many working days for {x} ; usual delivery time ; how long do they need to make and send {x} ; turnaround time for {x}
+page: delivery time ; shipping time ; lead time ; transit time ; handling time ; processing time ; turnaround time ; delivered within {v} ; delivery within {v} ; dispatched within {v} ; usually dispatched in {v} ; ships within {v} ; {v} working days ; {v} business days ; allow {v} for delivery ; standard delivery takes {v} ; arrives in {v} ; ready in {v} ; made to order in {v} ; estimated wait {v}
+kept: delivery information ; shipping information ; delivery options ; checkout ; product page ; delivery and returns ; FAQ ; help ; shipping policy
+not: delivery fee ; delivery slot ; opening times ; return within ; travel time ; cooking time
+## do they come out here (delivery to {x})
+type: yesno
+ask: do you deliver to {x} ; do they ship to {x} ; can I get it sent to {x} ; is {x} in the delivery area ; will they bring it to {x} ; do you send abroad ; does the shop post to {x} ; are we too far out for delivery ; do you do home delivery in {x} ; will they come out as far as {x} ; can they deliver to my postcode ; do they deliver to a PO box ; is shipping to {x} possible ; does the van come to {x} ; can I have it dropped off in {x} ; do they only deliver in town ; international shipping to {x} ; can {y} be mailed to my sister in {x}
+page: yes: we deliver to {x} ; yes: ships to {x} ; yes: delivers to {x} ; yes: nationwide delivery ; yes: worldwide shipping ; yes: we post all over the world ; yes: good news, we deliver to you ; yes: delivery available ; yes: free local delivery ; yes: {x} is within our delivery area ; no: we do not deliver to {x} ; no: does not ship to {x} ; no: cannot be shipped to {x} ; no: delivery not available ; no: outside our delivery area ; no: sorry, we don't deliver there yet ; no: collection only ; no: pick-up only ; no: local delivery only ; no: we only ship within the country
+kept: delivery information ; delivery area ; where we deliver ; check your postcode ; shipping information ; FAQ ; checkout ; international orders ; delivery zones
+not: deliver to ; delivery fee ; delivery address ; change address ; delivered to ; free delivery over
+## how far along is it (where my order is)
+type: text
+ask: where is my order ; where's my parcel ; where has {x} got to ; what's happening with my order ; has {x} been sent yet ; is {x} on its way ; track my package ; did they post {x} ; has {x} left the warehouse ; why hasn't {x} come ; status of order {n} ; my {x} still isn't here ; did {x} get delivered ; any news on {x} ; is my stuff stuck somewhere ; has {x} shipped ; what have they done with my parcel ; how far has {x} got
+page: order status ; status ; delivery status ; tracking status ; current status ; shipment progress ; latest update ; current location ; last location ; your order is {v} ; your order has been {v} ; your parcel is {v} ; last scanned at {v} ; waiting at {v} ; dispatched {v} ; shipped {v} ; in transit {v} ; out for delivery {v} ; delivered to {v} ; received at depot {v}
+kept: my orders ; track my order ; track and trace ; order history ; order details ; tracking ; my deliveries ; help with my order ; where is my parcel
+not: order again ; order number ; place order ; sort order ; order by ; order form
+## number of the order (order number)
+type: code
+ask: what's my order number ; what's the order number for {x} ; which number does my order have ; what do I quote if I ring about {x} ; confirmation number for {x} ; reference for what I ordered on {d} ; they're asking for my order reference ; where do I see the number of my order ; number of my last order ; order ID of {x} ; what was the reference on that confirmation email ; under what number did they file my order ; booking reference for {x} ; purchase order number for {x} ; what number do I give them when I collect {x} ; the code for my {x} order ; I need the number to claim for {x} ; {x} order ref
+page: order number ; order no. ; order # ; order ID ; order reference ; order ref ; your order number is {v} ; order {v} ; web order {v} ; thank you for your order {v} ; confirmation number ; confirmation code ; reference number ; your reference is {v} ; booking reference ; reservation number ; purchase number ; PO number ; sales order ; transaction ID
+kept: my orders ; order confirmation ; order details ; order history ; confirmation email ; receipt ; delivery note ; track my order ; purchases
+not: tracking number ; invoice number ; customer number ; item number ; number of items ; number of orders
+## number to follow the parcel (tracking number)
+type: code
+ask: what's the tracking number for {x} ; what's the number to follow my parcel ; which code do I use to track {x} ; parcel number of {x} ; did they give me a tracking code for {x} ; what number does the courier need ; consignment number for {x} ; I want to trace {x}, what's the code ; where do I find the tracking for {x} ; what's on the label of my parcel to {p} ; shipment number {x} ; how can I look {x} up at the courier's ; which number do I put into the parcel tracker ; tracking link for {x} ; what's the reference for my package ; barcode number of the parcel I sent ; number on the posting receipt ; is there a way to follow {x}
+page: tracking number ; tracking no. ; tracking # ; tracking code ; tracking ID ; tracking reference ; your tracking number is {v} ; track with number {v} ; track your package using {v} ; track parcel {v} ; parcel number ; parcel reference ; package ID ; consignment number ; consignment no. ; shipment number ; item reference ; waybill number ; barcode number ; delivery reference
+kept: my orders ; order details ; shipping confirmation ; track my order ; shipment details ; delivery details ; dispatch note ; tracking ; proof of postage
+not: order number ; invoice number ; product code ; customer number ; phone number ; batch number
+## which firm delivers (who brings {x})
+type: text
+ask: who is bringing {x} ; who delivers {x} ; which courier has my parcel ; what company is {x} coming with ; who are they sending {x} with ; is {x} coming by post or by van ; which delivery firm do they use ; who's got my package ; who do I ring about my delivery ; does the postman bring {x} ; who is my driver ; what carrier is {x} with ; who ships for them ; which parcel service brings {x} ; by what service was {x} posted ; who will be at the door with {x} ; do they deliver {x} themselves ; who handles {x} on the way
+page: carrier ; courier ; shipping carrier ; delivery company ; delivery partner ; delivery service ; shipping method ; postal service ; delivered by {v} ; shipped with {v} ; shipped via {v} ; sent via {v} ; sent with {v} ; dispatched with {v} ; transported by ; handled by ; your parcel is with {v} ; {v} will deliver your order ; your driver is {v} ; your driver today is {v}
+kept: order details ; tracking ; dispatch confirmation ; delivery information ; track my order ; shipment details ; my deliveries ; shipping
+not: sold by ; delivered to ; delivery by {d} ; signed for by ; received by ; left with
+## where do I fetch it (pick-up place for {x})
+type: place
+ask: where can I pick up {x} ; where do I collect {x} ; where is my parcel waiting ; which shop has {x} ready for me ; where do I go to get {x} ; can I fetch {x} somewhere near {y} ; where did they leave {x} ; which pick-up point is {x} at ; address for collecting {x} ; where's the nearest parcel locker ; which counter do I go to for {x} ; where do I have to get my parcel from now that I missed it ; which store did I choose for {x} ; is {x} at the post office ; collect in store, which one ; where did the driver drop {x} ; where's the depot for {x} ; at which branch can I have my {x}
+page: collection point ; pick-up point ; pickup location ; collection address ; your pick-up store ; collect from ; collect from {v} ; pick up at {v} ; pick up from {v} ; ready to collect at {v} ; ready for pickup at {v} ; your parcel is waiting at {v} ; parcel shop ; parcel locker ; collect in store ; in-store pickup at {v} ; collection from {v} ; depot ; left at {v} ; store
+kept: click and collect ; order details ; my orders ; find a store ; collection points ; track my order ; delivery options ; contact and directions ; store locator
+not: delivery address ; billing address ; return address ; registered office ; ships from ; head office
+## time to change my mind (how long {x} can be sent back)
+type: duration
+ask: how long can I send {x} back ; how many days do I have to return {x} ; until when can I bring {x} back ; can I still return {x} ; what's the return policy on {x} ; am I too late to send {x} back ; how long do I have if {x} doesn't fit ; what if I don't like {x} ; can I swap {x} after {n} weeks ; how long have I got to change my mind about {x} ; by when must {x} go back ; how soon do I have to decide on {x} ; money back within how many days ; last day for returning {x} ; is there a cooling-off period for {x} ; can I take {x} back to the shop after {d} ; how long will they take {x} back for ; how long can I keep {x} and still get a refund
+page: returns ; return window ; return period ; return by {v} ; return within {v} ; return up to {v} after delivery ; {v} returns ; free returns within {v} ; returns accepted within {v} ; {v} to change your mind ; {v} money-back guarantee ; refund or exchange within {v} ; bring it back within {v} ; you have {v} to return ; returnable for {v} ; eligible for return until {v} ; return window closes on {v} ; last day to return ; cooling-off period ; right of withdrawal
+kept: returns ; returns policy ; returns and refunds ; delivery and returns ; terms and conditions ; my orders ; help ; cancellation ; order details
+not: return trip ; return ticket ; delivery within ; warranty ; book returns ; tax return
+## who pays for sending back (are returns free)
+type: yesno
+ask: is it free to send {x} back ; do I have to pay to return {x} ; who pays the return postage ; are returns free ; do they send me a label for {x} ; does it cost anything if I take {x} back ; can I return {x} without paying ; what does it cost me to send {x} back ; do I get the postage back as well ; is there a fee for returning {x} ; do they pick {x} up again for free ; will they knock the return cost off my refund ; do I need to buy a stamp for sending {x} back ; is the return shipping on me ; free return for {x} ; do I have to cover the cost of returning {x} ; do they pay for the way back ; can I drop {x} back in the shop at no cost
+page: yes: free returns ; yes: returns are free ; yes: free return shipping ; yes: prepaid return label ; yes: print your free returns label ; yes: we cover the cost of returns ; yes: return it free of charge ; yes: free to return in store ; yes: we will collect it free of charge ; yes: no return fees ; no: return postage is at your own cost ; no: the buyer pays for return shipping ; no: you will need to pay for return postage ; no: a return fee of {n} applies ; no: {n} will be deducted from your refund ; no: return costs are borne by the customer ; no: returns at customer's expense ; no: return shipping not included ; no: we do not refund postage ; no: restocking fee
+kept: returns ; returns policy ; how to return an item ; delivery and returns ; returns portal ; FAQ ; terms and conditions ; help
+not: free delivery ; tax-free ; free trial ; return by ; return address ; hassle-free returns
+## how long is it guaranteed (warranty of {x})
+type: duration
+ask: how long is the warranty on {x} ; is there a guarantee on {x} ; is {x} still under warranty ; what if {x} breaks after a year ; how many years guarantee does {x} have ; am I covered if {x} packs up ; how long will they fix {x} for free ; until when is {x} guaranteed ; has the guarantee on {x} run out ; can I still claim on {x} ; how long do they stand behind {x} ; what cover do I get with {x} ; if {x} goes wrong, who pays ; {x} warranty length ; can I get {x} repaired free of charge ; is {x} meant to last {n} years ; how long are the parts of {x} covered ; what happens if {x} conks out
+page: warranty ; warranty period ; {v} warranty ; limited warranty ; manufacturer's warranty ; warranty expires ; warranty until ; under warranty until {v} ; guarantee ; guarantee period ; {v} guarantee ; guaranteed for {v} ; manufacturer's guarantee ; backed by a {v} guarantee ; covered for {v} ; covered until {v} ; comes with {v} cover ; coverage end date ; parts and labour {v} ; free repairs for {v}
+kept: product details ; specifications ; warranty information ; guarantee ; terms ; support ; register your product ; after-sales service ; my devices
+not: extended warranty ; money-back guarantee ; price guarantee ; satisfaction guaranteed ; guaranteed delivery ; guarantor
+## what stuff is it (what {x} is made of)
+type: text
+ask: what is {x} made of ; what's in {x} ; what material is {x} ; is {x} real leather ; is there wool in {x} ; what fabric is {x} ; is {x} plastic ; is {x} pure cotton ; what are the ingredients of {x} ; does {x} contain {y} ; what's {x} lined with ; is {x} solid wood or veneer ; is {x} made from anything recycled ; what sort of metal is {x} ; does {x} have any {y} in it ; how much of {x} is synthetic ; what did they use to make {x} ; {x} composition
+page: material ; materials ; main material ; composition ; made of {v} ; made from {v} ; crafted from {v} ; constructed from {v} ; contains {v} ; fabric ; fabric content ; fibre content ; outer material ; upper material ; outer ; lining ; filling ; sole ; frame material ; ingredients
+kept: product details ; description ; details and care ; specifications ; fabric and care ; materials ; about this item ; ingredients ; product information
+not: made in ; made by ; made to order ; care instructions ; course materials ; may contain traces
+## how good do people find it (rating of {x})
+type: number
+ask: what's the rating of {x} ; how many stars has {x} got ; is {x} any good ; what do people think of {x} ; how well is {x} rated ; how do other customers like {x} ; is {x} worth buying ; what score did {x} get ; does {x} have good reviews ; are people happy with {x} ; what marks does {x} get ; average rating for {x} ; what do the reviews say about {x} ; did {x} get bad feedback ; how many out of five for {x} ; is {x} rated above {n} ; would others buy {x} again ; is {x} rubbish
+page: rating ; average rating ; overall rating ; customer rating ; guest rating ; reader rating ; star rating ; {v} out of 5 ; {v} stars ; {v}/5 ; {v}/10 ; rated {v} ; rated {v} by our customers ; score ; average score ; overall score ; review score ; average customer review ; {v} would recommend ; {v} positive feedback
+kept: reviews ; customer reviews ; ratings and reviews ; what our customers say ; testimonials ; feedback ; product page ; guest book ; comments
+not: write a review ; age rating ; energy rating ; food hygiene rating ; credit rating ; seller rating
+## how many people have judged it (number of reviews of {x})
+type: number
+ask: how many reviews does {x} have ; how many people rated {x} ; are there many reviews of {x} ; how many have given their opinion on {x} ; number of ratings for {x} ; did lots of customers review {x} ; is the score of {x} based on many people ; how many comments are there on {x} ; has anyone reviewed {x} ; how many votes has {x} got ; how many buyers left feedback for {x} ; are there more than {n} reviews for {x} ; count the reviews of {x} ; how many wrote something about {x} ; how many people have tried {x} and said so ; how much feedback is there on {x} ; is it only a handful of reviews for {x} ; how many guests have judged {x}
+page: {v} reviews ; {v} customer reviews ; {v} verified reviews ; {v} ratings ; {v} votes ; {v} comments ; {v} opinions ; {v} testimonials ; reviews ({v}) ; based on {v} reviews ; from {v} reviews ; average of {v} ratings ; read all {v} reviews ; see all {v} reviews ; rated by {v} customers ; reviewed by {v} guests ; {v} people rated this ; total reviews ; number of ratings ; number of reviews
+kept: reviews ; customer reviews ; ratings and reviews ; product page ; what people say ; feedback ; comments ; all reviews
+not: {n} stars ; {n} sold ; {n} questions ; {n} people found this helpful ; {n} views ; followers
+## can I have it for less (is there a discount on {x})
+type: yesno
+ask: is there a discount on {x} ; is {x} on offer ; is {x} reduced ; any money off {x} ; can I get {x} cheaper ; are there any deals on {x} ; is {x} in the sale ; do students get something off ; do pensioners pay less ; is there a concession for {x} ; do I get anything off if I buy {n} ; is there a promo on {x} ; has {x} been marked down ; do members get a better price on {x} ; is {x} on special ; do kids go for half price ; did {x} come down in price ; is there a special rate for {x}
+page: yes: sale ; yes: on offer ; yes: special offer ; yes: {n} off ; yes: save {n} ; yes: reduced ; yes: was {n} now {n} ; yes: discount applied ; yes: student discount ; yes: senior discount ; yes: concessions available ; yes: member price ; yes: reduced rate for {x} ; yes: early bird price ; yes: buy one get one free ; no: full price ; no: no discounts available ; no: excluded from promotions ; no: offer has ended ; no: no concessions
+kept: offers ; sale ; deals ; special offers ; promotions ; concessions ; clearance ; student discount ; last minute
+not: for sale ; make an offer ; what we offer ; job offers ; sales team ; price match
+## word to type in to pay less (discount code for {x})
+type: code
+ask: is there a code for {x} ; have you got a discount code for {x} ; what's the promo code ; any voucher codes for {x} ; what do I type in the coupon box ; code for free delivery ; what was that code for {n} off ; a coupon for {x} ; which word do I put in to get it cheaper ; newsletter code for {x} ; do I have a voucher for {x} ; find me a working code for {x} ; student code for {x} ; what's my referral code ; has {x} sent me a code ; is my voucher for {x} still on there ; what's the offer code on the flyer ; number on my gift voucher
+page: promo code ; promotional code ; discount code ; voucher code ; your voucher code ; coupon code ; coupon ; offer code ; gift card code ; referral code ; code ; use code {v} ; with code {v} ; enter code {v} at checkout ; your code is {v} ; copy code {v} ; quote {v} when ordering ; mention {v} when you book ; show code {v} at the till ; get {n} off with code {v}
+kept: offers ; vouchers ; coupons ; basket ; checkout ; newsletter ; rewards ; my vouchers ; refer a friend
+not: product code ; postcode ; security code ; dress code ; sort code ; QR code
+## what have I collected (my points)
+type: number
+ask: how many points do I have ; what's my points balance ; how many points are on my card ; how much have I collected with {x} ; have I got enough points for {x} ; how many stamps have I got ; what are my points worth ; how many miles have I got ; how many points did I get for {x} ; how many rewards do I have at {x} ; can I pay for {x} with points ; how close am I to a free {x} ; what's on my loyalty card ; how many points until the next level ; did I earn points on {x} ; check my {x} bonus ; have my points gone down ; how many more do I need for a freebie
+page: points ; points balance ; your points ; my points ; you have {v} points ; {v} points ; {v} pts ; you've earned {v} points ; {v} points available ; available points ; total points ; points to spend ; points collected ; reward points ; loyalty points ; rewards balance ; bonus balance ; miles balance ; stamps collected ; {v} until your next reward
+kept: rewards ; loyalty card ; my points ; loyalty scheme ; my account ; rewards programme ; member benefits ; bonus ; tiers
+not: points expiring ; earn points ; penalty points ; league points ; pending points ; key points
+## what it all comes to (total of the basket)
+type: money
+ask: what's the total of my basket ; how much is everything in my cart ; what does it all come to ; how much will I pay in total ; what's my shopping come to ; how much is it altogether ; how much is in my bag so far ; what do I pay with delivery and everything ; how much have I racked up so far ; what will the order cost me ; how much for the lot ; add it all up for me ; what's the final amount ; is my basket over {n} ; grand total please ; how much is my trolley ; what does it say at the bottom of my order ; if I take all of this, what do I pay
+page: total ; order total ; basket total ; cart total ; bag total ; grand total ; estimated total ; your total ; total cost ; total price ; total to pay ; total payable ; total for this order ; total including VAT ; total incl. tax ; total ({n} items) ; amount to pay ; you pay {v} ; to pay today ; sum
+kept: basket ; cart ; shopping bag ; checkout ; order summary ; trolley ; review your order ; shopping cart ; your order
+not: subtotal ; total savings ; you save ; delivery ; VAT ; total items
+## how much must I buy (smallest order)
+type: money
+ask: what's the minimum order ; how much do I have to order at least ; is there a minimum spend ; what's the least I can order ; can I order just one {x} ; do I have to buy a certain amount ; how much do I need to spend before they deliver ; will they bring {x} for less than {n} ; is {n} enough to place an order ; smallest amount for delivery ; how many {x} must I take ; do they sell single {x} ; from what amount do you deliver ; is my order too small ; do I need to get more to check out ; is there a limit below which they won't deliver ; can I get away with a small order ; minimum quantity of {x}
+page: minimum order ; minimum order value ; minimum order of {v} ; min. order {v} ; minimum delivery order ; minimum order quantity ; minimum quantity ; minimum spend ; minimum purchase ; minimum basket ; smallest order ; orders from {v} ; we deliver from {v} ; no deliveries under {v} ; orders below {v} cannot be accepted ; spend at least {v} ; you need to spend {v} more ; add {v} more to check out ; sold in packs of {v} ; card payments over {v} only
+kept: delivery information ; basket ; checkout ; how to order ; ordering ; terms ; FAQ ; delivery area ; takeaway menu
+not: free delivery over ; maximum order ; minimum age ; minimum payment ; minimum stay ; minimum term
+## how can I pay (ways to pay)
+type: list
+ask: how can I pay for {x} ; can I pay by card ; do you take cash ; which cards do they accept ; can I pay on delivery ; do they take cheques ; is it cash only ; can I pay with my phone ; do I need a credit card for {x} ; can I pay in instalments ; can I pay by bank transfer ; what kinds of payment do you take ; can I pay at the door ; could I pay later ; will they send me a bill instead ; can I use a gift card for {x} ; do I need to bring cash to {x} ; is contactless OK
+page: payment methods ; methods of payment ; accepted payment methods ; payment options ; payment types ; choose a payment method ; ways to pay ; how to pay ; we accept ; we accept {v} ; we take {v} ; accepted cards ; cards accepted ; pay with {v} ; pay by {v} ; payment by {v} ; please pay by {v} ; you can pay by {v} ; payment can be made by {v} ; cash or card
+kept: payment ; checkout ; how to pay ; payment information ; FAQ ; terms ; good to know ; help ; delivery and payment
+not: payment date ; payment history ; payment received ; saved cards ; payment plan ; payment reference
+## what did I get last time (my last order)
+type: list
+ask: what was in my last order ; what did I order last time ; what did I buy last from {x} ; my previous order ; which {x} did I buy before ; what was it I had last time ; list the things from my last shop ; did I order {x} last time ; what did we have delivered {d} ; what was in that parcel from {x} ; what was the last thing I bought ; same as last time, what was that ; my most recent order ; which items came in order {n} ; how many {x} did I order last time ; what did we get from the takeaway {d} ; what kind of {x} did I have before ; what have I bought at {x} so far
+page: last order ; your last order ; previous order ; most recent order ; recent orders ; past purchases ; items ordered ; items in this order ; in this order ; products ordered ; order contents ; contents ; items ; {n} items ; what you ordered ; you ordered {v} ; you last ordered {v} ; you previously bought {v} ; your order contained {v} ; bought last time
+kept: my orders ; order history ; past orders ; recent orders ; order details ; order again ; buy again ; purchase history ; reorder
+not: current basket ; saved for later ; wish list ; recommended for you ; recently viewed ; last chance
+## is my money back (has the refund for {x} arrived)
+type: yesno
+ask: has my refund come through ; did I get my money back for {x} ; have they refunded {x} ; is the refund for {x} in my account ; where's my refund ; has the money for {x} been returned ; am I still waiting for money from {x} ; did they credit me for {x} ; have they paid me back for {x} ; was {x} reimbursed ; has {x} sent the money back yet ; did the return of {x} go through ; is my deposit back ; did I get anything back for {x} ; has the {x} claim been paid out ; refund status {x} ; how far is my refund ; did they put the {x} money back on my card
+page: yes: refunded ; yes: refund issued ; yes: refund complete ; yes: refund processed ; yes: refund sent on {d} ; yes: refund received ; yes: money returned ; yes: credited to your account ; yes: we have refunded {n} ; yes: reimbursed ; no: refund pending ; no: refund requested ; no: refund in progress ; no: your refund is being processed ; no: refund due ; no: allow {n} days for your refund ; no: awaiting return ; no: refund declined ; no: refund rejected ; no: not eligible for a refund
+kept: my orders ; returns ; refunds ; refund status ; transactions ; return details ; order details ; my returns ; money in
+not: refund policy ; refundable ; request a refund ; non-refundable ; cashback ; tax refund
+## did my money come in (has the pay from {x} arrived)
+type: yesno
+ask: has my pay come in ; have I been paid yet ; did my salary arrive ; are my wages in ; has {x} paid me ; did the money from {x} come through ; have I had anything from {x} ; is the {x} money in my account ; was {n} paid in {d} ; did {p}'s transfer reach me ; has my pension gone in ; did the benefit money come ; has payroll hit my account ; any money come in since {d} ; did {p} send me the money ; has the cheque from {x} cleared ; did my expenses get paid ; has the grant been paid out to us
+page: yes: received ; yes: money in from {x} ; yes: {n} received from {x} ; yes: {x} sent you {n} ; yes: you have received a payment ; yes: paid in ; yes: salary ; yes: wages ; yes: direct deposit from {x} ; yes: incoming payment ; yes: credit received ; yes: deposited ; no: pending ; no: expected {d} ; no: scheduled for {d} ; no: payment on its way ; no: not yet cleared ; no: on hold ; no: no recent deposits ; no: no money in
+kept: transactions ; money in ; account activity ; statements ; recent transactions ; payslips ; notifications ; account overview ; income
+not: money out ; payment sent ; received with thanks ; salary range ; paid by you ; salary sacrifice
+## number on the bill (invoice number of {x})
+type: code
+ask: what's the invoice number for {x} ; which number is on the bill from {x} ; what do I quote when I pay {x} ; what reference do I put on the transfer for {x} ; I need the bill number ; which reference goes with the {x} bill ; number of the receipt for {x} ; document number of {x} ; payment reference for {x} ; the reference off the {x} bill ; accounts want my invoice number for {x} ; {x} invoice ref ; what do I write in the reference box for {x} ; number of the {x} invoice from {d} ; which invoice is the one for {n} ; I've lost the number of the {x} bill ; number on my parking fine ; which invoice is this reminder for
+page: invoice number ; invoice no. ; invoice # ; invoice ID ; invoice ref ; invoice {v} ; tax invoice {v} ; bill number ; bill no. ; bill reference ; document number ; statement number ; receipt number ; receipt no. ; notice number ; payment reference ; your reference ; reference to quote ; please quote {v} ; use {v} as your reference
+kept: invoices ; bills ; billing history ; receipts ; view invoice ; download invoice ; documents ; payment details ; statements
+not: order number ; customer number ; account number ; VAT number ; tracking number ; number of invoices
+## which shop is behind it (who sells {x})
+type: text
+ask: who sells {x} ; who am I buying {x} from ; which shop has {x} ; who's the seller of {x} ; where can I buy {x} ; is {x} sold by the shop itself ; what's the name of the seller ; is it a private seller or a dealer ; who stocks {x} ; is {x} from an outside seller ; which company is behind this offer ; who put {x} up for sale ; who is offering {x} ; can I trust whoever is selling {x} ; where do they do {x} round here ; who is flogging {x} ; who do I complain to about {x} ; what's the supplier of {x} called
+page: sold by ; sold by {v} ; dispatched and sold by {v} ; ships from and sold by {v} ; seller ; seller name ; vendor ; merchant ; retailer ; dealer ; trader ; supplier ; supplied by {v} ; offered by ; listed by ; posted by {v} ; stockist ; stocked by {v} ; available at {v} ; visit the {v} shop
+kept: product page ; seller details ; about the seller ; stockists ; other sellers ; where to buy ; contact seller ; legal notice ; about us
+not: sold out ; sell yours ; best seller ; buyer ; brand ; delivered by
+## how heavy is it (weight of {x})
+type: number
+ask: how heavy is {x} ; what does {x} weigh ; what's the weight of {x} ; how many kilos is {x} ; how many pounds does {x} weigh ; can I lift {x} on my own ; is {x} light enough to carry ; is {x} heavier than {n} ; how much is in a pack of {x} ; how many grams of {x} do I get ; {x} weight with packaging ; does {x} weigh more than {y} ; net weight of {x} ; how many ounces is {x} ; what's {x} on the scales ; will {x} be too heavy for {y} ; is {x} a two-person lift ; how much does the parcel with {x} weigh
+page: weight ; weight (kg) ; item weight ; product weight ; net weight ; net wt. ; gross weight ; total weight ; shipping weight ; package weight ; weight including packaging ; unladen weight ; approx. weight ; weighs {v} ; weighs just {v} ; {v} kg ; {v} lbs ; mass ; contents {v} ; pack size
+kept: specifications ; product details ; technical data ; dimensions and weight ; tech specs ; product information ; about this item ; description
+not: maximum load ; maximum user weight ; weight limit ; baggage allowance ; supports up to ; weight loss
+## how big is it (measurements of {x})
+type: text
+ask: how big is {x} ; what are the measurements of {x} ; how wide is {x} ; how tall is {x} ; how deep is {x} ; how long is {x} ; will {x} fit in {y} ; is {x} too big for {y} ; what are the dimensions of {x} ; how many inches is {x} ; how much room does {x} take up ; does {x} go through the door ; how high is {x} off the floor ; what's the diameter of {x} ; length and breadth of {x} ; how thick is {x} ; {x} size in centimetres ; how many litres does {x} hold
+page: dimensions ; product dimensions ; overall dimensions ; measurements ; size in cm ; height ; width ; depth ; length ; thickness ; diameter ; H x W x D ; L x W x H ; measures {v} ; {v} wide ; {v} high ; {v} cm ; {v} inches ; assembled size ; capacity
+kept: specifications ; product details ; dimensions ; technical data ; size and weight ; measurements ; tech specs ; floor plan ; description
+not: size guide ; package dimensions ; screen size ; file size ; weight ; image dimensions
+## how much power it eats (energy use of {x})
+type: number
+ask: how much electricity does {x} use ; how much power does {x} draw ; how many watts is {x} ; is {x} expensive to run ; what's the energy rating of {x} ; does {x} eat a lot of power ; which energy class is {x} ; how economical is {x} ; what does {x} cost to run for a year ; is {x} energy saving ; how much does {x} use on standby ; what's the wattage of {x} ; does {x} guzzle electricity ; how efficient is {x} ; {x} power consumption ; how much will {x} add to my electric bill ; how green is {x} ; how many amps does {x} pull
+page: energy consumption ; annual energy consumption ; power consumption ; energy use ; power usage ; energy class ; energy rating ; energy efficiency class ; energy efficiency rating ; {v} kWh per year ; {v} kWh/annum ; {v} per 100 cycles ; power ; power rating ; rated power ; wattage ; {v} watts ; standby power ; running costs ; estimated yearly energy cost
+kept: specifications ; technical data ; energy label ; product details ; product information sheet ; tech specs ; features ; performance
+not: power supply ; battery life ; star rating ; voltage ; noise level ; energy per 100 g
+## how much power we got through (energy used at home)
+type: number
+ask: how much electricity did I use in {d} ; how much power are we using ; what's our energy usage ; how many kilowatt hours have we used ; how much gas have I used since {d} ; did we use more electricity than in {d} ; am I using a lot of energy ; how much juice do we get through in a day ; our gas consumption in {d} ; how many units did we use last month ; how much water did we get through in {d} ; is our usage going up ; what do we burn in a month ; did we use less heating in {d} ; what does the smart meter say I've used ; yearly electricity use ; how much do we use compared with {y} ; how much leccy went in {d}
+page: usage ; your usage ; total usage ; usage this period ; usage to date ; energy used ; electricity used ; gas used ; water used ; units used ; kWh used ; used this month ; you've used {v} ; you used {v} ; {v} kWh ; consumption ; your consumption ; annual consumption ; estimated annual consumption ; average daily use
+kept: my usage ; energy use ; consumption ; smart meter ; bills ; usage history ; insights ; my energy ; statement
+not: data usage ; meter reading ; unit rate ; storage used ; energy rating ; terms of use
+## what the meter said (last meter reading)
+type: number
+ask: what was my last meter reading ; what did the meter say last time ; which reading did I give in last ; what figure do they have for my {x} meter ; what number did I send in for {x} ; was my last reading an estimate ; what was on the gas meter in {d} ; have they got my latest reading ; what reading is the bill based on ; last electricity reading ; how many units were on the meter in {d} ; what did I put down for the water meter ; did somebody come and read the meter ; the old meter reading for {x} ; previous reading {x} ; what was on the dial last ; what did the meter show when I moved in ; did my {x} reading go through
+page: last reading ; last meter reading ; latest reading ; previous reading ; current reading ; meter reading ; meter read ; your last reading was {v} ; last submitted reading ; last recorded reading ; customer reading ; actual reading ; estimated reading ; smart reading ; opening reading ; closing reading ; day reading ; night reading ; reading on {d} {v} ; you gave us {v} on {d}
+kept: meter readings ; submit a reading ; my readings ; reading history ; bills ; my meter ; usage ; my energy ; moving home
+not: meter number ; meter serial number ; next reading due ; reading list ; reading room ; parking meter
+## what a unit costs (price of one unit of power)
+type: money
+ask: what do I pay per unit of electricity ; how much is a kilowatt hour ; what's my unit rate ; how much per kWh am I paying ; what does electricity cost with {x} ; what tariff am I on ; what's the price of gas per unit ; how much is power at night ; am I on a cheap rate ; how many pence is a unit ; how many cents per kilowatt hour ; is the price per unit fixed ; has the unit price gone up ; what do they charge at peak time ; how much per unit to charge my car ; energy price at the moment ; what does {x} bill me for each unit ; electric rate with {x}
+page: unit rate ; unit price ; unit cost ; price per unit ; {v} per unit ; price per kWh ; rate per kWh ; cost per kWh ; {v} per kWh ; {v} p/kWh ; {v} cents per kWh ; electricity rate ; gas unit rate ; energy charge ; usage charge ; day rate ; night rate ; peak rate ; off-peak rate ; energy price
+kept: my tariff ; tariff details ; rates ; bills ; tariff information label ; your plan ; energy prices ; plan details ; charging prices
+not: standing charge ; supply charge ; exit fee ; monthly payment ; average cost per day ; tariff end date
+## when am I free of it (end of the {x} contract)
+type: date
+ask: when does my contract end ; how long am I tied to {x} ; when am I out of contract with {x} ; until when does my {x} contract run ; when can I leave {x} ; when's my {x} deal up ; when does the lease run out ; when can I switch from {x} ; am I still locked in with {x} ; when does my fixed rate finish ; when's the phone paid off ; end date on {x} ; how many months are left on {x} ; when can I upgrade with {x} ; is my contract with {x} over ; when does the tenancy finish ; how long did I sign up for with {x} ; when does my minimum term stop
+page: contract end date ; contract ends ; contract ends on {v} ; contract expires ; end of contract ; end date ; your contract runs until {v} ; in contract until {v} ; out of contract from {v} ; {v} left on your contract ; minimum term ends ; end of minimum term ; commitment ends ; fixed until {v} ; tariff ends ; lease end date ; tenancy ends ; agreement ends ; your deal ends on {v} ; you can upgrade from {v}
+kept: my contract ; contract details ; my plan ; account ; agreements ; documents ; tariff details ; my tenancy ; upgrade
+not: contract start date ; notice period ; contract length ; trial ends ; offer ends ; last payment
+## how long before leaving must I say so (notice period)
+type: duration
+ask: what's my notice period ; how much notice do I have to give {x} ; how far ahead do I have to cancel {x} ; how early must I tell {x} that I'm leaving ; how many weeks' notice for {x} ; can I cancel {x} from one month to the next ; how soon can I get out of {x} ; how long before moving out do I have to say so ; can I stop {x} at any time ; by when do I have to hand in my notice ; if I cancel {x} now, when is it over ; how much warning do they want if I leave {x} ; notice needed for {x} ; is it a month's notice at {x} ; how long in advance do I have to end {x} ; do I have to give notice to {x} ; can I quit {x} overnight ; how long does {x} keep charging after I cancel
+page: notice period ; period of notice ; notice ; notice required ; {v} notice ; {v} notice required ; you must give {v} notice ; please give at least {v} notice ; minimum notice ; written notice of {v} ; notice of termination ; termination period ; may be ended with {v} notice ; cancellation period ; cancellation notice ; cancel with {v} notice ; cancel up to {v} before renewal ; {v} before the end of the term ; let us know {v} in advance ; rolling {v} contract
+kept: contract ; terms and conditions ; cancellation ; how to cancel ; tenancy agreement ; my contract ; membership terms ; leaving us ; FAQ
+not: notice board ; public notices ; cookie notice ; privacy notice ; legal notice ; cooling-off period
+## how much of it is still open (left to pay on {x})
+type: money
+ask: how much is left to pay on {x} ; what do I still owe on {x} ; how much is outstanding on the {x} loan ; how much of the mortgage is left ; what would it take to pay off {x} today ; how many payments are left on {x} ; when I've paid this month, what remains on {x} ; what's my student debt now ; how far down is the {x} loan ; how much have I still got to go on {x} ; remaining balance {x} ; settlement figure for {x} ; what do we owe the bank for {x} ; how much more until {x} is mine ; what's the payoff on {x} ; rest of the {x} instalments ; have I nearly paid off {x} ; what's still owing for {x} after the deposit
+page: outstanding balance ; balance outstanding ; amount outstanding ; capital outstanding ; remaining balance ; balance remaining ; remaining amount ; {v} of {n} remaining ; left to pay ; {v} left to pay ; still to pay ; you still owe {v} ; loan balance ; mortgage balance ; principal balance ; payoff amount ; settlement figure ; early repayment amount ; final balance ; {v} instalments left
+kept: loans ; mortgage ; finance agreement ; instalments ; payment plan ; loan details ; account summary ; balance and payments ; my booking
+not: amount borrowed ; original loan amount ; monthly repayment ; minimum payment ; paid to date ; early repayment charge
+## what it came to in all (cost of the whole {x})
+type: money
+ask: how much did the whole {x} cost ; what did {x} cost us altogether ; what was the total for {x} ; how much did {x} come to in the end ; all in, what was {x} ; what's the overall cost of {x} ; what did {x} run to ; sum of everything for {x} ; how much money did {x} eat up ; what was the final bill for {x} ; how much have we put into {x} so far ; what did {x} end up costing ; how much did the group spend on {x} ; if you add it all up, what was {x} ; total spend {x} ; what did we all pay for {x} together ; how much did {x} cost from start to finish ; was {x} more than {n} in the end
+page: total cost ; total cost of {x} ; overall cost ; final cost ; actual cost ; project cost ; cost to date ; total spent ; total spending ; total group spending ; group total ; trip total ; grand total ; combined total ; total so far ; total expenses ; total expenditure ; final account ; {v} in total ; {v} altogether
+kept: group totals ; totals ; summary ; expenses ; reports ; trip summary ; accounts ; charts ; annual report
+not: your share ; total you paid ; budget ; estimated cost ; total owed ; cost per person
+## who is still missing (who has not paid for {x})
+type: list
+ask: who hasn't paid yet ; who still has to pay for {x} ; who still owes for {x} ; who is behind with {x} ; whose money is missing for {x} ; has everybody paid for {x} ; who do I have to chase for {x} ; which members haven't paid their {x} ; who's not coughed up yet ; are we waiting for anyone's money ; who needs a reminder about {x} ; did everyone send their share of {x} ; names of those who haven't paid {x} ; who is in arrears with {x} ; which parents still need to pay for {x} ; whose payment is outstanding ; who's dragging their feet with the {x} money ; who left without paying for {x}
+page: unpaid ; not paid ; not paid yet ; still to pay ; yet to pay ; outstanding ; outstanding payments ; open payments ; awaiting payment ; payment pending ; payment missing ; not yet received ; overdue ; arrears ; in arrears ; {v} has not paid ; {v} still owes {n} ; {v} owes {n} ; waiting for {v} ; pending from {v}
+kept: payments ; members ; balances ; fees ; collections ; who has paid ; arrears list ; participants ; group
+not: paid ; paid by ; all payments ; declined ; unpaid leave ; payment methods
+## what may still be spent (left of the {x} budget)
+type: money
+ask: how much is left of the budget ; how much can I still spend on {x} ; what have we got left for {x} ; are we over budget on {x} ; how much money is left for {x} {d} ; am I on track with {x} ; how much of the {x} budget is gone ; can I afford {n} more on {x} ; did I blow the {x} budget ; what's still in the pot for {x} ; how much is there to play with for {x} ; is there anything left for {x} ; have we overspent on {x} ; what's the rest for {x} until {d} ; how far does the {x} money still go ; how much before I hit my {x} limit ; remaining {x} allowance ; do I need to cut back on {x}
+page: remaining ; {v} remaining ; {v} left ; {v} left of {n} ; left to spend ; you have {v} left to spend ; left this month ; amount left ; budget remaining ; remaining budget ; available budget ; balance of budget ; still available ; safe to spend ; unspent ; funds remaining ; over budget by {v} ; under budget by {v} ; {v} over ; {v} under
+kept: budgets ; my budget ; budget overview ; spending ; planning ; categories ; monthly budget ; dashboard ; project finances
+not: total budget ; spent ; available balance ; days remaining ; budget range ; storage remaining
+## the newest entry by someone (what {p} added last)
+type: text
+ask: what did {p} add last ; what was the last thing {p} put in ; what has {p} entered most recently ; did {p} add anything new ; what did {p} write down last ; latest expense from {p} ; what did {p} just put on the list ; what's {p}'s newest entry ; what did {p} log {d} ; what changes did {p} make last ; was it {p} who added {x} ; what has {p} bought since {d} ; what did {p} stick in the group last ; any new ones from {p} ; last item {p} posted ; what's {p} been adding to {x} ; has {p} put the {x} in yet ; what did {p} upload the other day
+page: {p} added {v} ; {p} added {v} to {x} ; {v} was added by {p} ; added by {p} ; {p} created {v} ; created by {p} ; {p} updated {v} ; last updated by {p} ; {p} posted {v} ; posted by {p} ; {p} uploaded {v} ; entered by {p} ; submitted by {p} ; new from {p} ; last added ; recently added ; last entry ; most recent entry ; latest activity ; new expense {v}
+kept: activity ; recent activity ; history ; timeline ; group ; notifications ; change log ; expenses ; latest updates
+not: last seen ; last login ; add ; added to basket ; {p} was added to the group ; {p} joined
+## what was the foreign money worth (exchange rate used)
+type: number
+ask: what exchange rate did they use ; how many {y} did I get for one {x} ; what rate did I get when I paid in {x} ; at what rate was {x} converted ; how was {x} turned into {y} ; what's {n} {x} in {y} ; how much was it in my own money ; did I get a bad rate for {x} ; which conversion rate is on the {x} payment ; how many dollars to the pound did they give ; did they add something on the exchange ; {x} to {y} rate on {d} ; what did they reckon one {x} at ; what's the pound at today ; what's the rate on my holiday money ; how is the amount in {x} worked out ; currency rate {x} ; what would I get if I changed {n} {x}
+page: exchange rate ; exchange rate applied ; exchange rate used ; rate of exchange ; foreign exchange rate ; FX rate ; conversion rate ; currency conversion rate ; rate applied ; rate used ; our rate ; today's rate ; mid-market rate ; tourist rate ; 1 {x} = {v} ; 1 {x} = {v} {y} ; converted at {v} ; at a rate of {v} ; we buy at ; we sell at
+kept: transaction details ; currency converter ; travel money ; rates ; foreign transactions ; payment details ; currency ; statement ; bureau de change
+not: interest rate ; transfer fee ; exchange policy ; stock exchange ; unit rate ; exchanges and returns
+## what have I put by (savings so far for {x})
+type: money
+ask: how much have I saved so far ; what have I put aside for {x} ; how much is in my savings ; how far along am I with saving for {x} ; how much more do I need for {x} ; have I got enough saved for {x} ; how much is in the pot for {x} ; how much have we raised for {x} ; what have we collected so far for {x} ; how close are we to the goal for {x} ; how much did I put away in {d} ; how big is my nest egg ; how is the {x} fund doing ; did we reach the target for {x} ; what have I managed to save since {d} ; how much is stashed away for {x} ; total savings ; what's in the kitty for {x}
+page: saved so far ; total saved ; amount saved ; saved ; {v} saved ; {v} of {n} saved ; you've saved {v} ; savings ; total savings ; current savings ; savings balance ; put aside ; in this pot ; {v} towards your goal ; goal progress ; raised so far ; funds raised ; {v} raised ; {v} raised of {n} ; collected so far
+kept: savings ; goals ; savings goals ; pots ; my savings ; fundraising ; appeal ; progress ; piggy bank
+not: you save ; save for later ; save changes ; saved items ; savings on this order ; target amount
+## what does {p} have first on {d} (first lesson)
+type: text
+ask: what does {p} have first on {d} ; what have I got first thing {d} ; which subject does {p} start with on {d} ; first period {d}? ; what do we begin the day with on {d} ; what class am I in first on {d} ; what's lesson one {d} ; what do the kids have in the first hour on {d} ; what am I starting {d} with ; tell me the first subject for {d} ; what has {p} got at the start of {d} ; what's first up for {p} {d} ; what do I have straight after registration on {d} ; what's the first lecture I have to go to {d} ; look up what {p} kicks off with on {d} ; which lesson comes before all the others {d} ; what's on my timetable first thing {d}
+page: first lesson ; period 1 ; P1 ; 1st period ; lesson 1 ; first class ; first hour ; 1st hour ; block 1 ; session 1 ; period one ; first lecture ; starts with {v} ; day starts with {v} ; first up {v} ; your day begins with {v} ; first lesson of the day is {v} ; after registration {v} ; homeroom, then {v} ; we start the morning with {v}
+kept: timetable ; my timetable ; class schedule ; today ; week view ; my day ; lessons ; day planner ; student portal
+not: first day of term ; next lesson ; first aid ; period 10 ; form time ; first name
+## when is {p} finished on {d} (end of the school day)
+type: time
+ask: when is {p} finished on {d} ; what time does {p} get out of school on {d} ; when do I finish {d} ; how late does {p} have lessons on {d} ; what time is pick-up {d} ; until when do we have school on {d} ; when can I collect {p} on {d} ; home time {d}? ; what time are the kids done {d} ; when's my last class over on {d} ; what time does the last bell go {d} ; when does school let out {d} ; from when is {p} free on {d} ; what time should I be at the school gate on {d} ; does {p} get out early {d} ; when can {p} go home on {d} ; what time is dismissal {d} ; how long do I have to stay in school {d}
+page: end of day ; end of school day ; school ends ; school finishes at {v} ; last lesson ends {v} ; home time ; dismissal ; dismissal at {v} ; pick-up time ; collection time ; final bell ; early finish {v} ; early release {v} ; children can be collected from {v} ; school closes at {v} ; the gates open for pick-up at {v} ; finish ; lessons end ; please collect your child at {v} ; out of school by {v}
+kept: timetable ; the school day ; timings of the day ; bell schedule ; bell times ; drop-off and pick-up ; school hours ; information for parents ; my schedule
+not: end of term ; last day of school ; after-school club ends ; office closes ; end of lunch ; gates close
+## which room is {x} in (room)
+type: place
+ask: which room is {x} in ; where do I have {x} ; where is {x} on {d} ; what's the room number for {x} ; in which classroom is {x} ; where do I need to go for {x} ; room for {x}? ; which building is {x} in ; where is my {x} class being held ; has {x} moved to another room ; where does {p} have {x} ; what hall is the {x} lecture in ; where are we for {x} {d} ; which lab is {x} in ; what floor is {x} on ; which studio do I go to for {x} ; where should {p} be at {t} ; find out where they teach {x}
+page: room ; rm ; classroom ; room number ; room no. ; location ; venue ; lecture hall ; lecture theatre ; building and room ; where ; held in {v} ; takes place in {v} ; in room {v} ; now in room {v} ; room changed to {v} ; lab ; studio ; meet in {v} ; you'll find us in {v}
+kept: timetable ; class schedule ; lesson details ; course details ; room changes ; today ; module information ; campus map ; noticeboard
+not: room hire ; waiting room ; changing rooms ; staff room ; room capacity ; book a room
+## who teaches {x} (subject teacher)
+type: person
+ask: who teaches {x} ; who do I have for {x} ; who is {p}'s {x} teacher ; what's the name of the {x} teacher ; which teacher takes {x} ; who's taking us for {x} ; {x} teacher? ; who gives the {x} lessons ; who's the lecturer for {x} ; who runs the {x} module ; which teacher do I email about {x} ; who's the prof for {x} ; with whom does {p} have {x} ; who is the instructor in {x} ; who will {p} get for {x} next year ; who's covering {x} on {d} ; find out which member of staff teaches {p} {x} ; who am I with for {x}
+page: teacher ; subject teacher ; {x} teacher ; taught by {v} ; instructor ; lecturer ; tutor ; professor ; module leader ; course leader ; teaching staff ; staff ; faculty ; with {v} ; your teacher for {x} is {v} ; course convenor ; covered by {v} ; teacher name ; {v} teaches {x} ; {x} with {v}
+kept: timetable ; our staff ; staff list ; meet the teachers ; subjects ; departments ; course details ; class page ; faculty directory
+not: class teacher ; head teacher ; teaching assistant ; teacher training day ; parent teacher association ; teacher's notes
+## what is on at {t} (what happens at that time)
+type: text
+ask: what is on at {t} ; what do I have at {t} ; what's happening at {t} on {d} ; what should {p} be doing at {t} ; what lesson is it at {t} ; which class is at {t} ; what have we got at {t} ; anything on at {t}? ; what starts at {t} ; what's {p} got at {t} on {d} ; what's scheduled for {t} ; what comes straight after {x} ; what's in the {t} slot ; which activity runs at {t} ; what is going on in the hall at {t} ; if I come at {t} what's on ; what could I join at {t} {d} ; tell me what's on the programme at {t}
+page: now ; on now ; up next ; next up {v} ; coming up ; current lesson ; happening now ; at {t} {v} ; {t} {v} ; from {t} {v} ; {v} starts at {t} ; time slot ; session ; activity ; lesson ; event ; next class ; in progress {v} ; what's on ; join us at {t} for {v}
+kept: timetable ; today ; day view ; programme ; agenda ; schedule ; what's on ; running order ; calendar
+not: opening times ; sign-up opens at ; last updated ; on demand ; doors open ; duration
+## does {p} have {x} on {d} (is the lesson on that day)
+type: yesno
+ask: does {p} have {x} on {d} ; do I have {x} {d} ; is there {x} on {d} ; have we got {x} {d} ; any {x} {d}? ; is it a {x} day {d} ; does {p} need the {x} kit {d} ; is {x} going ahead on {d} ; do the children do {x} on {d} ; am I down for {x} on {d} ; will there be {x} on {d} ; is {p} supposed to go to {x} on {d} ; is {x} on the timetable for {d} ; do we still have {x} on {d} ; has {p} got {x} that day ; is {d} one of my {x} days ; check if my class does {x} on {d} ; should I pack the {x} things for {d}
+page: yes: {x} on {d} ; yes: {x} as normal ; yes: {x} is on as usual ; yes: {d} is {x} day ; yes: {x} every {d} ; yes: lesson goes ahead ; yes: you have {x} at {t} ; yes: {x} confirmed ; yes: next {x} {d} ; no: {x} cancelled ; no: no {x} this week ; no: free period ; no: no lessons scheduled ; no: {x} will not run on {d} ; no: {x} moved to another day ; no: class does not meet ; no: nothing scheduled ; no: no {x} on {d} ; no: teacher away, lesson dropped ; no: {x} is not on today
+kept: timetable ; today ; week view ; cover list ; timetable changes ; substitutions ; calendar ; my classes ; notices
+not: {x} club ; {x} homework ; {x} results ; {x} trip
+## what homework is there for {d} (homework by day)
+type: list
+ask: what homework is there for {d} ; what do I have to do for {d} ; what's due {d} ; any homework for {d}? ; what has to be done by {d} ; which tasks are due on {d} ; what does {p} have to hand in {d} ; is there anything to learn for {d} ; what prep have we got for {d} ; what needs finishing before {d} ; what was set for {d} ; what should I have read by {d} ; which assignments have to be in {d} ; have they been given any work for {d} ; what do the kids need to have ready for {d} ; hw for {d} ; what am I meant to prepare for {d} ; check if {p} still has schoolwork for {d}
+page: homework ; due {d} ; due tomorrow ; due today ; homework due {d} ; assignments due ; to do ; prep ; set work ; tasks ; home learning ; upcoming assignments ; due this week ; to be completed by {d} ; hand in by {d} ; please complete {v} by {d} ; outstanding tasks ; for next lesson {v} ; to learn ; this week's homework is {v}
+kept: homework ; homework diary ; planner ; assignments ; to-do ; tasks ; class page ; calendar ; home learning
+not: homework club ; homework policy ; completed ; marked ; overdue ; classwork
+## what is the homework in {x} (homework by subject)
+type: text
+ask: what's the homework in {x} ; what do I have to do for {x} ; did we get homework in {x} ; what did the {x} teacher set ; which pages do we have to read for {x} ; what's the {x} assignment ; {x} homework? ; what exercises are we meant to do in {x} ; what work was set in {x} this week ; what have I got to learn for {x} ; what's {p}'s {x} homework ; what do we need to finish for {x} ; which questions do I answer for {x} ; what was the task in {x} again ; what's set for the next {x} lesson ; what does {p} have to practise for {x} ; I missed {x}, what do I have to do ; show me the latest task in {x}
+page: {x} homework ; homework ; homework task ; task ; your task ; assignment ; task description ; instructions ; what to do ; details ; set work ; read pages {v} ; complete {v} ; learn {v} ; revise {v} ; finish {v} for next lesson ; exercises ; worksheet ; prep for {x} ; please practise {v}
+kept: homework ; assignments ; {x} ; class page ; subject page ; planner ; tasks ; student portal ; work set
+not: homework club ; extension task ; model answer ; feedback ; past papers ; date set
+## when is the test in {x} (test date)
+type: date
+ask: when is the test in {x} ; what day is the {x} exam ; when do we have the {x} quiz ; when does {p} have a {x} test ; what date is the {x} paper ; when am I being tested on {x} ; {x} exam date? ; how long until the {x} test ; when do I sit {x} ; when's the next {x} assessment ; when is the {x} final ; when are the {x} mocks ; on what day do I take {x} ; by when do I need to have revised {x} ; which day have they put the {x} test on ; when are we writing the {x} test ; when's my {x} resit ; how many days do I have left to study for {x}
+page: test date ; exam date ; date of exam ; assessment date ; {x} test ; {x} exam ; {x} exam on {v} ; there will be a {x} test on {v} ; quiz ; midterm ; final exam ; mock exam ; paper 1 ; to be sat on {v} ; end-of-unit test {v} ; upcoming tests ; scheduled for {v} ; written test ; sitting ; test day
+kept: exams ; exam timetable ; exam schedule ; test dates ; assessments ; assessment calendar ; key dates ; syllabus ; my exams
+not: results day ; practice test ; exam entry deadline ; test results ; past papers ; date of birth
+## which mark did {p} get in {x} (grade)
+type: text
+ask: which mark did {p} get in {x} ; what did I get for {x} ; what grade did {p} get in {x} ; how did {p} do in {x} ; my {x} result? ; what was my score in {x} ; what percentage did I get in {x} ; has my {x} test been marked ; what is {p} getting in {x} at the moment ; what do I have for {x} on my report ; how did the {x} exam go ; what came back for {x} ; what's my current grade in {x} ; what has the teacher given {p} for {x} ; what level is {p} at in {x} ; how good was my {x} paper ; where do I stand in {x} ; look up my grade for the {x} essay
+page: mark ; grade ; score ; result ; current grade ; final grade ; your mark ; overall mark ; attainment ; grade achieved ; you scored {v} ; awarded {v} ; percentage ; marks obtained ; working at {v} ; latest grade ; {v} out of {n} ; term grade ; exam result ; you have achieved {v}
+kept: grades ; marks ; results ; gradebook ; progress ; school report ; report card ; my results ; transcript
+not: target grade ; predicted grade ; class average ; effort ; pass mark ; maximum marks
+## what is {p}'s best subject (highest grade)
+type: text
+ask: what is {p}'s best subject ; which subject am I best at ; in which subject do I have my highest mark ; where do I get my best grades ; what is {p} strongest in ; what is {p} good at in school ; top subject? ; which class am I doing best in ; what do I score highest in ; which of my grades is the best ; what does {p} shine at ; which subject has {p}'s top mark ; what am I getting my best results in ; what's going well at school for {p} ; where is {p} ahead of the others ; find the subject with my highest average ; what does {p} do really well in
+page: best subject ; strongest subject ; highest grade ; highest mark ; top subject ; top grade ; strengths ; areas of strength ; particular strength ; best result ; highest average ; doing well in {v} ; above target in {v} ; excels in {v} ; top marks in {v} ; your best subject is {v} ; exceeding expectations in {v} ; working above the expected level in {v} ; outstanding in {v} ; a real talent for {v}
+kept: progress ; school report ; grades ; overview ; grade summary ; report card ; my results ; statistics ; teacher comments
+not: best in class ; favourite subject ; most popular subjects ; class average ; latest grade ; target grade
+## what is {p}'s worst subject (lowest grade)
+type: text
+ask: what is {p}'s worst subject ; which subject am I weakest in ; where am I falling behind ; what do I have my lowest mark in ; what does {p} struggle with ; which subject needs the most work ; where do I need to catch up ; in which subjects is {p} failing ; what am I doing badly in ; which class is dragging my average down ; what is {p} bad at ; lowest grade? ; which subject should {p} get help with ; what do I need to improve in ; where is {p} below target ; what am I most likely to fail ; which of my marks is the poorest ; what's not going well at school for {p}
+page: weakest subject ; lowest grade ; lowest mark ; lowest average ; needs improvement ; areas for improvement ; areas for development ; cause for concern ; targets for improvement ; focus area ; weaknesses ; failing ; below target in {v} ; at risk in {v} ; falling behind in {v} ; needs support in {v} ; must improve in {v} ; working below the expected level in {v} ; not yet meeting expectations in {v} ; finds {v} difficult
+kept: progress ; school report ; grades ; overview ; concerns ; grade summary ; report card ; statistics ; teacher comments
+not: minimum grade ; missing work ; behaviour concerns ; lowest price ; dropped score ; effort
+## is it closed on {d} (closure, day off)
+type: yesno
+ask: is it closed on {d} ; is school shut on {d} ; do the kids have the day off {d} ; is {d} a holiday ; is {d} an inset day ; do we get {d} off ; are you closed {d} ; is there no school {d} ; is school off {d} because of the snow ; is it a training day for the teachers {d} ; will the centre be shut on {d} ; any closure on {d}? ; is {p} off school {d} ; can {p} stay at home on {d} ; are all lessons off {d} ; are they shut over {x} ; is {d} a day without school ; check if the gym is closed {d}
+page: yes: closed ; yes: school closed ; yes: closed on {d} ; yes: INSET day ; yes: staff training day ; yes: bank holiday ; yes: public holiday ; yes: no school ; yes: half term ; yes: we will be shut on {d} ; yes: closed to pupils ; yes: teacher workday ; yes: snow day ; yes: sorry, we are closed ; no: open as usual ; no: open on {d} ; no: normal school day ; no: school is open ; no: lessons run as usual ; no: classes in session
+kept: term dates ; school calendar ; school closures ; news ; holidays ; notices ; opening hours ; emergency closures ; calendar
+not: enrolment closed ; closed group ; applications closed ; road closed ; closing date ; closes at
+## when do the holidays begin (last day of term)
+type: date
+ask: when do the holidays begin ; when does school break up ; what's the last day of term ; when do we break up for {x} ; when does the {x} break start ; how long until the holidays ; when is the last day of school ; when's half term ; from when are the kids off ; what day does {p} finish for the holidays ; when does school let out for summer ; when does vacation start ; when does term end ; next school holidays? ; when are we off school next ; what date do they break up ; from which day can we go away with the kids ; give me the start of the {x} holidays
+page: last day of term ; term ends ; end of term ; school breaks up on {v} ; break up ; school closes ; school closed from {v} ; holidays start ; holiday begins {v} ; half term ; mid-term break ; last day of school ; last day of classes ; winter break ; spring break ; summer holidays ; Christmas holidays ; Easter break ; semester ends ; first day of holiday
+kept: term dates ; school holidays ; school calendar ; calendar ; academic year ; academic calendar ; key dates ; holiday dates ; dates for your diary
+not: term starts ; INSET day ; bank holiday ; holiday club ; holiday request ; back to school
+## when do the holidays end (first day back)
+type: date
+ask: when do the holidays end ; when does school start again ; when do the kids go back ; first day back? ; when is {p} back at school after {x} ; when does term start ; what day do we have to be back in ; when does the new school year begin ; until when are the holidays ; when do lessons start again after {x} ; how much longer are the kids off ; what's the last day of the holidays ; when do we go back after half term ; when does school resume ; when does the next term begin ; till when is {p} off school ; which day does {p} start back ; when's everyone back in class
+page: first day of term ; term starts ; term begins ; start of term ; back to school ; school reopens ; school reopens on {v} ; pupils return ; return to school ; children return on {v} ; holidays end ; classes resume ; classes resume on {v} ; first day of school ; first day of classes ; semester begins ; new term starts {v} ; last day of holiday ; we look forward to seeing everyone back on {v} ; school restarts
+kept: term dates ; school holidays ; school calendar ; academic year ; academic calendar ; key dates ; holiday dates ; news ; letters to parents
+not: term ends ; last day of term ; course start date ; start of the school day ; break up ; staff return
+## what is for lunch on {d} (menu)
+type: text
+ask: what's for lunch on {d} ; what are they having for lunch {d} ; what's on the menu {d} ; what do the kids get to eat on {d} ; school dinner {d}? ; what's the canteen doing {d} ; what does {p} eat at school on {d} ; is there a veggie option {d} ; which meal is served on {d} ; what's the hot lunch {d} ; what's the dish of the day {d} ; is it {x} for lunch {d} ; what's for pudding on {d} ; what are they serving in the cafeteria {d} ; what's cooking at school {d} ; what food is there {d} ; show me the lunch menu for {d} ; what has the staff canteen got {d}
+page: lunch ; lunch menu ; main ; main course ; hot lunch ; today's menu ; today's lunch ; dish of the day ; hot meal ; vegetarian option ; menu for {d} ; on the menu ; set lunch ; pudding ; dessert ; entree ; daily special ; served with {v} ; option 1 ; today we are serving {v}
+kept: menu ; lunch menu ; school meals ; school dinners ; canteen ; cafeteria ; weekly menu ; catering ; food and nutrition
+not: lunch break ; lunch money ; dinner money balance ; lunch club ; free school meals ; packed lunch policy
+## when does the bus leave for {x} (departure)
+type: time
+ask: when does the bus leave for {x} ; what time is the coach to {x} ; what time do we set off for {x} ; when does the bus go ; when do we have to be at the coach for {x} ; departure time for {x}? ; what time are they leaving for {x} ; when do the kids get picked up by the bus ; how early do we leave for {x} ; what time does {p}'s bus go ; when does the coach pull out ; what time's the minibus to {x} ; when do we head off to {x} ; what time is the school bus {d} ; when are we off to {x} on {d} ; by when do I have to drop {p} at the bus ; what time is the shuttle to {x} ; when do we hit the road on {d}
+page: departure ; departs ; departs at {v} ; departure time ; leaves school at {v} ; coach departs {v} ; coach leaves at {v} ; bus leaves ; leaving at {v} ; depart school ; set off at {v} ; pick-up time ; be at school by {v} ; bus departs promptly at {v} ; boarding from {v} ; transport leaves {v} ; meeting time ; we leave at {v} sharp ; meet at {v} for departure ; minibus leaves {v}
+kept: trip details ; school trips ; letters home ; itinerary ; travel ; bus times ; transport ; away matches ; trip information
+not: return time ; arrival ; expected back at school ; journey time ; last bus ; drop-off
+## what does the trip cost (trip price)
+type: money
+ask: what does the trip cost ; how much is the {x} trip ; how much do I have to pay for {x} ; what's the price of the school trip ; how much are they asking for {x} ; cost of the {x} visit? ; how much does {p} owe for the trip ; what do we pay for the coach and entry ; how much is it to go to {x} with school ; how much money do I need to send in for {x} ; what will {x} set us back ; what's the total for the residential ; how expensive is the {x} trip ; what's the contribution for {x} ; how much per child for {x} ; what do they want for the {x} excursion ; what's the field trip fee ; is the trip free or do we pay something
+page: cost ; trip cost ; cost per pupil ; cost of trip ; price ; total cost ; voluntary contribution ; parental contribution ; the cost is {v} per child ; amount due ; to pay ; price per person ; {v} per student ; we ask for a contribution of {v} ; the trip will cost {v} ; trip fee ; amount ; total to pay ; we are asking parents for {v} ; please send in {v}
+kept: trips ; school trips ; trip details ; payments ; pay online ; letters home ; trip letter ; parent account ; visits and excursions
+not: deposit ; spending money ; balance ; instalment ; dinner money ; paid so far
+## what to bring to {x} (kit list)
+type: list
+ask: what to bring to {x} ; what do I need for {x} ; what should {p} take to {x} ; what do I have to pack for {x} ; do I need my own {y} for {x} ; what kit does {p} need for {x} ; what should I wear to {x} ; is there a packing list for {x} ; what gear do I need at {x} ; what equipment is needed for {x} ; do we need a packed lunch for {x} ; what goes in the bag for {x} ; anything I should have with me for {x} ; what stuff do the kids need on {d} ; what do beginners need for the first {x} ; do I have to bring anything along to {x} ; what materials are needed for {x} ; which clothes are right for {x}
+page: what to bring ; please bring {v} ; what you need ; what you'll need ; kit list ; packing list ; equipment ; equipment needed ; bring along {v} ; bring your own {v} ; remember to bring {v} ; required materials ; children will need {v} ; you will need {v} ; don't forget {v} ; what to wear ; kit required ; supplies ; all you need is {v} ; come with {v}
+kept: before you come ; trip details ; practical information ; kit list ; good to know ; FAQ ; course information ; your first class ; letters home
+not: equipment hire ; bring a friend ; lost property ; what's included ; kit shop ; materials included
+## what does the club {x} cost (membership fee)
+type: money
+ask: what does the club {x} cost ; how much is {x} club ; how much are the subs for {x} ; what do you charge for {x} ; what's the membership fee at {x} ; how much a year is it to join {x} ; what does it cost to be a member of {x} ; how much per session is {x} ; price of {x} after school? ; how much is {x} a month ; what do juniors pay at {x} ; is there a fee for {x} ; how much would it be for {p} to join {x} ; what are the dues for {x} ; how much is {x} per term ; what's the annual subscription for {x} ; what does family membership cost at {x} ; what would I pay to play at {x}
+page: membership fee ; annual membership ; subs ; subscription ; annual subscription ; club fees ; cost ; cost per session ; price per term ; {v} per session ; {v} per term ; {v} a year ; {v} per month ; dues ; monthly fee ; junior membership ; adult membership ; family membership ; pay as you go {v} ; it's just {v} a week
+kept: membership ; join us ; fees ; prices ; after-school clubs ; clubs ; become a member ; how to join ; sign up
+not: match fee ; registration fee ; late fee ; donation ; court hire ; kit
+## how many places are left in {x} (free places)
+type: number
+ask: how many places are left in {x} ; are there any spaces left in {x} ; how many spots are still open in {x} ; is there still room on {x} ; how many can still sign up for {x} ; any places for {x}? ; what's the availability for {x} ; can I still get into {x} ; how many seats are free in {x} ; how full is {x} ; how many more people can join {x} ; are there spaces for {n} on {x} ; can {n} of us still book {x} ; how many places remain on {x} ; have you got space for one more in {x} ; is there a slot free in {x} ; how many openings does {x} have ; see if you can still squeeze {p} into {x}
+page: places left ; {v} places left ; spaces available ; {v} spaces remaining ; availability ; spots left ; {v} spots left ; only {v} left ; seats available ; open seats ; places available ; remaining places ; {v} of {n} places free ; {v} openings ; vacancies ; last {v} places ; still {v} places free ; seats remaining ; room for {v} more ; we can take {v} more
+kept: book now ; course details ; class schedule ; sign up ; availability ; enrol ; activities ; clubs ; book a place
+not: waiting list ; capacity ; class size ; enrolled ; places booked ; minimum number
+## on which day is {x} (day)
+type: date
+ask: on which day is {x} ; what day is {x} ; when is {x} ; which day of the week is {x} ; what date is {x} ; which evening is {x} ; which weekday do we do {x} ; {x} on what day? ; what days does {x} run ; when do they hold {x} ; when does {x} take place ; what day of the week does {p} have {x} ; when's {x} this year ; which day should I keep free for {x} ; when is {x} happening ; when does {x} meet ; is {x} at the weekend or in the week ; how many days until {x}
+page: day ; date ; when ; days ; day and time ; date and time ; held on {v} ; every {v} ; takes place on {v} ; runs on {v} ; {x} is on {v} ; event date ; meets {v} ; meeting day ; join us on {v} ; weekly on {v} ; save the date ; {v} evenings ; happening on {v} ; come along on {v}
+kept: calendar ; what's on ; events ; clubs ; timetable ; diary ; key dates ; noticeboard ; schedule
+not: end date ; closing date ; date posted ; last updated ; registration opens ; date of birth
+## when is my turn at the parents evening (appointment with the teacher)
+type: time
+ask: what time is my parents evening slot ; when do I see {p}'s teacher ; when's my appointment at parents evening ; what time are we down for at parents evening ; when is our slot with the {x} teacher ; when do I have to be at the parent-teacher conference ; what time did I book with the teachers ; which slot have I got with the teacher on {d} ; when's our turn at parents night ; when are we meeting {p}'s teacher ; parents evening time? ; what time is the video call with {p}'s teacher ; what time should we turn up for the teacher meeting ; at what time is the talk about {p}'s progress ; what time did they give us for parents evening ; when's my conference with the teacher ; what time are we talking to the school on {d}
+page: your appointment ; appointment time ; your slot ; time slot ; your appointment is at {v} ; booked for {v} ; you are booked in at {v} ; meeting time ; conference time ; your time ; confirmed for {v} ; scheduled for {v} ; your booking ; appointment with {x} ; slot booked {v} ; video call starts at {v} ; interview time ; my appointments ; {x} at {v} ; we will see you at {v}
+kept: parents evening ; my bookings ; appointments ; parent-teacher conferences ; consultation evening ; your schedule ; book a slot ; meetings ; parents' night
+not: available slots ; booking opens ; booking closes ; appointment length ; open evening ; doors open
+## who is the class teacher (form tutor, homeroom)
+type: person
+ask: who is {p}'s class teacher ; who's my form tutor ; who has {p}'s class ; what's the name of {p}'s teacher ; who is in charge of class {x} ; who's the homeroom teacher ; which teacher does {p} have this year ; whose class is {p} in ; who teaches year {n} ; class teacher for {x}? ; who do I speak to about {p} at school ; who's {p}'s tutor ; who will {p}'s teacher be in September ; who is the main teacher of {x} ; who looks after {p}'s class ; which teacher is responsible for {p} ; who takes {p}'s register ; who's {p}'s key worker at nursery
+page: class teacher ; form tutor ; form teacher ; homeroom teacher ; homeroom ; tutor ; teacher ; mentor ; key person ; key worker ; room leader ; your class teacher is {v} ; taught by {v} ; personal tutor ; advisor ; teacher in charge ; lead teacher ; registration tutor ; class {x} teacher ; our teacher is {v}
+kept: class page ; our classes ; our staff ; staff list ; meet the team ; my child ; pupil profile ; who's who ; contact
+not: teaching assistant ; head of year ; head teacher ; subject teacher ; tutor group ; supply teacher
+## how many days was {p} absent (absences)
+type: number
+ask: how many days has {p} been absent ; how often was {p} off sick ; how many days have I missed ; how much school has {p} missed this year ; what's my attendance like ; number of absences? ; did {p} skip any lessons ; total days off school so far ; how many classes have I missed in {x} ; days absent this term ; how many unexcused absences do I have ; for how many days was {p} not there ; how often did {p} stay at home ; has {p} been missing a lot of school ; what does the register say about {p} ; add up the days {p} was away ; have I been away too often ; how many sick days has {p} had
+page: days absent ; absences ; total absences ; days missed ; sessions missed ; authorised absences ; unauthorised absences ; unexcused absences ; excused absences ; absent {v} days ; absent for {v} sessions ; missed {v} days ; number of absences ; times absent ; absent ; classes missed ; {v} absences this term ; sick days ; lessons missed ; has been away {v} times
+kept: attendance ; absences ; attendance record ; my child ; school report ; attendance summary ; student profile ; register ; overview
+not: days present ; late arrivals ; report an absence ; possible sessions ; holiday allowance ; days late
+## when do I work on {d} (shift)
+type: time
+ask: when do I work on {d} ; what time do I start work {d} ; what's my shift {d} ; what shift am I on {d} ; when am I on {d} ; what are my hours {d} ; from when to when do I work {d} ; when do I have to be in on {d} ; early or late shift {d}? ; how late am I working {d} ; what time am I rostered on {d} ; what time do I clock on {d} ; when does {p} start work {d} ; when have they got me down for {d} ; what's on my rota {d} ; which hours am I scheduled {d} ; am I on earlies or lates {d} ; am I working {d} and till when
+page: shift ; your shift ; shift time ; start time ; starts {v} ; shift starts ; hours ; scheduled ; scheduled {v} ; rostered {v} ; you're working {v} ; working hours ; on shift {v} ; early shift ; late shift ; night shift ; next shift ; duty ; clock in at {v} ; start and finish
+kept: rota ; roster ; my shifts ; my schedule ; shift planner ; work schedule ; my week ; duty plan ; staff portal
+not: open shifts ; shift swap ; break ; day off ; opening hours ; hours worked
+## who works with me on {d} (colleagues on shift)
+type: list
+ask: who works with me on {d} ; who am I on with {d} ; who else is in {d} ; who's on shift {d} ; who am I working with on {d} ; who else is on the rota {d} ; which colleagues are in {d} ; who's in the team {d} ; who is on duty {d} ; who's closing with me {d} ; who have I got with me {d} ; who's doing the {x} shift with me ; which coworkers are scheduled {d} ; am I alone {d} or is someone else on ; who's there {d} besides me ; who's opening up with me on {d} ; who is covering with me on {d} ; see which of the others are working {d}
+page: on shift ; working with ; working today ; also working ; also on this shift ; team on {d} ; on duty ; colleagues ; coworkers ; staff on ; scheduled with you ; you're working with {v} ; who's in ; who's working ; in today ; crew ; with {v} ; shift team ; staff on duty ; you're on with {v}
+kept: rota ; team rota ; roster ; team schedule ; who's in ; shift details ; staff planner ; my team ; day view
+not: on leave ; off sick ; available staff ; open shifts ; on call ; line manager
+## how many days off do I have left (leave balance)
+type: number
+ask: how many days off do I have left ; how much holiday have I got left ; what's my leave balance ; how many vacation days are left ; how much annual leave do I still have ; holiday left? ; how many days can I still take off ; how much PTO do I have ; do I have any holiday left this year ; how many days' leave remain ; what's left of my holidays ; how many paid days off can I still book ; how much time off have I built up ; have I used up all my days off ; what's my remaining entitlement ; can I still take {n} days off ; how many of my days haven't I used yet ; what leave has {p} got left
+page: remaining ; days remaining ; {v} days remaining ; leave balance ; holiday balance ; annual leave remaining ; balance ; available ; PTO balance ; available balance ; vacation balance ; days left ; {v} days left ; holiday left to take ; left to book ; unused leave ; you have {v} days left ; still to take ; current balance ; vacation days available
+kept: leave ; holiday ; time off ; my leave ; annual leave ; absence ; holiday planner ; request time off ; employee self-service
+not: entitlement ; days taken ; days booked ; carried over ; awaiting approval ; sick leave
+## how many hours did I work this week (hours worked)
+type: duration
+ask: how many hours have I worked this week ; what are my hours this week ; how long have I worked so far this week ; hours this week? ; how many hours did {p} do this week ; total hours since Monday ; how much have I clocked up this week ; what's on my timesheet this week ; how many hours are logged for this week ; how much time did I put in this week ; how many hours have I got down for this week ; what's my weekly total at work ; how many hours will I be paid for this week ; add up my hours for this week ; what does my time card say for this week ; how many hours am I at ; have I done my hours this week
+page: hours this week ; total hours ; hours worked ; worked this week ; this week ; weekly total ; week total ; time worked ; total worked ; logged this week ; hours logged ; recorded hours ; actual hours ; clocked hours ; you have worked {v} this week ; {v} this week ; approved hours ; hours to date ; regular hours ; week to date
+kept: timesheet ; my hours ; time card ; time tracking ; clock in and out ; overview ; payroll ; reports ; my week
+not: contracted hours ; scheduled hours ; overtime ; hours this month ; hours remaining ; break time
+## when is pay day (date of the wages)
+type: date
+ask: when is pay day ; when do I get paid ; when does my salary come in ; what day are wages paid ; when's the money in my account ; when do we get our wages ; next payday? ; on what date is my salary paid ; when is my next paycheck ; how long until payday ; which day of the month do I get my pay ; when's my wage due ; when is the direct deposit coming ; when does work pay me ; when do they pay out ; when will I be paid for {x} ; do we get paid early this month ; look up the next pay run
+page: pay date ; pay day ; payday ; next pay date ; payment date ; paid on {v} ; next payday {v} ; salaries are paid on {v} ; wages are paid on {v} ; date paid ; check date ; pay run ; you will be paid on {v} ; next payment ; next paycheck ; direct deposit date ; paid into your account on {v} ; monthly pay date ; salary payment ; the money goes out on {v}
+kept: payslips ; pay stubs ; payroll ; my pay ; pay calendar ; salary ; pay dates ; staff handbook ; earnings
+not: pay period ; period end ; timesheet deadline ; tax year ; pay review ; pay now
+## when does the course start (start date)
+type: date
+ask: when does the course start ; what's the start date of {x} ; when does {x} begin ; when is the first lesson of {x} ; when do I start {x} ; what day does {x} kick off ; when's the next {x} course ; next intake for {x}? ; from when does {x} run ; when's the first session ; when do we get going with {x} ; when is the first evening of the {x} class ; which month does {x} start ; how soon can I begin {x} ; when is the next beginners course ; what date does my programme begin ; has {x} already started ; when's day one of {x}
+page: start date ; starts ; starts on {v} ; course starts ; begins {v} ; commences ; first session ; first class ; first lesson ; first meeting ; next intake ; next start date ; starting {v} ; next course starts {v} ; kicks off {v} ; dates ; from {v} ; class starts ; commencing {v} ; we start on {v}
+kept: course details ; dates and times ; course information ; courses ; course calendar ; my courses ; enrol ; key information ; upcoming courses
+not: enrolment opens ; end date ; start time ; application deadline ; early bird ends ; last session
+## how long is the course (duration)
+type: duration
+ask: how long is the course ; how many weeks does {x} take ; how long does {x} last ; how many lessons is {x} ; what's the length of {x} ; how many evenings is it ; how much time does {x} take altogether ; duration of {x}? ; is {x} one day or several ; over how many weeks does {x} run ; how many sessions are there in {x} ; how long will it take me to finish {x} ; how many months is the {x} programme ; how many hours is {x} in total ; how long would I be studying {x} ; how many days is the {x} training ; how long do you need to get through {x} ; how long am I tied up with {x}
+page: duration ; length ; course length ; course duration ; lasts {v} ; runs for {v} ; a {v} course ; number of sessions ; number of weeks ; no. of lessons ; sessions ; weeks ; total hours ; study time ; time commitment ; takes {v} to complete ; program length ; approx. {v} to complete ; contact hours ; spread over {v}
+kept: course details ; course information ; key facts ; at a glance ; about this course ; overview ; syllabus ; courses ; programme
+not: lesson length ; start date ; hours per week ; access period ; credits ; video length
+## what does the course cost (course fee)
+type: money
+ask: how much is the course ; what does {x} cost ; course fee for {x}? ; what do I pay for {x} ; how much would {x} set me back ; what's the tuition for {x} ; how much do you charge for {x} ; how expensive is {x} ; what are the fees for {x} ; how much to sign up for {x} ; is {x} free or does it cost something ; what's the full price of {x} ; what will I have to pay in total for {x} ; how much is a place on {x} ; how much is the evening class in {x} ; how much do I have to fork out for {x} ; find out what they want for {x} ; what's the price tag on {x}
+page: course fee ; fee ; fees ; price ; tuition ; tuition fee ; cost ; full fee ; full price ; standard price ; price per person ; {v} per person ; course cost ; total cost ; costs {v} ; enrol for {v} ; fee payable ; {v} for the whole course ; {v} including materials ; your investment
+kept: course details ; fees and funding ; prices ; book now ; enroll ; tuition and fees ; course information ; costs ; how to book
+not: deposit ; materials fee ; exam fee ; late fee ; registration fee ; discount
+## what is my place on the waiting list (position)
+type: number
+ask: what's my place on the waiting list ; how far up the waiting list am I ; what number am I on the waitlist ; how many people are ahead of me ; where am I in the queue for {x} ; what position is {p} on the list ; how many are before {p} ; have I moved up the waiting list ; waitlist position? ; am I next in line for {x} ; what's my spot on the wait list for {x} ; which number are we on the list for {x} ; how close am I to getting a place in {x} ; how many kids are in front of {p} for {x} ; where do I stand on the reserve list ; has {p} gone up the list for {x} ; how many have to drop out before I get in ; how long is the line in front of me
+page: waiting list position ; position on waiting list ; waitlist position ; your position ; your place ; you are number {v} on the waiting list ; waitlisted #{v} ; place in queue ; queue position ; {v} people ahead of you ; you're {v} in line ; you are currently {v} on the list ; reserve list {v} ; number in line ; on the waiting list at number {v} ; current position ; waitlist rank ; waiting list no. ; position in line ; {v} in the queue
+kept: my bookings ; waiting list ; my applications ; waitlist ; my classes ; my reservations ; booking details ; application status ; my account
+not: people on waiting list ; places left ; waiting time ; waitlist capacity ; order number ; join the waiting list
+## what is the last day to hand in {x} (deadline)
+type: date
+ask: what's the last day to hand in {x} ; when is {x} due ; deadline for {x}? ; by when do I have to submit {x} ; how long have I got for {x} ; when does {x} have to be in ; how many days are left to turn in {x} ; until when can I send in {x} ; when's the cut-off for {x} ; what's the due date of {x} ; when do they want {x} ; can I still hand in {x} ; latest date for {x} ; when does {p} have to give in {x} ; when do I need to upload {x} by ; what date does {x} need to be finished by ; when does the {x} submission close ; how much time is there until {x} has to be done
+page: due date ; due ; due {v} ; deadline ; submission deadline ; submit by {v} ; hand in by {v} ; hand-in date ; to be handed in by {v} ; closes {v} ; closing date ; last day to submit ; turn in by {v} ; must be received by {v} ; cut-off date ; open until {v} ; return by {v} ; accepted until {v} ; no later than {v} ; please let us have it by {v}
+kept: assignments ; coursework ; submissions ; homework ; my courses ; to-do ; assignment brief ; deadlines ; calendar
+not: date set ; submitted on ; late submissions until ; results released ; available from ; marked on
+## who is in my group (group members)
+type: list
+ask: who is in my group ; who am I doing {x} with ; who's in my team for {x} ; who else is in {x} ; which kids are in {p}'s group ; group members? ; who are my partners for {x} ; who's in {p}'s class ; with whom am I in a group ; who did they put me with ; who is {p} sharing with on the trip ; which people are in group {x} ; who are my teammates ; who have I been paired up with ; what are the names in my group ; who's on my project ; who am I grouped with in {x} ; which group did {p} end up in and with whom
+page: group members ; members ; your group ; my group ; team members ; group list ; participants ; people ; classmates ; students ; teammates ; you're in a group with {v} ; partners ; partner ; in this group ; class list ; roster ; your team ; you have been placed with {v} ; working with {v}
+kept: groups ; people ; my group ; participants ; members ; class list ; team ; course page ; project page
+not: group leader ; group chat ; all groups ; group code ; age group ; join a group
+## how many points did I get in {x} (score)
+type: number
+ask: how many points did I get ; how many points did {p} score in {x} ; what did I get out of {n} ; my points for {x}? ; what did I score ; how many did I get right in {x} ; were all my answers correct ; what's my total so far ; how many points have I collected ; what's the score for {x} ; did I do well on the quiz ; what marks were awarded for {x} ; what have I scored up to now ; how many points am I on ; how many questions did {p} get right ; did I get full marks in {x} ; show me my points total ; what does my score come to
+page: points ; score ; your score ; total points ; points earned ; marks ; {v} out of {n} ; {v} points ; you scored {v} ; total score ; correct answers ; {v} correct ; points awarded ; pts ; you got {v} right ; raw score ; marks awarded ; points so far ; {v} / {n} ; final score
+kept: results ; grades ; my results ; quiz results ; feedback ; leaderboard ; review ; gradebook ; scores
+not: points possible ; pass mark ; bonus points ; points deducted ; high score ; behaviour points
+## how many points does {x} have in the league (team points)
+type: number
+ask: how many points does {x} have ; how many points are we on ; points for {x} this season? ; what have we got in the league so far ; how many points has {x} picked up ; what are {x} on in the table ; what's our points tally ; has the team got many points yet ; what's the points total of {x} ; how many league points does our side have ; what's {x}'s haul after {n} games ; with how many points did {x} finish ; what points are we sitting on ; where do we stand on points ; give me the points of the first team ; how many championship points has {p} got ; check the points next to {x} in the table
+page: pts ; points ; total points ; league points ; {v} pts ; {v} points from {n} games ; points total ; team points ; season points ; on {v} points ; with {v} points ; {x} have {v} points ; ranking points ; overall points ; current points ; championship points ; points won ; points to date ; tally ; we have {v} points
+kept: league table ; standings ; table ; division ; team page ; season overview ; results and tables ; leagues ; our teams
+not: points per game ; points for ; points against ; goal difference ; played ; points deducted
+## what place is {x} in the table (league position)
+type: number
+ask: where are we in the table ; what place is {x} in ; which position are {x} in the league ; how high are we in the standings ; what's our ranking ; where do {x} stand at the moment ; how is {x} doing in the league ; table position of {x}? ; which spot are we in ; where did {x} end up this season ; how far down the table are we ; what rank am I ; where does {p} come in the rankings ; what number are {x} in the division ; are {x} still top ; is {x} in the top {n} ; did we go up in the table ; are we near the bottom
+page: position ; pos ; place ; rank ; # ; league position ; current position ; ranking ; standing ; {v} in the table ; {v} place ; currently in {v} place ; table position ; overall rank ; you are ranked {v} ; sitting {v} in the league ; ranked {v} of {n} ; place in division ; {v} in the standings ; finished {v}
+kept: league table ; table ; standings ; rankings ; ladder ; leaderboard ; division ; results ; our teams
+not: points ; playing position ; last season ; top scorer ; previous position ; seed
+## when is the next match (date of the next game)
+type: date
+ask: when is the next match ; when do we play next ; when's the next game ; next fixture? ; when are {x} playing again ; when do we play {y} ; when does {p} have a match ; is there a game this weekend ; when's kick-off on {d} ; when's the next home game ; which day is the cup tie ; when are we up next ; when's our next league game ; what's the date of the next round ; how long till the next match ; when's the derby ; what time do {x} play {d} ; what weekend is the tournament
+page: next match ; next game ; next fixture ; upcoming match ; match date ; kick-off ; KO ; tip-off ; face-off ; start of play ; next up ; next match on {v} ; plays on {v} ; game day ; match day ; next home game ; fixture date ; throw-in ; first pitch ; our next game is on {v}
+kept: fixtures ; fixtures and results ; schedule ; matches ; team page ; calendar ; games ; upcoming matches ; season schedule
+not: last match ; latest result ; postponed ; training ; tickets on sale ; meet time
+## where is the next match (ground, home or away)
+type: place
+ask: where is the next match ; where do we play on {d} ; is it home or away {d} ; which ground are we playing at ; where's the game ; what's the address of the pitch ; where do we have to go for the match on {d} ; home or away? ; which pitch are we on ; where are {x} playing {d} ; what sports hall is the game in ; at whose ground is it ; where do {y} play their home games ; where does {p} play {d} ; which field is the game on ; do we have to travel on {d} ; where should I take {p} for the match ; what's the venue for {d}
+page: venue ; ground ; location ; home/away ; H/A ; pitch ; played at {v} ; field ; where ; match venue ; at {v} ; sports hall ; stadium ; address ; court ; rink ; home ground ; away at {v} ; ground address ; we play at {v}
+kept: fixtures ; match details ; directions ; our ground ; schedule ; team page ; away grounds ; how to find us ; game details
+not: meeting point ; training ground ; home team ; parking ; ticket office ; kick-off
+## who is the next match against (opponent)
+type: text
+ask: who do we play next ; who are we up against on {d} ; who's the opponent {d} ; against whom is the next match ; who are {x} playing ; which team is coming to us {d} ; who have we got in the next round ; who did we draw in the cup ; opponents {d}? ; who are we facing this weekend ; which side do we play on {d} ; who does {p} play against {d} ; who have {x} got next ; what team are we meeting {d} ; who are the visitors {d} ; who are we away to {d} ; who's {p} up against in the first round ; who's next for {x}
+page: opponent ; opposition ; opponents ; vs {v} ; v {v} ; against {v} ; away team ; home team ; {x} v {v} ; {x} vs. {v} ; away to {v} ; home to {v} ; visitors ; guests ; {x} - {v} ; faces {v} ; drawn against {v} ; next opponent ; hosts {v} ; we take on {v}
+kept: fixtures ; schedule ; match details ; upcoming matches ; team page ; cup draw ; matches ; draw ; season schedule
+not: referee ; our team ; last opponent ; head to head ; scorers ; venue
+## when is training (practice times)
+type: time
+ask: when is training ; what time does {p} train ; when does {x} practise ; what time is practice {d} ; which evenings do we train ; training times for {x}? ; how often does the {x} team train ; when do the under {n}s train ; when's the next training session ; what days are the juniors on ; when do I have to be at training on {d} ; when do beginners train ; what's the training schedule for {x} ; when are we on the pitch this week ; when does the squad meet for practice ; when can I come along to train ; what nights is {x} on ; is there training {d} and at what time
+page: training ; training times ; practice ; practice time ; trains on {v} ; we train {v} ; training is every {v} ; training night ; club night ; sessions ; session times ; weekly training ; juniors train {v} ; next session ; next practice ; training days ; training starts at {v} ; come and train with us on {v} ; practice schedule ; we meet every {v}
+kept: training ; training times ; teams ; training schedule ; our teams ; club nights ; juniors ; sessions ; when and where
+not: match day ; training plan ; staff training ; training camp ; personal training ; opening hours
+## how far did I go this week (weekly distance)
+type: number
+ask: how far have I run this week ; how many km this week ; how many miles did I do this week ; what's my distance this week ; how much have I cycled this week ; weekly mileage? ; total distance since Monday ; how far did I walk this week ; what have I covered this week ; how much ground did I cover this week ; how much have I ridden in the last seven days ; what's my total for the week ; how many k's have I done this week ; how far did I swim this week ; how far has {p} gone this week ; how much running did I get in this week ; did I do more than last week ; how many kilometres have I clocked up since the weekend
+page: this week ; distance this week ; weekly distance ; weekly mileage ; week total ; this week's distance ; week to date ; last 7 days ; past 7 days ; {v} this week ; km this week ; mileage ; total distance ; you've covered {v} this week ; week so far ; weekly volume ; current week ; {v} in the last 7 days ; your week ; you're on {v} for the week
+kept: statistics ; my activity ; progress ; training log ; dashboard ; weekly summary ; profile ; training diary ; activity feed
+not: this month ; last week ; weekly goal ; time this week ; elevation gain ; average per week
+## how far did I go this month (monthly distance)
+type: number
+ask: how far have I run this month ; how many kilometres did I do in {d} ; what's my mileage for the month ; monthly distance? ; how much did I ride in {d} ; how many miles so far this month ; what's my total distance for {d} ; how far did I get in {d} ; how much have I walked since the first ; how far did I cycle in the last thirty days ; what did I manage in {d} ; what does this month add up to ; how many k's am I on this month ; how far has {p} run this month ; sum up my runs for this month ; how was {d} for distance ; how many miles have I banked this month
+page: this month ; distance this month ; monthly distance ; month to date ; monthly mileage ; monthly total ; last 30 days ; past 4 weeks ; {v} this month ; miles this month ; total for {d} ; you've done {v} this month ; month so far ; total distance ; monthly volume ; distance in {d} ; your month ; {d} total ; {v} so far in {d} ; this month's km
+kept: statistics ; monthly summary ; progress ; training log ; dashboard ; my activity ; profile ; reports ; history
+not: this week ; this year ; all time ; last month ; monthly challenge ; monthly average
+## how far is it to my goal (what is left)
+type: number
+ask: how far am I from my goal ; how much is left to reach my goal ; how many km to go ; how much further until I hit my target ; what's still missing to get to {n} ; how close am I to my goal ; how many more do I need for {x} ; what do I still have to do to make my goal ; distance to goal? ; how many steps short am I ; how much is remaining on my goal ; how many workouts until I reach my goal ; how many kilos are left to lose ; am I nearly there ; how far off {n} am I ; what's the gap to my target ; how much more do I have to do today ; work out what I still need for {x}
+page: remaining ; {v} to go ; {v} left ; {v} to goal ; {v} remaining ; still to go ; {v} until goal ; only {v} to reach your goal ; distance to goal ; progress to goal ; {v} of goal ; {v} complete ; you need {v} more ; {v} more to hit your target ; goal progress ; {v} away from your goal ; left to lose ; amount left ; {v} short of your goal ; left today
+kept: goals ; my goals ; progress ; targets ; challenges ; dashboard ; overview ; training plan ; goal tracker
+not: your goal ; goal weight ; goals scored ; goal difference ; days left ; change goal
+## what is my personal best in {x} (fastest time)
+type: duration
+ask: what's my personal best in {x} ; what is my PB for {x} ; my fastest {x}? ; how fast have I ever run {x} ; what's my best time over {x} ; what's my record in {x} ; best {x} so far ; what's the quickest I've done {x} ; what is my PR for {x} ; what time do I have to beat in {x} ; what's {p}'s best time in {x} ; what's my season's best in {x} ; which of my {x} times is the fastest ; how quick was my best {x} ; how fast can I do {x} ; in what time did I do my best {x} ; show me my best swim over {x} ; what was my top time for {x}
+page: personal best ; PB ; PR ; personal record ; best time ; fastest time ; fastest {x} ; best {x} ; {x} PB ; new PB {v} ; best efforts ; lifetime best ; all-time best ; your record is {v} ; season's best ; SB ; quickest {x} ; your best is {v} ; best performance ; my record
+kept: personal bests ; records ; personal records ; best times ; statistics ; my results ; profile ; achievements ; athlete profile
+not: course record ; club record ; last time ; average time ; goal time ; predicted time
+## what is the most I ever did in {x} (heaviest, longest, highest)
+type: number
+ask: what's the most I've lifted in {x} ; what is my max {x} ; how heavy was my best {x} ; what's my one rep max for {x} ; what's my heaviest {x} ; how much can I lift in {x} ; what's the furthest I've ever gone in {x} ; longest {x} ever? ; what's my record weight on {x} ; how many reps of {x} did I manage at most ; highest number of {x} in one go ; what was my biggest {x} ; how long was my longest {x} ; what's my top weight for {x} ; what did I lift at my best ; what's my best set of {x} ; how high have I ever jumped ; how much has {p} managed on {x}
+page: 1RM ; one-rep max ; estimated 1RM ; max weight ; heaviest weight ; heaviest lift ; best set ; longest {x} ; longest run ; longest ride ; max reps ; most reps ; top set ; biggest {x} ; farthest distance ; best lift ; personal record ; best throw ; highest jump ; you've lifted up to {v}
+kept: records ; exercise history ; personal records ; strength ; statistics ; lifts ; achievements ; workout log ; profile
+not: working weight ; body weight ; target weight ; total volume ; last set ; max heart rate
+## what was my average pace (pace)
+type: duration
+ask: what was my average pace ; how fast did I run on {d} ; what pace did I do {x} at ; what's my pace per km ; how many minutes per mile was I running ; what was my average speed ; how fast was my last run ; minutes per kilometre? ; what's my usual pace ; at what speed did I run {x} ; what tempo did I keep in {x} ; how quick was I per km ; what pace did {p} keep ; what were my splits on average ; my pace for {x}? ; how fast do I normally run ; how long did I need for each kilometre ; how fast do I swim a hundred metres
+page: average pace ; avg pace ; pace ; min/km ; min/mi ; {v} /km ; {v} /mi ; average speed ; avg speed ; pace per km ; pace per mile ; {v} min/km ; mean pace ; moving pace ; overall pace ; averaging {v} per km ; average split ; {v} per 100 m ; you ran at {v} per mile ; time per km
+kept: activity details ; run details ; workout summary ; statistics ; splits ; analysis ; overview ; my runs ; race results
+not: best pace ; max speed ; target pace ; cadence ; elapsed time ; fastest split
+## what was my average heart rate (pulse)
+type: number
+ask: what was my average heart rate ; how high was my pulse on average ; what's my heart rate during {x} ; average bpm in {x}? ; how hard did my heart work on {d} ; what was my pulse on the run ; what heart rate did I run at ; how many beats per minute was I at ; what's my HR for {x} ; mean heart rate for {d} ; how fast was my heart beating during {x} ; avg hr last workout ; what bpm did I average on {d} ; how high did my heart rate sit in {x} ; what did my chest strap show on average ; heart rate of my last ride ; what was {p}'s pulse during {x} ; was my pulse high on {d}
+page: average heart rate ; avg heart rate ; avg HR ; average HR ; heart rate ; HR ; BPM ; {v} bpm ; {v} bpm average ; average pulse ; pulse ; mean HR ; avg bpm ; heart rate (average) ; average beats per minute ; your heart rate averaged {v} ; workout heart rate ; HR avg ; {v} beats per minute ; your heart beat at {v} on average
+kept: activity details ; heart rate ; workout summary ; health ; analysis ; statistics ; heart rate zones ; vitals ; training load
+not: max heart rate ; resting heart rate ; cadence ; heart rate variability ; recovery heart rate ; target heart rate
+## when did I last do {x} (last time)
+type: date
+ask: when did I last do {x} ; how long is it since I did {x} ; when was my last {x} ; last time I did {x}? ; when was I last at {x} ; how long ago was my last {x} ; what date was the previous {x} ; when did {p} last go to {x} ; have I done {x} recently ; how many days since {x} ; when was the last time I went {x} ; since when haven't I done {x} ; what day was my most recent {x} ; when did I last log {x} ; how long have I been off {x} ; how long have I been skipping {x} ; which day was {x} the last time
+page: last {x} ; last time ; last done ; last session ; last activity ; last performed ; last workout ; {v} ago ; previous session ; most recent ; last visit ; latest {x} ; last completed ; last attended ; last trained ; you last did {x} on {v} ; last logged ; completed on {v} ; last check-in ; it's been {v} since your last {x}
+kept: history ; activity ; workout history ; training log ; past sessions ; my activities ; visits ; diary ; recent activity
+not: last login ; last updated ; next session ; first {x} ; last name ; last chance
+## what is planned for {d} (training plan)
+type: text
+ask: what is planned for {d} ; what do I have to do on {d} ; what's my workout {d} ; what's on the plan {d} ; which session is up {d} ; what am I supposed to train on {d} ; is {d} a rest day ; what does my training plan say for {d} ; which exercises are on {d} ; what have I got down for {d} ; what's the programme for {d} ; how far do I have to run {d} ; do I have to train {d} ; what's in the diary for {d} ; plan for {d}? ; what kind of run is it {d} ; what does the coach want from me {d} ; is it legs or arms {d}
+page: planned ; today's workout ; today's session ; today's plan ; workout of the day ; WOD ; scheduled ; planned workout ; upcoming workout ; next workout ; plan for {d} ; on the plan ; {d} {v} ; agenda ; training for today ; to do today ; your plan today ; coming up {v} ; session ; on {d} we are doing {v}
+kept: training plan ; my plan ; calendar ; schedule ; today ; week view ; programme ; planner ; dashboard
+not: completed ; plan prices ; missed ; change plan ; suggested workouts ; actual
+## how much weight have I lost (weight loss)
+type: number
+ask: how much weight have I lost ; how many kilos am I down ; how many pounds have I dropped ; how much lighter am I now ; what's my weight loss so far ; total weight lost? ; how much have I come down since {d} ; did I lose anything this month ; what have I lost in total ; how many stone have I lost ; what's the difference from my starting weight ; how many kg off since I started ; how much did {p} lose ; how much did I shift this week ; what's changed on the scales since {d} ; how much less do I weigh than in {d} ; what's my change in weight ; how much has come off
+page: weight lost ; total lost ; lost so far ; lost ; total weight loss ; you've lost {v} ; weight change ; change ; {v} lost ; down {v} ; since start ; loss to date ; {v} since {d} ; difference ; change since start ; {v} lighter ; weight loss ; net change ; lost this week ; {v} gone for good
+kept: weight ; progress ; my weight ; weight tracker ; statistics ; measurements ; body ; weigh-in ; my journey
+not: current weight ; goal weight ; starting weight ; left to lose ; BMI ; weight lifted
+## how many calories did I burn (calories burnt)
+type: number
+ask: how many calories did I burn ; how many calories have I burned today ; calories for {x}? ; how much energy did I use on {d} ; how many kcal was that ; what's my calorie burn {d} ; how many cals did I get through ; how many calories does {x} use up ; how much did I burn off in {x} ; how many active calories do I have ; what did I work off today ; what was that ride worth in calories ; total calories burnt this week ; how much did the workout burn ; how many calories went in my last session ; what's my energy expenditure for {d} ; kcal burned on {d} ; did {x} burn much
+page: calories ; calories burned ; calories burnt ; active calories ; kcal ; {v} kcal ; energy ; energy burned ; burned ; total burn ; est. calories ; active energy ; {v} cal burned ; you burned {v} calories ; energy expenditure ; total calories ; workout calories ; calories out ; kilojoules ; you've worked off {v}
+kept: activity ; workout summary ; today ; activity details ; dashboard ; energy ; summary ; statistics ; health
+not: calories eaten ; calories remaining ; calorie goal ; calories per serving ; resting calories ; calories in
+## what is my longest streak (days in a row)
+type: number
+ask: what's my longest streak ; how many days in a row did I manage ; what's the most days I've done without a break ; best streak? ; how long was my longest run of days ; what's my record for days in a row ; how many weeks running have I trained at most ; how long did I keep it up without missing one ; what's my best run without a miss ; how many days straight is my record ; highest streak so far ; what's the max number of days in a row ; how many consecutive days did {p} manage ; what streak do I have to beat ; what's the longest I've gone without skipping ; what is my top streak in {x} ; how long did my longest chain last
+page: longest streak ; best streak ; max streak ; record streak ; highest streak ; top streak ; all-time streak ; days in a row ; {v} days in a row ; your longest was {v} ; your longest streak is {v} ; most consecutive days ; consecutive days ; longest run ; best run ; streak record ; weeks in a row ; longest chain ; you once kept going for {v} ; best {v} in a row
+kept: streaks ; statistics ; profile ; achievements ; habits ; progress ; my activity ; badges ; milestones
+not: current streak ; streak freeze ; longest ride ; total days ; winning streak ; streak goal
+## how many steps did I take today (step count)
+type: number
+ask: how many steps have I done today ; steps today? ; how many steps am I on ; what's my step count ; how much have I walked today ; have I got my ten thousand yet ; how many steps so far ; what does my pedometer say ; did I get my steps in {d} ; how many steps did {p} take {d} ; what's my step total for {d} ; what does the step counter show ; number of steps on {d} ; have I hit my step goal ; how many steps has my watch counted ; did I walk enough today ; how much did I move today
+page: steps ; steps today ; today's steps ; step count ; {v} steps ; daily steps ; total steps ; steps taken ; number of steps ; {v} of {n} steps ; you've walked {v} steps ; {v} steps today ; step total ; pedometer ; steps so far ; daily total ; step counter ; walked today ; you've taken {v} steps ; {v} steps since midnight
+kept: today ; dashboard ; activity ; steps ; daily summary ; health ; overview ; my day ; statistics
+not: step goal ; average steps ; steps yesterday ; next steps ; floors climbed ; steps this week
+## until when is my membership valid (expiry)
+type: date
+ask: until when is my membership valid ; when does my membership run out ; when does my card expire ; how long am I still a member ; when do I have to renew ; am I still a member ; membership end date? ; when's my gym contract up ; when does my subscription to {x} lapse ; how many months are left on my membership ; till what date am I paid up ; when is my renewal due ; when does my season ticket end ; how long is my pass good for ; what's the expiry date on my membership ; when does {p}'s membership finish ; up to when can I still use the gym ; is my {x} card still good
+page: valid until ; valid until {v} ; expires ; expires on {v} ; expiry date ; expiration date ; membership expires ; valid to ; valid through {v} ; renewal date ; renews on {v} ; paid up to {v} ; membership ends ; end date ; member until {v} ; good through {v} ; runs until {v} ; next renewal ; contract end ; lapses on {v}
+kept: my membership ; membership ; my account ; membership card ; profile ; subscription ; renew ; member area ; my pass
+not: member since ; start date ; membership number ; notice period ; password expires ; next payment
+## is the class full (fully booked)
+type: yesno
+ask: is the class full ; is {x} full ; is {x} fully booked ; is {x} sold out ; are all the places in {x} gone ; is {x} booked up ; is {x} already full on {d} ; am I too late for {x} ; has {x} filled up ; is there no room left in {x} ; have all the spots in {x} been taken ; is it waiting list only for {x} ; did {x} sell out already ; is {x} at capacity ; are they full up for {x} ; is {x} closed to new people ; are there no more spaces on {x} ; has the last place in {x} gone
+page: yes: full ; yes: class full ; yes: fully booked ; yes: sold out ; yes: no places left ; yes: waiting list only ; yes: join the waiting list ; yes: booked out ; yes: 0 spaces available ; yes: maximum number reached ; yes: fully subscribed ; yes: sorry, we're full ; no: places available ; no: spaces available ; no: book now ; no: spots left ; no: still places free ; no: only a few places left ; no: open for booking ; no: enroll now
+kept: class schedule ; book a class ; course details ; timetable ; availability ; classes ; sign up ; my bookings ; courses
+not: full-time ; full price ; full day ; full body ; full course details ; full name
+## who leads the class (instructor)
+type: person
+ask: who leads the class ; who's taking {x} on {d} ; who is the instructor for {x} ; who's the trainer in {x} ; who runs {x} ; which coach does {x} ; who gives the class at {t} ; whose class is it {d} ; who is our coach ; who's coaching {x} ; which instructor is on at {t} ; who's in charge of {x} ; who holds the {x} session ; who's doing {x} tonight ; who will be running the workshop ; who's the group leader for {x} ; who have we got for {x} this week ; who am I training with on {d}
+page: instructor ; coach ; trainer ; led by {v} ; with {v} ; teacher ; class leader ; leader ; taught by {v} ; run by {v} ; hosted by {v} ; tutor ; facilitator ; group leader ; head coach ; workshop leader ; your instructor is {v} ; covered by {v} ; session leader ; {v} takes the class
+kept: class schedule ; class details ; timetable ; our team ; instructors ; coaches ; meet the team ; session details ; about us
+not: team captain ; class representative ; personal training ; leaderboard ; booked by ; contact person
+## have I ever done {x} (in my history)
+type: yesno
+ask: have I ever done {x} ; have I done {x} before ; did I ever try {x} ; have I been to {x} already ; is {x} on my record ; have I completed {x} ; did {p} ever take {x} ; have I already had {x} ; was I ever in {x} ; have I got {x} in my log ; did I already finish {x} ; have I ever run {x} ; have I ticked off {x} ; has {p} done {x} yet ; is there any {x} in my history ; do I have {x} under my belt ; did I once attend {x} ; check whether I've done {x} at all
+page: yes: completed ; yes: done ; yes: {x} completed ; yes: attended ; yes: passed ; yes: completed on {d} ; yes: last done {d} ; yes: you have done this {n} times ; yes: finished ; yes: achieved ; yes: previously attended ; no: never ; no: not yet completed ; no: no history for {x} ; no: no results found ; no: not started ; no: you haven't done {x} yet ; no: no activities found ; no: not attempted ; no: this is your first {x}
+kept: history ; my activities ; my courses ; training record ; workout history ; completed ; achievements ; certificates ; my log
+not: in progress ; planned ; recommended for you ; saved ; booked ; do it again
+## am I on track (progress against the plan)
+type: yesno
+ask: am I on track ; am I on course for my goal ; have I done enough so far ; will I make my goal ; am I keeping up with the plan ; is {p} on track in {x} ; does it look like I'll hit {n} this month ; will I reach my target by {d} ; am I where I should be ; is my progress okay ; is {p} making enough progress ; is it going to plan ; am I far enough along with {x} ; is {p} doing as well as expected ; can I still make it by {d} ; how am I doing against the plan ; at this rate do I get there by {d} ; tell me if I'm on schedule
+page: yes: on track ; yes: on target ; yes: ahead of schedule ; yes: on course ; yes: ahead of plan ; yes: on schedule ; yes: above target ; yes: on pace to reach your goal ; yes: making good progress ; yes: meeting expectations ; yes: keep it up ; no: behind ; no: behind schedule ; no: off track ; no: falling behind ; no: at risk ; no: below target ; no: needs attention ; no: not on track ; no: you need to pick up the pace
+kept: progress ; goals ; my plan ; dashboard ; overview ; training plan ; school report ; milestones ; tracker
+not: track and field ; track order ; race track ; start tracking ; your target ; track record
+## how many times did I do {x} (count)
+type: number
+ask: how many times did I do {x} ; how often have I done {x} ; number of {x} this year? ; how many {x} have I done ; how often did I go to {x} this month ; how many sessions of {x} have I had ; total visits this year? ; count my {x} ; how many workouts did I fit in this week ; what's my total number of {x} ; how regularly do I do {x} ; what number {x} was that for me ; how often was I at the gym ; how many times has {p} done {x} ; tot up the {x} in my log ; how many goes have I had at {x} ; did I do {x} more than {n} times ; how many classes did {p} go to
+page: times completed ; sessions ; total sessions ; workouts ; number of workouts ; count ; {v} times ; completed {v} times ; total activities ; activities ; visits ; check-ins ; classes attended ; {v} sessions ; runs ; total workouts ; frequency ; you've done {x} {v} times ; sessions this month ; attempts
+kept: history ; statistics ; activity ; my activities ; attendance ; profile ; workout history ; visits ; summary
+not: total time ; sessions left ; reps ; sets ; total distance ; planned sessions
+## when does {p} start on {d} (start of the school day)
+type: time
+ask: when does {p} start on {d} ; what time does school start {d} ; when do I have to be at school {d} ; how early does {p} have to be in on {d} ; by what time should I drop {p} off ; from what time can I drop {p} off ; when does the bell go in the morning ; can {p} sleep in on {d} ; do I have the first hour off {d} ; school start {d}? ; what time is registration {d} ; is it a late start {d} ; when do lessons begin on {d} ; what's the latest {p} can arrive {d} ; at what time am I expected in class {d} ; what time is my first lecture {d} ; when do the doors open in the morning
+page: school starts ; start of day ; start of school day ; school day begins ; lessons start at {v} ; registration ; registration at {v} ; morning bell ; first bell ; gates open at {v} ; drop-off ; drop-off from {v} ; children should arrive by {v} ; arrival time ; late start {v} ; first lesson starts {v} ; doors open at {v} ; tardy bell ; be in class by {v} ; the day starts at {v}
+kept: the school day ; timetable ; timings of the day ; bell schedule ; bell times ; drop-off and pick-up ; school hours ; my schedule ; information for parents
+not: end of day ; term starts ; breakfast club ; office opens ; course start date ; first day of school
+## is there school on {d} (open as normal)
+type: yesno
+ask: is there school on {d} ; is school open {d} ; does {p} have to go in on {d} ; are you open {d} ; is {d} a normal school day ; do we have school {d} ; are there lessons on {d} ; are classes on {d} ; does {p} have school {d} ; will the school be open in the snow {d} ; do I have to go to school {d} ; is everything running as normal {d} ; are the gates open on {d} ; is college on {d} ; is anyone in on {d} ; should I send {p} in {d} ; can {p} come in {d} ; is {d} in term time
+page: yes: open as usual ; yes: school open ; yes: open on {d} ; yes: normal school day ; yes: school as normal ; yes: classes in session ; yes: lessons as usual ; yes: open to all pupils ; yes: term time ; yes: open with a delayed start ; no: closed ; no: no school ; no: INSET day ; no: bank holiday ; no: school holiday ; no: closed for half term ; no: closed due to snow ; no: professional development day ; no: no classes ; no: closed to pupils
+kept: term dates ; school calendar ; calendar ; news ; notices ; school closures ; opening hours ; weather updates ; announcements
+not: open evening ; open day ; applications open ; open enrollment ; gates open at ; open house
+## is {x} cancelled (called off)
+type: yesno
+ask: is {x} cancelled ; has {x} been called off ; is {x} off {d} ; did they cancel {x} ; is training off because of the weather ; is {x} not happening {d} ; has the match been postponed ; did {x} get scrapped ; has the coach called off {x} ; is {x} rained off ; any cancellations {d}? ; have they dropped {x} this week ; was {x} put off ; is there no {x} {d} ; am I right that {x} isn't on {d} ; is the pitch unplayable {d} ; has {x} been canceled for {d} ; check if tonight's {x} has been pulled
+page: yes: cancelled ; yes: canceled ; yes: called off ; yes: postponed ; yes: {x} is cancelled ; yes: {x} will not take place ; yes: rained off ; yes: abandoned ; yes: no {x} on {d} ; yes: unfortunately we have to cancel ; yes: suspended until further notice ; yes: pitch closed ; no: going ahead ; no: {x} is on ; no: as planned ; no: confirmed ; no: game on ; no: on as usual ; no: pitch passed fit ; no: no changes
+kept: news ; notices ; cancellations ; fixtures ; timetable changes ; my bookings ; announcements ; class schedule ; messages
+not: cancel booking ; cancellation policy ; cancel membership ; free cancellation ; cancel by ; cancelled orders
+## when are they back from {x} (return time)
+type: time
+ask: when are they back from {x} ; what time does the coach get back ; when can I pick {p} up after the trip ; when do the kids return from {x} ; what time will {p} be home from {x} ; how late are they back {d} ; when does the bus arrive back at school ; return time for {x}? ; by when are we back from {x} ; what time should I be waiting for the bus ; when does the trip finish ; when's the bus back ; roughly what time are we home from {x} ; are they back before {t} ; when do I have to fetch {p} from the coach ; will {p} be back in time for {y} ; when do they get in from {x}
+page: return time ; returns at {v} ; back at school ; back at school by {v} ; expected return ; arrive back at {v} ; arrival back ; return ; estimated time of return ; we expect to be back at {v} ; collection from school at {v} ; pick-up after the trip {v} ; returning at {v} ; coach returns {v} ; bus back at {v} ; home by {v} ; ETA ; approximate return time ; we should be back around {v} ; please collect your child at {v}
+kept: trip details ; school trips ; letters home ; itinerary ; travel ; trip information ; latest news ; timings ; messages
+not: departure ; leaves at ; return slip ; end of school day ; return the form by ; back to school
+## where do we meet for {x} (meeting point)
+type: place
+ask: where do we meet for {x} ; what's the meeting point for {x} ; where does {x} take place ; where should I go on the first day of {x} ; where do we gather for {x} ; where does the walk start from ; where is {x} held ; meeting place for {x}? ; where do I drop {p} off for {x} ; where does the group set off from ; what's the address for {x} ; where's everyone meeting {d} ; where are the {x} sessions ; at which entrance do we meet ; where do we get together before {x} ; where do I find the {x} group ; where does {p} have to go for {x} ; where do I turn up for {x}
+page: meeting point ; meet at {v} ; meeting place ; venue ; location ; where ; where we meet ; meet in {v} ; starting point ; start location ; meet-up point ; held at {v} ; we meet at {v} ; gather at {v} ; address ; place ; meet outside {v} ; takes place at {v} ; starts from {v} ; you'll find us at {v}
+kept: course details ; event details ; walk details ; where we meet ; find us ; practical information ; joining instructions ; how to get there ; trip details
+not: meeting time ; fire assembly point ; meeting minutes ; finish point ; meeting room hire ; parking
+## what age is {x} for (age group)
+type: text
+ask: what age is {x} for ; how old do you have to be for {x} ; is {p} old enough for {x} ; from what age can kids do {x} ; which age group is {x} ; is {x} suitable for a {n} year old ; can a {n} year old join {x} ; minimum age for {x}? ; which ages can come to {x} ; is {x} for children or adults ; is {p} too young for {x} ; what year groups is {x} open to ; what's the age limit for {x} ; can teenagers do {x} ; up to what age is {x} ; how old are the kids in {x} ; which school years can go to {x} ; are little ones allowed at {x}
+page: age ; ages ; age group ; ages {v} ; suitable for ages {v} ; for {v} year olds ; minimum age ; age range ; from age {v} ; aged {v} ; year groups ; open to years {v} ; grades ; for children aged {v} ; recommended age ; suitable for ; {v} and over ; who is it for ; must be {v} or older ; for little ones from {v}
+kept: course details ; clubs ; activities ; juniors ; who can join ; FAQ ; about the class ; holiday activities ; teams
+not: date of birth ; average age ; years of experience ; age concession ; age verification ; school year
+## what was the result of the last match (final score)
+type: text
+ask: what was the score of the last match ; how did {x} get on ; did we win {d} ; what was the result on {d} ; how did the game end ; latest result? ; how did {x} do against {y} ; by how much did we win ; who won {d} ; how many goals did we score {d} ; final score {d} ; how did {p}'s match go ; did {x} beat {y} ; how did the team do at the weekend ; how did we get on {d} ; was it a draw {d} ; what did it finish {d} ; look up how the match against {y} ended
+page: result ; last result ; latest result ; last match ; last game ; final score ; score ; full time ; FT ; won {v} ; lost {v} ; drew {v} ; {x} {v} {y} ; ended {v} ; previous match ; match report ; beat {y} {v} ; finished {v} ; recent results ; went down {v}
+kept: results ; fixtures and results ; match reports ; latest scores ; news ; team page ; scoreboard ; recent matches ; matches
+not: next match ; half-time ; top scorer ; exam results ; high score ; goals this season
+## did {p} pass {x} (pass or fail)
+type: yesno
+ask: did {p} pass {x} ; have I passed {x} ; did I get through {x} ; am I through ; did I get the {x} certificate ; was {x} good enough to pass ; did I make it in {x} ; is {x} a pass ; did {p} get the {x} badge ; was I successful in {x} ; did they pass me in {x} ; did I scrape through {x} ; has {p} cleared {x} ; do I have a pass in {x} ; is {p} moving up to the next level ; check if my {x} exam was a pass ; can I put {x} behind me
+page: yes: pass ; yes: passed ; yes: you have passed ; yes: congratulations, you passed {x} ; yes: successful ; yes: achieved ; yes: requirements met ; yes: merit ; yes: distinction ; yes: certificate awarded ; yes: satisfactory ; no: fail ; no: failed ; no: not passed ; no: did not meet the standard ; no: resit required ; no: unsuccessful ; no: not achieved ; no: you did not pass this time ; no: retake needed
+kept: results ; exam results ; my results ; grades ; certificates ; progress ; transcript ; assessment history ; my courses
+not: pass mark ; pass rate ; past papers ; season pass ; awaiting result
+## what is my average grade (overall average)
+type: number
+ask: what's my average ; what's my GPA ; what is {p}'s grade average ; what do I average overall ; how are my marks on the whole ; overall average? ; what's my average mark this term ; what am I averaging in {x} ; how good are {p}'s grades altogether ; what's my overall percentage ; what grade do all my marks come to ; where does my average stand ; is my average over {n} ; what's the mean of my marks ; what average did {p} finish the year with ; am I above a {n} on average ; what's my weighted average so far ; what's the average on my report
+page: average ; average grade ; grade average ; overall average ; GPA ; grade point average ; cumulative GPA ; mean grade ; overall percentage ; term average ; weighted average ; average mark ; your average is {v} ; overall grade ; yearly average ; current average ; avg ; overall {v} ; semester GPA ; {v} on average
+kept: grades ; marks ; school report ; report card ; transcript ; gradebook ; progress ; academic record ; overview
+not: class average ; school average ; average attendance ; target average ; required GPA ; average rating
+## how many classes are left on my pass (credits)
+type: number
+ask: how many classes are left on my pass ; how many sessions do I still have ; how many goes are left on my card ; credits left? ; what's left on my punch card ; how many credits do I have ; how many more times can I go ; how many lessons have we still got paid for ; are there any visits left on my ticket ; do I have any swims left ; is my class pack used up ; can I still book with my old pass ; how many driving lessons do I have left ; what's my credit balance at {x} ; have I got any {x} sessions left ; do I need to buy a new pass yet ; how much is left of my ten-class card ; check the remaining entries on my card
+page: classes left ; {v} classes left ; sessions remaining ; {v} sessions remaining ; credits ; credits left ; credit balance ; remaining credits ; visits left ; {v} visits left on your pass ; lessons left ; entries left ; {v} of {n} remaining ; punches left ; balance ; you have {v} credits ; uses left ; remaining ; {v} credits available ; good for {v} more visits
+kept: my passes ; my account ; class packs ; credits ; my membership ; wallet ; passes and memberships ; my bookings ; packages
+not: classes attended ; places left ; buy credits ; credit card ; credits expire ; course credits
