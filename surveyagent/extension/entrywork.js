@@ -115,9 +115,9 @@
     const b = last_(L, H, set.length ? set.map(([k]) => field_(L, k)).filter(Boolean) : fieldsOf(L).slice(-1)), said = list_(A.edits.map(e => e.do === 'set' ? e.row + ' ' + e.n + (e.unit ? ' ' + e.unit : '') : e.row + ' out')); if (t.hold && t.hold.send !== false) { M.heldAt = 'It is changed in the form. I did not save it, as you said.'; return {ok: true, said: M.heldAt}; } if (!b) return {ok: true, said}; const was = new Set([...L.lines.map(l => l[0]), ...L.says]), sig = L.sig, r = await H.press(L, b, 'Press ' + q_(H.label(b)), 'It keeps what was changed'); if (r.stop) return r; for (let k = 0; k < 5; k++) { await H.see(); L = X.L; if (!L) return fail('The page did not answer'); const err = H.errors(L, was); if (err.length) return fail('The page says: ' + err[0]); if (H.receipt(L, was) || L.sig !== sig) break; await nap(100 + 60 * k); } return {ok: true, said}; };
 
   E.entryParts = {roles: rolesOf, fit: fit_, doors, last: last_, setDay, rowsWith};
-  E.skill({name: 'inner', at: 42, run: E.innerWork});
-  E.skill({name: 'copy', at: 43, run: E.copyWork});
-  E.skill({name: 'timer', at: 43, run: E.timerWork});
-  E.skill({name: 'fix', at: 44, run: E.fixWork});
-  E.skill({name: 'entry', at: 45, run: E.entryWork});
+  E.skill({name: 'inner', at: 42, early: true, run: E.innerWork});
+  E.skill({name: 'copy', at: 43, early: true, run: E.copyWork});
+  E.skill({name: 'timer', at: 43, early: true, run: E.timerWork});
+  E.skill({name: 'fix', at: 44, early: true, run: E.fixWork});
+  E.skill({name: 'entry', at: 45, early: true, run: E.entryWork});
 }

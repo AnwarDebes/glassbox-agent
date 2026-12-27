@@ -80,6 +80,8 @@
     if (globalThis.gbxReply) { const w = gbxReply(text) || gbxTypo(text); if (w) { const m = mission(String(text), 1); if (w.draft) m.marks = {draft: 1}; if (w.hold) m.hold = {save: false}; return [m]; } }
     // "My name is Lea Storm and my mail is ..., but do not book it yet": who somebody is, for the form that stands there (core/person.js); without a form it is remembered
     { const p = globalThis.gbxPersonSaid && gbxPersonSaid(text); if (p && p.plain && (p.n > 1 || p.hold || p.ends)) { const m = mission(String(text), 1); if (p.hold) m.hold = {save: false}; return [m]; } }
+    // a link for others, words under a picture, a picture that is turned (core/share.js); what was measured, one wrong value, several changes inside one thing (core/entry.js)
+    { const h = globalThis.gbxHold && gbxHold(text), s = h && h.text || text; if (['gbxShareAsk', 'gbxCaptionAsk', 'gbxTurnAsk', 'gbxEntryAsk', 'gbxFixAsk', 'gbxInnerAsk'].some(k => globalThis[k] && globalThis[k](s))) { const m = mission(String(s), 1); m.text = String(text).replace(/\s+/g, ' ').trim().slice(0, 160); if (h) m.hold = h.hold; return [m]; } }
     // "a playlist called Sunday pancakes": the whole name, whatever the size of its letters
     if (globalThis.gbxQuoteNames) { const n = gbxQuoteNames(text); if (n !== text) return gbxParseTask(n); }
     // "put me down as maybe", "bring it back", "give the choir 20 instead of 15": the plain order that is meant (core/idioms.js); what was said beside it stays as a mark
