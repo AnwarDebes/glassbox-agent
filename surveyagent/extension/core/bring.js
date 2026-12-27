@@ -15,3 +15,9 @@ globalThis.gbxBring = (el, near) => {
   el.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
   for (const [p, y, x] of shut) if (Math.abs(p.scrollTop - y) > 1 || Math.abs(p.scrollLeft - x) > 1) (globalThis.__gbxMoved = globalThis.__gbxMoved || []).push([p, y, x, p.scrollTop, p.scrollLeft]);
 };
+
+// A page that draws its form anew as soon as a field gets the cursor or a letter: the same field, as it stands there now.
+globalThis.gbxSameField = (el, at) => { if (el.isConnected) return el;
+  const like = x => !!x && x.tagName === el.tagName && x.type === el.type && (el.id ? x.id === el.id : el.name ? x.name === el.name : (x.placeholder || '') === (el.placeholder || '') && x.className === el.className), a = document.activeElement; if (like(a)) return a;
+  const l = [...document.querySelectorAll(el.tagName)].filter(like), far = x => { const r = x.getBoundingClientRect(); return Math.abs(r.left - at.left) + Math.abs(r.top - at.top); };
+  return l.length < 2 || !at ? l[0] || null : l.sort((p, q) => far(p) - far(q))[0]; };

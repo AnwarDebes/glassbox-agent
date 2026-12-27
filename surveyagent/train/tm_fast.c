@@ -36,6 +36,11 @@ static inline int relist(const int16_t *sc, int16_t *idx, int L, int N) {
 static int g_neg = 0;
 void tm_set_negation(int mode) { g_neg = mode; }
 
+/* Which other class an example is held against: 0 any one by chance, 1 every second time the one that at present comes closest
+ * to being taken for the right answer. With a hundred classes chance alone seldom meets the ones that are mixed up. */
+static int g_rival = 0;
+void tm_set_rival(int mode) { g_rival = mode; }
+
 void tm_fit_epoch(int16_t *state, int32_t *w, const uint8_t *X, const int32_t *y, int n, int K, int C, int F,
                   int T, double s, int N, int max_lit, uint64_t seed) {
     const int L = 2 * F;
@@ -69,6 +74,23 @@ void tm_fit_epoch(int16_t *state, int32_t *w, const uint8_t *X, const int32_t *y
         const int yy = y[ord[it]];
         int q = (int)(rnd(&rs) % (uint64_t)(K - 1));
         if (q >= yy) q++;
+        if (g_rival && (rnd(&rs) & 1)) {
+            long best = -1000000000L;
+            for (int k = 0; k < K; k++) {
+                if (k == yy) continue;
+                const int32_t *wk = w + (size_t)k * C;
+                const int16_t *ik = idx + (size_t)k * C * (L + 1);
+                const int *ck = cnt + (size_t)k * C;
+                long v = 0;
+                for (int c = 0; c < C; c++) {
+                    const int16_t *ic = ik + (size_t)c * (L + 1);
+                    int o = 1;
+                    for (int t = 0; t < ck[c]; t++) if (!lit[ic[t]]) { o = 0; break; }
+                    if (o) v += (c & 1) ? -wk[c] : wk[c];
+                }
+                if (v > best) { best = v; q = k; }
+            }
+        }
         for (int pass = 0; pass < 2; pass++) {
             const int k = pass ? q : yy, positive = !pass;
             int16_t *st = state + (size_t)k * C * L;

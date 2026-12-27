@@ -5,7 +5,7 @@
 //   E.facts / E.rules   what the agent knows about the person: nothing else holds personal data
 //   E.set               settings (pace, permissions, which model decides)
 const CORE = ['core/bring.js', 'core/tm.js', 'core/overlay.js',
-              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/eyes.js', 'core/point.js', 'core/moment.js', 'core/timegrid.js', 'core/shell.js', 'core/knack.js', 'core/grid.js', 'core/tree.js', 'core/sift.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
+              'core/agent_model.js', 'core/ground.js', 'core/goals.js', 'core/scan.js', 'core/colors.js', 'core/spots.js', 'core/icon.js', 'core/eyes.js', 'core/point.js', 'core/moment.js', 'core/timegrid.js', 'core/shell.js', 'core/knack.js', 'core/grid.js', 'core/tree.js', 'core/sift.js', 'core/consent.js', 'core/act.js', 'core/skills.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const readable = u => /^(https?|file):/.test(u || '');
@@ -190,7 +190,7 @@ const goesOn = t => !mayWait(t), retryAfter = () => E.again || [2 * 60000, 10 * 
 const ALONE = new Set(['open', 'search', 'sitesearch', 'newtab', 'switchtab', 'goal', 'long', 'lookfor', 'findjobs', 'remind', 'watch', 'listtabs', 'closetab', 'closeothers', 'makecv', 'remember', 'forget', 'mission', 'repeat', 'unknown']);
 const ANOTHER = new Set(['click', 'doubleclick', 'rightclick', 'type', 'clear', 'select', 'check', 'uncheck', 'pick', 'submit', 'openmenu', 'hover', 'goal', 'sitesearch', 'fill']);
 // What was paid, sent or deleted once is not done again by itself, even when the page never said whether it took it.
-const once = t => t.log.filter(e => e.t === 'act' && e.n > (t.partAt || 0) && e.what === 'click' && gbxRisk(String(e.label || ''), {langs: [e.lang || 'en', 'en'], submit: true}) && !/^(?:search|log ?in|sign ?in|next|continue)/i.test(e.label) && ['buy', 'remove', 'submit'].includes(gbxRisk(String(e.label || ''), {langs: ['en']}))).map(e => e.label).pop() || '';
+const once = t => t.log.filter(e => e.t === 'act' && e.n > (t.partAt || 0) && e.what === 'click' && !e.way && gbxRisk(String(e.label || ''), {langs: [e.lang || 'en', 'en'], submit: true}) && !/^(?:search|log ?in|sign ?in|next|continue)/i.test(e.label) && ['buy', 'remove', 'submit'].includes(gbxRisk(String(e.label || ''), {langs: ['en']}))).map(e => e.label).pop() || '';
 async function setAside(t, why, final) { const did = !final && once(t); if (did) { final = true; why = String(why || '').replace(/\.?$/, '') + '. I pressed \u201c' + did + '\u201d and could not see whether it went through, so I do not do it a second time by myself'; }
   const tab = await chrome.tabs.get(t.tabId).catch(() => null), i = t.i, x = t.now !== undefined ? t.later[t.now] : null; let to = i; while (to + 1 < t.steps.length && !ALONE.has(t.steps[to + 1].type)) to++;
   for (const s of t.steps.slice(i, to + 1)) if (s.state !== 'rule') s.state = 'later';
@@ -523,7 +523,7 @@ function langsOf(r) { const said = gbxLangCode(r.lang), g = gbxGuessLang(r.names
 // 'buy', 'remove', 'account', 'submit' or '': what using this control does to the world outside the browser.
 function riskOf(step, r) {
   const on = r.on; if (!on) return '';
-  return gbxRisk(on.label, {langs: langsOf(r), submit: !!on.sub, link: !!on.link, form: on.form || {}}) || (step.type === 'submit' && !(on.form && (on.form.search || on.form.login)) ? 'submit' : '');
+  return gbxRisk(on.label, {langs: langsOf(r), submit: !!on.sub, link: !!on.link, form: on.form || {}, pays: !!on.pays}) || (step.type === 'submit' && !(on.form && (on.form.search || on.form.login)) ? 'submit' : '');
 }
 // What a payment comes to, as far as the page says it.
 const costOf = (t, label) => inject({target: {tabId: t.tabId}, func: () => globalThis.gbxTotals ? gbxTotals() : []}, 5000).then(x => { const own = gbxAmounts(label); if (own.length) return own[own.length - 1]; const l = x[0].result || [];
@@ -804,6 +804,8 @@ async function exec(t, s) {
     case 'long': { if (!(await ask())) return {ok: false, stop: true}; if ((s.goal === 'cheapest' || s.goal === 'compare') && !s.st) { const r = await placesFor(t, s); if (r) return r; } return pursueLong(t, s); }
     case 'goal': case 'sitesearch': {
       if (!(await ask())) return {ok: false, stop: true};
+      // "Play Night Bus" on the page of a player: that player, not a website for videos
+      if (s.goal === 'play' && s.src && !s.inGoal && !s.looked && E.hereFirst && await E.hereFirst(t, s)) { s.looked = 1; Object.assign(s, {type: 'mission', text: s.src}); return E.steps.mission(t, s); }
       return pursue(t, s, gbxGoalOf(s)); }
     case 'newtab': case 'newwindow': {
       if (!(await ask())) return {ok: false, stop: true};
@@ -911,7 +913,8 @@ async function exec(t, s) {
       E.log(t, {t: 'note', text: r.why + '. It is a site the agent knows, so it is opened instead.'});
       return exec(t, {type: 'open', url: 'https://' + w.host + '/', text: 'Open ' + w.host}); }
     case 'pick': if (s.what === 'result' && s.ord === 1 && t.asked) return firstResult(t, s);  // falls through
-    case 'media': case 'cookies': case 'closepopup': case 'results': case 'summary': return pageStep(t, s);
+    case 'media': { const r = !s.looked_ && E.mediaStep ? (s.looked_ = 1, await E.mediaStep(t, s)) : null; if (r) return r; return pageStep(t, s, {timeout: 6}); }
+    case 'cookies': case 'closepopup': case 'results': case 'summary': return pageStep(t, s);
     default: return pageSteps.includes(s.type) ? (s.target && s.target.text && s.type !== 'scroll' ? reach(t, s) : pageStep(t, s)) : {ok: false, why: 'The agent does not know how to do \u201c' + s.type + '\u201d'};
   }
 }

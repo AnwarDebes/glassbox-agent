@@ -118,7 +118,7 @@
       const v = [...document.querySelectorAll('video,audio')].filter(x => x.tagName === 'AUDIO' || shown(x)).sort((a, b) => b.clientWidth - a.clientWidth)[0];
       if (!v) return {ok: false, retry: true, why: 'Nothing is playing on this page'};
       if (v.readyState < 2) return {ok: false, retry: true, why: 'The video has not loaded yet'};  // pausing too early has no effect
-      if (!o.dry) { if (s.act === 'play') v.play().catch(() => {}); else if (s.act === 'pause') v.pause(); else v.muted = s.act === 'mute'; }
+      if (!o.dry) { const cut = (x, a, b) => Math.min(b, Math.max(a, x)); switch (s.act) { case 'play': v.play().catch(() => {}); break; case 'pause': v.pause(); break; case 'volume': v.muted = false; v.volume = cut(s.to !== undefined ? s.to / 100 : v.volume + s.by / 100, 0, 1); break; case 'seek': v.currentTime = cut(s.to !== undefined ? s.to : v.currentTime + s.by, 0, v.duration || 1e9); break; case 'speed': v.playbackRate = s.to || cut(v.playbackRate + s.by * 0.25, 0.25, 4); break; case 'repeat': v.loop = s.how !== 'off'; break; case 'next': case 'back': case 'shuffle': case 'sleep': return {ok: false, why: 'This player has no button for that'}; default: v.muted = s.act === 'mute'; } }
       return {ok: true, entry: entry(s.act, 'player', document.title)};
     },
     cookies(s, o) {

@@ -15,7 +15,7 @@
       let k = i - 1; while (k >= 0 && DET.test(T[k].w)) k--; const p = k >= 0 ? T[k].w : '', q = k > 0 ? T[k - 1].w : ''; let from = -1, motion = false;
       if (p === 'to' && (MOVE.test(q) || (/^(?:over|back|on)$/.test(q) && k > 1 && MOVE.test(T[k - 2].w)))) { motion = true; from = /^(?:over|back|on)$/.test(q) ? k - 2 : k - 1; }
       else if (PRESS.test(p) && stay) { motion = true; from = k; } else if (p === 'on' && PRESS.test(q) && stay) { motion = true; from = k - 1; }
-      else if (PLACE.test(p) && (stay || (isTab(c) && (i !== j || /^\p{Lu}/u.test(T[i].raw) || quoted(i, j))))) from = k; else if (p === 'of' && stay) from = k; else return;
+      else if (PLACE.test(p) && (stay || (isTab(c) && (i !== j || /^\p{Lu}/u.test(T[i].raw) || quoted(i, j) || (k < i - 1 && !!c.seg && /^(?:in|inside|under|on)$/.test(p)))))) from = k; else if (p === 'of' && stay) from = k; else return;
       // a name in quotes that something is called or typed ("rename it to \u201cProjects\u201d") is no place; with "tab" behind it, it is
       if (quoted(i, j) && !stay && !motion) return; let to = stay ? j + 1 : j; const nx = T[j + 1];
       // "in the Billing form": the form of that tab; "in the billing address field" is something else
@@ -26,6 +26,8 @@
 
   // a button that stands in a row with other things belongs to that row; a tab that is a row of its own is a tab
   const alone = (L, c) => { const it = c.item === undefined ? null : L.items[c.item]; return !it || c.kind === 'tab' || !!c.seg || !!c.holds || ((it.c || []).length < 2 && (it.lines || []).filter(l => !/^\W*\d[\d.,]*\s*[km+]*\W*$/i.test(l[0])).length < 2); };
+  // "Turn off all the lights in the living room and the kitchen": the same order in one place and then in the other
+  E.twoPlaces = (L, text) => { if (!L || !L.cands || !/(?<!\p{L})(?:and|&)(?!\p{L})/iu.test(text)) return null; const p = E.placeIn(L, text); if (!p || p.motion || p.s < 2) return null; const m = /^\s*(?:,\s*(?:and\s+)?|and\s+|&\s*)(?:in\s+|on\s+)?((?:the\s+|my\s+|our\s+)?)(\S.*)$/iu.exec(text.slice(p.b)); if (!m) return null; const low_ = s => gbxPlain(String(s || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim(), rest = low_(m[2]), q = L.cands.filter(c => c !== p.c && !c.disabled && (p.c.seg ? c.seg === p.c.seg : isNav(c) && isNav(p.c))).filter(c => { const n = low_(c.label || c.shown); return n && (rest === n || rest.startsWith(n + ' ')); }).sort((a, b) => String(b.label).length - String(a.label).length)[0]; if (!q) return null; const n = low_(q.label || q.shown).split(' ').length, tail = m[2].split(/\s+/).slice(n).join(' '), base = (text.slice(0, p.a) + ' ' + tail).replace(/\s+/g, ' ').trim().replace(/[.!]+$/, ''), at = text.slice(p.a, p.b).trim(), lead = /^(\S+)\s/.exec(at); return base ? [base + ' ' + at, base + ' ' + (lead ? lead[1] : 'in') + ' the ' + String(q.label || q.shown)] : null; };
   E.placeIn = (L, text) => placeIn(text, L.cands.filter(c => !c.disabled && (isTab(c) || isNav(c)) && alone(L, c) && (!L.front || c.f || L.front.menu)));
   E.placeFirst = async (t, M, H, text) => { const X = H.X; let went = false, said = '';
     for (let k = 0; k < 3; k++) { const L = X.L; if (!L || !L.cands) break; const p = E.placeIn(L, text); if (!p || p.s < 2) break;

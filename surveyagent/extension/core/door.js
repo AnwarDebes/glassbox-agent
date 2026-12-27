@@ -70,6 +70,10 @@
     // "..., but do not send it": this is said about the whole order and is no step of its own (core/plain.js). Everything is done up to the last button.
     // "... but ask me before you send it": engine.js asks (permit); what is left is the order
     { const a = globalThis.gbxAskFirst && gbxAskFirst(text); if (a) return gbxParseTask(a.text); }
+    // "a playlist called Sunday pancakes": the whole name, whatever the size of its letters
+    if (globalThis.gbxQuoteNames) { const n = gbxQuoteNames(text); if (n !== text) return gbxParseTask(n); }
+    // "put me down as maybe", "bring it back", "give the choir 20 instead of 15": the plain order that is meant (core/idioms.js); what was said beside it stays as a mark
+    { const i = globalThis.gbxIdiom && gbxIdiom(text); if (i && i.text) { const said = String(text).replace(/\s+/g, ' ').trim().slice(0, 160), l = /^(?:beside|log out)$/.test(i.rule) ? gbxParseTask(i.text) : [mission(i.text, 1)]; if (l.length) return l.map(s => s.type === 'mission' ? {...s, marks: {...i.marks, ...(s.marks || {})}, ...(i.marks.prepare && !s.hold ? {hold: {save: false}} : {}), text: l.length === 1 ? said : s.text} : s); } }
     // "Click Publish, then open example.org/start": an address at the end is where to go afterwards, not where to begin
     { const m = /^([^]*?\S)\s*(?:[,;.]\s*(?:and\s+)?(?:(?:then|finally|afterwards|after\s+that),?)?|\s+and(?:\s+then)?|\s+then)\s+(?:open|go\s+to|visit|navigate\s+to|load|return\s+to|go\s+back\s+to)\s+((?:https?:\/\/|www\.)\S+?|[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.(?!(?:md|sh|py|pl|rs|ps|zip|mov|cc|ts|ai|pdf|docx?|xlsx?|html?|txt|csv)(?!\p{L}))\p{L}{2,}(?:\/\S*?)?)[.!]?\s*$/iu.exec(String(text || ''));
       if (m && !/["\u201c\u00ab][^"\u201d\u00bb]*$/u.test(m[1]) && !/(?<!\p{L})(?:if|when|whenever|each|every|until|while|repeat|times|tabs?|window)(?!\p{L})/iu.test(m[1])) { const a = gbxParseTask(m[1]), b = parse('Open ' + m[2]); if (a.length && a.every(s => s.type !== 'unknown') && b.length === 1 && b[0].type === 'open') return [...a, ...b].map((s, i) => ({...s, id: 's' + (i + 1)})); } }

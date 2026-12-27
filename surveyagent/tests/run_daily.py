@@ -1,5 +1,6 @@
 """Everyday orders on small pages that show nothing of what they do (daily/orders.txt): a mailbox, a feed, a shop, settings, a timetable.
-python tests/run_daily.py [part of a page or order ...] [-v]   (-v shows what the agent did when it went wrong)"""
+python tests/run_daily.py [part of a page or order ...] [-v]   (-v shows what the agent did when it went wrong)
+Orders and pages of your own: ORDERS=<file with lines "page | order | check"> PAGES=<folder with the pages, and a file orders.txt in it>"""
 import asyncio, base64, json, os, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -13,7 +14,7 @@ RUN = """async ([text, tabId]) => { globalThis.GBX_TRACE = 1; E.limits('bypass')
 
 
 def right(check, did, out, status="done"):
-    """a, b: all of them; a/b: one of them; !a: must not be there; a x2: twice; =a: in the answer; =!a: not in the answer; ==a, b: this and nothing else, letter by letter;
+    """a, b: all of them; a/b: one of them; !a: must not be there; a x2: twice; =a: in the answer; =!a: not in the answer; =a/=b: one of them in the answer; ==a, b: this and nothing else, letter by letter;
     =Yes, =No: that is the answer of a task that was done ("Not done" is no "No")"""
     if check.startswith("=="):
         return "" if out.rstrip().endswith((" " + check[2:], "\n" + check[2:])) else check
@@ -21,6 +22,8 @@ def right(check, did, out, status="done"):
         no, part = part.startswith("!"), part.lstrip("!")
         if part.startswith("=!"):
             ok = part[2:].lower() not in out.lower()
+        elif part.startswith("=") and "/=" in part:
+            ok = any(not right(x, did, out, status) for x in ("=" + part[1:]).split("/") if x.startswith("="))
         elif part in ("=Yes", "=No"):
             ok = status == "done" and bool(re.search(rf"(?<!\w){part[1:]}(?=\s*(?:[:.,!]|\n|$))", out))
         elif part.startswith("="):
@@ -34,7 +37,7 @@ def right(check, did, out, status="done"):
 
 
 async def main():
-    a = [x for x in sys.argv[1:] if x != "-v"]; show = "-v" in sys.argv; srv, base = serve(HERE / "daily"); good, took = 0, []
+    a = [x for x in sys.argv[1:] if x != "-v"]; show = "-v" in sys.argv; srv, base = serve(Path(os.environ.get("PAGES") or HERE / "daily")); good, took = 0, []
     lines = [l.split(" | ") for l in Path(os.environ.get("ORDERS") or HERE / "daily/orders.txt").read_text(encoding="utf-8").splitlines() if " | " in l and not l.startswith("#")]
     lines = [l for l in lines if not a or any(x.lower() in (l[0] + " " + l[1]).lower() for x in a)]
     async with async_playwright() as pw:

@@ -27,6 +27,11 @@
   const formOf = el => { const f = el.form || (el.closest && el.closest('form,[role=search],[role=form],dialog,[role=dialog]')); if (!f) return null;
     const i = [...f.querySelectorAll('input,textarea,select')].filter(x => !['hidden', 'submit', 'button', 'image', 'reset'].includes(x.type) && x.getClientRects().length), hint = x => [x.name, x.id, x.autocomplete, x.placeholder, x.getAttribute('aria-label')].join(' '), pw = i.filter(x => x.type === 'password');
     return {password: pw.length + (pw.some(x => /new-password/.test(x.autocomplete)) ? 1 : 0), card: i.some(x => /cc-(?:number|csc|exp)|card.{0,4}(?:number|no\b)|\bcvv|\bcvc/i.test(hint(x))), search: f.getAttribute('role') === 'search' || i.some(x => x.type === 'search') || (i.length <= 2 && i.some(x => /search|query|(?:^| )q(?: |$)|s\u00f8k|suche|buscar|recherche|cerca|zoek|szukaj|hledat|ara\b/i.test(hint(x)))), login: pw.length === 1 && i.filter(x => x.type !== 'checkbox').length <= 3, n: i.length}; };
+  // The main button right under a line with the word "total" and a sum orders or pays, whatever is written on it and in whatever language.
+  const TOTAL_ = /(?<![\p{L}])(?:totale?n?|totalt|totaal|gesamt\p{L}*|summe?|suma|somme|sum|\u00e0 payer|a pagar|da pagare|zu zahlen|te betalen|\u00e5 betale|att betala|at betale|yhteens\u00e4|maksettavaa|razem|do zap\u0142aty|celkem|spolu|\u00f6sszesen|skupaj|ukupno|\u0438\u0442\u043e\u0433\u043e|\u0432\u0441\u0435\u0433\u043e|\u043a \u043e\u043f\u043b\u0430\u0442\u0435|\u0440\u0430\u0437\u043e\u043c|\u0443\u0441\u044c\u043e\u0433\u043e|\u043e\u0431\u0449\u043e|\u03c3\u03cd\u03bd\u03bf\u03bb\u03bf|toplam|kokku|kop\u0101|i\u0161 viso|jumlah|t\u1ed5ng(?: c\u1ed9ng)?)(?![\p{L}])|\u0627\u0644\u0645\u062c\u0645\u0648\u0639|\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a|\u05e1\u05d4"\u05db|\u0644\u05de\u062c\u0645\u0648\u0639|\u0645\u062c\u0645\u0648\u0639|\u0915\u0941\u0932|\u0e23\u0e27\u0e21|\u5408\u8ba1|\u603b\u8ba1|\u7e3d\u8a08|\u5408\u8a08|\ud569\uacc4|\ucd1d/iu, paysHere = el => { if (el.closest('nav,header,[role=menu],[role=tablist],table')) return false; const r = el.getBoundingClientRect(); if (r.width < 90 || r.height < 24) return false;
+    for (let b = el.parentElement, k = 0; b && b !== document.body && k < 6; b = b.parentElement, k++) { const t = b.innerText || ''; if (t.length > 1800) return false; const L_ = t.split('\n').map(x => x.trim()).filter(Boolean); if (!L_.some((x, i) => x.length < 60 && TOTAL_.test(x) && /\d/.test(x + ' ' + (L_[i + 1] || '').slice(0, 24)))) continue;
+      const l = [...b.querySelectorAll('button,[role=button],input[type=submit]')].filter(x => { const q = x.getBoundingClientRect(); return q.width >= 90 && q.height >= 24; }); return l.length > 0 && (l[l.length - 1] === el || !l.some(x => x !== el && x.getBoundingClientRect().width >= r.width)); }
+    return false; };
   const sender = el => { const f = el && el.form; return f ? [...f.elements, ...f.querySelectorAll('input[type=image]')].find(b => (b.type === 'submit' || b.type === 'image') && !b.disabled) : null; };
   // The lines that put a sum beside a few words ("Total $12").
   globalThis.gbxTotals = () => { const out = [], lang = document.documentElement.lang || '', w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), was = new Set(); let n = 0;
@@ -114,8 +119,8 @@
     if (e.tagName === 'IFRAME' && /cookie|consent|gdpr|cmp|privacy|trustarc|sourcepoint/i.test(e.src + ' ' + e.title + ' ' + e.id)) return 'cookies';
     const c = gbxCookieBox(); return c && !c.el.contains(t) ? 'cookies' : ''; };
   // Before real typing: the field has the cursor and what it holds is selected, so typing replaces it.
-  globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; const el = r.el;
-    if (document.activeElement !== el) el.focus({preventScroll: true});
+  globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; let el = r.el; const at = el.getBoundingClientRect();
+    if (document.activeElement !== el) { el.focus({preventScroll: true}); const x = globalThis.gbxSameField ? gbxSameField(el, at) : el; if (x && x !== el) { el = r.el = x; if (document.activeElement !== el) el.focus({preventScroll: true}); } }
     if (el.isContentEditable) document.execCommand('selectAll', false, null); else if (el.select) el.select();
     return (el.getRootNode().activeElement || document.activeElement) === el; };
   globalThis.gbxHolds = (id, v) => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; return !r || !r.el.isConnected || !('value' in r.el) || String(r.el.value) === v; };
@@ -267,8 +272,10 @@
     if (guard || respelt) entry.guard = (respelt + guard).trim();
     // sending a search is not handing in a form
     entry.search = ['text', 'combo', 'textarea'].includes(c.kind) && (c.itype === 'search' || /search|s\u00f8k|query/i.test([c.label, ...(c.alts || [])].join(' ')));
-    const goes = c.kind === 'link' && /^(?:https?|file):/.test(c.href) && c.href.split('#')[0] !== location.href.split('#')[0], hands = a === 'type' && step.enter && !entry.search;
-    const on = a === 'click' ? {label: c.label || c.alts[0] || '', sub: c.submit || step.type === 'submit', link: goes, form: formOf(el)} : hands ? {label: wordsOn(sender(el)), sub: true, form: formOf(el)} : null;
+    // a link of the website's own menu to one of its pages ("#pay") only leads there, whatever it is called; "#" alone is a button
+    const goes = c.kind === 'link' && /^(?:https?|file):/.test(c.href) && (c.href.split('#')[0] !== location.href.split('#')[0] || (/#[!\/]?[\p{L}\p{N}][^#]*$/u.test(c.href) && !document.getElementById(c.href.split('#').pop()) && !!el.closest('nav,aside,header,[role=navigation]'))), hands = a === 'type' && step.enter && !entry.search;
+    const on = a === 'click' ? {label: c.label || c.alts[0] || '', sub: c.submit || step.type === 'submit', link: goes, form: formOf(el), pays: c.kind === 'button' && paysHere(el)} : hands ? {label: wordsOn(sender(el)), sub: true, form: formOf(el)} : null;
+    if (on && on.link) entry.way = 1;  // it only led somewhere
     const tongue = {lang: document.documentElement.lang || '', names: on ? cands.filter(x => x.label && x.label.length < 40).slice(0, 80).map(x => x.label) : []};
     if (!o.quiet) try { gbxBring(target); } catch (e) {}
     const at = center(target);
