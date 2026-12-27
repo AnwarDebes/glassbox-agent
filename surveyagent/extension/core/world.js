@@ -11,7 +11,7 @@
 (() => {
   const ZERO = [0x30, 0x660, 0x6f0, 0x7c0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xed0, 0xf20, 0x1040, 0x17e0, 0x1810, 0xff10];
   const digits = globalThis.gbxDigits = s => String(s == null ? '' : s).replace(/[^\x00-\x7f]/g, ch => { if (!/\p{Nd}/u.test(ch)) return ch; const c = ch.codePointAt(0), z = ZERO.find(x => c >= x && c < x + 10); return z === undefined ? ch : String(c - z); });
-  const plain0 = s => s.normalize('NFKC').toLowerCase().replace(/\u0307/g, '').replace(/\u2019/g, "'").replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}+]+|[^\p{L}\p{N})]+$/gu, '').trim(), plains = new Map();
+  const plain0 = s => s.normalize('NFKC').toLowerCase().replace(/(?<![\p{L}\p{N}])wi[-\u2010\u2011\s]fi(?![\p{L}\p{N}])/gu, 'wifi').replace(/\u0307/g, '').replace(/\u2019/g, "'").replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}+]+|[^\p{L}\p{N})]+$/gu, '').trim(), plains = new Map();
   const plain = globalThis.gbxPlain = s => { s = String(s == null ? '' : s); if (s.length > 200) return plain0(s); let v = plains.get(s); if (v === undefined) { v = plain0(s); if (plains.size >= 40000) plains.clear(); plains.set(s, v); } return v; };   // remembers its answers
   // Languages that put no spaces between words, or hang small words on the end of others: there a word is looked for anywhere.
   const TIGHT = /[\u3040-\u30ff\u3400-\u9fff\u0e00-\u0e7f\u1000-\u109f\u1780-\u17ff\uac00-\ud7af]/;
