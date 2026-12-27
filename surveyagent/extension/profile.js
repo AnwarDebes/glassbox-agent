@@ -111,6 +111,7 @@ E.steps.remind = async (t, s) => { if (!t.plan) return {ok: false, why: 'Say whe
 // "tell me when ..." without a time is looked at once an hour, until it has happened
 E.watchFrom = (text, url) => E.addPlan(text, {kind: 'every', ms: HOUR, from: Date.now()}, {url, name: text.split('\n')[0].slice(0, 60)});
 E.steps.watch = async (t, s) => {
+  if (!t.plan && E.tellHere) { const r = await E.tellHere(t, s.src || t.text || ''); if (r) return r; }
   const plan = t.plan && E.plans.find(p => p.id === t.plan), url = s.url || t.at || '', mem = plan ? plan.mem : {}; if (!(await permit(t, 'navigate', s.text) === true)) return {ok: false, stop: true};
   if (url && plainUrl((await chrome.tabs.get(t.tabId)).url) !== plainUrl(url)) await goTo(t, url); await calm(t); let r = await again(3, () => probe(t, {type: 'lookat', what: s.what, value: s.value})); if (!r.ok) return {ok: false, why: r.why || 'The page could not be read'};
   const where = r.title + '\n' + (await chrome.tabs.get(t.tabId)).url, say = (title, text) => { t.quiet = true; act(t, {what: 'look', kind: 'page', label: title, rule: s.rule || ''}); t.outputs.push({title, text}); if (plan) E.tell({key: 'plan:' + plan.id, kind: 'watch', title, text, planId: plan.id, taskId: t.id}); return {ok: true}; };
