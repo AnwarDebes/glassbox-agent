@@ -70,6 +70,8 @@
     // "..., but do not send it": this is said about the whole order and is no step of its own (core/plain.js). Everything is done up to the last button.
     // "... but ask me before you send it": engine.js asks (permit); what is left is the order
     { const a = globalThis.gbxAskFirst && gbxAskFirst(text); if (a) return gbxParseTask(a.text); }
+    // "Write to Dr. Holt: My tooth hurts when I drink something cold": a message, and every word behind the colon is its text, never an order (core/message.js)
+    if (globalThis.gbxMessage && /^\W*(?:\p{L}+\s+){0,4}?(?:write|send|message|text|e-?mail|mail|compose|draft)(?!\p{L})/iu.test(String(text || ''))) { const w = gbxMessage(text); if (w) { const m = mission(String(text), 1); if (w.draft) m.marks = {draft: 1}; if (w.hold) m.hold = {save: false}; return [m]; } }
     // "a playlist called Sunday pancakes": the whole name, whatever the size of its letters
     if (globalThis.gbxQuoteNames) { const n = gbxQuoteNames(text); if (n !== text) return gbxParseTask(n); }
     // "put me down as maybe", "bring it back", "give the choir 20 instead of 15": the plain order that is meant (core/idioms.js); what was said beside it stays as a mark
