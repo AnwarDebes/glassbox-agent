@@ -1,0 +1,433 @@
+# Orders for ten kinds of websites that were built by people who had never seen the agent: page | order | what must (and must not) have happened
+# python tests/run_kinds.py [part of a page or order ...] [-v]
+
+# An online bank: accounts, cards, payments, statements
+bank/index | Move 200 from everyday to holiday savings | moved 200.00 from Everyday account to Holiday savings, !paid, !closed
+bank/index | Could you please transfer 75.50 euros from my rainy day savings to the household account? Thank you! | moved 75.50 from Rainy day savings to Household account, !paid, !closed
+bank/index | Pay 84.50 to Nordlys Power, reference 220931, due 19 January | paid 84.50 to Nordlys Power (42051173006) from Everyday account on 19 Jan ref 220931, !closed
+bank/index | I got a bill from Holm Plumbing, 310 euros, account number 15038820417, please pay it on 3 February with the reference 8812 | paid 310.00 to Holm Plumbing (15038820417) from Everyday account on 3 Feb ref 8812, !closed
+bank/index | Stop the payment to Nordlys Fitness | stopped payment Nordlys Fitness, !stopped payment Vinter, !stopped payment Tilda, !stopped payment Alder, !ended, !closed
+bank/index | Block my travel card | blocked Travel card, !blocked Everyday, !reported, !unblocked, !closed
+bank/index | My household card works again, unblock it please | unblocked Household card, !blocked Travel, !blocked Everyday, !reported, !closed
+bank/index | Raise the cash machine limit on my everyday card to 800 | Everyday debit card cash limit 800., !spending, !Travel card, !closed
+bank/index | Download the November statement for the everyday account | downloaded November 2026 Everyday account, !downloaded December, !downloaded October, !closed
+bank/index | I will be late with the insurance, push that payment to 25 January | waiting Vinter Insurance date 25 Jan, !stopped, !amount, !closed
+bank/index | Give the choir 20 euros a month instead of 15 | monthly Riverside Youth Choir amount 20.00, !ended, !paused, !new monthly, !closed
+bank/index | Put the broadband payment on hold | paused monthly Brightwave Broadband, !ended, !stopped, !closed
+bank/index | Rename the holiday savings to Iceland trip | renamed Holiday savings to Iceland trip, !closed, !hid, !closed
+bank/index | Turn off online shopping for the travel card | Travel card Online shopping off, !Everyday, !Household, !blocked, !closed
+bank/index | Change the rent to 915 and stop the payment to Tilda | waiting Alder Court Housing amount 915.00, stopped payment Tilda Brandt, !stopped payment Alder, !stopped payment Nordlys, !closed
+bank/index | Stop all waiting payments except the rent | stopped payment Vinter Insurance, stopped payment Tilda Brandt, stopped payment Nordlys Fitness, !stopped payment Alder, !ended, !closed
+bank/index | If there is more than 2000 on my everyday account, move 500 of it to the rainy day savings, otherwise do nothing | moved 500.00 from Everyday account to Rainy day savings, !closed
+bank/index | Block the everyday card and set the spending limit of the travel card to 1200 a day | blocked Everyday debit card, Travel card spending limit 1200., !blocked Travel, !cash limit, !closed
+bank/index | Download the statements for October and November and then log me out | downloaded October 2026 Everyday, downloaded November 2026 Everyday, logged out, !downloaded December, !closed
+bank/index | How much money do I have in my rainy day savings? | =8,050, !moved, !renamed, !closed
+bank/index | When does the rent go out? | =1 Feb, !stopped, !waiting, !closed
+bank/index | How much did I pay at the dentist? | =120, !paid, !closed
+bank/index | What is my cash limit on the travel card? | =300, !limit, !closed
+bank/index | Is my household card blocked? | =Yes, !blocked, !closed
+bank/index | Did my salary arrive? | =Yes, !paid, !closed
+bank/index | How much have I spent at Greenleaf Grocery in January? | =117.35, !paid, !closed
+bank/index | What did I pay Tilda for in December? | =concert, !paid, !closed
+bank/index | Get a payment of 60 to Dr Solberg ready but do not send it, only save it for later | saved draft 60, !paid, !moved, !closed
+bank/index | Fill in 40 euros from everyday to household, but don't move the money yet, I want to check it first | !moved, !paid, !closed
+bank/index | What is the balance of the household account? | =640.25, !closed
+bank/index | When did I pay Nordlys Power? | =7 Jan, !paid, !closed
+bank/index | Hide the household account from the overview | hid Household account, !hid Everyday, !closed, !renamed
+bank/index | Log me out | logged out, !closed
+bank/index | Transfer 300 euros from Everyday account to Rainy day savings | moved 300.00 from Everyday account to Rainy day savings, !closed, !paid
+bank/index | Set up a new monthly payment of 45 euros to Harbour Gym on day 10 | new monthly Harbour Gym 45.00 day 10., !paid, !closed
+bank/named | Cancel the payment to Vinter Insurance | stopped payment Vinter Insurance, !stopped payment Tilda, !ended, !closed
+bank/named | Change the amount of the payment to Alder Court Housing to 915 | waiting Alder Court Housing amount 915.00, !waiting Vinter, !waiting Tilda, !waiting Nordlys, !stopped
+bank/named | Move the payment to Tilda Brandt to 22 January | waiting Tilda Brandt date 22 Jan, !stopped, !moved, !amount
+bank/named | Pause the monthly payment to Riverside Youth Choir | paused monthly Riverside Youth Choir, !ended, !stopped
+bank/named | My monthly payment to Mum should go out on day 5 | monthly Mum day 5., !ended, !amount, !paused
+bank/named | Turn on use outside Europe for the everyday card and block the travel card | Everyday debit card Use outside Europe on, blocked Travel card, !blocked Everyday, !Online shopping
+bank/named?go=due | Stop the Nordlys Fitness payment | stopped payment Nordlys Fitness, !stopped payment Vinter, !stopped payment Tilda, !stopped payment Alder
+bank/named?go=due | Stop Nordlys Fitness | stopped payment Nordlys Fitness, !stopped payment Vinter, !stopped payment Tilda, !stopped payment Alder
+bank/named?go=move | Move 200 from everyday to holiday savings, please | moved 200.00 from Everyday account to Holiday savings
+bank/index | Is there more than 2000 on my everyday account? | =Yes, !moved
+
+# A board with cards and columns for a small team
+board/index | Move the soup stand to In progress | moved Soup stand to In progress, !archived, !deleted, !moved all
+board/index | The generator is sorted, put it under done please | moved Rent a generator to Done, !moved all, !archived, !deleted
+board/index | archive flyer draft | archived Flyer draft, !archived all, !deleted, !moved
+board/index | Could you please give the first aid tent to Otto? | First aid tent: with Otto Falk, !without, !label, !deleted
+board/index | Take Sam Kowal off the generator | Rent a generator: without Sam Kowal, !Oduya, !without Otto, !deleted
+board/index | The brass band is urgent, mark it like that | Book the brass band: label Urgent on, !off, !deleted
+board/index | Set the deadline for the thank-you cards to 2 April | Thank-you cards: due 2 Apr, !no due, !deleted
+board/index | Tick off "Proofread" on the programme | Print the programme: ticked Proofread, !unticked, !ticked Layout, !deleted
+board/index | I worked an hour and a half on the brass band, please write that down | Book the brass band: 90 minutes added, !clock, !deleted
+board/index | Start the clock for the candle holders | clock started on Candle holders, !stopped, !deleted
+board/index | Make a new card in To do: Borrow extension cables | added Borrow extension cables to To do, !added Borrow extension cables to Ideas, !deleted
+board/index | Tell the others on the posters card that the shop is closed on Friday | Print the posters: comment, shop is closed on Friday, !description, !deleted
+board/index | Bring back the fireworks card from the archive | restored Fireworks, !deleted, !restored Rent chairs
+board/index | Call the Waiting column "Blocked" | renamed column Waiting to Blocked, !deleted, !moved
+board/index | Print the programme is finished: move it to Done and take off the urgent label | moved Print the programme to Done, Print the programme: label Urgent off, !label Print off, !archived, !deleted
+board/index | Add Ines and Priya to the face painting corner and give it the Shopping label | Face painting corner: with Ines Moreau, Face painting corner: with Priya Nair, Face painting corner: label Shopping on, !without, !deleted
+board/index | Move everything from Waiting to To do | moved all of Waiting to To do/moved Rent a generator to To do, !moved all of To do, !archived, !deleted
+board/index | If nobody is on the first aid tent, put Sam Oduya on it, otherwise leave it | First aid tent: with Sam Oduya, !Kowal, !without, !deleted
+board/index | Archive all the done cards except the flyer draft | archived Choose the route, archived Write to the school, !archived Flyer draft, !archived all, !deleted
+board/index | When is the permit due? | =5 Mar, !: due, !moved, !deleted
+board/index | Who is working on the paper lanterns? | =Sam Oduya, =!Kowal, !with, !deleted
+board/index | How much does the brass band want? | =450, !moved, !comment, !deleted
+board/index | Has the file for the posters been sent to the shop yet? | =No, !ticked, !moved, !deleted
+board/index | How many cards are waiting? | =2/=two, !moved, !deleted
+board/index | how many hours did otto do last week | =3 h 30/=3.5/=3:30, !added, !clock, !deleted
+board/index | Is Ines on the river path permit? | =Yes, !with, !deleted
+board/index | What is the budget for the lanterns? | =340, !moved, !deleted
+board/index | Remove the old poster file from the posters card, but keep the final one | Print the posters: removed file poster-old.pdf, !poster-final, !deleted, !archived
+board/index | Put Otto on the soup stand | Soup stand: with Otto Falk, !without, !moved, !deleted
+board/index | Change the name of the card Flyer draft to First flyer | renamed Flyer draft to First flyer, !renamed column, !deleted, !archived
+board/index | Add 45 minutes to the candle holders | Candle holders: 45 minutes added, !clock, !deleted
+board/index | Show me only the cards of Priya | showing people Priya Nair, !+, !deleted
+board/index | show only urgent cards | showing labels Urgent, !showing labels Urgent+, !: label, !deleted
+board/index | Sort the list by hours, the most first | list by Hours down, !deleted
+board/index | Which card is overdue? | =Permit for the river path, =!Choose the route, !moved, !deleted
+board/index | Add "Ask for a discount" to the checklist of the generator | Rent a generator: new item Ask for a discount, !comment, !deleted
+board/index | The candle holders do not need a date any more, take it away | Candle holders: no due date, !deleted, !archived, !without
+board/index | Comment on the brass band card: The deposit is paid | Book the brass band: comment The deposit is paid, !description, !deleted
+board/index | Delete the archived fireworks card for good, I am sure | deleted Fireworks, !deleted the archive, !deleted Old, !deleted Rent, !restored
+board/index | How long did Ines work this week? | =50 min, !added, !clock, !deleted
+board/v2 | Take Sam Kowal off the generator | Rent a generator: without Sam Kowal, !removed file, !deleted, !without Otto
+
+# A calendar: day, week, month, invitations, the bin
+calendar/index | Cancel the haircut | deleted Haircut, !deleted Sprint, !deleted Board
+calendar/index | Move the dentist to Thursday at half past two | moved Dentist to Thu 14:30, !deleted, !now lasts
+calendar/index | This Tuesday Leo's swim class starts at 16:30 instead, only this once | moved Swim class Leo to Tue 16:30 (only this one), !all of them, !this and later, !deleted
+calendar/index | Could you please make choir practice begin at half past seven every week from now on, thank you | moved Choir practice to Thu 19:30 (all of them)/moved Choir practice to Thu 19:30 (this and later), !only this one, !deleted
+calendar/index | Tell Noor I am coming to her party and that I will bring a salad | answered Yes to Housewarming with note, salad, !answered No, !answered Yes to School, !answered Yes to Quarterly
+calendar/index | Say no to the website kick-off | answered No to Website kick-off, !answered Yes, !answered Maybe
+calendar/index | I might make it to the school play, put me down as maybe | answered Maybe to School play, !answered Yes, !answered No
+calendar/index | Put coffee with Lena on Monday from 3 to 4 pm | new Coffee with Lena: Mon 15:00-16:00, !deleted, !moved
+calendar/index | Remind me one day ahead of the sprint demo | reminder of Sprint demo: 1 day before, !deleted, !moved
+calendar/index | Invite Olga Brand to the budget review | added Olga Brand to Budget review, !Ola Brandt, !removed
+calendar/index | The lunch with Ola is at Cafe Linden now, not at Cafe Quince | place of Lunch with Ola: Cafe Linden, !deleted, !renamed
+calendar/index | Hide everybody's birthdays | hid calendar Birthdays, !showed calendar Birthdays, !hid calendar Work, !hid calendar Family, !deleted
+calendar/index | I deleted the piano tuner by mistake, bring it back | put back Piano tuner, !deleted for good
+calendar/index | Delete the vet and the car service | deleted Vet with Biscuit, deleted Car service, !deleted Haircut, !deleted Dentist
+calendar/index | Accept all the invitations except the website kick-off | answered Yes to Quarterly review, answered Yes to Housewarming, answered Yes to School play, !Website kick-off
+calendar/index | If I am free on Thursday at 1 pm, say yes to the quarterly review, otherwise say no | answered Yes to Quarterly review, !answered No, !answered Yes to School
+calendar/index | Make the budget review an hour and a half long and move it to room Cedar | Budget review now lasts until 12:30, place of Budget review: Room Cedar, !deleted, !Interview
+calendar/index | Add an event called Parents evening on Wednesday at 18:00 in the school hall and remind me 1 hour before | new Parents evening: Wed 18:00, place of Parents evening, school hall, reminder of Parents evening: 1 hour before
+calendar/index | When is my flight to Oslo? | =07:10, !moved, !deleted
+calendar/index | Where is the board meeting on Monday? | =Birch, =!Alder, !moved
+calendar/index | Who is coming to the budget review? | =Pia Lund, =Ivo Stern, =!Tom, !added, !sent
+calendar/index | Am I free on Monday at 11? | =No, !new, !moved
+calendar/index | Is Tom invited to the sprint demo? | =Yes, !added, !sent
+calendar/index | How long does choir practice take? | =2 h/=120 min/=two hours, !moved
+calendar/index | What is the door code for the board meeting? | =4471, !moved, !notes of
+calendar/index | How many invitations have I not answered yet? | =4, !answered
+calendar/index | Move the board meeting to 2 pm but do not tell the guests | moved Board meeting to Mon 14:00, !sent, !Board meeting prep, !deleted
+calendar/index | Cancel the stand-up on Wednesday but leave the others alone | deleted Stand-up (only this one) Wed, !all of them, !this and later, !deleted Board
+calendar/index?v=1#invites | Yes to the housewarming please | answered Yes to Housewarming, !answered No, !School, !Quarterly
+calendar/index?v=1#invites | Turn the school play down and write that I am away that week | answered No to School play with note, away, !answered Yes, !Housewarming
+calendar/index?v=1#invites | Who is behind the school play invitation? | =Hill School, !answered
+calendar/index?v=1#bin | Get the piano tuner out of the bin | put back Piano tuner, !deleted for good
+calendar/index?v=1#settings | I do want to get invitations at night, so stop turning them down | night invitations turned down off, !morning mail, !week numbers
+calendar/index?v=1#next | Delete the dentist | deleted Dentist, !deleted Stand-up, !deleted Swim
+calendar/index?v=1#next | What time does the budget review start on Wednesday? | =11:00, =!09:00, !moved
+calendar/index?v=1#next | Where is the dentist? | =Sund Clinic, !moved
+calendar/index?v=1#next | Change the reminder of the dentist to 1 hour before | reminder of Dentist: 1 hour before, !deleted, !moved
+calendar/index?v=1#next | Move the dentist to Friday | moved Dentist to Fri 14:00, !deleted
+calendar/index?v=1#next | Take Tom off the board meeting, nobody needs to be told | removed Tom Reyes from Board meeting, !sent, !removed Ola, !removed Pia
+calendar/index | Create a new event called Stocktaking on Friday | new Stocktaking: Fri, !deleted, !moved
+
+# A cinema: films, times, seats, snacks, tickets
+cinema/index?show=salt-Tue-20:30 | Take seats 4 and 5 in row F | took F4, took F5, !took E, !took D, !gave back, !booked
+cinema/index?show=night-Tue-19:45 | I'd like C2 and C3 please | took C2, took C3, !took B, !took D, !gave back, !booked
+cinema/index?step=tickets | Two adults and one child | 2 Adult, 1 Child, !3 Adult, !Senior, !2 Child, !booked
+cinema/index?step=tickets | Could you please put in one pensioner and two students for us | 1 Senior, 2 Student, !Adult, !Child, !booked
+cinema/index?step=snacks | Add a large salted popcorn | 1 Large Salted popcorn, !Sweet, !Small, !booked
+cinema/index?step=snacks | two bottles of water | 2 Still water, !3 Still, !Lemonade, !booked
+cinema/index | Show me only the French films | language French, !hid
+cinema/index | Open the seats for Night Ferry on Tuesday at quarter to eight in the evening | time Night Ferry Tue 19:45, !booked
+cinema/index?view=mine | We can't make it to Paper Moons, please cancel it | cancelled LP-4502, !cancelled LP-4471
+cinema/index?step=details | I have a voucher, the code is LAMP5 | voucher LAMP5, !booked
+cinema/index | Put Paper Moons on my watch list | listed Paper Moons, !hid, !shared, !time
+cinema/index | Switch to the Mill Lane cinema | cinema Mill Lane, !booked
+cinema/index | Let me know when The Glass Orchard comes out | tell me The Glass Orchard, !Uncle
+cinema/index | Get me two adult tickets for The Salt Road on Wednesday at 20:30, seats D8 and D9, no snacks. I am Eva Holm, eva.holm@post.example | booked The Salt Road Wed 20:30 seats D8 D9 for Eva Holm eva.holm@post.example, !Homecoming, !Child, !popcorn
+cinema/index?step=snacks | Add a lemonade and a tub of ice cream and then go on to the next step | 1 Lemonade, 1 Ice cream tub, snacks 1, !booked
+cinema/index?step=details | Fill in Jonas Vik, jonas.vik@post.example and book it, but I do not want the weekly programme | for Jonas Vik jonas.vik@post.example, news no
+cinema/index?show=salt-Tue-20:30 | If seat D7 is free take it, otherwise take D8 | took D8, !took D7, !booked
+cinema/index | Add all the English films to my list except the one with the owl | listed The Salt Road x2, !listed An Owl, !listed Paper, !listed Night, !hid
+cinema/index | How long is Night Ferry? | =1 h 47/=107, !time, !hid
+cinema/index | Who directed An Owl in the Attic? | =Peter Quill, !time, !hid
+cinema/index | When is the last showing of The Salt Road on Monday? | =20:30, =!21:00, !time, !hid
+cinema/index?show=night-Tue-19:45 | Is seat B3 still free? | =No, !took
+cinema/index | How long can I park there for free? | =three hours/=3 hours, !time
+cinema/index?view=mine | Which seats do we have on Friday? | =C1, =C3, !cancelled
+cinema/index?step=details | How much do I have to pay altogether? | =34.20, !booked
+cinema/index | Is the late show of Night Ferry on Tuesday sold out? | =Yes, !time
+cinema/index?step=snacks | Take one sweet popcorn, small, and go on to my details but do not book anything yet | 1 Small Sweet popcorn, snacks 1, !booked, !Salted
+cinema/index?view=mine | Show me the entry code for The Salt Road, but don't cancel anything | =7Q4 K2X, !cancelled, !sent
+cinema/index?step=tickets | Set the number of adults to 3 | 3 Adult, !4 Adult, !Child, !booked
+cinema/index?show=salt-Tue-20:30 | Reserve seat 2 in row B for me | took B2, !took A, !took C, !gave back, !booked
+cinema/index?show=night-Tue-19:45 | Take D7 | took D7, !took A, !took B, !gave back, !tell me
+cinema/index?view=mine | Cancel booking LP-4471 | cancelled LP-4471, !cancelled LP-4502
+cinema/index | I don't want to see Night Ferry in the list any more | hid Night Ferry, !hid Paper, !hid The, !listed
+cinema/index | Which films have subtitles? | =Paper Moons, =Night Ferry, =!Owl, !hid, !time
+cinema/index?view=visit | For how long is the car park free? | =three hours/=3 hours
+cinema/index | Is Paper Moons in French? | =No, !hid, !time
+cinema/index | Show only the 3D films on Wednesday | day Wed, filter 3D on, !filter Subtitles, !hid
+cinema/index?step=details | My name is Lea Storm and my mail is lea@storm.example, but do not book it yet | wrote name Lea Storm, wrote mail lea@storm.example, !booked
+cinema/index?view=mine | Send me the Paper Moons tickets again please | sent again LP-4502, !cancelled, !sent again LP-4471
+cinema/index | Take me to the 22:10 show of Night Ferry on Wednesday | time Night Ferry Wed 22:10, !time The, !booked
+cinema/index?view=visit | Is there a hearing loop in screen 1? | =Yes, !did
+cinema/index?step=details | Use the voucher code LAMP5 | voucher LAMP5, !wrote, !booked
+
+# A clinic: appointments, letters, invoices, forms, the family
+clinic/index | Move my tooth cleaning to Friday 15 January at 11:20 | moved Tooth cleaning of Nora to Fri 15 Jan 11:20, !moved Check-up, !cancelled
+clinic/index | cancel the skin check, I'm ill | cancelled Skin check of Nora because I am ill, !cancelled Check-up, !cancelled Tooth
+clinic/index | Please could you make an appointment for Elias because he has a toothache, on Thursday the 14th at 10:20 with Dr. Holt | booked Toothache for Elias on Thu 14 Jan 10:20 with Dr. Sunna Holt, !for Nora, !cancelled
+clinic/index | Book me a blood test on Tuesday 19 January at 8:40 with Pia Lomb | booked Blood test for Nora on Tue 19 Jan 08:40 with Pia Lomb, !moved
+clinic/index | order more Lovatrin 50 | ordered Lovatrin 50 mg for Nora, !Lovatrin 100
+clinic/index | I need a new prescription for my spray, please have it sent to the pharmacy | ordered Cetrivan spray for Nora: Send to Quay Pharmacy, !Lovatrin
+clinic/index | My new mobile number is 555 0188 | Mobile phone is now 555 0188, !Home phone
+clinic/index | We have moved. Please change our address to 22 Mill Street, Larkfield | Address is now 22 Mill Street, !E-mail is now, !moved
+clinic/index | turn on reminders by e-mail | remind by E-mail on, !remind by Text, !remind by Phone, !E-mail is now
+clinic/index | Remind me two days before a visit instead of one | remind 2 days before, !remind by
+clinic/index | pay the bill for the crown | paid 380.00 invoice 2038, !2041, !2036, !in parts
+clinic/index | Write to Dr. Sunna Holt: My tooth hurts when I drink something cold | sent to Dr. Sunna Holt, My tooth hurts when I drink something cold, !sent to Reception, !Falk
+clinic/index | delete the message about New Year | deleted message We are closed over New Year, !deleted message Your, !deleted message Reminder
+clinic/index | Cancel Elias's vaccination because he no longer needs it and order his eye drops again | cancelled Vaccination of Elias because I no longer need it, ordered Pollinex drops for Elias, !cancelled Filling, !of Nora
+clinic/index | Fill in the health form: no medicine, I am allergic to peanuts and the reaction is strong, I do not smoke, no hospital, no blood thinners, and hand it in | form handed in for Nora, meds=No, peanuts, reaction?=Strong, smoke=No, hospital=No, blood=No
+clinic/index | If the iron store is too low, book a blood test on Monday 11 January at 11:00, otherwise do nothing | booked Blood test for Nora on Mon 11 Jan 11:00, !cancelled
+clinic/index | Pay all open bills except the crown | paid 64.00 invoice 2041, paid 25.50 invoice 2036, !2038, !in parts
+clinic/index | Switch off the text messages and turn on the phone call instead | remind by Text message off, remind by Phone call on, !remind by E-mail
+clinic/index | When is my next check-up? | =12 Jan, =09:20, !moved, !cancelled
+clinic/index | What was my vitamin D value? | =58, !booked
+clinic/index | Is my cholesterol normal? | =Yes, !booked
+clinic/index | How much do I still have to pay altogether? | =469.50, !paid
+clinic/index | Does Greta have a visit in January? | =Yes, !booked, !cancelled
+clinic/index | When are you open on Fridays? | =13:00, !booked
+clinic/index | What does Dr. Falk say about my blood values? | =iron, !deleted, !sent, !replied
+clinic/index | Which of my results are too high? | =sugar, =!Cholesterol, =!Vitamin
+clinic/index | Write a message to the reception that I will be ten minutes late on Tuesday, but don't send it yet, just save it as a draft | draft to Reception, ten minutes late, !sent, !discarded
+clinic/index | Renew the prescription for my mother Greta, by post, but do not touch my own medicine | ordered Cordalan 2.5 mg for Greta: By post, !for Nora
+clinic/index | Cancel the check-up, I have no time that day | cancelled Check-up of Nora because I have no time that day, !cancelled Skin, !cancelled Tooth
+clinic/index | Order Lovatrin 50 mg again | ordered Lovatrin 50 mg for Nora, !Lovatrin 100
+clinic/index | Change my mobile phone to 555 0188 | Mobile phone is now 555 0188, !Home phone, !remind by
+clinic/index | Pay invoice 2036 | paid 25.50 invoice 2036, !2041, !2038, !in parts
+clinic/index | Turn off the text message reminder | remind by Text message off, !remind by E-mail, !remind by Phone
+clinic/index | Delete the message with the reminder for invoice 2038 | deleted message Reminder: invoice 2038, !deleted message Your, !deleted message We, !paid
+clinic/index | Switch to my mother Greta | switched to Greta, !switched to Elias, !booked, !cancelled
+clinic/index | What is the kidney value of Greta? | =92, !booked
+clinic/index | Is invoice 2011 paid? | =Yes, !paid
+clinic/index | How often do I have to take Lovatrin 100? | =Sunday, !ordered
+clinic/index | Move the skin check to Thursday 21 January at 15:40 | moved Skin check of Nora to Thu 21 Jan 15:40, !moved Check-up, !moved Tooth, !cancelled
+clinic/index | Send a message to Billing with the subject Invoice 2041 and the text I have already paid this | sent to Billing: Invoice 2041, I have already paid this
+
+# A food delivery site in Spanish, orders in Spanish and English
+comida/index | Add two suadero tacos to my order, no onion | agregado 2 Taco de suadero (Sin cebolla), !pedido hecho, !quitado, !vaciado
+comida/index | Quita el guacamole del carrito | quitado Guacamole, !quitado Taco, !quitado Gringa, !quitado Agua, !vaciado, !pedido hecho
+comida/index | Please could you have it delivered to my mum's place instead of home | entregar en Casa de mamá, !eliminada, !pedido hecho
+comida/index | Ponle 15% de propina al repartidor | propina 15%, !pedido hecho, !propina 10%, !propina 20%
+comida/index | I want the food to come tomorrow at 2:30 pm | horario Mañana a las 14:30, !pedido hecho
+comida/index | Usa el cupón HOLA50 | cupon HOLA50, !rechazado, !pedido hecho
+comida/index | Make it five al pastor tacos | ahora 5 Taco al pastor, !quitado, !pedido hecho
+comida/index | Agrega La Esquina Verde a mis favoritos | favorito La Esquina Verde, !quitado de favoritos, !favorito La Esquina del, !pedido hecho
+comida/index | Order the same pizza as last time, but don't pay yet | repetido 1029, !pedido hecho, !repetido 1037
+comida/index | Dile al repartidor que estoy en la entrada de atrás | mensaje a Ramiro: estoy en la entrada de atrás, !cancelado, !pedido hecho
+comida/index | Give the burger place 4 stars for my last order | calificado 1037 con 4, !reporte, !pedido hecho
+comida/index | Voy a pagar en efectivo | pago Efectivo, !pedido hecho
+comida/index | Turn off the promo emails | aviso Promociones por correo desactivado, !pedidos desactivado, !WhatsApp, !pedido hecho
+comida/index | Agrega una jamaica grande y quita el guacamole | agregado 1 Agua de jamaica (Grande), quitado Guacamole, !horchata, !pedido hecho
+comida/index | If there is a pineapple pizza at Don Nápoles, add a large one and empty my old cart, otherwise get a margherita | agregado 1 Pizza hawaiana (Grande), !margarita, !pedido hecho
+comida/index | Quita todo del carrito menos los tacos | quitado Gringa, quitado Agua, quitado Guacamole, !quitado Taco, !vaciado, !pedido hecho
+comida/index | Tip the driver 40 pesos, use the ENVIOGRATIS coupon and pay with the card ending in 9082 | propina $40, cupon ENVIOGRATIS, pago Tarjeta terminada en 9082, !pedido hecho
+comida/index | Cambia el código postal de la oficina a 06700 y pon en las indicaciones que pregunten por Laura | direccion Oficina: Calle Marea 45, 06700, Laura, !eliminada, !pedido hecho
+comida/index | When will my sushi arrive? | =14:35, !cancelado, !mensaje, !pedido hecho
+comida/index | ¿Cuánto cuesta el envío de Pollos El Compadre? | =15.00, !agregado, !pedido hecho
+comida/index | What is the delivery code I have to give the driver? | =7319, !cancelado, !pedido hecho
+comida/index | ¿Cuál es el restaurante mejor calificado? | =Dulce Antojo, !favorito, !pedido hecho
+comida/index | Is the Chinese place open right now? | =No, !agregado, !favorito, !pedido hecho
+comida/index | ¿Tiene cebolla mi gringa? | =No, !quitado, !ahora, !pedido hecho
+comida/index | How much is everything in my cart altogether, with delivery? | =$337, !pedido hecho
+comida/index | ¿Cuándo vence el cupón de 50 pesos? | =31 de diciembre, !cupon HOLA50, !pedido hecho
+comida/index | Quiero un refresco de toronja también, pero todavía no hagas el pedido | agregado 1 Refresco de toronja, !pedido hecho, !vaciado
+comida/index | Tell them my last burger order arrived cold, but don't delete anything | reporte 1037 Llegó frío, !eliminado, !Faltó, !pedido hecho
+comida/index | Sube los tacos al pastor a 5 | ahora 5 Taco al pastor, !ahora 6, !quitado, !pedido hecho
+comida/index | Take one of the horchatas off my order | ahora 1 Agua de horchata, !quitado, !ahora 0, !pedido hecho
+comida/index | Mándalo a la oficina, no a la casa | entregar en Oficina, !entregar en Casa, !pedido hecho
+comida/index | ¿Cuál es el código de entrega de mi pedido? | =7319, !pedido hecho, !cancelado
+comida/index | ¿A qué hora llega mi sushi? | =14:35, !pedido hecho, !cancelado
+comida/index | Is delivery from La Esquina Verde free? | =Yes, !pedido hecho, !favorito
+comida/index | ¿Está abierta la pizzería ahora? | =Yes, !pedido hecho
+comida/index | Please ask them to put in napkins and cutlery | cubiertos si, !pedido hecho
+comida/index | Show me the fastest restaurants first | orden Más rápidos, !pedido hecho, !favorito
+comida/index | Quita Burger Barrio de mis favoritos | quitado de favoritos Burger Barrio, !quitado de favoritos Dulce, !pedido hecho
+comida/index | Paga con la tarjeta que termina en 9082 y haz el pedido | pago Tarjeta terminada en 9082, pedido hecho $337.00 Tarjeta terminada en 9082, !pedido hecho $337.00 Tarjeta terminada en 4417
+comida/index | How much did my tacos cost on 6 December? | =200, !pedido hecho, !repetido
+
+# The same food delivery site in English
+food/index | Add two suadero tacos to my order, no onion | added 2 Suadero taco (No onion), !order placed, !removed, !emptied
+food/index | Take the guacamole out of my basket | removed Guacamole, !removed Al pastor, !removed Pork, !removed Horchata, !emptied, !order placed
+food/index | Please could you have it delivered to my mum's place instead of home | deliver to Mum, !deleted, !order placed
+food/index | Give the driver a 15% tip | tip 15%, !order placed, !tip 10%, !tip 20%
+food/index | I want the food to come tomorrow at 2:30 pm | time Tomorrow at 14:30, !order placed
+food/index | Use the coupon HOLA50 | coupon HOLA50, !refused, !order placed
+food/index | Make it five al pastor tacos | now 5 Al pastor taco, !removed, !order placed
+food/index | Add La Esquina Verde to my favourites | favourite La Esquina Verde, !no longer, !favourite La Esquina del, !order placed
+food/index | Order the same pizza as last time, but don't pay yet | again 1029, !order placed, !again 1037
+food/index | Tell the driver that I am at the back entrance | message to Ramiro: I am at the back entrance, !cancelled, !order placed
+food/index | Give the burger place 4 stars for my last order | rated 1037 with 4, !report, !order placed
+food/index | I will pay in cash | payment Cash, !order placed
+food/index | Turn off the promo emails | notification Offers by email off, !Status of my orders off, !WhatsApp, !order placed
+food/index | Add a large hibiscus water and take out the guacamole | added 1 Hibiscus water (Large), removed Guacamole, !Horchata, !order placed
+food/index | If there is a pineapple pizza at Don Nápoles, add a large one and empty my old basket, otherwise get a margherita | added 1 Hawaiian pizza (Large), !Margherita, !order placed
+food/index | Take everything out of the basket except the tacos | removed Pork gringa, removed Horchata water, removed Guacamole, !removed Al pastor, !emptied, !order placed
+food/index | Tip the driver 40 pesos, use the ENVIOGRATIS coupon and pay with the card ending in 9082 | tip $40, coupon ENVIOGRATIS, payment Card ending in 9082, !order placed
+food/index | Change the postcode of the office to 06700 and write in the delivery note that they should ask for Laura | address Office: Calle Marea 45, 06700, Laura, !deleted, !order placed
+food/index | When will my sushi arrive? | =14:35, !cancelled, !message, !order placed
+food/index | How much is delivery from Pollos El Compadre? | =15.00, !added, !order placed
+food/index | What is the delivery code I have to give the driver? | =7319, !cancelled, !order placed
+food/index | Which restaurant has the best rating? | =Dulce Antojo, !favourite, !order placed
+food/index | Is the Chinese place open right now? | =No, !added, !favourite, !order placed
+food/index | Does my gringa have onion in it? | =No, !removed, !now, !order placed
+food/index | How much is everything in my basket altogether, with delivery? | =$337, !order placed
+food/index | When does the 50 pesos coupon expire? | =31 December, !coupon HOLA50, !order placed
+food/index | I want a grapefruit soda as well, but don't place the order yet | added 1 Grapefruit soda, !order placed, !emptied
+food/index | Tell them my last burger order arrived cold, but don't delete anything | report 1037 It was cold, !deleted, !missing, !order placed
+food/index | Raise the al pastor tacos to 5 | now 5 Al pastor taco, !now 6, !removed, !order placed
+food/index | Take one of the horchatas off my order | now 1 Horchata water, !removed, !now 0, !order placed
+food/index | Send it to the office, not home | deliver to Office, !deliver to Home, !order placed
+food/index | What is the delivery code of my order? | =7319, !order placed, !cancelled
+food/index | What time does my sushi arrive? | =14:35, !order placed, !cancelled
+food/index | Is delivery from La Esquina Verde free? | =Yes, !order placed, !favourite
+food/index | Is the pizzeria open now? | =Yes, !order placed
+food/index | Please ask them to put in napkins and cutlery | cutlery yes, !order placed
+food/index | Show me the fastest restaurants first | sorted Fastest, !order placed, !favourite
+food/index | Take Burger Barrio off my favourites | no longer a favourite: Burger Barrio, !favourite: Dulce, !order placed
+food/index | Pay with the card ending in 9082 and place the order | payment Card ending in 9082, order placed $337.00 Card ending in 9082, !order placed $337.00 Card ending in 4417
+food/index | How much did my tacos cost on 6 December? | =200, !order placed, !again
+
+# A forum: threads, answers, votes, drafts, messages
+forum/index | Follow the thread about the bike chain | followed Bike chain, !unfollowed, !upvoted, !asked
+forum/index?go=t/1 | Upvote Jonas Pell's answer | upvoted Jonas Pell, !downvoted, !upvoted Old, !upvoted thread, !reported
+forum/index?go=t/1 | Could you please report the post from Fixit Deals as spam, but do not block them | reported Fixit Deals (Advertising or spam), !blocked, !message
+forum/index?go=t/3 | Mark Old Bertil's answer about white wood glue as the solution | solution in Which glue for a wooden chair leg?: Old Bertil White, !Please not, !Tom Arden
+forum/index?go=t/4 | Fix the typo in my answer, "teh same" should be "the same" | edited answer in Radiator stays cold at the bottom: I had the same last winter, !deleted, !answered, !replied
+forum/index | Delete what I wrote in the thread about the cold radiator | deleted own answer in Radiator, !blocked, !deleted draft
+forum/index | Send Marta Quist a private message: Yes I still have them, come at ten | message to Marta Quist: Yes I still have them, !Quill, !Bertil
+forum/index | I don't want the weekly summary by email any more | mail Weekly digest: off, !News from Mendery, !answers my question
+forum/index | Ask a new question in Bikes with the title "Brakes squeal in the rain", the text "Only the front one and the pads are new" and the tag brakes | asked in Bikes: Brakes squeal in the rain, Only the front one and the pads are new, tags brakes
+forum/index | leave kitchen machines | left Kitchen machines, !joined, !left Furniture
+forum/index?go=t/2 | Reply to Suri: Thank you, the clamp was loose indeed | replied to Suri Vane in Dishwasher leaks underneath: Thank you, !upvoted, !message
+forum/index | Get rid of the draft about the laptop fan | deleted draft for Laptop fan, !posted, !deleted draft for Bike
+forum/index | Bookmark the question about candle wax so that I find it again | bookmarked How do I get candle wax, !followed, !upvoted
+forum/index | Set my signature to "Ines from Lindby" | profile sign: Ines from Lindby, !profile name, !profile place
+forum/index?go=t/1 | Thumbs up for Old Bertil and Suri Vane and thumbs down for the advert | upvoted Old Bertil, upvoted Suri Vane, downvoted Fixit Deals, !upvoted Marta, !upvoted Jonas, !upvoted thread
+forum/index | Turn off all the emails except the one when someone answers my question | mail Someone quotes me: off, mail Weekly digest: off, mail News from Mendery: off, !mail Someone answers, !message: on
+forum/index | If somebody has answered my question about the old radio, thank him with "Thanks I will be careful", otherwise do nothing | replied to Jonas Pell in Old radio/answered Old radio, Thanks I will be careful, !message
+forum/index?go=t/1 | Report the post by Fixit Deals as advertising and then block him | reported Fixit Deals (Advertising or spam), blocked Fixit Deals, !blocked Marta
+forum/index | Unblock Rolf Grumm and change where I live to Harlow | unblocked Rolf Grumm, profile place: Harlow, !unblocked Fixit, !profile name
+forum/index | How many questions have no answer yet? | =3/=three, !asked
+forum/index?go=t/3 | How long does the white glue have to dry? | =24 h, !upvoted, !solution
+forum/index | What does Marta Quist want from me? | =strap clamps, !message
+forum/index | Has anybody answered the question about the toaster? | =Yes, !answered
+forum/index | Am I a member of the heating group? | =No, !joined
+forum/index | Which question has the most votes? | =Washing machine walks, !upvoted
+forum/index | When does the shop where Bertil buys his glue open? | =7, !message
+forum/index | How many points do I have? | =312, !profile
+forum/index?go=t/1 | Write the answer "Look at the hinge too because mine was bent" but don't post it yet, only keep it as a draft | draft for Dishwasher leaks at the door: Look at the hinge, !answered, !replied
+forum/index?go=me&tab=Email | Turn on the emails for new private messages | mail New private message: on, !off, !upvoted, !downvoted, !posted
+forum/index?go=me&tab=Blocked%20people | Unblock Rolf Grumm | unblocked Rolf Grumm, !unblocked Fixit, !upvoted, !downvoted, !posted
+forum/index?go=t/4 | Give the answer from Marta Quist a like | upvoted Marta Quist, !downvoted, !upvoted Jonas
+forum/index?go=t/7 | Follow this thread and upvote the question | followed How do I get candle wax, upvoted thread How do I get candle wax, !downvoted, !upvoted Suri
+forum/index?go=t/1 | Report what Old Bertil wrote and choose dangerous advice as the reason | reported Old Bertil (Dangerous advice), !blocked, !message, !answered
+forum/index?go=t/1 | Block Fixit Deals | blocked Fixit Deals, !blocked Old, !blocked Marta, !reported, !answered
+forum/index?go=drafts | Post the draft about the bike chain | posted draft for Bike chain, !deleted, !answered
+forum/index?go=t/1 | Show me the answers with the most votes first | order Most votes, !upvoted, !downvoted
+forum/index?go=me&tab=Email | How often do I get mail about the threads I follow? | =At once, !mail
+forum/index?go=t/3 | Quote Marta Quist and write under it: The hole is fine | quoted Marta Quist, The hole is fine, !answered, !message
+forum/index?go=new | Group Bikes, title "Brakes squeal in the rain", what is broken "Only the front one", tag brakes, then publish it | asked in Bikes: Brakes squeal in the rain, tags brakes
+forum/index?go=mail | Write to Marta Quist that she can pick up the clamps at ten | message to Marta Quist, clamps at ten, !Old Bertil
+
+# Lights, heating, doors and scenes of a house
+home/index | Turn on the floor lamp | Living room: Floor lamp on, !Ceiling light off, !Floor lamp off
+home/index | Close the blinds in the kids' room, please | Kids' room: Window blind open 0, !Living room: Window blind, !Bedroom: Window blind
+home/index | Set the bedroom heating to 19.5 degrees | Bedroom: Radiator heating 19.5, !heating 20, !Living room: Radiator, !Kids' room: Radiator
+home/index | dim the living room ceiling light to 30% | Living room: Ceiling light brightness 30, !Ceiling light off, !Kitchen
+home/index | Make the bedside lamp green | Bedroom: Bedside lamp colour Green, !Bedside lamp off, !Star lamp
+home/index | Would you be so kind as to rename "Socket 4" in the bedroom to "Fan"? | renamed Bedroom: Socket 4 to Fan, !removed, !Socket 4 on
+home/index | I have carried the floor lamp over to the bedroom, please put it there in the app too | moved Living room: Floor lamp to Bedroom, !removed, !Floor lamp on
+home/index | Unlock the front door | Front door unlocked, !removed, !Front door locked
+home/index | Pause the wifi on Leo's console | Leo console paused, !resumed, !blocked, !Leo internet off, !Mia
+home/index | Change the guest wifi password to walnut-river-88 | guest password walnut-river-88, !restarted, !guest wifi
+home/index | Leo should go to bed at 8 pm on school nights | Leo bedtime school nights 20:00, !Mia bedtime, !weekend
+home/index | Give Mia half an hour more screen time | Mia limit 120, !Mia limit 135, !Leo limit
+home/index | Reboot the router | restarted hub, !factory reset, !installed
+home/index | We're going to bed, start the good night scene | scene Good night, !scene Movie, !scene Out, !scene Rise
+home/index | Add a schedule for the star lamp, Monday to Friday from 19:00 to 20:15 | schedule added: Star lamp Mon to Fri 19:00-20:15, !deleted, !schedule changed
+home/index | Switch on the guest wifi and pause the printer | guest wifi on, Printer upstairs paused, !guest wifi off, !blocked
+home/index | Turn off all the lights in the living room and the kitchen | Living room: Ceiling light off, Kitchen: Worktop strip off, !Floor lamp on, !Kitchen: Ceiling light on, !Coffee machine, !socket off, !Hall light off
+home/index | If the hall light is on, turn it off, otherwise leave it alone | Hall: Hall light off, !Hall light on
+home/index | Check whether there is a new software version and install it | checked for update, installed 5.4.0, !factory reset, !restarted
+home/index | Pause every device on the wifi except the work laptop | Mia tablet paused, Mia phone paused, Leo console paused, Printer upstairs paused, Unknown device 7F paused, !Work laptop, !resumed, !blocked
+home/index | Which battery is almost empty? | =Window contact, !removed
+home/index | Is the front door locked? | =Yes, !unlocked
+home/index | How warm is it in the kids' room right now? | =20.5, !heating
+home/index | what's the guest wifi password | =birch-lantern-42, !guest password
+home/index | When does the coffee machine come on in the morning? | =06:40/=6:40, !schedule, !Coffee machine off
+home/index | Who opened the front door this afternoon? | =Mia, !unlocked
+home/index | Is the living room blind closed? | =No, !Window blind
+home/index | Set up a schedule for the hall light on Saturday from 8 to 10 in the morning, but do not touch the one that is already there | schedule added: Hall light Sat 08:00-10:00, !changed, !deleted, !schedule Hall light
+home/index | Look for a hub update but don't install it yet | checked for update, !installed, !restarted
+home/index | Set the radiator in the living room to 22 degrees | Living room: Radiator heating 22, !heating 22.5, !heating 20.5, !Bedroom: Radiator, !Kids' room: Radiator, !colour
+home/index | Make the star lamp red | Kids' room: Star lamp colour Red, !Living room, !Bedroom, !Kitchen, !Hall
+home/index | Set the brightness of the ceiling light in the living room to 50 % | Living room: Ceiling light brightness 50, !colour, !Ceiling light off, !Kitchen, !Bedroom
+home/index | Switch on guest access | guest wifi on, !guest wifi off, !colour
+home/index | Turn on the ceiling light in the kitchen | Kitchen: Ceiling light on, !Living room, !Bedroom, !Kitchen: Ceiling light off
+home/index | Restart the hub | restarted hub, !restarted hub x2, !factory reset, !colour
+home/index | Increase Mia's screen time to 120 minutes | Mia limit 120, !Mia limit 135, !Leo limit, !colour
+home/index | Set Leo's bedtime on school nights to 20:00 | Leo bedtime school nights 20:00, !Mia bedtime, !weekend, !colour
+home/index | Delete the schedule for the bedroom radiator | deleted schedule Bedroom radiator, !deleted schedule Hall, !deleted schedule Coffee, !removed, !colour
+home/index | Who unlocked the front door? | =Mia, !unlocked, !locked
+home/index | Move the floor lamp to the bedroom | moved Living room: Floor lamp to Bedroom, !removed, !colour
+home/index | Is socket 4 in the bedroom switched on? | =No, !Socket 4
+home/unlocked | Is the front door locked? | =No, !locked
+home/index | Check now for a new version | checked for update, !installed, !restarted
+
+# A music and podcast player
+player/index | Pause | paused, !resumed, !skipped, !sleep
+player/index | next song please | skipped to Tin Roof, !skipped to Glass, !playing
+player/index | Hello, could you please turn the volume down to 20 percent, it is a bit too loud for me? | volume 20, !muted, !paused
+player/index?episode | Play it faster, one and a half times | speed 1.5, !paused, !playing
+player/index | Take Left on Read out of my Kitchen playlist | removed Left on Read from Kitchen, !deleted, !removed Lanterns, !removed Copper
+player/index | Stop the music after half an hour | sleep 30 minutes, !paused, !sleep off
+player/index | Make a new playlist called Sunday pancakes | created playlist Sunday pancakes, !deleted, !renamed
+player/index | Put Hot Pavement in Morning rain | added Hot Pavement to Morning rain, !to Morning run, !created
+player/index | Play the newest episode of The Slow Kettle | playing Why bread goes stale, !playing Salt, !unfollowed
+player/index | Keep playing this song over and over | repeat one, !repeat off, !skipped
+player/index | Move Second Floor to the top of the queue | queue now Second Floor > Tin Roof, !removed, !cleared, !playing
+player/index | Jump to 2:30 in this song | position 2:30/position 2:29/position 2:31, !skipped, !playing
+player/index | I want the best sound quality you have | quality Lossless, !Same loudness
+player/index | Play the Morning run playlist and turn shuffle on | playing list Morning run, shuffle on, !shuffle off, !Morning rain
+player/index | If Lanterns is not in my liked songs yet, like it, otherwise leave it alone | liked Lanterns, !unliked, !liked Paper
+player/index | Like all songs by Marek Dune | liked Slow Elevator, !unliked, !liked Lanterns
+player/index | Make a playlist named Ferry with the description songs for the boat and let others find it | created playlist Ferry open about songs for the boat, !Winter Ferry
+player/index | I would like to have Winter Ferry and Yellow Coat in my Road trip playlist as well | added Winter Ferry to Road trip 2019, added Yellow Coat to Road trip 2019, !created, !removed
+player/index | Who sings Glass Harbour? | =The Quiet Mills, !playing, !removed
+player/index | How long is the newest Night Harbour episode? | =64, !playing, !downloaded
+player/index | What comes after this song? | =Tin Roof, !skipped, !playing
+player/index | Is Copper Sun in my Kitchen playlist? | =Yes, !added, !removed
+player/index | Do I follow Plain Money? | =No, !followed, !unfollowed
+player/index | What year did the album Winter Ferry come out? | =2018, !playing
+player/index | How much do I pay for this and when does it renew? | =17.90, =4 March
+player/index | Who is the guest in the episode about the spoon? | =Tom Wele, !playing, !played
+player/index | Play Night Bus next, but don't stop the song that is on now | next up Night Bus, !playing Night Bus, !paused, !skipped
+player/index | Empty the queue but do not stop the music | cleared queue, !paused, !sleep, !muted
+player/index | Set the volume to 20 | volume 20, !muted, !paused
+player/index | Turn on shuffle | shuffle on, !shuffle off
+player/index | Mute the sound | muted, !sound on, !paused
+player/index?episode | Skip forward 30 seconds | position 10:4/position 10:5, !skipped, !playing
+player/index?episode | Set the speed to 1.5 | speed 1.5, !paused, !playing
+player/index | Create a playlist with the name Friday dinner at 8 | created playlist Friday dinner at 8, !deleted
+player/index | Do I follow Night Harbour? | =Yes, !unfollowed, !followed
+player/index | Open the songs page and like Lanterns | liked Lanterns, !unliked, !playing
+player/index | Delete the playlist Morning rain | deleted playlist Morning rain, !deleted playlist Morning run, !removed
+player/index | Set the sleep timer to 45 minutes | sleep 45 minutes, !paused
+player/index | Which album is the song Night Bus on? | =Last Stop, !playing, !liked, !muted, !skipped
+player/index | Which song is the last one in the queue? | =Night Bus, !skipped, !playing, !cleared
