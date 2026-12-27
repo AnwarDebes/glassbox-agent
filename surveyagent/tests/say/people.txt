@@ -1,0 +1,287 @@
+# [away] somebody will not be there, comes late, or comes after all (core/absence.js). The day of the test is Sunday 27 December 2026
+away | Mila is ill on Thursday | report; Mila; 12-31; ill ill
+away | oskar ill on monday, tell school | report; oskar; 12-28; ill ill; tell school
+away | My daughter has to go to the dentist on Wednesday from 10 until 11:30, please tell the school | report; My daughter; 12-30; 10:00-11:30; doctor dentist; tell school
+away | Mila stays at home on Tuesday and Wednesday with a fever, and order no school lunch for her on those two days | report; Mila; 12-29 12-30; ill fever; then Order no school lunch for Mila on Tuesday and Wednesday
+away | Mila has a dentist appointment tomorrow at 9:30 and will be back by 11 | report; Mila; 12-28; 09:30-11:00; doctor dentist
+away | Mila will be late tomorrow, she has a dentist appointment and comes at 10 | report; Mila; 12-28; -10:00; doctor dentist; late
+away | Oskar will be late on Monday, he has a blood test at 8 | report; Oskar; 12-28; 08:00-; doctor blood test; late
+away | Finn has to be picked up at 14:30 on Tuesday because we have a doctor's appointment | report; Finn; 12-29; 14:30-; doctor doctor; early
+away | Nora can't come to training on Tuesday, she is ill | report; Nora; 12-29; ill ill; at training
+away | Tell the coach that Elin won't be at swim training on Thursday because of a family wedding | report; Elin; 12-31; family family wedding; at swim training; tell coach
+away | Oskar can't do PE this week because of his foot | report; Oskar; 12-28..01-01; other his foot; at pe
+away | Excuse Oskar from PE on Wednesday, he has sprained his ankle | report; Oskar; 12-30; ill sprained his ankle; at pe
+away | Sign Mila off for tomorrow, she is ill | report; Mila; 12-28; ill ill
+away | Hi, Mila is ill today. Could you please report it? Thanks | report; Mila; 12-27; ill ill
+away | mila dentist thursday 10 to 11.30 | report; mila; 12-31; 10:00-11:30; doctor dentist
+away | no school for mila tomorrow, she is ill | report; mila; 12-28; ill ill; at school
+away | Mila is ill from the 28th to the 30th | report; Mila; 12-28 12-29 12-30; ill ill
+away | Mila is ill in the first week of January | report; Mila; day unclear; ill ill
+away | Mila is ill on Thursday and Oskar on Friday | report; Mila; 12-31; ill ill; then Oskar is ill on Friday
+away | We are on holiday from 4 to 6 January, both kids are away | report; both kids; 01-04 01-05 01-06; holiday holiday
+away | I'm calling in sick today | report; me; 12-27; ill ill
+away | I won't be at work tomorrow, my child is ill | report; me; 12-28; family child; at work
+away | Request annual leave from 4 to 8 January | report; me; 01-04..01-08; holiday annual leave
+away | I need Thursday and Friday off because of a funeral | report; me; 12-31 01-01; family funeral
+away | Report an absence for Oskar on Monday, the reason is that he is ill | report; Oskar; 12-28; ill ill
+away | Mila is coming to school on Friday after all, take back the absence | back; Mila; 01-01; at school
+away | Mila is well again and will be back tomorrow | back; Mila; 12-28
+away | Oskar's appointment was canceled, take back his absence on Friday | back; 01-01
+away | Withdraw the sick note for Mila | back; Mila
+away | Both kids come to the match on Saturday | come; Both kids; 01-02; at match
+away | I can't come to Spanish on Tuesday, I am ill | report; me; 12-29; ill ill; at spanish
+away | Birgit can't make her singing lesson on Thursday, she has a cold | report; Birgit; 12-31; ill cold; at singing lesson
+away | We can't come to the winter party | report; me; no day said; at winter party
+away | Take Ivy's sick note for Monday back | back; Ivy; 12-28
+# [join] clubs, courses, camps (core/clubs.js)
+join | Put Oskar's name down for the chess club | join chess club; Oskar
+join | Sign Oskar up for the robotics workshop on Saturday | join robotics workshop; Oskar; Sat
+join | Sign me up for the Tuesday yoga class | join yoga class; me; Tue
+join | We would like Mila to join the choir | join choir; Mila
+join | Take the art club | join art club
+join | Put Oskar on the waiting list for judo | join judo; Oskar; waiting list
+join | If there is still a place in the drama club, sign Mila up, otherwise take the art club | join drama club; Mila; if drama club has a place; else join art club; Mila
+join | Sign Mila up for the drama club, or if it is full for the art club | join drama club; Mila; if drama club has a place; else join art club; Mila
+join | Sign Mila up for the drama club, and if there is no place left put her on the waiting list | join drama club; Mila; waiting list
+join | If there's no place left in the drama club, sign Mila up for art | join art; Mila; if drama club is full
+join | Sign Mila up for Lego robotics if there is an opening, otherwise for the soccer club | join Lego robotics; Mila; if Lego robotics has a place; else join soccer club; Mila
+join | Sign Peer up for the pottery week, no photos please | join pottery week; Peer; -no photos
+join | Sign both Ida and Jon up for the film workshop, photos are okay | join film workshop; Ida and Jon; +photos are okay
+join | Take Oskar out of the football club | leave football club; Oskar
+join | Oskar doesn't want to play football any more, take him out of the team | leave football; Oskar
+join | Cancel Leo's place in the summer camp | leave summer camp; Leo
+join | Leave the kiosk crew | leave kiosk crew
+join | I don't have time for Spanish any more, take me out of the course | leave Spanish; i
+join | Magnus wants to stop the drum lessons, the last lesson should be on 26 January | leave drum lessons; Magnus; +the last lesson should be on 26 January
+join | If there is a place in the Excel course, enrol me, otherwise in the choir | join Excel course; me; if Excel course has a place; else join choir
+join | Change Oskar from football to choir | join choir; Oskar; then Take Oskar out of football
+join | Sign Mila up for the chess club and tell Mr Brandvik about it | join chess club; Mila; then tell Mr Brandvik about it
+# [slip] letters that want an answer (core/slips.js)
+slip | Sign the letter about the old mill: Mila may go, and she needs a packed lunch from the kitchen | old mill; yes; +she needs a packed lunch from the kitchen
+slip | Sign the letter about the old mill, Mila may not go | old mill; no
+slip | Sign the permission slip for the zoo trip | zoo trip; no answer
+slip | Answer the letter about the ski trip with no | ski trip; no
+slip | We don't agree to photos of Elin on the website | photos on the website; no
+slip | Give consent for Bosco's knee operation, and please call me when he is awake | knee operation; yes; +call me when he is awake
+slip | Oskar may not go on the ski trip | ski trip; no
+slip | Sign the consent form: Ivy may be photographed but her name may not be printed | ?; yes; -her name may not be printed
+slip | Leo is allowed to walk home alone | walk home alone; yes
+slip | You may put sun cream on both children | sun cream; yes
+slip | No photos of Emma please | photos; no
+slip | Confirm that I have read the letter about the bicycle racks | bicycle racks; read
+# [task] homework and other small things to do (core/tasks.js)
+task | tick off read chapter 4 | done; read chapter 4
+task | Oskar has learned his times tables, cross it off | done; times tables
+task | Luna has had her worm tablet, tick it off | done; worm tablet
+task | Tick off everything for Oskar except the volcano report | done; all; not volcano report
+task | Check off the reading for Tuesday | done; reading; for 12-29
+task | Reopen the volcano report | open; volcano report
+task | Hand in Mila's maths sheet, the photo is called fractions-sheet | hand; maths sheet; file fractions-sheet
+task | Put heart-poster.pdf into Mila's biology homework but do not hand it in yet | keep; biology homework; file heart-poster.pdf
+task | Upload heart.jpg to Mila's biology poster and hand it in | hand; biology poster; file heart.jpg
+task | Hand in the letter to a hotel with statement.pdf | hand; letter to a hotel; file statement.pdf
+task | Hand in the poster with the comment sorry it is late | hand; poster; note Sorry it is late
+task | Ask for two more days for the biology poster because Mila was ill | more; biology poster; 2 days; because Mila was ill
+task | Ask the teacher for more time for the volcano report, Oskar was at the dentist | more; volcano report; because Oskar was at the dentist
+task | Request an extension for the history essay until 8 January | more; history essay; until 01-08
+# [detail] what a site knows about somebody (core/details.js)
+detail | My mobile number has changed, it is 555 0188 now | phone mobile; 555 0188
+detail | My cell phone number changed, it's 555-0199 now | phone mobile; 555-0199
+detail | Our address has changed, we now live at 12 Mill Lane, Larkfield | address; 12 Mill Lane, Larkfield
+detail | We have moved to 12 Mill Lane, Larkfield, please tell the school | address; 12 Mill Lane, Larkfield
+detail | I have a new e-mail address: dana@post.example | email; dana@post.example
+detail | Grandma's number has changed, it is 555 0133 now | phone; 555 0133; of Grandma
+detail | Change my home phone to 555 0141 | phone home; 555 0141
+# [mails] which mails and notices it sends (core/details.js)
+mails | I don't want that mail every Sunday any more | off; sunday
+mails | Stop the e-mails about new grades and missing homework | off; new grades + missing homework
+mails | Turn off all the emails except the one when someone answers my question | off; all; not someone answers my question
+mails | Only e-mail me about cancelled lessons | off; all; not cancelled lessons
+mails | Notify me when a lesson is cancelled | on; lesson is cancelled
+mails | Turn off push notifications if they are on | off
+mails | Turn off the emails about grades for Mila | off; grades
+# [who] about whom it is, and the same order without the person (core/people.js)
+who | Choose the lasagne for Oskar on Wednesday | Oskar; -> Choose the lasagne on Wednesday
+who | Get the salmon for both kids on Thursday | all 2; -> Choose the salmon on Thursday
+who | Oskar should get the pizza without ham on Friday | Oskar; -> Choose the pizza without ham on Friday
+who | Change Mila's lunch on Wednesday to the lasagne | Mila; -> Change the lunch on Wednesday to the lasagne
+who | Does Oskar have PE on Wednesday? | Oskar; -> Do I have PE on Wednesday?
+who | When is Mila's maths test? | Mila; -> When is the maths test?
+who | How heavy is Luna? | Luna; -> How heavy is Luna?
+who | Get the salmon for my daughter on Thursday | daughter; -> Choose the salmon on Thursday
+who | Write to Mrs Keene | null
+who | Put the milk into the basket | null
+# [days] [hours] when it is (core/absence.js)
+days | from Monday to Wednesday | 12-28 12-29 12-30
+days | until Thursday | 12-27..12-31
+days | on the 4th and 5th of January | 01-04 01-05
+days | from 28.12. until 30.12.2026 | 12-28 12-29 12-30
+days | next week | 12-28..01-01
+days | for two days from Monday | 12-28 12-29
+days | on 4/1 | null
+hours | from 10 till 11:30 | 10:00-11:30
+hours | at 9:30, back by 11 | 09:30-11:00
+hours | from 1 to 3 | 13:00-15:00
+hours | at half past nine | 09:30-
+hours | for an hour from 10 | 10:00-11:00
+hours | until noon | -12:00
+hours | for two days | null
+# [msg] messages in more words (core/message.js)
+msg | Write to Ms Adeyo, subject Calculator: May Mila bring her own calculator on Thursday? | to Ms Adeyo; about Calculator; May Mila bring her own calculator on Thursday?
+msg | Send Mrs Keene a message that Mila forgot her book | to Mrs Keene; Mila forgot her book
+msg | Ask Mr Brandvik when the football tournament starts | to Mr Brandvik; I would like to know when the football tournament starts.
+msg | Thank Mrs Keene for the workbook | to Mrs Keene; Thank you for the workbook.
+msg | Tell the school nurse Oskar is allergic to nuts | to school nurse; Oskar is allergic to nuts.
+msg | Send Tom the photo | null
+# single labels and lines of a page
+button | Sign up | join
+button | Put me on the waiting list | wait
+button | You are in · Leave | leave
+button | Cancel registration | leave
+button | Joined | in
+button | Join Percussion group | join
+button | Give notice for Drums with P. Roth | leave
+button | Leave a comment | null
+button | Join the call | null
+button | Read more | null
+seats | 4 places left | 4 left
+seats | Booked out | 0 left; full
+seats | 12/12 | 0 left; full
+seats | 10 places left | 10 left
+seats | Saturdays at 10 / no spots left | 0 left; full
+seats | 3 of 20 places free / 2 waiting | 3 left; 2 waiting
+answer | Mila may take part / Mila may not take part | yes Mila may take part; no Mila may not take part
+answer | I agree / I do not agree | yes I agree; no I do not agree
+answer | Morning / Afternoon | null
+reason | a fever / Illness | fits
+reason | the dentist / Medical or dental appointment | fits
+reason | a wedding / Vacation | null
+reason | the dentist / Illness | null
+row | My mobile number has changed, it is 555 0188 now / Mobile phone | fits
+row | My mobile number has changed, it is 555 0188 now / Home phone | null
+row | My new phone number is 555 0188 / Account number | null
+kind_ | Comes later | late
+kind_ | Is picked up earlier | early
+kind_ | Does not come | absent
+kind_ | Absent all day | absent
+kind_ | Save for later | null
+# [none] these belong to somebody else: whoever takes one of them here takes it away from the skill it is for
+none | Put the milk on the shopping list
+none | Put two tickets for Saturday into the basket
+none | Add coffee for 6 pounds and cake for 9 pounds to the Norway trip
+none | Add Tom to the meeting on Friday
+none | Add Lena to the chat group
+none | Remove Paul from the group chat
+none | Take Tom off on Saturday
+none | Take Tom off the access list
+none | Take Anouk out of the group
+none | Leave a review for the hotel
+none | Leave it as it is
+none | Leave the light on in the hall
+none | Join the meeting at 10
+none | Join the two cells
+none | Sign up for the newsletter
+none | Sign me in as Nora
+none | Sign the contract with Hallberg
+none | Book me a seat at the window
+none | Book a table for two on Friday
+none | Choose the class with the most stars
+none | Choose the first class ticket
+none | Take the quiz
+none | Quit the game
+none | I no longer want to follow Stripe
+none | I don't want to see posts from Tom any more
+none | I don't want to see Night Ferry in the list any more
+none | I don't want this product any more
+none | I want to end my membership in the gym
+none | I can't come to the appointment on Friday, please cancel it
+none | We can't make it to Paper Moons, please cancel it
+none | I can't make the meeting tomorrow, move it to Monday
+none | Cancel my appointment, I am ill
+none | Cancel the meeting on Friday because I am ill
+none | I'm sick of these ads, hide them
+none | I'm out of milk
+none | I'm at home
+none | We are not at home tomorrow, leave the parcel with the neighbour
+none | Tom is not in the list
+none | Tom is off to Paris on Friday
+none | Oskar has a match on Saturday
+none | Mila can't come to the dentist on Friday
+none | My order has not arrived
+none | The heating is off
+none | I have been ill for two weeks, what do I get paid?
+none | Who is ill today?
+none | Send Nora a message that I am ill
+none | Write to my boss that I am ill today
+none | Tell me when the train leaves
+none | Accept the invitation from Lina
+none | Decline the meeting on Friday
+none | Say no to the website kick-off
+none | Say no to the cookies
+none | Approve the pull request
+none | Give permission to use my location
+none | Allow Tom to edit the document
+none | Tom may not see my posts
+none | Mark the message from Anna as read
+none | Mark the invoice as paid
+none | Mark all messages as read
+none | Tick the box for the newsletter
+none | Tick off "Proofread" on the programme
+none | Tick off the walk for Saturday and Sunday
+none | Check off milk on the shopping list
+none | Cross out the last line
+none | Upload my CV
+none | Put the photo beach.jpg into the album Summer
+none | Attach invoice.pdf to the mail to Tom
+none | Submit my review
+none | Ask for a refund
+none | Ask for two more pillows
+none | Request a refund for order 5512
+none | Change my password
+none | Change the number of guests to 4
+none | Change the shipping address of the order to 12 Mill Lane, Larkfield
+none | My phone number is 555 0188
+none | My number of tickets has changed, it is 3 now
+none | We are moving to 7 Maple Avenue, Norwick NK4 2BB on 1 February, please report the move
+none | We have moved the meeting to Friday
+none | Stop the music
+none | Stop sharing my location
+none | Turn off the lights in the kitchen
+none | Turn off comments
+none | Notify me when the jacket is back in stock
+none | Order lunch for the team
+none | Move my dentist appointment to Wednesday
+none | Remind me that Mila is at the dentist on Wednesday
+none | Enter my holiday from 3 to 10 July
+none | Tom paid 20 euros for the tickets
+none | Nora may edit the document
+none | Sign Mila up for the choir if she likes it
+
+# what has been: the day that is over, not the one to come
+away | Mila was ill on Thursday | report; Mila; 12-24; ill ill
+away | Mila was ill last Thursday | report; Mila; 12-24; ill ill
+away | Mila was ill on Thursday and Friday, please excuse her | report; Mila; 12-24 12-25; ill ill
+away | Mila was ill from Monday to Wednesday | report; Mila; 12-21 12-22 12-23; ill ill
+away | Mila was ill last week | report; Mila; day unclear; ill ill
+away | Mila was ill for three days | report; Mila; day unclear; ill ill
+away | Mila was ill until Wednesday | report; Mila; day unclear; ill ill
+away | Mila has been ill since Monday | report; Mila; 12-21..12-27; ill ill
+away | Mila was ill yesterday and the day before | report; Mila; 12-25 12-26; ill ill
+away | Mila was ill yesterday and is still ill today | report; Mila; 12-26 12-27; ill ill
+away | Mila was absent on the 23rd because she was ill | report; Mila; 12-23; ill ill
+away | Mila was sick tonight and stays at home on Monday | report; Mila; 12-28; ill sick
+away | Mila hurt her knee on Thursday and can't do PE on Monday | report; Mila; 12-28; ill hurt her knee; at pe
+away | Mila broke her arm on Saturday | report; Mila; day unclear; ill ill
+away | Please excuse Mila, she was ill on Thursday | report; Mila; 12-24; ill ill
+away | Report an absence for Mila on Monday because she was ill | report; Mila; 12-21; ill ill
+away | Report an absence for Mila on Monday because she has the flu | report; Mila; 12-28; ill flu
+away | Excuse Oskar from PE on Wednesday, he hurt his ankle | report; Oskar; 12-30; ill hurt his ankle; at pe
+away | Please report Mila absent on Monday, she was sick all night | report; Mila; 12-28; ill sick
+away | Oskar missed school on Monday and Tuesday, he had a fever | report; Oskar; 12-21 12-22; ill fever
+away | Oskar couldn't come to training on Tuesday because he was ill | report; Oskar; 12-22; ill ill; at training
+away | Mila is away at camp next week | report; Mila; 12-28..01-01
+none | Tom did not come to the meeting on Monday
+none | Tom missed the meeting on Monday
+none | Excuse me, I was ill on Thursday
+away | Please excuse Mila from PE on Wednesday, she had an operation | report; Mila; 12-30; doctor operation; at pe
+away | Mila had an operation on Thursday | report; Mila; day unclear; doctor operation

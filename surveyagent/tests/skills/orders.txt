@@ -544,6 +544,18 @@ people_gym/index | Write to Coach Tuva that Jonas needs a new stick | wrote to C
 people_gym/index | We have moved to 9 Harbour Lane, Larkfield | Our address is now 9 Harbour Lane, !phone is
 people_gym/index | My phone number has changed, it is 555 0699 now | My phone is now 555 0699, !Second phone is
 people_gym/index | Freya can't come to the match on Saturday | !misses, !comes
+people_harbour/index | Noor is ill on Tuesday | attendance Noor Tue 29 Dec: Absent: ill, !Sami, !Mon
+people_harbour/index | Sami has to go to the dentist on Wednesday, please tell the school | attendance Sami Wed 30 Dec: Absent: medical appointment, !Noor
+people_harbour/index | Noor was ill on Wednesday, please excuse her | attendance Noor Wed 23 Dec: Absent: ill, !30 Dec
+people_harbour/index?absent | Noor is coming on Tuesday after all, take back her absence | attendance Noor Tue 29 Dec: Present, !Sami
+people_harbour/index | Sami may go to the lighthouse, he needs a vegetarian lunch | reply Sami Lighthouse trip, I agree, vegetarian, !Noor, !not agree
+people_harbour/index | Noor may not go on the lighthouse trip | reply Noor Lighthouse trip, I do not agree, !Sami, !Hearing
+people_harbour/index | Put Noor's name down for the pottery club | club joined Noor Pottery, !left, !Sami
+people_harbour/index | Take Sami out of judo | club left Sami Judo, !Noor, !joined
+people_harbour/index | Sign Sami up for the sea shanty choir | !joined, !left
+people_harbour/index | My mobile number is 555 0131 now | Mobile telephone: 555 0131, !Home
+people_harbour/index | Write to Mrs Abara that Noor forgot her glasses | sent to Mrs Abara, about Noor, glasses, !Lund
+people_harbour/index | Is Sami in the judo club? | =Yes, !left, !joined
 people_kita/index | Finn is ill on Monday | Finn 2026-12-28 Does not come: Ill, !Emma, !wrote
 people_kita/index | Emma has a fever and stays at home on Tuesday and Wednesday, please tell the nursery | Emma 2026-12-29 Does not come: Ill, Emma 2026-12-30 Does not come: Ill, !Finn
 people_kita/index | Emma comes later on Thursday, at 10 | Emma 2026-12-31 Comes later 10:00, !Does not, !Finn

@@ -47,6 +47,7 @@ E.mySites = () => (E.set && E.set.sites) || {};
     const text = s.src || s.text, tab = await chrome.tabs.get(t.tabId), url = tab.url || '', L = blank(url) ? null : (H.X.L || await H.see()); E.lastSaid = text; const go = async (site, why) => { if (L && gbxAtHome(site, L)) return true; E.log(t, {t: 'note', text: why}); act(t, {what: 'open', kind: 'browser', label: site.host || hostOf(site.url), rule: ''}); await visit(t, site.url); M.home = site.url; H.X.L = null; await H.see(); return true; };
     if (s.site) { await go(s.site, 'Go to ' + s.site.host); return {text}; }
     const named = gbxPlacesIn(text);
+    if (L && L.cands.length > 3 && globalThis.gbxFamilyAsk && gbxFamilyAsk(text) && !named.some(p => p.said)) return {text};
     // "Enter MD as Degree Type": the open page has a field of this name, so "MD" is a value and no website
     if (L && L.F && L.F.fields.length && globalThis.gbxPairs && !named.some(p => p.how !== 'name' || p.said) && gbxPairs(text, L.F.fields, {langs: L.langs, now: H.now()})) return {text};
     // an order to write, tick or press something is meant for the page that is open: nobody wants a search on the web for it

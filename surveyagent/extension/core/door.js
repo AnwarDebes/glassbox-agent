@@ -74,7 +74,9 @@
   // "Buy it when the price is below 40": the moment belongs to the order, so the sentence stays in one piece ("Tell me when ..." is a watch and not this)
   globalThis.gbxParseTask = text => {
     // "Hello! Would you be so kind as to ... ? Thank you very much.": what is said out of politeness is no part of the order (core/courtesy.js)
-    { const c = globalThis.gbxCourtesy ? gbxCourtesy(text) : text; if (c !== text && String(c).trim() && String(c).trim() !== String(text || '').trim()) { const l = gbxParseTask(c); if (l.length && l.every(s => s.type !== 'unknown')) return l.length === 1 && l[0].type === 'mission' ? [{...l[0], text: String(text).replace(/\s+/g, ' ').trim().slice(0, 160)}] : l; } }
+    // "Nora can't come to training on Tuesday, she is ill": here the reason is a part of what is to be told
+    const told_ = x => { const f = globalThis.gbxFamilyAsk && gbxFamilyAsk(x); return f && f.r ? JSON.stringify([f.by, f.r.why, f.r.extras, f.r.days, f.r.from, f.r.to]) : ''; };
+    { const c = globalThis.gbxCourtesy ? gbxCourtesy(text) : text; if (c !== text && String(c).trim() && String(c).trim() !== String(text || '').trim() && !(told_(text) && told_(text) !== told_(c))) { const l = gbxParseTask(c); if (l.length && l.every(s => s.type !== 'unknown')) return l.length === 1 && l[0].type === 'mission' ? [{...l[0], text: String(text).replace(/\s+/g, ' ').trim().slice(0, 160)}] : l; } }
     // "..., but do not send it": this is said about the whole order and is no step of its own (core/plain.js). Everything is done up to the last button.
     // "... but ask me before you send it": engine.js asks (permit); what is left is the order
     { const a = globalThis.gbxAskFirst && gbxAskFirst(text); if (a) return gbxParseTask(a.text); }
@@ -89,7 +91,10 @@
     // "a playlist called Sunday pancakes": the whole name, whatever the size of its letters
     if (globalThis.gbxQuoteNames) { const n = gbxQuoteNames(text); if (n !== text) return gbxParseTask(n); }
     // "put me down as maybe", "bring it back", "give the choir 20 instead of 15": the plain order that is meant (core/idioms.js); what was said beside it stays as a mark
-    { const i = globalThis.gbxIdiom && gbxIdiom(text); if (i && i.text) { const said = String(text).replace(/\s+/g, ' ').trim().slice(0, 160), l = /^(?:beside|log out)$/.test(i.rule) ? gbxParseTask(i.text) : [mission(i.text, 1)]; if (l.length) return l.map(s => s.type === 'mission' ? {...s, marks: {...i.marks, ...(s.marks || {})}, ...(i.marks.prepare && !s.hold ? {hold: {save: false}} : {}), text: l.length === 1 ? said : s.text} : s); } }
+    { const i = globalThis.gbxIdiom && gbxIdiom(text); if (i && i.text) { const said = String(text).replace(/\s+/g, ' ').trim().slice(0, 160), l = /^(?:beside|log out)$/.test(i.rule) ? gbxParseTask(i.text) : [mission(i.text, 1)]; if (l.length) return l.map(s => s.type === 'mission' ? {...s, marks: {...i.marks, ...(s.marks || {})}, ...(i.marks.prepare && !s.hold ? {hold: {save: false}} : {}), text: l.length === 1 ? said : s.text, ...(l.length === 1 ? {raw: String(text)} : {})} : s); } }
+    // what a family tells a school, a club, a team (core/people.js and the files after it): "My mobile number has changed, it is 555 0188 now" is changed on the site when it stands there and
+    // only else kept in mind, and "Put Ivy's name down for gymnastics" is no rule for forms
+    if (globalThis.gbxFamilyAsk && gbxFamilyAsk(text)) return [mission(String(text), 1)];
     // "Click Publish, then open example.org/start": an address at the end is where to go afterwards, not where to begin
     { const m = /^([^]*?\S)\s*(?:[,;.]\s*(?:and\s+)?(?:(?:then|finally|afterwards|after\s+that),?)?|\s+and(?:\s+then)?|\s+then)\s+(?:open|go\s+to|visit|navigate\s+to|load|return\s+to|go\s+back\s+to)\s+((?:https?:\/\/|www\.)\S+?|[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.(?!(?:md|sh|py|pl|rs|ps|zip|mov|cc|ts|ai|pdf|docx?|xlsx?|html?|txt|csv)(?!\p{L}))\p{L}{2,}(?:\/\S*?)?)[.!]?\s*$/iu.exec(String(text || ''));
       if (m && !/["\u201c\u00ab][^"\u201d\u00bb]*$/u.test(m[1]) && !/(?<!\p{L})(?:if|when|whenever|each|every|until|while|repeat|times|tabs?|window)(?!\p{L})/iu.test(m[1])) { const a = gbxParseTask(m[1]), b = parse('Open ' + m[2]); if (a.length && a.every(s => s.type !== 'unknown') && b.length === 1 && b[0].type === 'open') return [...a, ...b].map((s, i) => ({...s, id: 's' + (i + 1)})); } }
