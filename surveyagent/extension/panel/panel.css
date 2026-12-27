@@ -39,6 +39,8 @@ main { padding: 14px 14px 40px; max-width: 720px; margin: 0 auto; }
 .composer textarea { border: 0; background: none; font-size: 1.14em; line-height: 1.4; padding: .55em .65em; resize: none; field-sizing: content; min-height: 4.1em; max-height: 17em; outline: none; } .composer:focus-within { border-color: var(--edge); } .free .composer:focus-within { border-color: var(--sun); }
 .composer .row { margin: 2px 4px 4px; flex-wrap: nowrap; gap: .15em; } .composer select { width: auto; min-width: 0; flex: 0 1 auto; border: 0; background: none; color: var(--quiet); padding: .42em .1em; field-sizing: content; text-overflow: ellipsis; cursor: pointer; font-size: .95em; } .composer select:hover { color: var(--ink); } .composer .plain { font-size: .95em; white-space: nowrap; }
 #run { padding: .5em 1.35em; margin-left: .3em; white-space: nowrap; }
+/* with a plan above it the row holds one word more, so "Add a file" becomes "File" */
+.row:has(#saveauto:not([hidden])) .long { display: none; } .row:has(#saveauto:not([hidden])) #addfile { text-transform: capitalize; }
 #plan { padding: 0 .7em; font-size: .93em; color: var(--quiet); } #plan li { padding: .12em 0; overflow-wrap: anywhere; } #plan li b { color: var(--ink); font-weight: 600; }
 #given { display: flex; flex-wrap: wrap; gap: .35em; padding: 0 .65em; } #given li { background: var(--glass); border-radius: 5px; padding: .1em .2em .1em .55em; font-size: .9em; } #given button { padding: .05em .4em; border: 0; background: none; color: var(--quiet); }
 

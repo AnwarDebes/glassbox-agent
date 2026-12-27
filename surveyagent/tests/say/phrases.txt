@@ -90,3 +90,63 @@ sort | Order the results by price, lowest first | {"things":"results","by":"pric
 sort | Sort the list alphabetically | {"things":"list","by":"name","dir":"","word":""}
 sort | Order a pizza by phone | null
 
+
+# [times] Questions about the hours of a programme (askwork.js)
+times | When is the last showing of The Salt Road on Monday? | {"which":"last","full":"","days":false}
+times | What time does Night Ferry start tomorrow? | {"which":"","full":"","days":false}
+times | Is the late show of Night Ferry on Tuesday sold out? | {"which":"last","full":"full","days":false}
+times | Are there still seats left for Night Ferry at 19:45 on Wednesday? | {"which":"","full":"free","days":false,"at":1185}
+times | On which days is Quiet Machines on? | {"which":"","full":"","days":true}
+times | When does the next train to Lillehammer leave? | {"which":"next","full":"","days":false}
+times | When are you open on Fridays? | null
+times | When did I buy the tickets? | null
+times | What time is it? | null
+
+# [has] Is there one in that time? (askwork.js)
+has | Does Greta have a visit in January? | {"kind":"visit","when":"in January"}
+has | Do I have any appointments next week? | {"kind":"appointments","when":"next week"}
+has | Is there a meeting tomorrow? | {"kind":"meeting","when":"tomorrow"}
+has | Are there any bills due before Friday? | {"kind":"bills","when":"before Friday"}
+has | Do we have a booking on Saturday? | {"kind":"booking","when":"on Saturday"}
+has | Do I have to pay for the parking? | {"kind":"to pay","when":"for the parking"}
+has | Is there a playground in Birch Hill Park? | {"kind":"playground","when":"in Birch Hill Park"}
+
+# [book] What has happened on an account (askwork.js)
+book | When did I pay Nordlys Power? | {"ask":"when","way":-1,"who":"Nordlys Power"}
+book | When did I last buy something at Cafe Lumo? | {"ask":"when","way":-1,"who":"Cafe Lumo"}
+book | When did Tilda pay me? | {"ask":"when","way":1,"who":"Tilda"}
+book | Did my salary arrive? | {"ask":"did","way":1,"who":"salary"}
+book | Has the refund from Pinewood Shoes come in? | {"ask":"did","way":1,"who":"refund from Pinewood Shoes"}
+book | Did the rent go out? | {"ask":"did","way":-1,"who":"rent"}
+book | Have I paid the electricity bill? | {"ask":"did","way":-1,"who":"electricity"}
+book | What did I pay Tilda for in December? | {"ask":"why","way":-1,"who":"Tilda"}
+book | How much was my last payment to the choir? | {"ask":"sum","way":0,"who":"the choir"}
+book | How much have I spent at Greenleaf Grocery in January? | null
+book | When did it arrive? | null
+
+# [told] A form of questions, answered in plain talk (quizwork.js)
+told | Fill in the health form: no medicine, I am allergic to peanuts and the reaction is strong, I do not smoke, no hospital, no blood thinners, and hand it in | {"form":"health form","said":["-no medicine","+I am allergic to peanuts","+the reaction is strong","-I do not smoke","-no hospital","-no blood thinners"],"end":true,"hold":false}
+told | Fill in the check-in form, no dangerous goods, one bag, window seat | {"form":"check-in form","said":["-no dangerous goods","+one bag","+window seat"],"end":false,"hold":false}
+told | Complete the survey: I liked it, but do not send it yet | {"form":"survey","said":["+I liked it"],"end":false,"hold":true}
+told | Fill in the contact form with the message "Do you ship to Japan?" and send it | null
+told | Fill in the form. The start date is 3 May 2027. | null
+told | Fill in the form | null
+
+# [person] Who somebody is, said in passing (core/person.js)
+person | I am Eva Holm, eva.holm@post.example | {"name":"Eva Holm","email":"eva.holm@post.example","n":2,"rest":"","hold":false,"ends":false,"plain":true}
+person | My name is Lea Storm and my mail is lea@storm.example, but do not book it yet | {"name":"Lea Storm","email":"lea@storm.example","n":2,"rest":"but do not book it yet","hold":true,"ends":false,"plain":true}
+person | Fill in Jonas Vik, jonas.vik@post.example and book it, but I do not want the weekly programme | {"name":"Jonas Vik","email":"jonas.vik@post.example","n":2,"rest":"and book it, but I do not want the weekly programme","hold":false,"ends":true,"plain":true}
+person | This is Kofi Mensah, kofi@x.example, +233 24 555 0142, please send it | {"name":"Kofi Mensah","email":"kofi@x.example","phone":"+233 24 555 0142","n":3,"rest":"please send it","hold":false,"ends":true,"plain":true}
+person | Get me two adult tickets for The Salt Road on Wednesday at 20:30. I am Eva Holm, eva.holm@post.example | {"name":"Eva Holm","email":"eva.holm@post.example","n":2,"rest":"Get me two adult tickets for The Salt Road on Wednesday at 20:30.","hold":false,"ends":false,"plain":false}
+person | Send a mail to Anna Berg | null
+person | I am very happy | null
+
+# [media] What is said to a player (core/media.js)
+media | Play Night Bus next | {"act":"queue","what":"Night Bus","next":true}
+media | Add Night Bus to the queue | {"act":"queue","what":"Night Bus","next":false}
+media | play the next song | {"act":"next"}
+media | Put the milk next to the bread | null
+media | Turn it down a bit | {"act":"volume","by":-15}
+media | Jump to 2:30 | {"act":"seek","to":150}
+media | Stop playing in half an hour | {"act":"sleep","to":30}
+
