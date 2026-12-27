@@ -40,6 +40,15 @@ save | Save Dune Cabin for Summer with Grandma | "list":"Summer with Grandma"
 save | Put this one on my list for the weekend | "list":"weekend"
 save | Make a new list called Autumn break and put Miller's House on it | "do":"new" & "list":"Autumn break"
 save | Take everything off the list Summer with Grandma except Moss Cottage | "do":"off" & "but":"Moss Cottage"
+stock | Put 2 kg of potatoes on the shopping list | "act":"add" & "n":2 & "unit":"kg" & "name":"potatoes"
+stock | Add milk, bread and a dozen eggs to the shopping list | "n":12 & "name":"bread"
+stock | We need 10 carrots, not 6 | "act":"amount" & "n":10
+stock | There are only 2 eggs left | "act":"amount" & "n":2
+stock | Take the tick off the bananas again, I forgot them | "act":"untick" & "name":"bananas"
+stock | Clear away what I have already ticked, but don't delete the rest of the list | "act":"clear"
+stock | Put everything for the fish pie on the shopping list except the peas | "act":"all" & "but":["peas"]
+stock | The honey is finished, take it out of the pantry | "act":"used" & "name":"honey"
+stock | If there are still eggs in the pantry, take them off the shopping list, otherwise make it 12 | "then":"Take the eggs off the shopping list"
 none | Turn off the lights in the kitchen |
 none | Change my phone number to 555 0142 |
 none | Delete the invoice from Hansen |
