@@ -892,7 +892,7 @@ async function exec(t, s) {
     case 'wait': for (const until = Date.now() + s.ms; Date.now() < until;) { if (t.stopAsked) throw STOP; t.beat = Date.now(); await sleep(Math.min(500, Math.max(1, until - Date.now()))); } return browser('wait', s.ms / 1000 + ' s');
     case 'remember': { const tab = await chrome.tabs.get(t.tabId).catch(() => null), site = s.site || (s.secret && lim(t).guard.passwords === 'own' && tab && readable(tab.url) ? hostOf(tab.url) : '');
       const word = s.secret && gbxPrivate(s.key) === 'password'; if (word && !site && lim(t).guard.passwords === 'own') return {ok: false, why: 'A password needs its site: write \u201cmy ' + s.key + ' for example.com is \u2026\u201d'};
-      E.addFact({key: s.key, value: s.value, site: word || s.site ? site : '', secret: s.secret}); s.value = s.secret ? '' : s.value;
+      E.addFact({key: s.key, value: s.value, site: word || s.site ? site : '', secret: s.secret}); if (!s.secret && E.factHere) await E.factHere(t, s.key, s.value).catch(e => { if (e === STOP || (e && e.cap)) throw e; E.trouble('fact', e); }); s.value = s.secret ? '' : s.value;
       return browser('remember', s.key + (site ? ' for ' + site : '')); }
     case 'forget': { const n = s.all ? await E.forgetAll() : E.forget(s.key, s.site); return browser('forget', n + (n === 1 ? ' fact' : ' facts') + ' removed from memory'); }
     case 'type': {

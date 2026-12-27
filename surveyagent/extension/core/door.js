@@ -75,6 +75,8 @@
     if (globalThis.gbxMessage && /^\W*(?:\p{L}+\s+){0,4}?(?:write|send|message|text|e-?mail|mail|compose|draft)(?!\p{L})/iu.test(String(text || ''))) { const w = gbxMessage(text); if (w) { const m = mission(String(text), 1); if (w.draft) m.marks = {draft: 1}; if (w.hold) m.hold = {save: false}; return [m]; } }
     // "Reply to Suri: ...", "Write the answer "..." but only keep it as a draft", ""teh same" should be "the same"": the words are text and never orders (core/reply.js)
     if (globalThis.gbxReply) { const w = gbxReply(text) || gbxTypo(text); if (w) { const m = mission(String(text), 1); if (w.draft) m.marks = {draft: 1}; if (w.hold) m.hold = {save: false}; return [m]; } }
+    // "My name is Lea Storm and my mail is ..., but do not book it yet": who somebody is, for the form that stands there (core/person.js); without a form it is remembered
+    { const p = globalThis.gbxPersonSaid && gbxPersonSaid(text); if (p && p.plain && (p.n > 1 || p.hold || p.ends)) { const m = mission(String(text), 1); if (p.hold) m.hold = {save: false}; return [m]; } }
     // "a playlist called Sunday pancakes": the whole name, whatever the size of its letters
     if (globalThis.gbxQuoteNames) { const n = gbxQuoteNames(text); if (n !== text) return gbxParseTask(n); }
     // "put me down as maybe", "bring it back", "give the choir 20 instead of 15": the plain order that is meant (core/idioms.js); what was said beside it stays as a mark

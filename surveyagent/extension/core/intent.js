@@ -289,7 +289,7 @@
   // One sentence → one step. The model's best supported class whose details can be read wins.
   // what somebody says about themself is something to remember: "I was born in 1988", "I am 31 years old", "I live in Bergen"
   const ME = [[/^(?:i|jeg) (?:was|am|er|ble|vart) (?:born|f\u00f8dt) (?:on |in |the |i |den )*(.*\d.*)$/i, 'birth date'], [/^(?:i am|i'm|i\u2019m|jeg er) (\d{1,3})(?: years?(?: old| of age)?| \u00e5r(?: gammel| gamal)?)?$/i, 'age'],
-    [/^(?:i live|i am living|i'm living|i\u2019m living|jeg bor) (?:in|i|p\u00e5) ([\p{Lu}\p{Lt}][^,.;]{1,40})$/u, 'city'], [/^(?:i am|i'm|i\u2019m|jeg er) (?:an? |en |ei )?((?:fe)?male|(?:wo)?man|kvinne|mann|dame)$/i, 'gender'], [/^(?:my name is|i am called|jeg heter) (\p{Lu}[^,;]{1,60})$/u, 'full name']];
+    [/^(?:i live|i am living|i'm living|i\u2019m living|jeg bor) (?:in|i|p\u00e5) ([\p{Lu}\p{Lt}][^,.;]{1,40})$/u, 'city'], [/^(?:i am|i'm|i\u2019m|jeg er) (?:an? |en |ei )?((?:fe)?male|(?:wo)?man|kvinne|mann|dame)$/i, 'gender'], [/^(?:my name is|i am called|jeg heter) (\p{Lu}[\p{L}'\u2019.-]*(?: (?:(?:de|da|di|del|della|van|von|der|den|la|le|el|al|bin|ibn|ten|ter|af|av|du|dos|das|y|e) )*\p{Lu}[\p{L}'\u2019.-]*){0,5})$/u, 'full name']];
   const aboutMe = src => { const s = String(src || '').trim().replace(/[.!]+$/, ''); for (const [rx, key] of ME) { const m = rx.exec(s) || rx.exec(s.replace(/^./, x => x.toLowerCase())); if (m) return {type: 'remember', key, value: m[1].trim(), site: '', secret: false, src, standing: false, rule: '', score: 1, text: gbxDescribe({type: 'remember', key, value: m[1].trim(), site: ''})}; } return null; };
   globalThis.gbxParseStep = src => {
     const me = aboutMe(src); if (me) return me;
