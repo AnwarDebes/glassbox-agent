@@ -268,3 +268,14 @@ answer | # Blood test / Results are in / Your iron is a little low, no treatment
 fit | check-up // Skin check | 0
 fit | check-up // Check-up | 1
 fit | inspection // General inspection (MOT) | 1
+order | Make an appointment for a passport for next Monday, any time after 2 pm | book «passport» on 2027-01-04
+order | I don't accept the rent increase | decline «rent increase»
+order | Remove my objection | withdraw «objection»
+order | Pay my rent for December and January | pay «rent for December» and rent for January
+order | Accept the appointment on January 14 | accept was 2027-01-14
+order | Pay my council tax with my credit card | pay «council tax»
+order | Our neighbour's dog keeps barking at night, I want to report that | report «neighbour's dog keeps barking at night»
+order | Please have somebody look at the heating in flat 3 | report «problem with the heating» near flat 3
+ask | What happened to my report about the lamp? | state «report about the lamp»
+none | Block my card, I lost my wallet
+none | This is great, report it

@@ -139,8 +139,10 @@ const E = globalThis.E = {
         if (!r.ok && !r.stop && t.shut401) { r = {ok: false, final: true, why: t.shut401}; t.shut401 = ''; }  // the website was closed behind the browser's own login window
         if (t.grew) { to += t.grew; for (const x of t.later || []) if (x.i > t.i) { x.i += t.grew; x.to += t.grew; } t.grew = 0; }  // a step can bring further steps: one for each website it names
         // a simple step that found nothing the short way: the part that reads the whole page looks for it once more
+        // "Click X", and here something is called nearly so: whoever sits before the page is shown the closest names
+        if (!r.ok && !r.stop && !r.final && t.interactive && s.target && s.target.text && !s.target.quoted && ['click', 'doubleclick', 'rightclick', 'check', 'uncheck'].includes(s.type) && (r.seen || []).some(x => gbxLevel(gbxWords(s.target.text), x) >= 1) && mayAsk(t)) r = await pageStep(t, s, {timeout: 0.3});
         if (!r.ok && !r.stop && !r.final && !s.again && (ANOTHER.has(s.type) || (s.type === 'switchtab' && !/(?<!\p{L})(?:tabs?|windows?|fane\p{L}*|vindu\p{L}*)(?!\p{L})/iu.test(s.src || ''))) && E.steps.mission && (s.src || s.text)) { s.again = 1; E.log(t, {t: 'note', text: (r.why ? String(r.why).replace(/\.?$/, '. ') : '') + 'I look for another way.'});
-          const m = {type: 'mission', src: s.src || s.text, text: s.src || s.text, rule: ''}, r2 = await E.steps.mission(t, m).catch(e => { if (e === STOP || e.cap) throw e; return {ok: false}; }); if (r2.ok || r2.stop) r = r2; }
+          const m = {type: 'mission', src: s.src || s.text, text: s.src || s.text, rule: '', /* who says "Click X" and sits before the page means this page: when it is not here, they are asked */ ...(t.interactive && ['click', 'doubleclick', 'rightclick', 'hover', 'check', 'uncheck'].includes(s.type) ? {near: 1} : {})}, r2 = await E.steps.mission(t, m).catch(e => { if (e === STOP || e.cap) throw e; return {ok: false}; }); if (r2.ok || r2.stop) r = r2; }
         if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
@@ -903,7 +905,7 @@ async function exec(t, s) {
     case 'type': {
       let value = s.value, secret = false, vk = s.vk || '', numbers = false;
       if (s.ref) { const host = hostOf((await chrome.tabs.get(t.tabId)).url), f = E.factFor(s.ref, host, lim(t).guard.passwords === 'any');
-        if (!f) return {ok: false, why: 'Memory holds no \u201c' + s.ref + '\u201d' + (E.facts.some(x => x.key === s.ref && x.secret) ? ' for ' + (host || 'this page') + ': a secret is only used on the site it was saved for' : '') + '. Add it under Memory'};
+        /* a secret that is not there is not looked for in another way: the words around it would end up in the field */ if (!f) return {ok: false, final: E.facts.some(x => x.key === s.ref && x.secret) || /pass(?:word|code|phrase)|(?:^|_)pin(?:$|_)|secret|card|cvc|cvv|iban|token|key/i.test(s.ref), why: 'Memory holds no \u201c' + s.ref + '\u201d' + (E.facts.some(x => x.key === s.ref && x.secret) ? ' for ' + (host || 'this page') + ': a secret is only used on the site it was saved for' : '') + '. Add it under Memory'};
         value = f.value; secret = f.secret; vk = gbxSemKey(f.key); numbers = secret && !['', 'password'].includes(gbxPrivate(f.key)); }
       return s.target && s.target.text ? reach(t, {...s, value, vk}, {secret, numbers}) : pageStep(t, {...s, value, vk}, {secret, numbers}); }
     case 'login': return login(t);

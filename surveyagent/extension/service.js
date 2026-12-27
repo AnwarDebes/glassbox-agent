@@ -178,7 +178,9 @@ function send(port) {
   try { port.postMessage(m); } catch (e) { ports.delete(port); }
 }
 E.listeners.add(() => { ports.forEach(send); questions(); });
-chrome.runtime.onConnect.addListener(port => {
+// The readers of sentences are made ready while the panel opens: the very first sentence would else take a moment longer than all the others.
+let warmed = false; const warm = () => { if (warmed) return; warmed = true; setTimeout(() => { for (const q of ['Click the Contact link', 'Delete the mail from Tom', 'Is the lamp in stock?']) try { gbxParseTask(q); } catch (e) { } }, 20); };
+chrome.runtime.onConnect.addListener(port => { warm();
   const from = port.sender || {};
   if (port.name !== 'panel' || from.id !== chrome.runtime.id || !String(from.url || '').startsWith(chrome.runtime.getURL(''))) return port.disconnect();  // only this extension's own pages
   ports.add(port); port.shown = true;

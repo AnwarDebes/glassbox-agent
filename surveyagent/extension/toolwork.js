@@ -34,6 +34,8 @@ E.toolForm = async (t, M, H, text, o = {}) => {
       l.push({...g, r, s: r.set.length * 2 + r.set.reduce((n, x) => n + x.s, 0) - r.rest.length + (g.b ? 1 - (g.b.fk || 0) * 0.05 + (g.b.submit ? 0.5 : 0) + (r.hit.some(w => plain(g.says).includes(w)) ? 0.6 : 0) - g.F.length * 0.02 : 0)}); }
     return l.sort((a, b) => b.s - a.s)[0]; };
   const read = L => { if (!M.bridge && !((L.langs || [])[0] && L.langs[0] !== 'en')) return best(L, text); return null; };
+  // "Click \u201cLoad everything\u201d" names a button: its words are typed into nothing
+  if (/^\W*(?:(?:please|now|then|also)\s+)*(?:click|press|tap|hit|push)(?:\s+on)?\s+\S[^.;]*$/iu.test(text) && !/(?<!\p{L})(?:and|then|with|for)\s+(?:type|enter|fill|write|search|\d)/iu.test(text)) return null;
   // whoever asks "Is Paper Moons in French?" wants an answer, and no list set to French
   if (/^\W*(?:is|are|was|were|do|does|did|has|have|had)\s+(?!you\s)/iu.test(text) && /\?\s*$/.test(text)) return null;
   let said = text, rest = '', hit = PICKS.test(text) ? null : read(L0); if (M.bridge || (L0.langs && L0.langs[0] !== 'en')) { await H.english(L0); hit = PICKS.test(text) ? null : best(L0, text); H.asItWas(L0); }
