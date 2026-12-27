@@ -1,0 +1,5302 @@
+mark {x} as done
+{x} is done
+I @out {x}
+that is {x} sorted
+tick off {x}
+cross {x} off my list
+got {x} @out the way this morning
+{x} has been taken care of
+we did {x} yesterday
+{x}, done and dusted
+check {x} off
+finally managed {x}
+no @want to remind me of {x}, it @out	no @want to remind me of {x}
+mark {x} as not done
+{x} is not finished @afterall
+I ticked {x} @mistake
+{x} still needs doing
+put {x} back on the to-do list
+untick {x}
+actually we have not done {x} yet
+{x} has to be done again
+uncheck {x} please
+there is more to do on {x}, open it again
+I said {x} was finished but it is not	I said {x} was finished
+not so fast, {x} is still open	{x} is still open
+add {x} to the list {y}
+{x} should go on {y}
+@want {x} on my {y} list
+pop {x} on {y}
+write {x} down for {y}
+stick {x} on the {y} list
+{y} @nocome {x}
+throw {x} on the {y} list
+{x} is not on {y} yet
+jot down {x} on {y}
+we are low on {x}, put it on {y}
+could {x} go on {y} too
+@want {x}, so on {y} with it
+remove {x} from {y}
+take {x} off {y}
+{x} does not belong on {y}
+@nomore {x} on {y} any more
+scratch {x} from {y}
+{x} should not be in {y}
+no {x} on {y} please
+get {x} off my {y} list
+strike {x} from {y}
+leave {x} @out {y}
+drop {x} from {y}
+{y} without {x}
+somebody else is bringing {x}, so off {y}
+clear the ticked ones off {y}
+I only @want what is left on {y}
+@all we have bought can go off {y}
+tidy up {y}
+{y} is full of finished things
+get rid of the crossed-out ones
+done shopping, clean {y} up	clean {y} up
+the old ticks on {y} can go
+leave only the open ones on {y}
+clean out what @out
+sweep what is already done off {y}
+mark {x} as used up
+@out {x}
+@out {x}
+the {x} @out
+@out {x}
+@out {x}
+{x} @out
+the {x} has all been eaten
+no more {x} in the house
+that was the last {x}
+fresh @out {x}
+I finished off the {x}
+not a drop of {x} left
+change the amount of {x} to {n}
+make it {n} {x}
+@want {n} {x}, not one	@want {n} {x}
+{n} of the {x} please
+{x} should be {n}
+we only @want {n} {x}
+put {x} down as {n}
+there are {n} {x} now
+{x} times {n}
+that is too much {x}, {n} will do
+up the {x} to {n}
+{n} {x} would be enough
+@can have {n} {x} @instead
+add one more {x}
+one more {x}
+another {x} please
+@want an extra {x}
+bump {x} up by one
+we are one {x} short
+same {x} again
+{x}, plus one
+give me a second {x}
+there is one {x} more than it says
+an additional {x}
+one {x} is not enough, make it one more	one {x} is not enough
+I bought another {x}
+take one {x} away
+one {x} too many
+one less {x}
+I just ate one {x}
+knock one off the {x}
+used one {x} today
+one fewer {x}
+@nomore the second {x}
+bring {x} down by one
+{x}, minus one
+I took one {x} @out the freezer
+one {x} @broken
+delete {x}
+get rid of {x}
+{x} can go
+throw {x} away
+bin {x}
+chuck {x} out
+trash {x} please
+{x} is no use to me now
+scrap {x}
+{x} was only a test, lose it	{x} was only a test
+@nomore {x} any more
+toss {x}
+{x} is rubbish, out with it	{x} is rubbish
+restore {x}
+I deleted {x} @mistake
+@want {x} back
+get {x} @out the bin
+{x} should not have been thrown away
+@can still rescue {x}
+fish {x} @out the trash
+undelete {x}
+recover {x}
+did not @mean to bin {x}
+kindly reinstate {x}
+{x} has vanished and @want it	{x} has vanished
+I threw {x} away too soon
+delete {x} for good
+{x} must be gone forever
+nobody should be able to get {x} back
+{x} should never come back
+erase every trace of {x}
+wipe {x} completely
+@out the bin as well with {x}	well with {x}
+i am sure about {x}, for ever	i am sure about {x}
+no way back for {x}
+{x} is not even to stay in the trash
+destroy {x}
+get rid of {x} once and for all	get rid of {x} once
+empty the bin
+the bin is full
+take out the rubbish
+clear out @all I have deleted
+get rid of all the deleted stuff
+nothing in the bin is worth keeping
+free up the space the deleted files take
+wipe the recycle bin
+@nomore anything in the trash
+clean out the wastebasket
+all deleted things gone for good please
+dump the trash
+archive {x}
+file {x} away
+put {x} away but do not delete it	put {x} away
+@want {x} @out the way, not gone	@want {x} @out the way
+store {x} with the old ones
+{x} is over, keep it somewhere safe
+mothball {x}
+tidy {x} away
+{x} belongs with the past ones
+shelve {x} for now
+keep {x} for the records
+{x} can go into storage
+last year's {x} needn't be in front of me
+take {x} @out the archive
+I archived {x} too soon
+@want {x} in my normal list again
+dig {x} @out the archive
+{x} should not be archived
+unarchive {x}
+{x} is still going, so back with the others
+can {x} be active again
+get {x} back from the old ones
+we are using {x} again
+{x} is running again this year
+pull {x} back @out storage
+rename {x} to {y}
+{x} should be called {y}
+call {x} {y} from now on
+{x} is the wrong title, it is {y}
+change what {x} is called to {y}
+give {x} the name {y}
+there is a typo in {x}, it must read {y}
+{y} is a better title than {x}
+let us name {x} {y} @instead
+the heading of {x} should say {y}
+{x} needs a new name, {y}
+{x} @change known as {y}
+move {x} to {y}
+{x} belongs in {y}
+{x} is in the wrong place, it goes in {y}
+put {x} into {y}
+shift {x} over to {y}
+{x} should be under {y}
+{x} would be better off in {y}
+stick {x} in {y} @instead
+transfer {x} to {y}
+@want {x} in {y}
+get {x} across to {y}
+pop {x} in the {y} folder
+{y} is where {x} should live
+swap {x} and {y}
+{x} and {y} are the wrong way round
+switch {x} with {y}
+let {x} and {y} change places
+{y} @instead {x} and {x} @instead {y}	{y} @instead {x}	{x} @instead {y}
+trade {x} for {y}
+exchange {x} with {y}
+{x} and {y} should be the other way about
+@want {y} in place of {x}
+have {y} first and {x} after
+put {y} where {x} @change
+turn {x} and {y} around
+make a copy of {x}
+@want {x} a second time so I can change it	@want {x} a second time
+make another one like {x}
+use {x} as a template
+same as {x}, but with a few things different
+duplicate {x}
+start a new one based on {x}
+@can have {x} twice
+clone {x}
+@want my own version of {x}
+{x} again for next week
+do not touch {x}, give me one to play with	do not touch {x}
+copy {x} to the clipboard
+@want to paste {x} somewhere else
+grab the text of {x} for me
+put {x} on my clipboard
+@want {x} to paste into an e-mail
+let me have {x} as plain text	let me have {x}
+@want to use {x} in another window
+pick up {x} so I can paste it	pick up {x}
+lift {x} off the page
+@nomore to type {x} out by hand
+get me {x} ready to paste
+give the job {x} to {p}
+{p} will do {x}
+{x} is {p}'s job
+let {p} take care of {x}
+{p} can handle {x}
+hand {x} over to {p}
+put {p} down for {x}
+{x} goes to {p} this week
+{p} said they would do {x}
+I can not do {x}, {p} will
+{p} is responsible for {x}
+it is {p}'s turn for {x}
+remind me of {x} on {d}
+do not let me forget {x} on {d}
+I always forget {x}
+give me a nudge about {x} on {d}
+@want to think of {x} at {t}
+tell me again about {x} on {d}
+poke me on {d} about {x}
+a little alarm for {x} at {t}
+{x} must not slip my mind on {d}
+@want a message the day before {x}
+wake me for {x} at {t}
+share {x} with {p}
+{p} should be able to see {x}
+send {x} to {p}
+let {p} have a look at {x}
+show {x} to {p}
+give {p} access to {x}
+pass {x} on to {p}
+{p} wants to read {x} too
+{p} and I are doing {x} together
+can {p} get into {x}
+forward {x} to {p}
+@want {p} to have {x} as well
+{p} needs {x}
+make a link for {x}
+@want something to send round for {x}
+give me the address of {x}
+people should be able to click straight through to {x}
+@can get a URL for {x}
+let anyone with the link see {x}
+what do I send people so they can open {x}	they can open {x}
+@want to point people to {x}
+link to {x} please
+a web address for {x} to pass on
+how can the whole club open {x} from an e-mail
+stop sharing {x}
+nobody else should see {x} now
+{p} no longer needs {x}
+{x} is just for me again
+@nomore {p} looking at {x} any more
+people can still open {x}, put an end to that	people can still open {x}
+cut everyone off from {x}
+unshare {x}
+the link to {x} must stop working
+keep the others @out {x} from now on
+take away {p}'s access to {x}
+we are no longer doing {x} together
+make {x} private
+only I should see {x}
+hide {x} from other people
+{x} is nobody else's business
+not everyone needs to see {x}
+keep {x} to myself
+{x} should not be visible to strangers
+lock {x} down
+@nomore {x} on show
+take {x} @out public view
+{x} is for my eyes only
+anyone can read {x}, @nomore that	anyone can read {x}
+make {x} public
+everyone may see {x}
+{x} is ready for the world
+let anybody look at {x}
+{x} can go live
+open {x} up to everyone
+@want people to find {x}
+{x} does not have to be secret any more
+{x} should be visible for all
+show {x} on the website
+put {x} out there
+go public with {x}
+search for {x}
+where @can find {x}
+have you got {x}
+@want {x}
+is there anything about {x}
+look up {x}
+do you stock {x}
+@want {x}
+I can not see {x} anywhere
+hunt down {x} for me
+show me @all on {x}
+pull up {x}
+is there a {x} near me
+sort {x} by {y}
+@want {x} in order of {y}
+arrange {x} by {y}
+put {x} in a sensible order
+line {x} up by {y}
+{x} is all jumbled up
+go by {y} for {x}
+rank {x} by {y}
+@can have {x} listed by {y}
+{y} should decide the order of {x}
+this order of {x} makes no sense
+order {x} by {y}
+put the cheapest {x} first
+what is the cheapest {x}
+cheapest first please
+i am on a tight budget, low prices on top
+start with the least expensive
+lowest price at the top
+{x} from cheap to dear
+bargains first
+@nomore to scroll past the pricey ones
+which {x} costs the least
+budget {x} up top
+{x} by price, small amounts first	{x} by price
+money's tight, what is the lowest for {x}	what is the lowest for {x}
+put the dearest {x} first
+most expensive first
+what is the priciest {x} you have
+show me the top end first
+money is no object, start at the top
+highest price at the top
+begin at the expensive end
+@want the luxury {x} first
+which {x} costs the most
+begin with the premium {x}
+the expensive {x} before the cheap ones
+put the newest {x} first
+what @change
+latest {x} first
+show me the most recent {x}
+newest at the top
+anything fresh come in
+start with the latest {x}
+what came in last
+what was added lately
+{x} by date, last one first	{x} by date
+I have seen the old {x}, so new ones on top	I have seen the old {x}
+any new {x} since last time	any new {x}
+put the oldest {x} first
+oldest {x} at the top
+start from the very first {x}
+@want to read {x} from the beginning
+begin with the earliest
+{x} in the order they happened
+longest waiting first
+{x} by date, early ones on top	{x} by date
+the old {x} before the new ones
+chronological order please
+which {x} has been here longest
+how did {x} start, show that first	how did {x} start
+put {x} in alphabetical order
+{x} from A to Z
+@want {x} by the alphabet
+sort {x} by name
+{x} in ABC order
+like in a phone book please
+I can not find anyone in {x}, go by surname	I can not find anyone in {x}
+arrange {x} by title
+put the As at the top
+{x} alphabetically
+order {x} by author
+{x} by first letter
+put the best rated {x} first
+which {x} gets the most stars
+best {x} first
+highest marks first
+sort {x} by reviews
+which {x} is rated best
+I only @want good ones, so top scores first
+what do people say is the best {x}
+five-star {x} at the top
+go by what other customers thought
+well-reviewed {x} up front
+put the most popular {x} first
+what is everyone buying
+which {x} do most people go for
+what is trending
+the {x} that sell best on top
+favourites of other people first
+which {x} is borrowed most
+what is hot right now
+the well-known {x} first
+what do the others usually take
+go by how popular {x} is
+crowd favourites first
+filter {x} by {y}
+only show me {x} with {y}
+I just @want {y}
+leave out @all that is not {y}
+narrow {x} down to {y}
+nothing but {y} please
+too many {x}, just the {y} ones
+are there any {x} that are {y}
+limit {x} to {y}
+{x}, but only {y}
+weed out what is not {y}
+{x} must be {y}
+skip the rest, @want {y}
+clear the filters
+show me @all again
+take the filters off
+why do I see so few, show @all
+back to the whole list
+forget what I picked
+@want all {x} again
+start the search over
+all {x}, not just {y}
+no limits any more
+undo all my ticks at the side
+it says nothing found, loosen it up	it says nothing found
+show more
+is that all there is
+what else have you got
+@want the rest
+there must be more than this
+keep going
+carry on with the list
+go to the next page
+let me see @all
+do not stop there
+the next twenty please
+and the other ones
+read me the whole thing
+hide {x}
+@nomore {x}
+{x} is in my way
+not interested in {x}
+keep {x} @out my sight
+{x} keeps popping up, stop that	{x} keeps popping up
+less of {x} please
+I can do without {x} on my start page
+spare me {x}
+get {x} off my page without deleting it
+i @nomore {x}
+fold {x} away
+show {x} again
+I hid {x} @mistake
+{x} should be visible again
+I do @want {x} @afterall
+let {x} appear again
+unhide {x}
+since I hid {x} I can not find it
+@can get {x} back on my page
+@notyet the things I hid, {x} should come back	{x} should come back
+stop hiding {x}
+bring {x} @out hiding
+pin {x}
+keep {x} at the top
+{x} must always be on top
+@want {x} where I can see it
+stick {x} up top
+{x} should stay first
+do not let {x} slide down the list
+glue {x} to the top
+{x} is important, have it first	{x} is important
+I keep losing {x}, fix it in place	I keep losing {x}
+{x} above all the others, always	{x} above all the others
+unpin {x}
+{x} needn't be at the top any more
+take {x} down from the top
+{x} is not that important now
+let {x} go back in with the rest
+{x} is stuck at the top, loosen it	{x} is stuck at the top
+no more {x} up top
+unstick {x}
+{x} can drop down the list again
+{x} is old news, free up the top spot	{x} is old news
+{x} has been first long enough
+save {x} to my favourites
+I like {x}, keep it for me
+{x} is one for later
+remember {x}
+@want to find {x} again
+{x} is a keeper
+put {x} with my favourites
+bookmark {x}
+let me come back to {x} another time
+hang on to {x}
+fave {x}
+{x} goes on my wish list
+do not lose {x}
+take {x} off my favourites
+@nomore {x} any more
+{x} needn't be in my favourites
+{x} is not a favourite any longer
+clear {x} @out my bookmarks
+I have bought {x}, so off the wish list	I have bought {x}
+{x} can go from my saved things
+unsave {x}
+changed my mind about {x}, do not keep it	changed my mind about {x}
+no @want to remember {x}
+I have read {x}, it needn't be saved	I have read {x}
+make a new list called {x}
+@want a list for {x}
+start a list for {x}
+@can have a separate list for {x}
+@want somewhere to write down {x}
+set up {x} as a list	set up {x}
+another list please, for {x}
+{x} deserves its own list
+open a fresh list and call it {x}	call it {x}
+@want to collect {x} in one place
+let us begin a {x} list
+there is no list for {x} yet
+add a note to {x}
+write {q} on {x}
+@want to jot something down with {x}
+put a remark next to {x}
+for {x} people should know {q}
+scribble {q} beside {x}
+note for {x}: {q}
+so I do not forget with {x}: {q}
+stick a sticky note on {x}
+{q}, keep that with {x}	keep that with {x}
+leave a few words on {x} that {q}
+mention {q} on {x}
+edit {x}
+something in {x} @wrong
+@want to alter {x}
+{x} needs a few changes
+there @wrong in my {x}
+let me fix {x}
+open {x} so I can change it
+{x} is @out date
+tweak {x}
+update {x}
+@want to correct {x}
+touch up {x}
+{x} @change since I wrote it
+save
+keep my changes
+i am happy with it like that
+do not lose what I typed
+store it like this
+that is it, keep it
+make sure it stays like that
+i @nomore editing
+@all is filled in, keep it	@all is filled in
+hold on to what I @change
+it is right now, leave it like this
+lock in my changes
+leave without saving
+forget what I changed
+never mind, leave it as it was
+throw my changes away
+@nomore to keep this
+get me @out here, keep nothing	get me @out here
+drop what I typed
+close it and lose the changes	lose the changes
+I was only looking, do not keep anything	I was only looking	do not keep anything
+back @out this
+scrap my edits
+on second thoughts, no changes	on second thoughts
+undo
+oops, that @wrong
+take that back
+I did not @mean to do that
+go back one step
+put it back how it was
+wrong button, reverse that
+that last thing should not have happened
+cancel what I just did
+as it was a minute ago
+no no, not that
+scratch that
+roll that back
+download {x}
+@want {x} on my computer
+@can have {x} as a file	@can have {x}
+get me {x} as a PDF
+save {x} to my laptop
+@want to read {x} offline
+{x} for my own records please
+put {x} on my phone
+pull down {x}
+@want a copy of {x} to keep
+where do I get the {x} file
+{x} without needing the internet
+print {x}
+@want {x} on paper
+@can have {x} to stick on the fridge
+put {x} through the printer
+{x} as a hard copy please
+@want to hang {x} up on the wall
+@want {x} with me on paper
+give me a paper {x}
+{x} on A4
+my mum can @nomore {x} on a screen
+run off a copy of {x}
+{x} in black and white on a sheet	{x} in black
+export {x}
+@want {x} in a spreadsheet
+get {x} @out here as a file	get {x} @out here
+@can take {x} over to another program
+the treasurer needs {x} as a CSV	the treasurer needs {x}
+@want to work on {x} in my own sheet
+give me the raw data of {x}
+pull all of {x} out
+get {x} into my own calendar
+back up {x}
+{x} as a table on my computer
+download all my data
+what do you know about me
+@want @all you have on me
+give me a copy of all my information
+all my stuff before I leave here
+a full backup of my account please
+@want what you keep about me
+send me my personal data
+I have a right to my data
+take @all of mine @out here
+all my photos and posts as one file	all my photos
+please provide all personal data you hold on me
+upload the file {x}
+here is {x}, put it on the site
+@want to send you {x}
+{x} is on my computer, get it up there	{x} is on my computer
+my photo of {x} should go on there
+add the scan of {x}
+I have {x} as a PDF for you
+hand in {x}
+attach {x}
+stick the picture {x} on
+can you take {x} from my desktop
+they @want a copy of {x}
+put my document {x} in
+select all
+@all
+@want @all
+tick every one of {x}
+choose @all in {x}
+every single one please
+the whole list at once
+all {x} in one go
+mark every box
+not one by one, all together
+each and every {x}
+highlight all {x}
+add the tag {y} to {x}
+{x} counts as {y}
+{x} is a {y} thing
+label {x} with {y}
+put {y} on {x} as a keyword	put {y} on {x}
+stick the label {y} on {x}
+@want to find {x} under {y}
+give {x} the category {y}
+colour-code {x} as {y}
+{x} is {y}, mark it so
+class {x} as {y}
+{x} needs the word {y} to it
+take the tag {y} off {x}
+{x} is not {y} any more
+{x} has the wrong label, it is not {y}
+{x} should not show up under {y}
+peel the {y} label off {x}
+untag {x}
+{y} @wrong for {x}
+get rid of the keyword {y} on {x}
+{x} does not count as {y}
+{y} is no longer right for {x}
+why does it say {y} on {x}, that is nonsense
+change the picture of {x}
+{x} needs a nicer picture
+the photo of {x} @wrong
+@want another image on the front of {x}
+use this photo for {x}
+that picture of {x} is awful
+{x} looks boring, give it a photo	{x} looks boring
+have the beach picture at the top of {x}
+a different background for {x}
+a new cover for {x}
+{x} has no picture yet
+change my profile picture
+I look terrible in that photo
+@want a new face on my account
+use this photo of me
+put my holiday photo on my profile
+my picture is ten years old
+a new photo for my membership card
+people should see a different picture of me
+@want a cartoon than my face
+give me a new avatar
+there is no picture of me yet
+set the servings of {x} to {n}
+we are {n} for dinner
+{x} for {n} people
+there will be {n} of us eating {x}
+i am cooking {x} for {n}
+half of {x} is enough for us
+double {x}
+scale {x} to {n}
+@price @want of {x} for {n}
+it says four, but we are {n}
+enough {x} for {n} hungry people
+{x} just for me
+set the number of people to {n}
+there are {n} of us
+table for {n}
+we are coming with {n} people
+it is just the two of us
+party of {n}
+two grown-ups and a toddler
+one more is joining, so {n}
+{n} of us will be there
+we would be {n} altogether
+i am coming alone
+{n} adults and no children
+give {x} {n} stars
+{x} was great, full marks
+I would say {x} is worth {n} stars
+{n} @out five for {x}
+{x} gets {n} from me
+{x} deserves {n} stars
+I loved {x}, five stars
+{x} was rubbish, one star
+score {x} {n}
+{x} was alright, three stars
+{n} points for {x}
+{x} was awesome, give it the maximum
+write a review of {x}
+@want to tell people what I think of {x}
+let others know {x} was {q}
+I have got an opinion about {x}
+{x} was a disappointment, people should know	{x} was a disappointment
+my experience with {x}: {q}
+say something nice about {x}
+leave feedback for {x}
+a few words about {x}: {q}
+I would recommend {x} to anyone, write that	I would recommend {x} to anyone
+the staff at {x} were lovely, say so	the staff at {x} were lovely
+{x} was {q}, put that on their page
+report a mistake in {x}
+there is something wrong with {x}
+the information on {x} is not true
+{x} has a typo
+the phone number for {x} is @out date
+that @wrong about {x}, tell them	that @wrong about {x}
+{x} closed years ago
+I found an error in {x}
+the link on {x} @broken
+{x} is spelled wrong
+someone should know that {x} is {q}
+the opening times of {x} @wrong
+suggest a change to {x}
+{x} would be better with {q}
+I have an idea for {x}
+could not {x} be {q}
+I would propose {q} for {x}
+it would be nice if {x} had {q}
+{x} should say {q}, tell them
+my tip for {x}: {q}
+have you thought of {q} for {x}
+I know more about {x} than it says here
+put forward {q} for {x}
+why not {q} in {x}
+follow {x}
+keep me posted about {x}
+@want to hear about {x}
+tell me when there is news on {x}
+@want what {x} does next
+let me know what {x} is up to
+i am a fan of {x}
+more from {x} in my feed
+stay up to date with {x}
+keep an eye on {x} for me
+subscribe to {x}
+do not let me miss anything from {x}
+unfollow {x}
+I have @nomore {x}
+{x} posts far too much
+@nomore {x} any more
+no more news from {x} please
+get {x} @out my feed
+i am over {x}
+stop showing me what {x} posts
+{x} got boring
+@nomore updates from {x}
+i am not a fan of {x} any more
+mute {x}
+{x} is too noisy
+@want peace from {x}
+my phone keeps buzzing because of {x}
+shut {x} up for a while
+no pings from {x} until {d}
+{x} is driving me mad with messages
+I will read {x} when @want to
+silence {x}
+give me a break from {x}
+let {x} chat without me for a bit
+quiet please, {x}
+open the settings
+where do I change how this works
+@want to set things up my way
+let me see my options
+take me to my preferences
+@notyet all the switches
+show me what I can adjust here
+@notyet that cog thing
+go to the control panel
+how do I configure this
+@want the page with all my choices
+where do I turn things on and off
+turn down the cookies
+@nomore any cookies
+only what is absolutely necessary
+get rid of that cookie box
+no tracking please
+@nomore tracked
+do not agree to all that
+say no to the cookie question
+as little data as possible
+that privacy pop-up is in the way
+no adverts based on what I do
+refuse @all that is not needed
+change the language to {y}
+I can @nomore this, do you have {y}
+in {y} please
+@want read this in {y}
+is there a {y} version
+my mother only speaks {y}
+switch to {y}
+why is @all in {x}, @want {y}
+show the site in {y}
+{y} would be easier for me
+could the page talk to me in {y}
+I do not understand a word of this, try {y}
+change the currency to {y}
+@price that in {y}
+I pay in {y}
+prices in {y} please
+I do not think in {x}, give me {y}	give me {y}
+why are the prices in {x}
+show me {y} @instead {x}
+what would that be in {y}
+@want @all in {y}
+we use {y} here
+can the shop do {y}
+I have no feeling for {x}, {y} please
+show {x} in metric units
+what is {x} in grams
+I do not do ounces
+@price a cup in grams
+in centimetres please, not inches
+give me Celsius
+how far is {x} in kilometres
+I only have a kitchen scale, no cups
+kilos not pounds
+i am not used to pints and pounds
+how hot is that in Celsius
+metres would be nicer than feet
+show {x} in imperial or US units
+what is {x} in cups
+I measure in ounces
+how many pounds is {x}
+I grew up with feet and inches
+in Fahrenheit please
+miles not kilometres
+I have no idea what 180 Celsius is
+pints and pounds please
+I only own measuring cups
+give me inches for {x}
+grams @mean nothing to me
+turn on dark mode
+the screen is too bright
+this white hurts my eyes
+i am reading in bed, make it darker	i am reading in bed	make it darker
+black background please
+can the page be dark
+something easier on the eyes at night
+@want white letters on black
+it is blinding me
+turn the lights out
+less glare please
+my partner is asleep and this is like a lamp	my partner is asleep
+turn off dark mode
+I can @nomore white on black
+it is too dark
+back to a white background
+@want it bright again
+@all @out black, change that	@all @out black
+normal colours please
+daytime look please
+black letters on white like a book
+light up the page
+who switched the lights off here
+it looks gloomy like this
+make the text larger
+I can @nomore this, it is tiny	I can @nomore this
+I have not got my glasses
+make the letters bigger
+the print is too small
+my eyes are not what they were
+blow it up a bit
+bigger writing please
+could it be in large print
+I have to squint
+increase the font size
+@all is so small on here
+log in
+get me into my account
+@have an account here
+let me in
+@want my own page
+open my library account
+i am a member, where do I get in
+I was logged out, get me back in
+use my login
+get to my own orders
+sign me in as {p}
+make an account
+i am new here
+I do not have a login yet
+@want to register
+@can get my own account
+how do I become a user here
+@want to open an account with this shop
+first time i am using this
+set me up with a login
+get me registered at the library
+I have not signed up yet
+we have never ordered here before
+reset a forgotten password
+I can not remember my password
+i am locked @out my account
+I have forgotten my login
+it will not take my password
+what was my password again
+no idea what I chose as a password	no idea what I chose
+I can not get in any more
+lost my password
+it keeps saying wrong password
+send me something so I can get in again	send me something
+my library PIN has slipped my mind
+log out
+get me @out my account
+i @nomore here, close my session	i @nomore here	close my session
+this is not my computer, leave nothing open	leave nothing open
+make sure nobody can get into my account here
+i am on a library computer and i am finished	i am on a library computer
+sign me off
+bye, that was all
+let someone else sign in
+@nomore to stay logged in
+my sister wants to use her own account
+end my session
+change the password
+someone may know my password
+@want a new password
+my password is too easy
+time for a fresh password
+I have had the same password for years
+my ex knows my login
+a safer password please
+I got a mail that my password leaked
+how do I set a different password
+replace my old password
+turn on two-step login
+@want more than just a password on my account
+send me a code when I log in
+make my account safer
+someone tried to get into my account
+ask me for a code as well
+a double lock on my login please
+@want that text message code thing
+nobody should get in with my password alone
+extra security on my account
+use my phone to check it is me
+turn off two-step login
+that code every time is a nuisance
+@nomore to type a code each time
+just the password is enough
+I do not have that phone any more for the codes
+no more text codes when I sign in
+stop asking me for a code
+let me log in without the second step
+drop the extra login check
+it always wants a code, get rid of that	it always wants a code
+change my address to {x}
+I @change
+we are moving to {x} on {d}
+my new place is {x}
+I do not live there any more
+send my post to {x} from now on
+parcels should go to {x}
+you still have my old address
+our house number @wrong
+from {d} we live at {x}
+deliver to {x} @instead
+please note my new address, {x}
+I @change flat, {x}
+change my phone number to {x}
+I @change number
+my new mobile is {x}
+that number @broken any more
+call me on {x} from now on
+you have got my old phone number
+I lost my phone, new number is {x}	new number is {x}
+reach me at {x}
+text me on {x} @instead
+the number you have for me @wrong
+my cell is {x} now
+new SIM, new number
+change my e-mail address to {x}
+write to me at {x} from now on
+@nomore that mailbox any more
+my mail should go to {x}
+use {x} @instead my work e-mail
+I left that job, that address @broken
+my new e-mail is {x}
+your mails go to the wrong inbox
+@want to log in with {x} @instead
+there is a typo in my e-mail, it is {x}
+I have switched to a new mail provider
+change my name to {x}
+I got married, i am {x} now
+my name is spelled wrong
+it is {x}, not what it says here
+I go by {x}
+people should see {x} as my name	people should see {x}
+I have taken my maiden name back
+my surname @change
+please call me {x}
+you have left my second name out
+@want {x} on here
+that is my old name
+turn on notifications for {x}
+tell me when something happens with {x}
+give me a shout when {x} changes
+@want to know straight away about {x}
+ping me for {x}
+@nomore to miss {x}
+send me an alert if {x} changes
+let my phone buzz for {x}
+I never hear when {x} has news
+give me a heads-up about {x}
+drop me a line when {x} is back
+keep me in the loop on {x}
+{x} may make a noise again
+turn off notifications for {x}
+stop telling me about {x}
+@nomore a message every time {x} does something
+no more alerts for {x}
+{x} keeps bothering me with notices
+my phone needn't beep for {x}
+leave me alone about {x}
+I will look at {x} myself
+far too many mails about {x}
+no @want to keep me posted on {x}
+do not notify me about {x}
+switch the bell off for {x}
+unsubscribe from {x}
+stop sending me {x}
+my inbox is full of {x}
+no more e-mails from {x} please
+I never signed up for {x}
+take me off the {x} mailing list
+{x} writes to me every single day
+@nomore the {x} newsletter any more
+no more junk from {x}
+@nomore {x} anyway
+leave my inbox in peace
+cancel the {x} newsletter
+close the account
+@nomore on here any more
+delete @all about me
+i am leaving for good
+@nomore this site
+wipe my whole account
+@want @out this website
+get rid of my login and all my data	get rid of my login	all my data
+i @nocome back, remove me	i @nocome back
+I wish to terminate my account
+my @late father had an account here, it should go	my @late father had an account here
+I do not shop here any longer, erase me	I do not shop here any longer
+block {p}
+@nomore {p} again
+{p} will not leave me alone
+keep {p} away from me
+{p} should not be able to write to me
+stop {p} from contacting me
+{p} is pestering me
+@nomore {p} to see my page
+no more messages from {p}
+shut {p} out
+get {p} off my back
+{p} keeps sending me nasty things
+unblock {p}
+{p} and I have made up
+{p} may write to me again
+I blocked {p} @mistake
+let {p} contact me again
+give {p} another chance
+{p} can not reach me, I must have blocked them	{p} can not reach me
+@want to hear from {p} again
+take {p} off my block list
+lift the block on {p}
+no @want to keep {p} out any longer
+report {p}
+{p} is being abusive
+{p} is harassing people here
+{p} is pretending to be someone else
+I think {p} is a scammer
+tell the moderators about {p}
+{p} tried to cheat me
+somebody should look into {p}
+{p} keeps insulting me, the admins should know	{p} keeps insulting me
+that account of {p} is fake
+{p} is bothering the children on here
+I wish to make a complaint about {p}
+report {x} as against the rules
+{x} should not be on here
+{x} is spam
+that advert {x} is a con
+{x} is offensive
+this {x} is disgusting, take it down	this {x} is disgusting
+{x} breaks the rules
+{x} is a fake listing
+they have used my photo in {x} without asking
+{x} is full of hate
+{x} is not suitable for children
+{x} looks like a scam to me
+invite {p} to {x}
+@want {p} to come to {x}
+{p} should be part of {x}
+get {p} on board for {x}
+ask {p} along to {x}
+{p} is not in {x} yet
+can {p} join us in {x}
+bring {p} into {x}
+let {p} in on {x}
+{p} wants to be in {x} too
+{p} needs an invitation to {x}
+{p} would be good for {x}, send a message	{p} would be good for {x}
+remove {p} from {x}
+{p} is not with us any more
+{p} has left the club
+{p} has no business in {x} any more
+{p} moved away, so @out {x}
+kick {p} @out {x}
+take {p} off the {x} register
+{p} no longer works here
+throw {p} out
+@nomore {p} in {x}
+{p} resigned, bring {x} up to date
+{x} without {p} from now on
+{p} must lose access to {x}
+make {p} an administrator
+{p} should be able to run {x} too
+let {p} be in charge as well
+{p} is taking over the group
+give {p} full rights
+{p} needs to be able to manage members
+{p} is our new secretary, so full access	{p} is our new secretary
+{p} can help me run this
+promote {p}
+put {p} in charge of {x}
+{p} may change @all in {x}
+@want {p} as second admin
+hand {p} the reins
+leave the group {x}
+@nomore in {x} any more
+{x} is no longer my thing
+{x} is not for me
+get me @out {x}
+take me @out {x}
+I quit {x}
+{x} can go on without me
+goodbye to {x}
+i am no longer part of {x}
+my child has left the team, so @out {x}	so @out {x}
+I hereby resign from {x}
+join {x}
+@want in {x}
+@can be part of {x}
+sign me up for {x}
+count me in for {x}
+@want to become a member of {x}
+{x} sounds good, i am in	{x} sounds good
+how do I get into {x}
+let me in to {x}
+I got an invitation for {x}, say yes	I got an invitation for {x}
+@want to belong to {x}
+put my name down for {x}
+accept {p}
+{p} may join
+yes to {p}
+let {p} in
+{p} is fine, I know them	{p} is fine
+{p} asked to be my friend, that is ok	{p} asked to be my friend
+{p} wants to follow me, that is alright	{p} wants to follow me
+give {p} the green light
+welcome {p} to the group
+{p} can be a member
+someone called {p} is waiting, let them through	someone called {p} is waiting
+i am happy to have {p}
+decline {p}
+I do not know any {p}
+no to {p}
+{p} @nocome
+@want not have {p} in here
+{p} is a stranger, not in my group	{p} is a stranger
+do not let {p} in
+turn {p} down
+{p} is not one of us, so no
+{p} asked again, still no	{p} asked again
+@nomore friends with {p}
+politely refuse {p}
+leave {p} outside
+contact support
+@want help from a real person
+nothing works here, who @can ask	nothing works here	who @can ask
+can somebody call me back
+@want to talk to a human
+how do I reach these people
+I have a question the site does not answer
+who do I write to about {q}
+get me someone from the shop
+@want to complain about {q}
+ask the staff {q}
+is there a number I can ring
+how do I get hold of the office
+make an appointment with {p} on {d} at {t}
+get me in to see {p} on {d}
+@want {p} some time this week
+has {p} got anything free on {d}
+can {p} fit me in at {t}
+find me a slot with {p} on {d}
+@want to come in on {d} at {t}
+put me down for {t} with {p}
+book me in with {p}
+sort out a time with {p} for {d}
+@want {p} to have a look at {x}
+the dog has to go to the vet's on {d}
+my hair needs cutting, {d} would be good
+move the {x} appointment to {d} at {t}
+I can not make {x}, have they got anything on {d}
+push my {x} appointment back to {d}
+{d} would suit me better for {x}
+@can come on {d} @instead
+{x} clashes with work, find me another time
+bring {x} forward to {d}
+put {x} off until {d}
+something came up, @want a different time for {x}
+@want {x} in the afternoon
+get me a later slot for {x}
+could {x} be at {t} @instead
+postpone {x} by a week
+cancel my appointment with {p} on {d}
+i @nocome to {p} on {d} @afterall
+I @nocome {p} on {d}
+tell {p} i @nocome on {d}
+@nomore the appointment on {d} any more
+give up my slot with {p}
+get me @out seeing {p} on {d}
+let them know I @nocome on {d}
+call off the visit to {p}
+someone else can have my {t} with {p}
+scrap my {t} with {p}
+my tooth's better, no dentist on {d}
+forget about {p} on {d}
+add {x} to the calendar on {d} at {t}
+put {x} in the diary for {d}
+pencil in {x} on {d} at {t}
+{x} is on {d}, write it down
+jot down {x} for {d}
+block out {d} for {x}
+I have got {x} at {t} on {d}
+stick {x} in my calendar
+enter {x} for {t} on {d}
+we are having {x} on {d} at {y}
+mark {d} down as {x}
+schedule {x} with {p} for {d}
+our club has {x} on {d}, tell the village
+change the event {x}
+{x} is at {y} now, not where I wrote
+{x} starts at {t} @instead
+the time for {x} @wrong, it should be {t}	the time for {x} @wrong
+fix the entry for {x}
+{x} @change to {y}
+{x} should be called {y}
+I got the date of {x} wrong, it is {d}	I got the date of {x} wrong
+{x} runs an hour longer than planned
+correct the place for {x}
+{p} is coming to {x} too, put that in	{p} is coming to {x} too
+put the new address on {x}
+{x} begins at {t}, not earlier	{x} begins at {t}
+delete {x} on {d} from the calendar
+{x} on {d} is not happening
+{x} has been called off
+{x} is off, clear it @out the diary
+wipe {x} from my calendar
+there is no {x} on {d} @afterall
+free up {d}, {x} has fallen through
+@nomore {x} in my calendar
+tell everyone {x} is cancelled
+{x} is in there twice, lose one
+get {x} off my calendar
+not enough people for {x}, so it will not take place
+that {d} entry can go
+repeat {x} every {d}
+{x} is every {d} from now on
+{x} happens once a month
+we do {x} each {d} at {t}
+same time every week for {x}
+make {x} a weekly thing
+{x} comes round every {n} weeks
+put {x} in for every {d} until the summer
+I have {x} every other {d}
+{x} is on every single day
+it is a birthday, so {x} comes back every year
+turn {x} into a regular slot
+we meet for {x} on the first {d} of the month
+skip {x} on {d} just this once
+no {x} on {d}, the rest stays
+leave out {x} this week only
+{x} is not on this {d} because of the holidays
+give {x} a miss on {d}
+do not run {x} on {d} but carry on after that	do not run {x} on {d}
+we are away on {d}, so no {x} that day
+{x} is off this week but back next week
+miss out {d} for {x}
+take only {d} @out the {x} series
+I @nocome {x} this time
+{x} drops out on {d}
+no veg box next week, the fridge is full
+remind me of {x} on {d} at {t}
+do not let me forget {x} on {d}
+give me a nudge about {x} at {t}
+ping me {n} minutes before {x}
+I always forget {x}, tell me the day before
+let me know when {x} is coming up
+@want to remember {x} on {d}
+wake me up for {x} at {t}
+send me a text before {x}
+make sure I think of {x} at {t}
+warn me an hour before {x} starts
+have my phone buzz at {t} for {x}
+give me a shout when it is time for {x}
+accept the invitation to {x}
+i am coming to {x}
+yes to {x}
+count me in for {x}
+tell {p} I will be at {x}
+put me down as coming on {d}
+@want to come to {x}
+i am up for {x}
+{d} works for me, say yes
+let {p} know we will be there
+there will be {n} of us at {x}
+sure, i am in
+would not miss {x} for the world
+decline the invitation to {x}
+I @nocome {x}
+tell {p} I will not be at {x}
+no thanks to {x}
+i @nocome to {x}
+sorry, we are away on {d}
+count me out for {x}
+{d} @broken for me, say no
+give {p} my apologies for {x}
+@want not go to {x}
+turn down {x} politely
+we @nocome {x}
+say we have got other plans on {d}
+answer maybe to {x}
+i am not sure about {x} yet
+I might come to {x}
+put me down as a maybe for {x}	a maybe for {x}
+can not say yet if I will be there on {d}
+tell {p} I will try to make it
+{x} depends on work, so perhaps	{x} depends on work
+leave {x} open for now
+I will only know nearer the time for {x}
+fifty-fifty for {x}
+pencil me in for {x}, no promises	pencil me in for {x}
+possibly, if I get a babysitter
+I still have to check whether {d} works
+suggest {d} at {t} @instead for {x}
+{d} at {t} would be better for {x}
+ask {p} if we can do {x} on {d}
+how about {d} for {x}
+I can not do that day, but {d} is fine
+tell {p} i am only free at {t}
+could {x} be an hour later
+see if {p} is happy to meet at {t} @instead
+get back to {p} with {d} for {x}
+offer {p} {d} at {t}
+that time is no good for me, {t} is
+put forward {d} for {x}
+would {p} mind having {x} on {d}
+report {p} as @ill on {d}
+{p} @ill
+{p} @nocome on {d}
+{p} @nocome school today
+i am keeping {p} at home @ill
+{p} @ill all night
+{p} has come down with something
+{p} is under the weather, tell the school
+{p} @ill and @nocome from {d}
+let the nursery know {p} @ill
+{p} @ill, no school {d}
+my daughter's got a tummy ache, she is off today
+{p} is coughing badly, better not send her
+call in @ill at work on {d}
+i @ill, I can @broken today
+I @ill, tell {p}
+I @nocome today
+let my boss know i @ill
+i @nocome
+the doctor has signed me off from {d}
+I @ill all night
+I feel awful, no work for me
+my back's gone, I @nocome
+i am going home early, I feel @ill
+i am off @ill from {d}
+put me down as @ill for {n} days
+report {p} as absent on {d} because {q}
+{p} has the dentist on {d}, so no school in the morning
+we are at a wedding on {d}, {p} @nocome
+{p} needs {d} off school for {q}
+can {p} miss school on {d}
+{p} has a hospital appointment on {d}
+take {p} @out class for {q}
+may {p} stay away on {d} because {q}
+{p} has a driving test on {d}
+{p} is away for a funeral
+{p} has to leave early on {d} because {q}
+our flight goes on the last day of term, {p} will be missing
+{p} is playing in the finals on {d}, not in class
+take back the absence of {p} on {d}
+{p} is coming to school on {d} @afterall
+{p} is better, she will be in on {d}
+{p} is not @ill any more
+I reported {p} @ill @mistake
+scrap the @ill note for {p}
+wrong child, {p} is fine
+tell the school {p} is back from {d}
+the dentist cancelled, so {p} will be in class
+that absence for {p} @wrong
+undo what I sent about {p} being off
+{p} does @nomore {d} off any more
+i am well again, back at work on {d}
+say that {p} will be {n} minutes @late
+{p} @late
+{p} will be in by {t}
+we overslept, {p} is on the way
+the bus @notyet, {p} gets there at {t}
+{p} @nocome before {t}
+i am stuck in traffic, there by {t}
+expect {p} around {t}
+{p} is held up
+do not wait for {p}, she is {n} minutes behind
+{p} has the dentist first and comes in at {t}
+{p} @nocome the first lesson
+tell them i @nocome to be on time
+let {p} pick up {x} on {d}
+{p} is fetching {x} from school on {d}
+grandma collects {x} today
+I can not get {x} myself, {p} is coming
+{x} goes home with {p} on {d}
+tell the nursery {p} is at the gate at {t}
+{p} is allowed to take {x} home
+hand {x} over to {p} on {d}
+it is {p}'s turn to get {x} on {d}
+change of plan, {p} is doing pick-up
+{p} is standing in for me at the school gate
+{x} can leave with {p} at {t}
+the childminder is picking {x} up, her name is {p}
+let {x} go home alone on {d}
+{x} may walk home by herself on {d}
+{x} takes the bus home today
+nobody needs to fetch {x} on {d}
+{x} can leave on his own at {t}
+do not keep {x} waiting for me, she knows the way
+{x} cycles home on {d}
+send {x} home after the last lesson
+{x} is old enough to go without me
+{x} is walking to a friend's after school
+let {x} out at {t}, she will walk
+{x} has a key, nobody has to come
+{x} is allowed to leave without a grown-up
+sign {p} up for {x}
+{p} wants to do {x}
+get {p} a place in {x}
+{p} @want to join {x}
+put {p}'s name down for {x}
+{p} is going on {x}
+is there still room for {p} in {x}
+@want {p} to go to {x}
+{p} fancies {x} this term
+add {p} to {x}
+{x} starts on {d} and {p} should be in it
+enter {p} for {x}
+{p} is taking part in {x}
+take {p} off {x}
+{p} does @nomore to do {x} any more
+{p} is dropping @out {x}
+{p} has lost interest in {x}
+pull {p} @out {x}
+{x} is not for {p}, get her out
+{p} will not carry on with {x} next term
+give {p}'s place in {x} to someone else
+{p} is leaving {x}
+scratch {p} from {x}
+we are stopping {x} for {p}
+{p} can not go to {x} @afterall
+from {d} there is no more {x} for {p}
+join the waiting list for {x}
+{x} is full, tell me if someone drops out	{x} is full
+let me know when a place in {x} comes free
+put me in the queue for {x}
+I would still like {x} if anybody cancels
+get me in line for {x}
+keep me in mind for {x}
+{x} is booked out, put us down anyway	{x} is booked out
+@want next for {x}
+if there is a cancellation on {d}, I will take it
+add {p} as a reserve for {x}	a reserve for {x}
+{x} is sold out but @want to come	{x} is sold out
+@can a @late place in {x}
+hand in the homework for {x}
+i @nomore the {x} essay, send it to the teacher	i @nomore the {x} essay
+{x} is due tonight, get it in	{x} is due tonight
+here is my {x} homework
+give {p} my {x} worksheet
+put my {x} project where the teacher can mark it
+{p} needs my {x} by {d}
+my {x} assignment is ready to go
+use {y} as my {x} homework	my {x} homework
+turn my {x} paper in before {t}
+the file for {x} has to go to school
+send off the {x} coursework
+{x} @out, let {p} have it
+mark the homework for {x} as done
+@have done {x}
+{x} @out, cross it off
+no more {x} to do
+I did {x} on paper
+that is {x} @out the way
+{p} has done the {x} homework
+{x} is off my plate
+put a tick next to {x}
+I have learnt the words for {x}
+nothing left to do for {x}
+{x} homework's finished, @can go out	{x} homework's finished
+I read the chapter for {x}
+ask for more time for {x} until {d}
+I will not get {x} finished in time
+@can hand in {x} later
+@want {n} more days for {x}
+could {p} give me until {d} for {x}
+{x} is taking longer than I thought
+push the deadline for {x} back to {d}
+I @ill and could not finish {x}
+@can get an extra week for {x}
+{x} by tomorrow is impossible
+can the due date for {x} be moved
+I can not get the papers for {x} together so fast
+the time for {x} is too tight
+sign the consent form for {x}
+{p} is allowed to go on {x}
+yes, {p} may take part in {x}	{p} may take part in {x}
+I agree to {x}
+we are fine with {p} going to {x}
+give the school the go-ahead for {x}
+{p} has my permission for {x}
+they @want my OK for {x}
+the slip for {x} still needs my name on it
+they can take photos of {p}, that is fine
+i am happy for {p} to have {x}
+{p} says I forgot to sign for {x}
+get the {x} paperwork signed for school
+choose {x} for {p}'s lunch on {d}
+{p} @want {x} for lunch on {d}
+I will have {x} on {d}
+put {p} down for {x} on {d}
+school dinners for {p} on {d} please
+{x} sounds good for {d}
+get {p} a hot lunch on {d}
+{p} eats at school on {d}
+what is on the menu, I will take {x}
+no pork for {p}, {x} @instead
+sort out {p}'s lunches for next week
+{p} is having {x} in the canteen
+{n} times {x} for {d}, please
+cancel {p}'s lunch on {d}
+{p} will @nomore lunch on {d}
+{p} is not eating at school on {d}
+no school dinner for {p} this week
+{p} is bringing sandwiches on {d}
+{p} @ill, do not make a meal for her
+I @nocome the canteen on {d}
+we are away from {d}, so no meals
+take {p} off the lunch list for {d}
+{p} is having packed lunch @instead
+do not charge me for lunch on {d}
+{p} gets picked up before lunch on {d}
+the class is on a trip {d}, nobody eats here
+write to the teacher {p} that {q}
+tell {p}'s teacher that {q}
+there is something @want to ask {p} about {x}
+let {p} know that {q}
+drop {p} a line about {x}
+could you ask {p} whether {q}
+get in touch with the teacher about {x}
+{p} should know that {q}
+@want to talk to {p} about my son's marks
+shoot {p} a quick note about {x}
+pass on to {p} that {q}
+is {p} still at school, @want a word with her
+contact {p} about the homework
+book a slot with {p} at the parents' evening on {d}
+@want {p} at parents' evening
+what times are left with {p} on {d}
+get us five minutes with {p} on {d}
+@want to talk to {p} about our son's progress
+put us down for {t} with {p}
+parents' evening is on {d}, we can come from {t}
+sign us up for the parent-teacher conference
+@want a time with the maths teacher too
+get me a conference time with {p}
+both of us are free at {t} for the teacher talks
+does {p} still have a gap at {t}
+sort out who we see when on {d}
+request {d} off work
+@want {d} off
+@can have {d} free
+I will not be working on {d}
+ask {p} whether I can take {d} off
+@want to go away from {d} for {n} days
+book me a long weekend
+@want a holiday in August
+use one of my vacation days on {d}
+put in for leave on {d}
+i am off on {d}, let the boss know
+give me a half day on {d}
+the rest of my holidays in December, please
+take back my request for {d} off
+i am working on {d} @afterall
+@nomore {d} off any more
+our holiday fell through, I will be in on {d}
+give me back my leave day from {d}
+forget that I wanted {d} off
+we @nocome away on {d}
+put {d} back on my holiday allowance
+the trip's off, I can work on {d}	I can work on {d}
+tell {p} I will be at work on {d}
+I asked for the wrong week
+keep my vacation day for later, i am in on {d}
+change of plans, i am not taking {d} off	i am not taking {d} off
+swap my shift on {d} with {p}
+can {p} take my shift on {d} and I do hers	can {p} take my shift on {d}
+@want to trade {d} for {y}
+{p} and @want to change shifts
+I work {d}, but {y} would suit me better
+{p} does {d} and I will do {y}
+change places with {p} on {d}
+see if anyone will switch with me on {d}
+I will take {p}'s early one if {p} takes my @late
+put {p} in for me on {d}, I will do {y}	put {p} in for me on {d}
+{p} said yes to changing {d} with me
+my night shift for somebody's day shift
+exchange my {d} for {p}'s {y}
+offer my shift on {d} to the others
+can anybody cover for me on {d}
+I can @broken on {d}, who wants it	I can @broken on {d}
+@want to give my {d} shift away
+find someone to do my shift on {d}
+my {d} shift is up for grabs
+@want cover for {d} at {t}
+get rid of my shift on {d}
+could {p} take over from me on {d}
+let the team know my {d} is free to take
+@want to drop {d} if someone else will do it
+does anyone @want extra hours on {d}
+hand my @late shift to {p}
+take the open shift on {d}
+@want to work on {d} as well
+is there any extra work going on {d}
+I can cover {d}
+put me down for the shift on {d}
+I will do {p}'s shift on {d}
+@want more hours this week
+grab the {d} shift before someone else does
+i am free on {d}, give me something to do	i am free on {d}
+I will step in on {d}
+tell them I can come in on {d}
+if there is overtime on {d}, i am in	if there is overtime on {d}
+I will have the @late one on {d}
+log {n} hours for {x} on {d}
+I worked {n} hours on {x} on {d}
+put {n} hours down for {x}
+{d} was {n} hours on {x}
+I spent {n} hours with {p} on {d}
+I was at it from {t} until the evening
+write up my hours for {d}
+I did {n} hours' overtime on {d}
+book {n} hours to {x}
+{x} took me {n} hours
+I started at {t} and did {n} hours
+I forgot to put in my hours for {d}
+charge {n} hours to {x}
+clock in for work
+i am at work now
+i am starting my shift
+my working day begins
+I have just got in
+begin counting my hours
+put me down as in
+i am on duty from now
+let the system know I have arrived for work
+start the clock
+punch in for {x}
+my break is over, i am back
+I have sat down at my desk, start my time	I have sat down at my desk	start my time
+clock @out work
+i @nomore for today
+i am going home
+knocking off now
+stop counting my hours
+i am off, finish my shift	finish my shift
+call it a day
+that is my eight hours done
+i am leaving the office
+my shift is over
+that is me finished for {d}
+stop the clock
+I forgot to punch out last night
+submit my timesheet for {d}
+my hours for {d} are all in, send them off	my hours for {d} are all in
+the office needs my hours for {d}
+send {p} my hours for last week
+i am finished with my timesheet
+get my week signed off
+my time card is complete
+let payroll have my hours
+close off my hours for {d}
+@want @paid for {d}, pass on my hours	@want @paid for {d}
+hand over the hours for the month
+@all is filled in for {d}, off it goes	@all is filled in for {d}
+{p} is waiting for my hours
+approve {x} from {p}
+{p} can have {x}
+{x} is fine by me
+say yes to {x} from {p}
+give {x} the green light
+{x} looks good, let it through
+OK the request from {p}
+I have checked {x}, it is all right
+wave {x} through
+{p} is waiting for my go-ahead on {x}
+no objections to {x} from me
+{p}'s holiday is fine with me
+sign off on {x}
+reject {x} from {p}
+{p} can not have {x}
+say no to {x} from {p}
+{x} is not OK, send it back
+i am not happy with {x}
+{x} is too expensive, do not let it through
+knock back {x}
+{p} has to redo {x}
+I will not sign off {x}
+I do not know {p}, do not let him in
+that request from {p} is a no
+@want {p} on {d}, so no day off
+veto {x}
+assign {x} to {p}
+{p} should do {x}
+{x} is {p}'s job now
+give {x} to {p}
+let {p} take care of {x}
+{p} is looking after {x}
+make {p} responsible for {x}
+put {p} on {x}
+I can not do {x}, {p} will
+hand {x} over to {p}
+{x} goes to {p}
+have {p} deal with {x}
+I will do {x} myself, put my name on it
+mark the task {x} as done
+{x} is taken care of
+I finished {x} this morning
+{p} has sorted {x}
+{x} can come off the list
+we have got {x} behind us
+I bought {x}, scratch it off	I bought {x}
+{x} is fixed now
+that is {x} wrapped up
+that is {x} dealt with
+job done on {x}
+{x} went out to {p}, so that is that	{x} went out to {p}
+nothing more to do on {x}
+change the status of {x} to {y}
+{x} is in progress now
+I have started on {x}
+{x} is waiting for {p}
+put {x} on hold
+{x} is blocked
+move {x} to {y}
+{x} is ready for review
+{x} @out out, show it as {y}
+set {x} back to {y}
+{x} should say {y}
+{x} belongs in the {y} column
+{x} has got as far as {y}
+set the priority of {x} to {y}
+make {x} a {y} priority
+{x} should be {y}, not what it says now
+put {x} down as {y}
+{x} counts as {y} from today
+the importance of {x} @wrong, it is {y}
+treat {x} as {y}
+{x} goes in with the {y} ones
+I would rate {x} as {y}
+{p} says {x} is {y} priority
+how urgent is {x}, I would say {y}
+make {x} urgent
+{x} can not wait
+do {x} first
+{x} is more important than the rest
+bump {x} up
+push {x} to the top
+drop @all else for {x}
+{x} needs to be dealt with straight away
+put a red flag on {x}
+{x} is burning, get on it	{x} is burning
+everybody should see that {x} comes first
+{x} has become really pressing
+{p} is breathing down my neck about {x}
+give {x} a lower priority
+{x} can wait
+{x} is not that pressing
+there is no rush with {x}
+put {x} on the back burner
+{x} would be nice to have, no more	{x} would be nice to have
+leave {x} until there is time
+{x} does not matter that much
+bump {x} down
+{x} needn't be at the top
+take the red flag off {x}
+{x} is not urgent any more
+do {x} last
+set the due date of {x} to {d}
+{x} has to be done by {d}
+{x} is due on {d}
+{p} needs {x} by {d}
+give {x} until {d}
+no later than {d} for {x}
+the deadline for {x} is {d}
+{x} must be ready on {d}
+finish {x} by {d}
+let us say {d} for {x}
+{x} can take until {d}
+@want {x} off the table by {d}
+{x} has slipped to {d}
+comment {q} on {x}
+write {q} under {x}
+tell them {q} on {x}
+add a note to {x} that {q}
+I have got something to say about {x}
+leave {p} a note on {x}
+reply to {p} under {x}
+mention on {x} that {q}
+give my opinion on {x}
+put {q} below {x}
+ask under {x} whether {q}
+let everybody on {x} know {q}
+chip in on {x} with {q}
+add the subtask {y} to {x}
+{y} is part of {x}
+break {x} down into smaller steps
+for {x} we also @want to {y}
+put {y} under {x}
+{x} needs another step, {y}
+before {x} is done, someone has to {y}
+add {y} to the checklist for {x}
+split {x} up, first bit is {y}
+do not forget {y} as part of {x}
+{y} belongs to {x}
+give {x} a step called {y}
+one more thing to do for {x} is {y}
+apply for the job {x}
+@want to work as {x}
+i am interested in the {x} job
+send my CV to {y} for {x}
+put me forward for {x}
+go for the {x} position
+{x} would be just right for me
+get my resume over to {y}
+@want considered for {x}
+throw my hat in the ring for {x}
+they @want {x}, @want to do it	they @want {x}
+I saw the ad for {x}, get me in	I saw the ad for {x}
+try for the {x} vacancy
+apply for {x} for {p}
+@want {x}
+how do I claim {x}
+am I entitled to {x}, if so send it off
+@want help with the rent, get me {x}
+put in for {x} for {p}
+@want a nursery place for {p}
+start my claim for {x}
+{p} should get {x} from {d}
+sort out {x} with the council
+I lost my job, what @can get
+our club needs {m} for {x}, is there a grant
+get {p} into {y} from {d}
+withdraw my application for {x}
+@nomore {x} any more
+I have found something else, forget {x}
+tell {y} i am no longer interested in {x}
+take my name @out the running for {x}
+I @change my mind about {x}
+I have accepted another job, pull @out {x}	pull @out {x}
+stop my claim for {x}
+do not process {x}, @nomore it now	do not process {x}
+scrap what I sent in for {x}
+i @nocome ahead with {x}
+{y} needn't look at my papers any more
+take back my application for {x}
+upload the missing {x} for my application
+they are still missing my {x}
+here is the {x} you asked for
+I forgot to attach {x}
+send them a copy of my {x}
+{x} was not with my application, add it	{x} was not with my application
+they @want proof of {x}
+I got a letter saying {x} @nocome
+hand in {x} afterwards
+get {x} over to the office by {d}
+put the scan of {x} in my file
+the {x} has arrived now, pass it on	the {x} has arrived now
+I have got a photo of {x} for them
+ask how far my application for {x} is
+any news on {x}
+what is happening with {x}
+how far along is {x}
+why is {x} taking so long
+I have not heard back about {x}
+have they looked at {x} yet
+when will {x} be ready
+is {x} still being processed
+@notyet we with {x}
+I sent {x} in on {d} and heard nothing	I sent {x} in on {d}
+chase up {x}
+have they decided about {x}
+register my move to {y} on {d}
+we @change to {y}
+I live at {y} now
+tell the town hall my new address
+my address is not {x} any more, it is {y}
+I @change flat in {y}
+we are leaving {x} for {y} on {d}
+put me on the register in {y}
+{p} is moving in with me on {d}
+same town, new house, please note it down
+let the council know we @change house
+all my letters should go to {y} from {d}
+the removal van comes on {d}, after that we are in {y}
+order the certificate {x} for {p}
+@want a copy of {p}'s {x}
+get me {x} for {p}
+I have lost my {x}
+they @want {p}'s {x}
+how do I get hold of {x}
+can the registry send me {x}
+@want {n} copies of {x}
+my new employer asks for {x}
+have {x} posted to {y}
+an official paper that says {p} lives here
+send for {p}'s {x}
+{x} for {p}, with a stamp please
+get a permit for {x}
+@want to park outside my house
+i am not allowed to do {x} without a paper, get me one	i am not allowed to do {x} without a paper
+we are putting up a skip on {d}, what do @want
+@can get a parking badge for {y}
+@want to build {x}, get me the paperwork	@want to build {x}
+@want to close the street for a party on {d}
+my visitor needs to park here for {n} days from {d}
+get me permission for {x}
+@want to fish in {y}
+@can have a bonfire on {d}
+sort out a licence for {x}
+@want a resident's pass for {y}
+extend my permit for {x} until {d}
+my permit for {x} @out soon
+keep my parking pass going
+@want {x} for another year
+my resident badge is about to expire
+@want to hold on to {x} until {d}
+add {n} months to my {x} permit
+is my {x} still valid, if not get it sorted
+my visa is ending, @want to stay until {d}
+{x} is up soon, do it again
+carry on with my {x} licence
+get my {x} card prolonged
+same permit as last year, please
+give back my permit for {x}
+@nomore my {x} permit any more
+I have sold the car, stop the parking permit
+we @change, end my resident permit
+hand my {x} licence back
+@can get money back for the rest of my {x} permit
+I have given up {x}, so no more licence	I have given up {x}
+close my {x} permit from {d}
+take my car off the permit
+I stopped {x} long ago, why am I still paying	I stopped {x} long ago
+tell them i @nomore {x}
+my {x} badge can go back
+I gave up fishing, the card can lapse
+pay the fee of {m} for {x}
+I owe {m} for {x}
+settle the bill for {x}
+I got a fine for {x}, get it over with
+how do I transfer the {m} for {x}
+there is still {m} open for {x}
+clear what I owe for {x}
+@ill up the {m} for {x}
+sort out the charge for {x}
+{x} costs {m}, do it by card	{x} costs {m}
+{x} needs paying before {d}
+get rid of the outstanding {m}
+the school wants {m} for the trip
+pay {x} in instalments
+I can not pay all of {x} at once
+@can spread the cost of {x}
+let me pay {x} off bit by bit
+{m} a month would work for {x}
+split {x} into {n} payments
+i am short this month, @can pay {x} in parts	@can pay {x} in parts
+the whole sum for {x} is too much for me
+@want longer to pay {x}
+a bit each month until {x} is @paid
+the most I can manage is {m} a month
+have {x} now and pay over {n} months
+agree a payment plan for {x}
+object to the decision on {x}
+I do not agree with {x}
+the decision about {x} @wrong
+@want someone to look at {x} again
+they turned down {x}, fight it	they turned down {x}
+that fine is not fair
+i am not paying for {x}, I did nothing wrong	i am not paying for {x}
+challenge the ticket from {d}
+tell them {x} @wrong because {q}
+I will not put up with their no on {x}
+have {x} reviewed
+contest {x}
+they got my {x} wrong, have it put right	they got my {x} wrong
+report the street light at {y} as @broken
+the street lamp at {y} is out
+it is pitch dark at {y} at night
+the light outside {y} keeps flickering
+there is a lamp post down at {y}
+no light on the footpath by {y}
+someone needs to fix the lamp at {y}
+tell the council the lights in {y} are off
+the lantern at {y} burns all day
+the street lighting in {y} has failed
+a bulb @out at the corner of {y}
+I can not see where i am walking on {y}
+lamp post number {n} @broken
+report a hole in the road at {y}
+there is a big pothole at {y}
+the road at {y} is full of holes
+I nearly came off my bike at {y}
+my tyre burst on {y}, tell the council	my tyre burst on {y}
+the pavement at {y} @broken
+someone should fill the hole on {y}
+the tarmac is coming up at {y}
+a paving slab is loose outside {y}
+{y} is falling to bits
+the surface of {y} needs repairing
+there is a crater in front of {y}
+the sidewalk on {y} @broken
+order a bigger {x} bin for {y}
+our bin is always overflowing
+the {x} bin is too small for us
+there are five of us now, the bin will not do
+@want a larger {x} bin
+swap our small bin for a big one
+the rubbish does not fit any more
+@want more room for nappies
+get us a {n} litre bin
+we throw away more {x} than the bin holds
+the trash can is full after two days
+@want a bigger garbage cart
+upgrade our {x} bin
+report that the {x} bin was not emptied on {d}
+they forgot our bin on {d}
+the bin men @notyet
+our {x} bin is still full
+nobody picked up the trash on {d}
+our street was left out this week
+the lorry drove straight past us
+the {x} has not been collected
+come back for our bins
+the recycling is still standing outside {y}
+everyone else's bin was done but not ours
+the garbage truck skipped our house
+the yellow bags are still lying there
+request a bulky waste collection for {x} on {d}
+I have got an old {x} to get rid of
+can someone take away my {x}
+have {x} picked up on {d}
+the {x} will not fit in the car for the tip
+@want the council to fetch {x}
+where do I put the old sofa
+come and collect {x} from {y}
+our old fridge has to go
+there is a mattress in the hall nobody wants
+get my junk hauled away on {d}
+we are clearing the cellar, who takes it all
+put me down for the next big rubbish day
+confirm my appointment on {d}
+yes, i am coming on {d}	i am coming on {d}
+tell the surgery I will be there at {t}
+{d} at {t} is still fine
+the dentist wants to know if i am coming
+reply yes to the reminder about {d}
+they texted to ask if I will turn up, I will
+{p} will be there on {d}
+no change, we are coming on {d}	we are coming on {d}
+let {p} know {d} still stands
+I will definitely be at {x} on {d}
+the visit on {d} is going ahead
+the engineer can come on {d}, I will be in	the engineer can come on {d}
+check in for my appointment on {d}
+i am in the waiting room
+I have arrived for {t}
+let them know i am here
+do the paperwork before I see {p}
+i am at the surgery for {p}
+i am outside in the car park
+get the front desk stuff for {d} @out the way
+i am here for my {t} appointment
+sign me in at reception
+fill in what they @want before {d}
+we are here, tell {p}
+save me queuing at the desk on {d}
+renew the prescription for {x}
+@out {x}
+@want more {x}
+my {x} tablets @out
+get me another pack of {x}
+ask {p} for the same {x} as last time	ask {p} for the same {x}
+@can have my {x} again
+my {x} @out {d}
+the usual {x}, please	the usual {x}
+another {n} {x}, same as before	another {n} {x}
+top up my {x} from the pharmacy
+{p} takes {x} and needs a new script	{p} takes {x}
+my {x} inhaler @out
+ask the doctor {p} about {x}
+I have a question for {p} about {x}
+is it normal that {q}
+I have got a rash and do not know what to do
+should I stop taking {x}, what does {p} say
+I have had {x} since {d}, what should I do
+@can get advice without going in
+get {p}'s opinion on {x}
+write to the surgery that {q}
+i am worried about {x}
+{p} said to get in touch if {q}
+the wound looks odd, send {p} a photo
+find out from {p} whether {q}
+show me the {x} results from {d}
+are my bloods back
+what came @out the test on {d}
+did {p} get the lab results
+@want to know my cholesterol
+how did my blood test go
+is there news from the lab
+I had an X-ray on {d}, what does it say
+have the {x} results come in
+what are {p}'s levels
+am I positive or negative
+let me look at my lab report
+I had {x} done on {d}, what did they find	I had {x} done on {d}
+fill in the health form for {p}
+they @want to know what illnesses {p} has had
+the doctor sent me some questions before {d}
+do the forms for my first visit
+@paid what medicines {p} takes
+I still have to answer the health questions
+tell the camp about {p}'s health
+i am a new patient, here are my details
+get the medical questionnaire @out the way
+{p} has {x}, that has to go in the form
+nothing to report, {p} is healthy	{p} is healthy
+I was sent a form for {p}, do it now	I was sent a form for {p}
+write down {p}'s medical history
+add {x} to {p}'s allergies
+{p} is allergic to {x}
+{p} has to keep away from {x}
+{p} gets a rash from {x}
+{p} must not eat {x}
+I react badly to {x}
+make sure they know {p} can not take {x}
+{x} makes {p}'s throat swell up
+{x} brings {p} out in hives
+put {x} down as an allergy
+no {x} for {p}, ever
+we found out {p} does not tolerate {x}
+{p} ended up in hospital because of {x}
+add {p} to my family
+my son should be on my account too
+put {p} on our family membership
+we have had a baby, {p}, born on {d}
+I look after my mother's appointments as well
+let me see {p}'s things from my login
+{p} is my {x}, we live together
+{p} needs to be under my account
+i am booking for my daughter, set her up
+my wife wants to use it as well
+link {p} to me
+I have got three kids, only two are on here
+include {p} in the family plan
+switch to {p}
+@want this for {p}, not for me	@want this for {p}
+show me {p}'s page
+now the same for my other child
+go over to {p}
+let me see {p}'s side of things
+that is the wrong child, @mean {p}
+change from me to {p}
+look at it as {p}
+now {p}, please
+open {p}'s record
+i am doing this for my mother
+put it on {p}'s profile
+log {n} minutes of {x} on {d}
+I went for a {n} minute run on {d}
+I did {x} for {n} minutes
+I have been to the gym
+I swam {n} lengths today
+@paid my run from {d}
+I walked {n} kilometres
+{n} miles on the bike this morning
+count today's {x}
+I did my exercises
+forgot my watch, but I did {x} on {d}
+we played {x} for an hour
+{x} from {t}, {n} minutes, pretty sweaty
+log my weight as {n}
+i am {n} kilos today
+I weigh {n}
+the scales said {n} this morning
+down to {n} now
+the nurse weighed me, {n}
+put in {n} for today
+i am up to {n} again
+{p} weighs {n} now
+just got off the scales, {n}
+my weight on {d} was {n}
+{n} stone this week
+{n} pounds, before breakfast
+set my goal to {n} {x}
+@want to walk {n} steps a day
+i am aiming for {n} {x} a week
+@want to read {n} books this year
+get me down to {n} by {d}
+@want to save {m} by {d}
+my target is {n} {x}
+I should drink more water, say {n} glasses
+@want to run {x} by {d}
+make it {n} {x} @instead what I have now
+let us try for {n} {x} by {d}
+keep me at {n} {x} a day
+from now on {n} {x} every week
+join the {x} class on {d} at {t}
+@want to go to {x} on {d}
+save me a spot in {x} at {t}
+@want to do {x} on {d}
+get me into the {t} {x}
+is there a mat left in {x} on {d}
+i am coming to {x} with {p} on {d}
+@want {x} tonight
+{x} with {p} at {t} sounds good
+keep a bike free for me in {x} on {d}
+put me in the early {x} class
+I will be at {x} on {d}
+one for {x} on {d}, please
+cancel my place in the {x} class on {d}
+I can not make {x} on {d}
+I will not be at {x} tonight
+give my spot in {x} to somebody else
+i am too tired for {x}
+get me @out {x} before they charge me
+no {x} for me on {d}
+I pulled a muscle, so no {x}
+take me off {x} at {t}
+let {p} know i @nocome to {x}
+I have got to work, so {x} is out on {d}
+I double-booked, drop {x}
+free up my mat in {x}
+start the {x} plan on {d}
+@want to follow {x} from {d}
+@want fit in {n} weeks
+get me going with {x}
+let us do {x}
+i am ready to begin {x}
+@want a programme for my back
+put me on {x}
+pick {x} for me, starting {d}
+I have never run before, where do I begin
+day one of {x} is {d}
+try the meal plan for {x}
+let {x} tell me what to do each day
+delete the entry {x} from {d}
+{x} should not be in there
+I put {x} in twice
+{x} from {d} @wrong, get rid of it	{x} from {d} @wrong
+that {x} on {d} never happened
+take {x} @out my diary
+I logged {x} @mistake
+lose the duplicate from {d}
+remove what I put in for {d}
+@nomore {x} on the list any more
+scrub {x} from my log
+wipe out {x} from {d}
+{x} is in the wrong place, take it away
+lock the {x} door
+did I leave the {x} door open
+make sure nobody can get in
+shut the {x} so no one gets in	shut the {x}
+i am out, secure the {x} door	secure the {x} door
+bolt the {x} door
+I @out to bed, close up downstairs
+the {x} is not locked, sort it	the {x} is not locked
+turn the key in the {x}
+check the {x} door and shut it properly	check the {x} door
+we have left, @all shut please
+deadbolt the {x} door
+I forgot to lock up
+unlock the {x} door
+let {p} in
+{p} is standing outside
+open up for {p}
+I have got my hands full, get the {x} door	get the {x} door
+i am home, let me in
+the cleaner is at the {x} door
+I forgot my key
+buzz {p} in
+the parcel man needs to get into the {x}
+the {x} door will not open, it is bolted	the {x} door will not open
+i am coming up the drive, have the {x} open	have the {x} open
+undo the {x} door
+turn on the {x} in the {y}
+it is dark in the {y}
+I can not see a thing in here
+@want the {x} going when I get home
+get the {x} running in the {y}
+put the {x} on in the {y}
+some light in the {y}, please
+fire up the {x}
+@can have the {x} on
+why is not the {x} on yet
+start the {x}
+{x} on
+light up the {y}
+turn off the {x} in the {y}
+the {x} is still on in the {y}
+kill the {x}
+nobody is in the {y}, no @want for {x}
+we are going to bed, no more {x}
+stop the {x}
+the {x} is too loud, make it stop
+I left the {x} running
+{x} off
+put the {x} out in the {y}
+cut the power to the {x}
+do not waste electricity in the {y}
+shut down the {x}
+dim the {x} in the {y}
+make the {x} a bit darker
+{n} percent is enough for the {x}
+bring the {x} down low
+softer light in the {y}
+the {x} is blinding me
+turn the {x} down a notch
+half brightness for the {x}
+it is too bright in the {y}
+lower the lights for the film
+just a glimmer in the {y}, please
+the glare from the {x} hurts my eyes
+take the {x} down to {n} percent
+make the {x} in the {y} brighter
+I can @nomore, more light
+full light in the {y}
+the {x} is far too dim
+it is gloomy in the {y}
+turn the {x} right up
+{x} at {n} percent, @want
+i am straining my eyes in the {y}
+lights up, the film is over
+a bit more from the {x}
+it is too dark to cook in the {y}
+crank the {x} up to {n} percent
+give me @all the {x} has got
+make it warmer in the {y}
+it is freezing in the {y}
+we @ill
+my feet are like ice
+turn the heating up
+have it nice and warm in the {y} tonight	warm in the {y} tonight
+i am shivering in here
+put the heating on, it is chilly
+more heat in the {y}
+get the radiators going
+the {y} never gets warm enough
+take the chill off the {y}
+@want a jumper to sit in the {y}
+make it cooler in the {y}
+it is boiling in here
+it is far too hot in the {y}
+I can not sleep, it is so warm in the {y}	warm in the {y}
+turn the heating down a bit
+we are sweating in the {y}
+it is stuffy in the {y}
+it is like an oven in here
+no @want for so much heat in the {y}	much heat in the {y}
+put the air con on in the {y}
+a few degrees less in the {y}
+we are wasting heat in the {y}
+get some @ill air into the {y}
+set the {y} to {n} degrees
+@want it {n} degrees in the {y}
+{n} is enough in the {y} at night
+bring the {y} down to {n}
+turn the heating up to {n}
+crank the heat up to {n}
+cool the {y} down to {n}
+knock the thermostat down to {n}
+the baby's asleep, no more than {n} in the {y}
+keep the {y} at {n}
+{n} in the {y}, please
+it should be {n} when I get home
+the {y} is only comfortable at {n}
+start the scene {x}
+{x} time
+run {x}
+put the house in {x} mode
+get @all ready for {x}
+set the mood for {x}
+we are having {x}, get the lights right	we are having {x}
+do the {x} thing again
+@want it like {x} in here
+good night, we are off to bed
+we are leaving home, do the usual
+i am home, lights and music please
+movie night, make it cosy
+make a schedule that starts {x} at {t} on {d}
+@want {x} on every evening at {t}
+the heating should come on at {t} on {d}
+do {x} by itself at {t}
+have {x} going when I get up at {t}
+water the garden at {t} every other day
+{x} should run while we are out
+have the blinds go up at {t} on weekdays
+program {x} for {t}
+i @ill of doing {x} by hand every day
+let {x} start on its own at {t}
+put {x} on a timer
+a light in the {y} from {t} while we are on holiday
+delete the schedule for {x}
+{x} needn't come on by itself any more
+stop {x} from starting every morning
+@want do {x} by hand
+no more timer for {x}
+{x} keeps going on at {t}, stop that	{x} keeps going on at {t}
+the {x} routine can go
+@nomore the {t} timer now
+lose the old plan for {x}
+the kids are off school, scrap the {t} wake-up lights
+take the timer off {x}
+clear the times for {x}
+why does {x} start at {t}, get rid of that	why does {x} start at {t}
+arm the alarm while we are out
+we are going away for the weekend, keep an eye on the house	we are going away for the weekend	keep an eye on the house
+i am leaving, protect the house	protect the house
+put the burglar alarm on
+set the alarm for when we are out
+everyone is out, switch the security on	switch the security on
+make sure it goes off if someone breaks in
+keep the house safe until {d}
+the shop is shut, alarm on	the shop is shut
+I forgot to set the alarm when I left
+guard the {x} while we @out
+nobody is home until {t}, watch every room
+last one out, alarm please
+arm the alarm for the night
+watch the downstairs while we sleep
+turn on the alarm for tonight
+we are off upstairs, alarm on for the ground floor	alarm on for the ground floor
+bedtime, guard the doors and windows	guard the doors and windows
+we are in, but keep burglars out	but keep burglars out
+alarm on, only not in the {x}
+the cat is loose, so doors and windows only	the cat is loose
+i am home alone, secure the outside	i am home alone	secure the outside
+the usual night alarm, please	the usual night alarm
+part of the house is enough, we are in the {x}
+do not let the alarm catch me going to the loo
+protect us while we are asleep
+disarm the alarm
+i am back, do not let the siren go off	do not let the siren go off
+{p} is coming in, alarm off
+turn the burglar alarm off
+it is only us, stand down
+the alarm's going off @mistake, stop it	the alarm's going off @mistake
+we are up, take the night alarm off	take the night alarm off
+let the cleaner in without setting anything off
+I set off the alarm @mistake
+switch the house back to normal
+stop guarding the house
+no more alarm, we are home
+opening the shop now, alarm off please	opening the shop now
+submit the {x} meter reading {n}
+my electricity meter says {n}
+the gas is at {n}
+the water meter shows {n}
+tell the supplier we are at {n}
+here is my number from the cellar, {n}
+it is time to read the meter, {n}
+they @want to know what is on the {x} meter
+we have used a lot, the meter's on {n}
+give them {n} for {x} as of {d}	give them {n} for {x}
+pass on {n} for the gas
+I moved out on {d} and the {x} stood at {n}	the {x} stood at {n}
+the dial for {x} is showing {n}
+pay the bill for {x}
+the {x} bill is due on {d}
+I still owe {x} {m}
+{x} sent me an invoice, sort it out	{x} sent me an invoice
+got a red letter from {x}
+how do I settle what I owe {x}
+{x} is overdue, please take care of it	{x} is overdue
+@nomore a @late fee from {x}
+clear the balance on {x}
+I got a parking fine, let us get it over with
+our club dues for {d} have not been @paid
+there is a library fine in my name
+pay off {x} before {d}
+send {m} to {p}
+{p} needs {m} from me
+I owe {p} {m} for {x}
+{m} to {p} for {x}, please
+pay {p} back for {x}
+wire {p} {m}
+shoot {p} {m} for {x}
+can you get {m} over to {p} by {d}
+{p} is skint, help them out with {m}
+{p} lent me {m}, they should have it back	{p} lent me {m}
+put {m} in {p}'s account
+{p} should have {m} from me today
+slip {p} {m} for petrol
+ask {p} for {m}
+{p} owes me {m}
+@want my {m} back from {p}
+{p} still has to give me {m} for {x}
+I @paid for {p}, now it is their turn
+hit {p} up for {m}
+bill {p} {m} for {x}
+{p} should chip in {m} for {x}
+can {p} cover their bit of {x}
+let {p} know their share of {x} is {m}
+collect {m} from {p}
+get {m} off {p} for {x}
+i am {m} @out pocket because of {p}
+remind {p} to pay {m}
+{p} still has not @paid
+{p} must have forgotten about the {m}
+chase {p} for the {x} money
+give {p} a nudge about {x}
+it is been weeks and nothing from {p}
+{p} @late with the rent
+@notyet {m} from {p}
+i am @notyet {p}'s share
+{p}'s invoice is past due
+follow up with {p} on the {m}
+tell {p} the club fee is overdue
+poke {p}, they owe me
+set up a standing order of {m} to {p}
+{p} should get {m} on the first of every month
+the rent has to go out by itself
+@nomore to think about paying {p} each time
+{m} to {p} monthly, starting {d}	{m} to {p} monthly
+put {m} aside every payday
+have {x} @paid automatically
+every {n} weeks {m} goes to {p}
+pocket money for {p}, {m} a week
+make the payment to {p} a regular thing
+automate my {x} payment
+from {d} on, {m} a month to the football club
+{p} is to receive {m} quarterly
+change the standing order to {p} to {m}
+the rent @out up, {p} gets {m} from {d}	{p} gets {m} from {d}
+{p} should get {m} a month @instead
+raise what goes to {p} every month
+I get @paid later now, so {x} should go out on the {d}
+the regular payment to {p} is too low, make it {m}
+pay {p} on the {d} @instead the first
+bump {p}'s pocket money up to {m}
+I can only manage {m} a month for {x}
+{p} has a new account number for the rent
+my monthly {x} needs a new amount
+send less to savings each month
+as of {d} the amount for {p} is {m}
+stop the standing order to {p}
+{p} should not get any more money from me
+I @change out, so no more rent to {p}	so no more rent to {p}
+do not pay {p} automatically any more
+the monthly {m} to {p} can end now
+{d} is the last time {p} gets anything
+why is {p} still getting {m} every month
+I left the club, so why are they still taking money
+{x} is @paid off, nothing more after {d}
+get rid of the recurring transfer to {p}
+no more {m} a month for {x}
+pull the plug on the payments to {p}
+please discontinue my monthly payments to {p}
+move {m} from {x} to {y}
+put {m} into my savings
+{y} @out, help it out from {x}
+@want {m} more in {y}
+shift {m} over to {y}
+{m} @out {x} and into {y}
+set {m} aside for the holidays
+the car needs fixing, take {m} @out savings
+stash {m} away
+cover my overdraft from {x}
+there is too much sitting in {x}
+i am in the red in {y}, fix it with {x}
+{m} from checking into savings
+cancel the payment of {m} to {p}
+I sent {m} to the wrong person
+I typed one zero too many
+{p} does @nomore the {m} any more
+stop the money going to {p}
+that transfer on {d} @wrong
+@can get the {m} back before it goes out
+the payment planned for {d} should not go through
+wrong account number, pull it back
+oh no, I @paid {p} twice
+I changed my mind about paying {p}
+it is still pending, do not let {p} have it
+the payee details @wrong, please recall it
+top up {x} with {m}
+my {x} @out
+{m} more on my travel card
+@out credit on my phone
+there is nothing left in {p}'s lunch account
+load {m} onto {x}
+put {m} on {p}'s phone
+I can not print any more, my balance is zero
+{x} needs some money on it
+my prepaid card is down to nothing
+@want enough on {x} for the week
+the electric meter is about to @out
+please credit my account with {m}
+freeze my card {x} for now
+I can not find my card, maybe it is in the car
+I have mislaid my {x} card
+nobody should be able to use my card for now
+I left my wallet at {y}
+switch my card off for a bit
+make sure {p} can not buy anything with the card
+put my card on hold until I have looked at home
+my purse is somewhere in the house, keep the card safe
+lock my {x} card
+no payments from {x} until I say so
+i am not using {x} at the moment, shut it off	i am not using {x} at the moment
+I seem to have misplaced {x}, please suspend it	I seem to have misplaced {x}
+report my card {x} as lost or stolen	report my card {x}
+my card's been nicked
+somebody stole my wallet
+my bag was snatched with all my cards in it
+I lost my {x} card on the train
+{x} @out for good
+the cash machine swallowed my card
+I was pickpocketed on {d}
+someone has my card number and is shopping with it
+my new card never came and there are payments on it
+I can not find my library card anywhere
+my debit card got stolen
+{x} must never be used again
+unfreeze my card {x}
+I found my card again
+it was in my coat all along
+my {x} card can be used again
+let me pay with {x} again
+the card turned up, switch it back on
+{x} is not lost @afterall
+why will not my card work, I locked it last week
+take the lock off my card
+@want to go shopping, make {x} work again	make {x} work again
+{p} can have the card back now
+get my card up and running
+the missing card has been recovered and can be used
+order a new card to replace {x}
+my card is worn out
+the chip on my card @broken any more
+my card has snapped @broken
+{x} @out in {d} and no new one has come	{x} @out in {d}
+@want a second card for {p}
+the name on my card @wrong
+my library card went through the wash
+the stripe on {x} will not swipe
+I never got the new card
+send me another card for {x}
+my membership card has fallen apart
+I got married, @want a card with my new name
+change the limit on {x} to {m}
+my card gets turned down because the limit is too low
+@want able to spend {m} a day
+{p} should not be able to spend more than {m}
+it will not let me pay {m} in one go
+i am buying a car on {d}, that is {m}
+let me take out {m} at the cash machine
+I spend too much online, {m} is enough
+put a cap of {m} on {x}
+@can have more credit on {x}
+it says I @out over my daily amount
+the ceiling on {x} is too high for my liking
+I require a higher daily allowance on {x}
+show the PIN of {x}
+I forgot my PIN
+what was the code for my {x} card again
+I can not remember the number for the cash machine
+what do I key in at the till with {x}
+my mind's gone blank, i am at the ATM
+I have typed it wrong twice now, what is it
+the letter with the PIN never came
+I binned the PIN letter @mistake
+tell me the four digits for {x}
+which PIN goes with {x}
+@want the card code for {x}
+the number you sent me for {x} has slipped my mind
+get the statement of {x} for {d}
+the landlord wants my last {n} bank statements
+@want proof of income for {d}
+my accountant is asking for the papers for {x}
+@want something from the bank for the tax office
+@all that went in and out in {d}, as a PDF
+print out my account for {d}
+the treasurer needs the {d} figures from the bank
+where do I find my monthly bank letter
+I have to show the last {n} months for a mortgage
+statement for {d} please
+the embassy wants to see my account since {d}
+proof of my transactions between {d} and {y}
+dispute the charge of {m} from {x}
+I never bought anything from {x}
+there is {m} on my statement I do not know
+{x} took the money twice
+that {m} is not mine
+somebody used my card at {x}
+{x} keeps charging me though I cancelled
+I @paid {x} and nothing ever came
+who is {x} and why did they take {m}
+{x} charged too much, it should have been {m}
+{x} will not give my money back, the bank should get it
+there is something fishy on my account on {d}
+I was ripped off by {x}
+add an expense of {m} for {x}
+I @paid {m} for {x}
+we spent {m} on {x}
+{p} @paid {m} for {x}
+{m} for {x}, all of us share
+I @paid {m} for {x}
+I got the {x}, that was {m}
+{x} came to {m} altogether
+write down {m} for {x}
+{p} @paid {x}, note that
+{m} went on {x} on {d}
+@want {m} for {x} back from work
+{x} cost us {m}, put it on the tab	{x} cost us {m}
+correct the expense {x} to {m}
+{x} was {m}, not what it says
+I got the price of {x} wrong
+{x} was on {d}, not today
+there is a typo in {x}
+{x} actually came to {m}
+{x} is under food but it was travel
+the amount for {x} is off
+{p} should be in on {x} as well
+they gave us some money back, so {x} is only {m}	so {x} is only {m}
+I forgot the tip, {x} was {m}
+put {x} right, it says too much
+the sum entered for {x} @wrong
+split {x} by shares, {n} for {p}
+{p} drank twice as much, so {p} pays double
+{p} pays {n} percent of {x}
+we are a couple, count us as two
+not everyone pays the same for {x}
+the kids only count half
+{p} stayed {n} nights, the rest of us fewer
+{p} takes two thirds of {x}
+{p} has the big room and should pay more
+sixty forty on {x}, me and {p}
+three parts for us, one for {p}
+I earn more, so I will take a bigger slice of {x}
+a quarter of {x} is down to {p}
+split {x} by exact amounts, {m} for {p}
+{p} only had a starter, that is {m}
+{m} of it is {p}'s, the rest is mine
+I had the salad for {m}, {p} had the steak
+only {p} and I share {x}
+leave {p} @out {x}
+{x} was just for {p}
+my part was {m}
+{p} did not drink, take that off their bit
+everyone pays for what they had
+{p} had the {y} for {m}, nobody else did
+go through the receipt and see who had what
+the wine is for {p} alone, that is {m}
+change who @paid for {x} to {p}
+it was {p} who @paid for {x}, not me	it was {p} who @paid for {x}
+{p} had the card out for {x}
+I did not pay for {x}, {p} did
+{x} is down under the wrong name
+{p} and I both put money in for {x}
+{x} went on {p}'s card
+wrong payer on {x}
+actually {p} @paid {x}
+the money for {x} came @out {p}'s pocket
+I put {x} in as mine @mistake, it was {p}'s treat
+{p} should get the credit for {x}
+{x} was settled by {p}, not by me	{x} was settled by {p}
+record that {p} @paid me {m}
+{p} gave me {m} in cash
+{p} @paid me back
+{p} handed me the {m} on {d}
+I gave {p} the {m} yesterday
+got {m} from {p} today
+{p}'s membership fee came in
+cross off the {m} {p} owed
+the {m} from {p} has arrived
+@@paid {p} by bank transfer
+{p} sorted me out for {x}
+{p} @paid half of it, {m}
+tick {p} off, the money's here
+settle up with {p}
+@want even with {p}
+{p} and I should be quits
+wipe the slate clean with {p}
+get rid of what is open between me and {p}
+the trip is over, who gives what to whom
+clear my debt with {p}
+let us get square with {p}
+time to sort out the money for {x}
+I hate owing {p} money
+close the books on {x}
+whatever is left between {p} and me, let us get it done	whatever is left between {p}
+@want to clear @all outstanding with {p}
+delete the expense {x}
+{x} is on there twice
+{x} @wrong, take it out
+we never bought {x} @afterall
+{x} got refunded, so it should not count	{x} got refunded
+{x} is not ours
+I put {x} in the wrong group
+scrap {x}
+that {m} for {x} does not belong there
+{x} was a private thing, not for all of us	{x} was a private thing
+who put {x} in, get rid of it	who put {x} in
+there never was a {x}
+please strike {x} from our costs
+put {n} {x} in the basket
+@want {n} of {x}
+@want {x} for {d}
+@out {x}
+@can have the {x} in {y}
+I will take the {x}
+get me {x}, size {y}
+grab some {x}
+{n} {x}, please
+the {x} looks good, @want one
+i am having the {x}
+one {x} and one {y} for me
+pick up {n} {x} while you are there
+take {x} @out the basket
+@nomore {x} @afterall
+no {x} this time
+{x} is too dear, leave it out	{x} is too dear
+we have still got {x} at home
+I changed my mind about {x}
+how did {x} get in there
+drop the {x}
+skip the {x}, @nomore it	skip the {x}
+there is one {x} too many in my cart
+without {x}, please
+it is over budget, lose the {x}	lose the {x}
+{p} says no to the {x}
+empty the basket
+@want to start over with my shopping
+get rid of @all in there
+that is all old stuff from last week, chuck it	that is all old stuff from last week
+@nomore any of it
+nothing should be left in my cart
+clear @all
+begin from scratch with the order
+{p} has been putting things in my cart, take them all out
+throw @all @out the trolley
+forget the whole shopping
+I will not be ordering anything today @afterall
+none of those items are mine
+make it {n} of {x} in the basket
+@want {n} {x}, not one	@want {n} {x}
+one {x} is not enough for all of us
+{n} {x} @instead two
+another {x} on top, please
+double the {x}
+{n} {x} will do, that is plenty
+{p} wants a {x} as well, so {n}
+take it down to {n} {x}
+I have got too many {x} in there
+up the {x} to {n}
+that should say {n} next to {x}
+just the one {x}
+use the voucher {x}
+I have a code for {m} off
+there is a coupon for this, {x}
+I was given a voucher for this shop
+the leaflet says {n} percent off with {x}
+my newsletter code is {x}
+{p} gave me a gift card for here, that goes first
+where do I put the code {x}
+@can get money off with {x}
+knock the price down with {x}
+i am a student, I have got a discount code
+do not forget my {m} voucher from last time
+I got {x} by email, does it work here	I got {x} by email
+have it delivered to {y}
+bring it to my house
+I @nocome and get it
+can you post it to {y}
+mail it to me
+@want it brought round
+I have not got a car
+it is too heavy to carry home
+ship it to {y}
+i @nocome into town for that
+drop it off at mine
+could it come by courier
+we are eating at home tonight, have them bring it
+collect it from {y} myself
+I will come and get it
+I will fetch it myself on {d}
+do not send it, I will pop in
+@can pick it up in {y}
+i am passing the shop anyway
+@nomore to pay postage
+takeaway, not delivery
+I will swing by {y} at {t}
+have it ready for me at the counter
+send it to a locker near me
+i am never home for parcels, @want get it at {y}	@want get it at {y}
+leave it at the library in {y} for me
+have it delivered on {d} at {t}
+i am only in after {t}
+{d} between {t} and {y} suits me	{d} between {t}
+i am at work until {t}, come later
+bring the groceries on {d}
+when can you deliver
+as early as possible on {d}
+not before {t}, please
+@want it by {d}
+any slot on {d} will do
+what is the cheapest time this week
+I have taken {d} off to wait for {x}
+{d} evening would be perfect
+change the delivery address to {y}
+send it to {y} @instead
+I @change, the parcel should go to {y}	the parcel should go to {y}
+it is going to my old address
+deliver it to my work
+I typed the wrong house number
+it should go to {p}'s place
+I will not be home, {y} would be better	{y} would be better
+we are at {y} that week
+that is not where I live any more
+the postcode on my order @wrong
+have {x} go to my mum's
+kindly forward {x} to {y} @instead my home
+leave {x} at the door
+just put it on the doorstep
+I @nocome, put it behind the bin
+no @want to ring the bell
+{p} next door can take it in
+stick it in the shed
+the baby's asleep, do not knock
+put {x} in the porch if nobody answers
+i am out on {d}, hide it somewhere safe
+@nomore to sign for it
+drop it by the back gate
+the driver needn't wait for me
+if nobody is in, the garage is open
+pay by {x}
+I have not got a credit card, {x} is fine	{x} is fine
+put it on my {x}
+@want pay when it comes
+send me the bill and I will pay later
+@can give the driver cash
+take it from my bank account
+@want to pay it off over {n} months
+use {x} for this
+charge it to {x}
+I will pay at the counter
+no cards, I will transfer the money
+let me pay with my phone
+go to the checkout
+that is all @want
+i @nomore shopping
+where do I pay
+take me to the till
+i am ready to pay
+ring me up
+that is @all, what does it come to
+nothing else, thanks
+let us get to the paying part
+show me the bill, i am finished	show me the bill
+I have got all I came for
+I @out and wish to pay	wish to pay
+place the order
+go ahead and buy it
+yes, I will have it
+that looks right, send it off	that looks right
+buy what @have
+get me @all
+make the purchase
+I have checked it all, finish it	I have checked it all
+it can go through now
+put the order in with {x}
+okay, buy the {x} for real
+pull the trigger on {x}
+get the {x} sent out today
+order {x} again
+same as last time
+@want the {x} I got in {d} again
+the usual, please
+@out {x}, get more
+another round of {x}
+{x} was great, once more	{x} was great
+my {x} @out
+what I always have from {y}
+give me the same again
+repeat what we had on {d}
+restock the {x}
+@want more of that {x} from last month
+cancel the order of {x}
+@nomore {x} any more
+I ordered {x} @mistake
+stop them sending {x}
+I found {x} cheaper somewhere else
+it is taking too long, forget the {x}	forget the {x}
+I ordered twice, one has to go
+@can still get @out buying {x}
+I hit buy @mistake
+tell {y} @nomore {x}
+{p} already bought {x}, @nomore two	{p} already bought {x}
+scrap the order from {d}
+call off order {n}
+send {x} back
+{x} does not fit
+@nomore {x}, @want my money back
+{x} is not what I ordered
+{x} looked nicer in the picture
+they sent me the wrong {x}
+@want a label to post {x}
+i am not keeping the {x}
+{p} did @nomore the present
+how do I get rid of the {x} I bought
+{x} has to go to the shop again, wrong one	{x} has to go to the shop again
+the {x} is not as described
+we ordered three {x}, two can go back	we ordered three {x}
+get my money back for {x}
+I sent {x} back weeks ago and got nothing	I sent {x} back weeks ago
+they cancelled {x}, what about my money	they cancelled {x}
+I @paid {m} for nothing
+{x} never took place, I have still @paid	{x} never took place
+I was charged {m} too much for {x}
+the train was two hours @late, @want something for it
+{x} was useless, pay me back	{x} was useless
+{y} still owes me {m} for {x}
+@notyet refund for {x}
+the course was called off, do I get anything back
+I @paid for {x} twice
+I believe I am entitled to {m} back for {x}
+exchange {x} for {y}
+{x} is too small, @want a {y}
+@can have {x} in {y} @instead
+I got {x} in the wrong colour
+{x} does not fit, same thing one size up
+@want {y} than {x}
+the {x} pinches, half a size bigger please
+swap my {x} for a {y}
+{p} needs the {x} a size smaller
+wrong size, what now
+they sent {x}, I would asked for {y}
+{x} runs large, get me a {y}
+could {x} be replaced with {y}
+report {x} as @broken
+{x} @broken
+the {x} has a crack in it
+{x} @broken
+there is a dent in my new {x}
+{x} @broken, straight @out the box
+the box was crushed and {x} is ruined	{x} is ruined
+{x} @broken
+there is a big scratch on {x}
+the {x} leaked in the post
+{x} was mouldy when it got here
+the glass of {x} @broken
+the book I borrowed has torn pages
+report that {x} @notyet
+@notyet {x}
+{x} still @notyet
+it says delivered but there is nothing
+my parcel never turned up
+I have been waiting for {x} since {d}
+somebody must have taken my package
+{x} was missing from the box
+only half my order came
+they say {p} signed for it, nobody did
+{x} got lost in the post
+it was @mean to come on {d} and did not
+our food never came
+see where my order of {x} is
+@notyet {x} now
+has {x} been sent yet
+how far away is my parcel
+when does the {x} get here
+is {x} on its way
+any news on my delivery
+what is happening with my order from {d}
+has the driver set off
+which day will {x} come
+is my package stuck somewhere
+I ordered {x} ages ago, what is the status	I ordered {x} ages ago
+how long until the food is here
+get the receipt for {x}
+@want proof that I bought {x}
+the warranty people @want when I bought {x}
+I have lost the till slip for {x}
+work pays me back for {x}, @want something on paper	work pays me back for {x}
+print me something that shows I @paid
+@want it for my expenses
+how do I prove I @paid {m} on {d}
+@notyet the slip for {x}
+they @want that I @paid
+I threw the paper for {x} away
+the insurance wants proof of what {x} cost
+@want confirmation of my payment for {x}
+get an invoice for {x}
+@want a bill with VAT on it
+my company has to have a proper invoice for {x}
+my accountant is asking for the {x} invoice
+put the firm's name on the bill
+make the bill for {x} out to {y}
+the {d} invoice @nocome
+it has to have the tax number on it
+the bookkeeper needs {x} as a PDF	the bookkeeper needs {x}
+the tax man wants to see {x}
+a receipt is not enough, it needs our company on it
+@notyet the bills for my {x} contract
+we require an itemised bill for {x}
+tell me when {x} is back in stock
+{x} is sold out, I still @want it	{x} is sold out
+let me know once they have {x} again
+{x} in {y} @out, when does it come back	{x} in {y} @out
+I missed the {x}, give me a shout when there is more	I missed the {x}
+ping me if {x} turns up again
+@out {x}
+I will wait for {x}, just keep me posted	I will wait for {x}
+the {x} @want is not available right now
+put me down for the next lot of {x}
+all the tickets for {x} @out, maybe one frees up	all the tickets for {x} @out
+@can more {x} soon
+should {x} become available again, @want to know	should {x} become available again
+tell me when {x} costs less than {m}
+{x} is too expensive right now
+I would buy {x} if it was under {m}
+let me know when {x} goes on sale
+i am waiting for {x} to come down
+keep an eye on the price of {x}
+{m} for {x} is my limit, give me a shout	{m} for {x} is my limit
+flights to {x} are mad at the moment, watch them for me
+ping me when {x} is reduced
+do not buy {x} yet, wait for a bargain
+has {x} got cheaper yet, keep checking
+if {x} drops below {m}, i am in	if {x} drops below {m}
+@want to hear about any reduction on {x}
+compare {x} with {y}
+which is better, {x} or {y}
+what is the difference between {x} and {y}
+{x} or {y}, I can not decide
+show me {x} next to {y}
+is {y} worth the extra money over {x}
+how does {x} stack up against {y}
+i am torn between {x} and {y}
+what has {x} got that {y} has not
+{x} versus {y}
+help me choose, {x} or {y}
+weigh up {x} and {y} for me
+pros and cons of {x} and {y}	cons of {x} and {y}
+save {x} for later
+not now, maybe next month
+I like {x} but I can not afford it yet
+keep {x} in mind for me
+@nomore to lose track of {x}
+let me sleep on {x}
+put {x} on my wish list
+{x} would be a nice present for {p}
+park {x} for now
+@want to come back to {x}
+hang on to {x} until payday
+heart the {x}
+that {x} is one to remember
+write to the seller of {x}
+is {x} still for sale
+tell whoever is selling {x} that i am interested
+offer {m} for {x}
+@can come and look at {x} on {d}	look at {x} on {d}
+ask them to hold {x} for me
+the shop has not said when {x} ships
+would they take {m} for {x}
+@want to talk to the owner of {x}
+drop the seller a line about {x}
+find out if {x} can be picked up on {d}
+let {p} know the {x} got here fine
+I should like to view {x} before I buy it
+ask a question about {x}
+does {x} fit {y}
+is {x} suitable for children
+what is {x} made of
+i am not sure {x} works with {y}
+it does not say how big {x} is
+has anyone tried {x} with {y}
+how long does {x} last
+can you put {x} in the dishwasher
+there is something @want to know about {x}
+nobody tells me if {x} comes with {y}
+is {x} any good for a beginner
+will {x} run on my old {y}
+write a review of {x} with {n} stars
+{x} is brilliant, everyone should know
+{x} @broken after a week, warn people
+{n} stars for {x}
+@want to say what I think of {x}
+{x} was a waste of money
+they keep asking how I like {x}
+{x} does exactly what it says
+tell other shoppers about {x}
+I loved the book {x}, {n} from me
+thumbs down for {x}
+{x} was tasty, {n} @out five
+I was very satisfied with {x}, others may like to know
+subscribe to {x}
+send me {x} every month
+@want {x} delivered regularly
+sign me up for {x}
+get me a box of {x} every {n} weeks
+@want a member of {x}
+the free trial is over, i am keeping {x}	i am keeping {x}
+@want to read {x} without the paywall
+{x} on a regular basis, please	{x} on a regular basis
+@nomore to @out {x}
+{x} with my breakfast every morning
+@want to join {x} from {d}
+count me in for {x}, the yearly one	count me in for {x}
+pause the subscription to {x} from {d} to {y}
+i am away for {n} weeks, no {x} please
+@nomore {x} until {y}
+put {x} on hold
+no {x} in {d}, we are on holiday
+I can not get to the gym for a while
+give the {x} box a rest
+stop {x} for a bit, but keep my account
+I @broken my leg, what about my gym membership
+hold the paper from {d} to {y}
+money is tight, {x} has to wait until {y}
+take a break from {x}
+we are on vacation, no mail or {x} until {y}
+skip the next delivery of {x}
+we have still got plenty of {x}
+no {x} this week
+leave out the next {x} box
+we are away on {d}, do not send {x}	do not send {x}
+I do not @want this week's menu
+next month without {x}, then as usual	next month without {x}
+too much {x} in the cupboard, miss one out	too much {x} in the cupboard
+the {d} delivery is not needed
+no milk on {d}
+jump over the {d} box
+I will sit this month out
+we will not be needing {x} on {d}
+cancel the subscription to {x}
+@nomore {x} any more
+{x} costs too much every month
+@nomore {x}
+stop {x} from charging me
+get me @out {x}
+no more {x} after {d}
+I forgot to stop the trial of {x}
+{x} keeps renewing, end that	{x} keeps renewing
+@want to quit {x}
+we @change, so we are leaving the club
+{x} is not worth it
+we get {x} through work now, so this one can go	we get {x} through work now
+change the plan to {x}
+{x} has @all @want
+i am paying for things @nomore
+@want more storage
+a cheaper one would do for me
+there are {n} of us now, the single one is not enough
+@want pay by the year
+go down to the basic one
+@can have the family version
+I keep @out data
+move me up to {x}
+{x} is better value, put me on that	{x} is better value
+i am a pensioner now, do I get a different rate
+redeem {n} points for {x}
+I have got {n} points, what @can do with them
+use my points for {x}
+turn my points into money off
+my points @out {d}
+I have saved up enough stamps for {x}
+pay with what I have collected
+@want to spend my miles
+I have earned a free coffee
+cash in my rewards
+my loyalty card is full
+take {n} points off the bill
+@can fly to {y} with my miles
+buy a gift card of {m} for {p}
+{p} has a birthday and I do not know what to get
+@want to give {p} {m} to spend at {x}
+something {p} can choose for themselves
+a present for {p} worth {m}
+last-minute present for {p}
+treat {p} to {x} with a voucher
+@want a present I can print out
+{p} loves {x}, get something for {d}
+give {p} an evening at {x}
+{m} as a gift for {p}, sent by email
+leaving present for {p}, {m} from all of us
+@want to thank {p} with a voucher for {m}
+donate {m} to {x}
+@want to support {x} with {m}
+{m} for the new church roof
+help out the food bank
+{x} needs money for the playground
+@instead flowers, {m} to {x}
+chip in for {x}
+sponsor {p}'s run with {m}
+a little something for the animal shelter each month
+put {m} in the pot for {x}
+@want to do some good with {m}
+{p} is running for charity, back them with {m}
+I wish to make a contribution of {m} to {x}
+find a place in {x} from {d} to {y} for {n} people
+@want to go to {x} from {d} to {y}
+{n} of us @want beds in {x} on {d}
+somewhere to sleep in {x} for {n}
+a weekend in {x} for two
+what is free in {x} over {d}
+a cottage near {x} where the dog can come
+rooms in {x} under {m} a night
+{x} with the kids, first week of {d}
+@want a hotel in {x} tonight
+any campsites near {x} with space on {d}
+where can {n} people stay in {x}
+{n} nights by the sea from {d}
+choose {d} to {y} as the dates	choose {d} to {y}
+we arrive on {d} and leave on {y}
+{d} until {y}
+{n} nights from {d}
+we would come on {d} and go home on {y}
+just one night, {d}
+our holiday starts on {d}
+coming {d}, going {y}
+out on {d}, back on {y}
+how about {d} to {y}
+any weekend in {d}
+it has to be the school holidays, {d} to {y}
+we would be staying from {d} through {y}
+change the number of guests to {n}
+there will be {n} of us
+{p} is coming too
+my sister @nocome, so we are only {n}	so we are only {n}
+we are bringing the baby
+{n} adults and two children
+one more person, please
+it is just me now
+the dog is coming along
+the table is for {n}, not four	the table is for {n}
+{p} dropped out
+I put two but we are {n}
+{n} tickets, {p} wants to see it as well
+ask to book {x} from {d} to {y}
+@want to stay at {x} from {d} to {y}
+would {p} let us have {x} on {d}
+@want to hire the village hall on {d}
+@can get {x} for {n} people on {d}
+see if {x} will take us
+put in for {x} from {d}
+tell the owner @want {x} for {d}
+would {x} be free for our party on {d}
+check with {p} whether {x} is okay for {n} nights
+@want to use the meeting room on {d}, {t} to {y}
+is it possible for our club to use {x} on {d}
+we would be interested in {x} from {d} to {y}
+book {x} at once for {d} to {y}
+we will take {x}
+{x} is perfect, get it before it @out
+lock in {x} for {d}
+no waiting, @want {x} for certain
+a room at {x} for {d}, please
+grab the last seats to {x}
+{x} from {d} to {y}, all sorted today
+two tickets to {x} on {d}
+{x} for {n} nights, done deal
+snap up {x}
+put us down for {x} on {d}
+@want a pitch at {x} for {d}
+find my booking for {x}
+I booked {x} but can not see it anywhere	I booked {x}
+@notyet reservation for {x}
+I have got a confirmation number, {n}
+did our booking for {d} go through
+what have I actually booked at {x}
+I booked without an account, how do I get back to it
+look up {n} under {p}
+bring up our trip to {x}
+when was our table for again
+I can not find the email about {x}
+are we really down for {x} on {d}
+@want to check the details of my stay at {x}
+change the booking for {x} to {d}
+@want come on {d}
+something came up, {x} has to be another day
+can {x} be moved to {d}
+@want to stay one night longer at {x}
+@want the later train
+I got the wrong day for {x}
+@can have a bigger room at {x}
+our flight was changed, so we get there on {d}
+{x} a week later, please
+the table should be for {t}, not earlier
+the name on my ticket is spelt wrong
+push {x} back to {d}
+cancel the booking for {x}
+we @nocome {x}
+{p} @ill, we have to call off {x}	we have to call off {x}
+we @nocome to {x} @afterall
+@can get @out {x} without paying
+give up our room at {x}
+our plans fell through for {d}
+I will @nomore the table on {d}
+tell {x} we @nocome
+I booked {x} for the wrong day, get rid of it	I booked {x} for the wrong day
+my train on {d} is no use to me now
+somebody else can have my spot in {x}
+the trip to {x} is off
+add a bag for {p} to the trip
+i am travelling with a big suitcase
+hand luggage will not be enough
+{p} needs to check in a case
+my case is too heavy for the cabin
+@want my bike on the plane
+{n} kilos of luggage for {p}
+we have got more stuff than last time
+@can take skis on the flight to {x}
+there is a pushchair coming with us
+only a rucksack is included, @want more
+two more pieces of luggage on the way back
+we each @want a case in the hold
+add breakfast to the stay
+@want to eat there in the morning
+is breakfast included, if not @want it	is breakfast included
+{n} breakfasts, please
+half board would be better
+@nomore to hunt for a cafe every morning
+{p} and I will have breakfast at the hotel
+all meals in, please	all meals in
+@want dinner at the hotel as well
+a cooked breakfast on {d}
+@nomore to cook on holiday
+coffee and rolls in the morning would be nice	rolls in the morning would be nice
+we will be taking breakfast on all {n} days
+add insurance to {x}
+what if I get @ill before {d}
+@want my money back if we can not go
+cover {x} in case it breaks
+in case {p} @ill before the trip
+@nomore to pay if I scratch the hire car
+{x} is fragile, what if I drop it	{x} is fragile
+@want able to pull out for any reason
+{x} should be @paid against theft
+I would sleep better if {x} was insured
+better safe than sorry with {x}
+if the trip falls through @nomore to lose {m}
+@want @paid for illness and accidents
+add the extra {x} to the stay
+we are coming by car and @want somewhere to park
+the baby needs a cot
+@can stay in the room until {t}
+@want bedding and towels
+a high chair would be great
+could someone pick us up at the station
+@want a bottle of wine in the room
+@want the sauna one evening
+the van needs a plug at the pitch
+bikes for {n} people while we are there
+a bed for {p} in our room
+my mother uses a wheelchair, they should prepare for that
+choose the seats {x}
+{p} and @want to sit together
+a window seat for me
+somewhere near the front
+@want more leg room
+not next to the toilets, please
+{n} places side by side in the stalls
+@want {x}, if it is still free
+put the kids next to me
+@can sit further back in the cinema
+somewhere quiet on the train, with a table
+do not put me in the middle
+where on the plane are we, @can change that
+check in for {x}
+my flight to {x} is tomorrow
+@want to skip the queue at the airport
+i am flying on {d}, sort out the formalities
+do the paperwork for {x} before we get there
+fill in the registration for the hotel
+i am here for my {t} appointment
+we have arrived, what do we do now
+get me ready for boarding
+@nomore to stand in line at the desk
+i am at the gym, let them know
+they sent me a form to fill in before we reach {x}
+I wish to register my arrival at {x}
+get the ticket for {x}
+what do I show at the door of {x}
+@want something to get into {x}
+the conductor will @want my ticket
+@notyet the code they scan
+I @paid for {x} but never got anything	I @paid for {x}
+have {x} on my phone, ready to show	have {x} on my phone
+{p} needs the paper for {x}, on a sheet to print	{p} needs the paper for {x}
+I can not find the email with the tickets
+pull up my boarding card
+we are at the entrance, quick, the tickets
+my phone dies all the time, @want {x} on paper	@want {x} on paper
+they will not let us in without the voucher for {x}
+write to the host of {x}
+ask {p} where the key is
+tell the people at {x} we @late
+@want the door code for {x}
+let {p} know we are bringing a dog
+does {p} have a cot for the baby
+the wifi at {x} will @broken, who do I tell	the wifi at {x} will @broken
+@can park outside {x}, someone must know	@can park outside {x}
+how do we get into {x}
+say thank you to {p} for {x}
+find out from {p} whether there is a hairdryer
+I have left my jumper at {x}
+I have an enquiry for the owners of {x}
+say that we arrive at {t}
+we will be there around {t}
+our train gets in at {t}, so a bit later	our train gets in at {t}
+we @nocome before {t}
+tell them it @late, about {t}
+our plane lands at {t}
+stuck in traffic, more like {t}
+can someone let us in at {t}
+we will get there after the desk closes
+expect us at {t}
+we are coming in on the {t} ferry
+@can turn up early, around {t}
+our estimated time of arrival is {t}
+add {p} as a traveller
+{p} is coming on the trip as well
+{p} needs a ticket too
+i am booking for {p} and me
+the second seat is for {p}
+there is one more passenger, {p}
+my wife travels with us, she is called {p}	she is called {p}
+save {p}'s details so I do not have to type them each time	save {p}'s details
+I always travel with {p}
+{p}, born {d}, flies with me
+{p} joins us from {x} on
+put {p} on the booking
+{p} will be accompanying me
+split the payment with {p}
+{p} pays half
+@nomore to pay @all up front
+{p} and I each pay our own part
+can {p} put some of it on their card
+half on my card, half on the other
+{n} of us are paying for this
+we are going Dutch
+{p} pays for their own ticket
+let {p} pay a part of {x} directly
+I can only put {m} on this card
+separate bills, please
+the whole class is chipping in for {x}
+see the house rules of {x}
+@can smoke at {x}
+are dogs welcome at {x}
+@can have a party there
+when do we have to be quiet at {x}
+what are not we allowed to do at {x}
+by when do we have to be out
+are children allowed at {x}
+do we have to strip the beds
+@can bring visitors to {x}
+anything I should know before we stay at {x}
+what are the dos and don'ts at {x}	don'ts at {x}
+is there a curfew at {x}
+see all photos of {x}
+what does {x} look like inside
+@want the bathroom at {x}
+got any more pictures of {x}
+is the garden as nice as they say
+@want a closer look at {x}
+@can see {x} from the back
+there is only one picture of {x}, @notyet the rest	there is only one picture of {x}
+let me have a nose around {x}
+how big does the kitchen look
+photos from people who have been to {x}
+show me round {x}
+@want to view the rooms before deciding on {x}
+see {x} on the map
+where exactly is {x}
+how far is {x} from the beach
+is {x} anywhere near the station
+what is around {x}
+which part of town is {x} in
+show me the ones near {y}
+is {x} in the middle of nowhere
+what street is {x} on
+is there a supermarket close to {x}
+@want see them by area than in a list
+I have never heard of {x}, @notyet that	I have never heard of {x}
+in what area is {x} situated
+get directions to {x}
+how do I get to {x}
+what is the best way from {y} to {x}
+@can walk to {x} from here
+how long is the drive to {x}
+which bus goes to {x}
+i am lost, @want at {x} by {t}	@want at {x} by {t}
+how do we find {x}
+is there a train from {y} to {x}
+where do I turn off for {x}
+take me to {x}
+i am at {y}, which way now
+what is the quickest route to {x}
+add the place {x} to the list {y}
+@want to go to {x} one day
+keep {x} for our trip to {y}
+{x} looks lovely, remember it
+put {x} with the others for {y}
+let us not forget {x}
+{x} is one for the bucket list
+shortlist {x} for {y}
+{p} told me about {x}, note it
+collect the nice cafes in {y}
+if we are ever in {y}, we must see {x}
+I like this one, but i am still looking
+{x} could be something for {y}
+plan a route from {x} to {y} via {q}
+we are driving from {x} to {y} with a stop in {q}
+what is the nicest way from {x} to {y}
+a bike ride of {n} miles around {x}
+I have to go to {x}, then {y}, then back
+on foot from {x} to {y} in {n} days
+@want in {y} by {t}, when do we set off
+without motorways to {y}, please
+a day out with three stops
+a run of {n} miles from my front door
+{x}, {y} and {q} in one day, how
+which connection gets me to {y} before {t}
+how long would {x} to {y} take with a break in {q}
+share the trip to {x} with {p}
+{p} should see where we are going
+let {p} know when I get home
+send {p} our plans for {x}
+{p} wants to follow where I am
+{p} is coming to {x} too, let them see @all	{p} is coming to {x} too
+so {p} knows which train i am on
+my mum worries, let her see where my taxi is
+pass the {x} plans on to {p}
+{p} needs the address and times for {x}
+@want to plan {x} together with {p}
+keep {p} in the loop about {x}
+{p} should have a copy of our itinerary
+get a ride to {x} at {t}
+@want a taxi to {x} at {t}
+how do I get home from {y} tonight
+someone pick me up from {y}
+a cab to the airport, {t}
+we have missed the last bus
+get {p} a car from {y}
+@want wheels to {x}
+it is pouring, i am not walking to {x}
+pick us up at {y} around {t}, there are {n} of us
+call me a minicab
+I have had a drink, so I can not drive home
+I require transport to {x} on {d} at {t}
+report a problem with the place {x}
+the heating at {x} @broken
+{x} is filthy
+there is no hot water in {x}
+{x} is nothing like the pictures
+we can not get in, the code @wrong
+there are bugs in the bed at {x}
+{x} stinks of smoke
+nobody is here to give us the key
+the shower at {x} is leaking
+this is not the flat we booked
+we can not sleep at {x}, it is so loud	we can not sleep at {x}
+the apartment lacks half of what they promised
+rate the stay at {x} with {n} stars
+{x} was lovely, tell everyone
+we had a great time at {x}
+never again {x}
+{n} stars for our week at {x}
+{x} was clean but noisy
+the breakfast at {x} was awful and people should know
+they asked how it was at {x}
+{x} deserves top marks
+warn others about {x}
+give {x} a good write-up
+leave {p} a few nice words about {x}
+we would go back to {x} any time, let them know
+rate the driver {p} with {n} stars
+{p} drove really well
+{n} stars for the driver
+the taxi man was rude
+the courier was so kind, say something nice
+{p} drove like a maniac
+the driver got lost twice
+{p} was on the phone all the way
+a thumbs up for {p}
+@want to praise the delivery guy
+good company in the car, that {p}
+the one who brought the food was great
+smooth ride with {p}, {n} @out five
+give {p} a tip of {m}
+{p} was great, {m} extra for them
+{m} for the driver
+something on top for {p}
+round the bill up to {m}
+{p} carried it up four floors, that deserves a bit more
+{n} percent for the waiter
+keep the change, make it {m}
+a little thank you for {p}
+I have got no cash on me for {p}
+leave {n} percent on the bill
+the service was lovely, let them have {m}
+something for the band, {m}
+add the card {x}
+I @change bank card, use that from now on
+my old card @out, here is the new one
+@want to pay with a different card in future
+remember my card for next time
+@nomore to type my card in every time
+put my work card on the account
+it says there is no card on my account
+link my bank card to the app
+save {p}'s card on here
+@want {x} on file
+{x} is not in my wallet yet
+my bank sent me a new one, the number @change
+remove the card {x}
+my old card is still on there
+that card does not exist any more
+@nomore them to have my card details
+forget my card ending in {n}
+{p}'s card should not be on my account
+{x} @out, get it off
+I do not trust this shop with my card
+my ex's card is still saved
+stop keeping my card on file
+unlink my bank card
+clear out the cards @nomore
+there are two of the same card in my wallet
+add the address {y}
+I have got a second home at {y}
+parcels should be able to go to my work as well
+{p} lives at {y}, save that	{p} lives at {y}
+I @change to {y}
+I send things to {p} a lot, keep the address
+the office is at {y}, put that in	the office is at {y}
+i am at {y} for the summer
+my new place is not in the list
+@want to send presents straight to {p}
+note down {y} for next time
+our club has new premises at {y}
+they only have my old address
+make {y} the main address
+@all should go to {y} from now on
+I always @want my parcels at {y}
+it keeps picking my old address
+{y} first, please
+{y} unless I say otherwise
+why does it always choose the wrong address
+{y} is where I live now
+put {y} at the top of my addresses
+send all my orders to {y} in future
+{y} should be the one that is already ticked
+my usual address is {y}
+{y} is to be used for all deliveries
+change the payment method to {x}
+take it from {x} @instead
+@nomore my old card for {y} any more
+my bank @change, charge the new one
+the payment failed, try {x}
+@want {y} to come off a different card
+they should collect the money from {x} from now on
+my card for {y} has expired
+pay {y} with my other card
+@want pay by direct debit than by card
+bill my work card for {y} @instead
+that account is about to be closed, use {x}
+please debit {x} for {y} in future
+play {x}
+put {x} on
+@want to hear {x}
+let us have some {x}
+i am in the mood for {x}
+@can watch {x} now
+stick {x} on for the kids
+@want listening to {x}
+get {x} going
+give me {x} while I do the ironing
+how about a bit of {x}
+{x} on the telly, please	{x} on the telly
+start {x} from the beginning
+pause {x}
+hold it there
+stop {x} for a second
+someone's at the door, hang on
+@want a quick loo break
+wait, wait, stop it
+freeze {x} while I get the phone
+do not go on without me
+quiet for a moment, I have got a call
+bathroom break, stop the movie
+dinner's ready, stop {x} there	stop {x} there
+give me a minute, hold {x}
+I will be right back, do not let {x} run on	do not let {x} run on
+skip to the next track
+not this one, something else
+i @ill of this song
+what else have you got
+get me past this track
+I have heard this one too often
+on to the following episode
+move along, please
+I do not @want this one
+the one after this, please
+@have seen this episode
+next song please
+ugh, skip it
+go back to the previous track
+one back, please
+that last song again
+I liked the one before
+back to the one we just had
+oops, I skipped too far	I skipped too far
+I did not @mean to skip that
+the song before this one
+yesterday's episode, not this one
+hang on, I wanted the earlier one	I wanted the earlier one
+what was that lovely one just now
+@can have the last one again
+go to the track before
+repeat {x}
+play {x} over and over
+keep {x} going round
+loop {x}
+I could hear {x} all day
+{x} on a loop, please	{x} on a loop
+when {x} is over, start it again
+same song again and again
+the baby only sleeps when {x} keeps going
+let {x} run in circles
+never let {x} end
+{x} until I say stop
+@want {x} on repeat all evening
+shuffle {x}
+play {x} in any old order
+mix up {x}
+surprise me with something from {x}
+{x} in random order
+not always the same order, please
+jumble {x} up
+@nomore which song comes next
+{x}, all mixed up
+it always starts with the same song
+let chance pick from {x}
+{x} on random, thanks	{x} on random
+just throw @all from {x} together
+turn the volume up
+I can not hear a thing
+louder, please
+it is too quiet
+crank it up
+a bit more volume
+grandad can not make out what they are saying
+turn it up a notch
+give me more sound
+i am in the kitchen and can not hear it
+we can barely hear {x}
+full blast, please
+could you make it louder
+turn the volume down
+that is too loud
+not so loud, please
+the neighbours will complain
+the baby's asleep, keep it low	the baby's asleep	keep it low
+a bit softer
+bring the noise down
+ouch, my ears
+just quietly in the background
+I can not hear myself think
+half as loud would do
+it is blasting at me
+tone it down a little
+mute the sound
+no sound, please
+kill the sound
+i am in a meeting, silence it
+pictures yes, noise no
+make it silent
+hush now
+i am on the train without headphones
+cut the audio
+not a peep @out it
+that jingle is getting on my nerves
+shut it up
+sound off, i am in the library
+turn the sound back on
+why is there no sound
+I can see it but not hear it
+give me the audio again
+the video @out dumb
+I have got my headphones in now
+let me hear {x} again
+bring the sound back
+it is playing but nothing comes out	nothing comes out
+they are moving their lips and I hear nothing	they are moving their lips	I hear nothing
+stop being silent
+meeting's over, sound on
+where has the music gone
+play {x} faster
+he talks so slowly
+{x} drags on, get it moving	{x} drags on
+I have not got all evening, double speed
+one and a half times, please
+{x} at {n} times the speed
+this lecture is putting me to sleep
+can {x} go a bit quicker
+@want through {x} by bedtime
+hurry {x} along
+the narrator is too slow for me
+speed {x} up
+rush me through {x}
+play {x} slower
+they speak too fast for me
+I can not keep up with {x}
+half speed, please
+i am learning the steps, not so fast
+my French is not that good, give me time
+{x} at {n} times the normal speed, I can not follow	{x} at {n} times the normal speed
+let me hear {x} word by word
+it sounds like chipmunks
+i am practising the guitar part, drop the tempo
+back to normal speed
+slow {x} down
+he rattles it off, I can not take notes
+jump ahead {n} seconds in {x}
+skip this boring bit
+let us get to the good part
+past the adverts, please
+go on to minute {n}
+no @want for the opening credits
+take me to {t} in {x}
+wind it on a bit
+I know this scene, move on
+fast forward a little
+spare me the waffle at the start of {x}
+straight to the chorus
+move {x} on by {n} seconds
+go back {n} seconds in {x}
+what did she just say
+I missed that bit
+play that last line again
+I dozed off, take me back
+wind it back to {t}
+let me hear that once more
+I did not catch the name
+sorry, I was talking, run that again
+back up a few seconds
+rewind {x} a little
+say that again
+to the start of {x} again
+play {x} next
+{x} should come after this one
+when this song is over @want {x}
+{x} straight after this
+bump {x} to the front of the queue
+then {x}, before anything else
+{x} gets to go first after this
+once this finishes, on with {x}
+squeeze {x} in before the rest
+let {x} be the next one
+the kids @want {x} right after this
+do not stop this, but {x} is up after it	but {x} is up after it
+follow this up with {x}
+add {x} to the queue
+{x} can come on later
+line up {x}
+@afterall these @want {x}
+{x} as well, whenever it is its turn
+stack {x} behind the others
+have {x} waiting
+@nomore to stop this, but {x} later	but {x} later
+get {x} in line
+{x} for later tonight
+tack {x} on at the end
+can the party hear {x} at some point
+keep it coming with {x}
+add {x} to the playlist {y}
+{x} belongs on {y}
+{x} would go well with {y}
+this song is perfect for {y}
+get {x} onto {y}
+chuck {x} in {y}
+{y} needs {x}
+keep this track in {y}
+{x} is one for {y}
+the whole album {x} can go on {y}
+drop this one into {y}
+@want to dance to {x}, so on {y} with it
+{y} is not complete without {x}
+take {x} off the playlist {y}
+{x} does not fit on {y}
+i @nomore {x}, get it off {y}
+no more {x} on {y}
+{x} ruins the mood on {y}
+{y} is better without {x}
+who put {x} on {y}, get rid of it	who put {x} on {y}
+{x} is on {y} twice
+lose {x} from {y}
+kick {x} @out {y}
+@nomore {x} at the party, off {y} with it
+every time {x} comes up in {y} I skip it
+{x} has outstayed its welcome on {y}
+make a playlist called {x}
+@want songs for {x}
+let us collect music for {x}
+put together some tunes for {x}
+a mixtape for {x} would be nice
+@want my own list of songs, {x}
+somewhere to gather my running songs
+@want music for the wedding, call it {x}	call it {x}
+i am starting a collection of songs named {x}
+a new list for the car ride, please
+@can have a party mix named {x}
+the choir pieces should all be together under {x}
+the gym class needs its own set of tunes, {x}
+like {x}
+I love {x}
+{x} is great
+{x} is a keeper
+{x} made me smile, let them know	{x} made me smile
+i am a fan of {x}
+{x} deserves a heart
+thumbs up for {x}
+more songs like {x}, please	more songs like {x}
+show {p} that I enjoyed {x}
+a big fat heart for {x}
+yes, {x}, that is my kind of thing
+cute, {x}, let {p} know I think so
+dislike {x}
+{x} is rubbish
+I can not stand {x}
+@nomore {x} again
+thumbs down for {x}
+{x} is not my thing
+do not give me stuff like {x}
+spare me {x}
+{x} is awful, show me less of that	{x} is awful
+not a fan of {x}
+ugh, {x}, no thanks
+{x} is garbage
+why do they always offer me {x}
+turn on the subtitles in {x}
+I can not follow what they are saying in {x}
+{x} with the words underneath
+i am hard of hearing
+words on the screen, please
+@want to read along with {x}
+they mumble, @can have text
+{x} in the original with {y} text below
+no sound on the train, so @want to read it
+the accents in {x} are hard to follow
+@want {y} subs for {x}
+put captions on
+what are they singing, show me the words
+turn off the subtitles in {x}
+the words are in the way
+I understand {x} fine without the text
+get rid of the writing at the bottom
+no captions, thanks
+why is there text all over {x}
+@nomore to read along
+lose the subs
+the text covers half the picture
+those captions are distracting
+i am practising my Spanish, no reading along
+{x} without the words below
+the captions lag behind, @want do without
+change the audio language of {x} to {y}
+{x} in {y}, please
+I do not understand a word of {x}, have it in {y}
+@can hear {x} in {y}
+the kids @want {x} in {y}
+the original, not the dubbed one
+why are they all speaking {y}
+@want the real voices
+switch {x} over to {y}
+have they got {x} spoken in {y}
+{y} voices for {x}
+granny only speaks {y}, so {x} in {y} for her
+@want the original soundtrack for {x}
+change the picture quality of {x} to {y}
+{x} is all blurry
+the picture keeps stuttering
+@want {x} nice and sharp
+{x} is eating up my data
+best picture you have got
+{x} in HD
+it looks as if it was filmed through a sock
+it stops and loads all the time
+{x} in {y} quality, please	{x} in {y} quality
+our internet out here is slow, make {x} lighter
+pixels everywhere, can it be crisper
+lower the resolution so {x} stops freezing
+show {x} in full screen
+{x} is tiny, make it bigger	{x} is tiny
+blow {x} up
+@want {x} large
+get rid of @all around {x}
+use the whole monitor for {x}
+{x} as big as it gets
+I can hardly see {x}
+cinema mode for {x}
+{x} should fill the screen
+{x} big, nothing else
+I have not got my glasses, make {x} huge	make {x} huge
+the back row of the class can not see {x}
+continue watching {x}
+where was I in {x}
+pick up {x} where I left off
+let us finish {x}
+we fell asleep halfway through {x}
+back to {x}
+I only saw half of {x}
+carry on with {x}
+the rest of {x}, please	the rest of {x}
+I still @out bit of {x}
+which episode of {x} were we on
+I never got to the end of {x}
+on with {x}, same place as last night
+put {x} on the watch list
+@want {x} some time
+{x} sounds good, maybe at the weekend	{x} sounds good
+do not let me forget {x}
+{x} for a rainy day
+{p} told me about {x}, keep it for later	{p} told me about {x}
+no time now, but @want to watch {x}	but @want to watch {x}
+{x} is on my to-watch pile
+we should watch {x} one evening
+remember {x} for movie night
+{x} for the long flight
+everyone is talking about {x}, I will @want it	everyone is talking about {x}
+{x} is not out yet, but @want to catch it
+mark {x} as watched
+@have seen {x}
+{x} was on telly last week, saw it there	{x} was on telly last week
+I know {x}, stop offering it
+we finished {x} at {p}'s place
+saw {x} at the cinema
+I saw {x} years ago
+I already know how {x} ends
+episode {n} of {x}, seen	episode {n} of {x}
+heard {x} in the car already
+no @want to show {x} as new
+{x} is done, what comes after it	{x} is done
+cross {x} off, saw it on the plane	cross {x} off
+set a sleep timer for {n} minutes
+i am off to bed, turn it off in {n} minutes	turn it off in {n} minutes
+stop when I have nodded off
+switch off after this episode
+I always fall asleep to this
+let it run for {n} minutes, then quiet	let it run for {n} minutes
+it should not play all night
+stop playing at {t}
+the kids may listen for half an hour, then lights out
+go quiet after this chapter
+{n} more minutes, then silence	{n} more minutes
+play something till I drop off
+my daughter listens in bed, it should stop by itself after {n} minutes	it should stop by itself after {n} minutes
+cast {x} to {y}
+put {x} on the big screen
+@want {x} on the telly, not on my phone
+let us all watch {x} on {y}
+{x} should come @out the kitchen speaker
+throw {x} onto {y}
+play {x} through {y}
+the others can not see it on my laptop
+beam {x} to {y}
+use {y} for the sound
+get {x} up on the TV
+{x} in the living room, please
+the screen in the club room should show {x}
+upload the photos of {x}
+my holiday pictures should be in here
+get the pictures off my phone onto this
+I took some snaps of {x}
+here are the photos from {x}
+put the {x} pics up in {y}
+I have got {n} pictures for you
+grandma wants to see the photos of {x}
+bring in my pictures from the camera
+@want to show everyone the {x} photos
+all the shots from {d} @want to go online
+the club page needs our photos of {x}
+back up my snaps of {x}
+make an album called {x}
+@want the {x} pictures together in one place
+@all from {x} in one album
+the {x} photos deserve their own place
+somewhere for all the pictures of {p}
+bundle up the pictures from {d}
+can the {x} photos have their own page
+gather the best shots of {x}
+our snaps from {x} are all over the place, collect them	our snaps from {x} are all over the place
+start something for the {x} pictures
+an album just for {p}'s first year
+@want a place for photos of the garden, name it {x}	name it {x}
+the school fete photos should be findable under {x}
+add {x} to the album {y}
+{x} goes in {y}
+the pictures of {x} belong in {y}
+{y} @nocome {x}
+stick {x} in the {y} album
+{x} is a nice one for {y}
+the best ones should be in {y}
+sort {x} in with the {y} ones
+@want {x} to show up in {y}
+{p} should find {x} in {y}
+file {x} under {y}
+pop these snaps into {y}
+{x} was taken on the same day, so {y}
+take {x} @out the album {y}
+{x} should not be in {y}
+{x} does not belong with the {y} pictures
+I look dreadful in {x}, not in {y} please
+{y} without {x}
+keep {x}, but not in {y}
+{x} slipped into {y} @mistake
+weed {x} @out {y}
+{x} is from a different holiday, @out {y}
+there are too many in {y}, drop {x}
+{p} does @nomore {x} shown in {y}
+{x} spoils {y}
+how did {x} get into {y}, it is got nothing to do with it	how did {x} get into {y}
+write the caption {q} under {x}
+say who is in {x}
+under {x} it should say {q}
+people should know what {x} shows
+{x} needs a few words
+tell the story behind {x}
+put {q} below {x}
+there is no text with {x} yet
+describe {x} for the others
+explain {x} in a line
+{q}, that is what goes with {x}
+nobody will know where {x} was, so add {q}
+the names of everyone in {x} should be with it, {q}
+change the title of the photo {x} to {y}
+{x} is a silly name for this picture
+this photo should be called {y}
+{x} still has that number for a name
+give {x} a proper name
+{y} would suit {x} better
+the picture is labelled wrong, it is {y}
+no one knows what {x} means, make it {y}
+it says {x} but it is really {y}
+let us name this one {y}
+the heading over {x} should be {y}
+@want call {x} {y}
+the file is called {x}, which tells you nothing, {y} is better
+change the date of the photo {x} to {d}
+{x} was taken on {d}, not today	{x} was taken on {d}
+the camera clock @wrong
+{x} shows up in the wrong year
+{x} is an old picture from {d}
+the scan of {x} says today, but it is from {d}
+{x} is @out order in my timeline
+this one dates from {d}
+{x} belongs with the ones from {d}
+the day on {x} @wrong
+that was our wedding, {d} at {t} to be exact
+we forgot to set the camera, {x} was {d}
+granddad's old slides, {x} must be from about {d}
+change the place of the photo {x} to {y}
+{x} was taken in {y}
+that was not at home, it was {y}
+the map puts {x} in the wrong spot
+{x} has no place yet, we were in {y}
+this beach is in {y}
+{x} is from our trip to {y}
+it thinks {x} is somewhere else, it is {y}
+pin {x} to {y}
+@want {x} on the map at {y}
+{x} shows {y}, please note that	{x} shows {y}
+it was at {y} that we took {x}
+no, not there, {x} was over in {y}
+say that {p} is in the photo {x}
+that is {p} in {x}
+the one on the left is {p}
+{x} shows {p}
+this face is {p}
+who is that in {x}, it is {p}
+{p} is the baby in {x}
+put {p}'s name on {x}
+that is not my brother, it is {p}
+I recognise {p} in {x}
+{p} is standing at the back of {x}
+tag {p} in {x}
+the little girl next to me is {p}
+mark the photo {x} as a favourite	mark the photo {x}
+{x} is the best picture of all
+I love this shot of {x}
+{x} is one for the wall
+@want to find {x} again quickly
+{x} gets a star
+@out all of these, {x}
+{x} is gorgeous, keep it handy	{x} is gorgeous
+that one's lovely, star it
+{x} goes with my best pictures
+this one of {p} is precious
+a heart on {x} please, so I spot it	a heart on {x} please
+if I could only keep one, it would be {x}
+hide the photo {x}
+nobody needs to see {x}
+@nomore {x} popping up
+keep {x} @out sight
+{x} is private
+the kids should not stumble over {x}
+@nomore reminded of {x}
+{x} makes me sad, put it away	{x} makes me sad
+do not delete {x}, just do not show it	do not delete {x}
+{x} is embarrassing, tuck it away	{x} is embarrassing
+leave {x} @out the main view
+{x} is only a receipt, not with my photos please	{x} is only a receipt
+my mother-in-law is looking through my pictures, {x} had better not be there	{x} had better not be there
+crop {x}
+cut off the edge of {x}
+there is too much sky in {x}
+get that stranger @out the side of {x}
+just the face from {x}
+{x} should be square
+I only @want the middle of {x}
+the finger in the corner of {x} must go
+{x} has a lot of empty wall
+take a bit off the left of {x}
+tighter around {p}, please
+you see too much of the table in {x}
+trim {x}
+rotate {x}
+{x} is lying on its side
+{x} is upside down
+I have to tilt my head to see {x}
+the right way up, please
+{x} is sideways
+{x} should be upright
+the scan came out the wrong way round
+{x} is standing on its head
+a quarter turn for {x}
+everyone in {x} is lying down, they were standing	everyone in {x} is lying down
+turn {x} round
+page {n} of {x} is the wrong way up
+undo the edits to {x}
+@want the original {x} back
+{x} looked better before
+I have messed up {x}
+put {x} back to how it was
+all the filters off {x}
+those colours on {x} are horrible, forget it	those colours on {x} are horrible
+{x} the way the camera took it
+{x} without my changes
+I cropped too much off {x}
+start again with {x}
+that filter @wrong
+go back to the untouched {x}
+show {x} as a slideshow
+let {x} run by themselves
+sit back and watch {x}
+{x} one after another, please	{x} one after another
+@nomore to click through all of {x}
+a picture show of {x} for the family
+flick through {x} for me
+run the pictures from {x} at granny's party
+every few seconds the next picture
+all of {x} in a row on the big screen
+can {x} change by itself while we eat
+let everyone enjoy the {x} photos on the TV
+hands free, one picture of {x} at a time	one picture of {x} at a time
+write a mail to {p}
+{p} should hear from me
+drop {p} a line
+tell {p} by e-mail that {q}
+@want in touch with {p}
+{p} is waiting for a message from me
+shoot {p} an email about {x}
+ask {p} by mail whether {q}
+I have not written to {p} for ages
+a few lines to {p} about {x}, copy to {y}	a few lines to {p} about {x}
+the landlord has to know about {x}, in writing
+kindly inform {p} that {q}
+e-mail {p} about {x}
+answer the mail from {p}
+{p} is waiting for an answer
+write back to {p}
+get back to {p} about {x}
+tell {p} yes
+{p} asked me something in that mail
+I owe {p} an answer
+say {q} to {p}'s mail
+{p} wrote to me, respond with {q}	{p} wrote to me
+{x} needs a response
+thank {p} for the mail about {x}
+let {p} know I got it and that {q}	let {p} know I got it
+what {p} asked, the answer is {q}	what {p} asked
+answer everyone on {x}
+@all should get my answer
+everyone on {x} needs to know that {q}
+tell @all that {q}
+not just {p}, everybody
+let the whole group know {q}
+all the parents on {x} should see this
+answer {x} so that no one is left out
+keep everybody in the loop on {x}
+say {q} to all who got {x}
+write back to the entire committee about {x}
+respond to everybody at once
+whoever was copied in on {x} gets the same answer
+forward {x} to {p}
+{p} should see {x} too
+pass {x} on to {p}
+{x} is really @mean for {p}
+let {p} read {x}
+{x} might interest {p}
+{p} needs a copy of {x}
+{p} asked for that mail about {x}
+hand {x} on to {p}
+{p} never got {x}
+this one is for {p}, not me
+{x} came to me @mistake, it is {p}'s
+let {p} have {x}, with a note that {q}	let {p} have {x}
+send the mail to {p} later, on {d} at {t}
+{p} should not get it before {d}
+it is midnight, {p} can have it in the morning
+hold the mail to {p} until {d}
+let it go out at {t} on {d}
+it is a surprise, not before {d}
+write it now, post it {d}
+{p} gets it on the birthday itself
+not now, {d} at {t}
+have it land in {p}'s inbox at {t}
+do not send it yet, wait until {t}
+time it for {d}
+it is Sunday, my boss needn't see it until Monday
+save the mail to {p} as a draft	save the mail to {p}
+I will finish the mail to {p} later
+do not send it to {p} yet
+keep what I have written so far
+I have to go, leave the mail to {p} as it is	leave the mail to {p}
+put the letter to {p} aside
+the mail to {p} is not ready
+@want to sleep on it first
+hold on to my text for {p}
+half done, keep it
+just store it, no sending
+i @nocome a number for {p}'s mail, park it	i @nocome a number for {p}'s mail
+my train's here, I will write the rest to {p} tonight	I will write the rest to {p} tonight
+attach {x} to the mail
+{x} has to go with it
+put {x} in the mail
+{p} needs the file {x} too
+I forgot to put {x} with it
+send {x} along
+{x} should be in there as well
+the letter is no use without {x}
+{p} asked for {x} as a PDF	{p} asked for {x}
+pop {x} in with the message
+there is no file with it yet, take {x}
+here is the scan of {x}, it belongs to the mail	here is the scan of {x}
+include {x}, please
+mark {x} as unread
+I have @nomore {x} yet
+{x} should be bold again
+@want to look at {x} again later
+pretend I have not seen {x}
+leave {x} as new
+I opened {x} @mistake
+{x} must not get lost among the read ones
+keep the dot on {x}
+I have only skimmed {x}
+act as if {x} had just come in	if {x} had just come in
+my husband has not seen {x} yet, so keep it as new	my husband has not seen {x} yet
+I clicked {x} but have not got time for it now	I clicked {x}
+mark {x} as read
+I know what is in {x}
+{x} does @nomore to stay bold
+I have seen {x} on my phone
+{x} has been read
+the little dot next to {x} should go
+nothing new in {x} for me
+stop showing {x} as new
+yes, yes, I have seen {x}	I have seen {x}
+{x} is old news
+{p} told me what is in {x}, no @want to open it	{p} told me what is in {x}
+I got {x} by post as well
+tell the school I have seen {x}
+mark @all in {x} as read
+{n} new messages, and @nomore any of them
+I @out through all of {x}
+that is all old news in {x}
+get rid of that red number on {x}
+a clean slate in {x}, please	a clean slate in {x}
+i @nocome to read all that in {x}
+I was away for weeks, start {x} afresh	start {x} afresh
+no more bold lines in {x}
+the bell should stop showing a number
+clear the new ones in {x} in one go
+pretend I have read the whole of {x}
+mark {x} as spam
+{x} is junk
+I never signed up for {x}
+{x} looks like a scam
+stop {x} from landing in my inbox
+that is not a real prize, it is rubbish
+{x} is nothing but advertising
+who is sending me this crap
+{x} smells fishy
+I do not know these people, it is junk mail
+{x} is trying to trick me
+{x} belongs with the junk
+they @want my bank details in {x}, that is fake	they @want my bank details in {x}
+take {x} @out the spam folder
+{x} is not junk
+{x} landed in the wrong folder
+I was waiting for {x} and it was in spam	I was waiting for {x}
+that is a genuine mail from {p}
+{p} is no spammer
+why does {x} always end up in junk
+@want {x} in my normal inbox
+rescue {x} from the junk
+the school's mail got filtered out
+let mails from {p} through
+I know the sender of {x}, it is fine	I know the sender of {x}
+{p} swears they mailed me, it is probably sitting in junk
+move {x} to the folder {y}
+{x} goes under {y}
+{x} is cluttering my inbox, {y} is the place
+keep {x} with the {y} stuff
+sort {x} into {y}
+@want to find {x} in {y} later
+tuck {x} away in {y}
+{x} belongs with the other {y} mails
+put the letters from {p} in {y}
+@out the inbox and into {y} with {x}	into {y} with {x}
+{x} is in the wrong place, it is {y} material
+file {x} in {y}
+sweep @all about {x} into {y}
+make a folder called {x}
+@want a place for all my {x} stuff
+{x} needs its own drawer
+somewhere to keep the {x} papers
+put the things about {x} together
+my inbox is a mess, {x} should be separate	{x} should be separate
+inside {y} @want a spot just for {x}
+@want to keep {x} apart from the rest
+a new home for the {x} documents
+there is nowhere for the {x} files yet
+start a folder for {x}
+tax papers all over, give me one called {x}	give me one called {x}
+let us have a separate pile for {x}
+block mails from {p}
+@nomore {p} again
+no more mails from {p}
+{p} keeps pestering me
+{p} will not stop writing
+stop {p} from getting through
+my ex keeps e-mailing me, {p}
+whatever {p} sends, @nomore it	whatever {p} sends
+put {p} on the blacklist
+how do I keep {p} @out my inbox
+shut the door on {p}
+{p} is a nuisance, turn @all from there away	{p} is a nuisance
+I have asked {p} to stop twice, now that is it	I have asked {p} to stop twice
+snooze {x} until {d}
+{x} can wait till {d}
+not now, show me {x} again on {d}	show me {x} again on {d}
+I will deal with {x} at {t}
+I can not think about {x} today
+{x} is no use before {d}
+come back with {x} next week
+get {x} @out my face until {d}
+let {x} pop up again at {t}
+{x} later, i am busy
+bring that mail back on {d}
+{x} after the holidays, please
+ping me about {x} once i am back at my desk
+take back the mail I just sent to {p}
+oh no, that went to the wrong {p}	that went to the wrong {p}
+stop, that mail was not finished
+I did not @mean to send that to {p}
+quick, before {p} reads it	before {p} reads it
+I forgot the attachment, hold it
+{p} must not see that mail
+I pressed send too early
+@can pull back the mail to {p}
+wrong address, stop it
+that went to {p} @mistake
+unsend it, there @wrong in it
+hang on, I was not done, do not let that mail go
+set an out-of-office reply from {d} to {y}
+i am on holiday from {d} to {y}
+tell people i am away until {y}
+I will @nomore my mail next week
+anyone who writes before {y} should read {q}
+i am back on {y}, let people know
+nobody should expect an answer from me before {y}
+i am off @ill, put a notice on my mail
+we are shut between {d} and {y}, tell whoever writes
+automatic answer while i am on vacation
+i am on maternity leave from {d}, everyone who mails should hear that
+while i am gone {p} stands in for me
+gone fishing until {y}, whoever mails should get that back
+send {p} the message {q}
+tell {p} {q}
+let {p} know {q}
+ask {p} if {q}
+text {p} that {q}
+ping {p} about {x}
+{p} ought to know {q}
+say hello to {p} from me
+{p} is waiting, i @late
+give {p} a shout about {x}
+@want to chat with {p}
+write {q} in the group
+have a word with {p} about {x}
+delete the message {x}
+I should not have written {x}
+get rid of {x} before {p} sees it
+{x} went to the wrong chat
+oops, wrong group
+{x} @wrong, make it vanish
+nobody should read {x}
+wipe {x} from the chat
+I regret {x}
+{x} was @mean for someone else
+that picture I just sent has to go
+@want back what I said about {x}
+my kid was playing with the phone, that gibberish has to go
+edit the message {x} to say {q}
+there is a typo in {x}
+@mean {q}, not {x}
+{x} should read {q}
+fix what I just wrote
+I wrote the wrong time, it is {t}
+spelling mistake in my last message
+that came out wrong, make it {q}
+swap {x} for {q} in my message
+I left a word @out {x}
+autocorrect got me again, it is {q}
+{x} is not what @mean, {q} is
+scratch that, it should have been {q}
+react with {y} to {x}
+give {x} a {y}
+a {y} for {x}
+a thumbs up is enough as an answer to {x}
+{x} made me laugh, let them see
+@nomore to write anything, just a heart
+put a {y} on {x}
+show {p} I have seen {x}
+clap for {x}
+{y} under {p}'s message
+a smiley on {x} will do
+no words needed for {x}, {y} says it all
+tell {p} nice one with a little {y}
+mute the chat {x}
+{x} buzzes all day long
+{x} is driving me mad with its pings
+@nomore every message in {x}
+leave me in {x}, but quietly	leave me in {x}
+no more beeping from {x}
+silence {x} for {n} hours
+my phone never stops because of {x}
+peace and quiet from {x} until {d}	quiet from {x} until {d}
+{x} can write, just do not ring	{x} can write
+I will read {x} when @want it
+stop {x} from bothering me at work
+the class chat {x} is doing my head in
+make a group called {x} with {p}
+{p} and the others and me in one chat
+@want to write to all of us at once
+one chat for the whole family
+a chat for the trip with {p}
+get {p} together in {x}
+@want a place to plan {x}
+put {p} in a chat named {x}
+bring everyone from the team into one chat
+let us open a chat for the neighbours
+set up a room for {x}
+the parents of the class @want a chat, {x}
+start something for the {x} crowd
+ask the others the question {q}
+does anyone know {q}
+can somebody tell me {q}
+i am stuck with {x}, maybe someone can help
+has anyone here tried {x}
+what do people think about {x}
+@want advice on {x}
+put {q} to the group
+throw {q} out there
+see if anybody has an idea about {x}
+somebody in {y} is bound to know {q}
+somebody must have had this trouble with {x}
+I would be grateful for tips on {x}
+write the answer {q} to {x}
+I know the answer to {x}
+I can help with {x}
+{x}, that is easy, {q}
+tell them {q} about {x}
+{p} asked about {x}, I have had the same
+I would say {q} to {x}
+let {p} know how I solved {x}
+I have got a tip for {x}
+they @want to know {x}, it is {q}
+help {p} out with {x}
+nobody has replied to {x}, so {q}
+I went through the same with {x}, {q} fixed it
+write the comment {q} under {x}
+@want to say something about {x}
+my two cents on {x}
+tell {p} what I think of {x}
+congratulate {p} under {x}
+{q}, that is what I think about {x}
+leave a few words at {x}
+say {q} below {x}
+{x} deserves a remark
+I have got an opinion on {x}
+chip in on {x}
+let me add that {q} to {x}
+whoever wrote {x} should hear that {q}
+vote {x} up
+{x} is a good answer
+{x} helped me
+{x} deserves to be at the top
+I agree with {x}
+one point for {x}
+{x} is spot on
+{x} was really useful, show it	{x} was really useful
+more people should see {x}
+i am with {p} on {x}
+plus one for {x}
+that solved it, give {x} a point	give {x} a point
+that idea about {x} is excellent, i am behind it	that idea about {x} is excellent
+vote {x} down
+{x} is plain wrong
+{x} does not help anybody
+that is a bad answer
+{x} should sink to the bottom
+I disagree with {x}
+minus one for {x}
+{x} is nonsense
+{x} does not answer the question
+nobody should follow the advice in {x}
+{x} was no use to me
+{x} is miles off the topic
+{x} is @out date, people should not rely on it	{x} is @out date
+accept the answer {x}
+{x} solved it
+{x} did the trick
+{p}'s tip worked
+my question is settled, thanks to {x}	thanks to {x}
+{x} is the right one
+tell everyone {x} is the solution
+it works now, {p} was right
+{x} was what I was looking for
+no more answers needed, {x} works
+that is the one, {x}
+I went with {x} in the end and it is fixed	I went with {x} in the end
+case closed, {x} nailed it	{x} nailed it
+edit the post {x}
+I made a mistake in {x}
+something needs adding to {x}
+{x} @wrong any more
+correct the typo in {x}
+put an update in {x}
+{x} should say {q}
+I forgot to mention something in {x}
+the date in {x} @wrong
+reword {x}
+take that sentence @out {x}
+{x} needs fixing
+the price in {x} @change, it is {m} now	the price in {x} @change
+delete the post {x}
+@nomore {x} up there any more
+{x} was a stupid idea
+the sofa's gone, {x} can come down	{x} can come down
+take {x} down
+get {x} off the forum
+I posted {x} twice
+nobody needs to read {x} any longer
+I wish I would never posted {x}
+{x} is @out date, away with it	{x} is @out date
+pull {x}
+the kittens are all taken, no @want for {x} now	no @want for {x} now
+{x} should vanish from my page
+share the post {x} with {p}
+{p} has to see {x}
+{x} would make {p} laugh
+show {x} to {p}
+{p} @want {x}, tell them {q}	{p} @want {x}
+let {p} have the link to {x}
+{x} is just the thing for {p}
+{p} was asking about exactly this, {x}
+has {p} seen {x} yet
+pass {x} along to {p}
+{x} reminds me of {p}, they should get it	{x} reminds me of {p}
+my sister should read {x}, only her though
+@want {p} to know about {x}
+repost {x} on my own page
+spread the word about {x}
+my friends should all read {x}
+pass {x} around
+{x} is worth telling others about
+get {x} out to everybody
+{x} should be on my own page too
+the whole village should hear about {x}
+{x} ought to reach as many people as possible	{x} ought to reach
+all my followers @want {x}
+@want {x} on my wall, with {q}	@want {x} on my wall
+there is a lost cat in {x}, let everybody know	there is a lost cat in {x}
+help {x} make the rounds
+save the post {x}
+@want to read {x} again
+{x} is handy, keep it	{x} is handy
+no time for {x} now, later	no time for {x} now
+do not let me lose {x}
+{x} for the weekend
+I will @want {x} when we paint the kitchen
+put a bookmark in {x}
+hold on to {x}
+I must come back to {x}
+stash {x} away
+{x} has a tip I will @want next spring
+where do I put {x} so I find it again	where do I put {x}
+follow the topic {x}
+@want to know when there is something new about {x}
+keep me posted on {x}
+tell me when someone answers in {x}
+{x} interests me
+do not let me miss anything on {x}
+{x} is worth keeping an eye on
+more about {x} in my feed
+give me a shout when {x} gets a reply
+i am curious how {x} goes on
+let me know if anything happens in {x}
+I have got the same trouble as in {x}, keep me updated
+ping me whenever there is movement in {x}
+open a poll about {x}
+let us see what everyone thinks about {x}
+put {x} to the vote
+who wants what for {x}
+@want to know which day suits most people
+find a date for {x} that suits everybody
+the group should choose between {x} and {y}
+majority decides about {x}
+{x} or {y}, let them pick
+a show of hands on {x}
+we can not agree on {x}, everyone should have a say	we can not agree on {x}
+members should have until {d} to vote on {x}
+get everyone is opinion on {x}
+vote for {x} in the poll {y}
+i am for {x}
+{x} gets my vote
+I pick {x} in {y}
+put me down for {x}
+{x} suits me best
+my choice is {x}
+{d} works for me
+in {y} I would go with {x}
+count me as {x}
+@want {x}
+i am fine with {x} but not with the others
+a cross next to {x}, please
+renew the book {x}
+I have not finished {x} yet
+{x} is due on {d} and i am only halfway	{x} is due on {d}
+@want {x} for another two weeks
+@can hang on to {x}
+@want to keep {x} a bit longer
+{x} has to go back soon but I still @want it	{x} has to go back soon
+another fortnight with {x} would be nice
+push back the return date of {x}
+I can not get to the library before {d}
+the kids still @want {x}
+do not let {x} go overdue
+extend {x}, please
+reserve the book {x}
+@want to read {x} next
+{x} is out, put me on the list
+somebody else has {x}, @want it after them	somebody else has {x}
+can the library keep {x} for me
+@want to pick up {x} at {y}
+get {x} in for me
+{x} is always checked out
+@want {x}, is it in
+{x} for the book club, please	{x} for the book club
+have {x} put aside for me
+hold {x} for me
+I would be glad if {x} were waiting at the desk
+cancel the reservation of the book {x}
+@nomore {x} any more
+I bought {x} myself
+{p} lent me {x}, so never mind	{p} lent me {x}
+someone else can have {x}
+take me off the waiting list for {x}
+I will not be picking up {x}
+let the next one have {x}
+I have lost interest in {x}
+no @want to hold {x} for me
+changed my mind about {x}
+I ordered {x} @mistake
+the book club @change on, {x} can go to somebody else	{x} can go to somebody else
+give {x} back
+I @out {x}, the next reader can have it	I @out {x}
+i @nomore {x}
+{x} can go back
+@nomore {x} to count against my limit
+finished {x} last night
+{x} was not for me, they can have it back
+@nomore the drill any more, take it back
+my loan of {x} is over
+{p} can have {x} back
+@have read {x}
+hand {x} back to the library
+it is time {x} went home to the library
+change the pick-up branch of {x} to {y}
+@want collect {x} in {y}
+{y} is closer to me
+I will be in {y} that week
+the {y} library is on my way to work
+can {x} go to {y}
+I picked the wrong branch for {x}, it is {y}
+have {x} waiting at {y}
+we @change, so {y} from now on
+not the main library, {y} please
+{y} has the longer opening hours, send {x} there
+{x} should be at {y} for me
+the bus does not go there any more, @can fetch {x} in {y}	@can fetch {x} in {y}
+suggest that the library buys {x}
+you have not got {x}, could you get it
+{x} @nocome from the shelves
+the library ought to have {x}
+I can not find {x} in the catalogue
+please buy {x}
+it would be nice to have {x} in the library
+would not {x} be something for you
+@want to borrow {x} but you do not stock it	@want to borrow {x}
+everyone is talking about {x}, get a copy	everyone is talking about {x}
+{x} by {p} @notyet
+put {x} on the library's wish list
+our reading group would be glad if you stocked {x}
+pay the library fine for {x}
+{x} came back @late, what do I owe	{x} came back @late
+I owe the library {m}
+there is {m} on my library card
+my card is blocked because of a fine
+I was @late with {x}, let us sort out the money	I was @late with {x}
+clear my library debt
+I lost {x} and have to pay for it	I lost {x}
+get rid of that @late fee
+@can pay the {m} online @instead at the desk
+@want to borrow again, so the {m} has to go
+settle what is open for {x}
+@price {x}, @want it off my card
+borrow the e-book {x}
+@want to read {x} on my tablet
+{x} for my e-reader, please	{x} for my e-reader
+@can have {x} straight away, as an e-book	@can have {x} straight away
+something to read tonight, {x}
+{x} on my phone for the journey
+is the digital copy of {x} free
+@want to listen to {x} in the car, from the library	@want to listen to {x} in the car
+I will take {x} out
+lend me {x}
+it is Sunday and the library's shut, but @want {x}	but @want {x}
+the audiobook of {x} from the library, please	the audiobook of {x} from the library
+let me have {x} for {n} days on my e-reader
+put {x} on the meal plan for {d}
+we are having {x} on {d}
+{d} is {x} day
+let us cook {x} on {d}
+how about {x} on {d}
+{x} for dinner on {d}
+@want {x} this {d}
+{d}, nothing planned yet, {x} would be nice
+pencil in {x} for {d}
+{p} is coming on {d}, let us do {x}
+make {d} a {x} night
+{x} for {y} on {d}, there will be {n} of us
+the kids asked for {x}, {d} would work
+take {x} off the meal plan on {d}
+no {x} on {d} @afterall
+we are eating out on {d}
+{d} without cooking
+{x} is off the menu
+{p} @nocome, so no {x} on {d}
+we have got leftovers, forget {x} on {d}	forget {x} on {d}
+I do not @want {x} on {d}
+leave {d} empty
+scrap {x} on {d}
+we will be away on {d}, no dinner needed
+{d} is pizza from the takeaway, not {x}
+strike {x} from the week
+move {x} on the meal plan to {d}
+{x} on {d} @instead
+let us have {x} on {d} @instead today
+not enough time for {x} tonight, do it {d}
+{d} would be better for {x}
+push {x} back to {d}
+have {x} a day later
+the fish has to be eaten first, {x} can wait until {d}	{x} can wait until {d}
+@want cook {x} at the weekend
+{x} clashes with football, {d} is better
+bring {x} forward to {d}
+we got home @late, {x} tomorrow then
+nobody is home that evening, so {x} goes to {d}	so {x} goes to {d}
+swap {x} and {y} on the meal plan
+{x} on {y}'s day and the other way round	{x} on {y}'s day
+{y} first, then {x}
+turn {x} and {y} around
+let {x} and {y} change places
+the mushrooms will not keep, {y} before {x}	{y} before {x}
+I would sooner have {y} today and {x} later
+have {y} when {x} was due and vice versa	have {y} when {x} was due
+{x} and {y} the other way about
+trade {x} for {y} in the week
+we are home early today, so {y} now and {x} when {y} was planned	{x} when {y} was planned
+do {y} on the busy day and {x} when there is time
+mix-up in the week, {x} and {y} are on each other's days
+put the ingredients for {x} on the shopping list
+what do I have to buy for {x}
+@want @all for {x}
+we are making {x}, get the list ready	we are making {x}
+shopping for {x}, we will be {n} people	shopping for {x}
+write down what goes into {x}
+I have got nothing in for {x}
+{x} on Sunday, so what do @want from the shop	{x} on Sunday
+note down what @want for {x}
+the things for {x} should be on my list
+i am off to the store, {x} is for dinner	{x} is for dinner
+all the stuff for {x} on the grocery list
+@out almost @all for {x}
+put {x} into the pantry
+we have got {x} at home
+there is still {x} in the cupboard
+I bought {n} of {x}
+{x} is in the fridge
+we have plenty of {x}
+just unpacked {x}
+{n} tins of {x} in the cellar
+do not buy {x}, we have it in	do not buy {x}
+I have stocked up on {x}
+{x} has been in the freezer since {d}
+I have got {x} in, it is good until {d}
+grandma gave us {n} jars of {x}
+take {x} @out the pantry
+the {x} @out
+@out {x}
+{p} @out {x}
+no {x} left
+I used up the {x}
+the {x} went off, I threw it out	the {x} went off
+we have only got {n} of {x} left
+somebody finished the {x}
+{x} is mouldy, it is in the bin	{x} is mouldy
+the cupboard says {x} but there is not any	the cupboard says {x}
+I gave the {x} to {p}
+there was {x} in the soup, that was the last of it	there was {x} in the soup
+mark {x} as cooked
+we had {x} last night
+I made {x} today
+{x} was delicious, {n} stars	{x} was delicious
+{x} @out
+tonight it was {x}
+cooked {x} for {p} on {d}
+I have tried {x} now
+{x} came out well
+dinner's done, it was {x}
+we finally got round to {x}
+that was the third time we have had {x}
+everyone liked {x}, plates @out	everyone liked {x}
+make {x} for {n} people
+we are {n} for dinner
+there are only two of us
+{p} and the kids are coming, so {n} of us
+twice as much of {x}
+half of {x} would be enough
+i am cooking {x} for a crowd of {n}
+{x} feeds four but we are {n}
+scale {x} to {n}
+how much rice for {n} people
+@want leftovers, double {x}
+{n} plates of {x}
+the amounts in {x} are for a whole army, i am on my own
+add the recipe {x}
+@want to write down grandma's {x}
+keep my own {x} in here
+I have got a recipe for {x} on a scrap of paper
+{p} gave me the recipe for {x}
+this {x} is from another site, keep it here	this {x} is from another site
+{x} @nocome from my recipes
+my famous {x} should be in the collection
+type up how I make {x}
+I have invented a new {x}
+get {x} from {y} into my cookbook
+the bake sale was all about my {x}, others @want to know how	the bake sale was all about my {x}
+before I forget how mom makes {x}, let us get it down here	before I forget how mom makes {x}
+edit the recipe {x}
+I always use less sugar in {x}
+there is something wrong in {x}
+{x} needs half an hour longer
+put {y} in {x} @instead butter
+my version of {x} is a bit different
+{x} says {n} eggs, but I take more	{x} says {n} eggs
+leave the garlic @out {x} for good
+note in {x} that {q}
+the amounts in {x} @wrong
+I have found a better way to do {x}
+{x} came out too salty, half the salt next time	{x} came out too salty
+only {n} minutes in the oven for {x} from now on
+start the cooking view of {x}
+i am making {x} now, show me step by step	i am making {x} now
+let us get cooking, {x}
+one step at a time for {x}
+my hands are @paid in flour, keep the screen on
+guide me through {x}
+i am in the kitchen and ready for {x}	ready for {x}
+big letters so I can read {x} from the stove	I can read {x} from the stove
+take me through {x}
+what do I do first for {x}
+the screen goes dark while I make {x}
+apron's on, on with {x}
+read me the steps of {x} as I go	read me the steps of {x}
+set a timer for {n} minutes
+the pasta needs {n} minutes
+tell me when {n} minutes are up
+{x} has to be in the oven for {n} minutes
+give me a shout in {n} minutes
+do not let the eggs boil longer than {n} minutes
+beep in {n} minutes
+{n} minutes from now
+{x} comes out at {t}
+I always forget the rice, {n} minutes
+count down {n} minutes
+let me know when {x} is ready
+the dough should rest for {n} minutes
+restore the old version of {x} from {d}
+{x} was fine on {d}
+someone has ruined {x}
+@want {x} back as it was on {d}
+{p} deleted half of {x}
+yesterday's {x} was better
+the paragraph in {x} has disappeared
+bring back how {x} looked before {p} changed it
+{x} got overwritten, get the old one
+turn {x} back to {d}
+all my work in {x} @out
+@can go back to the {x} we had last week
+the cat walked over the keyboard, {x} was fine this morning
+ask for access to {x}
+I can not open {x}
+{x} says i am not allowed
+{p} forgot to let me into {x}
+it will not let me see {x}
+@want into {x}
+there is a lock on {x}
+{p} sent me {x} but I can @nomore it	{p} sent me {x}
+I should be able to see {x}, i am in the team	I should be able to see {x}
+get {p} to open {x} for me, because {q}	get {p} to open {x} for me
+I can read {x} but @want to write in it too	I can read {x}
+{x} is closed to me
+the minutes of the meeting, {x}, are locked for me
+let {p} edit {x}
+{p} should be able to write in {x} too
+{p} can only read {x}, that is not enough	{p} can only read {x}
+{p} is going to help me with {x}
+{p} needs to fix things in {x}
+{p} may work on {x} with me
+{p} says {x} is locked, open it up for {p}	{p} says {x} is locked
+{p} does the {x} page from now on
+full rights for {p} on {x}
+{p} should be down as {y} for {x}
+give {p} the right to change {x}
+our new secretary {p} has to keep {x} up to date
+looking is not enough, {p} has to type in {x} as well	{p} has to type in {x} as well
+let {p} only read {x}
+{p} should not be able to change {x}
+{p} keeps messing up {x}
+reading is enough for {p}
+{p} may see {x} but not touch it
+{x} @out, {p} only needs to look at it
+no more changes by {p} in {x}
+{p} has too many rights in {x}
+hands off {x} for {p}
+{p} deleted things in {x}, that must not happen again	{p} deleted things in {x}
+lock {x} for {p}
+{p} has left the committee, looking is still fine
+from now on {p} can look at {x} but that is all	from now on {p} can look at {x}
