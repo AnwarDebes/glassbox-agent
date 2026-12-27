@@ -1,0 +1,3179 @@
+@out {x}
+mum, {x} @out again and it was not me	{x} @out again
+somebody finished {x} and put the empty box back	somebody finished {x}
+down to the last {n} of {x}
+@out {x} and i wanted to bake {y}
+got {x} on the way home, nobody else needs to go	got {x} on the way home
+do not buy {x}, the cupboard is full of it	do not buy {x}
+{x} @have
+{n} {x}, not half a dozen
+there will be {n} of us at the table on {d}
+{p} is staying for dinner on {d}, so one more plate	{p} is staying for dinner on {d}
+we are eating at my mum's on {d}
+{x} will not last past {d}, it needs using up	{x} will not last past {d}
+{p} can not have {x}, he swells up like a balloon
+my doctor says no more {x} for me
+the kids spat {x} out, never again	the kids spat {x} out
+{x} was gorgeous, hang on to that recipe	{x} was gorgeous
+no time for {x} on {d}, i am stuck at work till @late	no time for {x} on {d}
+let us have {x} on {d} and {y} some other time	let us have {x} on {d}	{y} some other time
+cooked far too much {x}, {n} went in the freezer	cooked far too much {x}
+i have got {x} thawing on the side for tonight
+it says {d} on the lid of {x}
+had to bin {x}, it was growing fur	had to bin {x}
+{p} is doing the big shop, he will @want to know what @nocome	{p} is doing the big shop
+{p} will not touch {x}, @can make it without	{p} will not touch {x}
+it is only me tonight and this recipe feeds a family	it is only me tonight	this recipe feeds a family
+training till {t} on {d}, can not cook	training till {t} on {d}
+still half a pot of {x} from last night
+@want to make {x} but have not got a thing for it	@want to make {x}
+i wrote {x}, what @mean was {y}
+{p} always brings the wrong {x}, it has to say {q}
+not paying {m} for {x}, they can keep it	not paying {m} for {x}
+we get through {x} like water, every single week	we get through {x} like water
+my gran's {x} is not in here, somebody ought to write it down	my gran's {x} is not in here
+excuse me, i only see cups, in my country we cook with grams	i only see cups	in my country we cook with grams
+got @all, off to the till now
+{p} has a school trip on {d} and needs sandwiches	{p} has a school trip on {d}
+{x} just went in the oven, shout in {n}	{x} just went in the oven	shout in {n}
+no idea what to cook all week, surprise me	no idea what to cook all week
+we do the shopping on {d} this week because of the holiday	we do the shopping on {d} this week
+{x} is for the old lady next door, keep it apart from ours	{x} is for the old lady next door
+btw we are all veggie since {d}
+nothing from the oven please, ours @broken	nothing from the oven please
+what is for tea tonight
+is there {x} at home or must i stop at the shop
+who is at the stove on {d} and what are we getting	who is at the stove on {d}
+how long does {x} @want in the oven
+any {y} in {x}? {p} would end up in hospital
+did {p} put anything on the list
+what is about to go off in that fridge
+all i have got is {x} and {y}, what does that make?
+how many mouths does {x} feed
+can not get {x} here, what else would do the trick?
+@can stick {x} in the freezer
+what was that nice thing with {x} we ate on {d}
+how much {x} do i boil if we are {n}
+what will this list come to at the till
+is {x} very fattening
+where on earth did i put the recipe for {x}
+do i soak {x} overnight or just boil it
+onions are in the pan, now what	onions are in the pan
+has anybody @have {x} or shall i
+starving, what can be on the table in {n}	what can be on the table in {n}
+is it allowed for {p} to eat {x} with her sugar illness?
+will what is left of {x} stretch to {y}
+nobody feels like cooking tonight
+same food as last {d}, @all
+the usual from {y}, they know what i have	the usual from {y}
+the food turned up stone @ill
+they forgot {x}, and the bag was stapled shut	they forgot {x}
+i have got somebody else's {x} here, mine was {y}	i have got somebody else's {x} here	mine was {y}
+it @out {t} and the kids are @notyet their dinner
+the driver is ringing at the wrong house, we are at {y}
+doorbell's @broken, he will have to knock
+the rider ought to know {q}
+we are not at home but at {y}, bring the food there
+no @want to drive it over, i will walk by at {t} and fetch it	i will walk by at {t}
+{p} is coeliac, so careful with the bread and the sauce	{p} is coeliac
+i pick {x} out every time, they needn't put it in	i pick {x} out every time
+could they be a bit generous with {x}
+nothing too spicy, {p} is only four
+we will be {n} at the restaurant @afterall
+the table on {d} will @broken, something's come up	the table on {d} will @broken
+stuck in traffic, we will not be at the restaurant before {t}	we will not be at the restaurant before {t}
+{p} turns sixty on {d} and @want to eat somewhere special	{p} turns sixty on {d}
+if it stays dry we would sooner eat outside
+there is a baby with us, he can not sit on a normal chair yet	he can not sit on a normal chair yet
+my mother is in a wheelchair, stairs are no good	my mother is in a wheelchair	stairs are no good
+{y} is full, put us down in case somebody drops out	{y} is full
+{n} of us, {d}, around {t}, hungry and loud
+we are staying in on {d}, somebody else can have our table	we are staying in on {d}
+good evening, @want to come to eat with my family, we are {n}
+best meal in years, {y} deserves to hear it	{y} deserves to hear it
+ate from {y} once and never again	ate from {y} once
+poor lad cycled through the rain, he can have {m} on top	he can have {m} on top
+there was a flyer in the letterbox with a pizza code, {q}
+oh no, pressed order too soon	pressed order too soon
+we are each paying for our own pizza
+board meeting {d}, {n} people, two vegetarians, lunch is on us	board meeting {d}
+{p} fancies {x} and i will have {y}	{p} fancies {x}
+food's sorted but we have nothing to drink with it	we have nothing to drink with it
+we have had pizza three times this week, anything but that	we have had pizza three times this week
+put the bag on the step, the baby's asleep	put the bag on the step	the baby's asleep
+we are at football till {t}, dinner @nocome before that	we are at football till {t}
+no plastic forks, we have got our own	no plastic forks
+please not the table by the toilets again
+{y} was lush, got to remember that place	{y} was lush
+only {m} left till payday but we still @want a takeaway	only {m} left till payday
+my daughter normally does this for me, @want soup by {t}	@want soup by {t}
+@notyet dinner, it is been an hour
+is the driver nearly here with the food
+does {y} still cook at {t}
+who on earth still delivers at this hour
+what do they @want for bringing the food round
+just one soup, or is that too little for them to come?	or is that too little for them to come?
+would {y} drive out as far as us	would {y} drive out
+is there anything vegan at {y} besides salad
+what is actually in {x}, i have got a nut allergy	what is actually in {x}
+@can a table for {n} tonight
+where was it again that we are eating on {d}
+can the dog come along to {y}
+is it dear, eating at {y}	eating at {y}
+{y}, any good? what do people say
+somewhere to leave the car when we eat at {y}?
+did they take the money for that pizza twice
+will they give our table away if we @late
+me and my brothers only eat halal, is {y} ok	is {y} ok
+have they even started cooking our order
+do we get fined if we do not turn up for dinner
+what has {y} got on today, soup and so on
+does {y} take cards or must i bring notes
+{x} is too tight round the shoulders
+i look like a tent in {x}
+hello, i made an error, {x} must be one number bigger	{x} must be one number bigger
+{x} is bright green in real life, i am not wearing that	{x} is bright green in real life
+opened the box and {x} @broken
+got a stranger's shoes in the parcel @instead {x}
+changed my mind about {x}, take it out again	changed my mind about {x}
+i will have to sleep on {x} before i buy it
+{x} will have to wait till payday
+if {x} ever drops below {m} i am having it
+{x} is sold out in my size, typical	{x} is sold out in my size
+why is {x} in my basket twice
+i clicked too often, just the one {x} please
+{n} of {x}, one for every cousin
+sent {x} back on {d} and still have not seen my money	sent {x} back on {d}
+the tax office wants the paper for {x}
+we @change, {x} must not go to the old flat	{x} must not go to the old flat
+my little boy got hold of the tablet and ordered {x}
+i am a {n} everywhere else but these come up small	i am a {n} everywhere else
+{p} has feet like boats, {n} at least	{n} at least
+i have got {m} for {x} and not a penny more
+it says {q} on the back of the gift card
+{x} @broken after two weeks
+let me speak to a real person, this order is going nowhere	let me speak to a real person	this order is going nowhere
+no hurry with {x}, {d} is early enough	{d} is early enough
+the wedding is on {d} and i still have nothing to wear	the wedding is on {d}
+{x} in {y} would go better with my curtains
+@nomore your offers in my inbox every morning
+that is @all, where do i put my money	where do i put my money
+take it @out the basket, i am starting over	take it @out the basket
+i only pay when i have seen {x} with my own eyes
+{m} in one go is too much for me
+{x} looks nothing like the photo, do not fall for it	{x} looks nothing like the photo
+ever so pleased with {x}, my husband wants one too	pleased with {x}
+something like {x} but not so dear	something like {x}
+can not make up my mind, {x} or {y}
+nobody is home all day, @want fetch {x} from the shop	@want fetch {x} from the shop
+ordered {x} @broken sizes to be safe, one goes back	ordered {x} @broken sizes to be safe
+@want that sticker for the box, {x} is going back	{x} is going back
+{x} again please, the old pair @out
+my card @out, the new one came in the post today	my card @out	the new one came in the post today
+omg only two left of {x}, @want it	omg only two left of {x}
+new colleague starts on {d}, left-handed, still no mouse	new colleague starts on {d}
+{p} uses this account too and must not see i bought {x}	must not see i bought {x}
+@want money than a voucher for {x}
+has {x} left your warehouse yet
+when is {x} going to turn up
+how long have i got to send {x} back
+do i have to pay the postage when it goes back?
+did you lot get my parcel with {x} back
+i am {n} at home, what is that in your sizes	i am {n} at home
+how do {x} come up, big or small?	how do {x} come up
+do they do {x} in {y} as well
+@can throw {x} in the washing machine
+what is {x} made of, wool gives {p} a rash	what is {x} made of
+am i there yet with the free delivery
+was not {x} cheaper last week
+what @have i got so far
+is it too @late to change where {x} goes
+will {x} go on {y} or do @want the other kind
+if {x} breaks, who pays, and for how long	if {x} breaks
+did the {m} go through or must i pay again
+what did i give for {x} back then
+anyone with long arms bought {x}? sleeves ok?
+is {x} the real thing or a copy
+when will you have {x} on the shelf again
+there is {m} from you on my bank statement, what for?	there is {m} from you on my bank statement
+{x} is only gathering dust in the garage
+we @change sofa, so {x} can go to a good home	so {x} can go to a good home
+barely wore {x}, first one with {m} in his hand gets it	barely wore {x}
+{p} picked {x} up last night, it @out	{p} picked {x} up last night
+nobody is biting on {x}, make it {m}
+{m} for {x} and i will not haggle
+i would go down as far as {m} for {x}, not lower
+promised {x} to {p}, she is coming on {d}	promised {x} to {p}
+{p} never turned up for {x}, so it is free again	{p} never turned up for {x}
+would he part with {x} for {m}, do you think	would he part with {x} for {m}
+{p} is offering {m}, fine by me	{p} is offering {m}
+{m} for {x} is an insult
+{p} and i could meet in the middle at {m}
+whoever carries {x} down the stairs can have it for nothing
+i am not running to the post with {x}, they must come and get it	i am not running to the post with {x}
+forgot to say there is a scratch on {x}
+{x} is upside down in the picture
+my wife wants to keep {x} @afterall
+this buyer wants my bank password, smells fishy	this buyer wants my bank password
+{p} keeps sending me nasty messages
+{p} needs {x}, used is fine, {m} at most	{p} needs {x}
+if anybody round here ever sells {x}, @want first	if anybody round here ever sells {x}
+i work till {t}, can not fetch {x} any sooner	i work till {t}	can not fetch {x} any sooner
+the buyer can come and get it on {d}, after {t}
+the ad @out but {x} is still standing here	{x} is still standing here
+{x} has slipped down to page nine, no one will ever see it	{x} has slipped down to page nine
+{p} @paid straight away and even brought cake	{p} @paid straight away
+no money, i would swap {x} for {y}	i would swap {x} for {y}
+my ads still say the old town, we live in {y} now	we live in {y} now
+{x} and {y} belong together, nobody gets just one
+notes in my hand when he takes {x}, none of that app business
+{x} for {m}? deal, i am in	{x} for {m}? deal
+good day, {x} is interesting for me, i can come with car	{x} is interesting for me
+keep half an eye on {x}, i am not sure yet	keep half an eye on {x}
+the flat has to be empty by {d}, @all must go	the flat has to be empty by {d}
+everybody asks how big {x} is, it is {n}	everybody asks how big {x} is
+{p} wants to know whether {x} works, and yes it does	{p} wants to know whether {x} works
+bought {x} here, it @broken and the seller's gone quiet	bought {x} here
+we are on holiday till {d}, can not answer any buyers	we are on holiday till {d}
+@nomore strangers seeing my phone number in the ad
+{x} is in the wrong drawer, it belongs under {y}	{x} is in the wrong drawer
+@want meet buyers at {y} than have them at my door
+van's booked for {d}, {x} weighs {n}, i am on my own	{x} weighs {n}
+is {x} still up for grabs
+has anyone shown any interest in {x}
+did {p} ever write back about {x}
+what does {x} go for these days, second-hand	what does {x} go for these days
+how far would i have to drive for {x}
+why can not anybody find my ad for {x}
+@can trust {p} with my money
+why is {x} so cheap, what is the catch
+when was {p} going to come round for {x}
+who is flogging {x} round {y}
+do i get the charger with {x} or just the thing itself
+how long does an ad stay up before it drops off
+do they take a cut when i sell {x}
+is {m} for {x} carved in stone
+would {x} go in a small car
+{p} has had {x} for a week, @notyet money	{p} has had {x} for a week
+does {x} come from a house with smokers or cats
+have i still got anything for sale on here
+who asked for {x} first, @want fair	who asked for {x} first
+how old is {x} and has it been used much	how old is {x}
+can {x} go by post, i have not got a car	can {x} go by post
+is that a shop selling {x} or somebody like me
+i @nocome when the shopping comes on {d}
+{d} evening suits us better for the groceries
+we are all out till {t}, no use bringing the shopping before that	we are all out till {t}
+we are at the seaside on {d}, do not bring the weekly box	we are at the seaside on {d}
+the house @out for {n}, nobody is here to eat the groceries	the house @out for {n}
+if they @out {x} then {y} will do
+do not you dare give me something else @instead {x}
+got {y} @instead {x} again, who comes up with that	got {y} @instead {x} again
+@want nothing than the wrong brand
+let them pick something similar, i am not fussy about {x}	i am not fussy about {x}
+we never get through all that {x}
+{n} of {x} a week is plenty for the two of us
+if the van is not packed yet, throw {x} in as well	throw {x} in as well
+still got {x} from last time, no @want for it this week	still got {x} from last time
+every other week would do us, the fridge is bursting	every other week would do us	the fridge is bursting
+{x} was mouldy when i unpacked it
+half of {x} @broken and the crate was dripping	half of {x} @broken
+they charged me for {x} and it never came	they charged me for {x}
+the delivery man can not find us, it is the green gate round the back	the delivery man can not find us	it is the green gate round the back
+lift's @broken, fourth floor, tell the driver i am sorry	tell the driver i am sorry
+take the empty crates back with you next time
+we are drowning in empty bottles here
+same basket as last week, but {x} can stay in the shop	but {x} can stay in the shop
+from now on {p} sees to the groceries
+the shopping has to stay under {m} this week
+they will not deliver yet, my basket is {m} short	my basket is {m} short
+hold the veg box, the garden's overflowing	hold the veg box	the garden's overflowing
+never {x} in the box again, {p} is allergic	never {x} in the box again
+we have visitors till {d}, double the groceries	we have visitors till {d}
+organic {x} if they have it, otherwise none at all	organic {x} if they have it
+i am at work but {p} can open the door for the groceries	{p} can open the door for the groceries
+somebody else can have my slot, i will do the shopping on foot	somebody else can have my slot	i will do the shopping on foot
+i am passing the shop on {d} anyway, i can load it up myself	i am passing the shop on {d} anyway
+that is @all for this week's shop
+sorry, is possible the man comes a little earlier with the food?	is possible the man comes a little earlier with the food?
+can not lift a thing since my operation, kitchen table please	kitchen table please
+{x} ought to come by itself every week, i always forget it	{x} ought to come by itself every week
+flat's empty from {d}, keys are back, last box was yesterday	flat's empty from {d}
+{p} is @out hospital on {d} and there is nothing in her fridge	{p} is @out hospital on {d}
+i have had a points card for years and it is not in here	i have had a points card for years
+no plastic bags please, we have got a cupboard full	no plastic bags please	we have got a cupboard full
+{x} is rock hard every time, can they pick a ripe one	{x} is rock hard every time
+when are you lot coming with the groceries
+could the van still squeeze us in on {d} before {t}
+how @late @can still chuck things in the basket
+did they have {x} or is it something else again
+is {x} in the van on {d} or not
+what have they put in the box this week
+when is it cheapest to have the shopping brought
+do your vans even come out to {y}
+how did the groceries get to {m} this week
+what did we have in the basket last time
+is the grocery van stuck or what
+did i pause the weekly box or only dream it
+am i over the {m} yet with all this in the basket
+how long does {x} keep once it is delivered
+does it matter if nobody is in when the food comes
+do you lot drive on {d} or is that a bank holiday
+@price i get back for the empty bottles
+which days does the van do our street
+have they given me the money back for {x}
+why can not i order {x}, it was there yesterday	why can not i order {x}
+what would we save with the smaller box
+there was a card through the door, i was in the shower	there was a card through the door
+missed the postman by a minute, he can try again {d}	he can try again {d}
+{p} next door is always in, leave the parcel there	{p} next door is always in
+not with the neighbours please, we are not on speaking terms	we are not on speaking terms
+he can put the parcel in {y}, nobody steals round here	he can put the parcel in {y}
+i walk past {y} every day, i could pick the parcel up there	i walk past {y} every day
+nobody is home before {d}, that parcel would sit in the rain	nobody is home before {d}
+got a box for {y}, weighs about {n}	got a box for {y}	weighs about {n}
+my printer's @broken, how am i supposed to get a label on this	my printer's @broken	how am i supposed to get a label on this
+i can not carry this parcel anywhere, somebody must fetch it	i can not carry this parcel anywhere	somebody must fetch it
+the parcel came but {x} inside @broken	{x} inside @broken
+posted it on {d} and nobody has seen that parcel since
+we get the new keys on {d}, our letters should go to {y} then	our letters should go to {y} then
+our letterbox will overflow, we are away till {d}	we are away till {d}
+there is {m} worth of camera in this parcel, so be careful	there is {m} worth of camera in this parcel
+{p} must have it tomorrow morning, whatever the postage	{p} must have it tomorrow morning
+{p} is not in a hurry for it, a snail could bring it
+@want proof that {p} really got the letter
+i spelt the street wrong on the parcel, it is {y}
+{p} gave me this number for the parcel, {q}
+customs @want to know what is in there, it is {x}, {m} or so
+ping me the second it is in the locker
+ten messages for one parcel, it is driving me mad	ten messages for one parcel	it is driving me mad
+i never ordered this parcel, they can have it back	i never ordered this parcel
+this letter is not for us, {p} moved out ages ago	{p} moved out ages ago
+{p} is going to the post office for me, i @ill	{p} is going to the post office for me
+can not get to the parcel shop before {d}, do not send it back	can not get to the parcel shop before {d}
+turns out the parcel weighs {n}, more than i @paid	turns out the parcel weighs {n}
+{n} christmas cards and not one stamp in the house	{n} christmas cards
+he threw my parcel over the fence, i saw it	he threw my parcel over the fence
+it says delivered but there is nothing on my doormat	it says delivered	there is nothing on my doormat
+the shop gave me a square code for {x}, no sticker at all	the shop gave me a square code for {x}
+the office is shut on {d}, nobody can sign for the parcel	the office is shut on {d}
+the bell says {p}, the postman will not find us otherwise	the bell says {p}
+i will be posting things to {y} a lot, no @want to type it each time	i will be posting things to {y} a lot
+no more adverts through the letterbox, i am drowning in paper	no more adverts through the letterbox	i am drowning in paper
+i @paid for a label and never stuck it on anything	i @paid for a label	never stuck it on anything
+nothing but books in this parcel, that is cheaper, is not it	books in this parcel
+{p} moved to {y}, contract's in the envelope, needed by {d}	{p} moved to {y}	needed by {d}
+where has my parcel got to
+yo did somebody nick my parcel or what
+is that parcel coming today or am i sitting here for nothing
+roughly what time does the postman come with it
+what is the postage on {n} to {y}
+somebody signed for my parcel and it was not me	somebody signed for my parcel
+which of the neighbours has got my parcel
+is {n} too heavy for the post
+@can hand in a parcel at {y} or do they only sell newspapers
+i finish work at {t}, @can still get my parcel then	i finish work at {t}
+how long do they keep my parcel before it goes back
+will they @want my passport when i fetch the parcel
+when is the last day to post something for christmas
+where round here @can get rid of a parcel
+please, is {x} permitted in a parcel to {y}?	is {x} permitted in a parcel to {y}?
+has {p} had my parcel yet
+how long does a letter take to {y} these days
+customs have had my parcel since {d}, do i owe them something
+how big can the box be before it costs extra
+when do they empty the postbox at {y}
+suppose they lose my parcel, what do i get	suppose they lose my parcel
+there is no name on this parcel, who sent it	there is no name on this parcel
+is the post office doing a half day on {d}
+how many parcels are still on their way, i have lost count	how many parcels are still on their way	i have lost count
+is {q} a proper parcel number or is somebody having me on
+which stamp goes on a letter to {y}
+{x} has not touched her bowl since {d}
+{x} is scratching himself raw
+{x} had surgery on {d}, stitches out in {n}, no stairs	{x} had surgery on {d}
+{x} has had his breakfast, do not let him fool you	{x} has had his breakfast
+nobody is walked {x} yet and i am in meetings till {t}	nobody is walked {x} yet
+been round the lake with {x}, {n}, he is flat out now	been round the lake with {x}
+{x} was {n} on the scales, the little barrel	{x} was {n} on the scales
+{x} is due his jabs around {d}
+got the worm tablet into {x}, hidden in cheese	got the worm tablet into {x}
+back door was open and {x} @out
+{x} is home again, was under the neighbour's shed all along	{x} is home again
+we fly on {d} and {x} @nocome with us
+we have picked up a kitten, {x} she is called	{x} she is called
+{x} passed away on {d}, please no more reminders	{x} passed away on {d}
+{x} is hanging its head and the soil's like dust	{x} is hanging its head
+{x} got a drink this morning, {y} can wait till {d}	{x} got a drink this morning	{y} can wait till {d}
+it is been tipping down all day, the garden's had enough	it is been tipping down all day	the garden's had enough
+they said frost tonight on the radio, my poor geraniums	they said frost tonight on the radio	my poor geraniums
+roots are coming out the bottom of {x}
+too dark for {x} where it was, it is in {y} now
+sticky leaves and tiny flies all over {x}	tiny flies all over {x}
+the grass is up to my knees
+the neighbours moan about the mower, never before {t}	never before {t}
+{x} went in the ground on {d}
+first {x} off the bush this year, a whole {n}
+{x} did not make it through the winter
+{p} has our key and sees to the plants while we @out	{p} has our key
+two scoops left in the bag of {x}, and {y} eats like a horse	two scoops left in the bag of {x}
+vet says {x} must slim, half portions from now on	vet says {x} must slim
+nobody but {p} is allowed near {x} with scissors	{p} is allowed near {x} with scissors
+{x} goes for other dogs, the sitter had better know	{x} goes for other dogs
+i can not take {x} to the vet on {d}, car's in the garage	i can not take {x} to the vet on {d}
+daily water for {x}? it is a cactus!
+something came up by itself behind the shed, weed or flower?	something came up by itself behind the shed	weed or flower?
+litter tray's done, you can breathe again	litter tray's done
+new phone, but the chip in {x} still has the old number	but the chip in {x} still has the old number
+{x} came into heat on {d}, no walks with male dogs	{x} came into heat on {d}
+@all on the balcony had its plant food on {d}
+the sprinkler's been running since {t}, that is plenty
+{x} and {y} had a fight, there is blood on the carpet
+bought seeds for {x} and no clue when they go in	bought seeds for {x}
+we have got {p}'s dog {x} here for a week
+when did {x} last get a drop of water
+who is thirsty today on the windowsill
+has {x} been fed or is he pulling my leg
+my cat chewed {x}, should i be worried	my cat chewed {x}
+{x} nicked {y} off the table, is that bad for a dog	{x} nicked {y} off the table
+when do we have to be at the vet with {x}
+which jabs has not {x} had yet
+can {x} go outside yet or will the frost get it
+leaves on {x} are going yellow, what am i doing wrong	leaves on {x} are going yellow
+does {x} mind standing in full sun
+when do i take the shears to {x}
+is {x} too fat for his age
+what does {p} @want for looking after {x} for a week
+how many of those drops does {x} get, and how often	how many of those drops does {x} get
+will it rain enough or must i go round with the can
+is it too @late to sow anything in {d}
+{x} is limping and it is sunday, is any vet open
+excuse me, {x} ate chocolate, @notyet the doctor for animals?	{x} ate chocolate
+do {x} and {y} get along in the same flower bed
+how big will {x} get in the end, my flat is tiny	how big will {x} get in the end
+who pays if {x} bites the postman
+how far did {x} drag me round the park today
+is {p} good with animals, have others left their dog there	is {p} good with animals
+are {x} ready for picking or do they @want another week
+{p} turns {n} on {d}
+@want to come to the party
+such a shame, we are in {y} the day of the party
+can not promise for the party yet, depends on the babysitter	can not promise for the party yet	depends on the babysitter
+{p} is tagging along to the party, hope that is fine	{p} is tagging along to the party
+{p} @ill, so no party for him
+{n} of us are coming to the party, the baby does not count	{n} of us are coming to the party
+they forecast rain for {d}, so the party moves indoors to {y}	so the party moves indoors to {y}
+cake's not before {t} now, nobody needs to come earlier	cake's not before {t} now
+{p} @ill, so no birthday party on {d}	so no birthday party on {d}
+half of them have not answered the invitation, typical	half of them have not answered the invitation
+{x} for {p} is sitting in my wardrobe, wrapped and all	{x} for {p} is sitting in my wardrobe
+leave {x} to me, nobody else needs to get it for them	leave {x} to me
+we have been given {x} twice
+no presents please, just bring yourselves	just bring yourselves
+the couple have @all, they would sooner have money for the honeymoon	the couple have @all	they would sooner have money for the honeymoon
+{p} is leaving on {d}, everyone chips in {m}	{p} is leaving on {d}
+put me down for {m} towards the present
+{p} does not eat {x}, the cook should know before the party	{p} does not eat {x}
+i am good at {x}, somebody else can do the salads	i am good at {x}
+{p} must not get wind of the party
+keep {p} well away from her ex at dinner
+{p} stood in front of {x} and sighed, that is christmas sorted	{p} stood in front of {x}
+a little girl, due {d}, and @want absolutely @all
+he asked, i said yes, it is {d} at {y}
+have not thanked {p} for {x} yet, i am so embarrassed	have not thanked {p} for {x} yet
+secret santa at the office, nobody over {m}	nobody over {m}
+i drew {p} for secret santa and have not the foggiest	i drew {p} for secret santa
+lowkey @want a present for {p}, got like {m}	lowkey @want a present for {p}
+wrong day on the invitation, it has to say {d}
+kids are welcome, i forgot to write that on the invitation	kids are welcome	i forgot to write that on the invitation
+it is a posh do, no trainers
+the caterer wants to know by {d} how many mouths
+do {x} up nicely with a card, {q}	do {x} up nicely with a card
+{x} is a present, {p} should not see what it cost	{x} is a present
+{p} is impossible to buy for, a voucher then, {m}
+the present is only for a colleague, {m} tops
+{n} six-year-olds, {d}, @all with unicorns, pray for me
+oh dear, {p} never got an invitation, she will be furious	{p} never got an invitation
+the party room takes {n} and not a soul more	the party room takes {n}
+everyone should pack a swimsuit for the party, the pool's open	everyone should pack a swimsuit for the party	the pool's open
+all the party photos are on my phone and everybody keeps asking	all the party photos are on my phone	everybody keeps asking
+nobody over fifty can read those curly letters on the invitation
+who is said yes to the party so far
+is {p} coming to the wedding or not
+what on earth does {p} @want for christmas
+has anybody got them {x} from the list yet
+where do we have to be for the party and when
+what am i supposed to bring to the party
+do @want a tie for this wedding
+@can come together with {p} to your celebration?
+who was it that gave us {x}
+@price in the pot for {p} already
+when was {p} born again, i always miss the day	when was {p} born again
+till when @can keep them waiting for my answer
+have the happy couple got a list somewhere
+who at the party on {d} does not eat meat
+what did {p} get from me last time, not the same again	what did {p} get from me last time
+if {x} does not fit {p}, can she swap it	if {x} does not fit {p}
+who still owes me for the present
+anybody driving to the wedding from {y}
+do we get a bed at the wedding or drive home at night
+is there still something on my gift card
+did {p} open the invitation at least
+what is left on their list for under {m}
+{p} @ill and @nocome today
+she was up being @ill all night, no school for her	she was up being @ill all night
+{p} @nocome {d}, @ill	{p} @nocome {d}
+both kids are lying flat, nobody is coming today	both kids are lying flat	nobody is coming today
+coughing badly, doctor says {n} at home, note to follow	doctor says {n} at home
+my son he @ill, please excuse him for {d}	please excuse him for {d}
+the doctor gave us a paper for {p}
+{p} is fit again, she will be back {d}	{p} is fit again
+it was {d} he @ill, not today	it was {d} he @ill
+we overslept, he will be there around {t}	he will be there around {t}
+the bus never came, {p} is still at the stop	{p} is still at the stop
+{p} has to be at the orthodontist at {t} on {d}
+her grandmother turns ninety on {d}, {p} would @nocome school
+no gym for {p} until {d}, sprained ankle	no gym for {p} until {d}
+it says unexcused but i did ring you that morning	it says unexcused	i did ring you that morning
+how many days has {p} missed so far?
+did {p} turn up at school today?
+what has {p} got to do for tomorrow?
+did we get anything in {x}? i was not listening
+wait is there hw for {d}
+finally finished {x}, took me the whole afternoon	finally finished {x}
+here is my essay for {p}, sorry it @late	here is my essay for {p}
+internet was down, so {x} is not in yet
+i do not get {x} at all, who can explain it	i do not get {x} at all
+i @ill all week, what did i miss in {x}?	what did i miss in {x}?
+what did {p} write under my essay?
+what did i get in the {x} test?
+how is {p} doing in {x}?
+am i failing {x} or @can still save it
+please, how i can see the notes of my son?	how i can see the notes of my son?
+that grade in {x} can not be right, i counted more points	that grade in {x} can not be right
+are the reports out yet?
+is there a test on {d} nobody told me about?
+please let {p} know that {q}
+i would @want a word with {p} about those marks
+some boys keep picking on {p}
+has {p} written back yet?
+any time after {t} suits me for the parents' evening
+when has {p} got a gap at the parents' evening?
+neither of us can come to the parents' evening
+yes yes, i have read it, the letter about {x}	the letter about {x}
+that letter from the headmaster, i can not find it anywhere	that letter from the headmaster	i can not find it anywhere
+my wife can @nomore this letter, her language is {x}	her language is {x}
+the slip for {x} is still lying on the kitchen table
+mum signed the thing for {x}, now what	mum signed the thing for {x}
+of course {p} may go along to {y}
+{x} is more than we can afford this month
+i @paid for {x} last week already
+what do they @want along to {x}?
+@price {x} again, and who do i pay?	@price {x} again
+anything cancelled {d}?
+who have we got @instead {p}?
+when do i collect the lad on {d}?
+what have i got first thing {d}?
+my second one is at your school now too
+when have the children got their holidays again?
+do they go to school on {d} or is it a teacher day?
+we @change, we live at {y} now	we live at {y} now
+new phone, the number is {n}	the number is {n}
+ring {p} first if something happens, i am abroad	ring {p} first if something happens
+{p} is allergic to {x}, all the teachers should know	{p} is allergic to {x}
+all the letters go to my ex, i never see them	all the letters go to my ex
+i can not get into the school page, it wants a password	i can not get into the school page	it wants a password
+{p} takes sandwiches on {d}, no lunch needed	{p} takes sandwiches on {d}
+what are they getting for lunch {d}?
+the lunch card is as good as empty	the lunch card is	good as empty
+the family allowance office needs a paper from the school for {p}
+we got a slip with a code from the school, what now	we got a slip with a code from the school
+@want do {x} than {y} next year
+{p} came home without {x} again
+{p} woke up with spots all over
+just so you know, we have got lice at home	we have got lice at home
+the little one @nocome with me today
+off to the seaside from {d}, back in {n}	off to the seaside from {d}
+{p} is fetching my daughter today
+we have separated, {p} must not collect him any more	{p} must not collect him any more
+stuck in traffic, i @nocome before {t}	i @nocome before {t}
+vaccination on {d}, so i would fetch {p} at {t} already
+we will only get there after breakfast
+i have to work till {t} on {d}, could {p} stay longer?
+i am back at work full time from {d}
+{n} mornings a week would be plenty for us
+i have got a shift on {d}, @can swapping days?	i have got a shift on {d}
+what @nocome in her changing bag?
+are @out nappies at your end?
+did {p} have a nap today?
+how was his day? he only ever says good
+what did they eat today? she is starving
+we do not eat {x} at home, so none for {p} please	so none for {p} please
+{p} gets a rash from {x}
+no pictures of my kid on the internet, please	no pictures of my kid on the internet
+you may take pictures of {p}, i do not mind	you may take pictures of {p}
+any pictures of {x}? we @nocome
+are you shut between christmas and new year?	are you shut between christmas
+who looks after them while you are closed?
+we will be needing a place for our baby from {d}
+just handed {p} over at the door, {t}
+how far up the list are we by now?
+@can come and have a look round first?	have a look round first?
+fine with us, the outing to {y}	the outing to {y}
+@want to hear how {p} gets on with the others
+what do we pay you each month?
+you charged us for {d} but he was in hospital	you charged us for {d}
+doing my tax return, what did i pay you last year?	doing my tax return	what did i pay you last year?
+{p} @want to do {x} after school
+{p} has lost interest in {x}
+is there still room in {x}?
+what can they do on {d} afternoons?
+is not {p} too young for {x}?
+birthday on {d}, i am bringing {x} for everybody
+he still clings to my leg every morning
+{p} will only eat the {x} on {d}
+in the holidays there is nobody at home for {p}
+we are leaving the town at the end of {d}
+i have here the paper with the vaccinations of {p}
+has anyone seen {x}? {p} can not sleep without it
+he is had his drops at {t}, next ones after lunch	he is had his drops at {t}
+{p} needs her inhaler with her at all times
+who is with the little ones today?
+what is the latest i can bring him in the morning?
+do i get told off if i pick her up @late?
+is it the woods again on {d}? because of the wellies	is it the woods again on {d}?
+homework club for {p} till {t}, that would help us	homework club for {p} till {t}
+{p} is big enough to walk home alone now
+after {x} she goes home with a friend
+when was that summer party again?
+i can do the barbecue at the party
+everybody's coughing, is something going round?	is something going round?
+can she come with a runny nose?
+{p} never gets to see the messages, only i do	{p} never gets to see the messages
+we are with a different bank now
+twins, both two, full day, from {d}
+is {x} on this week or does it drop out?
+i still @want {x} this semester
+{x} is way over my head, i am out	{x} is way over my head
+signed up for {y} @mistake, @mean {x}	signed up for {y} @mistake
+the {x} group on {d} clashes with my job
+@want {x} behind me this time
+nowhere near ready for the {x} exam
+@ill, can not sit {x} on {d}	can not sit {x} on {d}
+are the marks for {x} up?
+did i scrape through {x}?
+@want where i lost the points in {x}
+blew {x}, when is the next go?
+they forgot to count a whole page of my {x} exam
+how many credits am i short?
+what is still missing for my degree?
+my landlord wants proof that i am a student
+applying for an internship, they @want all my grades on one page	applying for an internship	they @want all my grades on one page
+yes, i am carrying on next semester	i am carrying on next semester
+till when do i have to pay for the semester?
+can not pay the fee all at once, is there another way?	can not pay the fee all at once	is there another way?
+my laptop died and {x} is due on {d}	{x} is due on {d}
+another {n} would save me with {x}
+there, the thesis is finally done	the thesis is finally done
+what is the last day for handing in {x}?
+oh no, that was the wrong file for {x}	that was the wrong file for {x}
+slept through the lecture this morning
+is {x} being filmed? i can not always come
+@notyet {x}? the room @out
+does {p} see students on {d}?
+i would be very grateful for ten minutes with {p}
+i was hoping {p} would take on my thesis
+wrote to {p} two weeks ago, not a peep	wrote to {p} two weeks ago
+somewhere quiet for {n} of us on {d}
+is there a desk free in the library or is it packed?
+how @late @can stay in the library during exams?
+every copy of {x} is out
+left my student card on the bus
+off to {y} for a semester, if they take me	off to {y} for a semester
+do my courses from {y} count here?
+baby is due in {d}, no studying for a while
+wrong subject @afterall, @want study {x}	@want study {x}
+i am retired and @want to sit in on {x}	@want to sit in on {x}
+{x} is full, but maybe somebody drops out	{x} is full
+did i actually sign up for {x}?
+when begin the lectures again, please?	when begin the lectures again
+what do we have to read for {d}?
+which exams have i got and when
+what comes up in the {x} exam?
+@can bring notes into {x}?
+which books should i get for {x}?
+nobody to revise {x} with
+my hand is in plaster and i am @mean to write {x} on {d}	i am @mean to write {x} on {d}
+can not afford next semester without help
+found a job, i will not be finishing my degree	found a job	i will not be finishing my degree
+i got married, my name is {p} now	my name is {p} now
+still have to say what i thought of {x}, that form thing	still have to say what i thought of {x}
+my student id @out yesterday
+i got into {y}, of course i am going	i got into {y}
+{y} said yes but i have decided on another place
+still no word about my application
+can not print my handout, the credit's gone	can not print my handout	the credit's gone
+three books from the uni library, due {d}, not done with them
+till when @can still pull @out the {x} exam?
+still nowhere to live from {d}
+when @can pick my courses for next semester?
+let us carry on where i stopped yesterday
+got half an hour, back to {x}	back to {x}
+where was i in {x}?
+take me back to where all the little films are
+i know all this already, next
+saw the video about {x} on my phone already
+did not get a word of that
+the man talks much too fast for me
+my ears are not so good, is there something to read along?	is there something to read along?
+@want to study on the train {d}, no internet there
+something about {x}, i am an absolute beginner	something about {x}
+always wanted to learn {x}
+{x} sounds interesting, but not this month	{x} sounds interesting
+ok i am in, {x} it is
+{x} is not what they promised, @want my money back	{x} is not what they promised
+have not opened {x} in months, it can go	have not opened {x} in months
+give me one more go at the quiz
+my finger slipped, that was not the answer @mean	my finger slipped	that was not the answer @mean
+how did i do in the {x} quiz?
+how many tries have i got left?
+what would have been right in question {n}?
+how far have i got with {x}?
+the next video always starts by itself, i hate that	the next video always starts by itself
+how much time will @want for {x}? i work full time
+done with {x}, now @want something to hang on the wall	done with {x}
+my boss does not believe i passed {x}
+they spelled my name wrong on the certificate
+do i get a diploma or something for {x}?
+what else do i have to do before i get the certificate?
+i will @want this lesson again some day
+for my notes: {q}
+where did the things i wrote down go?
+stuck on exercise {n} since an hour	stuck on exercise {n}
+did anybody answer my question about {x}?
+the assignment's ready, it is on my desktop	the assignment's ready
+no way i will manage the assignment by {d}
+i was in hospital for {n} and now i am way behind	i was in hospital for {n}
+a quarter of an hour in the evening is realistic for me
+if you do not poke me at {t} i will forget to study
+quit nagging me every single day
+the free trial ends on {d} and i am not staying	the free trial ends on {d}
+i am hardly ever here, the monthly thing is a waste	i am hardly ever here	the monthly thing is a waste
+what does it cost once the free week is over?
+is {x} really free or do they @want money at the end?
+do i have to know {y} before i start {x}?
+have you got {x} in {y} as well? my english is not so good
+the picture keeps freezing
+i can see him but i can not hear anything in lesson {n}	i can not hear anything in lesson {n}
+best teacher i ever had, this {p}
+what else does {p} teach?
+{p} has a birthday soon and wants to learn {x}
+looking for a job, so {x} should be on my profile	so {x} should be on my profile
+what comes after this lesson?
+what should i take after {x}?
+how many days in a row is that now?
+this is kids' stuff, i have been doing {x} for years	i have been doing {x} for years
+still have to mark two other people's work
+when is {p} live next?
+@nocome live on {d}
+is there a clock running in the final test?
+{n} of us from the office @want to do {x}
+stuck at 95 percent although i have done @all
+which parts do i have to do over again?
+all my courses @out, maybe i used the other email	all my courses @out	maybe i used the other email
+forgot @all, start me from scratch with {x}	start me from scratch with {x}
+did {p} look at my assignment yet?
+i am only halfway through {x}
+{x} is due on {d} but we are away till the week after	{x} is due on {d}
+@all has to go back tomorrow and i can not get there	@all has to go back tomorrow
+somebody else has {x} at the moment, i can wait	somebody else has {x} at the moment
+everyone is talking about {x}, do you have it?	everyone is talking about {x}
+have you got anything by {p}?
+a whodunit for the weekend, not too thick	a whodunit for the weekend
+my grandson is mad about {x}, he is {n}	my grandson is mad about {x}
+{x}, but to listen to in the car
+my eyes are bad, does {x} come in big letters?	does {x} come in big letters?
+@want {x} on my tablet
+got {x} for my birthday, so the next one can have it	got {x} for my birthday
+popped {x} through the flap last night
+i brought {x} back weeks ago, why is it still there?	i brought {x} back weeks ago
+@price i owe you?
+what is this {m} on my card for?
+let me settle the {m} for the @late ones
+what do you charge if i am a day @late?
+when do you @want {x} back?
+what have i still got from you at home?
+how many @can take home at once?
+for how long @can keep {x}, please?	for how long @can keep {x}
+@can stretch {x} once more or was that it?
+the dog got hold of {x}
+turned the house upside down, {x} @out for good	{x} @out for good
+can not find my library card anywhere
+my card is only good until {d}
+new in town and @want to borrow books	new in town	@want to borrow books
+{p} can write her name now and wants her own card	{p} can write her name now
+what does it cost to join, for a pensioner?	what does it cost to join
+will there be anybody at the library in {y} on {d}?
+@can still drop in after work, around {t}?
+is there a hole in the wall for books at night?
+{y} would be nearer for me to pick it up
+have they got {x} on the shelf in {y}?
+you really ought to buy {x}
+only the library in {y} has {x}, could you get it here?	only the library in {y} has {x}
+is the book i asked for in yet?
+how many people @want {x} before me?
+@nocome by before {d}, please keep {x} for me
+loved {x}, more of that
+which one comes after {x} in the series?
+{x} looks right for the holidays, not now though	{x} looks right for the holidays
+what was that book i had last summer?
+nobody needs to know what i have been reading
+{p} @want the story hour on {d}
+anything on for toddlers in the mornings?
+i would @want one of your computers at {t} for {n}
+@price a page @out the printer?
+our book club needs a room, {n} people, {d} evening
+the machine wants a number and i have forgotten it	the machine wants a number
+the warning comes too @late, {n} before would be better	{n} before would be better
+@nomore emails, text me
+{p} is getting my books for me, i @broken my leg	{p} is getting my books for me
+i do not get out much any more, do you bring books round?	do you bring books round?
+what time does the library bus stop in {y}?
+{x} will not open on my reader
+finished the e-book early, someone else can have it	finished the e-book early	someone else can have it
+heard you lend out {x} as well, not just books	heard you lend out {x}
+{p} has to give a talk about {x}
+i was there on {d}, that fine can not be right
+{x} should be on the shelf but it is not	{x} should be on the shelf
+a few books in {x} for my mother-in-law, she reads no english	a few books in {x} for my mother-in-law
+three boxes of novels in the attic, would you take them?	three boxes of novels in the attic
+i @nocome on {d}
+@nocome {d}, got a maths test the day after
+count me in for {d}
+said no for {d}, but i can come @afterall
+knee's playing up, i am out for {n}
+{p} twisted her ankle at the match
+doctor says i can play again from {d}
+still at work, will not be on the pitch before {t}	will not be on the pitch before {t}
+who is coming on {d}?
+are we enough for a proper game?
+we are {n} short for {d}
+the hall is flooded, nobody needs to come on {d}	nobody needs to come on {d}
+{p} is taking the session on {d}, i am at a wedding	{p} is taking the session on {d}
+hello, on which days is the training for {x}?	on which days is the training for {x}?
+@notyet we playing on {d}?
+when do @want {p} at the ground?
+home or away on {d}?
+how did {x} get on at the weekend?
+@notyet we in the table now?
+it ended {n}, {p} got the last one	it ended {n}	{p} got the last one
+{n} seats free in my car for the away game
+how am @mean to get to {y} without a car
+{p} has grown @out her kit again
+have i @paid this year?
+who still has not @paid?
+{p} gave me {m} in cash, that is her fee	{p} gave me {m} in cash
+you have taken {m} from my account twice
+what would you take from us as a family of {n}?
+{p} is a student now, so she pays less, right?	{p} is a student now
+no time for sport, but @want to stay with the club	no time for sport	but @want to stay with the club
+that was my last season, time to stop	that was my last season	time to stop
+how early do i have to say that i am leaving?
+just @want it once, no obligation	just @want it once
+{p} is not sure yet whether {x} is for her
+we liked the trial very much and @want to stay	we liked the trial very much	@want to stay
+he is {n}, which group would he be in?
+have you got anything for stiff old bones like mine?
+do @want my own {x} or can you lend me one?
+is anything on during the holidays?
+{p} was missing again today
+court {n} at {t} would be perfect
+{p} and @want to hit a few balls on {d}	@want to hit a few balls on {d}
+it is pouring, we will @nomore the court	we will @nomore the court
+the tournament in {y}, i am up for that	the tournament in {y}
+half the team @ill, we can not play the tournament	half the team @ill	we can not play the tournament
+whose turn is it to wash the shirts?
+can not do the bar on {d}, who will swap with me?	can not do the bar on {d}
+i am free to sell sausages from {t}
+how many hours do i still owe the club?
+{p} @change with us, just moved here	{p} @change with us
+{p} plays for another club now
+{p} will be in goal on {d}
+am i playing on {d} or on the bench again?
+i get money back from the health insurance for being in a club
+the doctor's certificate of {p} is @out date
+@nocome the members' meeting, {p} votes for me	{p} votes for me
+i have got loads of pictures from the match
+somebody left {x} in the changing room
+tell @all of them: {q}
+how do i get hold of the coach?
+the team chat is driving me mad, it never stops	the team chat is driving me mad	it never stops
+we will be in the other hall from {d} on
+it gets dark early, {t} would be better for training	{t} would be better for training
+where do i transfer the membership money to?
+two boys, eight and ten, both mad about {x}	both mad about {x}
+what have i signed up for this month?
+did {n} of scales this morning
+played {x} for {n}, the neighbours know it by heart now	played {x} for {n}
+have not practised a single note, @can move the lesson?	have not practised a single note	@can move the lesson?
+the left hand in {x} is still a mess
+i have got {x} down, time for something new
+what was i supposed to practise for {d}?
+@price i actually play this week?
+sore throat, no singing for {n}	no singing for {n}
+{p} has a blocked nose, {x} makes no sense on {d}
+@can do {t} @instead, just this once	@can do {t} @instead
+@want very much to change the hour of my lesson
+{d} never works for me, any other day does
+has {p} got a gap on {d} afternoon?
+is my lesson on, what with the bank holiday?	what with the bank holiday?
+when am i with {p} again?
+half an hour is over before i have warmed up
+how many lessons are left on my card of ten?
+that was number ten, the card is full	that was number ten	the card is full
+waited half an hour, {p} never showed up	{p} never showed up
+{p} and i just do not get along
+i am {n} and @want to learn {x}, who has the patience?	@want to learn {x}
+i would @want to meet {p} before i decide
+who gives {x} lessons near {y}?
+what does {p} take for an hour?
+we have no {x} at home for {p} to practise on
+ok sitting at the piano, start the clock	ok sitting at the piano	start the clock
+a string on {x} has snapped
+{p} has been practising {x} for the concert
+my nerves will not take it, i am not performing on {d}	i am not performing on {d}
+at what point does {p} come on at the recital?
+where do i find the notes for {x}?
+i have got {x} on paper and @want it in here	i have got {x} on paper
+recorded {x} last night, {p} should have a listen	recorded {x} last night
+has {p} said anything about my recording?
+can not keep up with {x}, take it down a notch	can not keep up with {x}
+give me a beat, somewhere around {n}	somewhere around {n}
+yesterday's words @out @out my head
+how do you say {x} in {y}?
+i have seen {x} before, what was it again?	i have seen {x} before
+i keep getting {x} wrong
+i know {x} in my sleep
+flying to {y} in {n}, the basics will do	flying to {y} in {n}
+i can read it, but nobody understands me when i speak	but nobody understands me when i speak
+someone to chat with in {x}, just for practice	someone to chat with in {x}
+my {x} is rusty, school was ages ago	my {x} is rusty
+what is first on the music stand today?
+they @want {x} at level {n} for the job, with a certificate	they @want {x} at level {n} for the job
+when @can sit the next {x} exam?
+@want to do {x} on the side, besides {y}	@want to do {x} on the side
+two languages are too much, {x} has to wait	{x} has to wait
+was on holiday, please do not take my streak away	please do not take my streak away
+{n} a day, more is not possible with the kids	{n} a day
+put in {n} yesterday, but it was only half
+forgot to write down {d}, that was {n}
+is {p} getting anywhere with {x}?
+is {p} practising at all? she says yes
+for next time: {q}
+{p} should play {x} up to bar {n}
+two of mine are with you now, is there a discount?	two of mine are with you now
+we are away all summer, no lessons then	we are away all summer
+after the summer we will not carry on with {x}
+roads are icy, could {p} and i do it by video?
+where do i click to get into the video lesson?
+me and two friends, @can learn together?	@can learn together?
+{p} is tired of always playing alone
+@can join the choir if i can @nomore music?
+@want somewhere to play, the neighbours are complaining	@want somewhere to play	the neighbours are complaining
+is the room with the piano free at {t}?
+@want going to {x} on {d}
+there will be {n} of us for {x}
+anything good on this weekend?
+what is on at the pictures on {d}?
+what time is {x} on tonight?
+is {x} still running or have i missed it?
+can you still get into {x}?
+{x} is sold out, just my luck	{x} is sold out
+not right at the front, i get a stiff neck	not right at the front	i get a stiff neck
+{n} together, on the aisle because of his leg
+{x}, not {y}, i clicked the wrong one
+{p} uses a wheelchair
+can you get into {y} without stairs?
+our babysitter let us down, {x} is off for us
+we @ill, somebody else can have our tickets for {x}	somebody else can have our tickets for {x}
+{p} is going to {x} @instead me
+{d} would suit us better than what is on the tickets
+the train's @late, we @nocome our slot at {t}	we @nocome our slot at {t}
+the tickets never came, i looked in the junk mail too	the tickets never came	i looked in the junk mail too
+i am standing at the door and can not find the ticket	i am standing at the door	can not find the ticket
+i have no printer, is the telephone enough?	is the telephone enough?
+{p} has no phone, so @want it on paper	{p} has no phone
+{x} got called off, what about my money?	{x} got called off
+is {x} really on, in this weather?
+when do they let you in at {x}?
+how long does {x} go on? last train's at {t}
+what is the cheapest way into {x}?
+{m} a head, more than that is not on	{m} a head
+i am over {n}, do i get it cheaper?
+our little one is {n}, does he @want a ticket?	our little one is {n}
+@can take a {n} year old to {x} or is it too scary?
+my colleagues gave me a voucher when i left
+no idea what to give {p}, maybe an evening at the theatre
+shout as soon as {x} goes on sale	{x} goes on sale
+from when @can buy tickets for {x}?
+does {p} come to {y} this year?
+i have loved {p} since i was fifteen	i have loved {p}
+is not there a day when the museum costs nothing?
+we would be at the museum on {d}, are they open?	we would be at the museum on {d}
+how long is this queue going to take?
+how much longer is {x} hanging there?
+@want somebody to show us round, {n} people
+one of those things for the ear, in {x} please
+class trip to {x}, {n} pupils, two teachers	class trip to {x}
+we go every other week, single tickets are silly	we go every other week	single tickets are silly
+not dubbed please, @want the real voices	@want the real voices
+3d gives me a headache
+has {x} got subtitles? my husband is hard of hearing
+where do we leave the car at {y}?
+{n} of us, cheapest ones, do not care where we sit
+will they let me in at {x} with a rucksack?
+my firm pays for it and wants a proper bill	my firm pays for it	wants a proper bill
+only {n} of us @afterall
+{p} wants to come too now
+can not stand for three hours with my back
+keep them for me, i will pay at the door	i will pay at the door
+{x} must still be under my seat at {y}
+{x} was wonderful, everyone should see it	{x} was wonderful
+did the booking for {x} go through?
+which seats have we got?
+{x} on {d}, i must not forget that
+i do not live in {y} any more, stop the mails
+something for the kids when it rains, near {y}
+my parents are here on {d}, they like {x}, nothing planned yet	my parents are here on {d}
+it threw me out while i was paying for {x}
+pressed the button twice, now i have got {n} @instead two
+@can look at the paintings without a group, please?	@can look at the paintings without a group
+if something comes up, do i get my money back?	if something comes up	do i get my money back?
+one of my back teeth has been killing me since {d}
+something's come up on {d}, i can not get to {p}
+@nocome {d} sry, got an exam	@nocome {d} sry
+i can make {d} @afterall, found somebody for the kids	i can make {d} @afterall
+down to my last two {x}
+those {x} did me good, same again please	those {x} did me good
+the chemist says you never sent anything over for {x}
+my boss wants it in writing that i @ill until {d}
+the little one's burning up, {n} and it will not go down
+please, @want that a doctor is looking at {x}	@want that a doctor is looking at {x}
+nobody is looked at my teeth since {d}, i am a bit ashamed
+we just moved here and none of us has a doctor yet	none of us has a doctor yet
+{x} brings me out in a rash, always has	{x} brings me out in a rash
+i would sooner talk to {p} on the screen than drive in
+can not get away from work before {t}, so nothing earlier please	can not get away from work before {t}
+ever since i have been on {x} the room spins	i have been on {x} the room spins
+{p} still needs the second jab before nursery starts
+i am sitting in the waiting room already
+they promised to ring about the scan and never did	they promised to ring about the scan
+@want fetch my medicine from {y} from now on
+{p} is only six, she has to go under my name	{p} is only six
+bit on a nut and half the tooth @out	half the tooth @out
+{t} is too early, i have got to drop the kids off first	{t} is too early
+i said {d}, you have put me down for the wrong day
+took a photo of the spots so {p} can have a look	{p} can have a look
+the letter says i ought to see someone about my heart
+if anybody drops out before {d}, i will jump in	if anybody drops out before {d}
+you keep writing to my old address, it is {y} now
+{p} comes in a wheelchair, just so you know	{p} comes in a wheelchair
+my test was positive this morning and i am due in on {d}	i am due in on {d}
+you needn't text me before every single visit
+i always forget when i am due at the doctor's, nudge me the day before	i always forget when i am due at the doctor's	nudge me the day before
+bloods on {d} at {t}, and i tend to faint	bloods on {d} at {t}
+{p}, {d}, {t}, nothing special, just the usual once-over
+my crown came off in a toffee
+{p} wants to see me again in {n}
+i would feel better with a lady doctor, if that is possible	i would feel better with a lady doctor
+my back's gone again, {p} knows all about it	{p} knows all about it
+@nomore my teeth cleaned on {d} @afterall
+the new surgery is asking for my papers from {y}
+he spits the {x} out, a syrup would go down better	he spits the {x} out
+mom can not do computers, i handle her doctor stuff	mom can not do computers	i handle her doctor stuff
+{p} swallowed {x}, quick!	{p} swallowed {x}
+dentist billed me twice, i @paid that on {d}	i @paid that on {d}
+wire on my braces is stabbing my cheek
+@all is a blur with these glasses
+{p} should know this before i come in: {q}
+did they find anything in my blood?
+any news from the lab yet?
+when am i at the dentist again?
+is {p} in on {d} or is it the stand-in?
+might there be anything going before {d}, please?	might there be anything going before {d}
+@can eat something before they take the blood?
+how many {x} was @mean to take a day?
+@can get {x} from the chemist already, please?	@can get {x} from the chemist already
+my jaw's swollen up, who is open on a sunday?	my jaw's swollen up	who is open on a sunday?
+when did {p} have the {x} jab? school wants to know
+@price a crown these days?
+how @late @can call it off without paying?
+would {p} take on somebody new?
+what was it {p} told me about {x} last time?
+{n}, is that high for sugar?
+where does one leave the car when coming to you?
+how long will i be sitting around if i come in now?
+should i bring anything with me on {d}?
+who was it that looked at my shoulder back in {d}?
+am i overdue for anything, smear test or so?	am i overdue for anything	smear test or so?
+does {x} go with {y} or will that do me harm?
+ran {n} before the kids were up
+{n} on the scales today, oh dear	{n} on the scales today
+knee's playing up, no running for me till {d}	no running for me till {d}
+legs like jelly, {d} is not happening	{d} is not happening
+{n} on the bench, never managed that before!!	{n} on the bench
+my old trainers have had it
+i have put my name down for the half marathon in {y}, {d}
+forgot to press start on my watch, it was roughly {n}	it was roughly {n}
+that was not a run, i was on my bike
+the suit only fits below {n} and the wedding's on {d}	the suit only fits below {n}
+strangers @nomore where i live from my runs
+{n} a week is plenty at my age
+walked up {x} with the dog, {n} there and back	{n} there and back
+kilometres @mean nothing to me, i am from the old days	kilometres @mean nothing to me	i am from the old days
+got a new watch and my runs do not turn up here	got a new watch	my runs do not turn up here
+{p} jogs as well, @want each other's runs
+write under today's ride: {q}
+only got through {n} of the {x}, then my arm went	only got through {n} of the {x}
+swam {n}, the pool was heaving
+everyone at work is doing {x}, count me in	everyone at work is doing {x}
+{x} before {y} this week, my arms @broken	{x} before {y} this week
+this plan is for youngsters, i can not keep up	this plan is for youngsters
+can not do {x} at home, there is no bar here	can not do {x} at home
+we are on vacation till {d}, do not hold it against me	we are on vacation till {d}
+trousers are falling off, {n} round the waist now	{n} round the waist now
+doctor says my pulse should not go over {n}
+if there is a mat left in {x} on {d}, it is mine	if there is a mat left in {x} on {d}
+it was {n}, the watch can not count
+that loop round the lake was lovely, @nomore to lose it	that loop round the lake was lovely	@nomore to lose it
+{n} without stopping by {d}, that is the dream	{n} without stopping by {d}
+my gym card @out walkabout
+paying for the gym every month and i never go	paying for the gym every month
+foot's in plaster until {d}, gym can wait	foot's in plaster until {d}
+knee's behaving again, i could start on {d}	i could start on {d}
+i always pull something, there is no warm-up in this	i always pull something
+{x} on {d}, then a long one of {n} at the weekend	then a long one of {n} at the weekend
+{x}, {n}, last set was rubbish
+that was the dog wearing my watch, not me lol	that was the dog wearing my watch
+i have got nobody to jog with round {y}
+i am afraid i @nocome {x} with {p}
+bruh i just @broken my {n} time
+how many k's have i clocked up this week?
+was i quicker than last time?
+what is the quickest i have ever done {n}?
+have i actually got any lighter since {d}?
+how many more steps before i am allowed to sit down?
+what am i supposed to do at the gym tonight?
+how fast must i go to come in under {n}?
+{n} beats just from the stairs, is that bad?	{n} beats just from the stairs
+did {p} go out today or is she being lazy?
+what did i put on the bar for {x} last time?
+am i going to manage {n} by {d} at this rate?
+when does {p} teach {x} again?
+how do i do {x} without wrecking my back?
+something flat near {y}, about {n}, is there such a thing?	something flat near {y}
+did that burn off the cake at least?
+who is winning in {x} at the moment?
+which day do i get off from training?
+how many weeks on the trot is that now?
+how many miles have these shoes got on them?
+is the pool in {y} open that early?
+what was i weighing back in {d}?
+out like a light at {t}, up with the birds	out like a light at {t}
+ngl i got like {n} of sleep
+{p} had me up half the night, teeth coming
+dozed off on the sofa for {n}
+just had {n} of {x}, could not help myself
+ate the whole {x}, do not judge me	ate the whole {x}
+{x} is not in your list, i have got the packet here	{x} is not in your list
+swallowed {x} with my tea just now
+have not taken {x} yet, breakfast first	have not taken {x} yet
+good morning, @have taken {x} today	@have taken {x} today
+clean forgot {x} last night
+{p} put me on {x}, one at breakfast, one at bedtime	{p} put me on {x}
+that is another glass of water down
+not a single cigarette since {d}!
+@want to read a bit every evening @instead scrolling
+that was the last of {x}, box @out and i am better	that was the last of {x}
+the pill alarm goes off while i am driving, {t} is better	{t} is better
+not now, i am in a meeting, ask me again at {t}	ask me again at {t}
+no more {x} for me, doctor's orders
+{p} only ate half of {x}
+we have {x} every monday, i am not typing that in each time	we have {x} every monday
+nothing passes my lips until {t}
+@broken my fast early, there was {x} at work	there was {x} at work
+{x}: done, for once in my life
+i am in the mountains till {d}, please do not break my chain	i am in the mountains till {d}
+only {n} of {x} left in the packet
+{p} worries so, let her see whether i have taken my pills	{p} worries so
+grandad swears he took his pill, the box says otherwise	grandad swears he took his pill	the box says otherwise
+sundays i am not getting up before {t}
+i should be in bed by {t}, shout at me if i am not	i should be in bed by {t}
+{n} on the cuff this morning, nurse wants it written down	{n} on the cuff this morning
+sugar was {n} after lunch
+feeling a bit low today, no idea why	feeling a bit low today
+third coffee and it is not even ten	it is not even ten
+no time for lunch again
+{x} just is not me, gave up after a week
+i am starving on that, {n} a day is more like it	{n} a day is more like it
+my father has to have {x} at {t} and he forgets @all	my father has to have {x} at {t}
+{x} is only {n} now, they have lowered it	{x} is only {n} now
+not every day, {d} is enough for {x}	{d} is enough for {x}
+bottle at {t}, she drank {n} and dropped off	bottle at {t}
+lunch was just leftovers from {d}
+my watch thinks i slept, i was lying awake till {t}	i was lying awake till {t}
+not a drop of wine from {d} on
+slept like a log, {n} @out ten	{n} @out ten
+doctor wants to see my last {n} on paper
+headache since {t}, hardly drank anything, rotten night
+jot this down for today: {q}
+@have i had {x} or not?
+how much am i still allowed to eat tonight?
+how badly did i sleep, be honest?	how badly did i sleep
+is there a lot of sugar in {x}?
+which pill comes next, and when?	which pill comes next
+how long have i been off the cigarettes now?
+my head hurts, have i drunk enough today?	my head hurts	have i drunk enough today?
+forgot it at breakfast, @can still take {x} now?	@can still take {x} now?
+how long will i get by with the {x} i have got?
+when @can eat again?
+what did i eat on {d} that made me @ill?
+do i sleep better when i leave the wine alone?
+which pills did i miss this week, all told?	which pills did i miss this week
+did {p} take her pills today or just say so?
+how many nights under {n} was that this month?
+am i getting enough {x} with all this salad?
+if i have to be up at {t}, when is bed?
+{x}, with food or on an empty stomach?
+what is the longest i @out without {x}?
+why is it beeping at {t}?
+how often did i really do {x} in {d}?
+someone drove into the back of me this morning
+washing machine flooded the kitchen, the floor's ruined	washing machine flooded the kitchen	the floor's ruined
+my bike's gone, lock and all	my bike's gone	lock and all
+burglary on {d}, {x} gone and the door's @broken	burglary on {d}
+{p} knocked over the neighbour's telly
+storm took half our roof off on {d}
+sold the old car on {d}, no @want to insure it any longer	sold the old car on {d}
+the new car arrives on {d}, number plate {x}	number plate {x}
+my son passed his test and wants to borrow the car	my son passed his test	wants to borrow the car
+the police gave me a number for the break-in, {n}
+@paid from the garage here, {m}
+we are going skiing in {y}, hope nobody breaks a leg	we are going skiing in {y}
+landlord wants to see that i am insured
+the dentist had {m} off me, @want of that back	the dentist had {m} off me
+stone hit the windscreen, crack right across	stone hit the windscreen	crack right across
+we have got a puppy now, {p}, into @all
+i hardly drive any more, {n} a year at most	{n} a year at most
+you are dearer than last year and i never had an accident	you are dearer than last year	i never had an accident
+clutch @out, i am stuck at {y}	i am stuck at {y}
+the pay-out should go to another account, the old one's closed	the pay-out should go to another account	the old one's closed
+one payment a year would be less bother than every month
+{x} is worth more than you have got down, {m} at least	{x} is worth more than you have got down	{m} at least
+there are three of us now, {p} was born on {d}	{p} was born on {d}
+we are divorced, {p} should not get my life insurance	{p} should not get my life insurance
+your letter about my claim makes no sense to me
+i would be grateful if someone could phone me about {x}
+they turned me down and i do not agree with it
+{x} turned up again, so never mind	{x} turned up again
+moving to {y} on {d}, furniture and all	moving to {y} on {d}
+there is more mould behind the cupboard, i took more pictures	there is more mould behind the cupboard	i took more pictures
+phone went down the toilet lol
+all those extras, i only @want the basic one	all those extras	i only @want the basic one
+the card for the doctor @broken @broken
+been in hospital since {d}, that makes {n} by now	that makes {n} by now
+good day, i have made accident with the car of {p}	i have made accident with the car of {p}
+other driver was {p}, plate {x}, it happened on {d}	other driver was {p}	it happened on {d}
+let {p} see to all this, i am eighty-four	let {p} see to all this
+@want @out {x} as soon as the year is up	@want @out {x}
+hail the size of eggs, my bonnet is full of dents	hail the size of eggs	my bonnet is full of dents
+the assessor can come on {d}, i am home all day	the assessor can come on {d}
+{x} was in the cellar too when it flooded
+{p} is moving in with me, one policy will do for both	{p} is moving in with me
+i put the wrong day on the claim, it was {d}
+receipt for {x} is long gone, all i have is a photo	receipt for {x} is long gone
+it happened like this: {q}
+when do i finally see the money for {x}?
+would you lot even pay for {x}?
+@price i have to chip in myself if something happens?
+am i @paid if i lend the car to {p}?
+will it go up if i report this little scratch?
+did my pictures from {d} get there?
+who do i ring at three in the morning from {y}?
+until when @can get @out the contract?
+which garage @can take it to?
+what have i actually got insured with you?
+do they pay if the door was not locked?
+taking the car to {y}, do @want paper for it?	taking the car to {y}
+how many years without a crash have i got now?
+what did you take {m} from me for in {d}?
+who is dealing with my accident?
+excuse me, what means {x} in the contract?	what means {x} in the contract?
+is it any cheaper if i leave out {x}?
+if something happens to me, what does {p} get?
+have they said yes to my claim yet?
+are the kids in it too when we go to {y}?
+the little wheel in the cellar says {n}
+water clock stood at {n} on {d}
+typed the meter in wrong, should be {n}, sorry
+i took a picture of the meter, you can read it off there	i took a picture of the meter
+we hand over the keys to the flat on {d}
+new apartment from {d}, it is at {y}, no power there yet
+{m} a month is far too much, i live on my own
+{m} a month would suit us better
+the whole street's gone dark
+there is water bubbling up @out the pavement by {y}
+radiators are stone @ill and we have got a baby here	radiators are stone @ill
+it smells of gas in the hall
+can not scrape the money for the bill together before {d}
+you still owe me {m} from last year
+no coal please, @want it from wind and sun	@want it from wind and sun
+@nomore all that paper in my letter box
+i can @nomore bills on a screen, @want something to hold	i can @nomore bills on a screen	@want something to hold
+my husband always did the electric, he died in {d}	he died in {d}
+a man came and put a new meter in, number {n}
+we are all out on {d} when your reader comes
+the panels go on our roof in {d}
+we plug the car in every night now
+price goes up on {d}? then i am off
+please, the invoice must be on the name of {p}	the invoice must be on the name of {p}
+changing banks, the old account closes on {d}	the old account closes on {d}
+shower only gets lukewarm, whatever i do	shower only gets lukewarm
+no hot water again and i stink from football	no hot water again	i stink from football
+tax lady wants every bill from {d}
+keys on {d}, meter says {n}, {p} lived there before	keys on {d}	meter says {n}
+@want one of those meters that reads itself
+boiler has not had a service in {n}
+half the sockets @broken but next door's fine	half the sockets @broken	next door's fine
+{p} is taking over the flat and the electric with it	{p} is taking over the flat
+tap water's been brown since {d}, i am not drinking that
+we have sold mum's house at {y}, nobody lives there now	we have sold mum's house at {y}
+no point heating an empty house, we are away for {n}	we are away for {n}
+my contract @out in {d}, see what is cheaper	my contract @out in {d}
+my pension comes on {d}, do not take anything before that	my pension comes on {d}
+water bill goes to my landlord {p}, not me	water bill goes to my landlord {p}
+you just guessed my reading, that is never {n}	that is never {n}
+it drips under the water meter, i am in after {t}	i am in after {t}
+tank's nearly empty and it is getting @ill	tank's nearly empty	it is getting @ill
+needle on the boiler is down at {n}
+leave word for the engineer: {q}
+why's the bill so high this time?	why's the bill	high this time?
+when do we get the light back?
+do i get anything back this year or not?
+did we burn more than last winter?
+what on earth eats so much electric in this house?	what on earth eats	much electric in this house?
+when do you @want the number off the meter?
+where does it say which meter is mine?
+what am i paying per unit right now?
+will they turn the water off on {d}?
+is our water hard? it is for the dishwasher
+do i still owe you something?
+@can take this tariff with me to {y}?
+how long am i tied to you?
+the heating man, what time was that on {d}?	what time was that on {d}?
+did the reading i typed in yesterday go through?
+what did we pay for {x} in {d}?
+is heating in the rent or does that come on top?
+is it still cheaper to wash at night?
+do you collect it from the bank or must i pay myself?
+what did the roof bring in on {d}?
+@all is crawling, i must @out my data	@all is crawling	i must @out my data
+flying to {y} on {d}, @nomore a nasty bill afterwards	flying to {y} on {d}
+internet's been @broken since {t} and i work from home
+left my cell on the bus, sim and @all	left my cell on the bus	sim and @all
+{n} keeps ringing and then it is silence on the line	{n} keeps ringing
+{p} sits up half the night on the tablet
+the others @want {m} a month, can not you match that	the others @want {m} a month
+i am going somewhere else but the number comes with me	i am going somewhere else	the number comes with me
+typed my pin wrong three times and now it wants a puk	typed my pin wrong three times	now it wants a puk
+friends staying over, they will @want the wifi	friends staying over	they will @want the wifi
+we move to {y} on {d}, the internet has to come too	we move to {y} on {d}
+i only ever ring my sister, the rest is wasted on me	i only ever ring my sister	the rest is wasted on me
+no signal at all upstairs
+{n} is not enough with all those videos
+there is {m} on there for some game, i never bought that	there is {m} on there for some game
+whoever rings me should land at {n} till {d}
+i never listen to messages, get rid of that voice thing	i never listen to messages	get rid of that voice thing
+got a new phone and the little card does not fit	got a new phone	the little card does not fit
+{p} is getting a first phone, something small and cheap	{p} is getting a first phone
+credit's all gone, {m} should do for now
+good evening, i am at work on {d} when the technician comes	i am at work on {d} when the technician comes
+the box in the hall is blinking red
+i have switched the box off and on twice, still nothing	i have switched the box off
+it is working again by itself, nobody has to come	it is working again by itself	nobody has to come
+half the street's on our wifi by now
+screen's @broken again, mum's going to kill me	screen's @broken again	mum's going to kill me
+somebody ran up a fortune on those hotline numbers
+two more years with you, but then @want a better phone	two more years with you	but then @want a better phone
+telly freezes every evening round {t}
+i am called {p} since the wedding	i am called {p}
+phone nicked at {y}, {d}, police know about it
+router comes when i am away, {d} would be better	{d} would be better
+you wanted the old box back, i think	you wanted the old box back
+can not get through one video call without freezing
+do not let {p} go over {n} a month
+they should not see it is me calling
+back from {y}, that travel thing can stop now	back from {y}
+oh no, clicked on {x}, @mean the small one	clicked on {x}
+do not you dare renew me for another two years
+the landline just gathers dust, we can do without it	the landline just gathers dust
+{x} from {d}, same number, no phone with it
+next door @have got fibre, @want it too	next door @have got fibre
+i am sorry, i do not understand this bill from {d}	i do not understand this bill from {d}
+how many gigs have i got till the end of the month?
+what will it cost if i go online in {y}?
+is it just me or is the net down for everyone?
+what was the wifi code again?
+when am i free of this contract?
+how come it is {m} this month, i hardly called anybody?	how come it is {m} this month
+what does a minute to {y} come to?
+who was i on the phone to for so long on {d}?	long on {d}?
+would {n} do for someone who only reads the news?
+is there any reception up at {y}?
+how fast is it @mean to be, going by what i pay?	how fast is it @mean to be
+am i due a new phone yet?
+what is my own number? @want it for a form
+is somebody coming about the line or not?
+@can give {p} some of my data?
+have i @paid off my phone by now?
+do i lose the number if i leave?
+which of the kids ate up all the data?
+since when am i paying for {x}?
+when does the new box get here?
+will the contract just carry on after {d} or must i do something?
+can not see a thing in {y}
+brr, it is freezing in {y}	it is freezing in {y}
+it is like a sauna in here
+{n} and not warmer, or we will all melt
+right, we are off to bed
+i think i left {x} on
+that lamp's blinding, half would do	that lamp's blinding
+{y} looks like a hospital with that light
+{p} is at the door without a key
+cleaner comes {d} at {t} and has to get in	cleaner comes {d} at {t}
+the camera pings me every time the cat walks past
+away from {d}, it should look like someone's in	away from {d}
+we are home a day early, it @ill and dark	we are home a day early	it @ill and dark
+no @want for it to be warm while we are all at work
+can not sleep if it is warmer than {n} in {y}
+sun's right in my eyes
+crumbs everywhere after breakfast
+film night, make it nice and cosy	make it nice and cosy
+bought three new bulbs and now they just sit there	bought three new bulbs
+{x} is a daft name, call it {q}	{x} is a daft name
+@want to wake up with it slowly getting light at {t}
+i bet the garage is still open
+{p} @change out, that code should @broken any more	{p} @change out
+the thing on the ceiling chirps every minute
+omg its just burnt toast, make it stop	omg its just burnt toast	make it stop
+it poured all night, the lawn's wet enough	it poured all night	the lawn's wet enough
+coffee should be ready when i come down at {t}
+when the last one's @out the house, @all off	when the last one's @out the house
+{p} lives with us now, he should be able to use it too	{p} lives with us now
+{x} says offline but it is plugged in	{x} says offline
+music's too loud, {p} has just dropped off
+party's over, @want my normal light back	@want my normal light back
+the kids @want {y} to look like the sea
+window's wide open and the radiator's going like mad	window's wide open	the radiator's going like mad
+i keep running back to see if i locked up
+someone was round the back last night, @want him	someone was round the back last night
+{d}, {t}, somebody scraped my car, keep that bit
+i can not be doing with a telephone for the lamp, give me a button	i can not be doing with a telephone for the lamp	give me a button
+leave the porch light till {p} is home
+not on {d}, that is the only day i can lie in
+the alarm's howling and it was only me	the alarm's howling
+feels creepy being filmed in my own kitchen
+{x} off after {n}, someone always forgets it	{x} off after {n}
+we will sit outside from {t}, a bit of light would be nice	we will sit outside from {t}
+sorry, the door is not opening any more with my phone	the door is not opening any more with my phone
+did i lock up?
+who was that at the door at {t}?
+are the kids home from school yet?
+is there still something on in {y}?
+how warm is it at home right now?
+is my washing done?
+which of these things needs a new battery?
+why does the light in {y} come on by itself?
+has anyone been in the house since {d}?
+what does the heating get up to at night?
+did {p} let herself in today?
+rain's coming, is a window open somewhere?	is a window open somewhere?
+how long has {x} been going?
+what does {x} cost me in electric?
+is the dog on the sofa again?
+who can get into my house with all these codes?
+is the alarm on or did {p} forget it?
+@notyet the little vacuum got itself stuck this time?
+would {x} get along with what i have got here?
+orange light on the dashboard will not go off
+it squeals like a pig when i brake
+snow's coming and i am still on summer tyres	i am still on summer tyres
+mot @out in {d}
+doctor's @late, @want another {n} on the meter	@want another {n} on the meter
+parked at {y}, gone again by {t}	parked at {y}
+back at the car, we are leaving	back at the car
+they stuck a {m} ticket on my windscreen though i would @paid
+battery's at {n} and {y} is still a long way	{y} is still a long way
+i have plugged the car in and nothing is happening	i have plugged the car in	nothing is happening
+mine's full, someone's waiting for the charger	someone's waiting for the charger
+picking up a sofa on {d}, @want something with a big trunk	picking up a sofa on {d}
+stuck in traffic, can not bring the car back by {t}	can not bring the car back by {t}
+train's @late, i will get the car at {t} @instead	i will get the car at {t} @instead
+done with the car, it is back where i found it	done with the car	it is back where i found it
+there is a scratch on the car already, that was not me	there is a scratch on the car already
+i am standing right beside the car and it will not open	i am standing right beside the car
+driving through {y} on {d}, they @want one of those stickers	driving through {y} on {d}
+oh dear, i went through the toll without paying	i went through the toll without paying
+changed cars, the plate is {x} now	the plate is {x} now
+{x} went to the scrapyard last week
+can not be without a car while mine's in for repair
+ring me before you do anything over {m}
+my shift's changed, {d} at the garage will @broken	{d} at the garage will @broken
+filled up, {n} for {m}
+there is {n} on the clock now
+my new driving licence came in the post
+whoever had it before me left chips all over the seats
+i live in {y} and circle the block every single night	i live in {y}
+flying out on {d}, the car stays at the airport	flying out on {d}
+@want rid of my old car, {n} on it, still runs
+it should charge while power's cheap and be full by {t}	be full by {t}
+do not fill the battery right up, {n} is plenty	{n} is plenty
+{p} can not walk far, @want to park right by {y}	@want to park right by {y}
+flat tyre, hard shoulder, near {y}
+{x}, yearly service, {d} suits me, i will wait there
+wipers just smear it all about
+barrier will not go up and there is a queue behind me	there is a queue behind me
+i can not find that little ticket from the machine any more
+i can not bring the car in, could someone fetch it from {y}	could someone fetch it from {y}
+{p} will take the wheel for a bit too
+you told me {m} and now the bill's much higher	you told me {m}
+i have got the wheels in my cellar, they just @want putting on	i have got the wheels in my cellar	they just @want putting on
+on second thoughts a small car will do
+would you be so kind and look at {x} as well when you are at it	look at {x}
+the mechanic ought to know that {q}
+@can fetch my car yet?
+what will {x} set me back, roughly?	what will {x} set me back
+where on earth did i leave the car?
+how long have i still got on the parking ticket?
+is there anywhere round {y} i can park for nothing?
+how far will i get with what is left in it?
+is one of the plugs at {y} free?
+how long til the battery is at {n}? got to go
+when is she due for a service again?
+do they charge you for the tunnel at {y}?
+have they taken the toll for {y} yet?
+what did all that car sharing cost me in {d}?
+anything with four wheels near me tonight?
+@can take it over the border to {y}?
+do i have to fill it up before i bring it back?
+did they do {x} the last time it was in?
+there is a light that looks like {x}, what does it @want?	there is a light that looks like {x}
+will they let my old diesel into {y}?
+please, @price to park there the whole day?	@price to park there the whole day?
+did i ever pay that fine from {d}?
+what would i get for my car these days?
+passed my test last week!! @can drive one of these?	passed my test last week	@can drive one of these?
+my purse got stolen on the tram
+card gone, help
+can not find my card, might just be in the car though	can not find my card	might just be in the car though
+panic over, the card was in my coat	the card was in my coat
+the machine in the wall swallowed my card
+my card @broken and the shops will not take it	my card @broken	the shops will not take it
+the new card came in the post today
+i can never remember those four numbers for the card
+somebody watched me type my code at the till
+{x} costs {m} and my card will not go that high	{x} costs {m}
+we fly to {y} on {d}, the card had better work there	we fly to {y} on {d}
+@nomore this tapping business, @want type my code	@nomore this tapping business	@want type my code
+i keep shopping online at 2am, save me from myself	i keep shopping online at 2am	save me from myself
+they only take cash for the car and it is {m}
+{p} is @notyet her {m}, let us get that done	{p} is @notyet her {m}
+{p} must have {m} by {d}, but please not earlier
+same again to {p} as last time	same again to {p}
+@ill of typing that long number every time i pay {p}
+{p} changed banks, the new number is {q}	{p} changed banks
+sorry, {m}, i put a nought too many
+oh no, {m} went to the wrong person	{m} went to the wrong person
+bill from {x}, {m}, reference {n}, that one has to go out	bill from {x}
+i never bought anything for {m} at {y}
+{x} took the money twice
+landlord wants {m} from {d} on
+left {x} ages ago and they still take money off me	left {x} ages ago
+{x} helped themselves to more than agreed, @want that back	{x} helped themselves to more than agreed
+{p} gets {m} pocket money every {d}
+no money for {x} this month, skip it once	no money for {x} this month
+i get @paid on {d} now, the rent goes out too early	i get @paid on {d} now
+@want in one place what goes out by itself every month
+we are saving up for {x}, {m} a month should do	we are saving up for {x}	{m} a month should do
+{x} will cost {m} and @want it by {d}	{x} will cost {m}
+finally bought {x}, the pot for it is not needed any more	finally bought {x}
+boiler @broken, i have to go to my savings for {m}	i have to go to my savings for {m}
+whatever is left at the end of the month can go to savings
+bit extra came in, {m} of it for a rainy day	{m} of it for a rainy day
+that thing where it keeps the pennies from every coffee, @want that	that thing where it keeps the pennies from every coffee
+tell me before i drop under {m} again
+i will be {m} short until payday
+moved in with my boyfriend, post goes to {q} now	post goes to {q} now
+i @change number, {n}
+lost the phone with the bank app on it
+i told a man on the phone all my codes, oh dear	i told a man on the phone all my codes
+mum can not do her banking any more, i am taking over	mum can not do her banking any more
+just married, the account should belong to both of us	the account should belong to both of us
+the tax people @want @all from {d}
+how much have i got left
+what does it say in my bank book
+am i in the red again?
+did my wages come in yet?
+who on earth is {x} and why did they take {m}?	who on earth is {x}
+did {p} get my money?
+when does {x} take their money?
+is there enough on it for {x}, {m} or so?
+what was that restaurant we @paid on {d}?
+why did the till say no to my card?
+does it cost extra when i pay in {y}?
+my new card @notyet, @notyet it?	my new card @notyet
+if i leave {m} for a year, what do i get for it?	if i leave {m} for a year
+how far are we with {x}?
+where do i get money out in {y}
+got a cheque from my nan, what do i do with it?	got a cheque from my nan
+someone texted that my account is locked, was that you?	someone texted that my account is locked
+please, what is this long number with letters of my account?	what is this long number with letters of my account?
+why are you taking {m} a month off me for nothing?
+@can still catch a real person at the bank today?
+i got the pizzas last night, {m} for the four of us	{m} for the four of us
+{p} @paid for {x}, think it was {m}
+in the restaurant i @paid for everybody, {m}
+my sister and i share what mother needs, {x} was {m}
+{x} is {m} every month, same split as always	{x} is {m} every month
+only {m} of the shopping was for all of us, the rest was mine	only {m} of the shopping was for all of us
+landlord gave the deposit back, {m}, that belongs to everybody
+we each put {m} in the kitty
+i took a photo of the receipt for {x}
+{p} did not touch a drop, so the drinks are not her problem	{p} did not touch a drop
+{p} had nothing from {x}
+there were {n} of us at {x}, one more than it says
+the little ones only eat half
+{p} had the big room, so a bit more from her	{p} had the big room
+i earn more, two thirds from me is only fair	two thirds from me is only fair
+let everyone pay what they had on their own plate
+{p} and i always go halves
+{x} was my treat, do not count it	{x} was my treat
+{x} was just for {p}, that is not for all of us
+{x} was {m}, not what it says there
+it was not {p} who @paid for {x}, that was me	it was not {p} who @paid for {x}
+{x} is in there twice
+we @paid in kroner, not euros	we @paid in kroner
+that was not today, we bought it on {d}	we bought it on {d}
+the tip is not in there yet, {m} more
+{x} got cancelled and we had {m} back	{x} got cancelled
+{p} slipped me {m} in cash just now
+already sent {p} the money, tick it off	already sent {p} the money
+{p} and me, we are quits
+still nothing from {p} for {x}, give her a little nudge	still nothing from {p} for {x}
+holiday's over, let us work out who pays whom	let us work out who pays whom
+all this back and forth, there must be a simpler way	all this back	there must be a simpler way
+kitty's nearly empty, another {m} from everybody	another {m} from everybody
+off to {y} with five mates, everyone pays for something	off to {y} with five mates
+{p} is coming to {y} @afterall
+{p} moved out, no more bills for him from {d}	{p} moved out
+everyone gives {m} for the present for {p}
+put me down for {m} for the leaving present
+not everyone has the app, @want give them a link	not everyone has the app	@want give them a link
+it pings every time somebody buys milk
+all settled, nobody needs the group for {x} any more	nobody needs the group for {x} any more
+who still owes what
+am i square with {p}?
+how come i owe {p} {m}, what for?	how come i owe {p} {m}
+why does it say i owe something, i @paid for @all!	why does it say i owe something	i @paid for @all
+whose turn is it to pay?
+what did the whole thing cost us in the end?
+and what is that per head?
+who put {x} in there?
+did i enter {x} already or not
+has {p} @paid yet?
+what has {p} actually @paid for so far?
+is {p} in on {x} or not?
+how much have i @paid up to now
+do i get anything back from anyone?
+are we all even now?
+has anybody put in the rent for {d}?
+where do i send it, what is the bank number of {p}?	what is the bank number of {p}?
+@price left in the kitty?
+what rate did you take for the dollars?
+can {p} see this without making an account?
+when did we last settle up with {p}?
+{m} gone at the supermarket again
+forgot to write down the coffee on {d}, {m}
+no more than {m} a month for {x} from now on
+we never manage with so little for {x}, let us say {m}	little for {x}
+@nomore that much for {x} any more
+{x} is not food, that belongs under {y}
+take it @out {x}, {y} @out
+flogged {x} for {m}
+got a bonus of {m}, never happened before	got a bonus of {m}
+{x} only comes once a year, but then it hurts	{x} only comes once a year
+give me a shout when {n} of {x} @out
+what is left over from {d} should not just vanish
+with a baby coming we have to plan for nappies and all that	with a baby coming we have to plan for nappies
+that is per week, not per month	that is per week	not per month
+we eat out far too often, @want it in black and white	we eat out far too often	@want it in black and white
+that one was cash, not card
+new year, same numbers as the old one
+just got back from {y} with a pocket full of receipts
+drove {n} to a customer in my own car
+taxi from the airport was {m}, @paid it @out my own pocket	taxi from the airport was {m}
+left at {t} on {d} and was not home before midnight	left at {t} on {d}
+the receipt for {x} went through the wash
+lunch with two people from {y}, {m} altogether	lunch with two people from {y}
+breakfast was in the hotel price
+{m} of the hotel bill was the minibar, that is on me	{m} of the hotel bill was the minibar
+{x} goes on {y}, not on our department	{x} goes on {y}
+oh, and parking, {m}
+@paid in swiss francs, my bank made {m} @out it	my bank made {m} @out it
+{m} on the company card was the printer paper
+that is @all, the boss can have a look	the boss can have a look
+{p} sent my trip back, the hotel bill was missing
+wrong photo, that is my cat
+handed {x} in twice, my mistake	handed {x} in twice
+i am off to {y} soon and can not pay all that upfront	i am off to {y} soon
+we could really do with {x} in the office, about {m}	we could really do with {x} in the office
+{p} does my expenses while i am away
+looks fine to me, {p} can have the money	{p} can have the money
+{m} for one lunch? {p} will have to explain that
+the accountants @want all of {d} in one file
+how much @can still blow on {x} this month?
+where does all my money go
+@can afford {x} for {m}?
+was this month worse than the last one?
+@price {x} the whole year?
+what do we get through on {x} in a normal month?
+which box does {x} go in?
+when do i see my money for {y}?
+has the boss signed off my trip yet?
+who is sitting on my report?
+how nice a hotel @can take in {y}?
+how much pocket money do i get per day in {y}?
+what do they give me per kilometre
+do they really @want a receipt for a coffee?
+by when do i have to hand in {d}?
+is {x} in there or did i forget it?
+why did i only get {m}?
+what do you still @want from me for {y}?
+is there any money left for {x} this year?
+anything waiting for my okay?
+what did {p} get through in {y}?
+@can put {x} on expenses?
+we @out at {y}, {n} and the material	we @out at {y}
+did {x} for {p} today, {m} as agreed
+same bill as last time for {p}, just a new date	last time for {p}
+it is the same every month with {p}, i @nomore writing it	it is the same every month with {p}
+half now, half when it @out, that is the deal with {p}	that is the deal with {p}
+oh, i forgot the travel, that is another {m}	that is another {m}
+without order number {n} they will not pay
+{p} is asking what {x} would cost
+too dear for {p}, i will come down to {m}	too dear for {p}
+the offer is fine, says {p}, we can start
+such a loyal customer, {p} gets {n} off	{p} gets {n} off
+{p} is old-fashioned and wants it on paper	{p} is old-fashioned
+nobody can find my bank number on the bills
+we @change logo, the old one is embarrassing	we @change logo	the old one is embarrassing
+money from {p} is in, i saw it this morning	money from {p} is in
+{p} @paid only the half
+six weeks and still not a penny from {p}	still not a penny from {p}
+i have been nice to {p} twice, now comes the serious letter	i have been nice to {p} twice
+{p} swears invoice {n} never arrived
+before {d} it will @broken for {p}, that is all right with me	before {d} it will @broken for {p}
+whoever pays within {n} gets a little off
+{p} went @broken, that money's gone	{p} went @broken
+{m} came in and i have no clue who from	{m} came in
+people at the market keep asking if i take cards
+i billed {p} for {n} too many
+{p} sent {x} back
+{p} @change, it is {q} now
+{x} costs me more these days, so it has to be {m}
+{p} sits in {y}, so no vat on that one	{p} sits in {y}
+bill from {x} came, {m}, to be @paid by {d}	bill from {x} came
+bought {x} for the shop, {m}, i have got the slip	bought {x} for the shop
+new laptop for {m}, that one has to last for years	new laptop for {m}
+that was private, i used the wrong card	i used the wrong card
+had to put {m} of my own money into the firm
+{x} is only {n} tax, not the full whack	{x} is only {n} tax
+i am too small for vat
+quarter's over, the tax office wants its numbers	the tax office wants its numbers
+my accountant keeps asking for the papers from {d}
+{p} does the books now, she has to be able to get in	{p} does the books now
+books for {d} @out, nobody should touch them	books for {d} @out
+who has not @paid me yet
+did the money from {p} ever turn up?
+did i earn anything at all this month?
+@price i have to keep back for the tax man?
+by when do they @want the vat?
+what did i charge {p} last time?
+who is my best customer?
+what number does the next bill get?
+do i still owe {x} anything?
+which bills can not wait any longer?
+is {d} going better than last year?
+did {p} even open my offer?
+where did we book {x}, under office stuff?	where did we book {x}
+@can set {x} against tax?
+will the money last until {d}?
+did my last bill to {p} go out?
+what does {x} cost us over a year
+is that with or without vat?
+does {p} always take this long to pay?
+@notyet the slip for the {m} on {d}?
+are we making money with {x} or not?
+we live in {y} now, since last week	we live in {y} now
+we are leaving the country for good on {d}
+removal van comes on {d} and there is never a space outside	removal van comes on {d}
+my husband moved out, it is just me and the kids now	my husband moved out
+my passport @out {d} and we are flying in summer
+passport was in the bag they stole
+{p} needs a passport of her own, she is only two	{p} needs a passport of her own
+got married, the name on all my papers @wrong now	the name on all my papers @wrong now
+they spelled me wrong, it is {q}
+baby's here! {p}, born on {d}
+they @want proof of when and where i was born	they @want proof of when
+new job wants to see that i have never been in trouble
+please, my permit to stay finishes on {d}
+my father passed away on {d}
+the old car belongs to {p} now
+bought a used car, now it needs plates	bought a used car	now it needs plates
+never a spot in front of my own house any more
+my mother can hardly walk, @want to park near the door	my mother can hardly walk	@want to park near the door
+my driving licence is from {y} and i live here now	my driving licence is from {y}
+got a ticket although my permit was in the window
+fair enough, i was too fast, let us get it over with
+massive hole in the road at {y}
+street light by {y} has been out for weeks
+somebody tipped old tyres into the woods near {y}
+@want to close the street for a party on {d}
+oh god, the taxes for {d}	the taxes for {d}
+i will not get the tax form done in time
+they have got my income wrong on the tax letter
+{n} days a week i work at my kitchen table
+{m} all at once is too much for me
+gave {m} to {x} last year, got the letter here	gave {m} to {x} last year
+the refund should go to my new account, {q}
+finally got the yearly paper from my boss
+we have a puppy now
+the dog died in spring and they still @want money	the dog died in spring	they still @want money
+{x} has to go, but it will not fit in any bin
+they drove right past our bin again
+@want to put a little shed in the garden
+{p} turns three in {d}, @want a place for her	{p} turns three in {d}
+{p} starts school after the summer
+i am on a boat on election day
+lost my job and the rent eats @all	lost my job	the rent eats @all
+opening a little cafe in {y} soon
+@nocome on {d}, the boy @ill	@nocome on {d}
+nothing before {d}? that is too @late for me
+forgot to hand in {x} with my application
+@nomore {x} any more, forget the application	@nomore {x} any more
+the print on your letters is too small for my eyes
+do i have to come in person for {x}?
+what do i have to bring along for {x}?
+@price they @want for {x}?
+who do i talk to about {x}?
+is my passport there yet?
+anybody there on {d} or is it closed?
+which bin goes out tonight
+when do i finally see my tax money?
+do i even have to do my taxes?
+how long does {x} take these days
+can {p} pick it up for me?
+@can cut down {x} in my own garden?
+has anyone handed in {x}?
+when was i supposed to come again?
+what happens if i pay that fine @late?
+why is the council tax more than last year?
+is there somebody who speaks {x}?
+do i get something for the kids from the state?
+did you get my papers?
+where do i vote?
+what is this letter with the {m} about?
+no hot water since this morning and three kids to wash	no hot water	three kids to wash
+it is dripping through the ceiling from upstairs
+{x} will not shut properly any more
+{x} @broken
+sorry for my english, the water in the bath does not go away	sorry for my english	the water in the bath does not go away
+black spots in the corner of {y} and it smells	black spots in the corner of {y}
+no light on the stairs, my wife nearly fell	no light on the stairs	my wife nearly fell
+lift's @broken again and i live on the fifth	lift's @broken again	i live on the fifth
+the plumber was here, {x} is still leaking	{x} is still leaking
+fixed {x} myself in the end
+nobody home on {d} when the man comes for {x}
+they can get in without me, {p} has a key	{p} has a key
+locked myself out, standing here in my socks	locked myself out	standing here in my socks
+one of the keys @out, no idea where	one of the keys @out
+{p} is here so often, she needs her own key
+keys on {d} around {t} would work for us
+electricity was at {n} when we moved in
+it still says {p} on the doorbell
+rent will be a few days @late this month, so sorry	rent will be a few days @late this month
+two weeks in @ill, i am not paying full rent for that	two weeks in @ill	i am not paying full rent for that
+{m} more rent? that is not on
+the new rent is all right with us
+{m} for heating, that can not be right	{m} for heating
+out since {d} and still no deposit
+found something bigger, we are out by {d}
+we would be glad to stay {n} longer, if we may	we would be glad to stay {n} longer
+{p} is moving in with me
+i will be in {y} for half a year, someone else could live here
+the kids are begging for a cat
+@want a blue kitchen
+upstairs had the music on until {t} again
+people over on {d}, might get loud, better warn the neighbours	people over on {d}
+parcel for {p} is at mine, she should know	parcel for {p} is at mine
+somebody keeps parking in my spot
+can not get to my cellar for all the bikes
+@want the machine in the basement on {d}, four loads	@want the machine in the basement on {d}
+two kids, so {n} rooms at least	so {n} rooms at least
+more than {m} warm is not possible for me
+i have got no car, so near {y} please	so near {y} please
+ground floor or a lift, my knees, you know	ground floor or a lift
+we come with a big dog
+ooh, this one! do not let me lose it	do not let me lose it
+the good ones are always gone within the hour
+could come and see {x} on {d} after {t}	see {x} on {d} after {t}
+saw {x} in real life, no thanks	saw {x} in real life
+they @want that i earn enough
+we would take {x} straight away
+the flat in {y} @out from {d}
+{x} is let, people can stop writing to me	{x} is let
+nothing from {p} this month, the rent @mean	nothing from {p} this month
+@want {p} to have the flat, lovely people	@want {p} to have the flat
+when is somebody finally coming about {x}?
+who pays for {x}, me or the landlord?	who pays for {x}
+is the one in {y} still going?
+is that with the bills or without?
+how long before do i have to tell them i am leaving
+@price they @want up front?
+who do i ring when the heating dies at night?
+@can barbecue on the balcony?
+did my rent arrive?
+why is it {m} more from {d}?
+when were we going to look at {x}?
+where do i put the car there?
+am i the only one without {x}?
+did they even look at my application for {x}?
+how big is the one in {y}, really?	how big is the one in {y}
+what needs doing before i give the keys back?
+when are they coming to read the meters?
+whose turn is it with the stairs
+how loud @can be on a sunday?
+where do i find my contract
+anything with {x} around {y} would make me happy
+i am {x} by trade but my english is not so good	i am {x} by trade
+only mornings, the kids are home at one	the kids are home at one
+no driving licence, so it has to be in {y}
+two hours on the train every day, never again	two hours on the train every day
+i will not get @out bed for less than {m}
+i am {n} and @want something for the summer
+finished school, @want to learn something with my hands	@want to learn something with my hands
+if something as {x} turns up in {y} @want first	{x} turns up in {y} @want first
+ten mails a day from you is a bit much
+done with temp agencies, thank you very much	done with temp agencies
+you keep showing me {x} and i can not stand it	you keep showing me {x}
+{x} sounds good, i will sleep on it	{x} sounds good
+i have got a job now, no more adverts please
+{x}, that is the one, let us go for it
+it closes on {d} and my letter is not finished	it closes on {d}
+why they should take me: {q}
+{x} is not for me @afterall
+sent them the old cv, silly me	sent them the old cv
+could start on {d} at the earliest
+i have to give {n} notice where i am now
+about {m} a year would be right for me
+they can ask {p}, my boss at {y}
+they @want my school papers too
+worked as {x} at {y} until {d}	{x} at {y} until {d}
+got promoted, i am {x} now
+finally passed {x}, the paper came today	finally passed {x}
+i speak {x} as well, my mum's from there	i speak {x}
+not many people know it, but i am good at {x}	but i am good at {x}
+i started there in {d}, not the year i put in	i started there in {d}
+at home with the children since {d}
+in that photo i look like a ghost
+nobody reads a cv of four pages
+my boss must not find out that i am looking
+they are welcome to write to me, the headhunters	they are welcome to write to me
+{d} at {t} suits me, i am looking forward to it	{d} at {t} suits me
+interview is on {d} and my daughter has her operation then	interview is on {d}
+could they see me before {t}? i have got a train to catch
+rather by video, it is four hours each way	rather by video	it is four hours each way
+they have offered me {x} and i am saying yes	they have offered me {x}
+nice people, but the money is a joke	but the money is a joke
+@want until {d} to think about the offer
+what stayed with me from the interview: {q}
+we are losing our {x} on {d} and @want someone new	we are losing our {x} on {d}
+{p} sounds promising, @want to meet him	{p} sounds promising
+lovely person, but {p} is not what @want	but {p} is not what @want
+we have found somebody as {x}, the ad can go
+sixty applications and i only @want people with {x}	i only @want people with {x}
+have they even looked at my application?
+what is the pay like at {y}?
+can you become {x} without a degree?
+where exactly is that interview on {d}?
+where do i click when the video talk starts?
+where have i applied by now
+anything new since yesterday?
+do they let you work from home?
+till when @can send in my stuff for {x}?
+which cv did i send to {y}
+do i have to write a letter as well?
+is that for good or just for a few months?
+who was that lady i spoke to at {y}?
+why did they turn me down?
+how many others @want {x}?
+who is been looking at my profile?
+would i even get that with my grades
+when do they let me know?
+am i too old for {x}?
+what do they ask you in an interview like that?
+did {p} ever answer me?
+feel awful, staying in bed today	staying in bed today
+{p} @nocome, she @ill
+doctor says @nocome until {d}
+got the paper from the doctor here
+still coughing, {d} will @broken either	{d} will @broken either
+i am fit again, see you on {d}
+my daughter @ill and nobody can watch her	my daughter @ill	nobody can watch her
+on {d} i @nocome, my wife goes to hospital	on {d} i @nocome
+@ill for half of my holiday
+cut my hand in the warehouse on {d}
+flights are booked, {n} from {d}
+i would be so grateful for a long weekend around {d}	grateful for a long weekend around {d}
+trip fell through, i can work @afterall	trip fell through	i can work @afterall
+we are not flying on {d}, it is a week later now
+i am getting married on {d}
+funeral on {d}, i @nocome	funeral on {d}
+moving house on {d}, boxes everywhere	moving house on {d}
+only @want the morning of {d} off, back after lunch	only @want the morning of {d} off
+still have {n} of holiday from last year, they will go to waste	still have {n} of holiday from last year
+the baby is due on {d}
+i would @nocome with the little one from {d}, {n} or so	i would @nocome with the little one from {d}
+{p} looks after my things while i am away
+so many extra hours, @want {d} off than money	@want {d} off than money
+{p} would take my @late one on {d}
+can not do {d}, does anybody @want my shift?
+i will jump in for {p} on {d}
+{p} gets my early one and i get hers on {d}
+i am skint, i would take any extra shift	i would take any extra shift
+no early shifts please, i have got the school run	no early shifts please	i have got the school run
+never on {d}, that is when i have choir	never on {d}
+i have got lectures in the mornings from {d} on
+{p} is off until {d} and there is nobody for the nights	{p} is off until {d}
+@want {n} more hands on {d}
+next week's plan is done, they can all have a look	next week's plan is done	they can all have a look
+at my desk, coffee in hand	coffee in hand
+that is me done for today
+just nipping out for a bite
+back from lunch
+here since {t} but forgot to clock in
+stayed until {t} on {d}, the delivery was @late	stayed until {t} on {d}
+had no break at all on {d}
+bus is stuck, i will be there at {t}
+dentist at {t} on {d}, can not be helped	dentist at {t} on {d}
+have to go at {t}, nursery closes early
+i will be working from the sofa on {d}
+was at a customer in {y} the whole of {d}
+{n} of that was {x}, the rest just office stuff
+month's over, my hours are right, off they go	my hours are right
+i am going down to {n} a week from {d}
+{p} can have his week off, no problem	{p} can have his week off
+too many are away then, {p} can not go as well	{p} can not go as well
+you two can swap, as long as somebody's there	you two can swap
+new girl starts on {d}, her name is {p}	her name is {p}
+when am i on this week
+do i have to get up early tomorrow?
+who am i stuck with on {d}?
+how many days off have i still got?
+did they say yes to my week in {d}?
+is {p} in today?
+what is my overtime by now?
+who could cover for me on {d}?
+one day in bed, do they @want a note for that?	one day in bed	do they @want a note for that?
+who else is away in {d}?
+do we have to work on {d}?
+has {p} said yes to the swap?
+do i still get @paid when i @ill?
+why are there {n} missing from my hours?
+when does the plan for {d} come out?
+till when do i have to take my old days?
+how long was i here on {d}
+do i get more for nights?
+have i been @paid for christmas again?
+any shifts going that i could grab?
+what did they pay me last month, is there a paper?	what did they pay me last month
+i keep getting mail from {x} and never asked for it	i keep getting mail from {x}
+@nomore the {x} newsletter, i bin it unread every time	@nomore the {x} newsletter
+i become every day ten mails from {x}, it is too much please	i become every day ten mails from {x}
+{p} is still waiting to hear back from me
+it was so kind of {p} to send the {x}	kind of {p} to send the {x}
+{p} asked which day i can come and {d} suits me	{p} asked which day i can come
+i will have to say no to {p}, but nicely
+just let {p} know {q}, nothing more	just let {p} know {q}
+everybody who got that mail should hear my answer too
+this landed with me but it was @mean for {p}	it was @mean for {p}
+{p} does the books, she ought to get a copy of this	{p} does the books
+omg i just sent that to the whole class
+i wrote see attached and forgot the {x}, typical me	forgot the {x}
+{p} wants the {x} by mail, it is somewhere on my computer	{p} wants the {x} by mail
+the {x} is too big to email, it came straight back	the {x} is too big to email
+there are pictures hanging on {p}'s letter, @want to keep those	there are pictures hanging on {p}'s letter
+i would @want {p}'s letter on paper, for my files	i would @want {p}'s letter on paper
+{p} ended up in the junk again and she is my own sister	{p} ended up in the junk again
+some lawyer says i have inherited {m}, that smells
+{x} wants my password by mail, that can not be right	{x} wants my password by mail
+@nomore {p} again
+dealt with, but i might @want that mail one day	but i might @want that mail one day
+only opened it @mistake, have @nomore it	only opened it @mistake	have @nomore it
+@have seen all of these on my phone
+i can not face {p}'s mail today, {d} is soon enough
+school sent something about {x}, no time, kids in the bath	school sent something about {x}
+if {p} is still silent on {d} i will have to chase him
+since {n} i wait for the answer of {p}
+can not find the thing {p} sent me about {x}
+the code from {x} still @notyet in my inbox
+that mail with the {x} in it must not get lost
+whatever comes from {p} belongs in {y}
+the {x} always get buried under all the adverts
+i am away from {d}, nobody should sit there waiting for an answer	i am away from {d}
+back at work, and it still tells people i am at the beach	back at work	and it still tells people i am at the beach
+it is the middle of the night, {p} needn't get this before {t}	{p} needn't get this before {t}
+started a letter to {p} and then the doorbell rang	started a letter to {p}
+oh forget it, i am not writing to {p} @afterall	i am not writing to {p} @afterall
+silly me, i deleted {p}'s email and now @want it	i deleted {p}'s email
+this endless back and forth about {x} is nothing to do with me	forth about {x} is nothing to do with me
+my new number is {n}, that belongs under every mail i write	my new number is {n}
+{p} can be reached at {q} now, the old address @broken	{p} can be reached at {q} now
+my mailbox is full again and nothing comes in	my mailbox is full again	nothing comes in
+honestly, all the mail from before {d} can go	all the mail from before {d} can go
+{p} swears she never got my mail
+this letter is in a language i do not speak
+the invoice from {x} says {m}, we would agreed on half of that	the invoice from {x} says {m}
+i think somebody else has been reading my mail
+anything in the post for me today?
+did {p} ever get back to me?
+whats {p} on about in that long mail
+did my mail to {p} go out or is it stuck?
+who do i still owe an answer?
+when was it {p} mailed me about the {x}?
+which drawer did i put the {x} letter in?
+is that really my bank writing?
+what am i signed up to that @nomore?
+who else got this besides me?
+has {p} even opened my mail?
+is my holiday message still running?
+what was {p}'s email address again?
+is there anything in the junk that should not be?
+will anything still fit in my mailbox or is it full?
+is {x} too big to send by mail?
+did {p} really not send the {x}, or did i miss it?	did {p} really not send the {x}
+which mail had the link to {x} in it?
+i @nocome on {d}, sorry	i @nocome on {d}
+on {d} it does not go by me, another day please
+{p} @ill, so {d} is off
+{x} rang, they can only see me at {t} now	they can only see me at {t} now
+{x} is at {t}, not at noon
+from now on {x} starts at {t}, every week	from now on {x} starts at {t}
+half an hour will never be enough for {x}
+the little one has {x} on {d} at {t}
+ugh they @change {x} to {d}, nobody tells us anything	ugh they @change {x} to {d}
+{p} should be there too on {d}
+{p} does @nomore to sit in this meeting
+{d} is out, i am at a wedding all day
+i do not do meetings before {t}
+@want {n} of peace on {d} to finish {x}
+{p} and i have to talk before {d}
+mornings @broken for {p}, she is got the baby	mornings @broken for {p}
+@can say {t} @instead, i have to fetch the kids first	@can say {t} @instead
+i am running {n} @late for {x}
+{p} only lands at {t}, the meeting is long over by then	{p} only lands at {t}
+{x} falls on a bank holiday this time
+no {x} this week, the teacher has lost her voice	no {x} this week
+i always miss {x} because it only beeps at the last minute	i always miss {x}
+@want {n} to get ready for {x}
+that noise before every appointment makes me jump
+it takes me {n} to get to {y}, think of that	it takes me {n} to get to {y}
+{p}'s birthday slipped my mind again, it is {d}	{p}'s birthday slipped my mind again
+my calender is full of birthdays of people i hardly know
+the cafe is shut, so we are meeting at {y}	so we are meeting at {y}
+{y} is too far to drive, i would join from my desk
+not sure about {x} yet, depends on the babysitter	not sure about {x} yet
+with pleasure i come to {x}, many thanks for the invitation	with pleasure i come to {x}
+i have got two things at the same time on {d}
+{p} never knows when i am in the office
+{p} may see that i am busy but not with what	{p} may see that i am busy
+if the {x} things were green i would spot them at once
+{x} has all its dates on the website, @want them in here	{x} has all its dates on the website
+@want the whole month on the kitchen wall
+we have landed in {y} and now all the times @wrong	we have landed in {y}
+{t} is the middle of the night for {p}
+the room's too small, there will be {n} of us
+{x} is not happening any more
+our {x} is always the first {d} of the month
+wrong week, {x} is the week after	{x} is the week after
+customers ring all day long to ask when i am free
+the door code for {x} is {n}, i will @want it standing there	the door code for {x} is {n}
+every other {d} it is {x}, always the same time	every other {d} it is {x}
+what have i got planned for {d}?
+how early do i have to get up on {d}?
+have i got time on {d} around {t}?
+when do {p} and i both have time?
+who is actually coming to {x}?
+has {p} said anything about {d} yet?
+where am i expected at {t}?
+how long is {x} going to take?
+when is my next day with nothing at all on it?
+was {x} on {d} or the week after?
+how many sleeps till {x}?
+when was i last at {x}, must be a year	when was i last at {x}
+does anything clash on {d}?
+is {x} every week or was that a one-off?
+who is sitting in {x} on {d}, @want the room	who is sitting in {x} on {d}
+whose birthday am i about to forget?
+how do i get into the video thing at {t}?
+is {d} a bank holiday or do i have to go in?
+how come {p} knows all my appointments?
+is that it for today or is there more?
+when it is {t} here, how @late is it in {y}?	how @late is it in {y}?
+when is the man coming about the {x}?
+{x} is done, thank goodness	{x} is done
+rang {p} this morning, so that is sorted	rang {p} this morning
+i have done {x}, how do i cross it out here?	i have done {x}
+{x} is by me already finished, please to note it	{x} is by me already finished
+turns out {x} is not finished @afterall
+before {d} i must not forget to {q}
+if nobody reminds me i will forget {x}
+mum says i have to {q} by {d} or else
+with {p} off @ill somebody else will have to do {x}
+since when is {x} my job, that was always {p}'s
+not {p}, i am the one doing {x}	i am the one doing {x}
+we will never manage {x} by {d}
+{x} can wait, {d} is early enough
+drop @all else, {x} is on fire	{x} is on fire
+no point starting {x} before {y} is through
+{x} is far too big for one task
+every {d} i forget to {q}
+made a start on {x} this morning
+{x} is ready, {p} only has to look it over	{x} is ready	{p} only has to look it over
+the client does @nomore {x} any more
+we agreed that {p} sees to {x} by {d}
+{x} is on {d} and we have not planned a thing
+{p} @change here and can not see our board	{p} @change here
+they have put {p} on another project
+that {x} ate up {n} of my day
+i do not even know where to start with this list
+i only @want what is mine on this board
+all that finished stuff is just in the way
+first {x}, then {y}, not the other way round
+it is exactly the same steps as for {x}
+we have split it, {p} gets {x} and i get {y}	{p} gets {x}
+the title {x} says nothing, {q} would be clearer	the title {x} says nothing
+i took a photo of the damage, that belongs with {x}	that belongs with {x}
+{p} keeps asking about {x}, the answer is {q}	{p} keeps asking about {x}
+as soon as something changes on {x} @want to know	something changes on {x} @want to know
+i get a message for every tiny change on {x}
+the sprint ends on {d} and nobody has touched {x}	nobody has touched {x}
+{x} is a nice idea, but not this year	{x} is a nice idea
+there is nowhere to put the things we are waiting for
+{x} is delivered and @paid for, we are through with it	{x} is delivered
+oops, ticked {x} @mistake	ticked {x} @mistake
+there will be trouble if {x} is not in by {d}
+{p} and i both keep our own list, that is silly
+teacher was nice, the {x} is only due {d} now	the {x} is only due {d} now
+we are about halfway through {x}
+on {d} the boss wants to see where we stand with {x}
+{m} is all we have for {x}, not a penny more	{m} is all we have for {x}
+i am drowning here, {p} could take a few of mine	{p} could take a few of mine
+so what is next for me?
+who is supposed to be doing {x}?
+what is {x} stuck on?
+did anybody do {x} or am i the only one who thinks of it?
+what am i behind with
+got half an hour, what @can knock off quickly?	got half an hour	what @can knock off quickly?
+when do they @want {x} finished by?
+what does {p} do all day?
+how many hours @out into {x} so far?
+are we going to make {d} or not?
+what did we actually get done last week?
+whose turn is it to do {x}?
+is {x} still on my plate?
+are there jobs lying around that nobody has taken?
+@price still left to do on {x}?
+have i forgotten anything for {d}?
+can {p} take one more or is he snowed under?
+how much of the money for {x} @out?
+what was the job {p} gave me again?
+got to write this down before i forget: {q}
+{p} should be able to write in {x}, not just look at it	{p} should be able to write in {x}
+reading {x} is fine for {p}, but no touching	reading {x} is fine for {p}
+it is possible that also {p} looks at {x}?
+{p} has left the firm and can still open {x}
+yesterday {x} was fine, now it is a mess	yesterday {x} was fine
+my daughter got at the laptop and typed rubbish into {x}	typed rubbish into {x}
+@mean {x} the way it was on {d}, not how it @change	@mean {x} the way it was on {d}
+nobody ever finds it under {x}, a better name would be {q}
+what is {x} doing in {y}, that is the wrong place	what is {x} doing in {y}
+{x} goes with the {y} papers
+the {x} stuff is scattered all over the place
+i deleted {x} and now they are asking for it	i deleted {x}
+{p} says she can not open {x}, no permission	{p} says she can not open {x}
+i am locked @out {x}, i bet {p} changed something	i am locked @out {x}
+{p}'s old machine can not open {x}, a pdf would do	{p}'s old machine can not open {x}
+{n} of us are writing in {x}, i can not tell who changed what	{n} of us are writing in {x}
+{x} is approved, nobody should change it any more	{x} is approved
+nobody else needs to see {x}
+@want things out in {x} without breaking it
+no internet on the train and @want {x} there	@want {x} there
+{p} sent a newer {x}, ours is @out date	{p} sent a newer {x}
+i open {x} ten times a day and hunt for it every time	i open {x} ten times a day
+why are {x} and {y} two documents, it is one story
+it is {q} now, not {y}, all the way through {x}
+you get lost in these {n} pages
+dropped the printout and now i do not know which page goes where	dropped the printout	now i do not know which page goes where
+the essay can not be more than {n} words, help	the essay can not be more than {n} words
+we will be {n} round the table, everyone needs {x} on paper	everyone needs {x} on paper
+i only have {x} on paper, in the blue binder	i only have {x} on paper
+my fingers are too slow for this, @want talk	my fingers are too slow for this
+without {p}'s signature {x} is worth nothing
+anyone with the link can read {x}, i never wanted that	anyone with the link can read {x}
+i start {x} from scratch every single month
+@nomore {x} any more, but do not throw it away	@nomore {x} any more
+{x} went through the scanner the wrong way round
+the letters are far too small for my old eyes
+{p}'s comment is dealt with
+{p} is right about @all she changed
+that paragraph {p} put in has to go again
+people keep using the old {x} @instead the new one
+{p} is taking {x} over from me on {d}
+i have {x} here on a stick, that has to go up there	i have {x} here on a stick
+auditors are in from {d}, they @want {x} for a week	they @want {x} for a week
+no no, it was better the way it was a minute ago	it was better the way it was a minute ago
+my notes on {x} and {y} are all in one heap	my notes on {x}	{y} are all in one heap
+where the heck did i put {x}?
+who can open {x} besides me?
+who is been messing with {x}?
+is this the newest {x} or an old one?
+what exactly did {p} change in {x}?
+can {p} see this document or just me?
+is {x} saved or is it all gone?
+what is taking up all my space?
+what did we write down about {x} back then?
+how many pages is {x} up to by now?
+@can get back what i wrote on {d}?
+what was that file called that {p} gave us
+is {p} @notyet an answer to her comment?
+has {p} put her name under {x} yet?
+who came up with the bit about {x}?
+who does {x} belong to, actually?	who does {x} belong to
+is somebody in {x} right now, it says locked	is somebody in {x} right now
+does anyone even look at {x} any more?
+what was the code for {x}, i wrote it down somewhere	what was the code for {x}
+why can not i type anything in {x}?
+what is different between {x} and {y}?
+the pictures from {x} are all still on my phone
+{p} is dying to see the pictures of {x}
+{x} deserves an album of its own
+that is not {p} in the picture, that is her sister	that is not {p} in the picture
+the little one at the back is {p}
+{p} is in the people list twice, once with glasses	{p} is in the people list twice
+the picture came out sideways
+we have all got red eyes in this one
+you can hardly see {p}, it is so dark
+there is half a stranger at the edge of the picture
+i have got {n} pictures of the same {x}, one is enough	i have got {n} pictures of the same {x}
+the blurry ones are no use to anybody
+i deleted the nice one of {p} @mistake
+the camera's clock @wrong, that was {d}
+that is {y}, not the place it says under the picture
+i look awful in that one, nobody must ever see it	i look awful in that one	nobody must ever see it
+that one would look good on the front of {x}
+granny has no computer, she @want {x} to hold in her hand	she @want {x} to hold in her hand
+{p} took some lovely ones too, those @nocome here	{p} took some lovely ones too
+whoever was at {x} should throw their pictures in
+we split up, and {p} keeps popping up on the screen	and {p} keeps popping up on the screen
+underneath it should just say {q}
+spelt wrong under the picture, it is {q}
+phone's full and the pictures are all up there anyway	the pictures are all up there anyway
+i keep finding {x} in between the baby pictures, ugh	i keep finding {x} in between the baby pictures
+you can see the children's faces, that can not be public	you can see the children's faces
+{p} does @nomore seen in {x}
+how did this one get into {x}, that was another trip	how did this one get into {x}
+the pictures are in the wrong order, cake before church	the pictures are in the wrong order	cake before church
+we would all like to watch {x} on the big telly
+the first {n} of the film are just my shoes
+you can hear me swearing on that clip
+for the frame @want it big, not this stamp	for the frame @want it big
+the one of {p} with the {x} is my favourite
+{p} turns {n} and @want to give her a picture book	{p} turns {n}
+would look so much better in black and white	much better in black and white
+it looked better before i started fiddling with the colours
+my ex still has the link to the {x} pictures
+we make a calendar with {x}, for it @want twelve good ones	we make a calendar with {x}
+i am abroad and uploading pictures costs a fortune here	uploading pictures costs a fortune here
+you can read {x} on that picture, that will not do	you can read {x} on that picture
+what {p} wrote under my picture is not funny
+i look {n} younger there, that is going on my profile
+the school wants a picture of {p}, just the head	the school wants a picture of {p}
+no, the other one, where {p} is laughing	where {p} is laughing
+{p} only wants the ones she is in herself
+where was that taken, with the {x} behind us?
+what year was our trip to {y}?
+who is that standing next to {p}?
+is not there a picture of {p} with the {x}?
+which pictures have not i sorted yet
+has {p} had a look at the {x} pictures yet?
+who put that one up, for goodness sake?	for goodness sake?
+is a picture gone for good once it is in the bin?
+are my pictures safe if the phone falls in the lake?
+who gets to see {x}, the whole world?	who gets to see {x}
+what were we up to on {d}, any pictures?
+did anyone write something nice under my picture?
+how many did i take of {x}, hundreds?	how many did i take of {x}
+is that sharp enough for a poster?
+where have the pictures from {d} got to?
+can {p} put her pictures in here too?
+what is the earliest picture we have of {p}?
+who gave my {x} picture a heart?
+what would a book with {n} pictures cost me?
+are the ones from my old phone in here too?
+{x} will not stop buzzing and i am trying to sleep	{x} will not stop buzzing
+i am stuck in a meeting till {t}
+off to lunch, back around {t}	back around {t}
+feeling rotten, i @nocome today	i @nocome today
+i am at {y} today, not in the office
+i can not be disturbed for {n}, big deadline	i can not be disturbed for {n}
+@nomore in {x} any more
+{p} started on {d} and is not in {x} yet
+why is {p} still in {x}, she left weeks ago
+@want somewhere to talk about {x} without the whole firm
+nobody has said a word in {x} since {d}
+oops typo, @mean {q}
+it is posted my message twice
+oh no, that was for {p} and not for the whole group
+please excuse, i have written in the false group	i have written in the false group
+everyone keeps asking for {x}, it should stay at the top	everyone keeps asking for {x}
+this is getting too long to type, {p} and i should just talk
+hard to explain, {p} would have to see my screen	{p} would have to see my screen
+{p} asked something in {x} and i am only seeing it now	{p} asked something in {x}
+that belongs under {p}'s question, not in the middle of @all	that belongs under {p}'s question
+no @want for words, {p} gets a thumbs up	{p} gets a thumbs up
+no time for {p}'s message now, i will read it tonight	no time for {p}'s message now
+i only @want to hear it when someone says my name
+whenever anyone brings up {x} @want to know
+{p} always sees that i have read it and then she is cross
+it is nobody is business when i was last on here
+some stranger keeps texting me weird stuff
+the trip is over and the group is still called {x}	the group is still called {x}
+@nomore to look at that old chat with {p}, but keep it	@nomore to look at that old chat with {p}
+{p} is asleep by now, my message would wake her	{p} is asleep by now
+my hands are @paid in dough, i will just say it	my hands are @paid in dough
+on the bus, can not listen to what {p} recorded	can not listen to what {p} recorded
+{x} or {y}, let the group decide
+the client must @nomore what we write about {x}
+{p} from the agency helps us till {d}, only in {x}	{p} from the agency helps us till {d}
+wrong channel, this belongs in {y}	this belongs in {y}
+the whole team needs to know: {q}
+{p} has not reacted at all, maybe it slipped past her	{p} has not reacted at all
+i am gone from {d} and {p} stands in for me	i am gone from {d}	{p} stands in for me
+the green dot says i am there, but i am not	the green dot says i am there
+somewhere {p} wrote me the {x}, hundreds of messages ago	somewhere {p} wrote me the {x}
+{p} can not find our group anywhere
+in {x} only the teachers should talk, the rest just listen	in {x} only the teachers should talk
+{p} looks after the group from now on
+weekends are sacred, no work chatter please	weekends are sacred	no work chatter please
+what we write here should vanish by itself after {n}
+i will @want that link from {p} again
+how do i write to {p} without all the others reading it?
+did i miss anything in {x}?
+is {p} at her desk right now?
+has {p} seen what i wrote or is she ignoring me?
+where do people talk about {x} round here?
+what was it {p} said about {x} the other day?
+who is in this group, i only know half the numbers	i only know half the numbers
+why does not it make a sound when someone writes?
+what did they settle on in {x} in the end?
+when was {p} last seen on here?
+how come i can read {x} but not write?	how come i can read {x}
+can anyone walk into {x} or is it closed?
+@notyet the link for the call, it is starting!	@notyet the link for the call
+whose number is {n}, they keep texting me	whose number is {n}
+anybody mention me while i was away?
+how long is {p} on holiday for?
+was it {p} who wrote that about the {x}?
+are they all asleep or did not my message go through?
+who still has @nomore the thing about {x}?
+did {p} ever put the {x} in here?
+what does that little moon next to {p} @mean?
+{x} @broken again
+{x} will not load and i have got homework due	{x} will not load
+{x} has been terribly slow since {d}
+since {d} i can not get into {x} any more
+it says {q} and then nothing happens	it says {q}
+{x} crashes as soon as i open {y}
+you said it was fixed and it is back again
+it is working again, thank you kindly	thank you kindly
+{n} now and not a word from you about {x}	not a word from you about {x}
+{x} and number {n} are the same @ill
+{n} people have rung about {x} since this morning	{n} people have rung about {x}
+nobody here can work, {x} is down
+that is not our department, {y} looks after those	{y} looks after those
+{p} knows ten times more about {x} than me
+i can not do a thing with this without a screenshot
+here is the picture what i see on my screen
+the customer @out quiet, {n} and no answer
+between us, and the customer needn't read this: {q}	and the customer needn't read this: {q}
+{x} is fixed in version {n}
+works fine on my machine, no idea what they are doing	works fine on my machine	no idea what they are doing
+it is only on {y}, everywhere else it runs fine	it is only on {y}
+nothing @broken there, {p} just wants it different
+{x} is only cosmetic, there is no hurry	{x} is only cosmetic
+we promised the customer a fix by {d}
+i have @nomore the robot, @want a real person	i have @nomore the robot	@want a real person
+could somebody ring me back after {t}, i am at work	could somebody ring me back after {t}
+my new laptop came without {x}
+{p} starts on {d}, no account, no laptop, nothing	{p} starts on {d}
+i can not do my job without {x} and {p} says it is fine	i can not do my job without {x}	{p} says it is fine
+i type the same answer about {x} ten times a day
+the help page about {x} is years @out date
+{p} was so patient with me, that deserves praise
+that did not help me at all
+since the update {x} @broken properly any more
+forgot to say, it is version {n} on {y}	it is version {n} on {y}
+how is anyone supposed to follow that @ill, there are no steps	how is anyone supposed to follow that @ill
+{x} can not go out with that @ill in it
+i am off from {d} and {p} takes over my tickets	{p} takes over my tickets
+clicked the wrong topic, it is about {x}
+it is {x} that @broken, not {y}	it is {x} that @broken
+same trouble here with {x}, @want to hear when it is solved	same trouble here with {x}
+sorted it myself, the cable was loose	sorted it myself	the cable was loose
+too many wrong tries, now i am locked out	too many wrong tries
+{x} has been sitting with {p} since {d}, nothing moves	{x} has been sitting with {p}
+you took {m} from me twice
+it would be so handy if {x} could {q}	handy if {x} could {q}
+the little box in the hall is blinking red
+the repair man never turned up on {d}
+is anybody even looking at my {x} problem?
+is it just me or is {x} down?
+how much longer do we have to live with {x}?
+am i the only one with that {x} problem?
+which ones have been lying around longest?
+what was my number again, for the complaint?
+how did we get rid of {x} last time?
+what do you still @want from me?
+who do i ring when {x} @broken?
+how many people are @notyet us?
+why is it closed when nothing works?
+until when @can reach somebody there?
+which update @broken {x}?
+are we @late with {x} or still in time?
+@can ship with {x} or not?
+how many cases is {p} sitting on?
+did {p} ever answer the lady with the {x}?
+does it say anywhere how {x} works?
+what @change with {x} since {d}?
+what is still in the way of {x} going live?
+there will be {n} of us on {d}
+make that {n}, my sister's coming too	make that {n}
+count me in for {x}
+something's come up, i can not do {x} @afterall	i can not do {x} @afterall
+nobody @paid {x} yet, i can make that	nobody @paid {x} yet
+{p} @want to come along too
+my son's grown, he is size {n} now	he is size {n} now
+i ticked {x} but @mean {y}
+from all those dates only {d} works for me
+none of those days is any good
+any day you like, just not {d}
+do not mind either way, whatever the others pick	do not mind either way	whatever the others pick
+{p} is allergic to {x}, not even a crumb please	{p} is allergic to {x}
+by us nobody eats {x}, only that you know	by us nobody eats {x}
+that is really none of their business
+they get my address for {x}, but no adverts please
+we can only fit {n} in the hall
+after {d} it is too @late, i have to order the food	after {d} it is too @late
+we have got more than enough people now
+half of {x} still has not answered
+nobody will be honest if their name is on it
+somebody has voted five times, i bet	somebody has voted five times
+we can not do anything with it if they leave out {x}
+not everyone has {x}, they should not get stuck there	not everyone has {x}
+nobody understands question {n}
+{x} is not even among the choices
+only people who tick {x} should be asked about {y}
+it is fully booked, but maybe somebody drops out	it is fully booked	but maybe somebody drops out
+{p} dropped out, so there is one place going	{p} dropped out
+@want to know what people thought of {x}
+we will never agree on {x}, better let them vote	we will never agree on {x}
+finding a day for {x} that suits all {n} of us is hopeless
+with the baby {t} is too early, something later would be kind
+i will have to dig out {x} first, can not finish this now
+they @want proof, all i have is a photo of {x}	all i have is a photo of {x}
+i filled it in last week and never heard anything	i filled it in last week	never heard anything
+we @change, it is {q} now
+same as last year, nothing @change with us	nothing @change with us
+the train to {y} was {m}, @want that back	the train to {y} was {m}
+only {n} stars from me: {q}
+{p} wants all the answers in a spreadsheet
+some of the older ones will @want it on paper
+{p} says the form never reached her
+same questions as for {x}, only a different date
+can not say yes, can not say no
+lots of the parents only read {x}
+both my girls @want to do {x}
+i can lend a hand on {d}, but only for {n}	i can lend a hand on {d}	but only for {n}
+that is a silly question, out with it	that is a silly question
+my name is not spelled like that, it is {q}
+how many have said yes so far?
+is there still room for {n} at {x}?
+which one is winning?
+until when @can hand this in?
+what answer did i put for {x}?
+did you get my form or do i have to do it all again?
+do i really have to tell them {x}?
+who is doing the {x}, anyone?	who is doing the {x}
+who is still missing on the list?
+will they know it was me who wrote that?
+is this survey going to take all evening?
+what do they @mean by {x}?
+what if i change my mind about {x} later?
+am i down on the list for {x} or not?
+how far down the queue am i
+did people enjoy {x}?
+why will not it let me send it off?
+which day suits most of us?
+what papers do @want next to me for this?
+how old does {p} have to be for {x}?
+what do most of them complain about?
+strangers can see pictures of my kids
+{p} keeps writing nasty things under my photos
+the same ugly words under every video of mine
+i look dreadful in the picture {p} put up
+{p} wants to be friends on here, no thank you	{p} wants to be friends on here
+oh how nice, {p} has found me!	{p} has found me
+there is a spelling mistake in what i put up
+i wrote {x} in that post but it was {y}
+should not have written that, i was angry
+forgot to say who that is on the left, it is {p}
+the whole world can know that {q}
+nobody is awake now, better if it goes up at {t}	better if it goes up at {t}
+we launch {x} on {d}, pictures are ready, nobody has posted anything	we launch {x} on {d}
+these pictures only @want there for a day
+we meet at {y} on {d}, people must be able to say yes or no	we meet at {y} on {d}
+@want a rest from {p}, but no drama	@want a rest from {p}
+{p} posts about her dog twenty times a day
+no idea who {p} is but he is following me	no idea who {p} is
+we @broken up and @nomore {p} seeing my stories	@nomore {p} seeing my stories
+they see i am online and start writing straight away	start writing straight away
+she sees that i have read it and then she is cross	she sees that i have read it
+everyone can see how few likes i get, so cringe	everyone can see how few likes i get
+tapped the heart @mistake omg
+my mum has joined, help	my mum has joined
+i have said all i have to say there, no more replies
+would it be possible that only my friends see this one?
+{p} died last spring and people still wish her happy birthday	{p} died last spring
+there is a second {p} on here and that is not her	there is a second {p} on here
+they took my post down and i did nothing wrong	they took my post down	i did nothing wrong
+robots in my inbox every single day
+{p} and i are not a couple any more
+i still had hair in that profile picture
+{x} is what people should see first when they visit my page
+@want to cook that later, hope i find it again	@want to cook that later	hope i find it again
+{p} has to see this, it is just his humour
+not for everybody's eyes, just for {p}: {q}
+under the picture of {p} @want to write {q}
+it is {p}'s birthday, nearly forgot	it is {p}'s birthday
+those old party pictures, and i am a teacher now	those old party pictures
+everyone can read that i am in {y}, and the house stands empty	everyone can read that i am in {y}
+the group {x} is nothing but adverts by now	the group {x} is nothing
+{p} is from our choir, you can let her into the group	{p} is from our choir
+excuse me, @nomore that {p} can write to me	@nomore that {p} can write to me
+all this scrolling makes me sad, {n} without it would help	{n} without it would help
+{p} is still scrolling at {t} every night
+can {p} still see what i put up here?
+who is stopped following me??
+did anybody say something nice about the photo
+how many thumbs up did {x} get in the end
+what has {p} been up to lately
+whose birthday is it today, anyone i know?	whose birthday is it today
+anyone waiting to be let in as my friend?	anyone waiting to be let in
+why on earth did they take my post down
+how much of my life do i waste on here
+what was i up to this day years ago
+are there others on here who have {x} too?
+can just anybody read my phone number in here
+did {p} ever open what i sent her
+did {x} do better than last week, any reach?	did {x} do better than last week
+how did {p} even find me on here
+has {p} blocked me or just gone quiet
+i never followed {x}, why is that all over my page	i never followed {x}
+who is been looking at my story
+can {p} tell that i have been on her page
+when are people even around, so my post gets seen	when are people even around	so my post gets seen
+what {p} wrote did the trick
+it works now, thanks everybody!
+found it out myself in the end, it was {x}
+{n} and still not one single answer
+what {p} says there is plain wrong
+i could not have put it better than {p}
+oh no, i gave the minus to the wrong one	i gave the minus to the wrong one
+somebody is trying to flog {x} in the beginners' corner
+he is calling people names in {x}
+this gets asked every week, word for word	this gets asked every week	word for word
+{x} has no place here, that belongs with {y}	{x} has no place here
+sorry for disturbing, i think my question is standing in the wrong room	sorry for disturbing	i think my question is standing in the wrong room
+@want to hear about it when somebody writes back
+my inbox is full of that discussion about {x}
+forgot to mention, it is version {n}	it is version {n}
+oops, now my question is in there twice	now my question is in there twice
+bit personal, this one, @nomore my name on it	@nomore my name on it
+{p} always picks a fight, i @nomore reading him	{p} always picks a fight
+easier for me with the newest on top
+only the ones where somebody found the answer, please	only the ones where somebody found the answer
+they closed my question, but mine is about {x}, not {y}	but mine is about {x}
+i took a picture of the error, that has to go with it	i took a picture of the error
+bus is here, i will finish writing this tonight	i will finish writing this tonight
+you lot decide, {x} or {y}?
+put me down for {x} in that vote
+changed my mind, {y} beats {x} @afterall	{y} beats {x} @afterall
+i would give {n} to whoever cracks this
+people should see which sentence of {p} i am answering
+@want ask {p} that without everyone reading along
+they only shout at each other in {x} now
+hello, i am new, i keep {x} and live in {y}
+my home address is still in one of my old posts!
+my code looks like soup in there
+that tip about {x} is gold, i will @want it again	that tip about {x} is gold
+same here, {x} does exactly that to me too	{x} does exactly that to me too
+i was fourteen when i picked that nickname
+i can not stand {x}, keep it @out my feed	i can not stand {x}
+i repaired {x} for forty years, maybe i can help somebody	i repaired {x} for forty years
+{p} has the same boiler, he should read this answer	{p} has the same boiler
+{p} spent his whole evening explaining it to me
+that is not an answer, that is the next question	that is the next question
+they threw me out and i do not know what for
+does anybody know how you get {x} @out {y}
+{x} is the model, worked until {d}, since the update nothing	{x} is the model
+am i the only one having trouble with {x}?
+could you look whether anybody wrote back about {x}
+how many points am i on now
+why will not it let me vote
+what was so bad about my question that they shut it	bad about my question that they shut it
+who is in charge here, is there a boss?
+does this {p} know what he is talking about
+which one do most people agree with
+where has my half written answer gone
+@can sell old {x} in this place or is it forbidden
+what is everybody talking about today
+where do i find @all i ever wrote here
+my english is not so good, @can write in {x}?	@can write in {x}?
+is {p} even still around?
+how long till they let me write again
+did they ever sort this out or are they still guessing
+who gave me the minus, and what for?	who gave me the minus
+is this still true, it looks ancient	it looks ancient
+what have i missed in {x} since {d}
+{x}, any good? what do people say
+in the mood for some {x}, nice and loud	in the mood for some {x}
+heard this song a thousand times
+the neighbours are banging on the wall
+can hardly hear it over the hoover
+once this song is over @want to hear {x}
+hang on, doorbell
+right, kids are in bed, where were we	kids are in bed
+please, the song from before, it is possible to hear it again?	the song from before	it is possible to hear it again?
+{n} in the car on {d}, two kids, nothing downloaded yet
+there is no signal where we are camping
+i fall asleep and {x} plays on all night	{x} plays on all night
+the music should switch itself off in {n}
+{p} talks so slowly i could scream
+missed what she said just now
+the music's coming @out my phone, @want it in {y}	@want it in {y}
+off for a run, {n} or so
+{x} would go nicely with the songs in {y}
+how did {x} end up on the playlist {y}, so embarrassing	how did {x} end up on the playlist {y}
+what a tune, i am keeping that one
+the children are in the car, no bad words please	the children are in the car	no bad words please
+since {p} used my account it only suggests {x}
+the episode about {x} @have heard
+@nomore to miss a single episode of {x}
+i @late to {x}, @want to start at the very first episode	i @late to {x}
+{x} got boring since {p} left	{x} got boring
+my wife always had {x} on in the kitchen, that station	my wife always had {x} on in the kitchen
+the match is on the wireless at {t}, must not forget	the match is on the wireless at {t}
+overslept and missed {x} on the radio	missed {x} on the radio
+@want to sing along but i never know the words	@want to sing along	i never know the words
+always the same order, i know what is coming next	always the same order	i know what is coming next
+it is an opera, it can not jump about like that
+this one on loop please, i am obsessed
+{p} should be able to put songs in there too
+nobody has to know i listen to {x}
+phone's full of episodes @have heard
+my data's gone by the middle of every month
+sounds like a tin can on my good headphones
+it goes something like {q}, a woman sings it	it goes something like {q}
+threw out {x} @mistake, all those songs!	threw out {x} @mistake
+{p} would laugh so much at this episode	{p} would laugh
+more of that sort, i like where this is going
+guests are coming, something quiet to go with dinner	guests are coming	something quiet to go with dinner
+@want to wake up to {x} at {t}
+forget all the songs that are lined up, {x} now
+dropped off somewhere around chapter {n}
+not the live one, the normal {x}	the normal {x}
+what is that called, the thing that is on now?
+who sings that, sounds like my aunt	sounds like my aunt
+has {x} put out another episode yet
+where did i get to with {x}, the audiobook
+what was that they played on {x} around {t}
+is {x} coming to {y} at all this year
+what have i had on the most this year
+what is she singing there, i only catch half of it	i only catch half of it
+what are we hearing after this one
+does this episode go on much longer
+which record is {x} from, the blue one?	which record is {x} from
+will {x} still play when we are in the tunnel
+anything good to listen to on a {n} drive?
+who is she talking to on {x} this week
+has {p} brought out anything since {x}?
+what is on {x} right now, just talking or music?	what is on {x} right now
+what did i have on last night, that was lovely	what did i have on last night
+why has {x} gone grey, nothing happens when i tap it	why has {x} gone grey
+can other people see my playlists
+will {x} last the whole party, {n} or so	will {x} last the whole party
+we fell asleep halfway through {x}
+that series they are all raving about at work, {x}
+already saw {x} at the cinema
+{x} was rubbish, we gave up after {n}	{x} was rubbish
+my father is hard of hearing
+they mumble so much, can not follow a word	can not follow a word
+please, i understand better if i can read it also	i understand better if i can read it also
+no clue how you get rid of those letters at the bottom
+can @nomore the writing from the sofa
+we speak {x} at home, the little ones do not follow otherwise	we speak {x} at home
+i hate dubbed voices, let them talk how they talk	i hate dubbed voices	let them talk how they talk
+i am learning {x}, so hear it in {x} and read it in {y}	i am learning {x}	so hear it in {x}
+{p} is blind, someone should tell her what is happening on screen
+{p} is {n} now and wants her own corner on here
+the kids keep getting into my shows
+{p} had nightmares after {x}
+my ex is still watching on my account
+it only suggests cartoons now, thank you children	it only suggests cartoons now	thank you children
+{n} on a plane with two kids on {d}
+if i hear that opening song once more i will scream
+it keeps starting the next one and suddenly it is {t}
+something funny, not over {n}, we have to be up early
+can not wait, {x} comes out on {d}!	{x} comes out on {d}
+we would only watch {x} the once, no @want to own it	we would only watch {x} the once
+that little circle goes round and round and nothing happens	that little circle goes round
+it is all blurry on the big telly
+will not start, says {n} people are watching already
+@nomore to watch it on the phone, the telly's right there	@nomore to watch it on the phone	the telly's right there
+telly shows {n} and says type it in somewhere	telly shows {n}
+i am at choir on {d} when {x} is on
+missed {x} last night, the phone rang	missed {x} last night
+the recorder says it is full
+{p} is in {y} but @want to watch it together
+those previews give the whole story away
+{p} has not seen {x}, so from the very start please	{p} has not seen {x}
+seen all of {x} bar the last one
+half the films on my list @have seen
+let us pretend i never watched {x}
+{x} had me in tears, best film all year	{x} had me in tears
+mum's coming round, she only likes films that end well	mum's coming round	she only likes films that end well
+i am on episode {n} of {x}, saw the rest at a friend's	i am on episode {n} of {x}
+two of us for {x} at {t}, not the front row please	two of us for {x} at {t}
+grandchildren sleep here on {d}, nothing bloody on telly please
+{x} is not our sort of thing, stop pushing it	{x} is not our sort of thing
+how many more episodes till we are through with {x}
+is it worth getting into {x} or did they drop it
+is {x} worth my evening or just hype
+that film with {p} where they rob {y}, what is it called	that film with {p} where they rob {y}
+what @can all watch, the youngest is {n}	the youngest is {n}
+is {x} all right for a {n} year old
+i know that face, the one who is {p} in {x}
+when do we finally find out how {x} goes on
+how long will they keep {x} on here
+do i have to pay extra to see {x}?
+anything decent on telly at {t}?
+which one of {x} do you have to see first
+does the dog die in {x}?
+babysitter leaves at {t}, @can manage {x}?	@can manage {x}?
+is {x} on here or do i have to go to the cinema
+what was that we had on before i dropped off
+{p} only reads {x}, can she follow the film?	{p} only reads {x}
+where do i know {p} from, what else was he in
+did that really happen, what they show in {x}	what they show in {x}
+who is watching on my account this minute
+@want sun around {d}, can not cost much	@want sun around {d}
+mum turns {n} on {d} and she lives in {y}
+i have to be in {y} by {t} on {d}
+the meeting in {y} got moved to {d}
+no way we will catch the train at {t}
+@broken my leg, skiing is off	@broken my leg
+{p} @nocome on the trip @afterall
+we will be {n} at the cottage, not two	we will be {n} at the cottage
+@late, we will not get to the hotel before {t}	we will not get to the hotel before {t}
+sat on that train {n} longer than planned
+they have just cancelled my flight!
+my suitcase never came out on the belt
+they have written me wrong on the ticket, it is {p}
+my passport @change, the number is {n}	the number is {n}
+my knees will not take {n} folded up in a plane
+the little one wants to look at the clouds
+{n} of us and they have spread us all over the plane
+one suitcase will not do for all of us
+i can not walk far any more and those airports are endless	i can not walk far any more	those airports are endless
+my husband does not eat meat, will they know on board	my husband does not eat meat
+we never go on holiday without the dog
+the baby will be {n} by then, needs somewhere to sleep
+with the pram i am not changing trains three times
+{m} a night is more than we can do
+if the fare ever drops below {m} i am going
+i have got one of those cards for pensioners on the railway
+my bike is coming on the train too
+heating in the cottage @broken
+the flat looked nothing like the photos
+accounts wants something official for the hotel, with the tax on it	accounts wants something official for the hotel
+@want that square thing they scan at the gate
+flying tomorrow and have not done a thing yet
+it is so nice here, @want to stay till {d}	@want to stay till {d}
+my sister's in hospital, i must be home by {d}	i must be home by {d}
+leaving {y} on {d}, no idea yet when i am back	leaving {y} on {d}
+last time the street kept me awake all night
+same cottage as last year, same week
+eating out every night is too dear for us
+somebody should be at the airport for us, we land at {t}	we land at {t}
+strike on {d}, and that is my train	strike on {d}
+do not let that room go, i have to ask {p} first	i have to ask {p} first
+flight's sorted, hotel is not, {n} nights in {y} from {d}	{n} nights in {y} from {d}
+wrong day!! @mean to travel on {d}	@mean to travel on {d}
+i am scared of flying and {y} is not that far	{y} is not that far
+not a morning person, no flights before {t}	no flights before {t}
+good day, we are two adults and one child of {n} years	one child of {n} years
+{p} flies on {d}, hates the middle, only has a rucksack	{p} flies on {d}
+there is no bus out there, we will @want wheels for {n}	we will @want wheels for {n}
+when do they throw us @out the room
+@can dump the bags there before {t}?
+what do i lose if i call the trip off now
+until when @can still back @out the booking
+where does the {t} to {y} go from
+would you kindly see if our plane is on time
+has {p} landed yet, i am in the car park	has {p} landed yet
+only {n} to change in {y}, will i make it?	only {n} to change in {y}
+how often do i have to get off and on again
+any cheaper if we go on {d} @instead
+do they feed us in the morning?
+where does the car go while we are at the hotel
+can you get to the sea on foot from there
+we are at the door and nobody is here, how do we get in
+will they let me into {y} with just my id card
+what was our number again, for the booking
+did we ever get our money back for {y}
+how big may the little bag be, the one you keep with you	how big may the little bag be
+{p} is {n}, does he @want his own ticket
+is {x} clean, what do other guests say	is {x} clean
+i refuse to pay for that motorway
+motorways make me nervous these days
+have to fetch {p} from {x} on the way
+tank's nearly empty and we are miles from anywhere	tank's nearly empty	we are miles from anywhere
+battery's at {n} and it is a long way to {y}	it is a long way to {y}
+the little one needs the toilet now
+we @change, it is {x} now
+{p} worries when she does not know where i am
+{p} is waiting and i am stuck in traffic	{p} is waiting
+that voice in the car is driving me up the wall
+miles @mean nothing to me
+they say there is no reception round {y}
+big crash just before {y}, nothing is moving	big crash just before {y}
+{x} shut down ages ago, it is a nail studio now	{x} shut down ages ago
+stairs are no good with my hip
+it is pouring, as little on foot as possible	as little on foot as possible
+my train goes at {t} and nobody can drive me	my train goes at {t}
+had a few glasses, i would better not drive	had a few glasses	i would better not drive
+we are {n} people and a cello	we are {n} people
+{p} is {n}, can not sit in a taxi without one of those seats
+been standing here {n} and no taxi in sight
+driver's at {x} but i am waiting by {y}	i am waiting by {y}
+sorry, not {x}, {y} is where i am going
+{p} can give me a lift @afterall
+i think {x} is still on the back seat of that taxi
+lovely driver, even helped me with the bags	even helped me with the bags
+he drove far too fast and was on the phone	he drove far too fast
+{m} for five minutes in a taxi, you are joking	{m} for five minutes in a taxi
+the office wants the bill for the taxi on {d}
+this scooter will not budge
+brakes @out on bike {n}, somebody will get hurt	brakes @out on bike {n}
+i am standing in front of scooter {n}, now what	i am standing in front of scooter {n}
+just popping into the shop, the bike has to be there after	just popping into the shop	the bike has to be there after
+got there, bike's back in the rack	bike's back in the rack
+left the scooter an hour ago and it is still counting	left the scooter an hour ago
+i will be down in {n}, hope nobody takes that scooter
+we are cycling with the children, so nowhere near the main road	we are cycling with the children	so nowhere near the main road
+found a lovely little spot near {y}, must go there again	found a lovely little spot near {y}
+the ticket on the windscreen @out at {t}
+first {x}, then {y}, then home
+it remembers every place i have been, that is creepy	it remembers every place i have been
+i am on foot, why is it sending me round the ring road	why is it sending me round the ring road
+i am still packing, the taxi should come at {t} @instead	the taxi should come at {t} @instead
+my mother can @broken these phones and wants to go to {y}	wants to go to {y}
+i do not mind strangers in the car if it is cheaper
+we are in {y} and starving, nothing too dear
+customer is in {y}, we start at {t}, {n} people with kit
+excuse me, the driver does not understand me, i must to {y}
+how bad is it on the road to {y} right now
+how does one get from {x} to {y} without a car
+where @can leave the car near {y}
+will {x} still be open at {t}?
+if we leave at {t}, when are we in {y}?
+when do i have to set off to be in {y} by {t}
+last bus back to {y}, when is that, we will be drinking	last bus back to {y}
+can you walk to {y} or is that silly
+@notyet he, it said two minutes	it said two minutes
+i wonder what a cab to {y} would set me back
+@can leave the scooter here?
+will i get to {y} with what is left in this scooter
+any bikes left at {y}?
+which way has the fewest hills, i am on a bike	which way has the fewest hills
+{d} is a holiday, do the trams even run	{d} is a holiday
+it is urgent, which chemist is open at this hour	which chemist is open at this hour
+how fast @can go here
+is {x} heaving on {d} or @can go there in peace
+is there a car round here i can have for {n}?
+hardly ever open {x} these days, waste of money	hardly ever open {x} these days
+we are away for {n}, no point paying for {x}	no point paying for {x}
+we are in {y} until {d} and the papers will pile up	we are in {y} until {d}
+if it is not too much trouble, @want the paper again from {d}	@want the paper again from {d}
+the free month is up on {d} and it is not for me	the free month is up on {d}
+it was {m} when i signed up and now look
+my bank card @out last month
+it says the money for {x} did not go through
+doctor says no sport for {n}
+we are moving to {y} and you have no studio there
+{n} of us in one house and each pays separately
+{p} has her own flat now, she can pay for herself	{p} has her own flat now
+{p} would be over the moon with that magazine for christmas
+i finished uni in {d}, not a student any more
+once a year is less bother than every month
+can not pay a whole year in one go
+i quit ages ago and they still took {m}	they still took {m}
+no veg box on {d}, we are at my mother's	no veg box on {d}
+we can not eat all that, {n} meals a week would do	{n} meals a week would do
+every week is too much, every other week is plenty	every week is too much	every other week is plenty
+got rid of {x} too quickly, i miss it	got rid of {x} too quickly
+i am not quitting, i only @want a break	i only @want a break
+all those extras and i only use the basic bit	all those extras	i only use the basic bit
+adverts every ten minutes, it is unbearable	adverts every ten minutes
+i am at the gym door and my card is at home	i am at the gym door	my card is at home
+can not find my membership card anywhere
+my points are worth nothing after {d}
+the magazine still goes to our old flat
+last month's issue never came
+my @late husband's {x} still comes every week
+@broken to make {x} on {d}, someone else can have my spot	@broken to make {x} on {d}
+{p} wants to carry on with {x} next year
+there was a code in the magazine, {x}, where does it go?
+i always forget, and then another year's money @out	i always forget	and then another year's money @out
+this year yes, but it must not just run on
+too many of these streaming things, {x} can go
+half price for {n} if i stay? fine, go on then
+my library card @out and i have still got books here	my library card @out
+that newsletter from {x} gets on my nerves
+i would just like to see for {n} whether it is any good
+we have hired people, there are {n} of us using {x} now	there are {n} of us using {x} now
+i pressed subscribe @mistake this morning
+i read it all on the tablet, the paper goes in the bin	i read it all on the tablet	the paper goes in the bin
+{m} a month is as far as i will go	{m} a month is
+contract ends on {d}, notice is {n}, nobody wants to keep it	contract ends on {d}
+i am sorry, from {d} @nomore this any more	from {d} @nomore this any more
+is not there something cheaper for students
+when does this thing renew itself
+what do i spend on all these subscriptions together
+what am i still signed up for, i have lost track	i have lost track
+earliest i can get @out {x}?
+do i have to give notice or does it just stop
+what is this {m} from {x} on my statement
+in plain words, what has {x} got that {y} has not
+what do i get for {m} that is not free anyway
+@can bring a friend to the gym on {d}
+i am {n}, do pensioners pay less?
+am i still a member or has that @out
+what happens to my photos if i stop paying
+did you get my letter, that i am leaving
+can {p} use my subscription as well or is not that allowed
+why did they take more than last time
+is there still a spot in {x} at {t}?
+how many goes are left on my ten-visit card
+when is the next box coming, we are out on {d}
+i @paid until {d}, do i get something back if i stop now	i @paid until {d}
+it will not take my password any more
+tried {n} times and now i am shut out
+somebody in {y} got into my account
+half the office knows my password by now
+new number, {n}, the old one @broken
+i can not get at my mail at {x} any more
+buzz buzz buzz, and i am in a meeting	buzz buzz buzz
+nobody should bother me after {t}
+messages come in and i do not hear a thing	messages come in
+@all is in {x} all of a sudden, i can @nomore that
+english is hard for me, {x} would be better	{x} would be better
+so much white, my eyes hurt at night	my eyes hurt at night
+black everywhere, who can read that
+i even @want my glasses for the buttons
+please, where i can make the letters more big	where i can make the letters more big
+@want gone from here, the whole account	@want gone from here	the whole account
+{p} bought my old {x}
+my phone got nicked on the bus
+got a new phone and nothing lets me in	got a new phone	nothing lets me in
+that code never arrives
+the phone with the codes is in {y} and i am not
+all that typing, can not i just use my thumb	all that typing	can not i just use my thumb
+it throws me out every single time
+i am on the library computer and have to go	i am on the library computer
+the clock on here is an hour out
+we live in {y} now and all the times @wrong	we live in {y} now
+dollars tell me nothing, i think in {x}
+those shoes i looked at once follow me everywhere
+one password for @all, i know, i know	one password for @all
+{x} has no business poking around in my account
+i seem to be in here twice, once with each email	i seem to be in here twice	once with each email
+only {x} matters, the rest can keep quiet	only {x} matters
+an email every time somebody sneezes
+one mail a week is plenty
+{p} left the firm on {d} and still gets in everywhere	{p} left the firm on {d}
+{p} starts on {d} and needs to get into {x}	{p} starts on {d}
+{p} looks after my things while i am in hospital
+surname's {x} since the wedding
+only the cookies you really @want, nothing else	only the cookies you really @want
+first thing @want in the morning is {x}
+things jump and wiggle, it makes me dizzy	it makes me dizzy
+{p} spent {m} pressing buttons in a game
+{p} is only {n}, no chatting with strangers	{p} is only {n}
+new router, now {x} can not get online	now {x} can not get online
+that beep is horrible, something softer please	that beep is horrible	something softer please
+{x} on the phone never matches what is on the laptop
+anyone walking past can read my messages on the phone
+it does @nomore my camera, or to know where i am	it does @nomore my camera
+@want all my pictures on a stick before i leave here
+i have written my birthday false, it is {d}
+what do they actually know about me
+which of my emails did i sign up with
+is somebody else in my account?
+that login in {y} on {d}, was that me?	that login in {y} on {d}
+how long have i had this password
+what all is hooked up to my account
+3/4, is that march or april??	is that march or april??
+can others see how old i am
+this mail about my account, is it really from you	this mail about my account
+is this the newest one or is there an update
+if i change this here, does my phone know about it too
+do i still have those emergency codes somewhere
+who can get into {x} besides me
+is that extra code thing switched on?
+what is my name on here again, to get in
+how come i never hear from {x} any more
+what does the red dot up there @want from me
+how much room is left for my pictures
+if i delete it, is it all gone for good?	is it all gone for good?

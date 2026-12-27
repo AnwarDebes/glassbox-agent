@@ -1,0 +1,533 @@
+# 1. doctors, dentists, clinics: visits, prescriptions, results
+one of my back teeth has been killing me since {d} | Book an emergency dental appointment ; Book an appointment for toothache ; Enter toothache since {d} as the reason for the visit
+something's come up on {d}, I can't get to {p} | Reschedule the appointment with {p} on {d} ; Cancel the appointment with {p} on {d}
+cant come {d} sry, got an exam | Cancel the appointment on {d} ; Reschedule the appointment on {d}
+I can make {d} after all, found somebody for the kids | Confirm the appointment on {d} ; Keep the appointment on {d}
+down to my last two {x} | Order a repeat prescription for {x} ; Request a refill of {x} ; Renew the prescription for {x}
+those {x} did me good, same again please | Renew the prescription for {x} ; Order a repeat prescription for {x} ; Request a refill of {x}
+the chemist says you never sent anything over for {x} | Check the status of the prescription for {x} ; Request the prescription for {x} again ; Message the practice about the prescription for {x}
+my boss wants it in writing that I'm ill until {d} | Request a sick note until {d} ; Request a medical certificate until {d} ; Download the sick note
+the little one's burning up, {n} and it won't go down | Request a same-day appointment for a child ; Book an urgent appointment with the paediatrician ; Enter a fever of {n} as the reason for the visit
+Please, I would like that a doctor is looking at {x} | Book an appointment ; Enter {x} as the reason for the visit ; Find a doctor
+nobody's looked at my teeth since {d}, I'm a bit ashamed | Book a dental check-up ; Book an appointment with a dentist ; Enter {d} as the last dental visit
+We just moved here and none of us has a doctor yet | Register as a new patient ; Find a doctor nearby ; Register my family with the practice
+{x} brings me out in a rash, always has | Add {x} to my allergies ; Record an allergy to {x} ; Update my medical history
+I'd sooner talk to {p} on the screen than drive in | Book a video consultation with {p} ; Change the appointment with {p} to a video consultation ; Book an online appointment with {p}
+can't get away from work before {t}, so nothing earlier please | Show appointments after {t} ; Filter the available times from {t} ; Book an appointment after {t}
+ever since I've been on {x} the room spins | Report a side effect of {x} ; Message the doctor about side effects of {x} ; Book an appointment to review {x}
+{p} still needs the second jab before nursery starts | Book a second vaccination for {p} ; Book a vaccination appointment for {p} ; Show the vaccination record of {p}
+I'm sitting in the waiting room already | Check in for my appointment ; Confirm my arrival
+they promised to ring about the scan and never did | Show my scan results ; Request a callback about my scan ; Message the practice about my scan results
+I'd rather fetch my medicine from {y} from now on | Change my pharmacy to {y} ; Set {y} as my preferred pharmacy ; Choose {y} as the pick-up pharmacy
+{p} is only six, she has to go under my name | Add {p} as a child to my account ; Add {p} as a family member ; Register {p} as a new patient
+bit on a nut and half the tooth is gone | Book an emergency dental appointment ; Request an urgent dental appointment ; Enter a broken tooth as the reason for the visit
+{t} is too early, I've got to drop the kids off first | Move the appointment at {t} to a later time ; Reschedule the appointment at {t} ; Show later appointments on the same day
+I said {d}, you've put me down for the wrong day | Change the appointment to {d} ; Reschedule the appointment to {d}
+took a photo of the spots so {p} can have a look | Upload a photo for {p} ; Attach a photo to the message to {p} ; Upload a photo of the rash
+the letter says I ought to see someone about my heart | Request a referral to a cardiologist ; Find a cardiologist ; Book an appointment with a cardiologist
+if anybody drops out before {d}, I'll jump in | Join the waiting list for appointments before {d} ; Turn on alerts for earlier appointments ; Show free appointments before {d}
+you keep writing to my old address, it's {y} now | Change my address to {y} ; Update my contact details
+{p} comes in a wheelchair, just so you know | Add a wheelchair note to the appointment of {p} ; Request step-free access for {p} ; Message the practice about accessibility
+my test was positive this morning and I'm due in on {d} | Reschedule the appointment on {d} ; Change the appointment on {d} to a video consultation ; Tell the practice about a positive test
+you needn't text me before every single visit | Turn off text reminders for appointments ; Change the reminder settings
+I always forget when I'm due at the doctor's, nudge me the day before | Turn on appointment reminders ; Set a reminder one day before the appointment
+bloods on {d} at {t}, and I tend to faint | Book a blood test on {d} at {t} ; Add a note that I tend to faint
+{p}, {d}, {t}, nothing special, just the usual once-over | Book a check-up with {p} on {d} at {t} ; Book an appointment with {p} on {d}
+my crown came off in a toffee | Book an appointment to refit a crown ; Book an urgent dental appointment ; Enter a lost crown as the reason for the visit
+{p} wants to see me again in {n} | Book a follow-up appointment with {p} in {n} ; Schedule a follow-up visit with {p}
+I'd feel better with a lady doctor, if that is possible | Choose a female doctor ; Filter doctors by gender ; Book an appointment with a female doctor
+my back's gone again, {p} knows all about it | Book an appointment with {p} ; Enter back pain as the reason for the visit
+don't need my teeth cleaned on {d} after all | Cancel the dental cleaning on {d} ; Cancel the hygienist appointment on {d}
+the new surgery is asking for my papers from {y} | Request my medical records from {y} ; Transfer my medical records from {y} ; Download my medical records
+he spits the {x} out, a syrup would go down better | Request {x} as a liquid ; Message the doctor about another form of {x} ; Change the prescription for {x} to a syrup
+Mom can't do computers, I handle her doctor stuff | Request access for a family member ; Add a carer to the account ; Manage the account of a family member
+{p} swallowed {x}, quick! | Show the poison helpline number ; Show the emergency number ; Show first aid advice for swallowing {x} ; Find the nearest emergency department
+dentist billed me twice, I paid that on {d} | Report a duplicate invoice ; Show my payment from {d} ; Contact billing about the invoice
+wire on my braces is stabbing my cheek | Book an orthodontist appointment ; Request an urgent orthodontist appointment ; Report a broken brace
+everything's a blur with these glasses | Book an eye test ; Book an appointment with an optician
+{p} should know this before I come in: {q} | Write {q} in a message to {p} ; Add {q} as a note to the appointment with {p}
+did they find anything in my blood? | What are my blood test results? ; Are my blood test results available?
+any news from the lab yet? | Are my lab results available? ; What are my lab results?
+when am I at the dentist again? | When is my next dental appointment? ; What are my upcoming appointments?
+is {p} in on {d} or is it the stand-in? | Is {p} available on {d}? ; Which doctor is working on {d}?
+might there be anything going before {d}, please? | Which appointments are free before {d}? ; Is an earlier appointment than {d} available?
+may I eat something before they take the blood? | Do I have to fast before the blood test? ; How do I prepare for the blood test?
+how many {x} was I meant to take a day? | What is the dosage of {x}? ; How often do I take {x}?
+can I get {x} from the chemist already, please? | Is the prescription for {x} ready for collection? ; What is the status of the prescription for {x}?
+my jaw's swollen up, who's open on a Sunday? | Which dentist is on call on Sunday? ; Where is the nearest emergency dentist?
+when did {p} have the {x} jab? school wants to know | When was {p} last vaccinated against {x}? ; Which vaccinations does {p} have?
+what's the damage for a crown these days? | How much does a crown cost? ; What does my insurance pay for a crown?
+how late can I call it off without paying? | Until when can I cancel an appointment for free? ; What is the cancellation fee?
+would {p} take on somebody new? | Is {p} taking new patients? ; How do I register with {p}?
+what was it {p} told me about {x} last time? | What did {p} write about {x}? ; What is in the summary of my last visit to {p}?
+{n}, is that high for sugar? | Is a blood sugar of {n} above the normal range? ; What is the reference range for blood sugar?
+where does one leave the car when coming to you? | Where can I park at the practice? ; How do I get to the practice?
+how long will I be sitting around if I come in now? | What is the current waiting time? ; How busy is the practice right now?
+should I bring anything with me on {d}? | What should I bring to the appointment on {d}? ; Which documents are needed on {d}?
+are you shut between Christmas and New Year? | What are the opening hours during the holidays? ; When is the practice closed?
+who was it that looked at my shoulder back in {d}? | Which doctor did I see in {d}? ; What are my past appointments in {d}?
+am I overdue for anything, smear test or so? | Which check-ups are due? ; When is my next screening due?
+does {x} go with {y} or will that do me harm? | Can {x} be taken together with {y}? ; What are the interactions between {x} and {y}?
+# 2. fitness and training diaries, runs, goals, weight
+ran {n} before the kids were up | Log a run of {n} ; Add a running activity of {n} ; Record a morning run
+{n} on the scales today, oh dear | Log my weight as {n} ; Add a weight entry of {n}
+knee's playing up, no running for me till {d} | Pause the training plan until {d} ; Log a knee injury ; Set rest days until {d}
+legs like jelly, {d} isn't happening | Skip the workout on {d} ; Set {d} as a rest day ; Move the workout on {d} to another day
+{n} on the bench, never managed that before!! | Log a bench press of {n} ; Add {n} as a personal record for the bench press
+my old trainers have had it | Retire my running shoes ; Mark my running shoes as worn out ; Add new running shoes
+I've put my name down for the half marathon in {y}, {d} | Add a half marathon in {y} on {d} ; Set a race goal for {d} ; Start a half marathon training plan
+forgot to press start on my watch, it was roughly {n} | Add a manual activity of {n} ; Log a run of {n}
+that wasn't a run, I was on my bike | Change the activity type to cycling ; Edit the last activity
+the suit only fits below {n} and the wedding's on {d} | Set a target weight of {n} by {d} ; Create a weight goal of {n} ; Change my weight goal to {n}
+strangers don't need to see where I live from my runs | Hide the start and end of my routes ; Set my activities to private ; Change the map privacy settings
+{n} a week is plenty at my age | Set the weekly goal to {n} ; Lower the weekly goal to {n}
+walked up {x} with the dog, {n} there and back | Log a hike up {x} of {n} ; Add a walk of {n} ; Record a hike
+kilometres mean nothing to me, I'm from the old days | Change the units to miles ; Switch the distance unit to miles
+got a new watch and my runs don't turn up here | Connect my new watch ; Pair a device ; Sync my activities
+{p} jogs as well, we'd like to see each other's runs | Follow {p} ; Add {p} as a friend ; Share my activities with {p}
+write under today's ride: {q} | Add {q} as a note to today's ride ; Edit the description of today's ride
+only got through {n} of the {x}, then my arm went | Log {n} of {x} ; Mark {x} as partly completed ; Add a note about my arm
+swam {n}, the pool was heaving | Log a swim of {n} ; Add a swimming activity of {n}
+everyone at work is doing {x}, count me in | Join {x} ; Accept the invitation to {x} ; Sign up for {x}
+{x} before {y} this week, my arms are dead | Swap {x} and {y} this week ; Move {x} before {y} ; Edit the training plan
+this plan is for youngsters, I can't keep up | Make the training plan easier ; Choose a beginner plan ; Lower the intensity of the plan
+can't do {x} at home, there's no bar here | Replace {x} with another exercise ; Show exercises without equipment ; Remove {x} from the workout
+we're on vacation till {d}, don't hold it against me | Pause my goals until {d} ; Freeze my streak until {d} ; Turn on vacation mode until {d}
+trousers are falling off, {n} round the waist now | Log a waist measurement of {n} ; Add a body measurement of {n}
+doctor says my pulse shouldn't go over {n} | Set a heart rate alert at {n} ; Set the maximum heart rate to {n} ; Change my heart rate zones
+if there's a mat left in {x} on {d}, it's mine | Book {x} on {d} ; Reserve a place in {x} on {d} ; Join the waiting list for {x} on {d}
+it was {n}, the watch can't count | Change the distance to {n} ; Correct the last activity to {n} ; Edit the last activity
+that loop round the lake was lovely, don't want to lose it | Save the route ; Add the route to my favourites
+{n} without stopping by {d}, that's the dream | Create a goal of {n} by {d} ; Start a training plan for {n} ; Set {d} as the goal date
+my gym card has gone walkabout | Report my membership card as lost ; Order a new membership card ; Block my membership card
+paying for the gym every month and I never go | Show my membership ; Pause the membership ; Cancel the gym membership
+foot's in plaster until {d}, gym can wait | Freeze the gym membership until {d} ; Pause the membership until {d} ; Pause the training plan until {d}
+knee's behaving again, I could start on {d} | Resume the training plan on {d} ; End the training break ; Restart the training plan on {d}
+I always pull something, there's no warm-up in this | Add a warm-up to the workout ; Show warm-up exercises ; Edit the workout
+{x} on {d}, then a long one of {n} at the weekend | Schedule {x} on {d} ; Schedule a long run of {n} at the weekend ; Edit the training plan
+{x}, {n}, last set was rubbish | Log {n} of {x} ; Add {n} to {x} ; Add a note to the last set
+that was the dog wearing my watch, not me lol | Delete the last activity ; Hide the last activity ; Edit the last activity
+I've got nobody to jog with round {y} | Find running partners in {y} ; Find a running group in {y} ; Search for clubs in {y}
+I am afraid I can not come to {x} with {p} | Cancel my place in {x} with {p} ; Cancel the training session with {p} ; Reschedule {x} with {p}
+bruh I just smashed my {n} time | Add a new personal best over {n} ; Log a run of {n} ; Show my personal record for {n}
+how many k's have I clocked up this week? | What is my total distance this week? ; How many kilometres did I run this week?
+was I quicker than last time? | Was my last run faster than the one before? ; How does my last run compare with the previous one?
+what's the quickest I've ever done {n}? | What is my personal best over {n}? ; What is my record for {n}?
+have I actually got any lighter since {d}? | How much weight have I lost since {d}? ; How has my weight changed since {d}?
+how many more steps before I'm allowed to sit down? | How many steps are left to reach my daily goal? ; How many steps have I done today?
+what am I supposed to do at the gym tonight? | What is today's workout? ; Which exercises are planned for today?
+how fast must I go to come in under {n}? | What pace do I need to finish in under {n}? ; What is the target pace for {n}?
+{n} beats just from the stairs, is that bad? | Is a heart rate of {n} too high? ; What are my heart rate zones?
+did {p} go out today or is she being lazy? | Did {p} log an activity today? ; What is the latest activity of {p}?
+what did I put on the bar for {x} last time? | What weight did I use last time for {x}? ; What is my last entry for {x}?
+am I going to manage {n} by {d} at this rate? | Am I on track to reach {n} by {d}? ; How close am I to my goal of {n}?
+when does {p} teach {x} again? | When is the next class of {x} with {p}? ; What is the timetable of {p}?
+how do I do {x} without wrecking my back? | How is {x} done correctly? ; What is the right technique for {x}?
+something flat near {y}, about {n}, is there such a thing? | Which flat routes of {n} are near {y}? ; Are there running routes near {y}?
+did that burn off the cake at least? | How many calories did I burn in the last workout? ; How many calories did the last activity burn?
+who's winning in {x} at the moment? | Who is leading in {x}? ; What is the leaderboard of {x}?
+which day do I get off from training? | Which day is my rest day? ; When is the next rest day in my plan?
+how many weeks on the trot is that now? | How long is my current streak? ; How many weeks in a row have I trained?
+how many miles have these shoes got on them? | How many miles have my shoes done? ; When should I replace my shoes?
+is the pool in {y} open that early? | What are the opening hours of the pool in {y}? ; When does the pool in {y} open?
+what was I weighing back in {d}? | What was my weight in {d}? ; What is my weight history for {d}?
+# 3. sleep, food and habit trackers, reminders to take medicine
+out like a light at {t}, up with the birds | Log bedtime at {t} ; Add a sleep entry from {t} ; Edit last night's sleep
+ngl I got like {n} of sleep | Log {n} of sleep ; Add a sleep entry of {n} ; Edit last night's sleep
+{p} had me up half the night, teeth coming | Log an interrupted night ; Rate last night's sleep as poor ; Add a note to last night's sleep
+dozed off on the sofa for {n} | Log a nap of {n} ; Add a nap of {n}
+just had {n} of {x}, couldn't help myself | Log {n} of {x} ; Add {n} of {x} to my food diary ; Add a snack
+ate the whole {x}, don't judge me | Log one whole {x} ; Add {x} to my food diary
+{x} isn't in your list, I've got the packet here | Scan the barcode of {x} ; Add {x} as a new food ; Create a custom food for {x}
+swallowed {x} with my tea just now | Mark {x} as taken ; Confirm the dose of {x}
+haven't taken {x} yet, breakfast first | Snooze the reminder for {x} ; Remind me of {x} later ; Mark {x} as not yet taken
+Good morning, I have taken already {x} today | Mark {x} as taken today ; Confirm today's dose of {x}
+clean forgot {x} last night | Mark last night's dose of {x} as missed ; Log a missed dose of {x}
+{p} put me on {x}, one at breakfast, one at bedtime | Add {x} with two doses a day ; Create a reminder for {x} in the morning and evening ; Add {x} to my medication list ; Enter {p} as the prescribing doctor
+that's another glass of water down | Log a glass of water ; Add a glass to my water intake
+not a single cigarette since {d}! | Set {d} as my quit date ; Start a smoke-free counter from {d} ; Mark today as smoke-free
+I'd like to read a bit every evening instead of scrolling | Create a habit to read every evening ; Add a daily habit ; Set an evening reminder to read
+that was the last of {x}, box is empty and I'm better | End the reminder for {x} ; Mark the treatment with {x} as completed ; Archive {x}
+the pill alarm goes off while I'm driving, {t} is better | Change the medicine reminder to {t} ; Move the reminder to {t}
+not now, I'm in a meeting, ask me again at {t} | Snooze the reminder until {t} ; Remind me again at {t}
+no more {x} for me, doctor's orders | Exclude {x} from my diet ; Add {x} to the foods to avoid ; Update my dietary preferences
+{p} only ate half of {x} | Change the portion of {x} to half ; Log half a portion of {x} for {p}
+we have {x} every Monday, I'm not typing that in each time | Save {x} as a favourite meal ; Repeat {x} every Monday ; Copy {x} to next Monday
+nothing passes my lips until {t} | Start a fast until {t} ; Start the fasting timer ; Set the end of the fast to {t}
+broke my fast early, there was {x} at work | End the fast ; Stop the fasting timer ; Log {x}
+{x}: done, for once in my life | Mark {x} as done today ; Check off {x}
+I'm in the mountains till {d}, please don't break my chain | Pause my habits until {d} ; Freeze the streak until {d}
+only {n} of {x} left in the packet | Set the stock of {x} to {n} ; Turn on a refill reminder for {x} ; Request a refill of {x}
+{p} worries so, let her see whether I've taken my pills | Share my medication list with {p} ; Add {p} as a caregiver ; Notify {p} about missed doses
+Grandad swears he took his pill, the box says otherwise | Mark the dose as missed ; Show the dose history ; Turn on alerts for missed doses
+Sundays I'm not getting up before {t} | Set the Sunday alarm to {t} ; Change the wake-up time on Sunday to {t}
+I should be in bed by {t}, shout at me if I'm not | Set a bedtime reminder at {t} ; Set my bedtime to {t}
+{n} on the cuff this morning, nurse wants it written down | Log a blood pressure of {n} ; Add a blood pressure reading of {n}
+sugar was {n} after lunch | Log a blood sugar of {n} after lunch ; Add a glucose reading of {n}
+feeling a bit low today, no idea why | Log my mood as low ; Add a mood entry for today
+third coffee and it's not even ten | Log a coffee ; Add a coffee to my caffeine intake ; Show my caffeine intake today
+no time for lunch again | Mark lunch as skipped ; Skip lunch today
+{x} just isn't me, gave up after a week | Archive {x} ; Remove {x} from my habits ; Stop the reminder for {x}
+I'm starving on that, {n} a day is more like it | Change my daily calorie goal to {n} ; Set the daily calorie limit to {n}
+my father has to have {x} at {t} and he forgets everything | Add a reminder for {x} at {t} ; Create a medicine reminder for a family member ; Turn on a loud alarm for {x}
+{x} is only {n} now, they've lowered it | Change the dose of {x} to {n} ; Edit the dosage of {x} ; Update my medication list
+not every day, {d} is enough for {x} | Change the frequency of {x} to {d} ; Set {x} to repeat on {d} ; Edit the schedule of {x}
+bottle at {t}, she drank {n} and dropped off | Log a bottle of {n} at {t} ; Add a feeding at {t} ; Start a sleep entry
+lunch was just leftovers from {d} | Copy the meal from {d} to lunch ; Log the meal from {d} again
+my watch thinks I slept, I was lying awake till {t} | Change the time I fell asleep to {t} ; Edit last night's sleep ; Correct the sleep entry
+not a drop of wine from {d} on | Create a habit without alcohol from {d} ; Start an alcohol-free challenge on {d}
+slept like a log, {n} out of ten | Rate last night's sleep {n} out of ten ; Set the sleep quality to {n}
+doctor wants to see my last {n} on paper | Export a report of the last {n} ; Print my diary for the last {n} ; Download a report for the doctor
+headache since {t}, hardly drank anything, rotten night | Log a headache at {t} ; Add a symptom ; Show my water intake today
+jot this down for today: {q} | Add {q} to today's diary entry ; Add {q} as a note for today
+have I had {x} already or not? | Is {x} marked as taken today? ; When did I last take {x}?
+how much am I still allowed to eat tonight? | How many calories do I have left today? ; What is my remaining calorie budget?
+how badly did I sleep, be honest? | What is my sleep score for last night? ; How long did I sleep last night?
+is there a lot of sugar in {x}? | How much sugar is in {x}? ; What are the nutrition facts of {x}?
+which pill comes next, and when? | Which medicine is due next? ; When is my next dose?
+how long have I been off the cigarettes now? | How many days have I been smoke-free? ; How long is my smoke-free streak?
+my head hurts, have I drunk enough today? | How much water have I drunk today? ; Have I reached my water goal?
+forgot it at breakfast, can I still take {x} now? | Can I take a missed dose of {x} later? ; What should I do about a missed dose of {x}?
+how long will I get by with the {x} I've got? | How many days will {x} last? ; When do I need to refill {x}?
+when may I eat again? | When does my fast end? ; How much fasting time is left?
+what did I eat on {d} that made me so ill? | What did I eat on {d}? ; What is in my food diary for {d}?
+do I sleep better when I leave the wine alone? | How does alcohol affect my sleep? ; What are my sleep trends without alcohol?
+which pills did I miss this week, all told? | Which doses did I miss this week? ; How many doses were missed this week?
+did {p} take her pills today or just say so? | Has {p} taken her medicine today? ; Did {p} miss a dose today?
+how many nights under {n} was that this month? | On how many nights did I sleep less than {n} this month? ; What is my average sleep this month?
+am I getting enough {x} with all this salad? | How much {x} did I eat today? ; Have I reached my goal for {x}?
+if I have to be up at {t}, when's bed? | What is the recommended bedtime for waking up at {t}? ; When should I go to sleep to wake up at {t}?
+{x}, with food or on an empty stomach? | Should {x} be taken with food? ; What are the instructions for {x}?
+what's the longest I've gone without {x}? | What is my longest streak without {x}? ; How long is my best streak?
+why is it beeping at {t}? | Which reminder is set for {t}? ; What are my reminders at {t}?
+how often did I really do {x} in {d}? | How often did I complete {x} in {d}? ; What is my completion rate for {x}?
+# 4. insurance: claims, damage, policies
+someone drove into the back of me this morning | Report a car accident ; File a claim for a rear-end collision ; Report damage to my car
+washing machine flooded the kitchen, the floor's ruined | Report water damage ; File a home contents claim ; Upload photos of the damage
+my bike's gone, lock and all | Report a stolen bicycle ; File a theft claim ; Upload the police report
+burglary on {d}, {x} gone and the door's broken | Report a burglary on {d} ; Add {x} to the list of stolen items ; Report damage to the door
+{p} knocked over the neighbour's telly | Report damage caused by {p} ; File a liability claim ; Report damage to someone else's property
+storm took half our roof off on {d} | Report storm damage on {d} ; File a buildings insurance claim ; Upload photos of the roof
+sold the old car on {d}, no need to insure it any longer | End the car insurance on {d} ; Report the sale of my car on {d} ; Cancel the car policy from {d}
+the new car arrives on {d}, number plate {x} | Add {x} to the car insurance from {d} ; Change the insured vehicle to {x} ; Get a quote for {x}
+my son passed his test and wants to borrow the car | Add a driver to the car insurance ; Add a young driver ; Show the price for an additional driver
+the police gave me a number for the break-in, {n} | Enter {n} as the crime reference number ; Add the police reference number {n} to my claim
+got the bill from the garage here, {m} | Upload the repair invoice of {m} ; Submit an invoice for {m} ; Add an invoice to my claim
+We're going skiing in {y}, hope nobody breaks a leg | Get a quote for travel insurance in {y} ; Show travel health insurance for {y} ; Show winter sports cover
+landlord wants to see that I'm insured | Download the proof of insurance ; Request an insurance certificate ; Show my policy documents
+the dentist had {m} off me, I'd like some of that back | Submit a dental bill of {m} ; Claim back dental costs ; Upload an invoice
+stone hit the windscreen, crack right across | Report glass damage ; Book a windscreen repair ; File a claim for a cracked windscreen
+we've got a puppy now, {p}, into everything | Get a quote for dog insurance ; Add {p} as a pet ; Show pet liability insurance
+I hardly drive any more, {n} a year at most | Change the annual mileage to {n} ; Update my yearly mileage to {n}
+you're dearer than last year and I never had an accident | Show my premium ; Compare insurance tariffs ; Request a better offer
+clutch has gone, I'm stuck at {y} | Request roadside assistance at {y} ; Report a breakdown at {y} ; Call breakdown cover to {y}
+the pay-out should go to another account, the old one's closed | Change the bank details for payouts ; Update my bank details
+one payment a year would be less bother than every month | Change the payment frequency to yearly ; Switch to annual payment
+{x} is worth more than you've got down, {m} at least | Change the insured value of {x} to {m} ; Increase the sum insured to {m} ; Update the value of {x}
+there are three of us now, {p} was born on {d} | Add {p} to my health insurance from {d} ; Add a newborn to the policy ; Enter {d} as the date of birth of {p}
+we're divorced, {p} shouldn't get my life insurance | Change the beneficiary of my life insurance ; Remove {p} as a beneficiary
+your letter about my claim makes no sense to me | Request a callback about my claim ; Contact my claims handler ; Show the letters about my claim
+I'd be grateful if someone could phone me about {x} | Request a callback about {x} ; Contact my adviser about {x} ; Contact customer service about {x}
+they turned me down and I don't agree with it | Appeal the claim decision ; Object to the rejected claim ; File a complaint about the claim
+{x} turned up again, so never mind | Withdraw the claim for {x} ; Report {x} as found ; Close the claim for {x}
+moving to {y} on {d}, furniture and all | Change my address to {y} from {d} ; Update the home contents insurance for {y} ; Report a move on {d}
+there's more mould behind the cupboard, I took more pictures | Add photos to my claim ; Upload more photos of the damage ; Update the claim description
+phone went down the toilet lol | Report water damage to my phone ; File a phone insurance claim ; Show my phone insurance
+all those extras, I only want the basic one | Switch to the basic tariff ; Remove the optional cover ; Show my optional extras
+the card for the doctor is broken in two | Order a new health insurance card ; Report my insurance card as damaged ; Replace my insurance card
+been in hospital since {d}, that makes {n} by now | Report a hospital stay from {d} ; Claim the daily hospital allowance for {n} ; Submit a hospital certificate
+Good day, I have made accident with the car of {p} | Report an accident with {p} ; File a motor claim ; Enter {p} as the other party
+other driver was {p}, plate {x}, it happened on {d} | Enter {p} as the other driver ; Enter {x} as the number plate of the other car ; Set the accident date to {d}
+let {p} see to all this, I'm eighty-four | Add {p} as an authorised person ; Give {p} access to my policies ; Authorise {p} to manage my contracts
+I want out of {x} as soon as the year is up | Cancel {x} at the end of the year ; Give notice on {x} ; Show the notice period of {x}
+hail the size of eggs, my bonnet is full of dents | Report hail damage ; File a claim for hail damage ; Book a damage inspection
+the assessor can come on {d}, I'm home all day | Confirm the assessor's visit on {d} ; Book a damage inspection on {d}
+{x} was in the cellar too when it flooded | Add {x} to the claim ; Add {x} to the list of damaged items
+{p} is moving in with me, one policy will do for both | Add {p} to the home contents insurance ; Change to a policy for two people ; Merge two policies
+I put the wrong day on the claim, it was {d} | Change the date of the damage to {d} ; Correct the claim date to {d} ; Edit the claim
+receipt for {x} is long gone, all I have is a photo | Upload a photo of {x} as proof ; Submit a claim without a receipt ; Add proof of purchase for {x}
+it happened like this: {q} | Enter {q} as the description of the accident ; Enter {q} as the description of the damage
+when do I finally see the money for {x}? | When will the claim for {x} be paid? ; What is the status of the claim for {x}?
+would you lot even pay for {x}? | Is {x} covered by my insurance? ; What does my policy cover for {x}?
+how much do I have to chip in myself if something happens? | How high is my excess? ; What is my deductible?
+am I covered if I lend the car to {p}? | Is {p} insured to drive my car? ; Who is covered to drive my car?
+will it go up if I report this little scratch? | Does a claim affect my no-claims bonus? ; How much will my premium rise after a claim?
+did my pictures from {d} get there? | Were the photos from {d} received? ; Which documents are in my claim?
+who do I ring at three in the morning from {y}? | What is the emergency number from {y}? ; What is the 24-hour helpline number?
+until when can I get out of the contract? | What is the notice period of my policy? ; When does my policy end?
+which garage am I allowed to take it to? | Which partner garages are near me? ; Can I choose the garage myself?
+what have I actually got insured with you? | Which policies do I have? ; What is included in my contracts?
+do they pay if the door wasn't locked? | Is theft covered when the door was unlocked? ; What are the exclusions of my policy?
+Taking the car to {y}, do I need some paper for it? | Do I need a green card for {y}? ; Is my car insurance valid in {y}?
+how many years without a crash have I got now? | How many no-claims years do I have? ; What is my no-claims bonus?
+what did you take {m} from me for in {d}? | What is the payment of {m} in {d} for? ; What was my premium in {d}?
+who's dealing with my accident? | Who is my claims handler? ; Who is the contact person for my claim?
+Excuse me, what means {x} in the contract? | What does {x} mean? ; What is {x} in my policy?
+is it any cheaper if I leave out {x}? | How much is the premium without {x}? ; What does {x} cost?
+if something happens to me, what does {p} get? | What is the payout for {p} from my life insurance? ; Who is the beneficiary of my life insurance?
+have they said yes to my claim yet? | Was my claim approved? ; What is the decision on my claim?
+are the kids in it too when we go to {y}? | Are my children covered in {y}? ; Who is covered by the travel insurance in {y}?
+# 5. electricity, water, heating: meter readings, bills, moving house
+the little wheel in the cellar says {n} | Submit a meter reading of {n} ; Enter {n} as the electricity meter reading
+water clock stood at {n} on {d} | Submit a water meter reading of {n} for {d} ; Enter {n} as the water meter reading
+typed the meter in wrong, should be {n}, sorry | Correct the meter reading to {n} ; Edit the last meter reading
+I took a picture of the meter, you can read it off there | Upload a photo of the meter ; Submit a meter reading with a photo
+we hand over the keys to the flat on {d} | Report moving out on {d} ; End the electricity contract on {d} ; Submit the final meter reading for {d}
+new apartment from {d}, it's at {y}, no power there yet | Register electricity for {y} from {d} ; Report moving in to {y} on {d} ; Order electricity for {y}
+{m} a month is far too much, I live on my own | Lower the monthly payment ; Change the monthly instalment ; Compare electricity tariffs
+{m} a month would suit us better | Change the monthly payment to {m} ; Set the monthly instalment to {m}
+the whole street's gone dark | Report a power cut ; Show outages in my area ; Check the outage map
+there's water bubbling up out of the pavement by {y} | Report a burst water pipe at {y} ; Report a leak at {y}
+radiators are stone cold and we've got a baby here | Report a heating fault ; Request an emergency heating engineer ; Book a heating engineer
+it smells of gas in the hall | Show the gas emergency number ; Report a gas leak ; Call the gas emergency service
+can't scrape the money for the bill together before {d} | Request a payment extension until {d} ; Set up a payment plan ; Request payment in instalments
+you still owe me {m} from last year | Request a refund of {m} ; Pay out my credit of {m} ; Show my account credit
+no coal please, I want it from wind and sun | Switch to a green electricity tariff ; Show green energy tariffs ; Change my tariff
+I don't want all that paper in my letter box | Switch to online bills ; Turn on paperless billing ; Stop paper bills
+I can't read bills on a screen, I need something to hold | Switch to paper bills ; Receive bills by post
+my husband always did the electric, he died in {d} | Change the account holder ; Transfer the contract to my name ; Report the death of the account holder in {d}
+a man came and put a new meter in, number {n} | Update my meter number to {n} ; Report a meter change ; Enter {n} as the new meter number
+we're all out on {d} when your reader comes | Reschedule the meter reading on {d} ; Submit the meter reading online ; Cancel the meter reader's visit on {d}
+the panels go on our roof in {d} | Register a solar system from {d} ; Apply for a feed-in tariff ; Report a new solar installation
+we plug the car in every night now | Show tariffs for electric cars ; Switch to a night tariff ; Compare tariffs for car charging
+price goes up on {d}? then I'm off | Cancel the contract by {d} ; Use the special right to cancel ; Compare electricity tariffs
+Please, the invoice must be on the name of {p} | Change the name on the bill to {p} ; Change the account holder to {p}
+changing banks, the old account closes on {d} | Change the bank details before {d} ; Update the direct debit ; Edit the payment method
+shower only gets lukewarm, whatever I do | Report a hot water fault ; Show help for hot water problems ; Book a heating engineer
+no hot water AGAIN and I stink from football | Report a hot water fault ; Check for heating disruptions ; Book a heating engineer
+tax lady wants every bill from {d} | Download the bills from {d} ; Download all invoices from {d} ; Export the bills from {d}
+keys on {d}, meter says {n}, {p} lived there before | Report moving in on {d} ; Submit a meter reading of {n} ; Enter {p} as the previous tenant
+I want one of those meters that reads itself | Order a smart meter ; Request a smart meter installation ; Book a smart meter appointment
+boiler hasn't had a service in {n} | Book a boiler service ; Schedule a heating inspection ; Book a maintenance appointment
+half the sockets are dead but next door's fine | Report a power fault in my home ; Find an electrician ; Show help for a power cut
+{p} is taking over the flat and the electric with it | Transfer the contract to {p} ; Enter {p} as the new tenant ; Report a change of tenant
+tap water's been brown since {d}, I'm not drinking that | Report discoloured water since {d} ; Report a water quality problem ; Show water disruptions in my area
+we've sold Mum's house at {y}, nobody lives there now | End the contract for {y} ; Report moving out of {y} ; Submit the final meter reading for {y}
+no point heating an empty house, we're away for {n} | Turn on holiday mode for {n} ; Turn down the heating for {n} ; Set the heating to frost protection
+my contract runs out in {d}, see what's cheaper | Compare electricity tariffs from {d} ; Show cheaper tariffs
+my pension comes on {d}, don't take anything before that | Change the payment date to {d} ; Change the direct debit date ; Move the payment date to {d}
+water bill goes to my landlord {p}, not me | Change the bill recipient to {p} ; Change the billing address ; Forward the bill to {p}
+you just guessed my reading, that's never {n} | Dispute the estimated reading of {n} ; Submit a meter reading ; Correct the meter reading
+it drips under the water meter, I'm in after {t} | Report a leak at the water meter ; Book a technician after {t}
+tank's nearly empty and it's getting cold | Show heating oil prices ; Get a quote for heating oil ; Find a heating oil supplier
+needle on the boiler is down at {n} | Report a boiler pressure of {n} ; Show help for low boiler pressure ; Book a heating engineer
+leave word for the engineer: {q} | Add {q} as a note for the technician ; Enter {q} as the access instructions
+why's the bill so high this time? | Why is my bill higher than last time? ; How has my consumption changed?
+when do we get the light back? | When will the power be back? ; How long will the outage last?
+do I get anything back this year or not? | What is my credit balance? ; How much is my refund?
+did we burn more than last winter? | How does my consumption compare with last winter? ; What was my consumption last winter?
+what on earth eats so much electric in this house? | Which devices use the most electricity? ; What is my electricity consumption by device?
+when do you need the number off the meter? | When is my next meter reading due? ; Until when can I submit the meter reading?
+where does it say which meter is mine? | Where do I find the meter number? ; What is my meter number?
+what am I paying per unit right now? | What is my price per kilowatt hour? ; What is my current tariff?
+will they turn the water off on {d}? | Is there a planned water shutdown on {d}? ; Are there water works on {d}?
+is our water hard? it's for the dishwasher | What is the water hardness at my address? ; How hard is my water?
+Do I still owe you something? | Do I have any unpaid bills? ; What is my outstanding balance?
+can I take this tariff with me to {y}? | Can I keep my contract when I move to {y}? ; Is my tariff available in {y}?
+how long am I tied to you? | What is the minimum term of my contract? ; When does my contract end?
+the heating man, what time was that on {d}? | What time is the technician coming on {d}? ; When is my appointment on {d}?
+did the reading I typed in yesterday go through? | Was my meter reading received? ; What is my last meter reading?
+what did we pay for {x} in {d}? | How much was the bill for {x} in {d}? ; What did {x} cost in {d}?
+is heating in the rent or does that come on top? | Is heating included in my rent? ; Are heating costs billed separately?
+Is it still cheaper to wash at night? | When does the night rate apply? ; What is the price of the night tariff?
+do you collect it from the bank or must I pay myself? | Is direct debit active? ; How is my bill paid?
+what did the roof bring in on {d}? | How much solar power was produced on {d}? ; What was the solar yield on {d}?
+# 6. phone and internet contracts: data, roaming, faults
+everything's crawling, I must have used up my data | Show my remaining data ; Check my data usage ; Show extra data packs
+flying to {y} on {d}, don't want a nasty bill afterwards | Show roaming prices for {y} ; Add a roaming pass for {y} from {d} ; Turn off data roaming
+internet's been dead since {t} and I work from home | Report an internet fault since {t} ; Check for outages ; Run a line test
+left my cell on the bus, SIM and everything | Block my SIM card ; Report my phone as lost ; Order a replacement SIM
+{n} keeps ringing and then it's silence on the line | Block {n} ; Report {n} as spam ; Block nuisance calls
+{p} sits up half the night on the tablet | Set a time limit for {p} ; Set up parental controls for {p} ; Block the internet for {p} at night
+the others want {m} a month, can't you match that | Show offers below {m} ; Request a better offer ; Compare plans
+I'm going somewhere else but the number comes with me | Request a porting code ; Transfer my number to another provider ; Cancel the contract and keep my number
+typed my PIN wrong three times and now it wants a PUK | Show my PUK ; Unlock my SIM card ; Find the PUK code
+friends staying over, they'll want the wifi | Turn on the guest Wi-Fi ; Show the Wi-Fi password ; Share the Wi-Fi password
+we move to {y} on {d}, the internet has to come too | Move my internet to {y} on {d} ; Report a move to {y} ; Change the connection address to {y}
+I only ever ring my sister, the rest is wasted on me | Show cheaper plans ; Switch to a smaller plan ; Change my tariff
+no signal at all upstairs | Check the Wi-Fi signal ; Improve the Wi-Fi coverage ; Show Wi-Fi repeaters
+{n} isn't enough with all those videos | Show plans with more than {n} ; Upgrade my data plan ; Change to a bigger data plan
+there's {m} on there for some game, I never bought that | Dispute the charge of {m} ; Block third-party charges ; Show the details of the charge
+whoever rings me should land at {n} till {d} | Forward calls to {n} until {d} ; Turn on call forwarding to {n}
+I never listen to messages, get rid of that voice thing | Turn off voicemail ; Deactivate the mailbox
+got a new phone and the little card doesn't fit | Order a new SIM card ; Switch to eSIM ; Order a nano SIM
+{p} is getting a first phone, something small and cheap | Show plans for children ; Add a SIM for {p} ; Add a line for {p}
+credit's all gone, {m} should do for now | Top up {m} ; Add {m} of credit
+Good evening, I'm at work on {d} when the technician comes | Reschedule the technician appointment on {d} ; Change the technician visit on {d}
+the box in the hall is blinking red | Report a router fault ; Restart the router ; Show help for a red router light
+I've switched the box off and on twice, still nothing | Report an internet fault ; Run a line test ; Book a technician
+it's working again by itself, nobody has to come | Report the fault as resolved ; Cancel the technician appointment ; Close the fault report
+half the street's on our wifi by now | Change the Wi-Fi password ; Show connected devices ; Set a new Wi-Fi password
+screen's smashed again, mum's gonna kill me | Book a phone repair ; Report damage to my phone ; Show repair prices
+somebody ran up a fortune on those hotline numbers | Block premium rate numbers ; Dispute premium rate charges ; Show my itemised bill
+two more years with you, but then I want a better phone | Show phone upgrades ; Extend the contract with a new phone ; Renew my contract
+telly freezes every evening round {t} | Report a TV fault at {t} ; Check for outages ; Report a picture disruption
+I'm called {p} since the wedding | Change my name to {p} ; Update my personal details
+phone nicked at {y}, {d}, police know about it | Block my SIM card ; Report my phone as stolen ; Report a theft at {y} on {d}
+router comes when I'm away, {d} would be better | Change the delivery date of the router to {d} ; Reschedule the router delivery to {d}
+you wanted the old box back, I think | Return the old router ; Print a return label for the router ; Show how to return the router
+can't get through one video call without freezing | Run a speed test ; Report slow internet ; Show faster internet plans
+don't let {p} go over {n} a month | Set a data limit of {n} for {p} ; Limit the monthly data of {p} to {n}
+they shouldn't see it's me calling | Hide my caller ID ; Withhold my number ; Turn off number display
+back from {y}, that travel thing can stop now | Turn off the roaming pass for {y} ; Cancel the travel option ; Turn off roaming
+oh no, clicked on {x}, I meant the small one | Cancel the change to {x} ; Change my plan to a smaller one ; Undo the last order
+don't you dare renew me for another two years | Turn off automatic renewal ; Cancel the contract at the end of the term ; Give notice on my contract
+the landline just gathers dust, we can do without it | Cancel the landline ; Remove the landline option ; Change to a plan without a landline
+{x} from {d}, same number, no phone with it | Switch to {x} on {d} ; Keep my phone number ; Choose {x} as a SIM-only plan
+next door have got fibre already, I want it too | Check fibre availability at my address ; Order a fibre connection ; Register interest in fibre
+I am sorry, I don't understand this bill from {d} | Show the bill from {d} ; Explain the bill from {d} ; Contact customer service about the bill from {d}
+how many gigs have I got till the end of the month? | How much data do I have left? ; When does my data reset?
+what'll it cost if I go online in {y}? | What does data roaming in {y} cost? ; Is {y} included in my plan?
+is it just me or is the net down for everyone? | Is there an outage in my area? ; Are there known disruptions?
+what was the wifi code again? | What is my Wi-Fi password? ; Where do I find the Wi-Fi key?
+when am I free of this contract? | When does my contract end? ; What is my notice period?
+how come it's {m} this month, I hardly called anybody? | Why is my bill {m} this month? ; Which extra charges are on my bill?
+what does a minute to {y} come to? | How much is a call to {y}? ; What are the rates for calls to {y}?
+who was I on the phone to for so long on {d}? | Which calls did I make on {d}? ; What is in my call history for {d}?
+would {n} do for someone who only reads the news? | Is {n} of data enough for my usage? ; What is my average data usage?
+is there any reception up at {y}? | What is the network coverage in {y}? ; Is there mobile coverage in {y}?
+how fast is it meant to be, going by what I pay? | What internet speed is included in my contract? ; What is my contracted internet speed?
+am I due a new phone yet? | When can I get a new phone? ; Am I eligible for an upgrade?
+what's my own number? need it for a form | What is my phone number? ; Which number belongs to my SIM?
+is somebody coming about the line or not? | Is a technician appointment booked? ; When is the technician coming?
+can I give {p} some of my data? | Can I share data with {p}? ; How do I transfer data to {p}?
+have I paid off my phone by now? | How many instalments are left on my phone? ; When is my phone paid off?
+do I lose the number if I leave? | Can I keep my number when I switch? ; How do I transfer my number?
+which of the kids ate up all the data? | Who used the most data this month? ; What is the data usage per number?
+since when am I paying for {x}? | When was {x} added to my contract? ; What does {x} cost per month?
+when does the new box get here? | When will my router be delivered? ; What is the delivery status of my router?
+will the contract just carry on after {d} or must I do something? | Does my contract renew automatically after {d}? ; Is my plan active after {d}?
+# 7. smart homes: lights, heating, doors, cameras, routines
+can't see a thing in {y} | Turn on the lights in {y} ; Set the lights in {y} to full brightness
+brr, it's freezing in {y} | Turn up the heating in {y} ; Raise the temperature in {y}
+it's like a sauna in here | Turn down the heating ; Lower the temperature ; Turn on the air conditioning
+{n} and not warmer, or we'll all melt | Set the temperature to {n} ; Set the thermostat to {n} ; Limit the temperature to {n}
+right, we're off to bed | Start the good night routine ; Turn off all lights ; Lock the front door
+I think I left {x} on | Turn off {x} ; Check whether {x} is on
+that lamp's blinding, half would do | Dim the lights to 50 percent ; Lower the brightness
+{y} looks like a hospital with that light | Set the lights in {y} to warm white ; Change the light colour in {y} ; Dim the lights in {y}
+{p} is at the door without a key | Unlock the front door ; Open the door for {p} ; Create a temporary code for {p}
+cleaner comes {d} at {t} and has to get in | Create a guest code for {d} at {t} ; Schedule access for {d} at {t} ; Give the cleaner temporary access
+the camera pings me every time the cat walks past | Turn off motion alerts ; Turn on pet detection ; Lower the motion sensitivity
+away from {d}, it should look like someone's in | Turn on presence simulation from {d} ; Turn on vacation mode from {d} ; Schedule the lights from {d}
+we're home a day early, it's cold and dark | Turn off vacation mode ; Turn up the heating ; Turn on the lights ; Turn off presence simulation
+no need for it to be warm while we're all at work | Create a heating schedule for working hours ; Turn on eco mode during the day ; Lower the heating while nobody is home
+can't sleep if it's warmer than {n} in {y} | Set the temperature in {y} to {n} ; Set a night temperature of {n} in {y}
+sun's right in my eyes | Close the blinds ; Lower the blinds
+crumbs everywhere after breakfast | Start the robot vacuum ; Vacuum the kitchen ; Start cleaning the kitchen
+film night, make it nice and cosy | Start the movie scene ; Dim the lights ; Close the blinds
+bought three new bulbs and now they just sit there | Add a new device ; Connect the new bulbs ; Pair a new light
+{x} is a daft name, call it {q} | Rename {x} to {q} ; Change the name of {x}
+I'd like to wake up with it slowly getting light at {t} | Create a wake-up light at {t} ; Set a sunrise alarm at {t} ; Create a morning routine at {t}
+I bet the garage is still open | Close the garage door ; Check whether the garage door is open
+{p} has moved out, that code shouldn't work any more | Remove the access code of {p} ; Remove {p} from the members ; Change the door code
+the thing on the ceiling chirps every minute | Check the battery of the smoke detector ; Show devices with a low battery ; Silence the smoke detector
+omg its just burnt toast, make it stop | Silence the smoke alarm ; Turn off the smoke alarm ; Dismiss the alarm
+it poured all night, the lawn's wet enough | Skip the next watering ; Turn off the sprinklers today ; Pause the irrigation
+coffee should be ready when I come down at {t} | Schedule the coffee machine for {t} ; Turn on the coffee machine at {t}
+when the last one's out of the house, everything off | Create a routine for leaving home ; Turn off all devices when everyone has left ; Set up an away automation
+{p} lives with us now, he should be able to use it too | Invite {p} to the home ; Add {p} as a member ; Share access with {p}
+{x} says offline but it's plugged in | Reconnect {x} ; Restart {x} ; Check the connection of {x}
+music's too loud, {p} has just dropped off | Turn down the volume ; Set the speaker volume to low ; Turn on do not disturb
+party's over, I want my normal light back | Set the lights to warm white ; End the party scene ; Reset the light colour
+the kids want {y} to look like the sea | Set the lights in {y} to blue ; Choose an ocean scene for {y} ; Change the light colour in {y}
+window's wide open and the radiator's going like mad | Turn off the heating while the window is open ; Turn on open window detection ; Turn down the radiator
+I keep running back to see if I locked up | Turn on auto-lock ; Check whether the front door is locked ; Lock the front door
+someone was round the back last night, I want to see him | Show the recordings from last night ; Open the back door camera ; Show the camera history
+{d}, {t}, somebody scraped my car, keep that bit | Save the recording from {d} at {t} ; Download the video clip from {d} at {t} ; Show the recording from {d} at {t}
+I can't be doing with a telephone for the lamp, give me a button | Set up a wireless button for the lamp ; Add a light switch ; Assign a button to the lamp
+leave the porch light till {p} is home | Keep the porch light on until {p} arrives ; Turn off the porch light when {p} comes home
+not on {d}, that's the only day I can lie in | Turn off the morning routine on {d} ; Remove {d} from the schedule ; Edit the repeat days
+the alarm's howling and it was only me | Disarm the alarm ; Turn off the siren ; Report a false alarm
+feels creepy being filmed in my own kitchen | Turn off the kitchen camera ; Turn on privacy mode ; Create a camera schedule
+{x} off after {n}, someone always forgets it | Set a timer to turn off {x} after {n} ; Turn off {x} automatically after {n} ; Create an automation for {x}
+we'll sit outside from {t}, a bit of light would be nice | Turn on the garden lights at {t} ; Schedule the outdoor lights from {t}
+Sorry, the door is not opening any more with my phone | Reconnect the door lock ; Check the connection of the door lock ; Unlock the front door
+did I lock up? | Is the front door locked? ; Are all doors locked?
+who was that at the door at {t}? | Who rang the doorbell at {t}? ; What did the doorbell camera record at {t}?
+are the kids home from school yet? | Who is at home? ; When was the front door last opened?
+is there still something on in {y}? | Which lights are on in {y}? ; Which devices are on in {y}?
+how warm is it at home right now? | What is the temperature at home? ; What is the current indoor temperature?
+is my washing done? | Is the washing machine finished? ; How much time is left on the washing machine?
+which of these things needs a new battery? | Which devices have a low battery? ; What is the battery level of my devices?
+why does the light in {y} come on by itself? | Which automation turns on the light in {y}? ; What triggered the light in {y}?
+has anyone been in the house since {d}? | Was the front door opened since {d}? ; What is in the activity log since {d}?
+what does the heating get up to at night? | What is the heating schedule at night? ; What temperature is set for the night?
+did {p} let herself in today? | Was the code of {p} used today? ; When did {p} last unlock the door?
+rain's coming, is a window open somewhere? | Which windows are open? ; Are all windows closed?
+how long has {x} been going? | How long has {x} been on? ; When was {x} turned on?
+what does {x} cost me in electric? | How much electricity does {x} use? ; What is the energy cost of {x}?
+is the dog on the sofa again? | What does the living room camera show? ; Is there motion in the living room?
+who can get into my house with all these codes? | Who has access to my home? ; Which access codes are active?
+is the alarm on or did {p} forget it? | Is the alarm armed? ; What is the status of the alarm system?
+where's the little vacuum got itself stuck this time? | Where is the robot vacuum? ; What is the status of the robot vacuum?
+would {x} get along with what I've got here? | Is {x} compatible with my smart home? ; Which devices are compatible?
+# 8. cars: service, parking, charging, car sharing, tolls
+orange light on the dashboard won't go off | Book a garage appointment ; Report a warning light ; Show what the warning light means
+it squeals like a pig when I brake | Book a brake check ; Book a garage appointment ; Enter squealing brakes as the problem
+snow's coming and I'm still on summer tyres | Book a tyre change ; Book a winter tyre fitting
+MOT runs out in {d} | Book an MOT before {d} ; Book a vehicle inspection in {d} ; Set a reminder for the MOT in {d}
+doctor's running late, I need another {n} on the meter | Extend the parking time by {n} ; Extend the parking session
+parked at {y}, gone again by {t} | Start parking at {y} until {t} ; Start a parking session at {y}
+back at the car, we're leaving | Stop the parking session ; End parking
+they stuck a {m} ticket on my windscreen though I'd paid | Appeal the parking fine of {m} ; Show my parking receipts ; Download the parking receipt
+battery's at {n} and {y} is still a long way | Find a charging station on the way to {y} ; Plan a route to {y} with charging stops ; Show fast chargers nearby
+I've plugged the car in and nothing's happening | Start charging ; Report a faulty charger ; Contact the charging hotline
+mine's full, someone's waiting for the charger | Stop charging ; End the charging session
+picking up a sofa on {d}, need something with a big trunk | Reserve a van on {d} ; Show available vans on {d} ; Book a large car on {d}
+stuck in traffic, can't bring the car back by {t} | Extend the booking beyond {t} ; Report a late return ; Extend the car reservation
+train's late, I'll get the car at {t} instead | Change the pick-up time to {t} ; Edit my reservation ; Move the start of the booking to {t}
+done with the car, it's back where I found it | End the rental ; Confirm the return of the car ; Lock the car
+there's a scratch on the car already, that wasn't me | Report existing damage to the car ; Upload a photo of the scratch ; Report damage before the trip
+I'm standing right beside the car and it won't open | Unlock the car ; Report a problem with unlocking ; Contact support
+driving through {y} on {d}, they want one of those stickers | Show toll stickers for {y} from {d} ; Order a vignette for {y} from {d} ; Check the tolls in {y}
+oh dear, I went through the toll without paying | Check for unpaid tolls ; Pay a toll afterwards ; Show open toll payments
+changed cars, the plate is {x} now | Change the number plate to {x} ; Add {x} as a vehicle ; Update the vehicle in my account
+{x} went to the scrapyard last week | Remove {x} from my vehicles ; Deregister {x} ; Report {x} as scrapped
+can't be without a car while mine's in for repair | Request a courtesy car ; Book a replacement car ; Add a loan car to the appointment
+ring me before you do anything over {m} | Set a repair cost limit of {m} ; Request approval for repairs over {m} ; Add a note for the garage
+my shift's changed, {d} at the garage won't work | Reschedule the garage appointment on {d} ; Cancel the garage appointment on {d}
+filled up, {n} for {m} | Log {n} of fuel for {m} ; Add a fuel entry of {n} ; Record fuel costs of {m}
+there's {n} on the clock now | Update the mileage to {n} ; Enter an odometer reading of {n}
+my new driving licence came in the post | Upload my new driving licence ; Update my driving licence ; Verify my driving licence
+whoever had it before me left chips all over the seats | Report a dirty car ; Rate the cleanliness of the car ; Upload a photo of the interior
+I live in {y} and circle the block every single night | Apply for a resident parking permit in {y} ; Find parking in {y} ; Rent a parking space in {y}
+flying out on {d}, the car stays at the airport | Book airport parking from {d} ; Find long-stay parking at the airport ; Reserve a parking space from {d}
+want rid of my old car, {n} on it, still runs | Sell my car ; Get a valuation for my car ; Enter {n} as the mileage
+it should charge while power's cheap and be full by {t} | Schedule charging to finish by {t} ; Turn on off-peak charging ; Set the departure time to {t}
+don't fill the battery right up, {n} is plenty | Set the charging limit to {n} ; Change the charge limit to {n}
+{p} can't walk far, we need to park right by {y} | Find parking near {y} ; Show disabled parking spaces near {y} ; Find accessible parking near {y}
+flat tyre, hard shoulder, near {y} | Request roadside assistance near {y} ; Report a flat tyre near {y} ; Call a breakdown service to {y}
+{x}, yearly service, {d} suits me, I'll wait there | Book an annual service for {x} on {d} ; Choose to wait at the garage
+wipers just smear it all about | Show wiper blades for my car ; Book a wiper replacement ; Add new wipers to the next service
+barrier won't go up and there's a queue behind me | Open the barrier ; Contact the car park operator ; Call for help at the exit
+I can't find that little ticket from the machine any more | Report a lost parking ticket ; Request a replacement ticket ; Contact the car park operator
+I can't bring the car in, could someone fetch it from {y} | Book a pick-up service from {y} ; Request vehicle collection from {y}
+{p} will take the wheel for a bit too | Add {p} as an additional driver ; Add a second driver to the booking
+you told me {m} and now the bill's much higher | Dispute the garage invoice ; Show the cost estimate of {m} ; Contact the garage about the bill
+I've got the wheels in my cellar, they just need putting on | Book a wheel change ; Choose to bring my own wheels ; Book a tyre fitting
+on second thoughts a small car will do | Change the booking to a small car ; Change the vehicle class ; Edit my reservation
+would you be so kind and look at {x} as well when you're at it | Add {x} to the garage appointment ; Add {x} to the service ; Add a note for the garage
+the mechanic ought to know that {q} | Add {q} as a note for the garage ; Enter {q} as the problem description
+can I fetch my car yet? | Is my car ready for collection? ; What is the status of my repair?
+what will {x} set me back, roughly? | How much does it cost to replace {x}? ; What is the price of {x}?
+where on earth did I leave the car? | Where is my car parked? ; What is my last parking location?
+how long have I still got on the parking ticket? | How much parking time is left? ; When does my parking session end?
+is there anywhere round {y} I can park for nothing? | Where can I park for free near {y}? ; Is parking free in {y}?
+how far will I get with what's left in it? | What is the remaining range? ; How far can I drive with the current charge?
+is one of the plugs at {y} free? | Are chargers available at {y}? ; How many charging points are free at {y}?
+how long til the battery is at {n}? gotta go | How long does it take to charge to {n}? ; When will the battery reach {n}?
+when's she due for a service again? | When is the next service due? ; How many miles are left until the next service?
+do they charge you for the tunnel at {y}? | Is there a toll at {y}? ; How much is the toll at {y}?
+have they taken the toll for {y} yet? | Is the toll for {y} paid? ; What are my recent toll payments?
+what did all that car sharing cost me in {d}? | How much did I spend on car sharing in {d}? ; What were my trip costs in {d}?
+anything with four wheels near me tonight? | Which cars are available near me tonight? ; Where is the nearest available car?
+am I allowed to take it over the border to {y}? | Can I drive the car to {y}? ; Is driving to {y} allowed?
+do I have to fill it up before I bring it back? | Do I have to return the car with a full tank? ; What is the fuel policy?
+did they do {x} the last time it was in? | Was {x} done at the last service? ; What was done at the last service?
+there's a light that looks like {x}, what does it want? | What does the warning light that looks like {x} mean? ; What do the dashboard symbols mean?
+will they let my old diesel into {y}? | Can my car enter the low emission zone in {y}? ; Which emission sticker do I need for {y}?
+Please, how much is to park there the whole day? | What is the daily parking rate? ; How much does parking cost per day?
+did I ever pay that fine from {d}? | Is the parking fine from {d} paid? ; What is the status of the fine from {d}?
+what would I get for my car these days? | What is the value of my car? ; How much can I sell my car for?
+passed my test last week!! can I drive one of these? | How long must I have had my driving licence? ; What is the minimum age for drivers?

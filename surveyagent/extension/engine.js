@@ -523,7 +523,9 @@ function langsOf(r) { const said = gbxLangCode(r.lang), g = gbxGuessLang(r.names
 // 'buy', 'remove', 'account', 'submit' or '': what using this control does to the world outside the browser.
 function riskOf(step, r) {
   const on = r.on; if (!on) return '';
-  return gbxRisk(on.label, {langs: langsOf(r), submit: !!on.sub, link: !!on.link, form: on.form || {}, pays: !!on.pays}) || (step.type === 'submit' && !(on.form && (on.form.search || on.form.login)) ? 'submit' : '');
+  const own = gbxRisk(on.label, {langs: langsOf(r), submit: !!on.sub, link: !!on.link, form: on.form || {}, pays: !!on.pays}) || (step.type === 'submit' && !(on.form && (on.form.search || on.form.login)) ? 'submit' : ''); if (own) return own;
+  // a button without a name: what the agent knows of it (it sends what was typed), or what its picture shows (a bin), counts like a name
+  return step.as || (step.looks && ['click', 'pick', 'submit'].includes(step.type) && !(on.form && on.form.search) ? gbxRisk(step.looks, {langs: ['en'], submit: !!on.sub, form: on.form || {}}) : '') || '';
 }
 // What a payment comes to, as far as the page says it.
 const costOf = (t, label) => inject({target: {tabId: t.tabId}, func: () => globalThis.gbxTotals ? gbxTotals() : []}, 5000).then(x => { const own = gbxAmounts(label); if (own.length) return own[own.length - 1]; const l = x[0].result || [];

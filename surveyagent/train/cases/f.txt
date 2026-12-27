@@ -1,0 +1,545 @@
+# 1. Social networks: posts, comments, followers, privacy
+strangers can see pictures of my kids | Make my account private ; Change who can see my photos to friends only ; Limit past posts
+{p} keeps writing nasty things under my photos | Block {p} ; Restrict {p} ; Report comments by {p}
+the same ugly words under every video of mine | Hide offensive comments ; Turn on the comment filter ; Limit who can comment
+I look dreadful in the picture {p} put up | Remove my tag from the photo by {p} ; Hide the photo by {p} from my profile
+{p} wants to be friends on here, no thank you | Decline friend request from {p} ; Ignore friend request from {p}
+oh how nice, {p} has found me! | Accept friend request from {p} ; Confirm follow request from {p}
+there's a spelling mistake in what I put up | Edit my last post
+i wrote {x} in that post but it was {y} | Edit my last post ; Replace {x} with {y} in my last post
+shouldn't have written that, i was angry | Delete my last comment ; Delete my last post ; Edit my last comment
+forgot to say who that is on the left, it's {p} | Tag {p} in my photo ; Edit tags in my photo
+the whole world can know that {q} | Create a public post: {q} ; Share an update: {q}
+nobody is awake now, better if it goes up at {t} | Schedule post for {t} ; Change publishing time to {t}
+we launch {x} on {d}, pictures are ready, nobody has posted anything | Schedule a post about {x} for {d} ; Create a post about {x}
+these pictures only need to be there for a day | Share photos to my story ; Add photos to my story
+we meet at {y} on {d}, people must be able to say yes or no | Create an event at {y} on {d} ; Invite friends to an event on {d}
+need a rest from {p}, but no drama | Mute {p} ; Snooze {p} for 30 days ; Take a break from {p}
+{p} posts about her dog twenty times a day | See fewer posts from {p} ; Mute {p} ; Unfollow {p}
+no idea who {p} is but he's following me | Remove follower {p} ; View profile of {p}
+we broke up and i dont want {p} seeing my stories | Hide my story from {p} ; Remove {p} from close friends
+they see I'm online and start writing straight away | Turn off activity status ; Hide online status ; Hide last seen
+she sees that I've read it and then she's cross | Turn off read receipts
+everyone can see how few likes i get, so cringe | Hide like count ; Hide likes on my posts
+tapped the heart by accident omg | Unlike the post ; Remove my like
+my mum has joined, help | Limit who can see my posts ; Share my posts with close friends only ; Hide my story from my mum
+I've said all I have to say there, no more replies | Turn off comments on my last post ; Limit who can comment on my last post
+Would it be possible that only my friends see this one? | Change audience of this post to friends ; Limit this post to friends
+{p} died last spring and people still wish her happy birthday | Memorialise the account of {p} ; Report {p} as deceased
+there's a second {p} on here and that isn't her | Report fake profile of {p} ; Report impersonation of {p}
+they took my post down and I did nothing wrong | Request a review ; Appeal the removal of my post
+robots in my inbox every single day | Limit who can message me ; Turn off message requests from strangers ; Report messages as spam
+{p} and I aren't a couple any more | Change relationship status to single ; Edit relationship status
+I still had hair in that profile picture | Change profile picture ; Upload a new profile photo
+{x} is what people should see first when they visit my page | Pin {x} to my profile ; Pin {x} to the top
+want to cook that later, hope I find it again | Save this post ; Bookmark this post ; Add this post to a collection
+{p} has to see this, it's just his humour | Share this post with {p} ; Send this post to {p}
+not for everybody's eyes, just for {p}: {q} | Send a private message to {p}: {q} ; Message {p}: {q}
+under the picture of {p} I'd like to write {q} | Comment on the photo of {p}: {q} ; Write a comment: {q}
+it's {p}'s birthday, nearly forgot | Write on the profile of {p}: Happy birthday ; Send {p} a message: Happy birthday
+those old party pictures, and I'm a teacher now | Archive old photos ; Change audience of old posts to only me ; Limit past posts
+everyone can read that I'm in {y}, and the house stands empty | Remove location {y} from my post ; Turn off location in posts
+the group {x} is nothing but adverts by now | Leave group {x} ; Mute group {x}
+{p} is from our choir, you can let her into the group | Approve member request from {p} ; Accept {p} into the group ; Add {p} to the group
+Excuse me, I do not wish that {p} can write to me | Block messages from {p} ; Restrict {p} ; Block {p}
+all this scrolling makes me sad, {n} without it would help | Take a break for {n} ; Deactivate my account for {n} ; Set a daily time limit
+{p} is still scrolling at {t} every night | Set sleep hours for {p} from {t} ; Set a daily time limit for {p} ; Open parental supervision for {p}
+can {p} still see what I put up here? | Who can see my posts? ; Is {p} blocked? ; Is {p} on my friends list?
+who's stopped following me?? | Who unfollowed me? ; How many followers do I have?
+did anybody say something nice about the photo | Which comments are on my photo? ; How many comments does my photo have?
+how many thumbs up did {x} get in the end | How many likes does {x} have? ; Who liked {x}?
+what has {p} been up to lately | What are the latest posts by {p}? ; What is new on the profile of {p}?
+whose birthday is it today, anyone I know? | Which friends have a birthday today?
+anyone waiting to be let in as my friend? | Which friend requests are pending? ; How many friend requests do I have?
+why on earth did they take my post down | Why was my post removed? ; Which rule did my post break?
+how much of my life do I waste on here | How much time do I spend on the app? ; What is my daily average?
+what was I up to this day years ago | What are my memories for today? ; What did I post on this day?
+are there others on here who have {x} too? | Which groups are about {x}? ; Which pages are about {x}?
+can just anybody read my phone number in here | Who can see my phone number? ; Is my phone number public?
+did {p} ever open what I sent her | Has {p} read my message? ; When was my message to {p} read?
+did {x} do better than last week, any reach? | How many people did {x} reach? ; What are the insights for {x}?
+how did {p} even find me on here | Who can find me by phone number? ; Does my profile appear in search?
+has {p} blocked me or just gone quiet | Has {p} blocked me? ; When was {p} last active?
+I never followed {x}, why is that all over my page | Why am I seeing posts from {x}? ; Do I follow {x}?
+who's been looking at my story | Who viewed my story? ; How many views does my story have?
+can {p} tell that I've been on her page | Can {p} see that I viewed the profile? ; Are profile views visible to others?
+when are people even around, so my post gets seen | When are my followers most active? ; What is the best time to post?
+
+# 2. Forums and question sites: answers, votes, reports
+what {p} wrote did the trick | Accept answer by {p} ; Mark answer by {p} as the solution ; Vote up answer by {p}
+it works now, thanks everybody! | Mark my topic as solved ; Close my topic ; Write a reply: it works now, thank you
+found it out myself in the end, it was {x} | Answer my own question: {x} ; Mark my topic as solved
+{n} and still not one single answer | Bump my topic ; Edit my question ; Offer a bounty on my question
+what {p} says there is plain wrong | Vote down answer by {p} ; Comment on answer by {p} ; Suggest an edit to the answer by {p}
+I couldn't have put it better than {p} | Vote up post by {p} ; Like post by {p}
+oh no, I gave the minus to the wrong one | Undo my downvote ; Remove my vote
+somebody is trying to flog {x} in the beginners' corner | Report post about {x} as spam ; Flag post about {x} as advertising
+he's calling people names in {x} | Report post in {x} as abusive ; Flag comment in {x} as rude
+this gets asked every week, word for word | Flag question as duplicate ; Vote to close as duplicate ; Link to the original question
+{x} has no place here, that belongs with {y} | Move topic {x} to {y} ; Report {x} as off-topic
+Sorry for disturbing, I think my question is standing in the wrong room | Move my question to another category ; Ask a moderator to move my topic
+I'd like to hear about it when somebody writes back | Follow this topic ; Subscribe to replies ; Turn on email notifications for this topic
+my inbox is full of that discussion about {x} | Unsubscribe from topic {x} ; Unfollow topic {x} ; Turn off email notifications for {x}
+forgot to mention, it's version {n} | Edit my question: add version {n} ; Add a comment to my question: version {n}
+oops, now my question is in there twice | Delete the duplicate question ; Delete my second post
+bit personal, this one, I don't want my name on it | Post anonymously ; Ask question anonymously ; Hide my name
+{p} always picks a fight, I'm done reading him | Ignore user {p} ; Hide posts by {p} ; Add {p} to my ignore list
+easier for me with the newest on top | Sort answers by newest ; Sort by date
+only the ones where somebody found the answer, please | Filter by solved ; Show topics with an accepted answer
+they closed my question, but mine is about {x}, not {y} | Vote to reopen my question ; Request reopening of my question ; Edit my question: it is about {x}
+I took a picture of the error, that has to go with it | Attach image to my question ; Upload image ; Edit my question
+bus is here, I'll finish writing this tonight | Save as draft ; Save my answer as a draft
+you lot decide, {x} or {y}? | Create a poll: {x} or {y} ; Add a poll with the options {x} and {y}
+put me down for {x} in that vote | Vote for {x} in the poll ; Choose {x} in the poll
+changed my mind, {y} beats {x} after all | Change my vote from {x} to {y} ; Vote for {y} in the poll
+i'd give {n} to whoever cracks this | Start a bounty of {n} ; Offer a bounty of {n}
+people should see which sentence of {p} I'm answering | Quote post by {p} ; Reply with quote to {p}
+I'd rather ask {p} that without everyone reading along | Send a private message to {p} ; Start a private conversation with {p}
+they only shout at each other in {x} now | Lock topic {x} ; Close topic {x} to new replies ; Report topic {x} to a moderator
+hello, I'm new, I keep {x} and live in {y} | Introduce myself: I keep {x} and live in {y} ; Create a topic in the welcome forum
+my home address is still in one of my old posts! | Edit my old post ; Ask a moderator to remove my address
+my code looks like soup in there | Edit my post ; Format text as code
+that tip about {x} is gold, I'll need it again | Bookmark post about {x} ; Save post about {x} ; Add post about {x} to favourites
+same here, {x} does exactly that to me too | Vote up question about {x} ; Follow question about {x} ; Comment on {x}: I have the same problem
+I was fourteen when I picked that nickname | Change my username ; Edit display name
+I can't stand {x}, keep it out of my feed | Ignore tag {x} ; Hide topics about {x} ; Mute tag {x}
+I repaired {x} for forty years, maybe I can help somebody | Show unanswered questions about {x} ; Follow tag {x} ; Subscribe to questions about {x}
+{p} has the same boiler, he should read this answer | Share this answer with {p} ; Copy link to this answer
+{p} spent his whole evening explaining it to me | Thank {p} ; Vote up answer by {p} ; Give an award to {p}
+that isn't an answer, that's the next question | Flag as not an answer ; Report answer to a moderator
+they threw me out and I don't know what for | Appeal my ban ; Contact a moderator
+does anybody know how you get {x} out of {y} | Search for how to get {x} out of {y} ; Ask a question: how to get {x} out of {y}
+{x} is the model, worked until {d}, since the update nothing | Ask a question about {x} ; Create a topic: {x} does not work since the update
+am I the only one having trouble with {x}? | Are there questions about {x}? ; Which topics are about {x}?
+could you look whether anybody wrote back about {x} | Are there new answers to my question about {x}? ; How many replies does my topic about {x} have?
+how many points am I on now | What is my reputation? ; How many points do I have?
+why won't it let me vote | How much reputation do I need to vote? ; Which privileges do I have?
+what was so bad about my question that they shut it | Why was my question closed? ; How can I reopen my question?
+who's in charge here, is there a boss? | Who are the moderators? ; How do I contact a moderator?
+does this {p} know what he's talking about | What is the reputation of {p}? ; How many accepted answers does {p} have?
+which one do most people agree with | Which answer has the most votes? ; What is the top answer?
+where has my half written answer gone | Where are my drafts? ; Is there a saved draft?
+may one sell old {x} in this place or is it forbidden | Is selling {x} allowed? ; What are the forum rules? ; Where is the marketplace?
+what's everybody talking about today | Which topics are trending today? ; What are the top posts today?
+where do i find everything i ever wrote here | Where are my posts? ; What is my activity?
+My English is not so good, may I write in {x}? | Which languages are allowed? ; Is there a section in {x}?
+is {p} even still around? | When was {p} last seen? ; When was the last post by {p}?
+how long till they let me write again | When does my suspension end? ; How long is my ban?
+did they ever sort this out or are they still guessing | Is this topic solved? ; Is there an accepted answer?
+who gave me the minus, and what for? | Why was my post voted down? ; How many downvotes does my post have?
+is this still true, it looks ancient | When was this answer written? ; When was this topic last updated?
+what have I missed in {x} since {d} | What are the new posts in {x} since {d}? ; How many unread posts are in {x}?
+{x}, any good? what do people say | What are the opinions on {x}? ; Which topics are about {x}?
+
+# 3. Music, podcasts, radio: playing, queues, playlists
+in the mood for some {x}, nice and loud | Play {x} ; Turn up the volume
+heard this song a thousand times | Skip to the next song ; Hide this song
+the neighbours are banging on the wall | Turn down the volume
+can hardly hear it over the hoover | Turn up the volume
+once this song is over I want to hear {x} | Play {x} next ; Add {x} to the queue
+hang on, doorbell | Pause playback
+right, kids are in bed, where were we | Resume playback ; Continue where I left off
+Please, the song from before, it is possible to hear it again? | Play the previous song ; Go back to the previous track
+{n} in the car on {d}, two kids, nothing downloaded yet | Download kids' audiobooks for offline listening ; Download my playlists for offline listening
+there's no signal where we're camping | Download my playlists for offline listening ; Turn on offline mode
+i fall asleep and {x} plays on all night | Set a sleep timer ; Stop {x} at the end of the episode
+the music should switch itself off in {n} | Set sleep timer to {n} ; Stop playback in {n}
+{p} talks so slowly I could scream | Increase playback speed ; Set playback speed to 1.5
+missed what she said just now | Go back 15 seconds ; Rewind 15 seconds
+the music's coming out of my phone, I want it in {y} | Play on the speaker in {y} ; Change device to {y}
+off for a run, {n} or so | Play a running playlist of {n} ; Create a workout playlist of {n}
+{x} would go nicely with the songs in {y} | Add {x} to playlist {y}
+how did {x} end up on the playlist {y}, so embarrassing | Remove {x} from playlist {y}
+what a tune, I'm keeping that one | Like this song ; Add this song to favourites ; Save this song to my library
+the children are in the car, no bad words please | Turn on the explicit content filter ; Hide explicit songs
+since {p} used my account it only suggests {x} | Remove {x} from my listening history ; Hide {x} from recommendations ; Reset recommendations
+the episode about {x} I've heard already | Mark episode about {x} as played ; Skip episode about {x}
+don't want to miss a single episode of {x} | Follow {x} ; Subscribe to {x} ; Turn on notifications for new episodes of {x}
+I'm late to {x}, want to start at the very first episode | Play the first episode of {x} ; Sort episodes of {x} from oldest to newest
+{x} got boring since {p} left | Unfollow {x} ; Unsubscribe from {x}
+my wife always had {x} on in the kitchen, that station | Play radio station {x} ; Listen live to {x}
+the match is on the wireless at {t}, mustn't forget | Set a reminder for {t} ; Show the radio programme at {t}
+overslept and missed {x} on the radio | Listen again to {x} ; Play the latest broadcast of {x}
+wanna sing along but i never know the words | Show lyrics ; Turn on karaoke mode
+always the same order, I know what's coming next | Turn on shuffle ; Shuffle playlist
+it's an opera, it can't jump about like that | Turn off shuffle ; Play album in order
+this one on loop pls, i'm obsessed | Repeat this song ; Turn on repeat
+{p} should be able to put songs in there too | Make the playlist collaborative ; Invite {p} to the playlist
+nobody has to know I listen to {x} | Start a private session ; Turn off sharing of my listening activity ; Hide {x} from my profile
+phone's full of episodes I've already heard | Remove played downloads ; Turn off automatic downloads ; Manage storage
+my data's gone by the middle of every month | Turn on data saver ; Download over Wi-Fi only ; Lower streaming quality
+sounds like a tin can on my good headphones | Set audio quality to high ; Open the equaliser
+it goes something like {q}, a woman sings it | Search lyrics for {q} ; Search for a song with the words {q}
+threw out {x} by mistake, all those songs! | Restore playlist {x} ; Recover deleted playlist {x}
+{p} would laugh so much at this episode | Share this episode with {p} ; Send this episode to {p}
+more of that sort, I like where this is going | Start radio from this song ; Show similar songs
+guests are coming, something quiet to go with dinner | Play dinner music ; Play a calm playlist ; Turn down the volume
+I'd like to wake up to {x} at {t} | Set a music alarm for {t} with {x} ; Set an alarm for {t}
+forget all the songs that are lined up, {x} now | Clear the queue ; Play {x} now
+dropped off somewhere around chapter {n} | Go to chapter {n} ; Play from chapter {n}
+not the live one, the normal {x} | Play the studio version of {x} ; Play the original version of {x}
+what's that called, the thing that's on now? | What is playing now? ; What is the title of this song?
+who sings that, sounds like my aunt | Who is the artist of this song? ; Which artist is playing?
+has {x} put out another episode yet | Are there new episodes of {x}? ; When was the latest episode of {x} published?
+where did I get to with {x}, the audiobook | What is my progress in {x}? ; Which chapter of {x} did I play last?
+what was that they played on {x} around {t} | What was played on {x} at {t}? ; What is the track list of {x}?
+is {x} coming to {y} at all this year | When does {x} play in {y}? ; Are there concerts by {x} in {y}?
+what have i had on the most this year | What are my top songs this year? ; Who are my top artists this year?
+what is she singing there, I only catch half of it | What are the lyrics of this song?
+what are we hearing after this one | What is next in the queue? ; Which song is next?
+does this episode go on much longer | How much time is left in this episode? ; How long is this episode?
+which record is {x} from, the blue one? | Which album is {x} on? ; When was {x} released?
+will {x} still play when we're in the tunnel | Is {x} downloaded? ; Is {x} available offline?
+anything good to listen to on a {n} drive? | Which podcasts are {n} long? ; Which playlists are for driving?
+who's she talking to on {x} this week | Who is the guest in the latest episode of {x}? ; What is the latest episode of {x} about?
+has {p} brought out anything since {x}? | What is the latest release by {p}? ; Are there new albums by {p}?
+what's on {x} right now, just talking or music? | What is on air on {x}? ; Which programme is on {x} now?
+what did I have on last night, that was lovely | What did I listen to last night? ; What is in my listening history?
+why has {x} gone grey, nothing happens when I tap it | Why is {x} not available? ; Is {x} available in my country?
+can other people see my playlists | Are my playlists public? ; Who can see my playlists?
+will {x} last the whole party, {n} or so | How long is playlist {x}? ; How many songs are in playlist {x}?
+
+# 4. Films, series, streaming: watch lists, profiles, subtitles
+we fell asleep halfway through {x} | Continue watching {x} ; Resume {x}
+that series they're all raving about at work, {x} | Add {x} to my watch list ; Play the trailer of {x} ; Show details of {x}
+already saw {x} at the cinema | Mark {x} as watched ; Remove {x} from my watch list
+{x} was rubbish, we gave up after {n} | Remove {x} from continue watching ; Give {x} a thumbs down
+my father is hard of hearing | Turn on subtitles ; Turn on subtitles for the hard of hearing
+they mumble so much, can't follow a word | Turn on subtitles ; Turn on dialogue boost
+Please, I understand better if I can read it also | Turn on subtitles
+no clue how you get rid of those letters at the bottom | Turn off subtitles
+cant read the writing from the sofa | Increase subtitle size ; Change subtitle appearance
+we speak {x} at home, the little ones don't follow otherwise | Change audio language to {x} ; Show titles with audio in {x}
+i hate dubbed voices, let them talk how they talk | Change audio to original language ; Turn on subtitles
+I'm learning {x}, so hear it in {x} and read it in {y} | Set audio to {x} ; Set subtitles to {y}
+{p} is blind, someone should tell her what's happening on screen | Turn on audio description ; Show titles with audio description
+{p} is {n} now and wants her own corner on here | Create a profile for {p} ; Set the age limit for {p} to {n}
+the kids keep getting into my shows | Add a PIN to my profile ; Lock my profile ; Create a kids profile
+{p} had nightmares after {x} | Block {x} on the profile of {p} ; Set the maturity rating for {p} ; Turn on parental controls
+my ex is still watching on my account | Sign out of all devices ; Change password ; Remove devices
+it only suggests cartoons now, thank you children | Remove cartoons from my viewing history ; Create a kids profile ; Reset recommendations
+{n} on a plane with two kids on {d} | Download kids' films for offline viewing ; Download episodes for offline viewing
+if I hear that opening song once more I'll scream | Skip intro ; Turn on automatic intro skipping
+it keeps starting the next one and suddenly it's {t} | Turn off autoplay ; Turn off autoplay of the next episode
+something funny, not over {n}, we have to be up early | Show comedies under {n} ; Filter by length under {n}
+can't wait, {x} comes out on {d}! | Set a reminder for {x} on {d} ; Turn on notifications for {x} ; Add {x} to my watch list
+we'd only watch {x} the once, no need to own it | Show rental price of {x} ; Rent {x}
+that little circle goes round and round and nothing happens | Lower the video quality ; Check my internet connection ; Restart playback
+it's all blurry on the big telly | Set video quality to high ; Change streaming quality
+won't start, says {n} people are watching already | Show devices watching now ; Sign out of other devices ; Show plans with more screens
+don't want to watch it on the phone, the telly's right there | Cast to TV ; Play on TV
+telly shows {n} and says type it in somewhere | Enter TV code {n} ; Activate TV with code {n} ; Link my TV
+I'm at choir on {d} when {x} is on | Record {x} on {d} ; Schedule a recording of {x}
+missed {x} last night, the phone rang | Watch the latest episode of {x} ; Open {x} on catch-up
+the recorder says it's full | Show recordings ; Manage storage ; Delete watched recordings
+{p} is in {y} but we want to watch it together | Start a watch party with {p} ; Invite {p} to watch together
+those previews give the whole story away | Turn off previews ; Turn off autoplay previews
+{p} hasn't seen {x}, so from the very start please | Play {x} from the beginning ; Restart {x}
+seen all of {x} bar the last one | Play the last episode of {x} ; Go to the season finale of {x}
+half the films on my list I've seen already | Edit my watch list ; Remove watched titles from my watch list
+let's pretend I never watched {x} | Remove {x} from my viewing history ; Hide {x} from my viewing activity
+{x} had me in tears, best film all year | Rate {x} 5 stars ; Give {x} a thumbs up ; Write a review of {x}
+mum's coming round, she only likes films that end well | Show feel-good films ; Show romantic comedies
+i'm on episode {n} of {x}, saw the rest at a friend's | Go to episode {n} of {x} ; Mark earlier episodes of {x} as watched
+two of us for {x} at {t}, not the front row please | Book 2 tickets for {x} at {t} ; Choose seats at the back
+grandchildren sleep here on {d}, nothing bloody on telly please | Turn on kids mode ; Create a kids profile ; Set the maturity rating
+{x} isn't our sort of thing, stop pushing it | Hide {x} ; Mark {x} as not interested ; Give {x} a thumbs down
+how many more episodes till we're through with {x} | How many episodes of {x} are left? ; How many seasons does {x} have?
+is it worth getting into {x} or did they drop it | Is {x} cancelled? ; Will there be a new season of {x}? ; What is the rating of {x}?
+is {x} worth my evening or just hype | What is the rating of {x}? ; What are the reviews of {x}?
+that film with {p} where they rob {y}, what's it called | Which film with {p} is about {y}? ; What is the title of the film with {p}?
+what can we all watch, the youngest is {n} | Which films are suitable for age {n}? ; What are the best family films?
+is {x} all right for a {n} year old | What is the age rating of {x}? ; Is {x} suitable for age {n}?
+I know that face, the one who's {p} in {x} | Who plays {p} in {x}? ; Who is in the cast of {x}?
+when do we finally find out how {x} goes on | When is the next episode of {x}? ; When is the new season of {x} released?
+how long will they keep {x} on here | When does {x} leave? ; Until when is {x} available?
+do I have to pay extra to see {x}? | Is {x} included in my plan? ; What does it cost to rent {x}?
+anything decent on telly at {t}? | What is on TV at {t}? ; Which programmes start at {t}?
+which one of {x} do you have to see first | In which order are the films of {x}? ; What is the first part of {x}?
+does the dog die in {x}? | What are the content warnings for {x}? ; How does {x} end?
+babysitter leaves at {t}, can we manage {x}? | How long is {x}? ; When does {x} end?
+is {x} on here or do I have to go to the cinema | Is {x} available to stream? ; Where can I watch {x}?
+what was that we had on before I dropped off | What did I watch last? ; What is in continue watching?
+{p} only reads {x}, can she follow the film? | Are there subtitles in {x}? ; Which subtitles are available?
+where do I know {p} from, what else was he in | Which films are with {p}? ; Which series are with {p}?
+did that really happen, what they show in {x} | Is {x} based on a true story? ; What is {x} about?
+who's watching on my account this minute | Which devices are watching now? ; Which profiles are in use?
+
+# 5. Travel: flights, trains, hotels, holiday homes, changes and refunds
+I need some sun around {d}, can't cost much | Search for beach holidays around {d} ; Sort by lowest price
+mum turns {n} on {d} and she lives in {y} | Search for trains to {y} before {d} ; Search for flights to {y} before {d}
+I have to be in {y} by {t} on {d} | Search for trains to {y} arriving by {t} on {d} ; Search for flights to {y} on {d}
+the meeting in {y} got moved to {d} | Change the date of my trip to {y} to {d} ; Rebook my trip to {y} for {d} ; Change my hotel booking in {y} to {d}
+no way we'll catch the train at {t} | Rebook the train at {t} ; Change to a later train ; Show later connections
+broke my leg, skiing is off | Cancel my trip ; Request a refund ; File a travel insurance claim
+{p} isn't coming on the trip after all | Remove {p} from the booking ; Cancel the ticket for {p} ; Change the number of travellers
+we'll be {n} at the cottage, not two | Change number of guests to {n} ; Edit guests
+gonna be late, we won't get to the hotel before {t} | Add arrival time {t} ; Request late check-in ; Tell the hotel we arrive at {t}
+sat on that train {n} longer than planned | Claim compensation for a delay of {n} ; Request a delay refund
+they've just cancelled my flight! | Rebook my flight ; Request a refund for my flight ; Claim compensation
+my suitcase never came out on the belt | Report missing baggage ; Track my baggage
+they've written me wrong on the ticket, it's {p} | Correct passenger name to {p} ; Edit passenger details
+my passport is new, the number is {n} | Update passport number to {n} ; Edit travel documents
+my knees won't take {n} folded up in a plane | Choose a seat with extra legroom ; Choose an aisle seat
+the little one wants to look at the clouds | Choose a window seat ; Change seat
+{n} of us and they've spread us all over the plane | Choose {n} seats together ; Change seats
+one suitcase won't do for all of us | Add checked baggage ; Add an extra bag
+I can't walk far any more and those airports are endless | Request wheelchair assistance ; Request special assistance
+my husband doesn't eat meat, will they know on board | Choose a vegetarian meal ; Request a special meal
+we never go on holiday without the dog | Filter by pets allowed ; Add a pet to the booking
+the baby will be {n} by then, needs somewhere to sleep | Request a cot ; Add an infant to the booking
+with the pram I'm not changing trains three times | Show direct connections only ; Filter by direct trains
+{m} a night is more than we can do | Filter by price below {m} per night ; Sort by lowest price
+if the fare ever drops below {m} I'm going | Set a price alert for {m} ; Track the price
+I've got one of those cards for pensioners on the railway | Add a senior railcard ; Apply senior discount
+my bike is coming on the train too | Add a bicycle reservation ; Filter by trains with bicycle spaces
+heating in the cottage has packed up | Contact the host ; Report a problem with my stay
+the flat looked nothing like the photos | Write a review ; Report the listing as inaccurate ; Request a refund
+accounts wants something official for the hotel, with the tax on it | Download invoice ; Request an invoice for my stay
+I need that square thing they scan at the gate | Download boarding pass ; Show my ticket ; Add ticket to my phone wallet
+flying tomorrow and haven't done a thing yet | Check in online ; Download boarding pass ; Choose seats
+it's so nice here, we'd love to stay till {d} | Extend my stay until {d} ; Change check-out date to {d}
+my sister's in hospital, I must be home by {d} | Change return date to {d} ; Change my return flight ; Search for flights home before {d}
+leaving {y} on {d}, no idea yet when I'm back | Search for one-way flights from {y} on {d} ; Search for one-way train tickets from {y} on {d}
+last time the street kept me awake all night | Request a quiet room ; Request a room on a high floor
+same cottage as last year, same week | Book my last stay again ; Show my past bookings
+eating out every night is too dear for us | Filter by kitchen ; Show self-catering accommodation
+somebody should be at the airport for us, we land at {t} | Book an airport transfer for {t} ; Request airport pickup at {t}
+strike on {d}, and that's my train | Check the status of my train on {d} ; Change my train on {d} ; Request a refund for my train on {d}
+don't let that room go, I have to ask {p} first | Save room to favourites ; Share room with {p} ; Reserve with free cancellation
+flight's sorted, hotel isn't, {n} nights in {y} from {d} | Search for hotels in {y} for {n} nights from {d} ; Search for accommodation in {y} from {d}
+wrong day!! I meant to travel on {d} | Change travel date to {d} ; Change my booking to {d}
+I'm scared of flying and {y} isn't that far | Search for trains to {y} ; Search for buses to {y}
+not a morning person, no flights before {t} | Filter by departure after {t} ; Show later departures
+Good day, we are two adults and one child of {n} years | Set travellers to 2 adults and 1 child aged {n} ; Edit travellers
+{p} flies on {d}, hates the middle, only has a rucksack | Choose an aisle seat for {p} ; Choose hand baggage only ; Check in {p} for {d}
+there's no bus out there, we'll need wheels for {n} | Search for rental cars for {n} ; Add a rental car for {n}
+when do they throw us out of the room | When is check-out? ; Is late check-out possible?
+can we dump the bags there before {t}? | Can I store luggage before check-in? ; Is early check-in possible? ; When is check-in?
+what do I lose if I call the trip off now | What is the cancellation fee? ; Is free cancellation possible?
+until when can I still back out of the booking | Until when is cancellation free? ; What are the cancellation conditions?
+where does the {t} to {y} go from | From which platform does the train to {y} at {t} leave? ; From which gate does the flight to {y} at {t} leave?
+Would you kindly see if our plane is on time | What is the status of my flight? ; Is my flight delayed?
+has {p} landed yet, I'm in the car park | Has the flight of {p} landed? ; When does the flight of {p} arrive?
+only {n} to change in {y}, will I make it? | How long is my transfer in {y}? ; Is my connection in {y} at risk?
+how often do I have to get off and on again | How many changes are there? ; Is there a direct connection?
+any cheaper if we go on {d} instead | What does the trip cost on {d}? ; Which day is cheapest?
+do they feed us in the morning? | Is breakfast included? ; What does breakfast cost?
+where does the car go while we're at the hotel | Is there parking at the hotel? ; What does hotel parking cost?
+can you get to the sea on foot from there | How far is it to the beach? ; Where is the accommodation?
+we're at the door and nobody's here, how do we get in | What are the check-in instructions? ; How do I contact the host? ; Where is the key?
+will they let me into {y} with just my ID card | What are the entry requirements for {y}? ; Do I need a passport for {y}? ; Do I need a visa for {y}?
+what was our number again, for the booking | What is my booking reference?
+did we ever get our money back for {y} | What is the status of my refund for {y}? ; Has my refund for {y} been paid?
+how big may the little bag be, the one you keep with you | What is the hand baggage allowance? ; How big can hand baggage be?
+{p} is {n}, does he need his own ticket | Do children aged {n} travel free? ; What does a child ticket cost?
+is {x} clean, what do other guests say | What are the reviews of {x}? ; How is {x} rated for cleanliness?
+
+# 6. Maps, routes, taxis, bikes and scooters
+i refuse to pay for that motorway | Avoid tolls ; Choose a route without tolls
+motorways make me nervous these days | Avoid motorways ; Choose a route without motorways
+have to fetch {p} from {x} on the way | Add a stop at {x} ; Change route to go via {x}
+tank's nearly empty and we're miles from anywhere | Find petrol stations nearby ; Add a petrol station to the route
+battery's at {n} and it's a long way to {y} | Find charging stations on the way to {y} ; Add a charging stop
+the little one needs the toilet NOW | Find public toilets nearby ; Add a stop at the next rest area
+we've moved, it's {x} now | Change home address to {x} ; Set home to {x}
+{p} worries when she doesn't know where I am | Share my location with {p}
+{p} is waiting and I'm stuck in traffic | Share my arrival time with {p} ; Share my location with {p}
+that voice in the car is driving me up the wall | Mute voice guidance ; Turn off voice navigation
+miles mean nothing to me | Change distance unit to kilometres
+they say there's no reception round {y} | Download an offline map of {y}
+big crash just before {y}, nothing's moving | Show alternative routes ; Report an accident near {y} ; Avoid {y}
+{x} shut down ages ago, it's a nail studio now | Report {x} as permanently closed ; Suggest an edit to {x}
+stairs are no good with my hip | Choose a step-free route ; Show wheelchair-accessible routes
+it's pouring, as little on foot as possible | Choose the route with the least walking ; Show bus and train connections
+my train goes at {t} and nobody can drive me | Book a taxi to the station before {t} ; Order a ride to the station
+had a few glasses, I'd better not drive | Order a ride home ; Book a taxi home
+we're {n} people and a cello | Choose a large taxi for {n} ; Book a van
+{p} is {n}, can't sit in a taxi without one of those seats | Request a child seat ; Book a taxi with a child seat
+been standing here {n} and no taxi in sight | Contact the driver ; Show the driver on the map ; Report that the driver did not arrive
+driver's at {x} but I'm waiting by {y} | Change pickup point to {y} ; Contact the driver ; Message the driver: I am waiting by {y}
+sorry, not {x}, {y} is where I'm going | Change destination to {y} ; Edit destination
+{p} can give me a lift after all | Cancel my ride ; Cancel my taxi
+i think {x} is still on the back seat of that taxi | Report a lost item: {x} ; Contact the driver about {x}
+lovely driver, even helped me with the bags | Rate the driver 5 stars ; Write a compliment for the driver
+he drove far too fast and was on the phone | Report a safety issue ; Rate the driver 1 star
+{m} for five minutes in a taxi, you're joking | Request a fare review ; Dispute the fare of {m} ; Show fare details
+the office wants the bill for the taxi on {d} | Download receipt for the ride on {d} ; Email receipt for the ride on {d}
+this scooter won't budge | Report a problem with the scooter ; Find another scooter nearby
+brakes are gone on bike {n}, somebody will get hurt | Report bike {n} as damaged ; Report a brake problem on bike {n}
+i'm standing in front of scooter {n}, now what | Unlock scooter {n} ; Start ride with scooter {n}
+just popping into the shop, the bike has to be there after | Pause ride ; Lock bike ; Keep my bike reserved
+got there, bike's back in the rack | End ride ; Return bike ; Lock bike
+left the scooter an hour ago and it's still counting | End ride ; Report a problem with my ride ; Request a refund for my ride
+I'll be down in {n}, hope nobody takes that scooter | Reserve scooter for {n} ; Reserve the nearest scooter
+we're cycling with the children, so nowhere near the main road | Choose a quiet cycle route ; Avoid main roads
+found a lovely little spot near {y}, must go there again | Save this place ; Add this place to favourites ; Drop a pin near {y}
+the ticket on the windscreen runs out at {t} | Extend parking ; Set a parking reminder for {t}
+first {x}, then {y}, then home | Create a route with stops {x} and {y} ; Add stops {x} and {y}
+it remembers every place I've been, that's creepy | Turn off location history ; Clear my location history
+I'm on foot, why is it sending me round the ring road | Change travel mode to walking ; Show walking route
+I'm still packing, the taxi should come at {t} instead | Change pickup time to {t} ; Book a taxi for {t}
+my mother can't work these phones and wants to go to {y} | Order a ride for someone else to {y} ; Book a taxi for another person to {y}
+I don't mind strangers in the car if it's cheaper | Choose a shared ride ; Show carpool rides
+we're in {y} and starving, nothing too dear | Find restaurants in {y} ; Filter restaurants by low price
+Customer is in {y}, we start at {t}, {n} people with kit | Book a van to {y} at {t} for {n} ; Order a large taxi to {y} for {t}
+Excuse me, the driver does not understand me, I must to {y} | Message the driver: my destination is {y} ; Change destination to {y}
+how bad is it on the road to {y} right now | What is the traffic to {y}? ; How long does it take to {y} now?
+how does one get from {x} to {y} without a car | Which buses go from {x} to {y}? ; What is the public transport route from {x} to {y}?
+where can I leave the car near {y} | Where is parking near {y}? ; What does parking cost near {y}?
+will {x} still be open at {t}? | When does {x} close? ; What are the opening hours of {x}?
+if we leave at {t}, when are we in {y}? | When do I arrive in {y} if I leave at {t}? ; How long does it take to {y} at {t}?
+when do I have to set off to be in {y} by {t} | When do I have to leave to arrive in {y} by {t}? ; How long is the journey to {y}?
+last bus back to {y}, when's that, we'll be drinking | When does the last bus to {y} leave? ; When does the last train to {y} leave?
+can you walk to {y} or is that silly | How far is {y} on foot? ; How long is the walk to {y}?
+where IS he, it said two minutes | Where is my driver? ; When does my taxi arrive?
+I wonder what a cab to {y} would set me back | What is the estimated fare to {y}? ; How much does a ride to {y} cost?
+may I just leave the scooter here? | Is parking allowed here? ; Where are the parking zones?
+will I get to {y} with what's left in this scooter | What is the range of the scooter? ; How much battery is left? ; How far is {y}?
+any bikes left at {y}? | How many bikes are available at {y}? ; Where is the nearest bike station?
+which way has the fewest hills, I'm on a bike | Which cycle route has the least climbing? ; What is the elevation of the route?
+where on earth did I leave the car | Where did I park? ; Where is my parked car?
+{d} is a holiday, do the trams even run | Do trams run on {d}? ; What is the timetable on {d}?
+it's urgent, which chemist is open at this hour | Which pharmacy is open now? ; Where is the nearest pharmacy?
+how fast am I allowed to go here | What is the speed limit here?
+is {x} heaving on {d} or can one go there in peace | How busy is {x} on {d}? ; When is {x} least busy?
+is there a car round here I can have for {n}? | Which rental cars are nearby? ; What does a car cost for {n}?
+
+# 7. Subscriptions and memberships: pausing, ending, prices
+hardly ever open {x} these days, waste of money | Cancel subscription {x} ; Pause subscription {x} ; Change {x} to a cheaper plan
+we're away for {n}, no point paying for {x} | Pause {x} for {n} ; Suspend subscription {x}
+we're in {y} until {d} and the papers will pile up | Pause newspaper delivery until {d} ; Redirect newspaper delivery to {y} until {d}
+If it is not too much trouble, I would like the paper again from {d} | Resume newspaper delivery from {d} ; Restart delivery on {d}
+the free month is up on {d} and it's not for me | Cancel free trial before {d} ; Turn off automatic renewal
+it was {m} when I signed up and now look | Show cheaper plans ; Change to a cheaper plan ; Object to the price increase
+my bank card ran out last month | Update payment method ; Update card expiry date
+it says the money for {x} didn't go through | Update payment method for {x} ; Retry payment for {x}
+doctor says no sport for {n} | Freeze my gym membership for {n} ; Pause membership for {n}
+we're moving to {y} and you have no studio there | Cancel membership because of relocation ; End my membership early
+{n} of us in one house and each pays separately | Show the family plan ; Change to the family plan ; Add members to my plan
+{p} has her own flat now, she can pay for herself | Remove {p} from the family plan
+{p} would be over the moon with that magazine for Christmas | Give {p} a gift subscription ; Show gift subscriptions
+i finished uni in {d}, not a student any more | Change to the standard plan ; End student discount
+once a year is less bother than every month | Change to annual billing ; Change to the yearly plan
+can't pay a whole year in one go | Change to monthly billing ; Change to the monthly plan
+i quit ages ago and they still took {m} | Request a refund of {m} ; Dispute the charge of {m}
+no veg box on {d}, we're at my mother's | Skip delivery on {d} ; Pause my box on {d}
+we can't eat all that, {n} meals a week would do | Change my box to {n} meals per week ; Edit my plan
+every week is too much, every other week is plenty | Change delivery frequency to every two weeks ; Edit delivery schedule
+got rid of {x} too quickly, I miss it | Reactivate subscription {x} ; Renew subscription {x}
+I'm not quitting, I only need a break | Pause my subscription ; Freeze my membership
+all those extras and I only use the basic bit | Downgrade to the basic plan ; Remove add-ons
+adverts every ten minutes, it's unbearable | Show plans without ads ; Upgrade to the ad-free plan
+I'm at the gym door and my card is at home | Show my digital membership card ; Show my member QR code
+cant find my membership card anywhere | Request a replacement card ; Report my card as lost ; Show my digital membership card
+my points are worth nothing after {d} | Redeem my points ; Show rewards
+the magazine still goes to our old flat | Change delivery address ; Update address for my subscription
+last month's issue never came | Report a missing issue ; Request a replacement issue
+my late husband's {x} still comes every week | Cancel subscription {x} ; Report a death
+not gonna make {x} on {d}, someone else can have my spot | Cancel my place in {x} on {d} ; Leave class {x} on {d}
+{p} wants to carry on with {x} next year | Renew membership of {p} in {x} ; Extend membership of {p}
+there was a code in the magazine, {x}, where does it go? | Redeem code {x} ; Enter promo code {x}
+I always forget, and then another year's money is gone | Turn on renewal reminders ; Turn off automatic renewal
+this year yes, but it mustn't just run on | Turn off automatic renewal ; Cancel at the end of the term
+too many of these streaming things, {x} can go | Cancel subscription {x}
+half price for {n} if I stay? fine, go on then | Accept the offer ; Keep my subscription
+my library card ran out and I've still got books here | Renew my library card ; Renew my borrowed books
+that newsletter from {x} gets on my nerves | Unsubscribe from newsletter {x} ; Stop emails from {x}
+I'd just like to see for {n} whether it's any good | Start a free trial ; Choose the plan for {n}
+we've hired people, there are {n} of us using {x} now | Increase licences for {x} to {n} ; Add users to {x}
+I pressed subscribe by accident this morning | Cancel subscription ; Withdraw from my contract ; Request a refund
+I read it all on the tablet, the paper goes in the bin | Change to the digital edition ; Cancel the print edition
+{m} a month is as far as I'll go | Show plans under {m} per month ; Filter by price up to {m}
+contract ends on {d}, notice is {n}, nobody wants to keep it | Cancel contract for {d} ; Turn off automatic renewal
+I am sorry, from {d} I do not need this any more | Cancel my subscription from {d} ; End my membership on {d}
+isn't there something cheaper for students | Is there a student discount? ; What does the student plan cost?
+when does this thing renew itself | When does my subscription renew? ; What is my next billing date?
+what do I spend on all these subscriptions together | What do my subscriptions cost per month? ; What is my monthly total?
+what am I still signed up for, I've lost track | Which subscriptions are active? ; What subscriptions do I have?
+earliest I can get out of {x}? | When can I cancel {x}? ; What is the notice period for {x}? ; When does my contract for {x} end?
+do I have to give notice or does it just stop | Does my subscription renew automatically? ; What is the notice period?
+what's this {m} from {x} on my statement | What is the charge of {m} from {x}? ; What did I pay {x} for?
+in plain words, what has {x} got that {y} hasn't | What is the difference between {x} and {y}? ; What is included in {x}?
+what do I get for {m} that isn't free anyway | What is included in the plan for {m}? ; What are the benefits of membership?
+may I bring a friend to the gym on {d} | Can I bring a guest on {d}? ; How many guests are included in my membership?
+I'm {n}, do pensioners pay less? | Is there a senior discount? ; What is the price for age {n}?
+am I still a member or has that run out | Is my membership active? ; When does my membership expire?
+what happens to my photos if I stop paying | What happens to my data after cancelling? ; How long are my files kept?
+did you get my letter, that I'm leaving | Is my membership cancelled? ; What is the status of my cancellation?
+can {p} use my subscription as well or isn't that allowed | Can I share my subscription? ; How many people can use my plan?
+why did they take more than last time | Why did the price change? ; What is on my last invoice?
+is there still a spot in {x} at {t}? | Are there places left in {x} at {t}? ; Is {x} at {t} fully booked?
+how many goes are left on my ten-visit card | How many visits are left on my card? ; When does my card expire?
+when's the next box coming, we're out on {d} | When is the next delivery? ; Can I move the delivery on {d}?
+I've paid until {d}, do I get something back if I stop now | Do I get a refund if I cancel early? ; How much is refunded until {d}?
+
+# 8. Accounts and settings: passwords, notifications, language, looks, devices
+it wont take my password any more | Reset my password
+tried {n} times and now I'm shut out | Unlock my account ; Reset my password
+somebody in {y} got into my account | Change password ; Sign out of all devices ; Turn on two-factor authentication ; Report a hacked account
+half the office knows my password by now | Change password ; Sign out of all devices
+new number, {n}, the old one is dead | Change phone number to {n} ; Update phone number
+I can't get at my mail at {x} any more | Change email address ; Remove email address {x} ; Update recovery email address
+buzz buzz buzz, and I'm in a meeting | Mute notifications ; Turn on do not disturb
+nobody should bother me after {t} | Set quiet hours from {t} ; Turn on do not disturb from {t}
+messages come in and I don't hear a thing | Turn on notification sounds ; Turn on notifications
+everything's in {x} all of a sudden, I can't read that | Change language to English ; Change display language
+English is hard for me, {x} would be better | Change language to {x}
+so much white, my eyes hurt at night | Turn on dark mode ; Change appearance to dark
+black everywhere, who can read that | Turn off dark mode ; Turn on light mode
+I even need my glasses for the buttons | Increase text size ; Zoom in
+please, where i can make the letters more big | Increase text size ; Change font size
+I want to be gone from here, the whole account | Delete my account ; Close my account
+{p} bought my old {x} | Remove device {x} ; Sign out on {x}
+my phone got nicked on the bus | Sign out on my phone ; Lock my phone ; Find my phone
+got a new phone and nothing lets me in | Set up a new device ; Move authenticator to a new phone
+that code never arrives | Resend code ; Send the code by email ; Choose another verification method
+the phone with the codes is in {y} and I'm not | Use a backup code ; Try another way to sign in
+all that typing, can't I just use my thumb | Turn on fingerprint sign-in ; Set up a passkey
+it throws me out every single time | Stay signed in ; Remember this device
+I'm on the library computer and have to go | Sign out ; Clear browsing data
+the clock on here is an hour out | Change time zone ; Turn on automatic time zone
+we live in {y} now and all the times are wrong | Change time zone to {y} ; Change region to {y}
+dollars tell me nothing, I think in {x} | Change currency to {x}
+those shoes I looked at once follow me everywhere | Turn off personalised ads ; Manage ad preferences
+one password for everything, I know, I know | Change password ; Open password manager ; Turn on two-factor authentication
+{x} has no business poking around in my account | Remove access for {x} ; Disconnect {x}
+i seem to be in here twice, once with each email | Merge my accounts
+only {x} matters, the rest can keep quiet | Turn on notifications for {x} ; Turn off all other notifications
+an email every time somebody sneezes | Turn off email notifications ; Change email frequency
+one mail a week is plenty | Change email notifications to weekly ; Set email digest to weekly
+{p} left the firm on {d} and still gets in everywhere | Deactivate the account of {p} ; Remove access for {p} ; Sign {p} out of all devices
+{p} starts on {d} and needs to get into {x} | Create an account for {p} ; Give {p} access to {x} ; Invite {p} to {x}
+{p} looks after my things while I'm in hospital | Give {p} access to my account ; Add {p} as a trusted contact
+surname's {x} since the wedding | Change last name to {x} ; Edit personal details
+only the cookies you really need, nothing else | Accept necessary cookies only ; Reject optional cookies
+first thing I want to see in the morning is {x} | Set {x} as start page ; Show {x} on the home page
+things jump and wiggle, it makes me dizzy | Turn off animations ; Reduce motion
+{p} spent {m} pressing buttons in a game | Require a password for purchases ; Turn on purchase approval for {p} ; Request a refund of {m}
+{p} is only {n}, no chatting with strangers | Turn on parental controls for {p} ; Restrict chat for {p} ; Create a child account for {p}
+new router, now {x} can't get online | Connect {x} to Wi-Fi ; Update Wi-Fi password on {x}
+that beep is horrible, something softer please | Change notification sound ; Lower notification volume
+{x} on the phone never matches what's on the laptop | Turn on sync for {x} ; Sync {x} now
+anyone walking past can read my messages on the phone | Hide notification previews on the lock screen ; Turn off message previews
+it doesn't need my camera, or to know where I am | Turn off camera access ; Turn off location access ; Manage app permissions
+I want all my pictures on a stick before I leave here | Download my data ; Export my photos
+I have written my birthday false, it is {d} | Change date of birth to {d} ; Edit personal details
+what do they actually know about me | What data is stored about me? ; How do I download my data?
+which of my emails did I sign up with | Which email address is linked to my account?
+is somebody else in my account? | Which devices are signed in? ; What is my recent sign-in activity?
+that login in {y} on {d}, was that me? | Which sign-ins were there on {d}? ; Which device signed in from {y}?
+how long have I had this password | When was my password last changed?
+what all is hooked up to my account | Which apps are connected to my account? ; Which services have access to my account?
+3/4, is that March or April?? | Which date format is used? ; How do I change the date format?
+can others see how old I am | Who can see my date of birth? ; Is my age visible?
+this mail about my account, is it really from you | Is this email genuine? ; How do I recognise phishing?
+is this the newest one or is there an update | Which version is installed? ; Is there an update?
+if I change this here, does my phone know about it too | Are my settings synced across devices? ; Is sync turned on?
+do I still have those emergency codes somewhere | Where are my backup codes? ; How many backup codes are left?
+who can get into {x} besides me | Who has access to {x}? ; What are the permissions for {x}?
+is that extra code thing switched on? | Is two-factor authentication turned on?
+what's my name on here again, to get in | What is my username?
+how come I never hear from {x} any more | Are notifications for {x} turned on? ; Is {x} muted?
+what does the red dot up there want from me | What are my unread notifications? ; How many notifications do I have?
+how much room is left for my pictures | How much storage is left? ; What uses the most storage?
+if I delete it, is it all gone for good? | What happens when I delete my account? ; Can I restore a deleted account?

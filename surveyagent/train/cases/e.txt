@@ -1,0 +1,550 @@
+# mail: sorting, answering, unsubscribing, attachments
+i keep getting mail from {x} and never asked for it | Unsubscribe from {x} ; Mark {x} as spam ; Block {x}
+enough of the {x} newsletter, i bin it unread every time | Unsubscribe from {x} ; Cancel the newsletter from {x}
+I become every day ten mails from {x}, it is too much please | Unsubscribe from {x} ; Receive fewer emails from {x} ; Manage email preferences
+{p} is still waiting to hear back from me | Reply to {p} ; Open the last email from {p}
+It was so kind of {p} to send the {x} | Write a thank-you email to {p} for {x} ; Reply to {p}
+{p} asked which day i can come and {d} suits me | Reply to {p} that {d} suits me ; Reply to {p}
+i'll have to say no to {p}, but nicely | Reply to {p} ; Write a polite refusal to {p}
+just let {p} know {q}, nothing more | Reply to {p} with {q} ; Write an email to {p} with {q}
+everybody who got that mail should hear my answer too | Reply all ; Reply to all recipients
+this landed with me but it was meant for {p} | Forward this email to {p}
+{p} does the books, she ought to get a copy of this | Add {p} to Cc ; Forward this email to {p}
+omg i just sent that to the whole class | Undo send ; Recall the last email
+i wrote see attached and forgot the {x}, typical me | Write a follow-up email ; Attach {x} ; Open the last sent email
+{p} wants the {x} by mail, it's somewhere on my computer | Write a new email to {p} ; Attach {x}
+the {x} is too big to email, it came straight back | Insert a link to {x} ; Upload {x} ; Compress {x}
+There are pictures hanging on {p}'s letter, I'd like to keep those | Download the attachments from {p} ; Save the attachments from {p}
+I would need {p}'s letter on paper, for my files | Print the email from {p}
+{p} ended up in the junk again and she's my own sister | Mark the email from {p} as not spam ; Move the email from {p} to the inbox ; Add {p} to contacts
+some lawyer says i've inherited {m}, that smells | Report phishing ; Mark as spam ; Block the sender
+{x} wants my password by mail, that can't be right | Report the email from {x} as phishing ; Block {x}
+i never want to hear from {p} again | Block {p} ; Move emails from {p} to spam
+dealt with, but i might need that mail one day | Archive this email ; Move this email to the archive
+only opened it by accident, haven't really read it | Mark as unread
+ive seen all of these on my phone already | Mark all as read
+i can't face {p}'s mail today, {d} is soon enough | Snooze the email from {p} until {d} ; Remind me about the email from {p} on {d}
+school sent something about {x}, no time, kids in the bath | Snooze the email about {x} ; Star the email about {x} ; Mark the email about {x} as unread
+if {p} is still silent on {d} i'll have to chase him | Set a follow-up reminder for {d} ; Remind me on {d} about the email to {p}
+Since {n} I wait for the answer of {p} | Search for emails from {p} ; Write a reminder to {p}
+can't find the thing {p} sent me about {x} | Search emails from {p} about {x} ; Show emails from {p}
+the code from {x} still hasn't turned up in my inbox | Check the spam folder ; Search emails from {x} ; Refresh the inbox
+that mail with the {x} in it must not get lost | Star the email with {x} ; Mark the email with {x} as important ; Pin the email with {x}
+whatever comes from {p} belongs in {y} | Create a filter for {p} ; Move emails from {p} to {y} ; Create a rule for {p}
+the {x} always get buried under all the adverts | Create a label for {x} ; Create a filter for {x} ; Move adverts to promotions
+i'm away from {d}, nobody should sit there waiting for an answer | Turn on the out-of-office reply from {d} ; Set up an automatic reply from {d}
+back at work, and it still tells people i'm at the beach | Turn off the out-of-office reply ; Turn off the automatic reply
+it's the middle of the night, {p} needn't get this before {t} | Schedule the email to {p} for {t} ; Send later at {t}
+started a letter to {p} and then the doorbell rang | Open the draft to {p} ; Open drafts
+oh forget it, i'm not writing to {p} after all | Discard the draft to {p}
+silly me, i deleted {p}'s email and now i need it | Restore the email from {p} ; Open the trash ; Move the email from {p} to the inbox
+this endless back and forth about {x} is nothing to do with me | Mute the conversation about {x} ; Archive the conversation about {x}
+my new number is {n}, that belongs under every mail i write | Edit the signature ; Add {n} to the signature
+{p} can be reached at {q} now, the old address is dead | Edit the contact {p} ; Change the email address of {p} to {q}
+my mailbox is full again and nothing comes in | Show storage used ; Find emails with large attachments ; Sort emails by size
+honestly, all the mail from before {d} can go | Select emails from before {d} ; Delete emails from before {d}
+{p} swears she never got my mail | Show sent emails to {p} ; Check the outbox ; Check the delivery status
+this letter is in a language i don't speak | Translate this email
+the invoice from {x} says {m}, we'd agreed on half of that | Reply to {x} about the invoice ; Ask {x} to correct the invoice
+i think somebody else has been reading my mail | Change the password ; Show recent sign-ins ; Sign out of all devices
+Anything in the post for me today? | Are there new emails today? ; How many unread emails are there?
+did {p} ever get back to me? | Is there a reply from {p}? ; Are there new emails from {p}?
+whats {p} on about in that long mail | What does the email from {p} say? ; What is the email from {p} about?
+did my mail to {p} go out or is it stuck? | Was the email to {p} sent? ; Is the email to {p} still in the outbox?
+who do i still owe an answer? | Which emails are unanswered? ; Which emails need a reply?
+when was it {p} mailed me about the {x}? | When did {p} send the email about {x}? ; Which email from {p} is about {x}?
+Which drawer did I put the {x} letter in? | Which folder is the email about {x} in? ; Where is the email about {x}?
+is that really my bank writing? | Who is the sender of this email? ; Is the sender verified?
+what am i signed up to that i never read? | Which newsletters am I subscribed to? ; Which mailing lists am I on?
+who else got this besides me? | Who are the recipients of this email? ; Who is in Cc?
+has {p} even opened my mail? | Has {p} read the email? ; Is there a read receipt from {p}?
+is my holiday message still running? | Is the out-of-office reply on? ; Until when is the out-of-office reply on?
+what was {p}'s email address again? | What is the email address of {p}?
+is there anything in the junk that shouldn't be? | Which emails are in the spam folder?
+will anything still fit in my mailbox or is it full? | How full is the mailbox? ; How much storage is left?
+is {x} too big to send by mail? | How large is {x}? ; What is the maximum attachment size?
+did {p} really not send the {x}, or did i miss it? | Is there an email from {p} with {x}? ; Did {p} attach {x}?
+which mail had the link to {x} in it? | Which email contains the link to {x}? ; What is the link to {x}?
+# calendars: moving, inviting, reminding, free time
+i won't make it on {d}, sorry | Decline the event on {d} ; Cancel the appointment on {d} ; Reschedule the appointment on {d}
+On {d} it does not go by me, another day please | Propose another day ; Decline the event on {d} ; Reschedule the event on {d}
+{p} is in bed with flu, so {d} is off | Cancel the meeting with {p} on {d} ; Reschedule the meeting with {p}
+{x} rang, they can only see me at {t} now | Move the appointment with {x} to {t} ; Change the start time to {t}
+{x} is at {t}, not at noon | Change the start time of {x} to {t}
+from now on {x} starts at {t}, every week | Change the start time of {x} to {t} ; Edit all future events of {x}
+half an hour will never be enough for {x} | Extend {x} ; Change the duration of {x} ; Change the end time of {x}
+the little one has {x} on {d} at {t} | Add {x} to the calendar on {d} at {t} ; Create an event {x} on {d}
+ugh they've moved {x} to {d}, nobody tells us anything | Move {x} to {d} ; Change the date of {x} to {d}
+{p} should be there too on {d} | Invite {p} to the event on {d} ; Add {p} as a guest
+{p} doesn't need to sit in this meeting | Remove {p} from the guest list ; Mark {p} as optional
+{d} is out, i'm at a wedding all day | Block {d} in the calendar ; Add an all-day event on {d} ; Show me as busy on {d}
+i don't do meetings before {t} | Set the working hours to start at {t} ; Block the time before {t}
+i need {n} of peace on {d} to finish {x} | Block {n} on {d} for {x} ; Add focus time on {d}
+{p} and i have to talk before {d} | Find a time with {p} before {d} ; Schedule a meeting with {p} before {d}
+mornings don't work for {p}, she's got the baby | Find a time in the afternoon with {p} ; Move the meeting with {p} to the afternoon
+could we say {t} instead, i have to fetch the kids first | Propose {t} as the new time ; Move the meeting to {t}
+i'm running {n} late for {x} | Write to the guests of {x} that I am {n} late ; Move {x} back by {n}
+{p} only lands at {t}, the meeting is long over by then | Move the meeting after {t} ; Propose a later time ; Reschedule the meeting with {p}
+{x} falls on a bank holiday this time | Move {x} to another day ; Skip {x} this time
+no {x} this week, the teacher has lost her voice | Cancel {x} this week ; Remove only this event of {x}
+i always miss {x} because it only beeps at the last minute | Set an earlier reminder for {x} ; Change the reminder time of {x}
+i need {n} to get ready for {x} | Set a reminder {n} before {x} ; Block {n} before {x}
+That noise before every appointment makes me jump | Turn off the reminder sound ; Change notification settings
+it takes me {n} to get to {y}, think of that | Add {n} travel time ; Block {n} before the appointment in {y}
+{p}'s birthday slipped my mind again, it's {d} | Add the birthday of {p} on {d} ; Repeat every year ; Set a reminder for the birthday of {p}
+my calender is full of birthdays of people i hardly know | Hide the birthdays calendar ; Turn off birthdays
+the cafe is shut, so we're meeting at {y} | Change the location to {y} ; Edit the event location
+{y} is too far to drive, i'd join from my desk | Add a video call link ; Switch to an online meeting
+not sure about {x} yet, depends on the babysitter | Reply maybe to {x} ; Accept {x} tentatively
+With pleasure I come to {x}, many thanks for the invitation | Accept the invitation to {x} ; Reply yes to {x}
+i've got two things at the same time on {d} | Show conflicts on {d} ; Move one of the events on {d}
+{p} never knows when i'm in the office | Share my calendar with {p} ; Give {p} access to my calendar
+{p} may see that i'm busy but not with what | Share only free and busy times with {p} ; Set the event to private
+if the {x} things were green i'd spot them at once | Change the colour of {x} to green ; Choose a colour for {x}
+{x} has all its dates on the website, i want them in here | Subscribe to the calendar of {x} ; Add a calendar by link ; Import a calendar
+I'd love to have the whole month on the kitchen wall | Print the month view ; Switch to month view
+we've landed in {y} and now all the times are wrong | Change the time zone to {y}
+{t} is the middle of the night for {p} | Propose a different time to {p} ; Show the time zone of {p} ; Move the meeting with {p}
+the room's too small, there'll be {n} of us | Find a room for {n} people ; Book a larger room ; Change the room
+{x} isn't happening any more | Remove {x} from the calendar ; Mark {x} as cancelled
+our {x} is always the first {d} of the month | Repeat {x} every month on the first {d} ; Create a repeating event {x}
+wrong week, {x} is the week after | Move {x} one week later ; Reschedule {x} to the following week
+customers ring all day long to ask when i'm free | Create a booking page ; Share free time slots ; Offer appointment slots
+the door code for {x} is {n}, i'll need it standing there | Add {n} to the notes of {x} ; Edit the description of {x}
+every other {d} it's {x}, always the same time | Create a repeating event {x} every two weeks on {d} ; Repeat {x} every two weeks
+what have i got planned for {d}? | What is in the calendar on {d}? ; Which events are on {d}?
+how early do i have to get up on {d}? | What is the first event on {d}? ; When does the first event on {d} start?
+have i got time on {d} around {t}? | Is {d} at {t} free? ; Which time slots are free on {d}?
+when do {p} and i both have time? | When are {p} and I both free? ; Which time slots suit {p} and me?
+who's actually coming to {x}? | Who accepted the invitation to {x}? ; How many guests are coming to {x}?
+has {p} said anything about {d} yet? | Has {p} replied to the invitation for {d}? ; Is {p} coming on {d}?
+where am i expected at {t}? | Where is the event at {t}? ; What is the location of the event at {t}?
+how long is {x} going to take? | How long is {x}? ; When does {x} end?
+when's my next day with nothing at all on it? | When is the next free day? ; Which days have no events?
+was {x} on {d} or the week after? | When is {x}? ; Is {x} on {d}?
+how many sleeps till {x}? | How many days are left until {x}? ; When is {x}?
+when was i last at {x}, must be a year | When was the last appointment at {x}? ; Which past events are at {x}?
+does anything clash on {d}? | Are there conflicts on {d}? ; Which events overlap on {d}?
+is {x} every week or was that a one-off? | Does {x} repeat? ; How often does {x} take place?
+who's sitting in {x} on {d}, we need the room | Who booked {x} on {d}? ; Is {x} available on {d}?
+whose birthday am i about to forget? | Which birthdays are coming up? ; Whose birthday is next?
+How do I get into the video thing at {t}? | What is the video link for the meeting at {t}? ; How do I join the meeting at {t}?
+is {d} a bank holiday or do i have to go in? | Is {d} a public holiday? ; Which events are on {d}?
+how come {p} knows all my appointments? | Is my calendar shared with {p}? ; Who has access to my calendar?
+is that it for today or is there more? | Are there more events today? ; What is the next event today?
+when it's {t} here, how late is it in {y}? | What time is {t} in {y}? ; What is the time difference to {y}?
+When is the man coming about the {x}? | When is the appointment for {x}? ; On which day is the appointment for {x}?
+# tasks and to-do lists, projects and boards
+{x} is done, thank goodness | Mark {x} as complete ; Move {x} to Done ; Tick off {x}
+rang {p} this morning, so that's sorted | Mark the call to {p} as done ; Tick off the call to {p}
+I've done {x}, how do I cross it out here? | Tick off {x} ; Mark {x} as complete
+{x} is by me already finished, please to note it | Mark {x} as complete ; Move {x} to Done
+turns out {x} isn't finished after all | Reopen {x} ; Mark {x} as not done ; Move {x} back to In progress
+before {d} i mustn't forget to {q} | Add a task {q} ; Set the due date to {d} ; Set a reminder for {d}
+if nobody reminds me i'll forget {x} | Set a reminder for {x} ; Add a task {x}
+mum says i have to {q} by {d} or else | Add a task {q} ; Set the due date to {d}
+with {p} off sick somebody else will have to do {x} | Reassign {x} ; Change the assignee of {x} ; Remove {p} from {x}
+since when is {x} my job, that was always {p}'s | Assign {x} to {p} ; Change the assignee of {x} to {p}
+not {p}, i'm the one doing {x} | Assign {x} to me ; Remove {p} from {x}
+we'll never manage {x} by {d} | Change the due date of {x} ; Extend the deadline of {x} ; Mark {x} as at risk
+{x} can wait, {d} is early enough | Postpone {x} to {d} ; Change the due date of {x} to {d}
+drop everything else, {x} is on fire | Set the priority of {x} to urgent ; Move {x} to the top
+no point starting {x} before {y} is through | Mark {x} as blocked by {y} ; Add {y} as a dependency of {x}
+{x} is far too big for one task | Split {x} into subtasks ; Add subtasks to {x} ; Add a checklist to {x}
+every {d} i forget to {q} | Create a repeating task {q} ; Repeat every {d} ; Set a reminder for {d}
+made a start on {x} this morning | Move {x} to In progress ; Set the status of {x} to In progress
+{x} is ready, {p} only has to look it over | Move {x} to Review ; Assign {x} to {p} ; Request a review from {p}
+the client doesn't want {x} any more | Set the status of {x} to Cancelled ; Close {x} ; Archive {x}
+we agreed that {p} sees to {x} by {d} | Create a task {x} ; Assign {x} to {p} ; Set the due date of {x} to {d}
+{x} is on {d} and we haven't planned a thing | Create a project for {x} ; Create a to-do list for {x} ; Set the deadline to {d}
+{p} is new here and can't see our board | Invite {p} to the board ; Add {p} as a member
+they've put {p} on another project | Remove {p} from the project ; Reassign the tasks of {p}
+that {x} ate up {n} of my day | Log {n} on {x} ; Add a time entry of {n} to {x}
+i don't even know where to start with this list | Sort tasks by priority ; Show tasks due today
+i only want to see what's mine on this board | Show my tasks ; Filter by assigned to me
+all that finished stuff is just in the way | Hide completed tasks ; Archive completed tasks
+first {x}, then {y}, not the other way round | Move {x} above {y} ; Change the order of the tasks
+it's exactly the same steps as for {x} | Duplicate {x} ; Use {x} as a template ; Create a project from {x}
+we've split it, {p} gets {x} and i get {y} | Assign {x} to {p} ; Assign {y} to me
+the title {x} says nothing, {q} would be clearer | Rename {x} to {q} ; Edit the title of {x}
+i took a photo of the damage, that belongs with {x} | Attach a photo to {x} ; Upload a file to {x}
+{p} keeps asking about {x}, the answer is {q} | Comment {q} on {x} ; Mention {p} in a comment on {x}
+as soon as something changes on {x} i want to know | Follow {x} ; Watch {x} ; Turn on notifications for {x}
+i get a message for every tiny change on {x} | Stop watching {x} ; Unfollow {x} ; Turn off notifications for {x}
+the sprint ends on {d} and nobody has touched {x} | Move {x} to the next sprint ; Move {x} to the backlog
+{x} is a nice idea, but not this year | Move {x} to the backlog ; Set the priority of {x} to low
+there's nowhere to put the things we're waiting for | Add a column for waiting tasks ; Create a list for waiting tasks
+{x} is delivered and paid for, we're through with it | Close the project {x} ; Archive the project {x} ; Mark {x} as completed
+oops, ticked {x} by mistake | Mark {x} as not done ; Undo
+there'll be trouble if {x} isn't in by {d} | Set the due date of {x} to {d} ; Set the priority of {x} to high ; Set a reminder for {x}
+{p} and i both keep our own list, that's silly | Share the list with {p} ; Create a shared list with {p}
+teacher was nice, the {x} is only due {d} now | Change the due date of {x} to {d}
+we're about halfway through {x} | Set the progress of {x} to 50 percent ; Update the progress of {x}
+on {d} the boss wants to see where we stand with {x} | Create a status report for {x} ; Show the progress of {x}
+{m} is all we have for {x}, not a penny more | Set the budget of {x} to {m}
+i'm drowning here, {p} could take a few of mine | Show my tasks ; Reassign tasks to {p}
+so what's next for me? | Which task is due next? ; What are my open tasks?
+who's supposed to be doing {x}? | Who is assigned to {x}? ; Who is responsible for {x}?
+how far are we with {x}? | What is the progress of {x}? ; What is the status of {x}?
+what's {x} stuck on? | What is blocking {x}? ; Which tasks is {x} waiting for?
+did anybody do {x} or am i the only one who thinks of it? | Is {x} done? ; Who completed {x}?
+what am i behind with | Which of my tasks are overdue?
+got half an hour, what can i knock off quickly? | Which tasks have a short estimate? ; What are my open tasks?
+when do they want {x} finished by? | When is {x} due? ; What is the due date of {x}?
+what does {p} do all day? | Which tasks are assigned to {p}? ; What is {p} working on?
+how many hours have gone into {x} so far? | How much time was logged on {x}? ; How many hours were spent on {x}?
+are we going to make {d} or not? | Is the project on schedule for {d}? ; Which tasks are still open before {d}?
+what did we actually get done last week? | Which tasks were completed last week?
+whose turn is it to do {x}? | Who is assigned to {x} this week? ; Who is next for {x}?
+is {x} still on my plate? | Is {x} assigned to me? ; Is {x} still open?
+are there jobs lying around that nobody has taken? | Which tasks are unassigned? ; Which tasks have no assignee?
+how much is still left to do on {x}? | How many tasks are left in {x}? ; Which tasks are still open in {x}?
+have i forgotten anything for {d}? | Which tasks are due on {d}? ; What is on my to-do list for {d}?
+can {p} take one more or is he snowed under? | How many open tasks does {p} have? ; What is the workload of {p}?
+how much of the money for {x} is gone? | How much of the budget for {x} is used? ; How much budget is left for {x}?
+what was the job {p} gave me again? | Which tasks did {p} assign to me?
+# notes, documents and folders, sharing and versions
+got to write this down before i forget: {q} | Create a note {q} ; Write {q} in a new note
+{p} should be able to write in {x}, not just look at it | Give {p} edit access to {x} ; Change the role of {p} to editor
+reading {x} is fine for {p}, but no touching | Give {p} view access to {x} ; Share {x} with {p} as viewer
+It is possible that also {p} looks at {x}? | Share {x} with {p} ; Give {p} view access to {x}
+{p} has left the firm and can still open {x} | Remove the access of {p} to {x} ; Stop sharing {x} with {p}
+yesterday {x} was fine, now it's a mess | Open the version history of {x} ; Restore yesterday's version of {x}
+my daughter got at the laptop and typed rubbish into {x} | Open the version history of {x} ; Restore the previous version of {x}
+i mean {x} the way it was on {d}, not how it is now | Open the version of {x} from {d} ; Restore the version of {x} from {d}
+nobody ever finds it under {x}, a better name would be {q} | Rename {x} to {q}
+what's {x} doing in {y}, that's the wrong place | Move {x} out of {y} ; Move {x} to another folder
+{x} goes with the {y} papers | Move {x} to {y} ; Add {x} to the folder {y}
+the {x} stuff is scattered all over the place | Create a folder {x} ; Move files about {x} into one folder
+i deleted {x} and now they're asking for it | Restore {x} from the trash ; Open the trash
+{p} says she can't open {x}, no permission | Share {x} with {p} ; Give {p} access to {x} ; Approve the access request from {p}
+i'm locked out of {x}, i bet {p} changed something | Request access to {x} ; Ask {p} for access to {x}
+{p}'s old machine can't open {x}, a pdf would do | Export {x} as PDF ; Download {x} as PDF
+{n} of us are writing in {x}, i can't tell who changed what | Turn on track changes in {x} ; Show the version history of {x} ; Turn on suggesting mode
+{x} is approved, nobody should change it any more | Lock {x} ; Set {x} to read-only ; Mark {x} as final
+nobody else needs to see {x} | Make {x} private ; Stop sharing {x} ; Protect {x} with a password
+i want to try things out in {x} without breaking it | Make a copy of {x} ; Duplicate {x}
+no internet on the train and i need {x} there | Make {x} available offline ; Download {x}
+{p} sent a newer {x}, ours is out of date | Upload a new version of {x} ; Replace {x}
+i open {x} ten times a day and hunt for it every time | Pin {x} ; Add {x} to favourites ; Star {x}
+why are {x} and {y} two documents, it's one story | Merge {x} and {y} ; Copy {y} into {x}
+it's {q} now, not {y}, all the way through {x} | Replace {y} with {q} in {x} ; Find and replace {y} with {q}
+you get lost in these {n} pages | Insert a table of contents ; Add headings
+dropped the printout and now i don't know which page goes where | Insert page numbers
+the essay can't be more than {n} words, help | Show the word count ; Shorten the text to {n} words
+we'll be {n} round the table, everyone needs {x} on paper | Print {n} copies of {x} ; Print {x}
+i only have {x} on paper, in the blue binder | Scan {x} ; Upload a photo of {x}
+My fingers are too slow for this, I'd rather talk | Start voice typing ; Dictate the text ; Record a voice note
+without {p}'s signature {x} is worth nothing | Request a signature from {p} for {x} ; Request a signature for {x}
+anyone with the link can read {x}, i never wanted that | Turn off the link to {x} ; Restrict access to {x} ; Make {x} private
+i start {x} from scratch every single month | Save {x} as a template ; Make a copy of {x}
+we don't use {x} any more, but don't throw it away | Archive {x} ; Move {x} to the archive
+{x} went through the scanner the wrong way round | Rotate {x} ; Rotate the pages
+The letters are far too small for my old eyes | Increase the font size ; Zoom in
+{p}'s comment is dealt with | Resolve the comment by {p} ; Mark the comment by {p} as resolved
+{p} is right about everything she changed | Accept all suggestions from {p} ; Accept all changes by {p}
+that paragraph {p} put in has to go again | Reject the suggestion from {p} ; Undo the change by {p}
+people keep using the old {x} instead of the new one | Archive the old version of {x} ; Rename the old version of {x}
+{p} is taking {x} over from me on {d} | Transfer the ownership of {x} to {p} ; Make {p} the owner of {x}
+I have {x} here on a stick, that has to go up there | Upload {x} ; Upload a file
+auditors are in from {d}, they need {x} for a week | Share {x} with the auditors ; Set an expiry date for the access to {x}
+no no, it was better the way it was a minute ago | Undo ; Restore the previous version
+my notes on {x} and {y} are all in one heap | Create a notebook for {x} ; Create a notebook for {y} ; Add tags to notes
+where the heck did i put {x}? | Where is {x}? ; Which folder is {x} in?
+who can open {x} besides me? | Who has access to {x}? ; With whom is {x} shared?
+who's been messing with {x}? | Who last edited {x}? ; Who made changes to {x}?
+is this the newest {x} or an old one? | Is this the latest version of {x}? ; When was {x} last edited?
+what exactly did {p} change in {x}? | Which changes did {p} make in {x}?
+can {p} see this document or just me? | Does {p} have access to this document? ; Is this document private?
+is {x} saved or is it all gone? | Was {x} saved? ; When was {x} last saved?
+what's taking up all my space? | Which files are the largest? ; How much storage is used?
+what did we write down about {x} back then? | Which notes mention {x}? ; What do the notes say about {x}?
+how many pages is {x} up to by now? | How many pages does {x} have? ; How many words does {x} have?
+can i get back what i wrote on {d}? | Is there a version from {d}? ; Which earlier versions are there?
+what was that file called that {p} gave us | Which files did {p} share with me?
+is {p} still waiting for an answer to her comment? | Are there open comments from {p}? ; Is the comment by {p} resolved?
+has {p} put her name under {x} yet? | Has {p} signed {x}? ; What is the signature status of {x}?
+who came up with the bit about {x}? | Who wrote the section about {x}? ; Who added {x}?
+who does {x} belong to, actually? | Who is the owner of {x}? ; Who created {x}?
+is somebody in {x} right now, it says locked | Who is editing {x} right now? ; Why is {x} locked?
+does anyone even look at {x} any more? | When was {x} last opened? ; Who viewed {x}?
+What was the code for {x}, I wrote it down somewhere | Which note contains the code for {x}? ; What is the code for {x}?
+why can't i type anything in {x}? | Is {x} read-only? ; Do I have edit access to {x}? ; Who can edit {x}?
+what's different between {x} and {y}? | What are the differences between {x} and {y}?
+# photos: albums, sharing, bins, people, captions
+the pictures from {x} are all still on my phone | Upload the photos from {x} ; Back up photos ; Create an album {x}
+{p} is dying to see the pictures of {x} | Share the album {x} with {p} ; Share photos of {x} with {p}
+{x} deserves an album of its own | Create an album {x} ; Add photos of {x} to the album
+that's not {p} in the picture, that's her sister | Remove the tag {p} ; Change the name of the person
+the little one at the back is {p} | Tag {p} in this photo ; Add the name {p} to this face
+{p} is in the people list twice, once with glasses | Merge the two entries for {p} ; Merge people
+the picture came out sideways | Rotate the photo
+we've all got red eyes in this one | Remove red eyes ; Edit the photo
+you can hardly see {p}, it's so dark | Increase the brightness ; Enhance the photo ; Edit the photo
+there's half a stranger at the edge of the picture | Crop the photo
+i've got {n} pictures of the same {x}, one is enough | Show similar photos of {x} ; Select the best photo ; Remove duplicates
+the blurry ones are no use to anybody | Show blurry photos ; Move blurry photos to the bin
+i deleted the nice one of {p} by mistake | Restore the photo of {p} ; Open the bin
+the camera's clock was wrong, that was {d} | Change the date of the photo to {d} ; Edit date and time
+that's {y}, not the place it says under the picture | Change the location to {y} ; Edit the location
+i look awful in that one, nobody must ever see it | Hide the photo ; Archive the photo ; Remove the photo from the shared album
+that one would look good on the front of {x} | Set the photo as the cover of {x} ; Change the cover of {x}
+Granny has no computer, she'd like {x} to hold in her hand | Order prints of {x} ; Create a photo book of {x}
+{p} took some lovely ones too, those are missing here | Invite {p} to add photos ; Let {p} add photos to the album
+whoever was at {x} should throw their pictures in | Create a shared album {x} ; Allow others to add photos ; Share the album link
+we split up, and {p} keeps popping up on the screen | Hide photos of {p} ; Hide {p} from memories
+underneath it should just say {q} | Add the caption {q} ; Add the description {q}
+spelt wrong under the picture, it's {q} | Change the caption to {q} ; Edit the caption
+phone's full and the pictures are all up there anyway | Free up space on this device ; Remove backed-up photos from this device
+i keep finding {x} in between the baby pictures, ugh | Archive photos of {x} ; Create an album for {x} ; Hide photos of {x}
+you can see the children's faces, that can't be public | Set the album to private ; Turn off the public link ; Blur the faces
+{p} doesn't want to be seen in {x} | Remove photos of {p} from {x} ; Hide photos of {p} in {x}
+how did this one get into {x}, that was another trip | Remove the photo from {x} ; Move the photo to another album
+the pictures are in the wrong order, cake before church | Sort the album by date ; Change the order of the photos
+We would all like to watch {x} on the big telly | Start a slideshow of {x} ; Cast {x} to the TV
+the first {n} of the film are just my shoes | Trim the video ; Cut {n} from the start of the video
+you can hear me swearing on that clip | Mute the video ; Remove the sound from the video
+for the frame i need it big, not this stamp | Download the original ; Download in full resolution
+the one of {p} with the {x} is my favourite | Add the photo of {p} with {x} to favourites ; Mark the photo as a favourite
+{p} turns {n} and we want to give her a picture book | Create a photo book ; Find photos of {p} ; Create an album of {p}
+would look so much better in black and white | Apply a black and white filter ; Edit the photo
+it looked better before i started fiddling with the colours | Revert to original ; Undo the edits
+my ex still has the link to the {x} pictures | Turn off the link to {x} ; Stop sharing {x} ; Remove access to {x}
+We make a calendar with {x}, for it I need twelve good ones | Create a photo calendar ; Show photos of {x} ; Add photos of {x} to an album
+i'm abroad and uploading pictures costs a fortune here | Turn off upload over mobile data ; Upload only over Wi-Fi ; Pause the backup
+you can read {x} on that picture, that won't do | Blur {x} ; Crop the photo
+what {p} wrote under my picture isn't funny | Hide the comment by {p} ; Report the comment by {p}
+i look {n} younger there, that's going on my profile | Set as profile picture ; Use as profile photo
+the school wants a picture of {p}, just the head | Crop the photo of {p} ; Find a portrait of {p} ; Download the photo of {p}
+no, the other one, where {p} is laughing | Show photos of {p} laughing ; Search photos of {p}
+{p} only wants the ones she's in herself | Select photos of {p} ; Share photos of {p} with {p}
+where was that taken, with the {x} behind us? | Where was this photo taken? ; What is the location of this photo?
+what year was our trip to {y}? | When were the photos in {y} taken? ; Which photos are from {y}?
+who's that standing next to {p}? | Who is tagged in this photo? ; Which people are in the photo with {p}?
+isn't there a picture of {p} with the {x}? | Are there photos of {p} with {x}? ; Which photos show {p} with {x}?
+which pictures haven't i sorted yet | Which photos are not in an album?
+has {p} had a look at the {x} pictures yet? | Has {p} viewed the album {x}? ; Who viewed the album {x}?
+who put that one up, for goodness sake? | Who uploaded this photo? ; Who added this photo?
+Is a picture gone for good once it's in the bin? | How long do photos stay in the bin? ; Can photos be restored from the bin?
+are my pictures safe if the phone falls in the lake? | Are all photos backed up? ; When was the last backup?
+who gets to see {x}, the whole world? | Who can see the album {x}? ; Is the album {x} public?
+what were we up to on {d}, any pictures? | Which photos were taken on {d}?
+did anyone write something nice under my picture? | Are there comments on this photo? ; Who commented on this photo?
+how many did i take of {x}, hundreds? | How many photos of {x} are there? ; How many photos are in {x}?
+is that sharp enough for a poster? | What is the resolution of this photo? ; How large is this photo?
+where have the pictures from {d} got to? | Where are the photos from {d}? ; Are photos from {d} in the bin? ; Are photos from {d} archived?
+can {p} put her pictures in here too? | Can {p} add photos to this album? ; Who can add photos to this album?
+what's the earliest picture we have of {p}? | What is the oldest photo of {p}?
+who gave my {x} picture a heart? | Who liked the photo of {x}? ; How many likes does the photo of {x} have?
+What would a book with {n} pictures cost me? | How much does a photo book with {n} photos cost? ; What does a photo book cost?
+are the ones from my old phone in here too? | Are the photos from the old phone backed up? ; Which devices are backed up?
+# chat and team messengers: channels, mutes, status
+{x} won't stop buzzing and i'm trying to sleep | Mute {x} ; Turn on do not disturb ; Pause notifications
+i'm stuck in a meeting till {t} | Set the status to in a meeting until {t} ; Turn on do not disturb until {t}
+off to lunch, back around {t} | Set the status to lunch break until {t} ; Set the status to away until {t}
+feeling rotten, i'm staying in bed today | Set the status to off sick ; Pause notifications for today
+i'm at {y} today, not in the office | Set the status to working from {y} ; Change the work location to {y}
+i can't be disturbed for {n}, big deadline | Pause notifications for {n} ; Set the status to busy for {n}
+i don't need to be in {x} any more | Leave {x} ; Leave the channel {x} ; Mute {x}
+{p} started on {d} and isn't in {x} yet | Add {p} to {x} ; Invite {p} to the channel {x}
+why is {p} still in {x}, she left weeks ago | Remove {p} from {x} ; Remove {p} from the channel {x}
+we need somewhere to talk about {x} without the whole firm | Create a private channel {x} ; Create a channel {x} ; Create a group {x}
+nobody has said a word in {x} since {d} | Archive the channel {x} ; Archive {x}
+oops typo, i meant {q} | Change the last message to {q} ; Edit the last message
+it's posted my message twice | Delete the duplicate message ; Delete the last message
+oh no, that was for {p} and not for the whole group | Delete the last message ; Unsend the last message ; Send the message to {p}
+Please excuse, I have written in the false group | Delete the last message ; Unsend the last message
+everyone keeps asking for {x}, it should stay at the top | Pin {x} ; Pin {x} to the channel ; Add {x} as a bookmark
+this is getting too long to type, {p} and i should just talk | Start a call with {p} ; Start an audio call with {p}
+hard to explain, {p} would have to see my screen | Share the screen with {p} ; Start a video call with {p}
+{p} asked something in {x} and i'm only seeing it now | Reply to {p} in {x} ; Open {x} ; Reply in the thread
+that belongs under {p}'s question, not in the middle of everything | Reply to {p} in the thread ; Reply in the thread
+no need for words, {p} gets a thumbs up | React to {p} with a thumbs up ; Add a thumbs up
+no time for {p}'s message now, i'll read it tonight | Save the message from {p} for later ; Mark the message from {p} as unread ; Remind me about the message tonight
+i only need to hear it when someone says my name | Notify me only about mentions ; Change notification settings
+whenever anyone brings up {x} i want to know | Add {x} as a notification keyword ; Turn on notifications for {x}
+{p} always sees that i've read it and then she's cross | Turn off read receipts
+it's nobody's business when i was last on here | Hide last seen ; Hide the online status
+some stranger keeps texting me weird stuff | Block the contact ; Report the contact
+the trip is over and the group is still called {x} | Rename the group {x} ; Change the group name ; Archive the group {x}
+don't want to look at that old chat with {p}, but keep it | Archive the chat with {p} ; Hide the chat with {p}
+{p} is asleep by now, my message would wake her | Schedule the message to {p} for tomorrow morning ; Send the message to {p} without sound
+my hands are covered in dough, i'll just say it | Record a voice message
+on the bus, can't listen to what {p} recorded | Show the transcript of the voice message from {p} ; Transcribe the voice message from {p}
+{x} or {y}, let the group decide | Create a poll in the group ; Add {x} and {y} as options
+the client mustn't read what we write about {x} | Create a private channel for {x} ; Remove guests from the channel
+{p} from the agency helps us till {d}, only in {x} | Invite {p} as a guest to {x} ; Set guest access until {d}
+wrong channel, this belongs in {y} | Move the thread to {y} ; Forward the message to {y}
+the whole team needs to know: {q} | Write {q} in the team channel ; Post {q} as an announcement
+{p} hasn't reacted at all, maybe it slipped past her | Mention {p} in the thread ; Write a direct message to {p}
+i'm gone from {d} and {p} stands in for me | Set the status to away from {d} ; Enter {p} as deputy in the status
+the green dot says i'm there, but i'm not | Set the status to away
+somewhere {p} wrote me the {x}, hundreds of messages ago | Search the chat with {p} for {x} ; Search messages from {p}
+{p} can't find our group anywhere | Add {p} to the group ; Send {p} the invitation link
+in {x} only the teachers should talk, the rest just listen | Change who can post in {x} ; Allow only admins to post in {x}
+{p} looks after the group from now on | Make {p} a group admin ; Change the role of {p} to admin
+weekends are sacred, no work chatter please | Turn off notifications on weekends ; Set a notification schedule
+what we write here should vanish by itself after {n} | Turn on disappearing messages ; Set the message timer to {n}
+i'll need that link from {p} again | Save the message from {p} ; Pin the message from {p} ; Bookmark the link from {p}
+How do I write to {p} without all the others reading it? | Write a direct message to {p} ; Open a private chat with {p}
+did i miss anything in {x}? | Are there unread messages in {x}? ; What is new in {x}?
+is {p} at her desk right now? | Is {p} online? ; What is the status of {p}?
+has {p} seen what i wrote or is she ignoring me? | Has {p} read my message? ; When did {p} read my message?
+where do people talk about {x} round here? | Which channel is about {x}? ; Is there a channel for {x}?
+what was it {p} said about {x} the other day? | What did {p} write about {x}? ; Which messages from {p} mention {x}?
+who's in this group, i only know half the numbers | Who are the members of this group?
+Why doesn't it make a sound when someone writes? | Are notifications turned off? ; Is this chat muted? ; Is do not disturb on?
+what did they settle on in {x} in the end? | What are the latest messages in {x}? ; Which messages are pinned in {x}?
+when was {p} last seen on here? | When was {p} last online? ; When was {p} last active?
+how come i can read {x} but not write? | Who can post in {x}? ; Is {x} read-only? ; Do I have permission to post in {x}?
+can anyone walk into {x} or is it closed? | Is {x} private or public? ; Can I join {x}?
+where's the link for the call, it's starting! | What is the link to the call? ; How do I join the call?
+whose number is {n}, they keep texting me | Which contact has the number {n}?
+anybody mention me while i was away? | Which messages mention me? ; Are there new mentions?
+how long is {p} on holiday for? | Until when is {p} away? ; What is the status of {p}?
+was it {p} who wrote that about the {x}? | Did {p} write about {x}? ; Who wrote about {x}?
+are they all asleep or didn't my message go through? | Was my message sent? ; Who has read my message?
+who still hasn't read the thing about {x}? | Who has not read the message about {x}? ; How many people have read the message about {x}?
+did {p} ever put the {x} in here? | Did {p} share {x}? ; Which files did {p} share in this chat?
+What does that little moon next to {p} mean? | What is the status of {p}? ; Is {p} on do not disturb?
+# help desks and tickets, bug trackers
+{x} has stopped working again | Report a problem with {x} ; Create a ticket for {x}
+{x} wont load and i've got homework due | Report a problem with {x} ; Show the status of {x} ; Contact support
+{x} has been terribly slow since {d} | Report a problem with {x} ; Show the status of {x} ; Create a ticket for {x}
+since {d} i can't get into {x} any more | Report a login problem with {x} ; Reset the password for {x} ; Create a ticket for {x}
+it says {q} and then nothing happens | Search the help centre for {q} ; Report the error message {q} ; Create a ticket with {q}
+{x} crashes as soon as i open {y} | Report a bug in {x} ; Create an issue for {x}
+you said it was fixed and it's back again | Reopen the ticket ; Reply to the ticket
+It's working again, thank you kindly | Mark the ticket as solved ; Close the ticket
+{n} now and not a word from you about {x} | Show the status of the ticket about {x} ; Ask for an update on {x} ; Escalate the ticket about {x}
+{x} and number {n} are the same bug | Mark {x} as a duplicate of {n} ; Merge {x} with {n}
+{n} people have rung about {x} since this morning | Create an incident for {x} ; Raise the priority of {x} ; Link the tickets about {x}
+nobody here can work, {x} is down | Report an outage of {x} ; Create an urgent ticket for {x} ; Set the priority to critical
+that's not our department, {y} looks after those | Assign the ticket to {y} ; Forward the ticket to {y} ; Change the team to {y}
+{p} knows ten times more about {x} than me | Assign {x} to {p} ; Add {p} to {x}
+i can't do a thing with this without a screenshot | Ask the customer for a screenshot ; Set the status to waiting for customer
+Here is the picture what I see on my screen | Attach a screenshot ; Upload a screenshot to the ticket
+the customer has gone quiet, {n} and no answer | Write a follow-up to the customer ; Set the status to waiting for customer ; Close the ticket as inactive
+between us, and the customer needn't read this: {q} | Add an internal note {q} ; Add a private comment {q}
+{x} is fixed in version {n} | Set the fix version of {x} to {n} ; Set the status of {x} to fixed ; Close {x}
+works fine on my machine, no idea what they're doing | Set the status to cannot reproduce ; Ask for steps to reproduce
+it's only on {y}, everywhere else it runs fine | Set the environment to {y} ; Add {y} to the affected devices ; Add a comment to the ticket
+nothing's broken there, {p} just wants it different | Change the type to feature request ; Change the ticket type
+{x} is only cosmetic, there's no hurry | Set the priority of {x} to low ; Set the severity of {x} to minor
+we promised the customer a fix by {d} | Set the due date to {d} ; Raise the priority of the ticket
+I've had enough of the robot, I want a real person | Contact support ; Start a live chat ; Talk to an agent
+could somebody ring me back after {t}, i'm at work | Request a callback after {t}
+my new laptop came without {x} | Request the installation of {x} ; Create a request for {x}
+{p} starts on {d}, no account, no laptop, nothing | Create an onboarding request for {p} ; Request an account for {p} ; Request a laptop for {p}
+i can't do my job without {x} and {p} says it's fine | Request access to {x} ; Enter {p} as approver
+i type the same answer about {x} ten times a day | Create a canned response for {x} ; Save the reply as a template ; Write a help article about {x}
+the help page about {x} is years out of date | Report the article about {x} as outdated ; Edit the article about {x}
+{p} was so patient with me, that deserves praise | Rate the support from {p} ; Leave positive feedback for {p}
+that didn't help me at all | Mark the answer as not helpful ; Rate the support
+since the update {x} doesn't work properly any more | Report a bug in {x} ; Report a problem with the update ; Create an issue for {x}
+forgot to say, it's version {n} on {y} | Add a comment to the ticket ; Set the affected version to {n} ; Set the environment to {y}
+how is anyone supposed to follow that bug, there are no steps | Add steps to reproduce ; Edit the description of the issue
+{x} can't go out with that bug in it | Mark the bug as a release blocker ; Add the bug to the milestone {x} ; Set the priority to critical
+i'm off from {d} and {p} takes over my tickets | Reassign my tickets to {p} ; Set out of office from {d}
+clicked the wrong topic, it's about {x} | Change the category to {x} ; Edit the ticket
+it's {x} that's broken, not {y} | Change the affected item to {x} ; Edit the ticket
+same trouble here with {x}, i want to hear when it's solved | Follow {x} ; Subscribe to updates on {x} ; Vote for {x}
+sorted it myself, the cable was loose | Close the ticket ; Add a comment with the solution
+too many wrong tries, now i'm locked out | Unlock the account ; Reset the password
+{x} has been sitting with {p} since {d}, nothing moves | Escalate {x} ; Reassign {x} ; Ask {p} for an update
+you took {m} from me twice | Report a double charge of {m} ; Request a refund of {m} ; Contact billing support
+it would be so handy if {x} could {q} | Submit a feature request for {x} ; Suggest the idea {q}
+The little box in the hall is blinking red | Report a connection problem ; Start troubleshooting ; Contact support
+the repair man never turned up on {d} | Report a missed appointment on {d} ; Book a new appointment
+is anybody even looking at my {x} problem? | What is the status of the ticket about {x}? ; Who is assigned to the ticket about {x}?
+is it just me or is {x} down? | Is there an outage of {x}? ; What is the system status of {x}?
+how much longer do we have to live with {x}? | When will {x} be fixed? ; Which release contains the fix for {x}?
+am i the only one with that {x} problem? | Is {x} a known issue? ; Is there already a ticket for {x}?
+which ones have been lying around longest? | Which tickets are the oldest? ; Which tickets are overdue?
+What was my number again, for the complaint? | What is my ticket number? ; Which tickets did I submit?
+how did we get rid of {x} last time? | What was the solution for {x}? ; Which closed tickets mention {x}?
+what do you still need from me? | Which information is missing from my ticket? ; Is the ticket waiting for my reply?
+Who do I ring when {x} is broken? | Who is the contact for {x}? ; What is the support number for {x}?
+how many people are still waiting for us? | How many tickets are open? ; How many tickets are unanswered?
+why is it closed when nothing works? | Why was my ticket closed? ; How do I reopen my ticket?
+until when can i reach somebody there? | What are the support hours? ; When is support available?
+which update broke {x}? | Which version introduced the problem with {x}? ; Which versions are affected by {x}?
+are we late with {x} or still in time? | Is {x} within the SLA? ; When is the response to {x} due?
+can we ship with {x} or not? | Is {x} a release blocker? ; What is the severity of {x}?
+how many cases is {p} sitting on? | How many open tickets does {p} have? ; Which tickets are assigned to {p}?
+did {p} ever answer the lady with the {x}? | Has {p} replied to the ticket about {x}? ; What is the last reply on the ticket about {x}?
+does it say anywhere how {x} works? | Is there a help article about {x}? ; How does {x} work?
+what's new with {x} since {d}? | What is the latest update on {x}? ; Which comments were added to {x} since {d}?
+what's still in the way of {x} going live? | Which blockers are open for {x}? ; Which issues are open for {x}?
+# forms, surveys, polls and sign-up lists
+there'll be {n} of us on {d} | Enter {n} as the number of people ; Change the number of guests to {n} ; Sign up {n} people for {d}
+make that {n}, my sister's coming too | Change the number of people to {n} ; Add a guest
+count me in for {x} | Sign up for {x} ; Register for {x}
+something's come up, i can't do {x} after all | Cancel my registration for {x} ; Remove me from the list for {x}
+nobody has put down {x} yet, i can make that | Sign up to bring {x} ; Enter my name for {x}
+{p} would love to come along too | Add {p} to the registration ; Register {p} ; Add a guest
+my son's grown, he's size {n} now | Change the size to {n} ; Edit my answers
+i ticked {x} but i meant {y} | Change my answer from {x} to {y} ; Edit my answer
+from all those dates only {d} works for me | Select {d} ; Vote for {d} ; Mark {d} as available
+none of those days is any good | Select none of these ; Suggest another date
+any day you like, just not {d} | Mark {d} as not available ; Select all dates except {d}
+don't mind either way, whatever the others pick | Select no preference ; Select all options
+{p} is allergic to {x}, not even a crumb please | Enter {x} as an allergy for {p} ; Add {x} to the dietary requirements
+By us nobody eats {x}, only that you know | Enter no {x} under dietary requirements ; Choose a menu without {x}
+that's really none of their business | Select prefer not to say ; Skip the question ; Leave the field empty
+they get my address for {x}, but no adverts please | Untick the newsletter box ; Decline marketing emails
+we can only fit {n} in the hall | Limit the number of places to {n} ; Set the maximum number of participants to {n}
+after {d} it's too late, i have to order the food | Set the deadline to {d} ; Close the registration on {d}
+we've got more than enough people now | Close the registration ; Stop accepting responses
+half of {x} still hasn't answered | Show who has not responded ; Send a reminder to {x}
+nobody will be honest if their name is on it | Make the survey anonymous ; Turn off collecting names
+somebody has voted five times, i bet | Allow only one vote per person ; Show who voted
+we can't do anything with it if they leave out {x} | Make {x} required ; Set {x} as a mandatory field
+not everyone has {x}, they shouldn't get stuck there | Make {x} optional ; Set {x} as an optional field
+nobody understands question {n} | Edit question {n} ; Add a description to question {n}
+{x} isn't even among the choices | Add {x} as an option ; Select other and enter {x}
+only people who tick {x} should be asked about {y} | Add a condition to {y} ; Show {y} only if {x} is selected
+it's fully booked, but maybe somebody drops out | Join the waiting list
+{p} dropped out, so there's one place going | Remove {p} from the list ; Offer the place to the waiting list
+i'd love to know what people thought of {x} | Create a feedback survey about {x} ; Create a survey about {x}
+we'll never agree on {x}, better let them vote | Create a poll about {x}
+finding a day for {x} that suits all {n} of us is hopeless | Create a date poll for {x} ; Find a date for {x}
+with the baby {t} is too early, something later would be kind | Choose a later time slot ; Change the time slot
+i'll have to dig out {x} first, can't finish this now | Save the form as a draft ; Save and continue later
+they want proof, all i have is a photo of {x} | Upload the photo of {x} ; Attach a file to the form
+i filled it in last week and never heard anything | Check the status of my submission ; Show my submitted form ; Send the confirmation again
+we've moved, it's {q} now | Change the address to {q} ; Enter {q} as the address
+same as last year, nothing has changed with us | Use the answers from last year ; Copy the previous form
+the train to {y} was {m}, i'd like that back | Fill in the expense form ; Enter {m} as the amount ; Enter {y} as the destination
+only {n} stars from me: {q} | Rate {n} stars ; Write {q} in the review
+{p} wants all the answers in a spreadsheet | Export the responses to a spreadsheet ; Download the results ; Share the results with {p}
+Some of the older ones will want it on paper | Print the form ; Download the form as PDF
+{p} says the form never reached her | Share the form with {p} ; Copy the link to the form
+same questions as for {x}, only a different date | Duplicate the form {x} ; Edit the date
+can't say yes, can't say no | Select maybe ; Select undecided
+lots of the parents only read {x} | Add {x} as a language ; Translate the form into {x}
+both my girls want to do {x} | Register two children for {x} ; Add a second child
+i can lend a hand on {d}, but only for {n} | Sign up as a volunteer on {d} ; Enter {n} as the available time
+that's a silly question, out with it | Remove the question ; Delete the question
+my name isn't spelled like that, it's {q} | Correct the name to {q} ; Edit my registration
+how many have said yes so far? | How many people have signed up? ; How many responses are there?
+is there still room for {n} at {x}? | How many places are left for {x}? ; Is {x} fully booked?
+which one is winning? | Which option has the most votes? ; What are the current results?
+until when can i hand this in? | What is the deadline? ; When does the form close?
+what answer did i put for {x}? | What is my answer to {x}? ; What did I enter for {x}?
+did you get my form or do i have to do it all again? | Was my form submitted? ; Is there a confirmation for my form?
+do i really have to tell them {x}? | Is {x} required? ; Is {x} a mandatory field?
+who's doing the {x}, anyone? | Who signed up for {x}? ; Who is bringing {x}?
+who's still missing on the list? | Who has not responded? ; How many responses are missing?
+will they know it was me who wrote that? | Is the survey anonymous? ; Who can see my answers?
+is this survey going to take all evening? | How long does the survey take? ; How many questions are there?
+What do they mean by {x}? | What does {x} mean? ; What should I enter for {x}?
+what if i change my mind about {x} later? | Can I edit my answer to {x}? ; Can I cancel my registration for {x}?
+am i down on the list for {x} or not? | Am I on the list for {x}? ; Am I registered for {x}?
+how far down the queue am i | What is my position on the waiting list?
+did people enjoy {x}? | What is the average rating of {x}? ; What are the survey results for {x}?
+why won't it let me send it off? | Which required fields are empty? ; Which fields have errors?
+which day suits most of us? | Which date has the most votes? ; On which date are most people available?
+What papers do I need next to me for this? | Which documents are required? ; What information is required for the form?
+how old does {p} have to be for {x}? | What is the minimum age for {x}? ; Who can register for {x}?
+what do most of them complain about? | What are the most common complaints? ; What are the most common answers?

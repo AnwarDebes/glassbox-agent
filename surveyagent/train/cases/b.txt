@@ -1,0 +1,537 @@
+# 1. School portals: absence, homework, grades, messages to teachers
+{p} has a fever and is staying in bed today | Report {p} as absent today ; Report {p} as ill today ; Write a sick note for {p}
+she was up being sick all night, no school for her | Report my child as absent today ; Report my child as ill today ; Write a sick note
+{p} won't be in {d}, tummy bug | Report {p} as absent {d} ; Report {p} as ill {d}
+both kids are lying flat, nobody's coming today | Report both children as absent today ; Report both children as ill today
+coughing badly, doctor says {n} at home, note to follow | Report my child as ill for {n} ; Report my child as absent for {n}
+My son he is sick, please excuse him for {d} | Excuse my son for {d} ; Report my son as absent {d}
+the doctor gave us a paper for {p} | Upload the doctor's note for {p} ; Attach the medical certificate to the absence of {p}
+{p} is fit again, she'll be back {d} | Report {p} as healthy again ; End the absence of {p} ; Report {p} as back at school {d}
+it was {d} he was ill, not today | Change the date of the absence to {d} ; Correct the absence
+we overslept, he'll be there around {t} | Report a late arrival at {t} ; Report my child as late today
+the bus never came, {p} is still at the stop | Report {p} as late today ; Write a message to the school
+{p} has to be at the orthodontist at {t} on {d} | Request leave for {p} on {d} from {t} ; Report an appointment for {p} on {d} ; Excuse {p} from lessons on {d}
+Her grandmother turns ninety on {d}, {p} would have to miss school | Request leave for {p} on {d} ; Apply for a day off school for {p} on {d}
+no gym for {p} until {d}, sprained ankle | Excuse {p} from PE until {d} ; Request a sports exemption for {p} until {d}
+it says unexcused but I did ring you that morning | Correct the unexcused absence ; Excuse the unexcused absence ; Write a message to the school office
+how many days has {p} missed so far? | How many absences does {p} have? ; How many days was {p} absent this year?
+did {p} turn up at school today? | Is {p} marked as present today? ; Is {p} absent today?
+what has {p} got to do for tomorrow? | What homework does {p} have for tomorrow? ; Which homework is due tomorrow?
+did we get anything in {x}? i wasn't listening | What homework is there in {x}? ; Is there new homework in {x}?
+wait is there hw for {d} | Is there homework for {d}? ; What homework is due on {d}?
+finally finished {x}, took me the whole afternoon | Mark {x} as done ; Tick off {x} in the homework list
+here's my essay for {p}, sorry it's late | Submit my essay to {p} ; Upload my essay ; Hand in my essay late
+internet was down, so {x} isn't in yet | Submit {x} late ; Ask for more time for {x} ; Write a message to the teacher about {x}
+i dont get {x} at all, who can explain it | Ask the teacher a question about {x} ; Write a message to the teacher about {x} ; Request extra help with {x}
+i was ill all week, what did i miss in {x}? | What was done in {x} this week? ; Which homework did I miss in {x}?
+what did {p} write under my essay? | What is the feedback from {p} on my essay? ; Which comments are on my essay?
+what did I get in the {x} test? | What is my grade for the test in {x}? ; What is my latest grade in {x}?
+how's {p} doing in {x}? | What are the grades of {p} in {x}? ; What is the average of {p} in {x}?
+am i failing {x} or can i still save it | What is my average in {x}? ; What is my current grade in {x}?
+Please, how I can see the notes of my son? | What are the grades of my son? ; Where can I see the grades of my son?
+that grade in {x} can't be right, I counted more points | Ask the teacher to check the grade in {x} ; Request a review of the grade in {x}
+are the reports out yet? | Is the report card available? ; When are the report cards published?
+is there a test on {d} nobody told me about? | Which tests are on {d}? ; What is in the exam calendar on {d}?
+please let {p} know that {q} | Write a message to {p}: {q} ; Send {p} the message: {q}
+I'd need a word with {p} about those marks | Request a meeting with {p} ; Write a message to {p} about the grades ; Book an appointment with {p}
+some boys keep picking on {p} | Write a message to the class teacher about {p} ; Request a meeting with the class teacher ; Contact the school counsellor
+has {p} written back yet? | Is there a reply from {p}? ; Has {p} answered my message?
+any time after {t} suits me for the parents' evening | Book a slot after {t} for the parents' evening ; Choose an appointment after {t} at the parents' evening
+when has {p} got a gap at the parents' evening? | Which appointments with {p} are free at the parents' evening? ; When is {p} available at the parents' evening?
+neither of us can come to the parents' evening | Decline the parents' evening ; Cancel our appointments at the parents' evening ; Write a message to the class teacher
+yes yes, I've read it, the letter about {x} | Confirm that I have read the letter about {x} ; Mark the letter about {x} as read
+that letter from the headmaster, I can't find it anywhere | Show the letters from the school ; Search for the letter from the head teacher ; Open my messages
+my wife cannot read this letter, her language is {x} | Translate the letter into {x} ; Change the language to {x}
+the slip for {x} is still lying on the kitchen table | Sign the consent form for {x} ; Open the consent form for {x}
+mum signed the thing for {x}, now what | Upload the signed consent form for {x} ; Submit the consent form for {x}
+of course {p} may go along to {y} | Give consent for {p} to go to {y} ; Sign the permission slip for {p} ; Register {p} for the trip to {y}
+{x} is more than we can afford this month | Ask for financial support for {x} ; Apply for a subsidy for {x}
+I paid for {x} last week already | Mark {x} as paid ; Show my payment for {x}
+what do they need to take along to {x}? | What is on the packing list for {x}? ; What do the children need for {x}?
+how much was {x} again, and who do I pay? | How much does {x} cost? ; How do I pay for {x}?
+anything cancelled {d}? | Which lessons are cancelled {d}? ; What is on the substitution plan {d}?
+who have we got instead of {p}? | Who is covering for {p}? ; Which teacher is substituting for {p}?
+When do I collect the lad on {d}? | When does school finish on {d}? ; When does the last lesson end on {d}?
+what have i got first thing {d}? | What is my first lesson {d}? ; What is on my timetable {d}?
+my second one is at your school now too | Add another child to my account ; Link a second child to my account
+When have the children got their holidays again? | When do the next school holidays start? ; When are the school holidays?
+do they go to school on {d} or is it a teacher day? | Is there school on {d}? ; Is {d} a day off school?
+we've moved, we live at {y} now | Change our address to {y} ; Update our contact details
+new phone, the number is {n} | Change my phone number to {n} ; Update my contact details
+ring {p} first if something happens, I'm abroad | Change the emergency contact to {p} ; Add {p} as the first emergency contact
+{p} is allergic to {x}, all the teachers should know | Add {x} as an allergy of {p} ; Update the health information of {p} ; Write a message to the class teacher
+all the letters go to my ex, I never see them | Add me as a second contact ; Add my email address to the notifications ; Update the contact details
+I can't get into the school page, it wants a password | Reset my password ; Request a new password ; Sign in
+{p} takes sandwiches on {d}, no lunch needed | Cancel the lunch for {p} on {d} ; Cancel the school meal on {d}
+what are they getting for lunch {d}? | What is on the lunch menu {d}? ; What is for lunch at school {d}?
+the lunch card is as good as empty | Top up the lunch card ; Show the balance of the lunch card
+the family allowance office needs a paper from the school for {p} | Request a certificate of enrolment for {p} ; Download the school certificate for {p}
+we got a slip with a code from the school, what now | Enter the registration code ; Create a parent account ; Link my child to my account
+i'd rather do {x} than {y} next year | Choose {x} instead of {y} for next year ; Change my elective from {y} to {x}
+{p} came home without {x} again | Report {x} as lost ; Search for {x} in the lost property ; Write a message to the school office about {x}
+# 2. Kindergarten and child care, after-school clubs
+{p} woke up with spots all over | Report {p} as ill today ; Report {p} as absent today ; Report a contagious illness
+just so you know, we've got lice at home | Report head lice ; Report a contagious illness ; Write a message to the group
+the little one stays home with me today | Report my child as absent today ; Cancel the care for today
+off to the seaside from {d}, back in {n} | Report my child as absent from {d} for {n} ; Enter our holidays from {d}
+{p} is fetching my daughter today | Authorise {p} to pick up my daughter today ; Enter {p} as the pick-up person for today
+we've separated, {p} must not collect him any more | Remove {p} from the pick-up list ; Withdraw the pick-up permission of {p}
+stuck in traffic, I won't be there before {t} | Report a late pick-up at {t} ; Write a message that I am running late
+vaccination on {d}, so I'd fetch {p} at {t} already | Report an early pick-up for {p} on {d} at {t} ; Change the pick-up time of {p} on {d} to {t}
+we'll only get there after breakfast | Report a late drop-off today ; Cancel the breakfast for my child today
+I have to work till {t} on {d}, could {p} stay longer? | Book extended care for {p} on {d} ; Book extra hours for {p} on {d} ; Change the pick-up time of {p} on {d}
+I'm back at work full time from {d} | Change to full-day care from {d} ; Increase the care hours from {d}
+{n} mornings a week would be plenty for us | Change the care time to {n} mornings a week ; Reduce the booked care hours
+I've got a shift on {d}, any chance of swapping days? | Swap a care day for {d} ; Book an extra care day on {d}
+what's missing in her changing bag? | What does my child need at daycare? ; Which spare clothes are missing?
+are we out of nappies at your end? | Does my child need new nappies? ; Which supplies are running low?
+did {p} have a nap today? | How long did {p} sleep today? ; What is in today's report about {p}?
+how was his day? he only ever says good | What is in today's report? ; What did my child do today?
+what did they eat today? she's starving | What was for lunch today? ; What was on the menu today?
+we don't eat {x} at home, so none for {p} please | Add {x} to the foods {p} does not eat ; Update the dietary needs of {p} ; Change the meal plan of {p}
+{p} gets a rash from {x} | Add {x} as an allergy of {p} ; Update the health information of {p}
+no pictures of my kid on the internet, please | Withdraw the photo consent for my child ; Decline the publication of photos
+you may take pictures of {p}, I don't mind | Give photo consent for {p} ; Accept the photo permission for {p}
+any pictures of {x}? we couldn't be there | Where are the photos of {x}? ; Are there new photos of {x}?
+are you shut between christmas and new year? | Is the daycare closed between Christmas and New Year? ; When are the closing days?
+who looks after them while you're closed? | Is there emergency care on closing days? ; Is there holiday care?
+We will be needing a place for our baby from {d} | Register our child for a place from {d} ; Put our child on the waiting list
+just handed {p} over at the door, {t} | Check in {p} at {t} ; Record the arrival of {p} at {t}
+how far up the list are we by now? | What is our position on the waiting list? ; How many children are ahead of us on the waiting list?
+could we come and have a look round first? | Book a tour ; Request a visit ; Sign up for the open day
+fine with us, the outing to {y} | Give consent for the outing to {y} ; Sign the consent form for the outing to {y}
+I'd love to hear how {p} gets on with the others | Request a parent meeting about {p} ; Book a development talk for {p} ; Write a message to the carer
+what do we pay you each month? | How much is the monthly fee? ; What does the care cost per month?
+you charged us for {d} but he was in hospital | Request a refund for {d} ; Dispute the invoice for {d} ; Write a message about the invoice
+doing my tax return, what did I pay you last year? | How much did I pay for childcare last year? ; Where is the annual statement of childcare costs?
+{p} would love to do {x} after school | Sign up {p} for {x} ; Register {p} for the after-school club {x}
+{p} has lost interest in {x} | Unregister {p} from {x} ; Cancel the place of {p} in {x}
+is there still room in {x}? | Are there free places in {x}? ; Can I still sign up for {x}?
+what can they do on {d} afternoons? | Which clubs are there on {d} afternoons? ; What activities are offered on {d}?
+isn't {p} too young for {x}? | What is the minimum age for {x}? ; Which age group is {x} for?
+birthday on {d}, I'm bringing {x} for everybody | Write a message that I am bringing {x} on {d} ; Enter {x} for the birthday on {d}
+he still clings to my leg every morning | Write a message to the carer ; Request a talk about settling in
+{p} will only eat the {x} on {d} | Order {x} for {p} on {d} ; Choose {x} as the meal for {p} on {d}
+in the holidays there's nobody at home for {p} | Register {p} for holiday care ; Book holiday care for {p}
+We are leaving the town at the end of {d} | Cancel the childcare contract at the end of {d} ; Give notice for the daycare place
+I have here the paper with the vaccinations of {p} | Upload the vaccination record of {p} ; Submit proof of vaccination for {p}
+has anyone seen {x}? {p} can't sleep without it | Report {x} as lost ; Ask the group about {x} ; Write a message about {x}
+he's had his drops at {t}, next ones after lunch | Enter the medication given at {t} ; Write a message about the medicine
+{p} needs her inhaler with her at all times | Add a medication note for {p} ; Give permission for medication for {p} ; Update the health information of {p}
+who's with the little ones today? | Which carers are working today? ; Who is looking after the group today?
+what's the latest I can bring him in the morning? | What is the latest drop-off time? ; Until when can I bring my child?
+do I get told off if I pick her up late? | What is the late pick-up fee? ; What are the rules for late pick-up?
+is it the woods again on {d}? because of the wellies | Is there a forest day on {d}? ; What does my child need on {d}?
+homework club for {p} till {t}, that would help us | Register {p} for homework club until {t} ; Book homework supervision for {p} until {t}
+{p} is big enough to walk home alone now | Give permission for {p} to walk home alone ; Allow {p} to go home alone
+after {x} she goes home with a friend | Authorise another parent to pick up my child after {x} ; Change the pick-up person after {x}
+when was that summer party again? | When is the summer party? ; What is the date of the summer party?
+i can do the barbecue at the party | Sign up as a helper for the barbecue ; Add me to the helper list for the party
+everybody's coughing, is something going round? | Are there illnesses in the group at the moment? ; Which contagious illnesses have been reported?
+can she come with a runny nose? | When does a sick child have to stay at home? ; What are the rules for sick children?
+{p} never gets to see the messages, only I do | Invite {p} to the account ; Give {p} access to the messages ; Add {p} as a second parent
+we're with a different bank now | Change our bank details ; Update the direct debit
+twins, both two, full day, from {d} | Register two children for full-day care from {d} ; Put two children on the waiting list
+is {x} on this week or does it drop out? | Does {x} take place this week? ; Is {x} cancelled this week?
+# 3. University: courses, exams, library, deadlines
+i still need {x} this semester | Register for {x} ; Enrol in {x} ; Add {x} to my timetable
+{x} is way over my head, I'm out | Drop {x} ; Unregister from {x} ; Withdraw from the course {x}
+signed up for {y} by mistake, I meant {x} | Change my registration from {y} to {x} ; Unregister from {y} ; Register for {x}
+the {x} group on {d} clashes with my job | Change my group in {x} ; Show other time slots for {x}
+I want to get {x} behind me this time | Register for the exam in {x} ; Show the exam dates for {x}
+nowhere near ready for the {x} exam | Withdraw from the exam in {x} ; Deregister from the exam in {x} ; Move the exam in {x} to the next date
+in bed with flu, can't sit {x} on {d} | Report sick for the exam in {x} on {d} ; Submit a medical certificate for the exam in {x} ; Withdraw from the exam in {x}
+are the marks for {x} up? | Are the grades for {x} published? ; What is my grade in {x}?
+did I scrape through {x}? | Did I pass {x}? ; What is my result in {x}?
+I'd like to see where I lost the points in {x} | Register for the exam review in {x} ; Request to view my exam in {x}
+blew {x}, when's the next go? | When is the resit for {x}? ; When is the next exam date for {x}?
+they forgot to count a whole page of my {x} exam | Request a regrade of the exam in {x} ; Appeal the grade in {x} ; Write a message about the grade in {x}
+how many credits am I short? | How many credits do I still need? ; How many credits do I have?
+what's still missing for my degree? | Which modules do I still need for my degree? ; What is my degree progress?
+my landlord wants proof that I'm a student | Download the certificate of enrolment ; Request a student certificate
+applying for an internship, they need all my grades on one page | Download the transcript of records ; Request a transcript of records
+yes, I'm carrying on next semester | Re-register for the next semester ; Renew my enrolment
+till when do I have to pay for the semester? | When is the semester fee due? ; What is the deadline for re-registration?
+can't pay the fee all at once, is there another way? | Can I pay the tuition fee in instalments? ; How do I apply for payment in instalments?
+my laptop died and {x} is due on {d} | Request an extension for {x} ; Ask to submit {x} after {d}
+another {n} would save me with {x} | Request an extension of {n} for {x} ; Ask for another {n} for {x}
+there, the thesis is finally done | Upload my thesis ; Submit my thesis
+what's the last day for handing in {x}? | When is the deadline for {x}? ; Until when can I submit {x}?
+oh no, that was the wrong file for {x} | Replace the file for {x} ; Upload {x} again ; Withdraw the submission of {x}
+slept through the lecture this morning | Watch the recording of today's lecture ; Download the slides from today's lecture
+is {x} being filmed? I can't always come | Is there a recording of {x}? ; Can I watch {x} online?
+where's {x}? the room is empty | In which room is {x} today? ; Is {x} cancelled today?
+does {p} see students on {d}? | Does {p} have office hours on {d}? ; When are the office hours of {p}?
+I would be very grateful for ten minutes with {p} | Book an appointment with {p} ; Sign up for the office hours of {p}
+I was hoping {p} would take on my thesis | Request {p} as supervisor for my thesis ; Write a message to {p} about my thesis
+wrote to {p} two weeks ago, not a peep | Write to {p} again ; Send {p} a reminder ; Show my messages to {p}
+somewhere quiet for {n} of us on {d} | Book a group study room on {d} for {n} people ; Reserve a room in the library on {d}
+is there a desk free in the library or is it packed? | Are there free seats in the library? ; How full is the library?
+how late can I stay in the library during exams? | What are the library opening hours during the exam period? ; When does the library close?
+every copy of {x} is out | Reserve {x} ; Place a hold on {x} ; Search for {x} as an e-book
+left my student card on the bus | Report my student card as lost ; Block my student card ; Request a new student card
+off to {y} for a semester, if they take me | Apply for a semester abroad in {y} ; Show the exchange programme with {y}
+do my courses from {y} count here? | Can my credits from {y} be recognised? ; How do I apply for credit transfer from {y}?
+baby is due in {d}, no studying for a while | Apply for a leave of absence ; Request a semester off
+wrong subject after all, I'd rather study {x} | Change my degree programme to {x} ; Apply for {x}
+I'm retired and would like to sit in on {x} | Register as a guest student for {x} ; Show the courses for guest students
+{x} is full, but maybe somebody drops out | Join the waiting list for {x} ; Put me on the waiting list for {x}
+did I actually sign up for {x}? | Am I registered for {x}? ; Is my registration for {x} confirmed?
+When begin the lectures again, please? | When does the lecture period start? ; When does the semester begin?
+what do we have to read for {d}? | What is the reading for {d}? ; Which texts are assigned for {d}?
+which exams have i got and when | When are my exams? ; What is my exam schedule?
+what comes up in the {x} exam? | Which topics are in the exam in {x}? ; What is covered in the exam in {x}?
+am I allowed to bring notes into {x}? | Which aids are allowed in the exam in {x}? ; Is {x} an open book exam?
+which books should I get for {x}? | Which books do I need for {x}? ; What is on the reading list for {x}?
+nobody to revise {x} with | Find a study group for {x} ; Create a study group for {x} ; Write a post in the forum for {x}
+my hand is in plaster and I'm meant to write {x} on {d} | Apply for exam adjustments for {x} ; Request another form of exam for {x} ; Contact the examinations office
+can't afford next semester without help | Apply for a scholarship ; Apply for financial aid ; Show the scholarships
+found a job, I won't be finishing my degree | Withdraw from the university ; Cancel my enrolment
+I got married, my name is {p} now | Change my name to {p} ; Update my personal details
+still have to say what I thought of {x}, that form thing | Fill in the course evaluation for {x} ; Rate the course {x}
+my student ID ran out yesterday | Renew my student card ; Extend my student ID
+I got into {y}, of course I'm going | Accept the place at {y} ; Accept the offer from {y} ; Enrol at {y}
+{y} said yes but I've decided on another place | Decline the place at {y} ; Reject the offer from {y}
+still no word about my application | Show the status of my application ; Write a message to the admissions office
+can't print my handout, the credit's gone | Top up my print credit ; Show my print balance
+three books from the uni library, due {d}, not done with them | Renew my library books ; Extend my loans beyond {d}
+till when can I still pull out of the {x} exam? | What is the withdrawal deadline for the exam in {x}? ; Until when can I deregister from the exam in {x}?
+still nowhere to live from {d} | Apply for a room in student housing from {d} ; Join the waiting list for student housing
+when can I pick my courses for next semester? | When does course registration start? ; When is the registration period?
+# 4. Online courses: lessons, quizzes, progress, certificates
+let's carry on where I stopped yesterday | Continue the course ; Resume the last lesson
+got half an hour, back to {x} | Continue the course {x} ; Resume {x}
+where was I in {x}? | Which lesson did I watch last in {x}? ; Where did I leave off in {x}?
+take me back to where all the little films are | Open the course overview ; Show all lessons
+i know all this already, next | Skip this lesson ; Go to the next lesson ; Mark this lesson as completed
+saw the video about {x} on my phone already | Mark the lesson {x} as completed ; Tick off the lesson {x}
+didn't get a word of that | Play the lesson again ; Repeat the lesson ; Ask a question about the lesson
+the man talks much too fast for me | Slow down the playback ; Set a slower playback speed ; Turn on subtitles
+My ears are not so good, is there something to read along? | Turn on subtitles ; Show the transcript
+want to study on the train {d}, no internet there | Download the lessons ; Make the lessons available offline
+something about {x}, I'm an absolute beginner | Search for a beginner course in {x} ; Show courses in {x} for beginners
+always wanted to learn {x} | Search for courses in {x} ; Show courses in {x}
+{x} sounds interesting, but not this month | Save {x} for later ; Add {x} to the wish list ; Bookmark the course {x}
+ok i'm in, {x} it is | Enrol in {x} ; Sign up for the course {x} ; Start the course {x}
+{x} isn't what they promised, I want my money back | Request a refund for {x} ; Cancel the course {x}
+haven't opened {x} in months, it can go | Unenrol from {x} ; Remove {x} from my courses ; Archive {x}
+give me one more go at the quiz | Retake the quiz ; Repeat the quiz
+my finger slipped, that wasn't the answer I meant | Change my answer ; Go back to the last question ; Retake the quiz
+how did I do in the {x} quiz? | What is my score in the quiz on {x}? ; Did I pass the quiz on {x}?
+how many tries have I got left? | How many attempts do I have left? ; How often can I repeat the quiz?
+what would have been right in question {n}? | What is the correct answer to question {n}? ; Where can I see the quiz solutions?
+how far have I got with {x}? | What is my progress in {x}? ; How much of {x} have I completed?
+the next video always starts by itself, I hate that | Turn off autoplay ; Change the playback settings
+How much time will I need for {x}? I work full time | How long does the course {x} take? ; How many hours per week does {x} need?
+done with {x}, now I want something to hang on the wall | Download the certificate for {x} ; Print the certificate for {x}
+my boss doesn't believe I passed {x} | Download the certificate for {x} ; Share my certificate for {x}
+they spelled my name wrong on the certificate | Correct my name on the certificate ; Change my name in the profile ; Request a new certificate
+do I get a diploma or something for {x}? | Is there a certificate for {x}? ; Does {x} include a certificate?
+what else do I have to do before I get the certificate? | What is missing for my certificate? ; What are the requirements for the certificate?
+I'll need this lesson again some day | Bookmark this lesson ; Save this lesson ; Add this lesson to my favourites
+for my notes: {q} | Add a note: {q} ; Save the note {q}
+where did the things I wrote down go? | Where are my notes? ; Which notes have I saved?
+stuck on exercise {n} since an hour | Ask for help with exercise {n} ; Show a hint for exercise {n} ; Post a question about exercise {n}
+did anybody answer my question about {x}? | Are there answers to my question about {x}? ; What are the replies in the discussion about {x}?
+the assignment's ready, it's on my desktop | Upload my assignment ; Submit my assignment
+no way I'll manage the assignment by {d} | Extend the deadline for the assignment ; Reset my deadlines ; Move the due date to after {d}
+I was in hospital for {n} and now I'm way behind | Reset my deadlines ; Extend my deadlines by {n} ; Adjust my study plan
+a quarter of an hour in the evening is realistic for me | Set my daily learning goal to 15 minutes ; Set a learning reminder for the evening
+if you don't poke me at {t} I'll forget to study | Set a learning reminder at {t} ; Turn on daily reminders at {t}
+quit nagging me every single day | Turn off the learning reminders ; Turn off notifications
+the free trial ends on {d} and I'm not staying | Cancel the free trial before {d} ; Cancel my subscription
+I'm hardly ever here, the monthly thing is a waste | Cancel my monthly subscription ; Pause my subscription ; Change my plan
+what does it cost once the free week is over? | How much is the subscription after the trial? ; What does the subscription cost per month?
+is {x} really free or do they want money at the end? | Is {x} free? ; What does {x} cost?
+do I have to know {y} before I start {x}? | What are the prerequisites for {x}? ; Is {y} required for {x}?
+have you got {x} in {y} as well? my english is not so good | Is {x} available in {y}? ; Which languages is {x} offered in?
+the picture keeps freezing | Report a problem with the video ; Lower the video quality ; Reload the video
+I can see him but I can't hear anything in lesson {n} | Report a problem with the sound in lesson {n} ; Contact support about lesson {n}
+best teacher I ever had, this {p} | Write a review about {p} ; Rate the course ; Write a course review
+what else does {p} teach? | Which other courses does {p} teach? ; What courses are there by {p}?
+{p} has a birthday soon and wants to learn {x} | Give the course {x} to {p} as a gift ; Show gift vouchers
+looking for a job, so {x} should be on my profile | Add the certificate for {x} to my profile ; Share my certificate for {x} ; Make my certificate for {x} public
+what comes after this lesson? | What is the next lesson? ; Which lesson comes next?
+what should I take after {x}? | Which course comes after {x}? ; What is recommended after {x}?
+how many days in a row is that now? | What is my streak? ; How many days in a row have I studied?
+this is kids' stuff, I've been doing {x} for years | Show advanced courses in {x} ; Change my level in {x} to advanced
+still have to mark two other people's work | Start the peer review ; Review the assignments of other participants
+when's {p} live next? | When is the next live session with {p}? ; When does the next webinar with {p} start?
+can't be there live on {d} | Watch the recording of the live session on {d} ; Cancel my place in the live session on {d}
+is there a clock running in the final test? | Is there a time limit in the final exam? ; How long does the final exam take?
+{n} of us from the office want to do {x} | Enrol {n} people in {x} ; Request a team licence for {x} ; Show group prices for {x}
+stuck at 95 percent although I've done everything | Show the lessons I have not completed ; Report a problem with my progress
+which parts do I have to do over again? | Which lessons did I not pass? ; What do I have to repeat?
+all my courses are gone, maybe I used the other email | Sign in with another email address ; Contact support ; Show my courses
+forgot everything, start me from scratch with {x} | Restart the course {x} ; Reset my progress in {x}
+did {p} look at my assignment yet? | Has my assignment been graded? ; Is there feedback on my assignment from {p}?
+# 5. Public libraries: reserve, renew, return, fines
+I'm only halfway through {x} | Renew {x} ; Extend the loan of {x}
+{x} is due on {d} but we're away till the week after | Renew {x} ; Extend the loan of {x} beyond {d}
+everything has to go back tomorrow and I can't get there | Renew all my loans ; Extend all my borrowed items
+somebody else has {x} at the moment, I can wait | Reserve {x} ; Place a hold on {x} ; Join the waiting list for {x}
+everyone's talking about {x}, do you have it? | Is {x} available? ; Does the library have {x}?
+have you got anything by {p}? | Which books by {p} are there? ; What is available by the author {p}?
+a whodunit for the weekend, not too thick | Search for crime novels ; Show short crime novels ; Show recommended crime novels
+my grandson is mad about {x}, he's {n} | Search for children's books about {x} ; Show books about {x} for age {n}
+{x}, but to listen to in the car | Search for {x} as an audiobook ; Borrow {x} as an audiobook
+my eyes are bad, does {x} come in big letters? | Is {x} available in large print? ; Is there a large print edition of {x}?
+I'd rather have {x} on my tablet | Borrow {x} as an e-book ; Search for {x} as an e-book
+got {x} for my birthday, so the next one can have it | Cancel my reservation of {x} ; Cancel my hold on {x}
+popped {x} through the flap last night | Mark {x} as returned ; Show my current loans
+I brought {x} back weeks ago, why is it still there? | Report {x} as already returned ; Contact the library about {x} ; Show my current loans
+how much do I owe you? | How much are my fines? ; Which fees are open on my account?
+what's this {m} on my card for? | What is the fee of {m} for? ; Which fines are on my account?
+let me settle the {m} for the late ones | Pay the fine of {m} ; Pay the overdue fees
+what do you charge if I'm a day late? | How much is the late fee per day? ; What are the overdue charges?
+when do you want {x} back? | When is {x} due? ; What is the return date of {x}?
+what have I still got from you at home? | Which books have I borrowed? ; What are my current loans?
+how many can I take home at once? | How many books can I borrow at once? ; What is the loan limit?
+For how long is it allowed to keep {x}, please? | What is the loan period for {x}? ; How long can I borrow {x}?
+can I stretch {x} once more or was that it? | Can {x} be renewed again? ; How many times can I renew {x}?
+the dog got hold of {x} | Report {x} as damaged ; Contact the library about {x}
+turned the house upside down, {x} is gone for good | Report {x} as lost ; Contact the library about {x}
+can't find my library card anywhere | Report my library card as lost ; Block my library card ; Request a new library card
+my card is only good until {d} | Renew my library card ; Extend my membership beyond {d}
+new in town and would like to borrow books | Register for a library card ; Become a member ; Sign up as a new reader
+{p} can write her name now and wants her own card | Apply for a children's library card for {p} ; Register {p} as a new member
+what does it cost to join, for a pensioner? | How much is the annual fee for seniors? ; Is there a discount for pensioners?
+will there be anybody at the library in {y} on {d}? | Is the library in {y} open on {d}? ; What are the opening hours in {y} on {d}?
+could I still drop in after work, around {t}? | Is the library open at {t}? ; When does the library close today?
+is there a hole in the wall for books at night? | Is there a book drop outside opening hours? ; Where can I return books when the library is closed?
+{y} would be nearer for me to pick it up | Change the pick-up branch to {y} ; Choose {y} as the pick-up location
+have they got {x} on the shelf in {y}? | Is {x} available in {y}? ; Which branches have {x}?
+you really ought to buy {x} | Suggest {x} for purchase ; Submit a purchase suggestion for {x}
+only the library in {y} has {x}, could you get it here? | Request {x} as an interlibrary loan from {y} ; Order {x} from {y}
+is the book I asked for in yet? | Is my reservation ready for pick-up? ; What is the status of my reservation?
+how many people want {x} before me? | What is my place in the queue for {x}? ; How many reservations are there for {x}?
+can't come by before {d}, please keep {x} for me | Extend the pick-up period for {x} until {d} ; Change the pick-up date for {x} to {d}
+loved {x}, more of that | Show books similar to {x} ; Show recommendations based on {x}
+which one comes after {x} in the series? | What is the next book after {x}? ; Which books are in the series of {x}?
+{x} looks right for the holidays, not now though | Add {x} to my reading list ; Save {x} for later ; Add {x} to my favourites
+what was that book I had last summer? | Which books have I borrowed before? ; What is in my borrowing history?
+nobody needs to know what I've been reading | Turn off my borrowing history ; Change the privacy settings
+{p} would love the story hour on {d} | Register {p} for story time on {d} ; Book a place for story time on {d}
+anything on for toddlers in the mornings? | Which events are there for toddlers? ; When is the next story time?
+I'd need one of your computers at {t} for {n} | Reserve a computer at {t} for {n} ; Book a PC workstation at {t}
+how much for a page out of the printer? | How much does printing cost? ; What is the price per printed page?
+our book club needs a room, {n} people, {d} evening | Book a meeting room for {n} people on {d} evening ; Reserve a room on {d} evening
+the machine wants a number and I've forgotten it | Reset my PIN ; Request a new PIN
+the warning comes too late, {n} before would be better | Set the due date reminder to {n} before ; Change the reminder settings
+i never read emails, text me | Turn on text message notifications ; Change the notifications to text message
+{p} is getting my books for me, I broke my leg | Authorise {p} to pick up my reservations ; Add {p} as a pick-up person
+I don't get out much any more, do you bring books round? | Is there a home delivery service? ; How do I order books to my home?
+what time does the library bus stop in {y}? | When does the mobile library come to {y}? ; What is the timetable of the mobile library?
+{x} won't open on my reader | Report a problem with the e-book {x} ; Show help for e-books ; Download {x} again
+finished the e-book early, someone else can have it | Return the e-book early ; Return the e-book
+heard you lend out {x} as well, not just books | Search for {x} ; Reserve {x} ; Show the library of things
+{p} has to give a talk about {x} | Search for books about {x} ; Show children's books about {x}
+I was there on {d}, that fine can't be right | Dispute the fine ; Write a message about the fine ; Show my fines
+{x} should be on the shelf but it isn't | Report {x} as missing from the shelf ; Ask the staff about {x} ; Reserve {x}
+a few books in {x} for my mother-in-law, she reads no English | Search for books in {x} ; Filter the books by the language {x}
+three boxes of novels in the attic, would you take them? | Donate books ; Show the information about book donations
+# 6. Clubs and sports teams: training, sign up, sign off, fees
+I'm not going to make it on {d} | Sign off from training on {d} ; Cancel my attendance on {d} ; Report me as absent on {d}
+cant come {d}, got a maths test the day after | Sign off from training {d} ; Cancel my attendance {d}
+count me in for {d} | Confirm my attendance on {d} ; Sign up for {d} ; Accept the invitation for {d}
+said no for {d}, but I can come after all | Change my reply for {d} to yes ; Confirm my attendance on {d} ; Sign up for {d}
+knee's playing up, I'm out for {n} | Report me as injured for {n} ; Sign off from training for {n} ; Report an absence of {n}
+{p} twisted her ankle at the match | Report {p} as injured ; Submit an accident report for {p} ; Sign {p} off from training
+doctor says I can play again from {d} | Report me as fit again from {d} ; End my injury break ; Sign up for training from {d}
+still at work, won't be on the pitch before {t} | Report me as late for training ; Report a late arrival at {t}
+who's coming on {d}? | Who has signed up for {d}? ; Which players are attending on {d}?
+are we enough for a proper game? | How many players have confirmed? ; How many players are missing?
+we're {n} short for {d} | Invite {n} more players for {d} ; Ask the team for {n} more players ; Write a message to the team
+the hall is flooded, nobody needs to come on {d} | Cancel the training on {d} ; Inform the team that the training on {d} is cancelled
+{p} is taking the session on {d}, I'm at a wedding | Set {p} as coach on {d} ; Enter {p} as substitute coach on {d}
+Hello, on which days is the training for {x}? | When is the training for {x}? ; What are the training times for {x}?
+where are we playing on {d}? | Where is the match on {d}? ; What is the address of the match on {d}?
+when do I need to have {p} at the ground? | When is the meeting time for the match? ; What time does the match start?
+home or away on {d}? | Is the match on {d} at home or away? ; Where is the match on {d}?
+how did {x} get on at the weekend? | What was the result of {x}? ; How did {x} play at the weekend?
+where are we in the table now? | What is our position in the table? ; What is the current league table?
+it ended {n}, {p} got the last one | Enter the match result {n} ; Enter a goal for {p}
+{n} seats free in my car for the away game | Offer {n} seats for the away match ; Enter a carpool with {n} seats
+how am I meant to get to {y} without a car | Look for a carpool to {y} ; Request a lift to {y} ; Join a carpool to {y}
+{p} has grown out of her kit again | Order a new kit for {p} ; Change the kit size of {p}
+have I paid this year? | Is my membership fee paid? ; When did I last pay the membership fee?
+who still hasn't paid? | Which members have not paid? ; Who has unpaid membership fees?
+{p} gave me {m} in cash, that's her fee | Mark the fee of {p} as paid ; Enter a payment of {m} from {p}
+you've taken {m} from my account twice | Report a double charge of {m} ; Request a refund of {m} ; Write a message to the treasurer
+what would you take from us as a family of {n}? | How much is the family membership? ; What does a family membership cost?
+{p} is a student now, so she pays less, right? | Change the membership of {p} to the student rate ; Apply for a reduced fee for {p}
+no time for sport, but I want to stay with the club | Change my membership to passive ; Switch to a supporting membership
+that was my last season, time to stop | Cancel my membership at the end of the season ; Cancel my membership ; Leave the club
+how early do I have to say that I'm leaving? | What is the notice period for my membership? ; When can I cancel my membership?
+just want to try it once, no obligation | Book a trial session ; Sign up for a trial training
+{p} isn't sure yet whether {x} is for her | Book a trial session in {x} for {p} ; Sign {p} up for a trial in {x}
+We liked the trial very much and would like to stay | Become a member ; Fill in the membership application ; Register for the team
+he's {n}, which group would he be in? | Which team is for age {n}? ; Which groups are there for children aged {n}?
+have you got anything for stiff old bones like mine? | Which groups are there for seniors? ; Is there a sports group for seniors?
+do I need my own {x} or can you lend me one? | Can I borrow {x}? ; What equipment do I need for training?
+is anything on during the holidays? | Is there training during the holidays? ; What is the training schedule in the holidays?
+{p} was missing again today | Mark {p} as absent from training today ; Enter {p} as absent today
+court {n} at {t} would be perfect | Book court {n} at {t} ; Reserve court {n} at {t}
+{p} and I want to hit a few balls on {d} | Book a court on {d} for me and {p} ; Reserve a tennis court on {d}
+it's pouring, we won't need the court | Cancel the court booking ; Cancel my reservation for the court
+the tournament in {y}, I'm up for that | Register for the tournament in {y} ; Sign up for the tournament in {y} ; Show the tournament in {y}
+half the team is ill, we can't play the tournament | Withdraw the team from the tournament ; Cancel our registration for the tournament
+whose turn is it to wash the shirts? | Who is on kit duty? ; Who is washing the shirts this week?
+can't do the bar on {d}, who'll swap with me? | Swap my bar shift on {d} ; Find a replacement for my shift on {d}
+I'm free to sell sausages from {t} | Sign me up for the food stall from {t} ; Add me to the duty roster from {t}
+how many hours do I still owe the club? | How many volunteer hours do I still have to do? ; How many volunteer hours have I done?
+{p} is new with us, just moved here | Add {p} to the team ; Create a new member {p}
+{p} plays for another club now | Remove {p} from the team ; Mark {p} as a former member
+{p} will be in goal on {d} | Set {p} as goalkeeper on {d} ; Add {p} to the line-up for {d}
+am I playing on {d} or on the bench again? | Am I in the line-up on {d}? ; What is the line-up for {d}?
+I get money back from the health insurance for being in a club | Download my membership certificate ; Request proof of membership
+the doctor's certificate of {p} is out of date | Upload a new medical certificate for {p} ; Renew the medical certificate of {p}
+can't come to the members' meeting, {p} votes for me | Decline the members' meeting ; Give {p} my proxy vote ; Authorise {p} to vote for me
+I've got loads of pictures from the match | Upload photos of the match ; Create a photo album of the match
+somebody left {x} in the changing room | Report {x} as found ; Write a message to the team about {x}
+tell the lot of them: {q} | Write a message to the team: {q} ; Post {q} in the team chat
+how do I get hold of the coach? | What is the phone number of the coach? ; How can I contact the coach?
+the team chat is driving me mad, it never stops | Mute the team chat ; Turn off notifications for the team chat
+we'll be in the other hall from {d} on | Change the training location from {d} ; Move the training to another hall from {d}
+it gets dark early, {t} would be better for training | Change the training time to {t} ; Move the training to {t}
+where do I transfer the membership money to? | What are the bank details of the club? ; How do I pay the membership fee?
+two boys, eight and ten, both mad about {x} | Register two children for {x} ; Show the children's groups for {x}
+what have I signed up for this month? | Which trainings am I signed up for this month? ; Which events have I joined?
+# 7. Music and language lessons, practice diaries
+did {n} of scales this morning | Log {n} of practice today ; Enter {n} of scales in the practice diary
+played {x} for {n}, the neighbours know it by heart now | Log {n} of practice for {x} ; Enter {x} in the practice diary
+haven't practised a single note, can we move the lesson? | Reschedule my lesson ; Move the next lesson to another day
+the left hand in {x} is still a mess | Keep {x} on the practice list ; Mark {x} as difficult ; Add a note about the left hand to {x}
+I've got {x} down, time for something new | Mark {x} as learned ; Add a new piece to the practice list ; Show new pieces
+what was I supposed to practise for {d}? | What is my homework for {d}? ; Which pieces do I have to practise for {d}?
+how much did I actually play this week? | What is my practice time this week? ; How many minutes did I practise this week?
+sore throat, no singing for {n} | Cancel my singing lessons for {n} ; Pause my lessons for {n}
+{p} has a blocked nose, {x} makes no sense on {d} | Cancel the lesson in {x} for {p} on {d} ; Reschedule the lesson in {x} for {p}
+could we do {t} instead, just this once | Move my lesson to {t} ; Reschedule the next lesson to {t}
+I would like very much to change the hour of my lesson | Change the time of my lesson ; Reschedule my lesson
+{d} never works for me, any other day does | Change my regular lesson day ; Show other lesson times
+has {p} got a gap on {d} afternoon? | When does {p} have free lessons on {d}? ; Is {p} available on {d} afternoon?
+is my lesson on, what with the bank holiday? | Does my lesson take place on the public holiday? ; When is my next lesson?
+when am I with {p} again? | When is my next lesson with {p}? ; What time is my lesson with {p}?
+half an hour is over before I've warmed up | Extend the lesson length ; Book longer lessons ; Change my lessons to 45 minutes
+how many lessons are left on my card of ten? | How many lessons are left in my package? ; What is my lesson balance?
+that was number ten, the card is full | Book another package of ten lessons ; Show the lesson packages
+waited half an hour, {p} never showed up | Report that {p} missed the lesson ; Request a refund for the lesson with {p} ; Reschedule the lesson with {p}
+{p} and I just don't get along | Change my teacher ; Show other teachers ; Find a new teacher
+I'm {n} and want to learn {x}, who has the patience? | Find a teacher of {x} for adult beginners ; Search for lessons in {x} for adults
+I'd want to meet {p} before I decide | Book a trial lesson with {p} ; Request a trial lesson with {p}
+who gives {x} lessons near {y}? | Which teachers of {x} are there near {y}? ; Where can I take lessons in {x} near {y}?
+what does {p} take for an hour? | How much does a lesson with {p} cost? ; What is the hourly rate of {p}?
+we have no {x} at home for {p} to practise on | Rent {x} for {p} ; Show rental instruments
+ok sitting at the piano, start the clock | Start the practice timer ; Start a practice session
+a string on {x} has snapped | Report {x} as damaged ; Order new strings for {x}
+{p} has been practising {x} for the concert | Register {p} for the concert with {x} ; Add {x} to the concert programme
+my nerves won't take it, I'm not performing on {d} | Cancel my performance on {d} ; Withdraw from the recital on {d}
+at what point does {p} come on at the recital? | When is the performance of {p} at the recital? ; What is the programme of the recital?
+where do I find the notes for {x}? | Where is the sheet music for {x}? ; Can I download the sheet music for {x}?
+I've got {x} on paper and want it in here | Upload the sheet music for {x} ; Add {x} to my sheet music
+recorded {x} last night, {p} should have a listen | Upload my recording of {x} ; Share my recording of {x} with {p}
+has {p} said anything about my recording? | Is there feedback from {p} on my recording? ; Has {p} commented on my recording?
+can't keep up with {x}, take it down a notch | Lower the tempo of {x} ; Slow down the playback of {x} ; Set the metronome slower
+give me a beat, somewhere around {n} | Start the metronome at {n} ; Set the metronome to {n}
+yesterday's words have all gone out of my head | Review yesterday's vocabulary ; Practise the words from yesterday again
+how do you say {x} in {y}? | What is {x} in {y}? ; What is the translation of {x} into {y}?
+I've seen {x} before, what was it again? | What does {x} mean? ; What is the translation of {x}?
+I keep getting {x} wrong | Add {x} to the difficult words ; Mark {x} as difficult ; Practise {x} again
+I know {x} in my sleep | Mark {x} as known ; Remove {x} from the review list
+flying to {y} in {n}, the basics will do | Start a travel language course for {y} ; Show basic phrases for {y}
+I can read it, but nobody understands me when I speak | Practise pronunciation ; Start the speaking exercises ; Book a conversation lesson
+someone to chat with in {x}, just for practice | Find a conversation partner for {x} ; Search for a language exchange in {x}
+my {x} is rusty, school was ages ago | Take the placement test in {x} ; Start a refresher course in {x}
+what's first on the music stand today? | What do I have to practise today? ; What is on today's practice plan?
+they want {x} at level {n} for the job, with a certificate | Register for the exam in {x} at level {n} ; Show the exams in {x} at level {n}
+when could I sit the next {x} exam? | When are the next exams in {x}? ; What are the exam dates for {x}?
+I'd like to do {x} on the side, besides {y} | Add {x} as a second language ; Start a course in {x}
+two languages are too much, {x} has to wait | Pause the course in {x} ; Turn off the reminders for {x}
+was on holiday, please don't take my streak away | Restore my streak ; Freeze my streak
+{n} a day, more isn't possible with the kids | Set the daily goal to {n} ; Change my daily practice goal to {n}
+put in {n} yesterday, but it was only half | Correct yesterday's practice time ; Edit yesterday's diary entry
+forgot to write down {d}, that was {n} | Add {n} of practice for {d} ; Enter {n} in the practice diary for {d}
+is {p} getting anywhere with {x}? | What is the progress of {p} in {x}? ; What did the teacher write about {p}?
+is {p} practising at all? she says yes | How much has {p} practised? ; What is in the practice diary of {p}?
+for next time: {q} | Enter homework for the next lesson: {q} ; Add a lesson note: {q}
+{p} should play {x} up to bar {n} | Enter homework for {p}: {x} up to bar {n} ; Assign {x} to {p}
+two of mine are with you now, is there a discount? | Is there a sibling discount? ; How much do lessons cost for two children?
+we're away all summer, no lessons then | Pause the lessons in the summer ; Cancel the lessons in the summer holidays
+after the summer we won't carry on with {x} | Cancel the lessons in {x} after the summer ; Give notice for the lessons in {x}
+roads are icy, could {p} and I do it by video? | Change my next lesson with {p} to an online lesson ; Hold the lesson with {p} by video
+where do I click to get into the video lesson? | Where is the link to my online lesson? ; How do I join the online lesson?
+me and two friends, could we learn together? | Is there a group lesson for three people? ; How much does a group lesson cost?
+{p} is tired of always playing alone | Register {p} for a band ; Show bands and ensembles ; Register {p} for the orchestra
+can I join the choir if I can't read music? | What are the requirements for the choir? ; Can beginners join the choir?
+need somewhere to play, the neighbours are complaining | Book a practice room ; Reserve a practice room
+is the room with the piano free at {t}? | Is a practice room with a piano free at {t}? ; Which practice rooms are free at {t}?
+# 8. Events and tickets: concerts, museums, cinemas
+we fancy going to {x} on {d} | Show tickets for {x} on {d} ; Book tickets for {x} on {d} ; Search for {x} on {d}
+there'll be {n} of us for {x} | Choose {n} tickets for {x} ; Reserve {n} seats for {x} ; Change the number of tickets to {n}
+anything good on this weekend? | Which events are on this weekend? ; What is on this weekend?
+what's on at the pictures on {d}? | Which films are showing on {d}? ; What is the cinema programme on {d}?
+what time is {x} on tonight? | When is {x} showing tonight? ; What are the showtimes of {x} today?
+is {x} still running or have I missed it? | Is {x} still showing? ; Until when is {x} showing?
+can you still get into {x}? | Are there tickets left for {x}? ; Is {x} sold out?
+{x} is sold out, just my luck | Join the waiting list for {x} ; Set a ticket alert for {x} ; Show other dates for {x}
+not right at the front, I get a stiff neck | Choose seats further back ; Change my seats to a row further back
+{n} together, on the aisle because of his leg | Choose {n} adjacent seats on the aisle ; Select aisle seats
+{x}, not {y}, I clicked the wrong one | Choose {x} instead of {y} ; Change my selection from {y} to {x}
+{p} uses a wheelchair | Book a wheelchair space for {p} ; Show accessible seats
+can you get into {y} without stairs? | Is {y} accessible? ; Does {y} have step-free access?
+our babysitter let us down, {x} is off for us | Return my tickets for {x} ; Cancel my booking for {x} ; Resell my tickets for {x}
+we're ill, somebody else can have our tickets for {x} | Resell my tickets for {x} ; Transfer my tickets for {x} ; Offer my tickets for {x}
+{p} is going to {x} instead of me | Transfer my ticket for {x} to {p} ; Change the name on the ticket to {p}
+{d} would suit us better than what's on the tickets | Rebook my tickets to {d} ; Change the date of my tickets to {d}
+the train's late, we'll miss our slot at {t} | Change my time slot at {t} ; Book a later entry time
+the tickets never came, I looked in the junk mail too | Resend my tickets ; Show my tickets ; Contact customer service
+I'm standing at the door and can't find the ticket | Show my ticket ; Open the QR code of my ticket
+I have no printer, is the telephone enough? | Can I show my ticket on my phone? ; Is a mobile ticket accepted?
+{p} has no phone, so I need it on paper | Print the ticket for {p} ; Download the ticket as a PDF
+{x} got called off, what about my money? | How do I get a refund for {x}? ; What happens to my tickets for {x}?
+is {x} really on, in this weather? | Does {x} take place? ; Is {x} cancelled?
+when do they let you in at {x}? | When do the doors open for {x}? ; When does admission start for {x}?
+how long does {x} go on? last train's at {t} | How long is {x}? ; When does {x} end?
+what's the cheapest way into {x}? | How much is the cheapest ticket for {x}? ; What are the ticket prices for {x}?
+{m} a head, more than that is not on | Show tickets up to {m} ; Filter the tickets up to {m} ; Set the maximum price to {m}
+I'm over {n}, do I get it cheaper? | Is there a discount for seniors? ; How much is the reduced ticket?
+our little one is {n}, does he need a ticket? | Do children aged {n} need a ticket? ; What is the price for children?
+can I take a {n} year old to {x} or is it too scary? | What is the age rating of {x}? ; Is {x} suitable for children aged {n}?
+my colleagues gave me a voucher when I left | Redeem my voucher ; Enter my voucher code
+no idea what to give {p}, maybe an evening at the theatre | Show gift vouchers ; Buy a gift voucher for the theatre
+shout as soon as {x} goes on sale | Set a ticket alert for {x} ; Set a reminder for the ticket sale of {x}
+from when can I buy tickets for {x}? | When does the ticket sale for {x} start? ; When is the presale for {x}?
+does {p} come to {y} this year? | When does {p} play in {y}? ; Are there concerts by {p} in {y}?
+I've loved {p} since I was fifteen | Follow {p} ; Add {p} to my favourites ; Show concerts by {p}
+isn't there a day when the museum costs nothing? | When is admission free? ; On which day is entry to the museum free?
+we'd be at the museum on {d}, are they open? | What are the opening hours of the museum on {d}? ; Is the museum open on {d}?
+how long is this queue going to take? | What is my position in the queue? ; How long is the waiting time?
+how much longer is {x} hanging there? | Until when is the exhibition {x} open? ; When does the exhibition {x} end?
+we'd like somebody to show us round, {n} people | Book a guided tour for {n} people ; Request a group tour for {n} people
+one of those things for the ear, in {x} please | Reserve an audio guide in {x} ; Choose {x} as the audio guide language
+class trip to {x}, {n} pupils, two teachers | Book a school group visit to {x} for {n} pupils ; Request a group booking for {x}
+we go every other week, single tickets are silly | Show annual passes ; Buy an annual pass ; Become a member
+not dubbed please, I want the real voices | Show films in the original version ; Filter the films by original language
+3D gives me a headache | Show 2D screenings ; Filter the screenings by 2D
+has {x} got subtitles? my husband is hard of hearing | Is {x} shown with subtitles? ; Which screenings of {x} have subtitles?
+where do we leave the car at {y}? | Where can I park at {y}? ; Is there a car park at {y}?
+{n} of us, cheapest ones, don't care where we sit | Choose {n} of the cheapest tickets ; Sort the tickets by price ; Choose the best available seats for {n} people
+will they let me in at {x} with a rucksack? | Are bags allowed at {x}? ; Is there a cloakroom at {x}?
+my firm pays for it and wants a proper bill | Download the invoice ; Request an invoice with the company address ; Show my receipt
+only {n} of us after all | Change the number of tickets to {n} ; Reduce the booking to {n} people
+{p} wants to come too now | Add a ticket for {p} ; Add another ticket to my booking
+can't stand for three hours with my back | Choose seated tickets ; Change from standing to seated tickets
+keep them for me, I'll pay at the door | Reserve the tickets ; Choose payment at the box office
+{x} must still be under my seat at {y} | Report {x} as lost at {y} ; Contact {y} about {x} ; Open the lost property page
+{x} was wonderful, everyone should see it | Write a review of {x} ; Rate {x} ; Recommend {x}
+did the booking for {x} go through? | Is my booking for {x} confirmed? ; What is the status of my order for {x}?
+which seats have we got? | Which seats did I book? ; What are my seat numbers?
+{x} on {d}, I mustn't forget that | Add {x} to my calendar on {d} ; Set a reminder for {x} on {d}
+I don't live in {y} any more, stop the mails | Unsubscribe from the newsletter ; Change my city
+something for the kids when it rains, near {y} | Show indoor events for children near {y} ; Search for family events near {y}
+my parents are here on {d}, they like {x}, nothing planned yet | Search for {x} on {d} ; Show events on {d}
+it threw me out while I was paying for {x} | Check whether my order for {x} was completed ; Show my orders ; Return to the basket
+pressed the button twice, now I've got {n} instead of two | Cancel the extra tickets ; Return the tickets I bought twice ; Contact customer service
+is it possible to look at the paintings without a group, please? | Can I visit the exhibition without a guided tour? ; Which tickets are there without a guided tour?
+if something comes up, do I get my money back? | Can I cancel my tickets? ; What are the cancellation terms?

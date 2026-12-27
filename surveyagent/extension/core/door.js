@@ -68,6 +68,8 @@
   const parse = globalThis.gbxParseTask;
   // "Buy it when the price is below 40": the moment belongs to the order, so the sentence stays in one piece ("Tell me when ..." is a watch and not this)
   globalThis.gbxParseTask = text => {
+    // "Hello! Would you be so kind as to ... ? Thank you very much.": what is said out of politeness is no part of the order (core/courtesy.js)
+    { const c = globalThis.gbxCourtesy ? gbxCourtesy(text) : text; if (c !== text && String(c).trim() && String(c).trim() !== String(text || '').trim()) { const l = gbxParseTask(c); if (l.length && l.every(s => s.type !== 'unknown')) return l.length === 1 && l[0].type === 'mission' ? [{...l[0], text: String(text).replace(/\s+/g, ' ').trim().slice(0, 160)}] : l; } }
     // "..., but do not send it": this is said about the whole order and is no step of its own (core/plain.js). Everything is done up to the last button.
     // "... but ask me before you send it": engine.js asks (permit); what is left is the order
     { const a = globalThis.gbxAskFirst && gbxAskFirst(text); if (a) return gbxParseTask(a.text); }

@@ -1,0 +1,537 @@
+# 1. Shopping lists, pantry, cooking and meal plans
+We have run out of {x} | Add {x} to the shopping list ; Mark {x} as used up ; Remove {x} from the pantry
+mum, {x} is gone again and it wasn't me | Add {x} to the shopping list ; Mark {x} as used up
+somebody finished {x} and put the empty box back | Mark {x} as used up ; Remove {x} from the pantry ; Add {x} to the shopping list
+down to the last {n} of {x} | Set the stock of {x} to {n} ; Add {x} to the shopping list
+there's no {x} in the house and I wanted to bake {y} | Add {x} to the shopping list ; Mark {x} as used up
+got {x} on the way home, nobody else needs to go | Tick off {x} on the shopping list ; Mark {x} as bought ; Add {x} to the pantry
+don't buy {x}, the cupboard is full of it | Remove {x} from the shopping list ; Mark {x} as in stock
+{x} is already in my trolley | Tick off {x} on the shopping list ; Mark {x} as bought
+{n} {x}, not half a dozen | Change the quantity of {x} to {n}
+there will be {n} of us at the table on {d} | Set the number of servings on {d} to {n} ; Change the number of people for {d} to {n}
+{p} is staying for dinner on {d}, so one more plate | Add one serving on {d} ; Increase the servings on {d} by one
+we're eating at my mum's on {d} | Mark {d} as eating out ; Skip dinner on {d} ; Remove the meal planned for {d}
+{x} won't last past {d}, it needs using up | Plan a meal with {x} before {d} ; Find recipes with {x} ; Set the best-before date of {x} to {d}
+{p} can't have {x}, he swells up like a balloon | Add {x} to the allergies of {p} ; Exclude {x} from recipes
+My doctor says no more {x} for me | Exclude {x} from recipes ; Add {x} to the foods to avoid ; Show recipes without {x}
+the kids spat {x} out, never again | Mark {x} as disliked ; Rate {x} with one star ; Remove {x} from the meal plan
+{x} was gorgeous, hang on to that recipe | Save {x} to favourites ; Rate {x} with five stars ; Add {x} to the cookbook
+no time for {x} on {d}, I'm stuck at work till late | Move {x} to another day ; Replace {x} on {d} with a quick recipe
+let's have {x} on {d} and {y} some other time | Plan {x} for {d} ; Replace {y} with {x} on {d} ; Move {y} to another day
+cooked far too much {x}, {n} went in the freezer | Add {n} of {x} to the freezer ; Move {x} to the freezer
+I've got {x} thawing on the side for tonight | Plan {x} for tonight ; Remove {x} from the freezer
+it says {d} on the lid of {x} | Set the best-before date of {x} to {d} ; Set the expiry date of {x} to {d}
+had to bin {x}, it was growing fur | Mark {x} as thrown away ; Remove {x} from the pantry
+{p} is doing the big shop, he'll need to know what's missing | Share the shopping list with {p} ; Assign the shopping list to {p}
+{p} won't touch {x}, can we make it without | Leave {x} out of the recipe ; Add {x} to the dislikes of {p}
+It's only me tonight and this recipe feeds a family | Set the servings to 1 ; Reduce the recipe to one serving
+training till {t} on {d}, can't cook | Skip dinner on {d} ; Plan leftovers for {d} ; Find a quick meal for {d}
+still half a pot of {x} from last night | Add {x} to the leftovers ; Plan {x} as leftovers for tonight
+I want to make {x} but haven't got a thing for it | Add the ingredients for {x} to the shopping list
+I wrote {x}, what I meant was {y} | Replace {x} with {y} on the shopping list ; Rename {x} to {y}
+{p} always brings the wrong {x}, it has to say {q} | Add the note {q} to {x}
+not paying {m} for {x}, they can keep it | Remove {x} from the shopping list
+we get through {x} like water, every single week | Add {x} to the weekly shopping list ; Mark {x} as a staple ; Repeat {x} every week
+my gran's {x} isn't in here, somebody ought to write it down | Add a new recipe for {x} ; Create the recipe {x}
+Excuse me, I only see cups, in my country we cook with grams | Show the quantities in grams ; Switch to metric units
+got the lot, off to the till now | Mark all items as bought ; Tick off everything on the shopping list
+{p} has a school trip on {d} and needs sandwiches | Plan a packed lunch for {p} on {d} ; Add sandwiches to {d}
+{x} just went in the oven, shout in {n} | Start a timer for {n} ; Set a timer for {x}
+no idea what to cook all week, surprise me | Create a meal plan for this week ; Suggest meals for this week
+we do the shopping on {d} this week because of the holiday | Move the shopping day to {d} ; Set the shopping day to {d}
+{x} is for the old lady next door, keep it apart from ours | Create a separate shopping list ; Move {x} to a separate list
+btw we're all veggie since {d} | Set the diet to vegetarian ; Show vegetarian recipes
+nothing from the oven please, ours has packed up | Filter by recipes without an oven ; Show recipes without baking
+what's for tea tonight | What is planned for dinner tonight? ; Which meal is on today?
+is there {x} at home or must I stop at the shop | Is {x} in the pantry? ; How much {x} is left? ; Is {x} on the shopping list?
+who's at the stove on {d} and what are we getting | Who is cooking on {d}? ; What is planned for {d}?
+how long does {x} want in the oven | What is the baking time for {x}? ; How long does {x} take in the oven?
+any {y} in {x}? {p} would end up in hospital | Does {x} contain {y}? ; What are the ingredients of {x}?
+did {p} put anything on the list | What did {p} add to the shopping list? ; Which items on the shopping list are from {p}?
+what's about to go off in that fridge | Which items expire soon? ; What is close to its best-before date?
+all I've got is {x} and {y}, what does that make? | Which recipes use {x} and {y}? ; What can I cook with {x} and {y}?
+how many mouths does {x} feed | How many servings does {x} make? ; How many people is {x} for?
+can't get {x} here, what else would do the trick? | What can I use instead of {x}? ; What is a substitute for {x}?
+can I just stick {x} in the freezer | Can {x} be frozen? ; How long does {x} keep in the freezer?
+what was that nice thing with {x} we ate on {d} | Which recipe with {x} did I cook on {d}? ; Which meal was on {d}?
+how much {x} do I boil if we're {n} | How much {x} is needed for {n} people? ; What is the amount of {x} for {n} servings?
+what will this list come to at the till | What is the estimated total of the shopping list? ; How much will the shopping list cost?
+is {x} very fattening | How many calories does {x} have? ; What are the nutrition facts for {x}?
+where on earth did I put the recipe for {x} | Where is the recipe for {x}? ; Is {x} in my saved recipes?
+do I soak {x} overnight or just boil it | Does {x} need soaking? ; How is {x} prepared? ; What are the steps for {x}?
+onions are in the pan, now what | What is the next step? ; Which step comes after the onions?
+has anybody bought {x} already or shall I | Has {x} been bought? ; Is {x} ticked off on the shopping list?
+starving, what can be on the table in {n} | Which recipes take less than {n}? ; What can I cook in {n}?
+Is it allowed for {p} to eat {x} with her sugar illness? | Is {x} suitable for diabetics? ; How much sugar is in {x}?
+will what's left of {x} stretch to {y} | Is there enough {x} for {y}? ; How much {x} is in the pantry? ; How much {x} does {y} need?
+
+# 2. Food delivery, restaurants and table bookings
+nobody feels like cooking tonight | Show restaurants that deliver ; Show takeaways nearby ; Order food for tonight
+same food as last {d}, the whole lot | Reorder the order from {d} ; Repeat the last order
+the usual from {y}, they know what I have | Reorder from {y} ; Repeat the last order from {y}
+the food turned up stone cold | Report cold food ; Report a problem with the order ; Ask for a refund
+they forgot {x}, and the bag was stapled shut | Report {x} as missing ; Report a missing item ; Ask for a refund for {x}
+I've got somebody else's {x} here, mine was {y} | Report a wrong item ; Report {x} as wrong item ; Report {y} as missing
+it's gone {t} and the kids are still waiting for their dinner | Track the order ; Report a late delivery ; Contact the courier
+the driver is ringing at the wrong house, we're at {y} | Contact the courier ; Change the delivery address to {y}
+doorbell's dead, he'll have to knock | Add the delivery note please knock ; Add delivery instructions
+the rider ought to know {q} | Add the delivery note {q} ; Send the courier the message {q}
+we're not at home but at {y}, bring the food there | Change the delivery address to {y} ; Deliver to {y}
+no need to drive it over, I'll walk by at {t} and fetch it | Change to pick-up ; Pick up the order at {t} ; Choose collection at {t}
+{p} is coeliac, so careful with the bread and the sauce | Show gluten-free dishes ; Filter by gluten-free ; Add the note gluten-free for {p}
+I pick {x} out every time, they needn't put it in | Remove {x} from the dish ; Add the note without {x}
+could they be a bit generous with {x} | Add extra {x} ; Add {x} as an extra
+nothing too spicy, {p} is only four | Choose mild ; Show mild dishes ; Show the children's menu
+we'll be {n} at the restaurant after all | Change the number of guests to {n} ; Change the booking to {n} people
+the table on {d} won't work, something's come up | Change the date of the booking ; Cancel the booking for {d} ; Move the booking to another day
+stuck in traffic, we won't be at the restaurant before {t} | Change the booking to {t} ; Tell the restaurant that we arrive at {t}
+{p} turns sixty on {d} and we'd like to eat somewhere special | Find a restaurant for {d} ; Book a table for {d} ; Add the note birthday to the booking
+if it stays dry we'd sooner eat outside | Request an outside table ; Choose the terrace ; Add the request outdoor seating
+there's a baby with us, he can't sit on a normal chair yet | Request a high chair ; Add a high chair to the booking
+my mother is in a wheelchair, stairs are no good | Request a wheelchair-accessible table ; Filter by step-free access ; Add a note to the booking
+{y} is full, put us down in case somebody drops out | Join the waiting list for {y} ; Add me to the waiting list at {y}
+{n} of us, {d}, around {t}, hungry and loud | Book a table for {n} on {d} at {t} ; Find a table for {n} on {d} at {t}
+we're staying in on {d}, somebody else can have our table | Cancel the booking for {d} ; Cancel the table on {d}
+Good evening, I would like to come to eat with my family, we are {n} | Book a table for {n} ; Find a table for {n} people
+best meal in years, {y} deserves to hear it | Write a review for {y} ; Rate {y} with five stars
+ate from {y} once and never again | Rate {y} with one star ; Hide {y} ; Remove {y} from favourites
+poor lad cycled through the rain, he can have {m} on top | Add a tip of {m} ; Tip the courier {m}
+there was a flyer in the letterbox with a pizza code, {q} | Apply the voucher {q} ; Enter the promo code {q} ; Redeem the code {q}
+oh no, pressed order too soon | Cancel the order ; Change the order
+we're each paying for our own pizza | Split the bill ; Pay separately ; Start a group order
+board meeting {d}, {n} people, two vegetarians, lunch is on us | Start a group order for {d} ; Order catering for {n} people on {d} ; Show vegetarian dishes
+{p} fancies {x} and I'll have {y} | Add {x} to the order ; Add {y} to the order
+food's sorted but we've nothing to drink with it | Add drinks to the order ; Show drinks
+we've had pizza three times this week, anything but that | Filter by cuisine ; Show restaurants without pizza
+put the bag on the step, the baby's asleep | Leave the order at the door ; Choose contactless delivery ; Add the delivery note do not ring
+we're at football till {t}, dinner can't come before that | Schedule the delivery for {t} ; Set the delivery time to {t} ; Order for later
+no plastic forks, we've got our own | Choose no cutlery ; Leave out the cutlery
+please not the table by the toilets again | Add a seating request to the booking ; Request another table ; Request a quiet table
+{y} was lush, gotta remember that place | Add {y} to favourites ; Save {y}
+only {m} left till payday but we still want a takeaway | Show dishes up to {m} ; Show cheap restaurants ; Show deals
+my daughter normally does this for me, I'd like some soup by {t} | Search for soup ; Add soup to the order ; Set the delivery time to {t}
+where's my dinner, it's been an hour | Where is my order? ; When will my order arrive?
+is the driver nearly here with the food | How far away is the courier? ; When will my order arrive?
+does {y} still cook at {t} | Is {y} open at {t}? ; Until when is the kitchen of {y} open?
+who on earth still delivers at this hour | Which restaurants deliver now? ; Which restaurants are open now?
+what do they want for bringing the food round | What is the delivery fee? ; How much does delivery cost?
+just one soup, or is that too little for them to come? | What is the minimum order? ; Is there a minimum order value?
+would {y} drive out as far as us | Does {y} deliver to my address? ; What is the delivery area of {y}?
+is there anything vegan at {y} besides salad | What is vegan on the menu of {y}? ; Does {y} have vegan dishes?
+what's actually in {x}, I've got a nut allergy | Does {x} contain nuts? ; What are the ingredients of {x}? ; Which allergens are in {x}?
+any chance of a table for {n} tonight | Is a table for {n} free tonight? ; When is a table for {n} available?
+where was it again that we're eating on {d} | Where is the table booked on {d}? ; Which booking do I have on {d}?
+can the dog come along to {y} | Are dogs allowed at {y}? ; Is {y} dog-friendly?
+is it dear, eating at {y} | What are the prices at {y}? ; How expensive is {y}?
+{y}, any good? what do people say | What are the reviews of {y}? ; How is {y} rated?
+somewhere to leave the car when we eat at {y}? | Is there parking at {y}? ; Where can I park near {y}?
+did they take the money for that pizza twice | Was I charged twice? ; What was charged for my order?
+will they give our table away if we're late | How long is the table held? ; What is the policy for late arrivals?
+me and my brothers only eat halal, is {y} ok | Is {y} halal? ; Does {y} have halal food?
+have they even started cooking our order | Is my order being prepared? ; What is the status of my order?
+do we get fined if we don't turn up for dinner | Is there a no-show fee? ; What is the cancellation fee?
+what has {y} got on today, soup and so on | What is the dish of the day at {y}? ; What is on the menu of {y} today?
+does {y} take cards or must I bring notes | Which payment methods does {y} accept? ; Can I pay by card at {y}?
+
+# 3. Online shops: cart, orders, returns, sizes, wish lists
+{x} is too tight round the shoulders | Exchange {x} for a larger size ; Return {x} ; Start a return for {x}
+I look like a tent in {x} | Exchange {x} for a smaller size ; Return {x}
+Hello, I made an error, {x} must be one number bigger | Exchange {x} for a larger size ; Change the size of {x}
+{x} is bright green in real life, I'm not wearing that | Return {x} ; Start a return for {x} ; Exchange {x} for another colour
+opened the box and {x} was cracked | Report {x} as damaged ; Return {x} ; Ask for a refund for {x}
+got a stranger's shoes in the parcel instead of {x} | Report a wrong item ; Report {x} as missing ; Contact customer service
+changed my mind about {x}, take it out again | Remove {x} from the cart ; Remove {x} from the basket
+I'll have to sleep on {x} before I buy it | Save {x} for later ; Add {x} to the wish list
+{x} will have to wait till payday | Move {x} to the wish list ; Save {x} for later
+if {x} ever drops below {m} I'm having it | Set a price alert for {x} at {m} ; Notify me when {x} costs less than {m}
+{x} is sold out in my size, typical | Notify me when {x} is back in stock ; Set a stock alert for {x}
+why is {x} in my basket twice | Change the quantity of {x} to 1 ; Remove one {x} from the cart
+I clicked too often, just the one {x} please | Change the quantity of {x} to 1
+{n} of {x}, one for every cousin | Change the quantity of {x} to {n} ; Add {n} of {x} to the cart
+sent {x} back on {d} and still haven't seen my money | Show the status of the return ; Check the refund for {x} ; Contact customer service
+the tax office wants the paper for {x} | Download the invoice for {x} ; Show the invoice for {x}
+we've moved, {x} mustn't go to the old flat | Change the delivery address ; Add a new address ; Change the delivery address for {x}
+my little boy got hold of the tablet and ordered {x} | Cancel the order for {x} ; Show the order for {x}
+I'm a {n} everywhere else but these come up small | Choose a size larger than {n} ; Show the size guide
+{p} has feet like boats, {n} at least | Filter by size {n} ; Choose size {n}
+I've got {m} for {x} and not a penny more | Show {x} under {m} ; Filter {x} by price up to {m} ; Set the maximum price to {m}
+it says {q} on the back of the gift card | Redeem the gift card {q} ; Enter the voucher code {q}
+{x} packed up after two weeks | Report {x} as faulty ; Make a warranty claim for {x} ; Return {x}
+let me speak to a real person, this order is going nowhere | Contact customer service ; Start a chat ; Request a call back
+no hurry with {x}, {d} is early enough | Choose standard delivery ; Set the delivery date to {d}
+the wedding is on {d} and I still have nothing to wear | Show occasion wear ; Filter by delivery before {d} ; Choose express delivery
+{x} in {y} would go better with my curtains | Choose {x} in {y} ; Change the colour of {x} to {y} ; Select the colour {y}
+I don't want your offers in my inbox every morning | Unsubscribe from the newsletter ; Turn off marketing emails
+that's everything, where do I put my money | Go to checkout ; Proceed to checkout ; Open the cart
+take it all out of the basket, I'm starting over | Empty the cart ; Remove all items from the cart
+I only pay when I've seen {x} with my own eyes | Choose payment on invoice ; Choose cash on delivery ; Pay after delivery
+{m} in one go is too much for me | Choose payment in instalments ; Pay in instalments
+{x} looks nothing like the photo, don't fall for it | Write a review for {x} ; Rate {x} with one star ; Return {x}
+ever so pleased with {x}, my husband wants one too | Write a review for {x} ; Rate {x} with five stars ; Add {x} to the cart
+something like {x} but not so dear | Show cheaper alternatives to {x} ; Show similar items to {x}
+can't make up my mind, {x} or {y} | Compare {x} with {y} ; Show {x} and {y} side by side
+nobody's home all day, I'd rather fetch {x} from the shop | Choose click and collect ; Choose store pick-up ; Deliver {x} to the store
+ordered {x} in two sizes to be safe, one goes back | Return one {x} ; Start a return for {x} ; Create a return label for {x}
+I need that sticker for the box, {x} is going back | Print the return label for {x} ; Create a return label for {x}
+{x} again please, the old pair is finished | Buy {x} again ; Reorder {x} ; Show the last order of {x}
+my card ran out, the new one came in the post today | Update the payment method ; Add a new card ; Change the expiry date of the card
+omg only two left of {x}, need it | Add {x} to the cart ; Go to checkout
+new colleague starts on {d}, left-handed, still no mouse | Search for a left-handed mouse ; Filter by delivery before {d}
+{p} uses this account too and mustn't see I bought {x} | Hide the order for {x} ; Archive the order for {x}
+I'd rather have money than a voucher for {x} | Request a refund for {x} ; Choose refund to the original payment method
+has {x} left your warehouse yet | Has {x} been shipped? ; What is the status of the order for {x}?
+when's {x} going to turn up | When will {x} be delivered? ; What is the delivery date of {x}?
+how long have I got to send {x} back | Until when can I return {x}? ; What is the return period for {x}?
+do I have to pay the postage when it goes back? | Is the return free? ; Who pays for the return shipping?
+did you lot get my parcel with {x} back | Has my return of {x} arrived? ; What is the status of the return for {x}?
+I'm {n} at home, what's that in your sizes | Which size matches {n}? ; What is size {n} in EU sizes?
+how do {x} come up, big or small? | Is {x} true to size? ; Does {x} run small? ; How does {x} fit?
+do they do {x} in {y} as well | Is {x} available in {y}? ; Which variants of {x} are there?
+can I throw {x} in the washing machine | Can {x} be machine washed? ; What are the care instructions for {x}?
+what's {x} made of, wool gives {p} a rash | What is the material of {x}? ; Does {x} contain wool?
+am I there yet with the free delivery | Is my order above the free delivery limit? ; How much is missing for free delivery?
+wasn't {x} cheaper last week | What was the price of {x} last week? ; Has the price of {x} changed?
+what have I got in my basket so far | What is in my cart? ; What is the total of my cart?
+is it too late to change where {x} goes | Can the delivery address for {x} still be changed? ; Has {x} been shipped?
+will {x} go on {y} or do I need the other kind | Is {x} compatible with {y}? ; Does {x} fit {y}?
+if {x} breaks, who pays, and for how long | How long is the warranty on {x}? ; What does the warranty on {x} cover?
+did the {m} go through or must I pay again | Was the payment of {m} successful? ; Was {m} charged?
+what did I give for {x} back then | What did I pay for {x}? ; What was the price of {x} in my order?
+anyone with long arms bought {x}? sleeves ok? | What do the reviews say about {x}? ; How long are the sleeves of {x}?
+is {x} the real thing or a copy | Is {x} original? ; Who is the seller of {x}?
+when will you have {x} on the shelf again | When is {x} back in stock? ; Is {x} in stock?
+there's {m} from you on my bank statement, what for? | Which order is the charge of {m} for? ; What was charged on my card?
+
+# 4. Second-hand market places: ads, offers, pick-up
+{x} is only gathering dust in the garage | Create an ad for {x} ; Sell {x} ; Give {x} away
+we've got a new sofa, so {x} can go to a good home | Create an ad for {x} ; Give {x} away ; Sell {x}
+barely wore {x}, first one with {m} in his hand gets it | Create an ad for {x} ; Set the price of {x} to {m} ; Sell {x} for {m}
+{p} picked {x} up last night, it's gone | Mark {x} as sold ; Mark {x} as picked up ; Deactivate the ad for {x}
+nobody's biting on {x}, make it {m} | Lower the price of {x} to {m} ; Change the price of {x} to {m}
+{m} for {x} and I won't haggle | Set the price of {x} to {m} ; Mark the price as fixed ; Turn off offers for {x}
+I'd go down as far as {m} for {x}, not lower | Set the lowest price for {x} to {m} ; Decline offers below {m} ; Allow offers for {x}
+promised {x} to {p}, she's coming on {d} | Reserve {x} for {p} ; Mark {x} as reserved ; Arrange pick-up with {p} on {d}
+{p} never turned up for {x}, so it's free again | Cancel the reservation for {p} ; Mark {x} as available ; Remove the reservation on {x}
+would he part with {x} for {m}, do you think | Make an offer of {m} for {x} ; Send the seller an offer of {m}
+{p} is offering {m}, fine by me | Accept the offer of {m} from {p} ; Accept the offer from {p}
+{m} for {x} is an insult | Decline the offer of {m} ; Make a counter-offer for {x}
+{p} and I could meet in the middle at {m} | Make {p} a counter-offer of {m} ; Send {p} an offer of {m}
+whoever carries {x} down the stairs can have it for nothing | Give {x} away ; Create a free ad for {x} ; Set the price of {x} to free
+I'm not running to the post with {x}, they must come and get it | Set {x} to pick-up only ; Turn off shipping for {x}
+forgot to say there's a scratch on {x} | Edit the description of {x} ; Add a scratch to the description of {x} ; Edit the ad for {x}
+{x} is upside down in the picture | Rotate the photo of {x} ; Replace the photo of {x} ; Edit the photos of {x}
+my wife wants to keep {x} after all | End the ad for {x} ; Deactivate the ad for {x} ; Delete the ad for {x}
+this buyer wants my bank password, smells fishy | Report the user ; Report the message as suspicious ; Block the user
+{p} keeps sending me nasty messages | Block {p} ; Report {p} ; Mute {p}
+{p} needs {x}, used is fine, {m} at most | Search for used {x} up to {m} ; Save the search for {x} ; Post a wanted ad for {x}
+if anybody round here ever sells {x}, I want to be first | Save the search for {x} ; Set a search alert for {x} ; Notify me of new ads for {x}
+I work till {t}, can't fetch {x} any sooner | Propose pick-up at {t} ; Change the pick-up time to {t} ; Message the seller of {x}
+the buyer can come and get it on {d}, after {t} | Propose pick-up on {d} at {t} ; Offer a pick-up appointment on {d} at {t} ; Reply to the buyer
+the ad ran out but {x} is still standing here | Renew the ad for {x} ; Extend the ad for {x} ; Republish the ad for {x}
+{x} has slipped down to page nine, no one will ever see it | Bump up the ad for {x} ; Renew the ad for {x} ; Move the ad for {x} to the top
+{p} paid straight away and even brought cake | Rate {p} with five stars ; Write a review for {p}
+no money, I'd swap {x} for {y} | Offer {x} in exchange for {y} ; Set {x} to swap ; Add {y} as wanted in exchange
+my ads still say the old town, we live in {y} now | Change the location to {y} ; Change the location of the ads to {y}
+{x} and {y} belong together, nobody gets just one | Create one ad for {x} and {y} ; Sell {x} and {y} as a set
+notes in my hand when he takes {x}, none of that app business | Accept cash only ; Set the payment method to cash
+{x} for {m}? deal, I'm in | Buy {x} for {m} ; Reserve {x} ; Message the seller of {x}
+Good day, {x} is interesting for me, I can come with car | Message the seller of {x} ; Ask whether {x} is still available ; Arrange pick-up of {x}
+keep half an eye on {x}, I'm not sure yet | Add {x} to the watch list ; Save {x} to favourites
+the flat has to be empty by {d}, everything must go | Set the end date of the ads to {d} ; Create a house clearance ad ; Create a moving sale
+everybody asks how big {x} is, it's {n} | Add the size {n} to the ad for {x} ; Edit the description of {x}
+{p} wants to know whether {x} works, and yes it does | Reply to {p} that {x} works ; Answer {p} ; Edit the description of {x}
+bought {x} here, it's dead and the seller's gone quiet | Report a problem with {x} ; Open a dispute for {x} ; Message the seller of {x} ; Request a refund for {x}
+we're on holiday till {d}, can't answer any buyers | Pause the ads until {d} ; Turn on holiday mode until {d} ; Set an automatic reply
+I don't want strangers seeing my phone number in the ad | Hide my phone number ; Remove the phone number from the ad ; Edit the contact details
+{x} is in the wrong drawer, it belongs under {y} | Change the category of {x} to {y} ; Edit the ad for {x}
+I'd rather meet buyers at {y} than have them at my door | Set the meeting point to {y} ; Change the pick-up location to {y}
+van's booked for {d}, {x} weighs {n}, I'm on my own | Ask the seller of {x} for help with carrying ; Arrange pick-up of {x} on {d} ; Message the seller of {x}
+is {x} still up for grabs | Is {x} still available? ; Has {x} been sold?
+has anyone shown any interest in {x} | Are there messages about {x}? ; How many people have viewed {x}? ; Are there offers for {x}?
+did {p} ever write back about {x} | Has {p} replied? ; Is there a new message from {p} about {x}?
+what does {x} go for these days, second-hand | What is the price of used {x}? ; What do similar {x} cost?
+how far would I have to drive for {x} | Where is {x} located? ; How far away is the seller of {x}?
+why can't anybody find my ad for {x} | Is the ad for {x} online? ; What is the status of the ad for {x}?
+can I trust {p} with my money | What are the reviews of {p}? ; How is {p} rated? ; How long has {p} been a member?
+why is {x} so cheap, what's the catch | What is the condition of {x}? ; Does {x} have any defects?
+when was {p} going to come round for {x} | When is the pick-up with {p}? ; When will {p} collect {x}?
+who's flogging {x} round {y} | Which ads for {x} are there near {y}? ; Who sells {x} near {y}?
+do I get the charger with {x} or just the thing itself | Is the charger included with {x}? ; What is included with {x}?
+how long does an ad stay up before it drops off | How long does an ad run? ; When does my ad expire?
+do they take a cut when I sell {x} | What are the selling fees? ; Is it free to sell {x}?
+is {m} for {x} carved in stone | Is the price of {x} negotiable? ; Can I make an offer for {x}?
+would {x} go in a small car | What are the dimensions of {x}? ; How big is {x}?
+{p} has had {x} for a week, where's my money | Has the payment for {x} arrived? ; When will I be paid for {x}? ; Has {p} paid?
+does {x} come from a house with smokers or cats | Is {x} from a smoke-free home? ; Is {x} from a pet-free home?
+have I still got anything for sale on here | Which of my ads are active? ; Do I have active ads?
+who asked for {x} first, I want to be fair | Who wrote first about {x}? ; What is the oldest message about {x}?
+how old is {x} and has it been used much | How old is {x}? ; What is the condition of {x}?
+can {x} go by post, I haven't got a car | Can {x} be shipped? ; What does shipping {x} cost?
+is that a shop selling {x} or somebody like me | Is the seller of {x} private or commercial? ; Who is the seller of {x}?
+
+# 5. Groceries: delivery slots, substitutions, weekly baskets
+I won't be in when the shopping comes on {d} | Change the delivery slot on {d} ; Move the delivery to another day ; Choose another delivery slot
+{d} evening suits us better for the groceries | Change the delivery slot to {d} evening ; Book a delivery slot for {d} evening
+we're all out till {t}, no use bringing the shopping before that | Choose a delivery slot after {t} ; Change the delivery slot to after {t}
+we're at the seaside on {d}, don't bring the weekly box | Skip the box on {d} ; Skip the delivery on {d} ; Pause the weekly box
+the house is empty for {n}, nobody's here to eat the groceries | Pause the deliveries for {n} ; Pause the weekly basket for {n} ; Pause the subscription for {n}
+if they're out of {x} then {y} will do | Allow {y} as a substitute for {x} ; Set {y} as replacement for {x}
+don't you dare give me something else instead of {x} | Do not substitute {x} ; Turn off substitutions for {x}
+got {y} instead of {x} again, who comes up with that | Report a wrong substitution ; Reject the substitute {y} ; Do not substitute {x}
+I'd rather have nothing than the wrong brand | Turn off substitutions ; Do not allow substitutes
+let them pick something similar, I'm not fussy about {x} | Allow substitutions for {x} ; Accept substitutes for {x}
+we never get through all that {x} | Reduce the quantity of {x} in the weekly basket ; Remove {x} from the weekly basket
+{n} of {x} a week is plenty for the two of us | Change the quantity of {x} in the weekly basket to {n}
+if the van isn't packed yet, throw {x} in as well | Add {x} to the order ; Edit the order ; Add {x} to the next delivery
+still got {x} from last time, no need for it this week | Remove {x} from this week's basket ; Skip {x} this week
+every other week would do us, the fridge is bursting | Change the delivery frequency to every two weeks ; Skip the next delivery
+{x} was mouldy when I unpacked it | Report {x} as spoiled ; Ask for a refund for {x} ; Report a problem with {x}
+half of {x} was smashed and the crate was dripping | Report {x} as damaged ; Ask for a refund for {x}
+they charged me for {x} and it never came | Report {x} as missing ; Ask for a refund for {x} ; Report a problem with the invoice
+the delivery man can't find us, it's the green gate round the back | Add delivery instructions ; Update the delivery note ; Contact the driver
+lift's broken, fourth floor, tell the driver I'm sorry | Add the note lift out of order ; Add a delivery note ; Contact the driver
+take the empty crates back with you next time | Return the empty crates ; Add a crate return to the next delivery
+we're drowning in empty bottles here | Add a bottle return ; Return the deposit bottles ; Return empty bottles
+same basket as last week, but {x} can stay in the shop | Reorder last week's basket ; Remove {x} from the basket
+from now on {p} sees to the groceries | Add {p} to the account ; Share the basket with {p} ; Give {p} access to the account
+the shopping has to stay under {m} this week | Set a budget of {m} ; Set the spending limit to {m} ; Show the basket total
+they won't deliver yet, my basket is {m} short | Show items for {m} ; Add items worth {m} to the basket
+hold the veg box, the garden's overflowing | Pause the vegetable box ; Skip the next box
+never {x} in the box again, {p} is allergic | Exclude {x} from the box ; Set an allergy for {x} ; Add {x} to the dislikes
+we've visitors till {d}, double the groceries | Double the basket until {d} ; Increase the quantities until {d} ; Choose the larger box
+organic {x} if they have it, otherwise none at all | Replace {x} with organic {x} ; Filter {x} by organic ; Do not substitute {x}
+I'm at work but {p} can open the door for the groceries | Add {p} as delivery contact ; Name {p} as recipient ; Add a delivery note
+somebody else can have my slot, I'll do the shopping on foot | Release the delivery slot ; Cancel the delivery slot ; Cancel the delivery
+I'm passing the shop on {d} anyway, I can load it up myself | Change to click and collect ; Pick up the order on {d} ; Choose store pick-up on {d}
+that's the lot for this week's shop | Go to checkout ; Review the basket ; Confirm the basket
+Sorry, is possible the man comes a little earlier with the food? | Choose an earlier delivery slot ; Show earlier delivery slots
+can't lift a thing since my operation, kitchen table please | Add the delivery note carry into the kitchen ; Request help with carrying
+{x} ought to come by itself every week, I always forget it | Add {x} to the weekly basket ; Subscribe to {x} ; Repeat {x} every week
+flat's empty from {d}, keys are back, last box was yesterday | Cancel the subscription from {d} ; End the weekly deliveries on {d} ; Stop the weekly box from {d}
+{p} is out of hospital on {d} and there's nothing in her fridge | Book a delivery for {p} on {d} ; Create a basket for {p} ; Add the address of {p}
+I've had a points card for years and it's not in here | Add the loyalty card ; Enter the loyalty card number ; Link the loyalty card
+no plastic bags please, we've got a cupboard full | Choose delivery without bags ; Turn off plastic bags
+{x} is rock hard every time, can they pick a ripe one | Add the note ripe to {x} ; Add a picking note for {x} ; Report a problem with {x}
+when are you lot coming with the groceries | When is my delivery? ; What is my delivery slot?
+could the van still squeeze us in on {d} before {t} | Which delivery slots are free on {d} before {t}? ; Is there a delivery slot on {d} before {t}?
+how late can I still chuck things in the basket | Until when can I change the order? ; When is the order deadline?
+did they have {x} or is it something else again | Was {x} substituted? ; Which items were substituted?
+is {x} in the van on {d} or not | Is {x} in the delivery on {d}? ; Which items come on {d}?
+what have they put in the box this week | What is in this week's box? ; Which items are in the weekly box?
+when is it cheapest to have the shopping brought | Which delivery slot is cheapest? ; How much do the delivery slots cost?
+do your vans even come out to {y} | Do you deliver to {y}? ; Is {y} in the delivery area?
+how did the groceries get to {m} this week | What is on the invoice for this week? ; Why is the total {m}?
+what did we have in the basket last time | What was in the last basket? ; Which items were in the last order?
+is the grocery van stuck or what | Is my delivery delayed? ; Where is my delivery?
+did I pause the weekly box or only dream it | Is the weekly box paused? ; What is the status of my subscription?
+am I over the {m} yet with all this in the basket | Is the basket total above {m}? ; What is the basket total?
+how long does {x} keep once it's delivered | What is the shelf life of {x}? ; What is the best-before date of {x}?
+does it matter if nobody's in when the food comes | What happens if I am not at home? ; Can the delivery be left at the door?
+do you lot drive on {d} or is that a bank holiday | Do you deliver on {d}? ; Is there a delivery on {d}?
+how much did I get back for the empty bottles | How much was the deposit refund? ; What is my deposit credit?
+which days does the van do our street | On which days do you deliver to my address? ; Which delivery days are available?
+have they given me the money back for {x} | Did I get a refund for {x}? ; How much was refunded for {x}?
+why can't I order {x}, it was there yesterday | Is {x} available? ; When will {x} be back in stock?
+what would we save with the smaller box | What does the small box cost? ; What is the price difference between the boxes?
+
+# 6. Parcels and post: sending, tracking, pick-up points
+there was a card through the door, I was in the shower | Arrange a redelivery ; Choose a new delivery date ; Show where my parcel is
+missed the postman by a minute, he can try again {d} | Book a redelivery on {d} ; Change the delivery day to {d}
+{p} next door is always in, leave the parcel there | Deliver to neighbour {p} ; Choose {p} as preferred neighbour ; Leave the parcel with {p}
+not with the neighbours please, we're not on speaking terms | Turn off delivery to neighbours ; Exclude delivery to neighbours
+he can put the parcel in {y}, nobody steals round here | Set {y} as safe place ; Leave the parcel in {y} ; Allow delivery without signature
+I walk past {y} every day, I could pick the parcel up there | Redirect the parcel to {y} ; Choose {y} as pick-up point ; Deliver to {y}
+nobody's home before {d}, that parcel would sit in the rain | Hold the parcel until {d} ; Change the delivery day to {d}
+got a box for {y}, weighs about {n} | Send a parcel to {y} ; Create a shipping label to {y} ; Calculate the postage for {n}
+my printer's dead, how am I supposed to get a label on this | Create a QR code instead of a label ; Choose a mobile label ; Print the label at the shop
+I can't carry this parcel anywhere, somebody must fetch it | Book a collection ; Arrange a pick-up from home ; Book a courier
+the parcel came but {x} inside is in bits | Report a damaged parcel ; File a claim for {x} ; Claim compensation for {x}
+posted it on {d} and nobody has seen that parcel since | Report a lost parcel ; Open an investigation ; Track the parcel
+we get the new keys on {d}, our letters should go to {y} then | Redirect mail to {y} from {d} ; Set up mail forwarding to {y} ; Change my address to {y}
+our letterbox will overflow, we're away till {d} | Hold my mail until {d} ; Pause mail delivery until {d} ; Store my mail until {d}
+there's {m} worth of camera in this parcel, so be careful | Insure the parcel for {m} ; Add insurance of {m} ; Choose insured shipping
+{p} must have it tomorrow morning, whatever the postage | Choose express delivery to {p} ; Choose next-day delivery
+{p} isn't in a hurry for it, a snail could bring it | Choose economy shipping ; Choose the cheapest shipping ; Choose standard delivery
+I want proof that {p} really got the letter | Choose registered mail ; Require a signature ; Add proof of delivery
+I spelt the street wrong on the parcel, it's {y} | Correct the delivery address to {y} ; Change the address to {y}
+{p} gave me this number for the parcel, {q} | Track the parcel {q} ; Add the tracking number {q}
+customs want to know what's in there, it's {x}, {m} or so | Declare {x} with a value of {m} ; Fill in the customs form ; Create a customs declaration for {x}
+ping me the second it's in the locker | Turn on delivery notifications ; Notify me when the parcel is ready for pick-up
+ten messages for one parcel, it's driving me mad | Turn off delivery notifications ; Change the notification settings
+I never ordered this parcel, they can have it back | Refuse the parcel ; Refuse delivery ; Return to sender
+this letter isn't for us, {p} moved out ages ago | Return to sender ; Report that {p} has moved ; Report a wrong delivery
+{p} is going to the post office for me, I'm in bed with flu | Authorise {p} to collect the parcel ; Share the pick-up code with {p}
+can't get to the parcel shop before {d}, don't send it back | Extend the pick-up period until {d} ; Hold the parcel until {d}
+turns out the parcel weighs {n}, more than I put down | Change the weight to {n} ; Create a new label for {n} ; Cancel the label
+{n} christmas cards and not one stamp in the house | Add {n} stamps to the cart ; Print {n} stamps ; Buy {n} stamps
+he threw my parcel over the fence, I saw it | File a complaint ; Report a delivery problem ; Rate the delivery
+it says delivered but there's nothing on my doormat | Report a parcel as not received ; Open an investigation ; Show the proof of delivery
+the shop gave me a square code for {x}, no sticker at all | Show the QR code for the return of {x} ; Drop off the return of {x}
+the office is shut on {d}, nobody can sign for the parcel | Do not deliver on {d} ; Change the delivery day ; Change the delivery address
+the bell says {p}, the postman won't find us otherwise | Add {p} to the address ; Add {p} as care of ; Add a delivery note
+I'll be posting things to {y} a lot, no need to type it each time | Save {y} in the address book ; Add {y} to the address book
+no more adverts through the letterbox, I'm drowning in paper | Stop advertising mail ; Opt out of advertising mail
+I paid for a label and never stuck it on anything | Cancel the label ; Request a refund for the label
+nothing but books in this parcel, that's cheaper, isn't it | Choose the book rate ; Send a book parcel
+{p} moved to {y}, contract's in the envelope, needed by {d} | Send a letter to {p} in {y} ; Choose delivery by {d} ; Choose registered mail
+where has my parcel got to | Where is my parcel? ; What is the status of my shipment?
+yo did somebody nick my parcel or what | Has my parcel been delivered? ; Where is my parcel?
+is that parcel coming today or am I sitting here for nothing | Will my parcel be delivered today? ; When will my parcel be delivered?
+roughly what time does the postman come with it | What is the delivery time window? ; What time will my parcel be delivered?
+what's the postage on {n} to {y} | What does a parcel of {n} to {y} cost? ; What is the postage to {y}?
+somebody signed for my parcel and it wasn't me | Who signed for my parcel? ; Who accepted the delivery?
+which of the neighbours has got my parcel | Which neighbour has my parcel? ; Where was my parcel left?
+is {n} too heavy for the post | What is the maximum weight? ; Can I send a parcel of {n}?
+can I hand in a parcel at {y} or do they only sell newspapers | Can I drop off a parcel at {y}? ; Is {y} a parcel shop?
+I finish work at {t}, can I still get my parcel then | Is the parcel shop open at {t}? ; Until when is the pick-up point open?
+how long do they keep my parcel before it goes back | How long is the parcel held at the pick-up point? ; Until when can I collect the parcel?
+will they want to see my passport when I fetch the parcel | Which ID do I need to collect a parcel? ; What do I need to collect a parcel?
+when's the last day to post something for christmas | What is the last posting date for Christmas?
+where round here can I get rid of a parcel | Where is the nearest parcel shop? ; Where is the nearest drop-off point?
+Please, is {x} permitted in a parcel to {y}? | Can I send {x} to {y}? ; Is {x} allowed in a parcel?
+has {p} had my parcel yet | Has the parcel to {p} been delivered? ; What is the status of the parcel to {p}?
+how long does a letter take to {y} these days | How long does a letter to {y} take? ; What is the delivery time to {y}?
+customs have had my parcel since {d}, do I owe them something | Are customs fees due? ; Why is my parcel held at customs?
+how big can the box be before it costs extra | What are the maximum dimensions? ; Which parcel sizes are there?
+when do they empty the postbox at {y} | When is the post box at {y} emptied? ; What are the collection times at {y}?
+suppose they lose my parcel, what do I get | What is the compensation for a lost parcel? ; How much is my parcel insured for?
+there's no name on this parcel, who sent it | Who is the sender of my parcel? ; What is the address of the sender?
+is the post office doing a half day on {d} | Is the post office open on {d}? ; What are the opening hours of the post office on {d}?
+how many parcels are still on their way, I've lost count | Which parcels are on the way to me? ; How many shipments are in transit?
+is {q} a proper parcel number or is somebody having me on | Is {q} a valid tracking number? ; Where is the parcel {q}?
+which stamp goes on a letter to {y} | What is the postage for a letter to {y}? ; Which stamp do I need for a letter to {y}?
+
+# 7. Pets, plants and garden care
+{x} hasn't touched her bowl since {d} | Book a vet appointment for {x} ; Log loss of appetite for {x} ; Contact the vet
+{x} is scratching himself raw | Book a vet appointment for {x} ; Log a symptom for {x} ; Show flea treatments
+{x} had surgery on {d}, stitches out in {n}, no stairs | Book a vet appointment for {x} in {n} ; Set a reminder for {x} in {n} ; Add a note to the profile of {x}
+{x} has had his breakfast, don't let him fool you | Mark {x} as fed ; Log a meal for {x}
+nobody's walked {x} yet and I'm in meetings till {t} | Find a dog walker for {x} ; Assign the walk with {x} ; Set a reminder at {t} to walk {x}
+been round the lake with {x}, {n}, he's flat out now | Log a walk of {n} with {x} ; Mark the walk with {x} as done
+{x} was {n} on the scales, the little barrel | Log a weight of {n} for {x} ; Update the weight of {x} to {n}
+{x} is due his jabs around {d} | Book a vaccination for {x} ; Set a vaccination reminder for {x} on {d}
+got the worm tablet into {x}, hidden in cheese | Log a worming treatment for {x} ; Mark the medication for {x} as given
+back door was open and {x} is gone | Report {x} as missing ; Create a lost pet alert for {x} ; Contact the microchip register
+{x} is home again, was under the neighbour's shed all along | Mark {x} as found ; End the lost pet alert for {x}
+we fly on {d} and {x} can't come with us | Find a pet sitter for {x} from {d} ; Book pet boarding for {x} from {d}
+we've picked up a kitten, {x} she's called | Add a pet named {x} ; Create a profile for {x}
+{x} passed away on {d}, please no more reminders | Mark {x} as deceased ; Turn off reminders for {x} ; Archive the profile of {x}
+{x} is hanging its head and the soil's like dust | Set a watering reminder for {x} ; Add watering {x} to today's tasks ; Show care tips for {x}
+{x} got a drink this morning, {y} can wait till {d} | Mark {x} as watered ; Postpone watering {y} to {d} ; Move watering {y} to {d}
+it's been tipping down all day, the garden's had enough | Skip watering today ; Mark the garden as watered ; Pause the watering schedule
+they said frost tonight on the radio, my poor geraniums | Set a reminder to bring the plants inside ; Turn on frost alerts ; Show frost protection tips
+roots are coming out the bottom of {x} | Plan repotting {x} ; Set a repotting reminder for {x} ; Show repotting tips for {x}
+too dark for {x} where it was, it's in {y} now | Change the location of {x} to {y} ; Move {x} to {y}
+sticky leaves and tiny flies all over {x} | Identify the pest on {x} ; Diagnose {x} ; Show pest treatment for {x}
+the grass is up to my knees | Plan mowing the lawn ; Add mowing the lawn to today's tasks ; Start the mower
+the neighbours moan about the mower, never before {t} | Set the mowing time to {t} ; Change the mowing schedule
+{x} went in the ground on {d} | Log planting {x} on {d} ; Set the planting date of {x} to {d} ; Add {x} to the garden
+first {x} off the bush this year, a whole {n} | Log a harvest of {n} of {x} ; Add {n} of {x} to the harvest log
+{x} didn't make it through the winter | Mark {x} as dead ; Remove {x} from my plants ; Archive {x}
+{p} has our key and sees to the plants while we're gone | Share the watering schedule with {p} ; Assign the plants to {p} ; Give {p} access
+two scoops left in the bag of {x}, and {y} eats like a horse | Add {x} to the shopping list ; Reorder {x} ; Order {x} for {y}
+vet says {x} must slim, half portions from now on | Halve the food portions for {x} ; Update the feeding plan of {x} ; Set a target weight for {x}
+nobody but {p} is allowed near {x} with scissors | Book a grooming appointment for {x} with {p} ; Choose {p} as groomer for {x}
+{x} goes for other dogs, the sitter had better know | Add the note dislikes other dogs to {x} ; Edit the profile of {x} ; Message the sitter
+I can't take {x} to the vet on {d}, car's in the garage | Change the vet appointment on {d} ; Reschedule the appointment for {x} ; Cancel the vet appointment on {d}
+daily water for {x}? it's a cactus! | Change the watering interval of {x} ; Water {x} less often ; Turn off daily reminders for {x}
+something came up by itself behind the shed, weed or flower? | Identify the plant ; Take a photo to identify the plant ; Upload a photo of the plant
+litter tray's done, you can breathe again | Mark the litter tray as cleaned ; Log a litter change
+new phone, but the chip in {x} still has the old number | Update the phone number for the microchip of {x} ; Update the contact details of {x}
+{x} came into heat on {d}, no walks with male dogs | Log the heat cycle of {x} from {d} ; Add the start of heat on {d} for {x}
+everything on the balcony had its plant food on {d} | Log fertilising on {d} ; Mark all balcony plants as fertilised
+the sprinkler's been running since {t}, that's plenty | Turn off the sprinkler ; Stop the watering ; Change the watering duration
+{x} and {y} had a fight, there's blood on the carpet | Book an urgent vet appointment for {x} ; Contact the emergency vet ; Log an injury for {x}
+bought seeds for {x} and no clue when they go in | Show the sowing time for {x} ; Add {x} to the planting calendar
+we've got {p}'s dog {x} here for a week | Add {x} as a guest pet ; Create a temporary profile for {x}
+when did {x} last get a drop of water | When was {x} last watered? ; What is the watering history of {x}?
+who's thirsty today on the windowsill | Which plants need water today? ; Which tasks are due today?
+has {x} been fed or is he pulling my leg | Has {x} been fed today? ; When was {x} last fed?
+my cat chewed {x}, should I be worried | Is {x} poisonous to cats? ; Is {x} toxic for pets?
+{x} nicked {y} off the table, is that bad for a dog | Is {y} safe for {x}? ; Is {y} harmful to dogs?
+when do we have to be at the vet with {x} | When is the next vet appointment for {x}? ; What time is the vet appointment for {x}?
+which jabs hasn't {x} had yet | Which vaccinations are due for {x}? ; Is the vaccination record of {x} complete?
+can {x} go outside yet or will the frost get it | When can {x} be planted outside? ; Is {x} frost hardy?
+leaves on {x} are going yellow, what am I doing wrong | Why does {x} have yellow leaves? ; What is wrong with {x}?
+does {x} mind standing in full sun | How much light does {x} need? ; Can {x} stand in full sun?
+when do I take the shears to {x} | When should {x} be pruned? ; How do I prune {x}?
+is {x} too fat for his age | Is {x} overweight? ; What is the ideal weight for {x}?
+what does {p} want for looking after {x} for a week | What does {p} cost per week? ; What are the rates of {p} for pet sitting?
+how many of those drops does {x} get, and how often | What is the dosage for {x}? ; How often does {x} need the medication?
+will it rain enough or must I go round with the can | Will it rain today? ; Do the plants need watering today?
+is it too late to sow anything in {d} | What can be sown in {d}? ; Which seeds are for {d}?
+{x} is limping and it's sunday, is any vet open | Which vets are open on Sunday? ; Where is the nearest emergency vet?
+Excuse me, {x} ate chocolate, where is the doctor for animals? | Where is the nearest emergency vet? ; Is chocolate poisonous for {x}?
+do {x} and {y} get along in the same flower bed | Can {x} be planted next to {y}? ; Is {x} a good companion plant for {y}?
+how big will {x} get in the end, my flat is tiny | How tall does {x} grow? ; What is the full size of {x}?
+who pays if {x} bites the postman | Is {x} covered by liability insurance? ; What does the pet insurance of {x} cover?
+how far did {x} drag me round the park today | What distance did I walk with {x} today? ; How long was the walk with {x}?
+is {p} good with animals, have others left their dog there | What are the reviews of {p}? ; How is {p} rated? ; How many pets has {p} looked after?
+are {x} ready for picking or do they want another week | When is {x} ready to harvest? ; How do I know that {x} is ripe?
+
+# 8. Gifts, registries, parties and invitations
+{p} turns {n} on {d} | Create a birthday event for {p} on {d} ; Set a birthday reminder for {p} on {d} ; Add the birthday of {p} on {d}
+we'd love to come to the party | Accept the invitation ; Reply yes to the invitation ; Confirm attendance
+such a shame, we're in {y} the day of the party | Decline the invitation ; Reply no to the invitation
+can't promise for the party yet, depends on the babysitter | Reply maybe to the invitation ; Mark the reply as undecided
+{p} is tagging along to the party, hope that's fine | Add {p} as a plus one ; Add {p} to my reply ; Add {p} to the guest list
+{p} is down with flu, so no party for him | Mark {p} as not attending ; Change the reply of {p} to no ; Remove {p} from the guest list
+{n} of us are coming to the party, the baby doesn't count | Reply with {n} people ; Set the number of guests to {n} ; Confirm attendance for {n}
+they forecast rain for {d}, so the party moves indoors to {y} | Change the location of the party to {y} ; Update the event location to {y} ; Edit the event
+cake's not before {t} now, nobody needs to come earlier | Change the start time to {t} ; Update the event time to {t} ; Edit the event
+{p} has chickenpox, so no birthday party on {d} | Cancel the party on {d} ; Postpone the party ; Change the date of the party
+half of them haven't answered the invitation, typical | Show the guests without a reply ; Send a reminder to the guests without a reply
+{x} for {p} is sitting in my wardrobe, wrapped and all | Mark {x} as bought ; Tick off the gift for {p} ; Mark {x} as wrapped
+leave {x} to me, nobody else needs to get it for them | Reserve {x} ; Mark {x} as taken by me ; Claim {x} on the gift list
+we've been given {x} twice | Return one {x} ; Mark {x} as received ; Remove {x} from the registry
+no presents please, just bring yourselves | Add the note no gifts to the invitation ; Hide the registry ; Turn off the wish list
+the couple have everything, they'd sooner have money for the honeymoon | Set up a honeymoon fund ; Create a cash fund ; Add a money gift to the registry
+{p} is leaving on {d}, everyone chips in {m} | Start a group gift for {p} ; Collect {m} per person for {p} ; Create a collection for {p} until {d}
+put me down for {m} towards the present | Contribute {m} to the group gift ; Pledge {m} to the group gift
+{p} doesn't eat {x}, the cook should know before the party | Add the dietary requirement no {x} for {p} ; Add a note to the reply of {p} ; Message the host
+I'm good at {x}, somebody else can do the salads | Sign up to bring {x} ; Assign {x} to me ; Add {x} to my contribution
+{p} mustn't get wind of the party | Hide the event from {p} ; Mark the party as a surprise ; Make the event private
+keep {p} well away from her ex at dinner | Change the seat of {p} ; Edit the seating plan ; Move {p} to another table
+{p} stood in front of {x} and sighed, that's christmas sorted | Save {x} as a gift idea for {p} ; Add {x} to the gift ideas for {p}
+a little girl, due {d}, and we need absolutely everything | Create a baby registry with due date {d} ; Create a baby wish list ; Set the due date to {d}
+he asked, I said yes, it's {d} at {y} | Create a wedding event on {d} at {y} ; Create a wedding registry for {d} ; Create a save-the-date card for {d}
+haven't thanked {p} for {x} yet, I'm so embarrassed | Write a thank-you note to {p} for {x} ; Create a thank-you card for {p}
+secret santa at the office, nobody over {m} | Create a secret santa ; Create a gift exchange ; Set the budget to {m}
+I drew {p} for secret santa and haven't the foggiest | Show the wish list of {p} ; Show gift ideas for {p}
+lowkey need a present for {p}, got like {m} | Show gifts under {m} ; Show gift ideas for {p} ; Filter gifts up to {m}
+wrong day on the invitation, it has to say {d} | Change the date to {d} ; Correct the date on the invitation to {d} ; Edit the invitation
+kids are welcome, I forgot to write that on the invitation | Add the note children welcome to the invitation ; Edit the invitation
+it's a posh do, no trainers | Set the dress code to formal ; Add the dress code to the invitation
+the caterer wants to know by {d} how many mouths | Set the reply deadline to {d} ; Set the RSVP date to {d} ; Show the number of guests
+do {x} up nicely with a card, {q} | Add gift wrapping for {x} ; Add the gift message {q} ; Write {q} on the greeting card
+{x} is a present, {p} shouldn't see what it cost | Mark {x} as a gift ; Hide the price of {x} ; Add a gift receipt for {x}
+{p} is impossible to buy for, a voucher then, {m} | Choose a gift card of {m} for {p} ; Create a gift card of {m} for {p} ; Add a gift card of {m} to the cart
+the present is only for a colleague, {m} tops | Show gifts under {m} ; Filter gifts up to {m} ; Set the gift budget to {m}
+{n} six-year-olds, {d}, everything with unicorns, pray for me | Create a children's party for {n} guests on {d} ; Choose the unicorn theme ; Create party invitations
+oh dear, {p} never got an invitation, she'll be furious | Invite {p} ; Send an invitation to {p} ; Add {p} to the guest list
+the party room takes {n} and not a soul more | Set the guest limit to {n} ; Set the maximum number of guests to {n} ; Close the guest list
+everyone should pack a swimsuit for the party, the pool's open | Message all guests ; Add the note bring a swimsuit to the invitation ; Update the event description
+all the party photos are on my phone and everybody keeps asking | Upload the party photos ; Share the photos with the guests ; Create a photo album
+nobody over fifty can read those curly letters on the invitation | Change the font of the invitation ; Edit the design of the invitation
+who's said yes to the party so far | Who has accepted the invitation? ; How many guests are coming?
+is {p} coming to the wedding or not | Is {p} attending the wedding? ; Has {p} replied to the invitation?
+what on earth does {p} want for christmas | What is on the wish list of {p}? ; What are gift ideas for {p}?
+has anybody got them {x} from the list yet | Is {x} already reserved? ; Has {x} been bought from the registry?
+where do we have to be for the party and when | Where does the party take place? ; When does the party start?
+what am I supposed to bring to the party | What should I bring? ; What is assigned to me?
+do I need a tie for this wedding | What is the dress code for the wedding?
+May I come together with {p} to your celebration? | Can I bring {p}? ; Is a plus one allowed?
+who was it that gave us {x} | Who gave us {x}? ; Who bought {x} from the registry?
+how much is in the pot for {p} already | How much has been collected for {p}? ; What is the total of the group gift for {p}?
+when was {p} born again, I always miss the day | When is the birthday of {p}?
+till when can I keep them waiting for my answer | What is the reply deadline? ; Until when do I need to RSVP?
+have the happy couple got a list somewhere | Is there a wedding registry? ; Where is the wedding registry?
+who at the party on {d} doesn't eat meat | Which guests are vegetarian? ; Which dietary requirements do the guests have on {d}?
+what did {p} get from me last time, not the same again | What did I give {p} last time? ; Which gifts has {p} received from me?
+if {x} doesn't fit {p}, can she swap it | Can {x} be exchanged? ; Is there a gift receipt for {x}?
+who still owes me for the present | Who has not paid for the group gift? ; Which contributions are outstanding?
+anybody driving to the wedding from {y} | Who offers a lift from {y}? ; Which guests are coming from {y}?
+do we get a bed at the wedding or drive home at night | Is there accommodation for the guests? ; Where can wedding guests stay?
+is there still something on my gift card | What is the balance of my gift card? ; How much is left on my gift card?
+did {p} open the invitation at least | Has {p} seen the invitation? ; Was the invitation to {p} delivered?
+what's left on their list for under {m} | Which gifts on the registry cost less than {m}? ; Which gifts are still available?

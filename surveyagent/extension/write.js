@@ -61,6 +61,8 @@ E.writer = (t, M, H, S) => {
       return {ok: false, typed: true, why: 'I wrote the ' + w.kind + ', but the page did not take it'}; };
 
     for (let k = 0; k < 7; k++) { let L = await H.see(), p = place(L);
+      // a note for no matter what: only the open page is asked for a place, else it is a note of its own and another way makes it
+      if (!p && !opened && w.bare) return {ok: false, none: true, why: 'There is no place for a note here'};
       if (!p && !opened) { const NEW = {question: 'Open the questions', post: 'Open the feed', review: 'Open the reviews', comment: 'Open the comments', answer: 'Open the questions', note: 'Open the notes'}, r = await S.act('Open ' + (w.where || NEW[kind].slice(5)), {q: o.q, about: o.about, until: N => !!place(N), ms: o.ms || 45000, looks: 70}); if (r && r.stop) return r; L = await H.see(); p = place(L); if (!p && r && r.ok && !r.until) { opened = 'thing'; p = place(L); } }
       // the wrong thing was opened: back, and on with the others
       if (!p && opened && k < 5) { opened = ''; via = null; await H.back(); continue; }
