@@ -116,6 +116,16 @@ allow | tillate | tillåta | tillade | erlauben/zu+lassen=lass | toe+staan/toe+l
 revoke | tilbakekalle/trekke+tilbake=trekk | återkalla/dra+tillbaka | tilbagekalde/trække+tilbage=træk | widerrufen/zurück+ziehen | intrekken=trek in | révoquer | revocar | revocare | revogar
 switch to | gå+over til | gå+över till | gå+over til | um+stellen auf | over+schakelen op/over+stappen op | passer+à/passer+en/passer+au | pasar+a/pasar+al | passare+a/passare+alla/passare+al | passar+para/passar+a
 trash | kaste+i papirkurven/legge+i papirkurven/legge+i søpla | slänga+i papperskorgen/lägga+i papperskorgen=lägg | smide+i papirkurven/lægge+i papirkurven=læg/kaste+i papirkurven | in den papierkorb+werfen=wirf/in den papierkorb+verschieben/in den papierkorb+legen | in de prullenbak+gooien/in de prullenbak+doen/naar de prullenbak+verplaatsen | mettre+à la corbeille=mets, mettez/jeter+à la corbeille=jette | tirar+a la papelera/mandar+a la papelera/enviar+a la papelera/mover+a la papelera | mettere+nel cestino=metti/spostare+nel cestino/buttare+nel cestino | jogar+no lixo/jogar+na lixeira/mover+para a lixeira/colocar+na lixeira
+order | bestille/kjøpe | beställa | bestille | bestellen | bestellen | commander | pedir=pide, pida, pídeme/ordenar/encargar | ordinare | pedir=peça, pede/encomendar
+order again | bestille+på nytt/bestille+igjen | beställa+igen | bestille+igen | erneut+bestellen/noch einmal+bestellen/nochmal+bestellen | opnieuw+bestellen | commander+à nouveau/recommander | volver a+pedir/pedir+de nuevo/repetir+el pedido | ordinare+di nuovo/riordinare | pedir+novamente/repetir+o pedido
+deliver | levere/bringe | leverera | levere/udbringe | liefern/zu+stellen | bezorgen/leveren | livrer | entregar/repartir | consegnare | entregar
+tip | tipse/gi+tips til | dricksa/ge+dricks till | give+drikkepenge til | trinkgeld+geben | fooi+geven | laisser+un pourboire à/donner+un pourboire à | dar=da, dé+propina a/dejar=deja, deje+propina a | dare=da', dai+la mancia a/lasciare+la mancia a | dar=dá, dê+gorjeta a
+rate | vurdere/gi+stjerner til | betygsätta | bedømme/vurdere | bewerten | beoordelen | noter/évaluer | calificar/valorar/puntuar | valutare/votare | avaliar/classificar
+arrive | ankomme/komme+fram | anlända/komma+fram | ankomme/komme+frem | an+kommen | aan+komen | arriver | llegar | arrivare | chegar
+expire | utløpe/gå+ut | löpa+ut/gå+ut | udløbe | ab+laufen=läuft ab | verlopen | expirer | vencer=vence, venció/caducar/expirar | scadere=scade, scaduto | expirar/vencer
+place an order | legge+inn bestilling/sende+bestilling | lägga+en beställning/skicka+beställning | afgive+ordre/afgive+bestilling | auf+geben=gib+bestellung/kostenpflichtig+bestellen/jetzt+kaufen | bestelling+plaatsen/bestelling+afronden | passer+la commande/valider+la commande/passer+commande | hacer=haz, haga+el pedido/hacer=haz, haga+pedido/realizar+el pedido/realizar+pedido/finalizar+pedido/enviar+pedido/confirmar+pedido | effettuare+l'ordine/inviare+l'ordine/completare+l'ordine/concludere+l'ordine | fazer=faça, faz+o pedido/fazer=faça, faz+pedido/finalizar+pedido/concluir+pedido
+include | inkludere/ta+med | inkludera/ta+med | inkludere/tage+med | ein+schließen/mit+schicken/dazu+legen | mee+sturen/toe+voegen/opnemen | inclure=inclus, incluez/joindre | incluir=incluye, incluya | includere=includi | incluir=inclua, inclui
+leave | sette+igjen/legge+igjen | lämna/ställa | efterlade/stille | ab+stellen/ab+legen/hinterlassen | achter+laten/neer+zetten | laisser/déposer | dejar=deja, deje | lasciare | deixar=deixe, deixa
 
 [joints]
 to | til | till | til | zu/zum/zur/nach/ans/ins | naar/aan | à/au/aux/vers | a/al/hacia/hasta | a/al/alla/allo/ai/alle/agli/all'/verso | para/a/ao/à/aos/às
@@ -511,6 +521,78 @@ boss | - | - | - | chef/chefin | baas | patron/chef | jefa | capo | chefe
 colleague | kollega/kolleger | kollega/kollegor | kollega/kolleger | kollege/kollegin/kollegen | collega/collega's | collègue | colega/compañero | collega/colleghi | colega
 interview | intervju/jobbintervju | intervju | interview | interview/vorstellungsgespräch | interview/sollicitatiegesprek | entretien | entrevista | colloquio | entrevista
 loan | lån | lån | lån | darlehen | lening/leningen | prêt | préstamo | prestito | empréstimo
+tip | tips/driks/bensinpenger | dricks | drikkepenge | trinkgeld | fooi | pourboire | propina | mancia | gorjeta
+driver | sjåfør/bud/budet | förare/bud/budet/chaufför | chauffør/bud/buddet | fahrer/kurier/bote/lieferant/zusteller | bezorger/chauffeur/koerier | livreur/chauffeur/coursier | repartidor/repartidora/conductor/chofer/mensajero | fattorino/autista/corriere/rider | entregador/motorista/estafeta
+cutlery | bestikk | bestick | bestik | besteck | bestek | couverts | cubiertos/cubierto | posate | talheres
+napkin | serviett/servietter | servett/servetter | serviet/servietter | serviette/servietten | servet/servetten | serviette/serviettes | servilleta/servilletas | tovagliolo/tovaglioli | guardanapo/guardanapos
+onion | løk | lök | løg | zwiebel/zwiebeln | ui/uien | oignon/oignons | cebolla/cebollas | cipolla/cipolle | cebola/cebolas
+garlic | hvitløk | vitlök | hvidløg | knoblauch | knoflook | ail | ajo | aglio | alho
+tomato | tomat/tomater | tomat/tomater | tomat/tomater | tomate/tomaten | tomaat/tomaten | tomate/tomates | tomate/tomates/jitomate | pomodoro/pomodori | tomate/tomates
+potato | potet/poteter | potatis | kartoffel/kartofler | kartoffel/kartoffeln | aardappel/aardappelen | pomme de terre/pommes de terre | patata/papa/papas/patatas | patata/patate | batata/batatas
+pineapple | ananas | ananas | ananas | ananas | ananas | ananas | piña/ananá | ananas | abacaxi/ananás
+strawberry | jordbær | jordgubbe/jordgubbar | jordbær | erdbeere/erdbeeren | aardbei/aardbeien | fraise/fraises | fresa/fresas | fragola/fragole | morango/morangos
+lemon | sitron/sitroner | citron/citroner | citron/citroner | zitrone/zitronen | citroen/citroenen | citron/citrons | limón/limones | limone/limoni | limão/limões
+chicken | kylling | kyckling | kylling | hähnchen/huhn/hühnchen | kip | poulet | pollo | pollo | frango
+beef | biff/storfe/oksekjøtt | nötkött/biff | oksekød/bøf | rindfleisch/rind | rundvlees/rund | bœuf/boeuf | res/ternera/carne de res | manzo | carne bovina/bife
+pork | svinekjøtt/svin | fläsk/griskött | svinekød | schweinefleisch/schwein | varkensvlees | porc | cerdo/puerco | maiale | porco/carne de porco
+salad | salat | sallad | salat | salat | salade | salade | ensalada/ensaladas | insalata/insalate | salada/saladas
+soup | suppe | soppa | suppe | suppe | soep | soupe | sopa | zuppa/minestra | sopa
+sauce | saus | sås | sovs/sauce | soße/sauce | saus | sauce | salsa | salsa | molho
+dessert | dessert | efterrätt/dessert | dessert | nachtisch/dessert/nachspeise | toetje/nagerecht/dessert | dessert | postre/postres | dolce/dessert | sobremesa
+starter | forrett | förrätt | forret | vorspeise | voorgerecht | entrée | entrante/entrantes | antipasto/antipasti | entrada
+drink | drikke/drikkevarer | dryck/drycker | drik/drikkevarer | getränk/getränke | drankje/drank/drinken | boisson/boissons | bebida/bebidas | bevanda/bevande | bebida/bebidas
+soda | brus/mineralvann | läsk | sodavand | limonade/limo/softdrink | frisdrank | soda/boisson gazeuse | refresco/gaseosa/refrescos | bibita/bibite | refrigerante
+juice | juice/saft | juice/saft | juice/saft | saft/säfte | sap/jus | jus | jugo/zumo/jugos | succo/spremuta | suco/sumo
+ice cream | iskrem | glass | flødeis | eiscreme | ijsje | crème glacée/glace | helado/helados | gelato/gelati | sorvete/gelado
+sandwich | smørbrød/sandwich | smörgås/macka | sandwich/smørrebrød | sandwich/belegtes brot | broodje/boterham | sandwich | sándwich/bocadillo/torta | panino/panini | sanduíche/sandes
+hamburger | hamburger/burger | hamburgare/burgare | burger | burger | hamburger | burger | hamburguesa/hamburguesas | hamburger/panino | hambúrguer
+noodle | nudel/nudler | nudel/nudlar | nudel/nudler | nudel/nudeln | noedel/noedels/mie | nouille/nouilles/pâtes | fideo/fideos/tallarines | tagliolino/tagliolini | macarrão
+cash | kontant/kontanter | kontant/kontanter | kontant/kontanter | bar/bargeld/barzahlung | contant/contanten | espèces/liquide/comptant | efectivo/en efectivo | contanti/in contanti | dinheiro/em dinheiro
+coupon | kupong/rabattkode/verdikupong | kupong/rabattkod/rabattkupong | kupon/rabatkode/værdikupon | gutschein/gutscheincode/gutscheine | kortingscode/waardebon/kortingsbon | code promo/bon de réduction/coupon | cupón/cupones/vale/código promocional | buono sconto/codice sconto/buono/coupon | cupom/cupão/cupons/vale
+promotion | kampanje/tilbud/reklame | kampanj/erbjudande/reklam | kampagne/tilbud/reklame | aktion/werbung/werbeaktion/aktionen | actie/reclame/aanbieding/promotie | promotion/promotions/offre promotionnelle | promoción/promociones/ofertas | promozione/promozioni/offerte | promoção/promoções/ofertas
+notice | varsling/beskjed | avisering/meddelande | besked/notits | hinweis/hinweise/mitteilung | mededeling/bericht | avis | aviso/avisos | avviso/avvisi | aviso/avisos
+pesos | pesos | pesos | pesos | pesos | pesos | pesos | pesos | pesos | pesos
+entrance | inngang/inngangen | ingång/entré/entrén | indgang/indgangen | eingang | ingang | entrée | entrada | ingresso/entrata | entrada
+back entrance | bakinngang/bakinngangen/bakdør | bakdörr/bakingång | bagindgang/bagdør | hintereingang/hintertür | achteringang/achterdeur | entrée arrière/porte de derrière | entrada trasera/entrada de atrás/puerta de atrás | ingresso posteriore/entrata sul retro | entrada dos fundos/porta dos fundos
+doorbell | ringeklokke/ringeklokken | ringklocka/dörrklocka | dørklokke/ringeklokke | klingel/türklingel | deurbel/bel | sonnette | timbre | campanello | campainha
+floor | etasje/etg | våning | etage/sal | stockwerk/stock/etage | verdieping | étage | piso/planta | piano | andar/piso
+neighbor | nabo/naboen/naboer | granne/grannen/grannar | nabo/naboen | nachbar/nachbarin/nachbarn | buurman/buurvrouw/buur/buren | voisin/voisine/voisins | vecino/vecina/vecinos | vicino/vicina/vicini di casa | vizinho/vizinha/vizinhos
+home | hjem/hjemme | hem/hemma | hjem/hjemme | zuhause/zu hause/daheim | thuis | domicile/à la maison/chez moi | casa/hogar/domicilio | casa/a casa | casa/em casa
+mother | mor/mamma/moren/mammaen | mor/mamma/morsan/mamman | mor/moren | mutter/mama/mutti | moeder/mama/mam/ma | mère/maman | madre/mamá/mami | madre/mamma | mãe/mamãe/mamã
+father | far/pappa/faren | far/pappa/farsan | far/faren | vater/papa/vati | vader/papa/pap | père/papa | padre/papá/papi | padre/papà/babbo | pai/papai/papá
+parent | forelder/foreldre | förälder/föräldrar | forælder/forældre | elternteil/eltern | ouder/ouders | parent/parents | padres | genitore/genitori | pais
+son | sønn/sønnen | son/sonen | søn/sønnen | sohn | zoon | fils | hijo | figlio | filho
+daughter | datter/dattera/datteren | dotter/dottern | datter/datteren | tochter | dochter | fille | hija | figlia | filha
+brother | bror/broren | bror/brodern | bror/broderen | bruder | broer | frère | hermano | fratello | irmão
+sister | søster/søsteren | syster/systern | søster/søsteren | schwester | zus | sœur/soeur | hermana | sorella | irmã
+wife | kone/kona/kjerring | fru/hustru | kone/hustru | ehefrau/frau | vrouw/echtgenote | femme/épouse | esposa/mujer | moglie | esposa/mulher
+husband | ektemann/mann/mannen | man/make | mand/ægtemand | ehemann/mann | man/echtgenoot | mari/époux | esposo/marido | marito | marido/esposo
+postcode | postnummer | postnummer | postnummer | postleitzahl/plz | postcode | code postal | código postal/cp | codice postale/cap | código postal/cep
+instructions | instruksjoner/veibeskrivelse/beskjed til budet | instruktioner/anvisningar | instruktioner/anvisninger | anweisungen/hinweise/anleitung | instructies/aanwijzingen | instructions/consignes | indicaciones/instrucciones | istruzioni/indicazioni | instruções/indicações
+time slot | tidspunkt/tidsluke | tidslucka/tidsfönster | tidsrum/tidspunkt | zeitfenster/lieferzeit | tijdslot/tijdvak/tijdstip | créneau/créneau horaire | franja horaria/horario | fascia oraria | janela de horário/faixa horária
+subtotal | delsum | delsumma | subtotal | zwischensumme | subtotaal | sous-total | subtotal | subtotale | subtotal
+fee | gebyr/avgift | avgift | gebyr | gebühr/gebühren | toeslag/kosten | frais | cuota/cargo/tarifa/comisión | commissione/tariffa | taxa/tarifa
+code | kode/koden | kod/koden | kode/koden | code | code | code | código | codice | código
+slice | skive/skiver | skiva/skivor | skive/skiver | scheibe/scheiben | plak/plakje/plakken | tranche/tranches/part | rebanada/trozo/rebanadas | fetta/fette | fatia/fatias
+bottle | flaske/flasker | flaska/flaskor | flaske/flasker | flasche/flaschen | fles/flessen | bouteille/bouteilles | botella/botellas | bottiglia/bottiglie | garrafa/garrafas
+can | boks/bokser | burk/burkar | dåse/dåser | dose/dosen | blikje/blik | canette/canettes | lata/latas | lattina/lattine | lata/latas
+spoon | skje/skjeer | sked/skedar | ske/skeer | löffel | lepel/lepels | cuillère/cuillères | cuchara/cucharas | cucchiaio/cucchiai | colher/colheres
+fork | gaffel/gafler | gaffel/gafflar | gaffel/gafler | gabel/gabeln | vork/vorken | fourchette/fourchettes | tenedor/tenedores | forchetta/forchette | garfo/garfos
+knife | kniv/kniver | kniv/knivar | kniv/knive | messer | mes/messen | couteau/couteaux | cuchillo/cuchillos | coltello/coltelli | faca/facas
+plate | tallerken/tallerkener | tallrik/tallrikar | tallerken/tallerkener | teller | bord/borden | assiette/assiettes | plato/platos | piatto/piatti | prato/pratos
+washing machine | vaskemaskin/vaskemaskinen | tvättmaskin/tvättmaskinen | vaskemaskine/vaskemaskinen | waschmaschine | wasmachine | lave-linge/machine à laver | lavadora/lavarropas | lavatrice | máquina de lavar
+fridge | kjøleskap/kjøleskapet | kylskåp/kylskåpet/kyl | køleskab/køleskabet | kühlschrank | koelkast | réfrigérateur/frigo | refrigerador/nevera/frigorífico/heladera | frigorifero/frigo | geladeira/frigorífico
+oven | ovn/stekeovn | ugn | ovn | ofen/backofen | oven | four | horno | forno | forno
+door | dør/døra/døren | dörr/dörren | dør/døren | tür | deur | porte | puerta/puertas | porta/porte | porta/portas
+window | vindu/vinduet/vinduer | fönster/fönstret | vindue/vinduet/vinduer | fenster | raam/venster/ramen | fenêtre/fenêtres | ventana/ventanas | finestra/finestre | janela/janelas
+heating | varme/oppvarming/varmen | värme/uppvärmning/värmen | varme/opvarmning/varmen | heizung | verwarming | chauffage | calefacción | riscaldamento | aquecimento
+living room | stue/stua/stuen | vardagsrum/vardagsrummet | stue/stuen | wohnzimmer | woonkamer | salon/séjour | sala/salón/sala de estar | soggiorno/salotto | sala de estar/sala
+bedroom | soverom/soverommet | sovrum/sovrummet | soveværelse/soveværelset | schlafzimmer | slaapkamer | chambre à coucher/chambre | dormitorio/recámara/habitación | camera da letto | quarto
+bathroom | bad/badet/baderom | badrum/badrummet | badeværelse/badeværelset | badezimmer/bad | badkamer | salle de bain/salle de bains | baño | bagno | banheiro/casa de banho
+light | lys/lyset/lysene | ljus/ljuset | lys/lyset | licht/lichter | licht/lichten | lumière/lumières | luz/luces | luce/luci | luz/luzes
+ingredient | ingrediens/ingredienser | ingrediens/ingredienser | ingrediens/ingredienser | zutat/zutaten | ingrediënt/ingrediënten | ingrédient/ingrédients | ingrediente/ingredientes | ingrediente/ingredienti | ingrediente/ingredientes
+portion | porsjon/porsjoner | portion/portioner | portion/portioner | portion/portionen | portie/porties | portion/portions | porción/porciones/ración | porzione/porzioni | porção/porções/dose
+star rating | stjerner | stjärnor | stjerner | sterne | sterren | étoiles | estrellas/calificación | stelle | estrelas/classificação
 
 [states]
 red | rød | röd | rød | rot | rood/rode | rouge | rojo | rosso | vermelho
@@ -630,6 +712,22 @@ signed | signert/signerte/underskrevet | signerad/undertecknad/underskriven | si
 included | inkludert/inkluderte | inkluderad/inkluderat/ingår | inkluderet/inkluderede | inbegriffen/enthalten/inklusive | inbegrepen/inclusief | inclus/incluse/compris/comprise | incluido/incluida | incluso/inclusa/inclusi/compreso/compresa | incluído/incluída/incluso
 allowed | tillatt/tillatte | tillåten/tillåtet/tillåtna | tilladt/tilladte | erlaubt/gestattet | toegestaan | autorisé/autorisée/admis/admise/permis | permitido/permitida | permesso/ammesso/ammessa/ammessi/consentito | permitido/permitida
 due | forfaller | förfaller | forfalder | fällig/fällige | vervalt/vervallen | échoit | vence/vencen | scade/scadono | vence/vencem
+cold | kald/kaldt/kalde | kall/kallt/kalla | kold/koldt/kolde | kalt/kalte/kaltes | koud/koude | froid/froide/froids | frío/fría/fríos/frías | freddo/fredda/freddi/fredde | frio/fria/frios/frias
+hot | varm/varmt/varme | varm/varmt/varma/het | varm/varmt/varme | heiß/warm/warme | heet/warm/warme | chaud/chaude/chauds | caliente/calientes | caldo/calda/caldi/calde | quente/quentes
+late | sen/sent/forsinket/for sent | sen/sent/försenad/för sent | sen/sent/forsinket/for sent | spät/verspätet/zu spät | laat/te laat | tard/en retard | tarde/con retraso | tardi/in ritardo | tarde/atrasado/com atraso
+early | tidlig | tidig/tidigt | tidlig/tidligt | früh | vroeg | tôt | temprano | presto | cedo
+fast | rask/raskt/raske | snabb/snabbt/snabba | hurtig/hurtigt/hurtige | schnell/schnelle | snel/snelle | rapide/rapides | rápido/rápida/rápidos/rápidas | veloce/veloci/rapido | rápido/rápida/rápidos/rápidas
+fastest | raskest/raskeste | snabbast/snabbaste | hurtigst/hurtigste | schnellste/schnellsten/am schnellsten | snelste | plus rapide/plus rapides/le plus rapide/les plus rapides | más rápido/más rápida/más rápidos/más rápidas | più veloce/più veloci/più rapido/più rapidi | mais rápido/mais rápidos/mais rápida/mais rápidas
+cheap | billig/billige/rimelig | billig/billigt/billiga | billig/billigt/billige | billig/günstig/günstige | goedkoop/goedkope | pas cher/bon marché | barato/barata/baratos/baratas | economico/economici/a buon mercato | barato/barata/baratos
+cheapest | billigst/billigste | billigast/billigaste | billigst/billigste | billigste/billigsten/günstigste/günstigsten/am günstigsten | goedkoopste | moins cher/moins chère/le moins cher/les moins chers | más barato/más barata/más baratos/más baratas | più economico/più economici/meno caro | mais barato/mais barata/mais baratos
+best rated | best vurdert/høyest vurdert | bäst betyg/högst betyg | bedst bedømt/højest vurderet | am besten bewertet/bestbewertet/beste bewertung | best beoordeeld/hoogst gewaardeerd | mieux notés/mieux noté/les mieux notés/le mieux noté | mejor calificado/mejor calificados/mejor valorado/mejor valorados/mejor puntuado | meglio valutati/più votati/meglio valutato | mais bem avaliado/mais bem avaliados/melhor avaliado/melhor avaliados
+best | best/beste | bäst/bästa | bedst/bedste | beste/bester/bestes/besten | beste | meilleur/meilleure/meilleurs | mejor/mejores | migliore/migliori | melhor/melhores
+recommended | anbefalt/anbefalte | rekommenderad/rekommenderat/rekommenderade | anbefalet/anbefalede | empfohlen/empfehlungen | aanbevolen | recommandé/recommandés | recomendado/recomendados/recomendada | consigliato/consigliati | recomendado/recomendados
+on the way | på vei/underveis | på väg | på vej/undervejs | unterwegs | onderweg | en route/en chemin | en camino | in arrivo/per strada | a caminho
+spicy | sterk/sterkt/krydret | stark/kryddig | stærk/krydret | scharf/scharfe | pittig/pikant | épicé/épicée/piquant | picante/picantes | piccante/piccanti | picante/apimentado
+vegetarian | vegetar/vegetarisk | vegetarisk/vegetariskt | vegetarisk | vegetarisch/vegetarische | vegetarisch/vegetarische | végétarien/végétarienne | vegetariano/vegetariana | vegetariano/vegetariana | vegetariano/vegetariana
+as soon as possible | så snart som mulig/snarest | så snart som möjligt | hurtigst muligt/så snart som muligt | so schnell wie möglich/schnellstmöglich | zo snel mogelijk | dès que possible/au plus vite | lo antes posible/cuanto antes | il prima possibile/appena possibile | o mais rápido possível/assim que possível
+double | dobbel/dobbelt | dubbel/dubbelt | dobbelt | doppelt/doppelte | dubbel/dubbele | double | doble/dobles | doppio/doppia | duplo/dupla
 
 [polite]
 please | vær så snill å/vær så snill/vennligst/er du snill/takk/kan du/kunne du/jeg vil at du skal/jeg vil/jeg ønsker å/jeg trenger å/du må/jeg skal/vi skal/vi vil/jeg har lyst til å/jeg må | snälla/var snäll och/tack/kan du/skulle du kunna/jag vill att du/jag vill/jag behöver/jag ska/vi ska/vi vill/jag skulle vilja/jag måste | venligst/vær venlig at/tak/kan du/kunne du/jeg vil gerne have at du/jeg vil gerne/jeg vil/jeg skal/vi skal/vi vil/vi vil gerne | bitte/danke/kannst du/können sie/könntest du/könnten sie/ich möchte/ich will/ich möchte dass du/würdest du/wir möchten/wir wollen/ich muss/wir müssen | alsjeblieft/alstublieft/graag/kun je/kunt u/zou je/ik wil dat je/ik wil/wil je/bedankt/ik wil graag/we willen/ik zou graag/ik moet | s'il te plaît/s'il vous plaît/merci de/merci/peux-tu/pouvez-vous/pourrais-tu/pourriez-vous/je veux que tu/je veux/je voudrais/veuillez/est-ce que tu peux/nous voulons/nous voudrions/on veut/je dois | por favor/puedes/puede/podrías/podría/quiero que/quiero/quisiera/me gustaría/necesito/gracias/queremos/nos gustaría/tengo que | per favore/per piacere/puoi/può/potresti/potrebbe/voglio che tu/voglio/vorrei/ho bisogno di/grazie/vogliamo/vorremmo/devo | por favor/você pode/pode/podes/poderia/quero que/quero/gostaria de/preciso/obrigado/obrigada/queremos/gostaríamos de/preciso de/tenho que
