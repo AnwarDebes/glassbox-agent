@@ -117,7 +117,8 @@
     let e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     if (!e || t.contains(e)) return '';
     if (e.tagName === 'IFRAME' && /cookie|consent|gdpr|cmp|privacy|trustarc|sourcepoint/i.test(e.src + ' ' + e.title + ' ' + e.id)) return 'cookies';
-    const c = gbxCookieBox(); return c && !c.el.contains(t) ? 'cookies' : ''; };
+    // the strip about cookies is only in the way of what lies under it: a menu that has slid over the button is no cookie question
+    const c = gbxCookieBox(); if (!c || c.el.contains(t)) return ''; let own = false; for (let x = e; x; x = x.parentElement || (x.getRootNode && x.getRootNode().host) || null) if (x === c.el) { own = true; break; } const q = c.el.getBoundingClientRect(), z = t.getBoundingClientRect(), meets = q.left < z.right && q.right > z.left && q.top < z.bottom && q.bottom > z.top; return own || meets || q.height > innerHeight * 0.55 ? 'cookies' : ''; };
   // Before real typing: the field has the cursor and what it holds is selected, so typing replaces it.
   globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; let el = r.el; const at = el.getBoundingClientRect();
     if (document.activeElement !== el) { el.focus({preventScroll: true}); const x = globalThis.gbxSameField ? gbxSameField(el, at) : el; if (x && x !== el) { el = r.el = x; if (document.activeElement !== el) el.focus({preventScroll: true}); } }
