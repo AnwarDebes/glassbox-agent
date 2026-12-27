@@ -1,0 +1,538 @@
+## how much storage is left (free space)
+type: number
+ask: how much storage is left ; how much space is left ; how much space do I have left ; how much free space do I have ; is there any space left ; what's my remaining storage ; how many GB are left ; how many gigs are left ; do I have enough space for {x} ; is my storage almost full ; how full is my drive ; am I running out of space ; how much storage is free ; how much more can I upload ; is my mailbox nearly full ; how much of my allowance is unused ; how close am I to the storage limit ; can I fit another {n} GB in there
+page: {v} left ; {v} free ; {v} available ; free space ; available space ; remaining storage ; storage left ; space remaining ; unused ; {v} of {n} free ; {v} available of {n} ; {v} remaining ; {v} to spare ; quota remaining ; room for {v} more ; you can still upload {v} ; {v} still to use ; spare capacity ; {v} before your mailbox is full ; storage available
+kept: storage ; manage storage ; account storage ; usage ; my account ; settings ; quota ; plan and storage ; storage details
+not: used ; total storage ; upload limit ; buy more storage ; in use ; storage location
+
+## how much space does {x} take (space used)
+type: number
+ask: how much space does {x} take ; how much space does {x} take up ; how much space does {x} need ; how much storage does {x} use ; how much space is {x} using ; how much storage have I used ; how big is the folder {x} ; how many gigabytes are in {x} ; how many GB is {x} ; how big has {x} gotten ; what does {x} weigh in at ; total size of {x}? ; storage used by {x}? ; how much room would I get back without {x} ; how much of my storage goes on {x} ; how large is everything in {x} together ; is {x} filling up my drive ; how much are the old backups hogging
+page: used ; space used ; storage used ; {v} used ; used by {x} ; {x} takes up {v} ; folder size ; total size ; size on disk ; disk usage ; in use ; {x}: {v} ; {x} is using {v} ; currently using {v} ; you have used {v} of {n} ; {n} items, {v} ; album size ; takes up {v} of space ; {v} full ; deleting this frees up {v}
+kept: storage ; storage details ; manage storage ; usage ; folder details ; properties ; largest items ; what's using space ; account storage
+not: free space ; quota ; number of items ; maximum file size ; data usage ; available space
+
+## who is in the photo {x} (people in the picture)
+type: list
+ask: who is in the photo {x} ; who is in the picture ; who is on the photo {x} ; who are the {x} in the picture ; who is the {x} on the left ; who are these people ; who's that in {x} ; tell me who is in {x} ; who can be seen in {x} ; who is tagged in {x} ; people in the photo {x}? ; who is standing next to {p} in {x} ; what are the names of the people in {x} ; name the faces in {x} ; who was photographed at {x} ; did they tag anyone in {x} ; whose face is that in {x} ; is {p} in this picture
+page: people ; in this photo ; people in this photo ; in the picture ; tagged ; tagged people ; is with {v} ; with {v} and {n} others ; faces ; who's in this picture ; pictured ; pictured left to right ; left to right ; from left ; l to r ; back row ; front row ; shown here ; pictured with {v} ; photo shows {v}
+kept: photo details ; info ; details ; people and pets ; tags ; gallery ; photos of you ; photo archive
+not: photo by ; liked by ; shared with ; people you may know ; people and pets ; tagged photos
+
+## where was {x} taken (place of the photo)
+type: place
+ask: where was {x} taken ; where were {x} taken ; where did I take {x} ; where did we take {x} ; where's this photo from ; where is the picture of {x} from ; where was this ; in which city was {x} taken ; what town is that in {x} ; what place is that in {x} ; where was {p} standing for {x} ; where were we when we took {x} ; which beach is that in the picture ; what's the location of the photo {x} ; what country is the photo {x} from ; whereabouts is this picture ; where on the map does {x} belong ; find the spot where {x} was photographed
+page: location ; place ; taken at {v} ; taken in {v} ; taken near {v} ; shot in {v} ; shot on location in {v} ; where it was taken ; coordinates ; GPS position ; geotag ; photo location ; depicted place ; view of {v} ; {v}, seen from {y} ; photographed at {v} ; view over {v} ; tagged at {v} ; {p} was at {v} ; camera location
+kept: photo details ; info ; places ; map ; image information ; gallery ; EXIF data ; about this photo ; photo archive
+not: file location ; save location ; location services ; add location ; places to ; place an order
+
+## when was {x} taken (date of the photo)
+type: date
+ask: when was {x} taken ; when were {x} taken ; when did I take {x} ; when did we take {x} ; what year was {x} taken ; what day was {x} taken ; what date is the photo {x} from ; how old is this picture ; how old is the picture of {x} ; which year is {x} from ; on what date was {x} shot ; from which summer is {x} ; how long ago was {x} taken ; date of the photo {x}? ; is {x} from before {d} ; what time of day was {x} taken ; in what month was {x} photographed ; when's that one of {p} from
+page: date taken ; taken on {v} ; taken ; captured ; capture date ; date and time ; shot on {v} ; photo date ; photographed ; original date ; date of photo ; dated ; circa {v} ; c. {v} ; picture from {v} ; year ; taken in the summer of {v} ; on this day in {v} ; date created ; snapped on {v}
+kept: photo details ; info ; image information ; timeline ; EXIF data ; photo archive ; memories ; about this photo ; gallery
+not: uploaded ; date added ; date modified ; posted ; last viewed ; backed up
+
+## how many photos of {p} are there (pictures of one person)
+type: number
+ask: how many photos of {p} are there ; how many photos are there of {p} ; how many photos do I have of {p} ; how many pictures of {p} do I have ; how many pictures is {p} in ; how many pictures do I have with {p} in them ; count the photos of {p} ; how many snaps of {p} have we got ; in how many photos is {p} tagged ; how often does {p} turn up in my gallery ; how many shots of {p} did we take ; number of pictures showing {p} ; have I got many photos of {p} ; how many images come up for {p} ; do we have more than {n} pictures of {p} ; how many times was {p} photographed ; how many photos of me are there ; how many photos are in the album {x}
+page: {v} photos ; {v} photos of {p} ; {v} pictures ; {v} items ; {p} ({v}) ; {v} results ; {v} images ; appears in {v} photos ; tagged in {v} photos ; number of photos ; photo count ; photos and videos ; {v} shots ; showing {n} of {v} ; {v} matches ; {v} memories ; all photos ({v}) ; {v} items found ; photo {n} of {v} ; {v} pics
+kept: people ; people and pets ; faces ; albums ; search results ; gallery ; tagged photos ; photos ; your photos
+not: selected ; likes ; number of albums ; photos per page ; new photos ; photos by
+
+## is the album {x} shared (sharing on or off)
+type: yesno
+ask: is the album {x} shared ; is {x} shared with anyone ; is {x} shared with {p} ; have I shared {x} with anybody ; did I share {x} ; is {x} public ; can other people see {x} ; can anyone else see {x} ; did I ever send {x} round to anyone ; does anybody besides me see {x} ; is there a link out there for {x} ; has sharing been switched on for {x} ; is {x} a shared folder ; is {x} open to others ; is link sharing on for {x} ; did I let anyone else into {x} ; can my friends look at {x} already ; {x} shared?
+page: yes: shared ; yes: shared album ; yes: shared with {n} people ; yes: shared by you ; yes: anyone with the link can view ; yes: link sharing is on ; yes: shared folder ; yes: public ; yes: stop sharing ; yes: {n} people have access ; yes: visible to everyone ; no: not shared ; no: private ; no: only you ; no: only you have access ; no: only visible to you ; no: sharing is off ; no: link sharing off ; no: nobody else can see this ; no: this album hasn't been shared yet
+kept: share ; sharing ; manage access ; album settings ; album options ; details ; shared ; shared links ; shared albums
+not: shared with me ; shared links ; shared albums ; shared drives ; share this page ; private message
+
+## who is {x} shared with (people with access)
+type: list
+ask: who is {x} shared with ; with whom is {x} shared ; who has access ; who has access to {x} ; who can access {x} ; who can open {x} ; who did I share {x} with ; who did I give {x} to ; with whom did {p} share {x} ; does anyone else have {x} ; who else is in the album {x} ; who all has the link to {x} ; people with access to {x}? ; who did we let into {x} ; who are the other people on {x} ; to whom was {x} sent ; who can add photos to {x} ; who's on {x} besides me
+page: shared with ; people with access ; who has access ; members ; members ({n}) ; collaborators ; contributors ; participants ; viewers ; editors ; can view ; can edit ; has access ; invited ; guests ; sharing with ; shared with you and {v} ; access granted to {v} ; in this album ; {v} have access
+kept: share ; manage access ; sharing ; sharing settings ; people ; album options ; permissions ; access ; shared albums
+not: shared by ; owner ; shared with me ; members only ; members area ; followers
+
+## how many times was the link opened (clicks)
+type: number
+ask: how many times was the link opened ; how many times has {x} been clicked ; how often was the link clicked ; how many people opened my link ; how many people used the link ; how many clicks has {x} had ; how many clicks does {x} have ; how many downloads does {x} have ; how often has {x} been downloaded ; how many people clicked on {x} ; clicks on {x}? ; has anyone opened the link to {x} yet ; how many hits has the link had ; did anybody look at what I sent, and how often ; how many visits came through my link ; how many have followed the link I sent round ; how much traffic is the link getting ; how many scanned the QR code
+page: clicks ; total clicks ; {v} clicks ; link clicks ; opens ; times opened ; opened {v} times ; visits ; hits ; downloads ; downloaded {v} times ; link views ; unique clicks ; access count ; accessed {v} times ; {v} people opened this link ; used {v} times ; scans ; click count ; visited {v} times
+kept: link details ; shared links ; my links ; statistics ; stats ; analytics ; insights ; activity ; reports
+not: click here ; downloads folder ; likes ; download limit ; impressions ; opens at
+
+## who can see {x} (visibility)
+type: text
+ask: who can see {x} ; who can view {x} ; who is {x} visible to ; is {x} visible to everyone ; can everyone see {x} ; can {p} see {x} ; who gets to read my post {x} ; what's the privacy on {x} ; who sees it when I put up {x} ; is {x} set to friends only ; which audience did I choose for {x} ; can strangers look at {x} ; how public is {x} ; can people without an account see {x} ; privacy setting for {x}? ; who is allowed to look at {x} ; is {x} hidden from other members ; visibility of {x}?
+page: visible to ; who can see this ; who can see your posts ; audience ; privacy ; visibility ; access level ; general access ; viewable by ; shared publicly with {v} ; only {v} can see this ; {v} can view ; link access ; open to {v} ; restricted to {v} ; can be seen by {v} ; shared with ; available to {v} ; who can view ; for {v} only
+kept: privacy ; privacy settings ; edit audience ; share ; post settings ; album settings ; permissions ; sharing ; visibility settings
+not: privacy settings ; visibility settings ; privacy policy ; privacy and cookies ; privacy and safety ; shared with me
+
+## how big is the file {x} (file size)
+type: number
+ask: how big is the file {x} ; how big is {x} ; what's the size of {x} ; what's the file size ; how large is {x} ; how many MB is {x} ; what size is {x} ; how many megabytes is {x} ; file size of {x}? ; is {x} too large to e-mail ; how large is the download ; can I send {x} as an attachment or is it too heavy ; how much data is {x} ; will {x} take long to download ; is {x} under {n} megabytes ; number of kilobytes in {x} ; how hefty is the video {x} ; how many bytes does {x} come to
+page: size ; file size ; filesize ; download size ; document size ; attachment size ; size in MB ; PDF {v} ; PDF ({v}) ; download ({v}) ; opens in new window, {v} ; {v} download ; zip file, {v} ; video file, {v} ; document, {v} ; original size ; compressed size ; size on disk ; approx. file size ; total download size
+kept: details ; file info ; properties ; downloads ; documents ; attachments ; get info ; forms and documents ; document library
+not: image dimensions ; page size ; paper size ; font size ; size guide ; maximum upload size
+
+## who changed {x} last (last edited by)
+type: person
+ask: who changed {x} last ; who changed {x} ; who last edited {x} ; who edited {x} last ; who edited {x} ; who modified {x} ; who updated {x} ; who made the last change to {x} ; who made changes to {x} ; who was the last to edit {x} ; who touched {x} most recently ; who's been messing with {x} ; last editor of {x}? ; which colleague altered {x} ; who last saved {x} ; who moved {x} around ; who overwrote my {x} ; find out who fiddled with {x}
+page: last modified by ; modified by ; last edited by {v} ; edited by ; last updated by {v} ; updated by ; changed by ; last changed by ; last saved by ; {v} edited this ; {v} made a change ; edited {d} by {v} ; updated {d} by {v} ; modified {d} by {v} ; last edit {d} by {v} ; last editor ; revised by ; latest revision by {v} ; {v} modified {x} ; amended by
+kept: version history ; details ; activity ; file info ; properties ; page history ; recent changes ; revision history ; audit log
+not: created by ; owner ; last opened by ; approved by ; last comment by ; shared by
+
+## when was {x} last changed (last edited on)
+type: date
+ask: when was {x} last changed ; when was {x} changed ; when was {x} last updated ; when was {x} updated ; when was {x} last edited ; when was the last change ; how recent is {x} ; last update of {x}? ; how old is this version of {x} ; is {x} up to date ; when did {p} last work on {x} ; has {x} been touched since {d} ; when did I last save {x} ; how long is it since anybody altered {x} ; when did they last revise {x} ; how fresh is the information on {x} ; when was {x} last modified ; when was {x} last amended
+page: last modified ; modified ; date modified ; last updated ; updated ; latest revision {v} ; last edited ; last edit was {v} ; edited ; last changed ; date changed ; last saved ; saved ; last revised ; revision date ; amended ; last change ; as of {v} ; correct as at {v} ; version of {v}
+kept: details ; version history ; file info ; properties ; activity ; document library ; recent ; page history ; about this page
+not: date created ; last opened ; last accessed ; uploaded ; next review date ; saved items
+
+## who made {x} (creator, author)
+type: person
+ask: who made {x} ; who created {x} ; who owns {x} ; who is the owner of {x} ; who does {x} belong to ; who wrote {x} ; who's the author ; who's the author of {x} ; who put {x} up ; who uploaded {x} ; who started {x} ; by whom is {x} ; whose file is {x} ; who drew up {x} ; who posted {x} ; who took {x} ; who's behind {x} ; who sent {x}
+page: created by ; author ; owner ; made by {v} ; by {v} ; written by {v} ; uploaded by ; added by ; posted by ; photo by {v} ; photo credit ; creator ; prepared by ; submitted by ; article by {v} ; contributed by ; words by {v} ; photographer ; sender ; sent by
+kept: details ; file info ; properties ; about ; document information ; credits ; imprint ; activity ; description
+not: modified by ; shared by ; assigned to ; approved by ; sort by ; powered by
+
+## when is {x} deleted for good (date of final deletion)
+type: date
+ask: when is {x} deleted for good ; when are {x} removed for good ; when will {x} be permanently deleted ; when will {x} be deleted ; when will {x} be gone for good ; when does the trash get emptied ; until when can I get {x} back ; when will {x} disappear completely ; can {x} still be rescued, and till when ; when do deleted photos vanish for real ; at what point is {x} wiped ; last day to recover {x}? ; deletion date of {x}? ; when do they remove {x} permanently ; when is it too late to bring back {x} ; when do my old messages get cleared out ; by when do I have to rescue {x} ; what day is {x} scheduled to be purged
+page: will be permanently deleted on {v} ; final deletion ; deleted forever on {v} ; scheduled for deletion on {v} ; deletion date ; removal date ; will be removed on {v} ; purge date ; recoverable until {v} ; you can restore this until {v} ; auto-delete on {v} ; will be erased on {v} ; expires on {v} ; kept until {v} ; gone for good on {v} ; restore by {v} ; your account will be deleted on {v} ; data will be wiped on {v} ; retention ends ; will be destroyed on {v}
+kept: bin ; trash ; recycle bin ; recently deleted ; deleted items ; wastebasket ; deleted files ; archive
+not: date deleted ; deleted on ; original location ; last modified ; deleted by ; link expires
+
+## how long can I still get {x} back (days left in the bin)
+type: duration
+ask: how long can I still get {x} back ; how long can I restore {x} ; how many days do I have left to restore {x} ; how many days are left before {x} is deleted ; how long until {x} is permanently deleted ; how many days until {x} is deleted ; how long does {x} stay in the bin ; how long are {x} kept in the trash ; how much longer is {x} in the recycle bin ; after how many days does the trash empty itself ; how much time is left to undelete {x} ; do I still have time to rescue {x} ; how long do they hold on to deleted files ; for how long is {x} recoverable ; days left for {x}? ; how soon will {x} be wiped ; how long do they keep my data once I've left ; how long do I have to change my mind about {x}
+page: {v} left ; time left ; days remaining ; {v} remaining ; deleted forever after {v} ; permanently deleted after {v} ; deletes in {v} ; expires in {v} ; will be removed after {v} ; kept for {v} ; retention period ; grace period ; emptied automatically after {v} ; you have {v} to restore it ; can be restored for {v} ; time left before deletion ; we keep deleted items for {v} ; stays here for {v} ; will be deleted in {v} ; older than {v} are cleared
+kept: bin ; trash ; recycle bin ; recently deleted ; deleted items ; deleted files ; help ; archive ; wastebasket
+not: date deleted ; free trial ; session expires ; offer ends ; storage left
+
+## how many unread messages do I have (unread count)
+type: number
+ask: how many unread messages do I have ; how many unread emails do I have ; how many unread messages are in my inbox ; are there any unread messages ; do I have any new messages ; have I got any new emails ; how many new emails did I get ; how many new messages have I got ; have I got post ; how many e-mails haven't I read yet ; how full is my inbox ; do I have mail ; what's waiting in my inbox ; how many messages are still unopened ; did anything new come in {d} ; do I have unread messages ; how many texts have I missed ; how many notifications do I have
+page: unread ; {v} unread ; unread messages ; {v} new ; new messages ; inbox ({v}) ; inbox {v} ; new mail ; you have {v} new messages ; {v} messages waiting ; messages ({v}) ; {v} notifications ; {v} unopened ; unread conversations ; unread e-mails ; not yet read ; {v} new e-mails ; mailbox: {v} unread ; {v} missed ; unseen
+kept: inbox ; messages ; mail ; notifications ; chats ; mailbox ; my messages ; all mail ; message centre
+not: total messages ; drafts ; sent ; spam ; mark as unread ; new message
+
+## did {p} answer (reply received)
+type: yesno
+ask: did {p} answer ; has {p} answered ; did {p} reply ; has {p} replied ; did {p} respond ; has {p} replied to my email ; has {p} answered my question ; did {p} write back ; any reply from {p} yet? ; did I get a reply from {p} ; has {p} got back to me about {x} ; has {p} gotten back to me ; is there an answer from {p} ; have I heard from {p} ; did {p} react to my mail about {x} ; has the council replied to my letter ; have they dealt with my enquiry yet ; did anyone reply to {x}
+page: yes: {p} replied ; yes: replied on {d} ; yes: Re: {x} ; yes: new reply from {p} ; yes: 1 reply ; yes: {n} replies ; yes: answered ; yes: {p} answered your question ; yes: response received ; yes: {p} responded ; yes: you have a reply ; no: no reply ; no: no replies yet ; no: 0 replies ; no: awaiting reply ; no: waiting for a response ; no: not answered ; no: no response yet ; no: unanswered ; no: be the first to reply
+kept: inbox ; conversation ; messages ; sent ; thread ; my enquiries ; notifications ; replies ; comments
+not: you replied ; automatic reply ; out of office ; reply all ; reply to ; response time
+
+## what did {p} write about {x} (content of the message)
+type: text
+ask: what did {p} write about {x} ; what did {p} say about {x} ; what does {p} say about {x} ; what did {p} write ; what did {p} tell me about {x} ; what does the email from {p} say ; what does {p}'s last message say ; what was in the mail from {p} ; what did {p} have to say on {x} ; read me {p}'s message about {x} ; what's {p}'s answer on {x} ; what did {p} think of {x} ; what was it {p} told us about {x} ; give me the gist of {p}'s mail on {x} ; find the message where {p} mentions {x} ; did {p} mention {x}, and what exactly ; what does {p} want ; in which mail did {p} talk about {x}
+page: message ; {p} asked: {v} ; {p} wrote {v} ; {p}: {v} ; {p} said: {v} ; {p} says {v} ; on {d} {p} wrote: {v} ; message from {p} ; message text ; body ; comment by {p} ; {p} commented: {v} ; {p} replied: {v} ; {p} posted: {v} ; reply from {p} ; note from {p} ; post by {p} ; {p} answered: {v} ; {p} added a note: {v} ; original message
+kept: inbox ; messages ; conversation ; search mail ; chat ; comments ; thread ; all mail ; guestbook
+not: drafts ; signature ; write a message ; about the author ; message sent ; message settings
+
+## when did {p} last write (latest message)
+type: date
+ask: when did {p} last write ; when did {p} write ; when did {p} last drop me a line ; when did I last hear from {p} ; when did {p} last email me ; when was the last message from {p} ; when did {p} go quiet ; when was the last time {p} wrote ; last message from {p}? ; how long since {p} got in touch ; when did {p} last text me ; how long ago did {p} write ; when was the last email from {p} ; since when have I heard nothing from {p} ; when did {p} last post anything ; has {p} been in touch lately ; how long has {p} been silent ; how old is the newest mail from {p}
+page: received ; date received ; sent ; sent on {v} ; last message ; latest message ; last activity ; last post ; last posted ; last contact ; last contacted ; {p}, {v} ; {p} wrote on {v} ; newest message ; most recent message ; date ; on {v}, {p} wrote ; last reply ; last heard from ; message of {v}
+kept: inbox ; messages ; conversations ; contact details ; chats ; search mail ; profile ; recent activity ; correspondence
+not: joined ; last edited ; date of birth ; last seen ; scheduled to send ; you wrote
+
+## what is attached to {x} (attachments)
+type: list
+ask: what is attached to {x} ; what files are attached to {x} ; which documents are attached to {x} ; which attachments does {x} have ; does {x} have an attachment ; are there any attachments ; is there an attachment ; which files came with {x} ; what did {p} send along with the mail ; are there any enclosures with {x} ; what's in the attachment ; attachments of {x}? ; what did {p} attach ; what documents are included with {x} ; what files are pinned to {x} ; which papers belong to {x} ; did the photos come with {x} ; any files with {x}
+page: attachments ; attachment ; attachments ({n}) ; {n} attachments ; 1 attachment ; attached files ; attached ; files in this message ; enclosures ; enclosed ; encl. ; documents ; supporting documents ; related documents ; we enclose {v} ; see attached {v} ; please find attached {v} ; {v} is attached ; accompanying documents ; meeting papers
+kept: attachments ; message ; files ; documents ; media and files ; agenda and papers ; downloads ; meeting documents ; details
+not: attach a file ; drag files here ; no attachments ; attachment size ; files selected ; documents you need
+
+## who is invited to {x} (guest list)
+type: list
+ask: who is invited to {x} ; who is invited ; who was invited to {x} ; who have I invited to {x} ; who did {p} invite to {x} ; how many people are invited ; who did we ask to {x} ; who's on the guest list for {x} ; who got an invitation to {x} ; which people were asked along to {x} ; have I invited {p} to {x} ; guest list for {x}? ; who received an invite for {x} ; names on the invitation to {x} ; who is supposed to be at {x} ; who are we having over for {x} ; who's been added to the {x} meeting ; is {p} invited to {x}
+page: invited ; guests ; {n} guests ; guests ({n}) ; guest list ; invitees ; {v} are invited ; attendees ; participants ; required attendees ; optional attendees ; invited people ; invitations sent ; invitation sent to {v} ; you invited {v} ; {p} invited {v} ; recipients ; who's invited ; {v} have been invited ; invite list
+kept: guests ; event details ; invitations ; attendees ; meeting details ; who ; participants ; scheduling ; manage guests
+not: invited by ; invited speakers ; guests can ; guests and visitors ; organiser ; going
+
+## who is coming to {x} (accepted)
+type: list
+ask: who is coming to {x} ; who is coming ; who is coming {d} ; who is attending {x} ; who's going to {x} ; is {p} going to {x} ; is {p} coming to {x} ; who said yes to {x} ; who's turning up to {x} ; who accepted the invitation to {x} ; who has accepted ; how many people are coming to {x} ; who has confirmed for {x} ; who's in for {x} ; who will be there {d} ; which people have signed up for {x} ; who can make it to {x} ; who RSVP'd yes for {x}
+page: going ; going ({n}) ; attending ; attending ({n}) ; accepted ; coming ; confirmed ; {v} are going ; {v} is going ; {v} will be there ; {v} has accepted ; {v} will attend ; who's coming ; signed up ; said yes ; confirmed guests ; present ; I'm in ; replied yes ; in attendance
+kept: guests ; responses ; RSVPs ; attendees ; event page ; who's going ; participants ; sign-up sheet ; line-up
+not: maybe ; declined ; coming soon ; coming up ; going to ; accepted payment methods
+
+## who is not coming to {x} (declined)
+type: list
+ask: who is not coming to {x} ; who is not coming ; who is not attending {x} ; who can't make it to {x} ; who said no ; who cancelled ; who has cancelled for {x} ; who turned down the invitation to {x} ; who's dropped out of {x} ; who declined {x} ; who won't be there {d} ; who's missing from {x} ; did anyone pull out of {x} ; who sent their apologies for {x} ; which people are away {d} ; who is absent from {x} ; who backed out of {x} ; any no-shows for {x}
+page: not going ; not going ({n}) ; declined ; declined ({n}) ; can't go ; can't make it ; not attending ; apologies ; apologies received from {v} ; apologies for absence ; absent ; {v} has declined ; {v} can't go ; {v} is not going ; {v} are not coming ; unable to attend ; unavailable ; regrets ; dropped out ; said no
+kept: guests ; responses ; RSVPs ; attendance ; event page ; minutes ; participants ; sign-up sheet ; availability
+not: going ; not replied ; awaiting response ; maybe ; event cancelled ; we apologise
+
+## when is {x} (date of the event)
+type: date
+ask: when is {x} ; when will {x} be ; what day is {x} ; what date is {x} ; what's the date ; what's the date of {x} ; on which weekend is {x} this year ; when does {x} take place ; when are we having {x} ; which day did we agree for {x} ; {x} date? ; when's {x} happening ; has a date been fixed for {x} ; how long till {x} ; is {x} this week or next ; what day of the week does {x} fall on ; in which month is {x} ; when did {x} get moved to
+page: date ; when ; date and time ; event date ; takes place on {v} ; {x} is on {v} ; held on {v} ; save the date ; join us on {v} ; scheduled for {v} ; dates ; moved to {v} ; coming up on {v} ; {x}, {v} ; meeting date ; from {v} to {d} ; new date ; postponed to {v} ; our next meeting is on {v} ; come along on {v}
+kept: event details ; calendar ; what's on ; events ; agenda ; diary ; upcoming events ; meeting details ; programme
+not: RSVP by ; booking opens ; date posted ; tickets on sale ; last updated ; date created
+
+## what time does {x} start (start time)
+type: time
+ask: what time does {x} start ; what time is {x} ; when does {x} start ; when does {x} begin ; what's the start time ; what time should I be at {x} ; what time do I have to be at {x} ; when does {x} kick off ; {x} start time? ; when do the doors open ; from what time is {x} on ; when does it all get going at {x} ; what time did we say for {x} ; is {x} in the morning or the evening ; at what hour does {x} commence ; when is {x} due to begin {d} ; what time are we meeting for {x} ; check the time for {x}
+page: time ; start ; starts ; start time ; begins at {v} ; beginning ; from {v} to {t} ; {v} start ; kick-off ; doors open ; doors {v} ; commencing at {v} ; {d} at {v} ; {t} for {v} ; curtain up {v} ; {v} sharp ; meeting time ; gets under way at {v} ; {v} until late ; {v} prompt
+kept: event details ; calendar ; what's on ; agenda ; meeting details ; programme ; schedule ; my day ; listings
+not: end time ; duration ; time zone ; opening hours ; last entry ; time left
+
+## when is {x} over (end time)
+type: time
+ask: when is {x} over ; when will {x} be over ; what time is {x} over ; what time does {x} finish ; when does {x} finish ; what time does {x} end ; when does {x} end ; until what time is {x} ; until when does {x} run ; how late does {x} go on ; does {x} go past {t} ; when can I leave {x} ; by what time will we be done with {x} ; when should I pick {p} up from {x} ; at what time do they wrap up {x} ; will {x} be finished by {t} ; what time does the party break up ; when do they throw us out at {x}
+page: ends ; end time ; finish ; finishes at {v} ; until {v} ; till {v} ; {t} to {v} ; finishing around {v} ; finish time ; concludes at {v} ; carriages at {v} ; over by {v} ; ending ; wraps up at {v} ; curfew {v} ; music until {v} ; {t} until {v} ; expected to end at {v} ; due to finish at {v} ; home by {v}
+kept: event details ; calendar ; what's on ; programme ; meeting details ; schedule ; agenda ; listings ; invitation
+not: start time ; booking ends ; sale ends ; registration closes ; voting closes ; end date
+
+## how long is {x} (length of a meeting or event)
+type: duration
+ask: how long is {x} ; how long does {x} last ; how long will {x} take ; how long does {x} take ; how much time does {x} take ; how long does {x} go on for ; how many hours is {x} ; how much time should I set aside for {x} ; is {x} the whole day ; how long will I be stuck in {x} ; length of the {x} meeting? ; how long have they planned for {x} ; is {x} a half-hour thing or longer ; over how many days is {x} spread ; how long did we block out for {x} ; how much of my afternoon does {x} take ; what's the duration of {x} ; will {x} take more than {n} minutes
+page: duration ; length ; lasts {v} ; spread over {v} ; {v} long ; approx. {v} ; runs for {v} ; takes {v} ; allow {v} ; time required ; {v} meeting ; {v} session ; {t} to {t} ({v}) ; estimated duration ; event length ; planned for {v} ; will last about {v} ; total time ; {v} including break ; expected to take {v}
+kept: event details ; meeting details ; calendar ; programme ; agenda ; schedule ; booking details ; about this event
+not: reminder ; travel time ; time zone ; repeats ; notice period ; response time
+
+## where is {x} (venue)
+type: place
+ask: where is {x} ; where will {x} be ; where does {x} take place ; where does {x} meet ; what is the location of {x} ; what's the address ; what's the address of {x} ; where do I have to go for {x} ; what room is {x} in ; in which hall is {x} ; where are we meeting for {x} ; how do I get to {x} ; where's {x} being held ; is {x} online or in person ; venue for {x}? ; at whose house is {x} ; what's the meeting point for {x} ; whereabouts is {x} this year
+page: location ; venue ; where ; place ; address ; held at {v} ; takes place at {v} ; taking place in {v} ; meeting point ; held in {v} ; meet at {v} ; at the home of {v} ; join us at {v} ; hosted at {v} ; find us at {v} ; getting there ; event location ; event venue ; meeting room ; assemble at {v}
+kept: event details ; calendar ; venue information ; how to find us ; directions ; what's on ; meeting details ; getting here ; map
+not: where to ; address book ; place an order ; places to ; venue information ; venue hire
+
+## am I free on {d} (availability)
+type: yesno
+ask: am I free on {d} ; am I free {d} ; is {d} free ; am I available {d} ; do I have time {d} ; have I got time {d} ; do I have free time {d} ; is {d} still open ; can I do {d} ; could I fit something in {d} ; is there a gap in my diary {d} ; is my calendar clear {d} ; would {d} work for me ; have I kept {d} free ; is {p} free {d} ; do I still have a slot {d} ; is nothing planned for {d} ; see if {p} and I can both make {d}
+page: yes: no events ; yes: nothing scheduled ; yes: nothing planned ; yes: free ; yes: free all day ; yes: available ; yes: your day is clear ; yes: you have no appointments ; yes: no meetings ; yes: {p} is available ; no: busy ; no: 1 event ; no: 2 events ; no: not available ; no: unavailable ; no: out of office ; no: booked ; no: conflicts with {x} ; no: you have another event at this time ; no: all-day event
+kept: calendar ; diary ; my calendar ; day view ; week view ; agenda ; schedule ; availability ; planner
+not: free entry ; free trial ; free delivery ; available now ; free space ; free of charge
+
+## what is next (next appointment)
+type: text
+ask: what is next ; what do I have next ; what's next on my calendar ; what's my next appointment ; what's my next event ; when's my next meeting ; when is my next appointment ; what's coming up next ; what do I have coming up ; where do I have to be next ; what comes after {x} ; what have I got on later ; next thing in my diary? ; who am I seeing next ; how long till my next call ; what should I be getting ready for ; what do I need to go to after this ; what's happening next
+page: next ; up next ; next up ; next event ; next appointment ; next meeting ; upcoming ; coming up ; your next appointment is {v} ; your next meeting is {v} ; {v} starts in {n} minutes ; in {n} minutes: {v} ; later today ; next on your calendar ; happening next ; next session ; then: {v} ; upcoming events ; next booking ; coming up next
+kept: calendar ; agenda ; today ; my day ; schedule ; home ; dashboard ; upcoming ; diary
+not: next page ; next step ; next month ; next week ; next episode ; next day delivery
+
+## who organises {x} (organiser, host)
+type: person
+ask: who organises {x} ; who organized {x} ; who is organizing {x} ; who's hosting {x} ; who's the host ; who's running {x} ; who is in charge of {x} this year ; who planned {x} ; whose party is {x} ; who do I contact about {x} ; who puts on {x} ; who invited me to {x} ; who sent the invitation to {x} ; which club is behind {x} ; who's the organizer of {x} ; who arranged {x} ; contact person for {x}? ; who's throwing {x}
+page: organiser ; organizer ; organised by {v} ; organized by {v} ; {v} (organiser) ; host ; hosted by {v} ; event by {v} ; run by {v} ; arranged by {v} ; contact person ; meeting organizer ; {v} invited you ; invitation from {v} ; brought to you by {v} ; promoter ; chaired by {v} ; for more information contact {v} ; put on by {v} ; see {v} for details
+kept: event details ; organiser ; invitation ; contact ; what's on ; meeting details ; about this event ; hosts ; committee
+not: sponsor ; venue ; guest speaker ; performers ; supported by ; host a party
+
+## who sings {x} (artist)
+type: person
+ask: who sings {x} ; who sang {x} ; who's the artist ; who is the artist of {x} ; which singer is {x} ; who is the song {x} by ; whose song is {x} ; which band did {x} ; who's the singer ; who does the original of {x} ; what's the name of the group that does {x} ; who recorded {x} ; who performs {x} ; who is singing ; who had the hit with {x} ; who's on vocals in {x} ; who did they get to sing {x} ; who's the voice on {x}
+page: artist ; by {v} ; performed by {v} ; singer ; vocals ; lead vocals ; sung by {v} ; band ; performer ; song by {v} ; recorded by {v} ; original artist ; ensemble ; featuring {v} ; feat. {v} ; main artist ; soloist ; choir ; with {v} on vocals ; live music from {v}
+kept: song details ; credits ; artist page ; album ; track list ; lyrics ; now playing ; about the artist ; programme
+not: written by ; artist page ; produced by ; similar artists ; music by ; sort by
+
+## who plays in {x} (cast)
+type: list
+ask: who plays in {x} ; who's in {x} ; who stars in {x} ; who is starring in {x} ; who are the actors ; who are the main actors in {x} ; which actors are in {x} ; who is in the cast of {x} ; who plays the lead in {x} ; who has the leading role in {x} ; who plays {p} in {x} ; who plays the {y} in {x} ; who's that actor from {x} ; who acts in {x} ; who's on stage in {x} ; which famous people are in {x} ; whose voices are in {x} ; cast of {x}?
+page: cast ; starring ; stars ; actors ; featuring ; main cast ; cast and crew ; leading roles ; lead actors ; cast list ; players ; cast includes {v} ; {p} played by {v} ; {v} plays {p} ; also starring ; voices ; voice cast ; guest stars ; with a cast including {v} ; in the leading role
+kept: cast ; cast and crew ; about ; details ; more info ; film page ; programme ; episodes ; company
+not: director ; crew ; cast your vote ; cast to ; number of players ; stars out of
+
+## who directs {x} (director)
+type: person
+ask: who directs {x} ; who directed {x} ; who was {x} directed by ; who's the director ; who's the director of {x} ; who made the film {x} ; whose film is {x} ; who shot {x} ; who was behind the camera on {x} ; by which director is {x} ; who conducts {x} ; who staged {x} ; did {p} direct {x} ; who helmed {x} ; director of {x}? ; who is the filmmaker behind {x} ; who's responsible for the series {x} ; who's doing the direction for {x} at the theatre
+page: director ; directors ; directed by ; dir. {v} ; helmed by {v} ; film by {v} ; directed and written by {v} ; written and directed by {v} ; direction ; created by ; series creator ; filmmaker ; a {v} film ; stage director ; staged by {v} ; conductor ; conducted by ; musical director ; movie by {v} ; {v} directs
+kept: cast and crew ; credits ; about ; details ; film page ; more info ; creative team ; programme
+not: producer ; director of photography ; managing director ; casting director ; art director ; writer
+
+## how long is the film {x} (running time)
+type: duration
+ask: how long is the film {x} ; how long is the film ; how long is {x}, the movie ; what's the running time ; what's the running time of {x} ; how many minutes is {x} ; how long does {x} run ; how long does the video {x} go for ; is {x} a long film ; how long is each episode of {x} ; runtime of {x}? ; can I finish {x} before {t} ; how long does the song {x} last ; how long is the audiobook {x} ; is {x} shorter than {n} minutes ; how long is the podcast with {p} ; what length is {x} ; how long is {x} with the interval
+page: running time ; runtime ; run time ; length ; duration ; playing time ; {x} ({v}) ; runs {v} ; approx. running time ; film length ; track length ; total length ; episode length ; listening time ; {v} per episode ; {v} including ads and trailers ; {v} listen ; {v} video ; video length ; {v} including interval
+kept: film details ; about ; details ; episodes ; technical details ; what's on ; track list ; more info ; description
+not: release year ; time remaining ; watch by ; showtimes ; number of episodes ; resume
+
+## which episode did I stop at (where I left off)
+type: text
+ask: which episode did I stop at ; which episode was I watching ; what episode of {x} was I on ; what episode am I on ; what episode did I watch last ; what was the last episode I watched ; where did I stop watching {x} ; where did I stop in {x} ; where did I leave off in {x} ; where was I in {x} ; how far did I get with {x} ; did I finish the last part of {x} ; which season am I up to in {x} ; what have I still got to watch of {x} ; what chapter did I get to in {x} ; where did I fall asleep in {x} ; have I seen episode {n} of {x} ; where do I pick {x} up again
+page: continue watching ; resume ; last watched ; up next ; next episode ; next up ; play episode {v} ; you stopped at {v} ; pick up where you left off ; watched up to {v} ; {v}, {n} min left ; currently watching ; your progress ; continue episode {v} ; resume from {v} ; keep watching ; bookmarked at {v} ; continue listening ; continue reading ; you are on {v}
+kept: continue watching ; my list ; home ; watch history ; episodes ; recently watched ; history ; library ; jump back in
+not: latest episode ; new episodes ; play trailer ; play all ; watch again ; episode guide
+
+## what is on tonight (programme this evening)
+type: list
+ask: what is on tonight ; what's on telly tonight ; what's on TV tonight ; what's on this evening ; what's showing this evening ; what movies are on tonight ; is there anything good on tonight ; what films are on tonight ; what's on {x} tonight ; what can I watch tonight ; what can I see at {x} tonight ; what programmes are on tonight ; what do they have on at the theatre this evening ; TV tonight? ; what's on the box at {t} ; any live football on tonight ; who's playing in town tonight ; what's the late film
+page: tonight ; on tonight ; this evening ; tonight's TV ; what's on tonight ; tonight at {t}: {v} ; prime time ; on TV tonight ; showing tonight ; now showing ; today's programme ; tonight's highlights ; this evening's films ; tonight's performance ; coming up tonight ; evening schedule ; later tonight ; live tonight ; on screen today ; late film
+kept: TV guide ; what's on ; listings ; programme ; schedule ; films ; events ; today ; calendar
+not: on demand ; coming soon ; last night ; available until ; tonight only ; tonight's weather
+
+## when is {x} shown (broadcast or screening time)
+type: time
+ask: when is {x} shown ; when is {x} on ; when is {x} on TV ; when is {x} on television ; when is {x} playing at the cinema ; what time does {x} start at the cinema ; what time is {x} showing ; what time is {x} on ; when's {x} on telly ; what channel and time is {x} on ; what are the showtimes ; show times for {x}? ; when are they showing {x} ; when do they repeat {x} ; is {x} on again this week ; when does {x} air ; is there a matinee of {x} ; when's the last showing of {x}
+page: showtimes ; screening times ; screenings ; showing at {v} ; on air ; airs {v} ; airs on {y} at {v} ; broadcast ; next showing ; next on {v} ; performance times ; performances ; times and tickets ; on TV ; matinee ; repeated at {v} ; also showing at {v} ; film times ; watch live at {v} ; early evening show {v}
+kept: what's on ; TV guide ; showtimes ; film times ; listings ; schedule ; tickets ; box office ; programme
+not: running time ; release date ; doors open ; on demand ; box office opens ; available until
+
+## what age is {x} for (age rating)
+type: text
+ask: what age is {x} for ; what's the age rating ; what's the age rating of {x} ; can children see {x} ; how old do you have to be to watch {x} ; how old must you be to see {x} ; can a {n} year old watch {x} ; is {x} okay for a {n} year old ; what's the minimum age for {x} ; can kids watch {x} ; is {x} for kids ; is {x} suitable for children ; what certificate is {x} ; is there anything scary in {x} ; what is {x} rated ; is {x} family friendly ; from what age can you watch {x} ; is {x} too grown-up for {p}
+page: age rating ; rated {v} ; certificate ; cert. ; classification ; film rating ; content rating ; maturity rating ; parental guidance ; suitable for ages {v} ; suitable for {v} and over ; recommended for ages {v} ; for ages {v} and up ; ages {v} ; minimum age ; age restriction ; no one under {v} admitted ; content advice ; age limit ; movie rating
+kept: details ; about ; film page ; more info ; parents' guide ; age ratings explained ; booking information ; parental controls
+not: star rating ; user rating ; average rating ; age ratings explained ; rated by ; certificate of
+
+## how many likes does {x} have (likes)
+type: number
+ask: how many likes does {x} have ; how many likes did {x} get ; how many likes are there ; how many people liked {x} ; how many people have liked {x} ; how many likes do I have ; how well did my post {x} go down ; how many hearts does {x} have ; how many thumbs up did {x} get ; is {x} popular ; how many reactions does {x} have ; did {x} get more than {n} likes ; likes on {x}? ; how many folks gave {x} a like ; how often was {x} liked ; did people like my last post ; which got more likes, {x} or {y} ; how many loved the photo {x}
+page: likes ; {v} likes ; {v} like this ; recommended by {v} people ; liked by {v} people ; liked by {p} and {v} others ; {p} and {v} others ; reactions ; hearts ; thumbs up ; {v} people found this helpful ; {v} people liked this ; total likes ; applause ; {v} claps ; kudos ; {v} loves ; favourited {v} times ; {v} people reacted ; like count
+kept: post ; my posts ; insights ; activity ; profile ; statistics ; post details ; photo page ; notifications
+not: comments ; shares ; dislikes ; liked posts ; you might also like ; followers
+
+## how many comments are on {x} (comment count)
+type: number
+ask: how many comments are on {x} ; how many comments did {x} get ; how many comments does {x} have ; how many comments are there ; are there any comments on {x} ; how many people commented on {x} ; how many people have commented ; how many replies does {x} have ; how many replies did I get ; how much discussion is there under {x} ; how many answers has my post {x} had ; is anyone talking about {x} ; how many remarks were left on {x} ; how many comments did I get ; how many posts are there in the topic {x} ; how many responses did {x} get ; how many entries are in the guestbook ; comments on {x}?
+page: comments ; {v} comments ; comments ({v}) ; view all {v} comments ; replies ; {v} replies ; responses ; {v} answers ; discussion ({v}) ; {v} posts in this topic ; {v} messages ; join the discussion ({v}) ; read {v} comments ; number of comments ; total comments ; {v} people are talking about this ; comment count ; {v} entries ; {v} comments so far ; {v} remarks
+kept: comments ; post ; discussion ; thread ; insights ; forum ; my posts ; guestbook ; activity
+not: add a comment ; likes ; comments are closed ; resolved comments ; views ; latest comment
+
+## how many followers does {p} have (followers)
+type: number
+ask: how many followers does {p} have ; how many followers do I have ; how many followers does {x} have ; how many followers has {x} got ; how many people follow me ; how many people are following me ; what is my follower count ; how big is {p}'s following ; how many subscribers does {x} have ; how many subscribers do we have ; how many fans has the page {x} got ; how many are signed up to our newsletter ; how many people follow {p} ; has {p} passed {n} followers ; how many folk are following the club page ; did we lose followers since {d} ; how many subs is {x} on ; how many readers has the blog got
+page: followers ; {v} followers ; subscribers ; {v} subscribers ; fans ; followed by {v} people ; {v} people follow this ; {v} subs ; connections ; {v} connections ; {v} contacts ; total followers ; audience size ; {v} readers ; {v} subscribed ; friends ({v}) ; follower count ; {v} following you ; {v} people get this newsletter ; join {v} others
+kept: profile ; about ; insights ; page overview ; followers ; statistics ; audience ; my page ; channel
+not: following ; new followers ; monthly listeners ; suggested accounts ; posts ; follow requests
+
+## who liked {x} (people who reacted)
+type: list
+ask: who liked {x} ; who has liked {x} ; who likes {x} ; which people liked {x} ; which of my friends liked {x} ; who gave me a like ; who gave {x} a heart ; did {p} like {x} ; who put a thumbs up on {x} ; who reacted to {x} ; who are the {n} people who liked {x} ; names of everyone that liked {x} ; who's been liking my posts ; whose likes are on {x} ; who hit like on my photo {x} ; show me the likes on {x} ; who has given {x} a star ; who thought {x} was good
+page: liked by ; liked by {v} and others ; liked by {v} and {n} others ; {v} likes this ; {v} like this ; {v} liked your post ; {v} liked your photo ; {v} reacted to {x} ; people who liked this ; likes ; {n} likes ; reactions ; who liked this ; {v} loved this ; all reactions ; {v} and {n} others liked this ; people who reacted ; {v} gave this a thumbs up ; recommended by ; {v} gave you kudos
+kept: likes ; reactions ; post ; notifications ; activity ; photo page ; post details ; people
+not: followed by ; viewed by ; commented by ; you may also like ; shared by ; posts you've liked
+
+## does {p} follow me (follows back)
+type: yesno
+ask: does {p} follow me ; is {p} following me ; does {p} follow me back ; has {p} followed me back ; do {p} and I follow each other ; are {p} and I friends ; is {p} a follower of mine ; is {p} one of my followers ; did {p} accept my request ; has {p} added me ; are {p} and I connected ; are we friends on here, {p} and me ; has {p} subscribed to my page ; did {p} start following me ; check if {p} follows my account ; is {p} in my followers list ; does {p} see my posts in the feed ; am I followed by {p}
+page: yes: follows you ; yes: following you ; yes: friends since {d} ; yes: follow back ; yes: you follow each other ; yes: following each other ; yes: {p} started following you ; yes: you're friends ; yes: connected ; yes: 1st degree connection ; yes: in your contacts ; yes: {p} accepted your request ; yes: remove follower ; no: doesn't follow you ; no: not following you ; no: request sent ; no: request pending ; no: add friend ; no: connect ; no: invite {p} to follow you
+kept: profile ; followers ; connections ; friends ; my network ; notifications ; contacts ; follow requests
+not: following ; followed by ; suggested for you ; people you may know ; mutual friends ; follow us
+
+## who does {x} (who has the task)
+type: person
+ask: who does {x} ; who is doing {x} ; who's working on {x} ; who is assigned to {x} ; who has to do {x} ; who is supposed to do {x} ; who's the assignee ; who's on {x} duty ; who was {x} given to ; whose job is {x} ; has anyone picked up {x} ; is {x} mine or {p}'s ; who's taking care of {x} ; who is {x} assigned to ; whose turn is it for {x} ; did {p} take {x} on ; who volunteered for {x} ; who got lumbered with {x}
+page: assignee ; assigned to ; who ; done by ; to be done by {v} ; {v} is working on this ; taken by ; claimed by ; picked up by {v} ; allocated to ; given to ; handled by ; on duty ; volunteer ; delegated to ; action for {v} ; {v} will do this ; volunteered: {v} ; {v} took this on ; in the hands of {v}
+kept: task details ; tasks ; board ; to-do list ; rota ; assignments ; action items ; project ; sign-up sheet
+not: reporter ; created by ; watchers ; reviewer ; unassigned ; project manager
+
+## when is {x} due (deadline)
+type: date
+ask: when is {x} due ; what's the deadline ; what's the deadline for {x} ; what's the due date of {x} ; what date is {x} due ; until when can I hand in {x} ; when do I have to finish {x} ; when do I have to hand in {x} ; when must {x} be handed in ; by when does {x} have to be done ; how long have I got for {x} ; when do they need {x} ; is {x} overdue ; when does {x} have to be in ; what's the latest I can hand over {x} ; how many days until {x} is due ; when did we promise {x} ; what is the cut-off for {x}
+page: due ; due date ; due by {v} ; deadline ; complete by {v} ; to be completed by {v} ; target date ; finish by {v} ; end date ; needed by ; required by {v} ; closing date ; overdue since {v} ; was due {v} ; submit by {v} ; no later than {v} ; by when ; cut-off date ; to be done by {v} ; must be in by {v}
+kept: task details ; tasks ; board ; to-do list ; timeline ; my work ; project plan ; planner ; milestones
+not: start date ; created ; amount due ; completed on ; reminder ; last updated
+
+## what is the status of {x} (state of a task or request)
+type: text
+ask: what is the status of {x} ; what's the status ; what is the state of {x} ; how is {x} going ; how is {x} coming along ; is {x} done ; is {x} finished ; has {x} been fixed ; where are we with {x} ; where does {x} stand ; what's happening with {x} ; what stage is {x} at ; any news on {x} ; has {x} been approved ; is anyone dealing with {x} ; is {x} still open ; is {x} fixed ; has {p} finished {x}
+page: status ; state ; stage ; phase ; current status ; latest status ; marked as {v} ; currently {v} ; status changed to {v} ; moved to {v} ; progress ; your request is {v} ; your application is {v} ; application status ; this issue is {v} ; this case is {v} ; column ; resolution ; where it stands ; outcome
+kept: task details ; board ; overview ; my requests ; tracker ; project ; tasks ; track your request ; case details
+not: priority ; marital status ; online status ; state or province ; progress report ; status page
+
+## how far along is {x} (percent done)
+type: number
+ask: how far along is {x} ; how far is {x} ; how far are we with {x} ; how far has {x} got ; how much of {x} is finished ; how much of {x} have I finished ; how much of {x} is done ; what percentage of {x} is done ; what percent of {x} is complete ; how much is left to do on {x} ; are we halfway with {x} ; how much of {x} is complete ; how many steps of {x} are ticked off ; how close is {x} to being ready ; how much progress has been made on {x} ; progress on {x}? ; is {x} nearly there ; how near are we to the goal for {x}
+page: progress ; {v} complete ; {v} done ; {v} completed ; {v} of {n} done ; {v} of {n} tasks ; {v}/{n} done ; percent complete ; completion ; {v} finished ; {v} funded ; progress so far ; overall progress ; {v} of {n} steps ; {v} of {n} subtasks ; done so far ; {v} of the way there ; {v} towards the target ; profile {v} complete ; {v} ticked off
+kept: overview ; dashboard ; project summary ; checklist ; timeline ; milestones ; progress report ; task details ; roadmap
+not: status ; distance ; time tracked ; battery ; budget used ; upload progress
+
+## how many are open (open tasks, tickets)
+type: number
+ask: how many are open ; how many tasks are open ; how many open tasks are there ; how many open issues does {x} have ; how many tickets are still open ; how many tasks are unfinished ; how many tasks do I have left ; how many things are left to do ; how many bugs are left ; how many tasks are not done yet ; how much have we got left on the list ; how many jobs are outstanding ; how many items are unresolved ; how many things does {p} still have to do ; how long is my to-do list ; how many requests haven't been dealt with ; how big is the backlog ; how many are waiting for me
+page: open ; {v} open ; open ({v}) ; open issues ; {v} tasks left ; {v} remaining ; {v} to do ; to do ({v}) ; outstanding ; open tasks ; open tickets ; incomplete ; unresolved ; pending ; active ({v}) ; {v} items left ; not started ; {v} still to do ; {v} awaiting action ; backlog ({v})
+kept: tasks ; issues ; dashboard ; board ; backlog ; my work ; tickets ; to-do list ; reports
+not: closed ; open now ; opening hours ; completed ; open in new window ; open file
+
+## who is responsible for {x} (person in charge)
+type: person
+ask: who is responsible for {x} ; who's in charge ; who's in charge of {x} ; who leads {x} ; who heads up {x} ; who manages {x} ; who runs {x} ; who is the contact for {x} ; who's the contact person ; who do I turn to about {x} ; who has the final say on {x} ; who's the boss of {x} ; which department looks after {x} ; who at the town hall deals with {x} ; who's the project manager ; who is responsible ; who oversees {x} ; is {p} still the one in charge of {x}
+page: responsible ; person responsible ; responsible person ; owner ; lead ; project lead ; project manager ; led by ; managed by ; in charge ; accountable ; your contact ; contact person ; coordinator ; officer ; case officer ; responsible department ; headed by ; {v} is responsible for {x} ; {v} looks after {x}
+kept: overview ; project details ; team ; contacts ; about ; who's who ; departments ; people ; our staff
+not: assigned to ; created by ; members ; social responsibility ; approver ; lead time
+
+## how urgent is {x} (priority)
+type: text
+ask: how urgent is {x} ; is {x} urgent ; what's the priority ; what priority does {x} have ; what priority is {x} ; what's the priority of {x} ; does {x} have high priority ; how important is {x} ; can {x} wait ; does {x} need doing right away ; how high up the list is {x} ; how soon does someone need to look at {x} ; how pressing is {x} ; what comes first, {x} or {y} ; how serious is {x} ; is there a rush on {x} ; how bad is the bug {x} ; how critical is {x}
+page: priority ; {v} priority ; urgency ; severity ; importance ; priority level ; impact ; flagged as {v} ; marked as {v} ; triage ; prio ; risk level ; rank ; criticality ; set to {v} priority ; priority set to {v} ; ticket priority ; response level ; treated as {v} ; how urgent is this
+kept: task details ; board ; issue ; ticket ; filters ; backlog ; tasks ; my work ; request details
+not: set priority ; change priority ; priority boarding ; priority support ; priority inbox ; due date
+
+## what is the last comment on {x} (latest remark)
+type: text
+ask: what is the last comment on {x} ; what's the last comment ; what's the latest comment on {x} ; what's the newest comment on {x} ; what was the most recent comment on {x} ; what did the last comment say ; what does the latest comment say ; what did people say last about {x} ; what's the latest on {x} ; who commented last on {x} and what ; what did {p} comment last ; what was the last thing said about {x} ; any new remarks on {x} ; most recent reply in {x}? ; how did the discussion on {x} end ; what was the last word on {x} ; did someone add a note to {x} ; latest feedback on {x}
+page: latest comment ; last comment ; most recent comment ; last reply ; last post ; latest reply ; most recent reply ; last comment {d}: {v} ; {p} commented: {v} ; {p} commented {d} {v} ; {p} added a comment: {v} ; latest update ; last update: {v} ; last note ; recent comments ; latest activity ; {p} left a note: {v} ; newest comment ; latest remark ; latest feedback
+kept: comments ; activity ; discussion ; updates ; thread ; notes ; conversation ; task details ; history
+not: first comment ; pinned comment ; add a comment ; number of comments ; top comment ; comment policy
+
+## how many votes does {x} have (votes)
+type: number
+ask: how many votes does {x} have ; how many votes did {x} get ; how many votes are there ; how many votes are there for {x} ; how many people voted ; how many voted for {x} ; how many voted yes ; how is the poll going ; who is winning the poll ; which option has the most votes ; how many people took part in the poll ; is {x} winning ; how did the vote on {x} turn out ; how many points has the answer {x} got ; how many were in favour of {x} ; how many signatures does the petition {x} have ; what score does the post {x} have ; votes for {x}?
+page: votes ; {v} votes ; total votes ; {v} voted ; {v} people voted ; votes cast ; upvotes ; {v} upvotes ; score ; points ; {x} {v} votes ; {x}: {v} ; ballots cast ; votes for ; in favour ; in favor ; {v} signatures ; {v} people have signed ; voted for by {v} ; {v} responses so far
+kept: poll ; results ; poll results ; polls ; survey ; election results ; petition ; question ; ranking
+not: voting closes ; downvotes ; votes against ; votes needed ; eligible voters ; points of interest
+
+## which answer is the accepted one (accepted answer, solution)
+type: text
+ask: which answer is the accepted one ; what is the accepted answer ; which answer was accepted ; what's the solution ; which answer is correct ; what's the right answer to {x} ; which reply solved it ; what solved {x} ; what is the solution to {x} ; how was {x} solved ; did anyone solve {x} ; what ended up fixing {x} ; which answer did {p} go with ; what's the best answer to {x} ; which one has the green tick ; what's the official answer on {x} ; how did they sort out {x} in the end ; what's the best answer
+page: accepted answer ; accepted solution ; best answer ; solution ; solved ; solved by {p}: {v} ; verified answer ; top answer ; marked as solution ; marked as best answer ; chosen answer ; correct answer ; this answer was accepted by {p} ; staff answer ; official answer ; recommended answer ; this solved my problem: {v} ; resolved: {v} ; selected answer ; the solution was {v}
+kept: answers ; solutions ; question ; thread ; help forum ; community ; discussion ; solved topics ; support forum
+not: your answer ; newest answer ; most votes ; related questions ; solved topics ; solutions for
+
+## how many members does {x} have (members)
+type: number
+ask: how many members does {x} have ; how many members are there ; how many members are there in {x} ; how many members do we have ; how many people are in {x} ; how many are in {x} ; how many people joined {x} ; what is the number of members ; how big is the group {x} ; how large is the club ; how many belong to {x} ; how many of us are in the team {x} ; what's the membership of {x} ; how many are signed up in {x} ; how many folks are in the chat {x} ; how many households are in the association ; how many seats are taken in our workspace ; did {x} get more members this year
+page: members ; {v} members ; number of members ; members ({v}) ; {v} people ; {v} participants ; group size ; member count ; total members ; {v} people in this group ; we are {v} strong ; there are {v} of us ; active members ; joined by {v} people ; {v} users ; {v} people have joined ; team size ; {v} players ; headcount ; {v} households
+kept: about ; members ; group info ; about us ; team ; people ; community ; club history ; group details
+not: become a member ; members only ; members online ; pending members ; member since ; board members
+
+## when was {x} started (start date, founding)
+type: date
+ask: when was {x} started ; when did {x} begin ; when did {x} start ; when was {x} created ; what's the start date ; since when has {x} been going ; how long have we been working on {x} ; when was {x} set up ; start date of {x}? ; when did they kick {x} off ; how old is the group {x} ; how old is the club ; when was {x} opened ; when was {x} founded ; since when does {x} exist ; when did {p} open the ticket {x} ; how long has {x} been running ; when did work on {x} get under way
+page: started ; start date ; running since {v} ; created ; formed in {v} ; date created ; opened ; submitted on {v} ; begun ; launched ; launched in {v} ; founded ; founded in {v} ; established ; est. {v} ; since {v} ; in progress since {v} ; kick-off date ; began in {v} ; set up in {v}
+kept: overview ; details ; about ; project details ; timeline ; history ; activity ; group info ; thread
+not: due date ; starts at ; joined ; last active ; completed on ; planned start
+
+## which language is set (display language)
+type: text
+ask: which language is set ; what language is {x} set to ; in which language is {x} ; what is the language of {x} ; what language is my account in ; what language is {x} in ; is {x} set to English ; is {x} in English or {y} ; in what language do I get the mails ; what's the display language ; what's my language ; what is my language setting ; which language does the app use ; are the subtitles in {x} ; what language are the menus in ; in which language will they write to me ; is it in British or American English ; what's the default language for {x}
+page: language ; display language ; site language ; preferred language ; interface language ; app language ; current language ; selected language ; default language ; language preference ; your language is {v} ; this page is in {v} ; you are viewing this site in {v} ; content language ; correspondence language ; primary language ; subtitle language ; audio language ; currently set to {v} ; we will write to you in {v}
+kept: settings ; language ; language and region ; preferences ; account settings ; general ; profile ; display ; audio and subtitles
+not: available languages ; original language ; languages spoken ; language and region ; language courses ; programming language
+
+## which plan do I have (subscription level)
+type: text
+ask: which plan do I have ; what plan am I on ; which subscription do I have ; what subscription am I on ; what kind of subscription do I have ; do I have the premium plan ; am I a premium member ; am I on the free version ; what am I signed up for ; which package do I have ; what membership do I have ; is my account premium ; what tier am I on ; do I pay for this or is it free ; which tariff am I on ; what does my account include ; am I still on the family plan ; what's my plan
+page: current plan ; your plan ; plan ; you're on the {v} plan ; you're currently on {v} ; subscription ; subscription type ; membership type ; membership level ; account type ; package ; tier ; tariff ; active plan ; licence type ; license ; you are a {v} member ; your package ; plan name ; subscribed to {v}
+kept: plan and billing ; subscription ; billing ; my account ; account settings ; membership ; manage plan ; my subscription ; plan details
+not: plan and billing ; plan details ; plans and pricing ; plan your visit ; compare plans ; package holidays
+
+## which version is it (version number)
+type: number
+ask: which version is it ; what version am I on ; what version is {x} ; what version of {x} am I using ; which version of {x} do I have ; what version is installed ; what is the current version of {x} ; is {x} the latest version ; do I have the newest version ; what version number does {x} have ; version of {x}? ; is my {x} up to date ; which release is this ; which version do I have ; which edition of {x} is this ; what revision is the document {x} ; is there something newer than this one ; have they updated {x} to {n} yet
+page: version ; (v{v}) ; v. {v} ; version number ; current version ; installed version ; app version ; software version ; build ; build number ; release ; revision ; rev. {v} ; edition ; draft {v} ; latest version ; you're using version {v} ; firmware ; document version ; issue no.
+kept: about ; help ; settings ; version history ; release notes ; what's new ; downloads ; app info ; document details
+not: mobile version ; print version ; version history ; minimum version ; previous versions ; release date
+
+## whom have I blocked (block list)
+type: list
+ask: whom have I blocked ; who have I blocked ; who is blocked ; which people have I blocked ; which accounts are blocked ; which numbers are blocked ; who's on my block list ; show me the blocked contacts ; is {p} blocked ; did I block {p} ; which numbers did I bar ; who can't write to me any more ; who did I mute or block on here ; which senders go straight to junk ; show me everybody I've shut out ; whose messages don't get through to me ; who's banned from our group ; what addresses are on my blacklist
+page: blocked by you ; blocked accounts ; blocked users ; blocked ({n}) ; block list ; blocked people ; blocked contacts ; you've blocked {v} ; you blocked {v} ; blocked senders ; blocked numbers ; blocked profiles ; {v} is blocked ; unblock {v} ; banned ; banned members ; ignored users ; ignore list ; people you've blocked ; blacklist
+kept: blocked ; privacy ; privacy and safety ; settings ; account settings ; blocked senders ; blocking ; junk e-mail ; moderation
+not: muted ; restricted ; blocked by ; block a user ; reported ; blocked tasks
+
+## when did I last sign in (last login)
+type: date
+ask: when did I last sign in ; when did I last log in ; when did I log in last ; when was I last logged in ; when was the last time I signed in ; when was my last login ; when was the last login ; when was I on here last ; when did I last use the account ; how long since I used this account ; has anybody logged in as me lately ; when did someone last get into my account ; when was the account last used ; was that me who logged on on {d} ; when was {p} last on here ; what's the date of my last visit ; has someone been in my account since {d} ; have I been on here this month
+page: last login ; last logged in ; last sign-in ; last signed in ; you last signed in on {v} ; last visit ; your last visit was {v} ; last active ; last access ; last accessed ; last account activity ; previous login ; recent sign-in ; signed in {v} ; last logon ; last used ; active {v} ; last session ; last seen ; last logged on
+kept: security ; account activity ; recent activity ; sign-in history ; my account ; login history ; profile ; your devices ; dashboard
+not: member since ; last updated ; password last changed ; failed login attempts ; session expires ; last order
+
+## on which devices am I signed in (active sessions)
+type: list
+ask: on which devices am I signed in ; what devices am I logged in on ; which devices are logged in to my account ; which devices have access to my account ; how many devices are signed in ; which computers am I logged in on ; where am I logged in ; where is my account open ; is {x} still logged in ; which gadgets are using my account ; what devices are linked to my account ; who else is logged into my account ; am I still signed in on my old phone ; am I logged in anywhere else ; did I log out at the library ; which devices are connected to my account ; is there a device I don't recognise ; is {p}'s laptop still on my account
+page: your devices ; devices ; {n} devices ; signed-in devices ; where you're signed in ; where you're logged in ; active sessions ; current session ; this device ; logged-in devices ; linked devices ; connected devices ; registered devices ; trusted devices ; signed in on {v} ; logged in on {v} ; {v}, active now ; {n} sessions on {v} ; devices with access ; recognised devices
+kept: security ; your devices ; manage devices ; account activity ; login and security ; sessions ; linked devices ; settings ; privacy and security
+not: supported devices ; add a device ; sign out of all devices ; find my device ; compatible devices ; device settings
+
+## is {x} one of my favourites (saved, starred)
+type: yesno
+ask: is {x} one of my favourites ; is {x} in my favourites ; is {x} in my favorites ; have I saved {x} ; did I save {x} ; did I star {x} ; is {x} on my list ; is {x} on my watchlist ; did I add {x} to my wishlist ; is {x} on my wish list ; did I bookmark {x} ; have I put a heart on {x} ; did I already like {x} ; do I have {x} saved somewhere ; have I added {x} to my library ; did I ever mark {x} as a favourite ; is {x} pinned ; check if {x} is in my bookmarks
+page: yes: in your favourites ; yes: added to favourites ; yes: remove from favourites ; yes: remove from favorites ; yes: saved ; yes: starred ; yes: unstar ; yes: in my list ; yes: remove from my list ; yes: bookmarked ; yes: on your wish list ; yes: in your library ; no: add to favourites ; no: add to favorites ; no: add to my list ; no: save for later ; no: star this ; no: bookmark this page ; no: add to library ; no: not in your favourites
+kept: favourites ; favorites ; saved ; my list ; starred ; bookmarks ; library ; wish list ; liked songs
+not: most popular ; customer favourites ; staff picks ; saved payment methods ; recommended for you ; saved searches
+
+## what is playing now (current track)
+type: text
+ask: what is playing now ; what's playing right now ; what song is playing ; what song is this ; what song is on right now ; what is this song called ; what's the name of this song ; what's this tune called ; who is this we're hearing ; what's on right now ; what's the current song ; what am I listening to ; what's on the radio ; what are they playing on the radio ; what's running on {x} right now ; what programme is on now ; name of this track? ; what is {p} listening to
+page: now playing ; playing now ; currently playing ; on now ; on air now ; on air ; you're listening to {v} ; you are listening to {v} ; live now ; current track ; current song ; now on air ; listening to {v} ; what's playing ; playing from {y}: {v} ; now on {x}: {v} ; track ; song title ; now streaming ; this is {v} by {p}
+kept: player ; now playing ; queue ; live radio ; playlist ; on air ; tracklist ; listen live ; TV guide
+not: up next ; recently played ; now showing ; play all ; track your order ; track list
+
+## what changed since {d} (changes, updates)
+type: list
+ask: what changed since {d} ; what has changed {d} ; what has been changed {d} ; what has changed in {x} ; what's new {d} ; what's new in {x} ; what are the latest changes ; what changes did {p} make to {x} ; what did {p} change ; what happened {d} ; what did I miss {d} ; what's different {d} ; what have they altered in {x} ; what has been going on while I was away ; which edits were made to {x} after {d} ; has anything been added since my last visit ; what got moved, added or deleted in {x} ; catch me up on {x}
+page: changes ; what's new ; recent changes ; updates ; changelog ; change log ; new since {d} ; since your last visit ; changes since {d} ; activity ; recent activity ; {p} changed {v} ; {p} added {v} ; {p} edited {v} ; updated: {v} ; added: {v} ; removed: {v} ; revision history ; release notes ; summary of changes
+kept: activity ; version history ; what's new ; recent changes ; changelog ; updates ; history ; audit log ; release notes
+not: change password ; changing rooms ; changes and cancellations ; activity log ; update payment details ; updates by e-mail
+
+## why was {x} rejected (reason for refusal)
+type: text
+ask: why was {x} rejected ; why was {x} declined ; why was {x} denied ; why was {x} refused ; why was {x} removed ; why was {x} deleted ; why was {x} taken down ; why was {x} turned down ; what's the reason for the rejection ; what was wrong with {x} ; why didn't they accept {x} ; why didn't {x} get through ; why was {x} sent back ; why wasn't {x} approved ; what do I have to fix in {x} ; why did {x} bounce ; why did {p} say no to {x} ; how come {x} didn't make it
+page: reason ; reason for rejection ; rejection reason ; rejected because {v} ; declined because {v} ; declined: {v} ; reason for refusal ; refused on the grounds of {v} ; not approved: {v} ; reviewer comments ; reviewer's note ; changes requested ; this was removed because {v} ; does not meet {v} ; delivery failed: {v} ; decision notes ; moderator's note ; sent back with the comment {v} ; returned for {v} ; we could not accept this because {v}
+kept: my requests ; review ; decision ; history ; approvals ; notifications ; submission details ; activity ; application
+not: report a reason ; reason for visit ; reason for contact ; reasons to ; return reason ; cancellation reason
+
+## what do I have on {d} (agenda of the day)
+type: list
+ask: what do I have on {d} ; what do I have {d} ; what have I got on {d} ; what's on my calendar {d} ; what's on my schedule {d} ; what is planned {d} ; what do I have planned {d} ; what am I doing {d} ; how does my {d} look ; what does my day look like ; do I have any appointments {d} ; what appointments do I have {d} ; what's in the diary for {d} ; am I busy {d}, and with what ; what meetings do I have {d} ; what's happening {d} ; what's on {d} ; what's {p} got on {d}
+page: agenda ; today ; schedule ; your day ; your schedule for {d} ; {n} events ; events on {d} ; appointments ; all day ; today's events ; my day ; your day at a glance ; today at a glance ; on your calendar ; planned for {d} ; diary for {d} ; your appointments on {d} ; on {d} you have {v} ; today's schedule ; booked for {d}
+kept: calendar ; day view ; agenda ; my day ; today ; diary ; schedule ; week view ; planner
+not: agenda and minutes ; schedule a ; schedule of ; public holidays ; working hours ; today's deals
+
+## what do I still have to do (my open tasks)
+type: list
+ask: what do I still have to do ; what do I have to do {d} ; what do I need to do {d} ; what's left to do ; what are my tasks {d} ; what tasks do I have {d} ; do I have any tasks ; what's on my to-do list ; which tasks are mine ; which tasks are due {d} ; which tasks are overdue ; what is assigned to me ; what jobs are waiting for me ; what should I be working on ; what tasks are left ; what does {p} want me to do ; what's still on my plate ; show me my chores for this week
+page: my tasks ; to do ; to do ({n}) ; to-do list ; assigned to me ; due today ; overdue ; your tasks ; open tasks ; still to do ; today's tasks ; tasks ; action required ; upcoming tasks ; outstanding actions ; {v} is due {d} ; you need to {v} ; reminder: {v} ; next actions ; waiting for you
+kept: my work ; tasks ; to-do list ; my day ; assigned to me ; planner ; reminders ; dashboard ; checklist
+not: completed ; add a task ; things to do ; done ; assigned by me ; deleted tasks
+
+## how many views does {x} have (view count)
+type: number
+ask: how many views does {x} have ; how many views did {x} get ; how many people watched {x} ; how many people have seen {x} ; how many people looked at {x} ; how often was {x} viewed ; how many times has {x} been viewed ; how many times was {x} watched ; how many saw my story ; how many times was {x} played ; views of {x}? ; how many people viewed {x} ; how many visitors did the page {x} have ; how many people read {x} ; how many streams has {x} had ; has {x} reached {n} views ; how is {x} doing in terms of numbers ; how many eyes were on {x} this week
+page: views ; {v} views ; view count ; viewed {v} times ; {v} people viewed this ; seen by {v} ; watched {v} times ; plays ; {v} plays ; {v} streams ; {v} reads ; read {v} times ; page views ; visitors ; {v} hits ; you are visitor number {v} ; {v} listens ; total views ; reach ; visitor counter
+kept: post ; insights ; statistics ; video page ; analytics ; story viewers ; my ads ; description ; channel
+not: likes ; watching now ; recently viewed ; views per page ; view all ; visitor information
+
+## has {p} read my message (read receipt)
+type: yesno
+ask: has {p} read my message ; has {p} read my email ; has {p} seen my message ; did {p} read my message ; did {p} see my message ; did {p} open my message ; has my message been read ; has my message been seen ; did {p} see what I wrote ; has {p} opened my mail ; did my message get read ; has {p} seen it yet ; does it say seen under my message to {p} ; did {p} look at my text ; did {p} notice my note about {x} ; any sign that {p} has read it ; has the group seen my post ; have I got a read receipt from {p}
+page: yes: seen ; yes: read ; yes: seen by {p} ; yes: read by {p} ; yes: seen at {t} ; yes: read at {t} ; yes: opened ; yes: {p} has read this ; yes: {p} has seen this ; yes: read receipt ; yes: viewed ; yes: opened on {d} ; no: delivered ; no: sent ; no: unread ; no: not yet read ; no: not seen ; no: unopened ; no: sending ; no: not yet opened by the recipient
+kept: conversation ; sent ; chat ; message info ; message details ; tracking ; sent items ; outbox
+not: mark as read ; read more ; last seen ; read aloud ; read our ; sent items
+
+## which folder is {x} in (where a file is kept)
+type: place
+ask: which folder is {x} in ; where did I store {x} ; what folder did I save {x} in ; where is {x} saved ; where is {x} stored ; where can I find {x} ; where is the file {x} ; where did I save {x} ; where did I put {x} ; in what directory is {x} ; where did {x} end up ; where's {x} gone ; path to {x}? ; under what heading did they file {x} ; in which album is the photo {x} ; where did {p} move {x} ; what drive is {x} on ; is {x} in my own files or a shared folder
+page: location ; folder ; in folder {v} ; file location ; path ; stored in {v} ; saved in {v} ; saved to {v} ; located in {v} ; parent folder ; directory ; filed under {v} ; album ; moved to {v} ; {p} moved {x} to {v} ; collection ; original location ; found in {v} ; category ; kept in {v}
+kept: details ; search results ; file info ; properties ; my files ; documents ; recent ; show in folder ; folders
+not: photo location ; folder size ; location services ; album artist ; album settings ; collection times
+
+## how many episodes does {x} have (episodes, seasons)
+type: number
+ask: how many episodes does {x} have ; how many episodes are there ; how many episodes of {x} are there ; how many episodes are in season {n} of {x} ; how many seasons are there ; how many seasons does {x} have ; how many parts does {x} have ; is there a second season of {x} ; how long is the series {x} all told ; how many instalments of {x} are out ; how many series of {x} did they make ; is {x} finished or are there more seasons ; how many programmes are in the run of {x} ; how many films are in the {x} series ; how many chapters does {x} have ; how much of {x} is there to watch ; how many tracks are on {x} ; how many volumes does {x} run to
+page: episodes ; {v} episodes ; number of episodes ; seasons ; {v} seasons ; {v} series ; series 1 to {v} ; episode {n} of {v} ; {v} parts ; {v}-part series ; a {v}-part drama ; {v} instalments ; {v} tracks ; {v} chapters ; total episodes ; complete in {v} parts ; all {v} episodes ; {v} episodes available ; in {v} parts ; runs to {v} episodes
+kept: episodes ; seasons ; about ; details ; series guide ; episode guide ; more info ; box set ; contents
+not: episode length ; latest episode ; new episodes ; season tickets ; current season ; seasonal
+
+## when does the next episode of {x} come out (release date)
+type: date
+ask: when does the next episode of {x} come out ; when is the next episode of {x} ; when does the next episode air ; when does {x} come out ; when is {x} coming out ; when does the new season start ; what's the release date ; what is the release date of {x} ; when will {x} be released ; when will {x} be in cinemas ; when does {x} hit theaters ; when's {x} back on ; when will there be new episodes of {x} ; on what day does {x} get a new episode ; when can I finally watch {x} ; from when can you stream {x} ; has {x} come out yet ; when does {x} premiere
+page: release date ; next episode ; new episode {v} ; new episodes ; available from {v} ; available {v} ; coming {v} ; coming on {v} ; out {v} ; in cinemas {v} ; in theaters {v} ; premieres {v} ; premiere ; returns {v} ; season {n} starts {v} ; streaming from {v} ; released ; first episode ; expected {v} ; back on {v}
+kept: coming soon ; upcoming ; episodes ; about ; release calendar ; new releases ; details ; trailer ; news
+not: last aired ; original release year ; available until ; leaving soon ; press release ; copyright
+
+## when was {x} posted (date of publishing)
+type: date
+ask: when was {x} posted ; when was {x} published ; when was {x} uploaded ; when did {p} post {x} ; when did {p} upload {x} ; how old is this post ; how old is the ad ; since when has {x} been online ; how long has the ad {x} been up ; when did {x} go live ; when did {x} go up ; is {x} recent ; date of the article {x}? ; when did they put {x} on the site ; how long ago was {x} shared ; is this old news or from today ; when did {x} appear ; when was {x} written
+page: posted ; dated {v} ; published ; news from {v} ; date published ; uploaded ; upload date ; shared {v} ; publication date ; online since {v} ; first published ; date added ; added {v} ; listed {v} ; date posted ; issued {v} ; streamed live on {v} ; article from {v} ; put up on {v} ; went live on {v}
+kept: post ; news ; article ; announcements ; description ; blog ; noticeboard ; details ; archive
+not: last updated ; event date ; date taken ; scheduled for ; expires ; joined
+
+## when is {p}'s birthday (birthday)
+type: date
+ask: when is {p}'s birthday ; when does {p} have a birthday ; birthday of {p}? ; when was {p} born ; how old is {p} ; how old will {p} be ; how old is {p} turning ; when does {p} turn {n} ; what's {p}'s date of birth ; is it {p}'s birthday soon ; whose birthday is next ; how long until {p}'s birthday ; did I miss {p}'s birthday ; in which month is {p}'s birthday ; when do we need a card for {p} ; on what date does {p} get a year older ; what year was {p} born ; when are we celebrating {p}
+page: birthday ; date of birth ; DOB ; born ; born on {v} ; b. {v} ; birth date ; {p}'s birthday is {v} ; {p} turns {n} on {v} ; upcoming birthdays ; birthdays this month ; celebrates on {v} ; {p} will be {n} on {v} ; day of birth ; bday ; birthday on {v} ; year of birth ; {n} years old on {v} ; {p} is {n} on {v} ; many happy returns to {p}, {v}
+kept: profile ; about ; contact details ; birthdays ; calendar ; contact info ; personal details ; friends ; family tree
+not: anniversary ; wedding day ; name day ; joined on ; place of birth ; birthday offers
+
+## what is {x} about (plot, description)
+type: text
+ask: what is {x} about ; what's the plot ; what's the plot of {x} ; what happens in {x} ; what's the story of {x} ; what's the topic of {x} ; tell me what {x} is about ; what sort of film is {x} ; what will we be discussing in {x} ; give me a quick summary of {x} ; what's {x} all about ; what is the point of the meeting {x} ; what can I expect from {x} ; describe {x} to me in a few lines ; what's the blurb for {x} ; what goes on in episode {n} of {x} ; what's the purpose of the group {x} ; what subject does {x} cover
+page: description ; synopsis ; plot ; plot summary ; storyline ; summary ; about ; about this film ; about the film ; about this event ; about the event ; overview ; the story ; what it's about ; in this episode ; in a nutshell ; short description ; the film tells the story of {v} ; the meeting will cover {v} ; purpose
+kept: about ; details ; more info ; overview ; description ; episode guide ; event details ; read more ; introduction
+not: about us ; about the ; about cookies ; purpose of visit ; summary of charges ; job description

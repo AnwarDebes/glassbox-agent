@@ -1,0 +1,881 @@
+## pay the bill for {x}
+say: the {x} bill is due on {d} ; I still owe {x} {m} ; {x} sent me an invoice, sort it out ; got a red letter from {x} ; how do I settle what I owe {x} ; {x} is overdue, please take care of it ; I don't want a late fee from {x} ; clear the balance on {x} ; I got a parking fine, let's get it over with ; our club dues for {d} haven't been paid ; there's a library fine in my name ; pay off {x} before {d}
+label: pay bill ; pay now ; pay online ; make a payment ; pay my bill ; pay invoice ; pay balance ; pay in full ; pay {m} ; settle invoice ; pay outstanding amount ; one-time payment ; view and pay ; quick pay ; pay council tax ; pay a fine ; pay fees ; pay dues ; pay it ; pay amount due
+kept: bills ; billing ; payments ; invoices ; my account ; amount due ; outstanding payments ; fees and charges ; pay for it
+form: {x} = payee, biller, company, who are you paying ; {m} = amount, amount to pay, other amount, payment amount ; {y} = reference, customer number, account number, invoice number, notice number ; {d} = payment date, pay on, when
+then: continue ; review ; pay now ; confirm payment ; submit payment ; authorise
+done: payment received ; thank you for your payment ; your bill has been paid ; payment successful ; your balance is now zero ; paid in full
+not: view bill ; pay minimum ; dispute this bill ; set up autopay ; payment plan ; payment history
+
+## send {m} to {p}
+say: {p} needs {m} from me ; I owe {p} {m} for {x} ; {m} to {p} for {x}, please ; pay {p} back for {x} ; wire {p} {m} ; shoot {p} {m} for {x} ; can you get {m} over to {p} by {d} ; {p} is skint, help them out with {m} ; {p} lent me {m}, they should have it back ; put {m} in {p}'s account ; {p} should have {m} from me today ; slip {p} {m} for petrol
+label: send money ; pay someone ; transfer ; new payment ; make a transfer ; pay a friend ; bank transfer ; pay a person ; transfer money ; send payment ; pay someone new ; new transfer ; money transfer ; wire transfer ; send cash ; send funds ; pay {p} ; pay a contact ; pay or transfer ; send
+kept: payments ; transfers ; pay and transfer ; move money ; contacts ; payees ; wallet ; home ; send and request
+form: {p} = to, recipient, payee, beneficiary, name, who to pay, account holder ; {m} = amount, how much, sum ; {q} = reference, message, what's it for, note, payment description ; {y} = from account, pay from ; {d} = date, when, execution date
+then: continue ; review ; send ; confirm and send ; pay ; authorise payment
+done: money sent ; your payment is on its way ; transfer complete ; {p} has been paid ; you sent {m} to {p} ; payment instruction accepted
+not: request money ; add payee ; between my accounts ; scheduled payments ; delete payee ; invite a friend
+
+## ask {p} for {m}
+say: {p} owes me {m} ; I want my {m} back from {p} ; {p} still has to give me {m} for {x} ; I paid for {p}, now it's their turn ; hit {p} up for {m} ; bill {p} {m} for {x} ; {p} should chip in {m} for {x} ; can {p} cover their bit of {x} ; let {p} know their share of {x} is {m} ; collect {m} from {p} ; get {m} off {p} for {x} ; I'm {m} out of pocket because of {p}
+label: request money ; request ; ask for money ; request payment ; send request ; request {m} ; get paid ; collect money ; create payment link ; new payment request ; ask to be paid ; send an invoice ; share payment link ; new request ; invoice someone ; collect ; money request ; ask a friend ; charge ; bill a customer
+kept: payments ; send and request ; requests ; receive money ; move money ; contacts ; wallet ; get paid ; invoices
+form: {p} = from, who from, name, contact, payer, customer ; {m} = amount, how much, sum ; {q} = what's it for, note, message, description ; {d} = due date, pay by
+then: send request ; request ; share link ; send ; create ; confirm
+done: request sent ; {p} has been asked for {m} ; you requested {m} from {p} ; waiting for {p} to pay ; payment link created ; we'll tell you when {p} pays
+not: send money ; pay request ; decline request ; cancel request ; request a loan ; request a refund
+
+## remind {p} to pay {m}
+say: {p} still hasn't paid ; {p} must have forgotten about the {m} ; chase {p} for the {x} money ; give {p} a nudge about {x} ; it's been weeks and nothing from {p} ; {p} is late with the rent ; where's my {m} from {p} ; I'm still waiting for {p}'s share ; {p}'s invoice is past due ; follow up with {p} on the {m} ; tell {p} the club fee is overdue ; poke {p}, they owe me
+label: remind ; send reminder ; nudge ; remind {p} ; send a nudge ; payment reminder ; chase payment ; remind to pay ; resend request ; follow up ; remind again ; poke ; ask again ; send overdue notice ; remind everyone ; resend invoice ; send a friendly reminder ; send payment reminder ; chase up ; remind late payers
+kept: requests ; balances ; who owes what ; outstanding ; unpaid invoices ; overdue ; friends ; group ; pending
+form: {p} = to, recipient, member, customer ; {q} = message, note, add a personal message ; {m} = amount, amount owed
+then: send ; send reminder ; remind ; confirm ; ok
+done: reminder sent ; {p} has been reminded ; we've nudged {p} ; you reminded {p} today ; {p} will get an email from us
+not: set a reminder for me ; cancel request ; mark as paid ; write off ; turn off reminders ; waive fee
+
+## set up a standing order of {m} to {p}
+say: {p} should get {m} on the first of every month ; the rent has to go out by itself ; I don't want to think about paying {p} each time ; {m} to {p} monthly, starting {d} ; put {m} aside every payday ; have {x} paid automatically ; every {n} weeks {m} goes to {p} ; pocket money for {p}, {m} a week ; make the payment to {p} a regular thing ; automate my {x} payment ; from {d} on, {m} a month to the football club ; {p} is to receive {m} quarterly
+label: set up a standing order ; new standing order ; add standing order ; create standing order ; recurring payment ; set up recurring payment ; schedule payments ; repeat this payment ; make it recurring ; set up regular payment ; automatic transfer ; recurring transfer ; repeating transfer ; pay regularly ; repeat ; make this a regular payment ; set up autopay ; automatic payments ; regular payment ; pay monthly
+kept: payments ; standing orders ; regular payments ; scheduled payments ; transfers ; direct debits and standing orders ; bill pay ; recurring ; upcoming payments
+form: {p} = to, payee, recipient, beneficiary ; {m} = amount, how much each time ; {d} = first payment, start date, starting on ; {n} = how often, frequency, every, interval ; {y} = last payment, end date, until ; {q} = reference, purpose
+then: continue ; review ; set up ; confirm ; save ; authorize
+done: standing order set up ; your standing order has been created ; first payment goes out on {d} ; recurring payment scheduled ; we will pay {p} {m} every month ; autopay is on
+not: one-off payment ; pay once ; direct debit mandate ; cancel standing order ; order status ; pay now
+
+## change the standing order to {p} to {m}
+say: the rent has gone up, {p} gets {m} from {d} ; {p} should get {m} a month instead ; raise what goes to {p} every month ; I get paid later now, so {x} should go out on the {d} ; the regular payment to {p} is too low, make it {m} ; pay {p} on the {d} rather than the first ; bump {p}'s pocket money up to {m} ; I can only manage {m} a month for {x} ; {p} has a new account number for the rent ; my monthly {x} needs a new amount ; send less to savings each month ; as of {d} the amount for {p} is {m}
+label: edit ; change standing order ; amend standing order ; edit standing order ; amend ; modify ; change amount ; change payment date ; edit recurring payment ; manage standing order ; update ; edit schedule ; edit series ; change frequency ; adjust amount ; modify recurring transfer ; amend payment ; edit autopay
+kept: standing orders ; regular payments ; scheduled payments ; recurring payments ; upcoming ; manage payments ; payment details ; automatic payments
+form: {m} = new amount, amount ; {d} = next payment date, change from, effective from, payment day ; {n} = frequency, how often ; {q} = reference
+then: save changes ; confirm ; continue ; update ; save ; approve
+done: standing order changed ; your changes have been saved ; standing order amended ; the new amount applies from {d} ; recurring payment updated
+not: cancel standing order ; delete ; skip next payment ; edit payee ; pay now ; pause
+
+## stop the standing order to {p}
+say: {p} shouldn't get any more money from me ; I've moved out, so no more rent to {p} ; don't pay {p} automatically any more ; the monthly {m} to {p} can end now ; {d} is the last time {p} gets anything ; why is {p} still getting {m} every month ; I left the club, so why are they still taking money ; {x} is paid off, nothing more after {d} ; get rid of the recurring transfer to {p} ; no more {m} a month for {x} ; pull the plug on the payments to {p} ; please discontinue my monthly payments to {p}
+label: cancel standing order ; stop standing order ; delete standing order ; end standing order ; cancel recurring payment ; stop payments ; stop recurring transfer ; delete ; cancel series ; end recurring payment ; cancel future payments ; remove standing order ; turn off autopay ; end series ; stop repeating ; cancel regular payment ; cancel direct debit ; stop automatic payments ; cancel all future payments ; end
+kept: standing orders ; regular payments ; scheduled payments ; recurring payments ; direct debits and standing orders ; upcoming ; manage payments ; automatic payments
+form: {d} = end date, last payment, stop from ; {q} = reason
+then: yes, cancel ; confirm ; delete ; stop payments ; yes, stop it
+done: standing order cancelled ; no further payments will be made ; standing order deleted ; this recurring payment has ended ; series canceled ; autopay is off
+not: skip next payment ; pause ; cancel card ; delete payee ; close account ; edit standing order
+
+## move {m} from {x} to {y}
+say: put {m} into my savings ; {y} is nearly empty, help it out from {x} ; I need {m} more in {y} ; shift {m} over to {y} ; {m} out of {x} and into {y} ; set {m} aside for the holidays ; the car needs fixing, take {m} out of savings ; stash {m} away ; cover my overdraft from {x} ; there's too much sitting in {x} ; I'm in the red in {y}, fix it with {x} ; {m} from checking into savings
+label: transfer between accounts ; move money ; between my accounts ; internal transfer ; transfer to savings ; add to savings ; transfer funds ; to my own account ; between own accounts ; withdraw from pot ; move to savings ; add to pot ; transfer between my accounts ; quick transfer ; savings transfer ; save now ; pay in from another account ; account to account ; transfer in ; withdraw to current account
+kept: accounts ; transfers ; pay and transfer ; savings ; move money ; account overview ; pots ; goals ; savings account
+form: {x} = from, from account, transfer from, debit account ; {y} = to, to account, transfer to, credit account ; {m} = amount, how much ; {d} = date, when ; {q} = note, memo, description
+then: transfer ; move money ; continue ; confirm ; submit ; transfer now
+done: transfer complete ; {m} moved to {y} ; your money has been moved ; transfer successful ; balances updated ; {m} is now in {y}
+not: pay someone new ; send money ; close account ; international transfer ; switch account ; balance transfer
+
+## cancel the payment of {m} to {p}
+say: I sent {m} to the wrong person ; I typed one zero too many ; {p} doesn't need the {m} any more ; stop the money going to {p} ; that transfer on {d} was a mistake ; can I get the {m} back before it goes out ; the payment planned for {d} shouldn't go through ; wrong account number, pull it back ; oh no, I've paid {p} twice ; I changed my mind about paying {p} ; it's still pending, don't let {p} have it ; the payee details were incorrect, please recall it
+label: cancel payment ; cancel transfer ; cancel scheduled payment ; stop payment ; recall payment ; revoke ; undo ; delete payment ; cancel pending payment ; undo send ; stop transfer ; withdraw payment ; reverse payment ; cancel this transfer ; stop check ; recall transfer ; delete scheduled payment ; void payment ; stop cheque ; cancel
+kept: scheduled payments ; pending ; upcoming payments ; payments ; transactions ; payment details ; activity ; transfers
+form: {q} = reason, why do you want to cancel, details ; {m} = amount
+then: yes, cancel ; confirm ; cancel payment ; delete ; ok
+done: payment cancelled ; transfer canceled ; this payment will not be made ; the money stays in your account ; recall requested ; scheduled payment deleted
+not: cancel standing order ; repeat payment ; dispute ; cancel card ; pay now ; delete payee
+
+## top up {x} with {m}
+say: my {x} is nearly empty ; {m} more on my travel card ; I've run out of credit on my phone ; there's nothing left in {p}'s lunch account ; load {m} onto {x} ; put {m} on {p}'s phone ; I can't print any more, my balance is zero ; {x} needs some money on it ; my prepaid card is down to nothing ; I need enough on {x} for the week ; the electric meter is about to run out ; please credit my account with {m}
+label: top up ; add money ; add funds ; load card ; recharge ; top up balance ; add credit ; deposit ; top-up ; reload ; load money ; buy credit ; refill ; top up now ; add cash ; pay in ; add balance ; charge card ; fund account ; put money on
+kept: wallet ; balance ; my account ; travel card ; prepaid ; school meals ; credit ; home ; payments
+form: {m} = amount, top-up amount, how much ; {x} = card, account, phone number, which card ; {p} = child, name ; {y} = pay from, payment method
+then: continue ; top up ; pay ; confirm ; add money
+done: top-up successful ; {m} added ; your new balance is {m} ; your account has been topped up ; credit added ; money added to {x}
+not: auto top-up ; withdraw ; send money ; cash out ; transaction history ; apply for credit
+
+## freeze my card {x} for now
+say: I can't find my card, maybe it's in the car ; I've mislaid my {x} card ; nobody should be able to use my card for now ; I left my wallet at {y} ; switch my card off for a bit ; make sure {p} can't buy anything with the card ; put my card on hold until I've looked at home ; my purse is somewhere in the house, keep the card safe ; lock my {x} card ; no payments from {x} until I say so ; I'm not using {x} at the moment, shut it off ; I seem to have misplaced {x}, please suspend it
+label: freeze card ; lock card ; block card ; temporarily block ; freeze ; pause card ; card lock ; lock ; suspend card ; temporary block ; block temporarily ; turn card off ; disable card ; freeze my card ; put card on hold ; lock your card ; deactivate temporarily ; card on or off ; temporary lock ; switch off card
+kept: cards ; manage card ; card settings ; card controls ; security ; card details ; wallet ; my card
+then: freeze ; confirm ; yes, lock it ; lock card ; ok
+done: card frozen ; your card is locked ; card temporarily blocked ; you can unfreeze it any time ; card is off ; nobody can use this card now
+not: cancel card ; report lost or stolen ; close card ; order replacement ; block permanently ; delete card
+
+## report my card {x} as lost or stolen
+say: my card's been nicked ; somebody stole my wallet ; my bag was snatched with all my cards in it ; I lost my {x} card on the train ; {x} is gone for good ; the cash machine swallowed my card ; I was pickpocketed on {d} ; someone has my card number and is shopping with it ; my new card never came and there are payments on it ; I can't find my library card anywhere ; my debit card got stolen ; {x} must never be used again
+label: report lost or stolen ; report card lost ; report card stolen ; lost or stolen card ; block card permanently ; cancel card ; stop card ; lost card ; stolen card ; report and replace ; block and replace ; cancel and replace ; I've lost my card ; my card was stolen ; report missing card ; report a lost card ; block for good ; card missing ; report stolen ; report loss
+kept: cards ; manage card ; card services ; card settings ; help ; lost and stolen ; emergency ; security ; membership card
+form: {x} = card, which card, card ending ; {d} = when did you last use it, date of loss, last used, when did you notice ; {q} = what happened, details, where did you lose it ; {y} = lost, stolen, reason
+then: continue ; report card ; confirm ; block card ; yes, cancel my card ; submit
+done: your card has been blocked ; card cancelled, a new one is on its way ; thank you for telling us ; this card can no longer be used ; we have stopped your card ; loss reported
+not: freeze card ; lock card ; forgot PIN ; replace damaged card ; close account ; lost property
+
+## unfreeze my card {x}
+say: I found my card again ; it was in my coat all along ; my {x} card can be used again ; let me pay with {x} again ; the card turned up, switch it back on ; {x} isn't lost after all ; why won't my card work, I locked it last week ; take the lock off my card ; I want to go shopping, make {x} work again ; {p} can have the card back now ; get my card up and running ; the missing card has been recovered and can be used
+label: unfreeze card ; unlock card ; unblock card ; unfreeze ; unlock ; reactivate card ; turn card on ; remove block ; lift block ; unblock ; unsuspend ; enable card ; switch card on ; resume card ; release card ; card unlock ; reactivate ; remove lock ; defrost card ; unpause card
+kept: cards ; manage card ; card settings ; card controls ; security ; card details ; my card
+then: confirm ; unfreeze ; yes, unlock ; ok ; continue
+done: card unfrozen ; your card is active again ; card unlocked ; block removed ; you can use your card again ; card is on
+not: unlock account ; unblock PIN ; report lost or stolen ; cancel card ; order new card ; activate new card
+
+## order a new card to replace {x}
+say: my card is worn out ; the chip on my card doesn't work any more ; my card has snapped in two ; {x} runs out in {d} and no new one has come ; I need a second card for {p} ; the name on my card is wrong ; my library card went through the wash ; the stripe on {x} won't swipe ; I never got the new card ; send me another card for {x} ; my membership card has fallen apart ; I got married, I need a card with my new name
+label: order new card ; replace card ; order replacement card ; get a new card ; request a new card ; request replacement ; replacement card ; reissue card ; order a card ; renew card ; replace damaged card ; apply for a card ; reorder card ; order physical card ; request additional card ; send me a new card ; damaged card ; replace ; new library card ; order another card
+kept: cards ; manage card ; card services ; card settings ; membership ; my account ; help ; service requests
+form: {x} = card, which card ; {q} = reason, why do you need a new card ; {y} = delivery address, send to, collect from ; {p} = name on card, cardholder, member
+then: order card ; confirm ; continue ; submit request ; order now ; request card
+done: your new card is on its way ; new card ordered ; card request received ; please allow {n} working days ; replacement card ordered ; your card will arrive by {d}
+not: report lost or stolen ; cancel card ; add a card ; activate card ; virtual card ; gift card
+
+## change the limit on {x} to {m}
+say: my card gets turned down because the limit is too low ; I want to be able to spend {m} a day ; {p} shouldn't be able to spend more than {m} ; it won't let me pay {m} in one go ; I'm buying a car on {d}, that's {m} ; let me take out {m} at the cash machine ; I spend too much online, {m} is enough ; put a cap of {m} on {x} ; could I have more credit on {x} ; it says I've gone over my daily amount ; the ceiling on {x} is too high for my liking ; I require a higher daily allowance on {x}
+label: change limit ; edit limits ; adjust limit ; spending limit ; increase limit ; raise limit ; lower limit ; manage limits ; set limit ; card limits ; daily limit ; transfer limit ; withdrawal limit ; payment limits ; request credit limit increase ; set a spending cap ; online limit ; update limit ; ATM limit ; temporary increase
+kept: cards ; card settings ; limits ; card controls ; manage card ; security ; settings ; payment settings ; spending controls
+form: {m} = new limit, limit, daily limit, amount per day, maximum ; {x} = card, account, limit type ; {d} = valid from, valid until, until when ; {q} = reason
+then: save ; confirm ; apply ; update ; set limit ; request
+done: limit changed ; your new limit is {m} ; limits updated ; your spending limit has been saved ; we have received your request for a higher limit
+not: remove limit ; turn off limits ; apply for overdraft ; apply for a loan ; limit history ; close card
+
+## show the PIN of {x}
+say: I forgot my PIN ; what was the code for my {x} card again ; I can't remember the number for the cash machine ; what do I key in at the till with {x} ; my mind's gone blank, I'm at the ATM ; I've typed it wrong twice now, what is it ; the letter with the PIN never came ; I binned the PIN letter by mistake ; tell me the four digits for {x} ; which PIN goes with {x} ; I need the card code for {x} ; the number you sent me for {x} has slipped my mind
+label: view PIN ; show PIN ; see PIN ; reveal PIN ; PIN reminder ; view my PIN ; display PIN ; get PIN ; forgot PIN ; PIN ; show my PIN ; view card PIN ; retrieve PIN ; forgotten your PIN? ; remind me of my PIN ; PIN services ; tap to reveal ; hold to show PIN ; show PIN code
+kept: cards ; card settings ; card details ; manage card ; PIN and security ; card services ; security
+then: show ; reveal ; continue ; confirm ; view PIN
+done: your PIN is {n} ; here is your PIN ; your PIN will be hidden in {n} seconds ; never tell anyone your PIN ; make sure nobody is watching
+not: change PIN ; reset PIN ; unblock PIN ; order PIN by post ; pin to top ; app PIN
+
+## get the statement of {x} for {d}
+say: the landlord wants my last {n} bank statements ; I need proof of income for {d} ; my accountant is asking for the papers for {x} ; I need something from the bank for the tax office ; everything that went in and out in {d}, as a PDF ; print out my account for {d} ; the treasurer needs the {d} figures from the bank ; where do I find my monthly bank letter ; I have to show the last {n} months for a mortgage ; statement for {d} please ; the embassy wants to see my account since {d} ; proof of my transactions between {d} and {y}
+label: statements ; download statement ; view statement ; e-statements ; get statement ; bank statements ; account statement ; download PDF ; order statement ; request statement ; statements and documents ; print statement ; download transactions ; statement archive ; create statement ; monthly statement ; paper statement ; export ; account documents ; view statements
+kept: statements ; documents ; accounts ; statements and documents ; mailbox ; account details ; transactions ; more ; secure inbox
+form: {x} = account, which account, card ; {d} = period, month, from, to, year, date range ; {y} = format, file type
+then: download ; create ; generate ; view ; export ; open PDF
+done: your statement is ready ; download complete ; statement downloaded ; your statement is in your mailbox ; statement created
+not: go paperless ; stop paper statements ; privacy statement ; statement settings ; mission statement ; delete document
+
+## dispute the charge of {m} from {x}
+say: I never bought anything from {x} ; there's {m} on my statement I don't know ; {x} took the money twice ; that {m} isn't mine ; somebody used my card at {x} ; {x} keeps charging me though I cancelled ; I paid {x} and nothing ever came ; who is {x} and why did they take {m} ; {x} charged too much, it should have been {m} ; {x} won't give my money back, the bank should get it ; there's something fishy on my account on {d} ; I was ripped off by {x}
+label: dispute ; dispute transaction ; dispute charge ; report a problem ; report transaction ; I don't recognise this ; question this payment ; raise a dispute ; report fraud ; dispute a charge ; claim money back ; query this transaction ; report unauthorized charge ; challenge this payment ; open a dispute ; chargeback ; contest charge ; not me ; I don't recognize this charge ; appeal this charge
+kept: transaction details ; transactions ; activity ; statements ; card services ; help ; disputes ; resolution centre ; payment details
+form: {x} = merchant, transaction, company, retailer ; {m} = amount, disputed amount ; {d} = date of transaction, date ; {q} = reason, what happened, tell us more, description
+then: submit ; continue ; send dispute ; submit claim ; report ; next
+done: dispute submitted ; we're looking into it ; your claim has been received ; case opened ; we've credited your account while we investigate ; your dispute reference is {n}
+not: yes, it was me ; contact merchant ; cancel card ; hide transaction ; add a note ; withdraw dispute
+
+## add an expense of {m} for {x}
+say: I paid {m} for {x} ; we spent {m} on {x} ; {p} paid {m} for {x} ; {m} for {x}, all of us share ; I laid out {m} for {x} ; I got the {x}, that was {m} ; {x} came to {m} altogether ; write down {m} for {x} ; {p} covered {x}, note that ; {m} went on {x} on {d} ; I want {m} for {x} back from work ; {x} cost us {m}, put it on the tab
+label: add expense ; new expense ; add an expense ; enter expense ; add bill ; log expense ; create expense ; add cost ; add a bill ; record expense ; add transaction ; expense ; add receipt ; scan receipt ; new claim ; add outgoing ; new entry ; add spending ; claim expenses ; add an item
+kept: expenses ; group ; trip ; dashboard ; activity ; costs ; budget ; shared costs ; claims
+form: {x} = description, title, what was it for, what for, name ; {m} = amount, cost, total, how much ; {p} = paid by, who paid ; {d} = date, when ; {y} = category, group, type ; {q} = notes, comment
+then: save ; add ; done ; submit ; save expense ; create
+done: expense added ; your expense has been saved ; {p} owes you {m} ; expense created ; claim submitted ; you lent {m}
+not: add payment ; settle up ; add person ; delete expense ; add income ; expense report
+
+## correct the expense {x} to {m}
+say: {x} was {m}, not what it says ; I got the price of {x} wrong ; {x} was on {d}, not today ; there's a typo in {x} ; {x} actually came to {m} ; {x} is under food but it was travel ; the amount for {x} is off ; {p} should be in on {x} as well ; they gave us some money back, so {x} is only {m} ; I forgot the tip, {x} was {m} ; put {x} right, it says too much ; the sum entered for {x} is incorrect
+label: edit expense ; edit ; change ; modify ; edit details ; update expense ; edit bill ; change amount ; correct ; amend ; edit entry ; edit transaction ; adjust ; fix ; edit item ; change category ; change date ; update ; revise ; edit claim
+kept: expense details ; expenses ; activity ; group ; transactions ; trip ; costs
+form: {x} = description, title, what for ; {m} = amount, cost, total ; {d} = date ; {p} = paid by, split with ; {y} = category ; {q} = notes
+then: save ; save changes ; done ; update ; ok
+done: expense updated ; changes saved ; {x} is now {m} ; the expense has been changed ; balances updated
+not: delete expense ; add expense ; edit group ; duplicate ; settle up ; reset
+
+## split {x} by shares, {n} for {p}
+say: {p} drank twice as much, so {p} pays double ; {p} pays {n} percent of {x} ; we're a couple, count us as two ; not everyone pays the same for {x} ; the kids only count half ; {p} stayed {n} nights, the rest of us fewer ; {p} takes two thirds of {x} ; {p} has the big room and should pay more ; sixty forty on {x}, me and {p} ; three parts for us, one for {p} ; I earn more, so I'll take a bigger slice of {x} ; a quarter of {x} is down to {p}
+label: split unequally ; by shares ; shares ; by percentage ; percentages ; unequally ; adjust split ; change split ; split options ; uneven split ; custom split ; weights ; by parts ; parts ; unequal ; edit split ; split by share ; percent ; not equal ; portions
+kept: add expense ; split options ; expense details ; split ; how to split ; edit expense ; who pays what ; for whom
+form: {p} = member, name, person, participant ; {n} = shares, parts, percent, weight, portion ; {x} = description, expense
+then: done ; save ; apply ; ok ; confirm split
+done: {n} shares in total ; adds up to 100 percent ; 0 percent left ; split saved ; expense updated
+not: split equally ; split evenly ; share this expense ; reset ; settle up ; remove person
+
+## split {x} by exact amounts, {m} for {p}
+say: {p} only had a starter, that's {m} ; {m} of it is {p}'s, the rest is mine ; I had the salad for {m}, {p} had the steak ; only {p} and I share {x} ; leave {p} out of {x} ; {x} was just for {p} ; my part was {m} ; {p} didn't drink, take that off their bit ; everyone pays for what they had ; {p} had the {y} for {m}, nobody else did ; go through the receipt and see who had what ; the wine is for {p} alone, that's {m}
+label: exact amounts ; by exact amounts ; by amount ; enter amounts ; split by amount ; custom amounts ; itemise ; split by item ; itemized split ; fixed amounts ; set amounts ; assign items ; who had what ; enter each share ; manual split ; adjustment ; individual amounts ; amounts ; split item by item ; specify amounts
+kept: add expense ; split options ; expense details ; split ; how to split ; edit expense ; receipt ; for whom
+form: {p} = member, name, person, participant ; {m} = amount, owes, share, their part ; {x} = description, expense ; {y} = item, line
+then: done ; save ; apply ; ok ; confirm split
+done: nothing left to assign ; all of {m} assigned ; 0.00 left ; split saved ; {p} owes {m} ; amounts add up
+not: split equally ; split evenly ; by percentage ; total amount ; pay now ; remove person
+
+## change who paid for {x} to {p}
+say: it was {p} who paid for {x}, not me ; {p} had the card out for {x} ; I didn't pay for {x}, {p} did ; {x} is down under the wrong name ; {p} and I both put money in for {x} ; {x} went on {p}'s card ; wrong payer on {x} ; actually {p} picked up the tab for {x} ; the money for {x} came out of {p}'s pocket ; I put {x} in as mine by mistake, it was {p}'s treat ; {p} should get the credit for {x} ; {x} was settled by {p}, not by me
+label: paid by ; change payer ; who paid? ; edit ; paid by you ; payer ; edit expense ; choose payer ; select payer ; multiple people ; multiple payers ; change who paid ; edit payer ; payment made by ; bought by ; paid by {p} ; who covered this? ; paid by someone else ; person who paid
+kept: expense details ; edit expense ; add expense ; expenses ; activity ; group
+form: {p} = paid by, payer, who paid, buyer ; {m} = amount paid, paid ; {x} = expense, description
+then: save ; done ; save changes ; ok ; update
+done: expense updated ; paid by {p} ; changes saved ; {p} paid {m} ; balances have been recalculated
+not: paid back ; record a payment ; delete expense ; split with ; mark as paid ; remove person
+
+## record that {p} paid me {m}
+say: {p} gave me {m} in cash ; {p} has paid me back ; {p} handed me the {m} on {d} ; I gave {p} the {m} yesterday ; got {m} from {p} today ; {p}'s membership fee came in ; cross off the {m} {p} owed ; the {m} from {p} has arrived ; I've already paid {p} by bank transfer ; {p} sorted me out for {x} ; {p} paid half of it, {m} ; tick {p} off, the money's here
+label: record a payment ; record payment ; mark as paid ; add payment ; enter payment ; log payment ; paid in cash ; record a cash payment ; mark as received ; I've paid ; payment received ; register payment ; mark paid ; add reimbursement ; money received ; already paid ; add a repayment ; add a transfer ; paid ; received
+kept: settle up ; balances ; payments ; group ; unpaid ; invoices ; members ; who owes what ; dues
+form: {p} = from, payer, received from, paid by, who paid ; {y} = to, recipient, paid to ; {m} = amount, how much ; {d} = date, paid on ; {q} = method, note, reference
+then: save ; record ; done ; confirm ; add payment
+done: payment recorded ; {p} paid you {m} ; marked as paid ; payment added ; you and {p} are settled up ; balance updated
+not: pay now ; send money ; request money ; refund ; mark as unpaid ; write off
+
+## settle up with {p}
+say: I want to be even with {p} ; {p} and I should be quits ; wipe the slate clean with {p} ; get rid of what's open between me and {p} ; the trip is over, who gives what to whom ; clear my debt with {p} ; let's get square with {p} ; time to sort out the money for {x} ; I hate owing {p} money ; close the books on {x} ; whatever is left between {p} and me, let's get it done ; I'd like to clear everything outstanding with {p}
+label: settle up ; settle ; settle debt ; settle balance ; pay back ; settle all ; settle group ; clear balance ; even up ; pay off ; settle with {p} ; square up ; pay up ; clear debt ; reimburse ; settle now ; settle debts ; balance out ; mark as settled ; pay what you owe
+kept: balances ; group ; friends ; debts ; who owes whom ; overview ; trip ; shared expenses
+form: {p} = to, with, who, friend, recipient ; {m} = amount, how much ; {q} = how, payment method, note ; {d} = date
+then: save ; confirm ; record payment ; settle ; done
+done: all settled up ; you are settled up with {p} ; no outstanding balances ; everyone is even ; debts cleared ; you're all square
+not: remind ; delete group ; leave group ; simplify debts ; archive ; forgive debt
+
+## delete the expense {x}
+say: {x} is on there twice ; {x} was a mistake, take it out ; we never bought {x} after all ; {x} got refunded, so it shouldn't count ; {x} isn't ours ; I put {x} in the wrong group ; scrap {x} ; that {m} for {x} doesn't belong there ; {x} was a private thing, not for all of us ; who put {x} in, get rid of it ; there never was a {x} ; please strike {x} from our costs
+label: delete ; delete expense ; remove ; remove expense ; delete this expense ; delete bill ; discard ; trash ; delete transaction ; bin ; delete entry ; erase ; delete claim ; withdraw claim ; void ; remove entry ; delete item ; delete cost ; move to trash ; delete record
+kept: expense details ; edit expense ; expenses ; more ; activity ; group ; transactions
+then: yes, delete ; delete ; ok ; confirm ; remove
+done: expense deleted ; the expense has been removed ; deleted, undo? ; entry removed ; {x} was deleted ; balances updated
+not: delete group ; delete all ; delete account ; leave group ; remove member ; edit expense
+
+## put {n} {x} in the basket
+say: I'd like {n} of {x} ; I need {x} for {d} ; we're out of {x} ; can I have the {x} in {y} ; I'll take the {x} ; get me {x}, size {y} ; grab some {x} ; {n} {x}, please ; the {x} looks good, I want one ; I'm having the {x} ; one {x} and one {y} for me ; pick up {n} {x} while you're there
+label: add to basket ; add to cart ; add to bag ; add ; buy ; add to trolley ; add to order ; add item ; put in basket ; buy this ; order ; add to my order ; I want this ; get it ; add to shopping bag ; quick add ; choose options ; add {n} to basket ; add for {m} ; select options
+kept: product page ; shop ; menu ; products ; search results ; offers ; favourites ; order now ; price list
+form: {n} = quantity, qty, how many, amount ; {y} = size, colour, variant, option, flavour ; {q} = special instructions, note to the kitchen, engraving
+then: add to basket ; confirm ; add ; update ; done
+done: added to your basket ; added to cart ; {n} items in your bag ; {x} is now in your basket ; item added ; good choice, it's in your trolley
+not: buy now ; one-click order ; add to wish list ; notify me ; add to compare ; express checkout
+
+## take {x} out of the basket
+say: I don't want {x} after all ; no {x} this time ; {x} is too dear, leave it out ; we've still got {x} at home ; I changed my mind about {x} ; how did {x} get in there ; drop the {x} ; skip the {x}, we don't need it ; there's one {x} too many in my cart ; without {x}, please ; it's over budget, lose the {x} ; {p} says no to the {x}
+label: remove ; remove from basket ; remove from cart ; delete ; remove item ; remove from bag ; take out ; bin ; trash ; take off ; delete item ; remove from trolley ; take it out ; remove this product ; remove {x} ; don't want this ; clear item ; remove this item ; discard ; not this time
+kept: basket ; cart ; bag ; trolley ; shopping cart ; your order ; checkout ; order summary ; mini cart
+then: yes, remove ; ok ; confirm ; update basket ; yes
+done: removed from your basket ; item removed ; {x} has been removed ; your basket is empty ; your cart has been updated ; removed, undo?
+not: empty basket ; clear all ; save for later ; move to wish list ; cancel order ; remove code
+
+## empty the basket
+say: I want to start over with my shopping ; get rid of everything in there ; that's all old stuff from last week, chuck it ; I don't want any of it ; nothing should be left in my cart ; clear the lot ; begin from scratch with the order ; {p} has been putting things in my cart, take them all out ; throw everything out of the trolley ; forget the whole shopping ; I won't be ordering anything today after all ; none of those items are mine
+label: empty basket ; clear cart ; empty cart ; clear basket ; remove all ; clear all ; empty bag ; remove all items ; empty trolley ; delete all ; start over ; clear bag ; delete basket ; clear shopping cart ; empty shopping cart ; clear order ; discard order ; start again ; remove everything ; discard cart
+kept: basket ; cart ; bag ; trolley ; shopping cart ; your order ; mini cart
+then: yes, empty ; ok ; confirm ; clear ; yes, remove all
+done: your basket is empty ; your cart is empty ; nothing in your bag yet ; all items removed ; your trolley is empty ; there are no items in your order
+not: remove ; clear filters ; save basket ; cancel order ; delete account ; clear search history
+
+## make it {n} of {x} in the basket
+say: I need {n} {x}, not one ; one {x} isn't enough for all of us ; {n} {x} instead of two ; another {x} on top, please ; double the {x} ; {n} {x} will do, that's plenty ; {p} wants a {x} as well, so {n} ; take it down to {n} {x} ; I've got too many {x} in there ; up the {x} to {n} ; that should say {n} next to {x} ; just the one {x}
+label: quantity ; qty ; update ; + ; - ; increase quantity ; decrease quantity ; update basket ; update cart ; change quantity ; add one more ; one less ; number ; pieces ; plus ; minus ; edit quantity ; recalculate ; refresh ; how many?
+kept: basket ; cart ; bag ; trolley ; your order ; checkout ; order summary ; mini cart ; shopping list
+form: {n} = quantity, qty, number, pieces, how many, units
+then: update ; update cart ; ok ; save ; recalculate
+done: basket updated ; quantity updated ; your cart has been updated ; {n} items in your basket ; new total {m} ; subtotal for {n} items
+not: remove ; empty basket ; place order ; change size ; add to wish list ; buy now
+
+## use the voucher {x}
+say: I have a code for {m} off ; there's a coupon for this, {x} ; I was given a voucher for this shop ; the leaflet says {n} percent off with {x} ; my newsletter code is {x} ; {p} gave me a gift card for here, that goes first ; where do I put the code {x} ; can I get money off with {x} ; knock the price down with {x} ; I'm a student, I've got a discount code ; don't forget my {m} voucher from last time ; I got {x} by email, does it work here
+label: apply ; apply code ; add voucher ; add promo code ; have a promo code? ; redeem ; redeem voucher ; enter code ; use code ; add discount code ; got a voucher? ; coupon code ; gift card or discount code ; voucher code ; add coupon ; apply coupon ; add a gift card ; promo code ; use voucher ; add offer code
+kept: basket ; checkout ; cart ; order summary ; payment ; vouchers ; offers ; my coupons ; bag
+form: {x} = promo code, voucher code, discount code, coupon, code, gift card number, offer code
+then: apply ; redeem ; add ; ok ; submit ; use
+done: code applied ; discount applied ; you saved {m} ; voucher redeemed ; your discount has been added ; {m} off your order
+not: buy a gift voucher ; remove code ; invite code ; send me offers ; place order ; scan code
+
+## have it delivered to {y}
+say: bring it to my house ; I can't come and get it ; can you post it to {y} ; mail it to me ; I'd like it brought round ; I haven't got a car ; it's too heavy to carry home ; ship it to {y} ; I'm not going into town for that ; drop it off at mine ; could it come by courier ; we're eating at home tonight, have them bring it
+label: delivery ; home delivery ; deliver ; ship it ; deliver to me ; ship to home ; standard delivery ; send to my address ; deliver to my address ; shipping ; post it to me ; courier ; ship to address ; by post ; delivery to your door ; express delivery ; get it delivered ; local delivery ; mail to me ; free delivery
+kept: checkout ; delivery options ; delivery method ; shipping method ; how would you like to get your order ; basket ; dispatch options
+form: {y} = address, delivery address, postcode, zip code ; {d} = delivery date ; {q} = delivery instructions
+then: continue ; save and continue ; continue to payment ; next ; confirm
+done: delivering to {y} ; delivery selected ; we'll deliver to your address ; delivery by {d} ; ships to {y}
+not: pick-up ; collect in store ; delivery information ; track delivery ; delivery terms ; delivery pass
+
+## collect it from {y} myself
+say: I'll come and get it ; I'll fetch it myself on {d} ; don't send it, I'll pop in ; can I pick it up in {y} ; I'm passing the shop anyway ; I don't want to pay postage ; takeaway, not delivery ; I'll swing by {y} at {t} ; have it ready for me at the counter ; send it to a locker near me ; I'm never home for parcels, I'd rather get it at {y} ; leave it at the library in {y} for me
+label: click and collect ; pick up in store ; collect in store ; collection ; store pickup ; pick-up ; pickup ; collect ; in-store pickup ; collect from shop ; takeaway ; takeout ; carry out ; curbside pickup ; collect it yourself ; pick-up point ; parcel locker ; choose pick-up library ; to go ; reserve and collect
+kept: checkout ; delivery options ; delivery method ; how would you like to get your order ; basket ; store finder ; pick-up location ; product page
+form: {y} = store, branch, shop, pick-up location, postcode, nearest store ; {d} = collection date, pick-up day ; {t} = pick-up time, time slot ; {p} = who will collect it, name
+then: choose this store ; continue ; select ; confirm ; save and continue
+done: ready to collect on {d} ; collect from {y} ; pick-up selected ; we'll text you when it's ready ; your pick-up point is {y} ; free collection
+not: home delivery ; arrange a return pick-up ; schedule a courier ; new collection ; waste collection ; pick for me
+
+## have it delivered on {d} at {t}
+say: I'm only in after {t} ; {d} between {t} and {y} suits me ; I'm at work until {t}, come later ; bring the groceries on {d} ; when can you deliver ; as early as possible on {d} ; not before {t}, please ; I need it by {d} ; any slot on {d} will do ; what's the cheapest time this week ; I've taken {d} off to wait for {x} ; {d} evening would be perfect
+label: choose a delivery slot ; book a slot ; choose time ; delivery time ; select a time slot ; reserve slot ; pick a slot ; change slot ; schedule delivery ; choose delivery date ; book delivery ; delivery slots ; select delivery window ; preferred day ; schedule for later ; evening delivery ; view slots ; change delivery time ; choose a day ; pick a time
+kept: checkout ; delivery ; book a slot ; delivery options ; basket ; order details ; delivery date
+form: {d} = date, day, delivery date ; {t} = time, slot, time window, between, earliest ; {y} = latest, and, until
+then: reserve ; confirm slot ; continue ; save ; book slot ; select
+done: slot reserved ; your slot is booked for {d} ; delivery on {d} between {t} and {y} ; your slot is held for {n} minutes ; delivery time changed ; arriving {d}
+not: as soon as possible ; collection slot ; release slot ; cancel delivery ; opening times ; cut-off times
+
+## change the delivery address to {y}
+say: send it to {y} instead ; I've moved, the parcel should go to {y} ; it's going to my old address ; deliver it to my work ; I typed the wrong house number ; it should go to {p}'s place ; I won't be home, {y} would be better ; we're at {y} that week ; that's not where I live any more ; the postcode on my order is wrong ; have {x} go to my mum's ; kindly forward {x} to {y} rather than my home
+label: change address ; edit address ; change delivery address ; edit ; change ; deliver to a different address ; ship to a different address ; use another address ; redirect parcel ; update address ; change shipping address ; not your address? ; choose another address ; deliver somewhere else ; divert ; enter a new address ; select address ; edit delivery details ; reroute package ; send elsewhere
+kept: checkout ; order details ; delivery ; my orders ; addresses ; shipping ; parcel details ; delivery details
+form: {y} = address, street, house number, address line 1, postcode, zip code, town, city ; {p} = full name, recipient, name, care of
+then: use this address ; save ; deliver here ; continue ; update ; save and continue
+done: address changed ; delivery address updated ; we'll now deliver to {y} ; your parcel has been redirected ; shipping address saved
+not: billing address ; delete address ; email address ; cancel order ; return to sender ; change password
+
+## leave {x} at the door
+say: just put it on the doorstep ; I won't be in, put it behind the bin ; no need to ring the bell ; {p} next door can take it in ; stick it in the shed ; the baby's asleep, don't knock ; put {x} in the porch if nobody answers ; I'm out on {d}, hide it somewhere safe ; I don't want to sign for it ; drop it by the back gate ; the driver needn't wait for me ; if nobody is in, the garage is open
+label: leave at door ; leave at my door ; contactless delivery ; safe place ; leave in a safe place ; delivery instructions ; add delivery instructions ; leave with neighbour ; leave with a neighbor ; no-contact delivery ; delivery preferences ; authority to leave ; leave without signature ; choose a safe place ; note for the driver ; permission to leave ; drop-off instructions ; no signature needed ; leave it outside ; delivery notes
+kept: checkout ; delivery options ; track order ; parcel details ; order details ; delivery preferences ; addresses ; manage delivery
+form: {q} = delivery instructions, note for the driver, where should we leave it, safe place, access code ; {p} = neighbour, neighbour's name, house number ; {y} = door, porch, shed, garage
+then: save ; save instructions ; confirm ; continue ; done
+done: delivery instructions saved ; we'll leave it in your safe place ; your preference has been saved ; the driver will leave it at your door ; safe place added
+not: meet at door ; hand it to me ; signature required ; collect from depot ; return to sender ; leave a review
+
+## pay by {x}
+say: I haven't got a credit card, {x} is fine ; put it on my {x} ; I'd rather pay when it comes ; send me the bill and I'll pay later ; can I give the driver cash ; take it from my bank account ; I want to pay it off over {n} months ; use {x} for this ; charge it to {x} ; I'll pay at the counter ; no cards, I'll transfer the money ; let me pay with my phone
+label: pay by card ; pay with {x} ; credit or debit card ; bank transfer ; pay on delivery ; cash on delivery ; pay by invoice ; pay later ; direct debit ; pay in instalments ; pay in installments ; digital wallet ; pay at collection ; pay by bank ; pay in store ; use saved card ; on account ; pay with cash ; bill me later ; pay at the property
+kept: checkout ; payment ; payment method ; how would you like to pay ; billing ; payment options
+form: {x} = payment method, pay with, how would you like to pay ; {p} = name on card, account holder ; {n} = number of instalments, months
+then: continue ; pay now ; review order ; use this payment method ; next ; place order
+done: paying with {x} ; payment method selected ; {x} ending in {n} ; payment accepted ; payment authorised ; you'll pay when you collect
+not: payment terms ; split payment ; apply for credit ; delete card ; finance ; save card for later
+
+## go to the checkout
+say: that's all I need ; I'm done shopping ; where do I pay ; take me to the till ; I'm ready to pay ; ring me up ; that's everything, what does it come to ; nothing else, thanks ; let's get to the paying part ; show me the bill, I'm finished ; I've got all I came for ; I have finished and wish to pay
+label: checkout ; check out ; proceed to checkout ; go to checkout ; continue to checkout ; secure checkout ; checkout now ; to the checkout ; go to till ; continue ; proceed ; view basket and checkout ; start checkout ; continue to payment ; next step ; proceed to payment ; guest checkout ; go to payment ; review order ; begin checkout
+kept: basket ; cart ; bag ; trolley ; mini cart ; your order ; order summary
+form: {p} = full name, first name, last name, contact name ; {y} = address, postcode, town, zip code ; {q} = order notes
+then: continue ; continue to delivery ; continue to payment ; next ; save and continue
+done: step 1 of {n} ; delivery details ; contact information ; how would you like to pay? ; review your order ; almost there
+not: buy now ; place order ; continue shopping ; one-click order ; check-out date ; empty basket
+
+## place the order
+say: go ahead and buy it ; yes, I'll have it ; that looks right, send it off ; buy what's in my basket ; get me the lot ; make the purchase ; I've checked it all, finish it ; it can go through now ; put the order in with {x} ; okay, buy the {x} for real ; pull the trigger on {x} ; get the {x} sent out today
+label: place order ; buy now ; order now ; pay now ; complete purchase ; confirm order ; complete order ; submit order ; place your order ; order and pay ; pay and order ; finish and pay ; send order ; confirm and pay ; order with obligation to pay ; buy ; place order and pay ; confirm purchase ; make purchase ; finalise order
+kept: checkout ; review order ; order summary ; payment ; confirm ; basket ; last step
+then: confirm ; yes, order ; authorise ; pay now ; ok
+done: thank you for your order ; order confirmed ; your order number is {n} ; we've received your order ; order placed ; you'll get a confirmation by email shortly
+not: continue shopping ; cancel order ; order history ; subscribe and save ; request a quote ; save order for later
+
+## order {x} again
+say: same as last time ; I want the {x} I got in {d} again ; the usual, please ; I've run out of {x}, get more ; another round of {x} ; {x} was great, once more ; my {x} is nearly finished ; what I always have from {y} ; give me the same again ; repeat what we had on {d} ; restock the {x} ; we need more of that {x} from last month
+label: order again ; reorder ; buy again ; repeat order ; buy it again ; re-order ; reorder all ; repeat purchase ; order this again ; add all to basket ; same again ; repeat last order ; reorder items ; purchase again ; repeat this order ; add previous order to basket ; refill ; request repeat ; order once more ; copy order
+kept: order history ; my orders ; past orders ; previous orders ; purchases ; favourites ; your usuals ; account ; recently bought
+then: add to basket ; confirm ; checkout ; go to basket ; place order
+done: items added to your basket ; your previous order is in your cart ; {n} items added ; everything from your last order is in the basket ; repeat order placed
+not: cancel order ; return items ; track order ; subscribe ; write a review ; view order
+
+## cancel the order of {x}
+say: I don't need {x} any more ; I ordered {x} by mistake ; stop them sending {x} ; I found {x} cheaper somewhere else ; it's taking too long, forget the {x} ; I ordered twice, one has to go ; can I still get out of buying {x} ; I hit buy by accident ; tell {y} I no longer want {x} ; {p} already bought {x}, we don't need two ; scrap the order from {d} ; call off order {n}
+label: cancel order ; cancel items ; cancel this order ; request cancellation ; cancel item ; cancel my order ; cancel purchase ; stop order ; cancel selected items ; cancel ; withdraw order ; cancel entire order ; ask to cancel ; withdraw from contract ; cancellation request ; void order ; cancel whole order ; cancel pre-order ; revoke purchase ; cancel delivery
+kept: my orders ; order details ; order history ; manage order ; purchases ; help with order ; order status ; account
+form: {x} = items, which items ; {n} = order number ; {q} = reason, reason for cancellation, why are you cancelling ; {d} = order date
+then: cancel order ; confirm cancellation ; yes, cancel ; submit ; cancel selected items
+done: your order has been cancelled ; order canceled ; cancellation confirmed ; you won't be charged ; your refund is on its way ; cancellation requested
+not: keep order ; return items ; cancel account ; cancel subscription ; archive order ; change order
+
+## send {x} back
+say: {x} doesn't fit ; I don't like {x}, I want my money back ; {x} isn't what I ordered ; {x} looked nicer in the picture ; they sent me the wrong {x} ; I need a label to post {x} ; I'm not keeping the {x} ; {p} didn't like the present ; how do I get rid of the {x} I bought ; {x} has to go to the shop again, wrong one ; the {x} is not as described ; we ordered three {x}, two can go back
+label: return ; return item ; start a return ; return items ; create return ; return or replace ; return this item ; request a return ; send back ; returns ; book a return ; print return label ; get a return label ; arrange a return ; register a return ; return and refund ; make a return ; return an order ; send it back ; free returns
+kept: my orders ; order details ; returns ; returns and refunds ; order history ; help ; purchases ; customer service
+form: {x} = item, which item, product ; {q} = reason for return, why are you returning this, comments ; {n} = quantity, order number ; {y} = return method, drop-off point, refund to
+then: continue ; submit return ; confirm return ; print label ; create label ; send request
+done: return started ; your return label is ready ; return request received ; we've emailed you a label ; your refund will follow in {n} days ; return registered
+not: return policy ; return to shop ; back ; return flight ; cancel return ; cancel order
+
+## get my money back for {x}
+say: I sent {x} back weeks ago and got nothing ; they cancelled {x}, what about my money ; I paid {m} for nothing ; {x} never took place, I've still paid ; I was charged {m} too much for {x} ; the train was two hours late, I want something for it ; {x} was useless, pay me back ; {y} still owes me {m} for {x} ; where's my refund for {x} ; the course was called off, do I get anything back ; I paid for {x} twice ; I believe I am entitled to {m} back for {x}
+label: request a refund ; refund ; get a refund ; ask for a refund ; claim refund ; refund request ; money back ; apply for a refund ; claim compensation ; get your money back ; refund item ; refund me ; claim back ; request refund ; refund order ; start a refund ; refund to card ; claim for a delay ; refund options ; reimbursement
+kept: my orders ; order details ; returns and refunds ; help ; my bookings ; customer service ; purchases ; claims ; transaction details
+form: {x} = order, item, booking, journey ; {q} = reason, why do you want a refund, details ; {m} = amount, refund amount ; {y} = refund to, bank account, payout method ; {d} = date of travel, order date ; {n} = order number, ticket number, booking reference
+then: submit ; request refund ; send ; confirm ; continue ; submit claim
+done: refund requested ; your refund is being processed ; you'll get {m} back ; refund issued ; money back within {n} days ; claim received
+not: refund policy ; take store credit instead ; donate refund ; cancel refund request ; tax refund ; exchange
+
+## exchange {x} for {y}
+say: {x} is too small, I need a {y} ; can I have {x} in {y} instead ; I got {x} in the wrong colour ; {x} doesn't fit, same thing one size up ; I'd rather have {y} than {x} ; the {x} pinches, half a size bigger please ; swap my {x} for a {y} ; {p} needs the {x} a size smaller ; wrong size, what now ; they sent {x}, I'd asked for {y} ; {x} runs large, get me a {y} ; could {x} be replaced with {y}
+label: exchange ; exchange item ; swap ; swap size ; change size ; request an exchange ; replace ; replace item ; exchange for another size ; start an exchange ; change colour ; return and exchange ; swap for another ; different size ; get a replacement ; switch item ; return or exchange ; swap item ; change for another ; exchange or return
+kept: my orders ; order details ; returns ; returns and exchanges ; order history ; help ; customer service ; purchases
+form: {x} = item, product, which item ; {y} = new size, new colour, swap for, replacement item, exchange for ; {q} = reason, comments ; {n} = order number
+then: continue ; confirm exchange ; submit ; request exchange ; send
+done: exchange requested ; your {y} is on its way ; exchange confirmed ; we'll send the new one when the old one is back ; swap arranged
+not: exchange rate ; currency exchange ; return for refund ; cancel order ; trade-in value ; size guide
+
+## report {x} as damaged
+say: {x} arrived broken ; the {x} has a crack in it ; {x} came in bits ; there's a dent in my new {x} ; {x} doesn't work, straight out of the box ; the box was crushed and {x} is ruined ; {x} is faulty ; there's a big scratch on {x} ; the {x} leaked in the post ; {x} was mouldy when it got here ; the glass of {x} is smashed ; the book I borrowed has torn pages
+label: report damaged ; report a problem ; item damaged ; damaged item ; report damage ; arrived damaged ; problem with item ; report an issue ; it's broken ; faulty item ; damaged or faulty ; make a claim ; file a claim ; defective item ; problem with my order ; report missing or damaged ; report defect ; get help with item ; complaint ; something wrong with your order?
+kept: my orders ; order details ; help ; help with order ; customer service ; complaints ; returns ; contact us ; claims
+form: {x} = item, product, which item ; {q} = describe the damage, what's wrong, details, description ; {n} = order number ; {y} = refund or replacement, what would you like us to do ; {d} = date received, delivered on
+then: submit ; send ; continue ; report ; send claim ; next
+done: we're sorry to hear that ; your report has been received ; a replacement is on its way ; refund issued ; claim submitted ; thank you for letting us know
+not: report this listing ; report abuse ; write a review ; damage insurance ; item not received ; cancel order
+
+## report that {x} has not arrived
+say: where on earth is my {x} ; {x} still isn't here ; it says delivered but there's nothing ; my parcel never turned up ; I've been waiting for {x} since {d} ; somebody must have taken my package ; {x} was missing from the box ; only half my order came ; they say {p} signed for it, nobody did ; {x} got lost in the post ; it was meant to come on {d} and didn't ; our food never came
+label: item not received ; report missing ; hasn't arrived ; where's my order? ; I haven't received my order ; not received ; report missing parcel ; order not received ; missing item ; didn't arrive ; package didn't arrive ; report non-delivery ; missing items ; late delivery ; parcel missing ; my order is late ; not delivered ; delivered but not received ; delivery problem ; lost parcel
+kept: my orders ; order details ; help ; help with order ; track order ; customer service ; delivery ; contact us ; claims
+form: {x} = item, missing items, which item ; {n} = order number, tracking number ; {d} = expected date, order date ; {q} = what happened, details, message
+then: submit ; send ; report ; confirm ; continue ; request refund
+done: we're looking into it ; missing item reported ; we've asked the carrier ; we'll send it again ; refund issued for missing items ; claim received
+not: confirm delivery ; mark as received ; yes, I got it ; cancel order ; damaged item ; write a review
+
+## see where my order of {x} is
+say: where is my {x} now ; has {x} been sent yet ; how far away is my parcel ; when does the {x} get here ; is {x} on its way ; any news on my delivery ; what's happening with my order from {d} ; has the driver set off ; which day will {x} come ; is my package stuck somewhere ; I ordered {x} ages ago, what's the status ; how long until the food is here
+label: track order ; track parcel ; track package ; track ; track my order ; where is my order? ; track shipment ; order status ; view tracking ; track delivery ; follow my parcel ; delivery status ; tracking ; see live location ; tracking number ; shipment details ; check order status ; parcel tracking ; track your parcel ; view delivery progress
+kept: my orders ; order details ; order history ; deliveries ; track and trace ; help ; purchases ; account
+form: {n} = order number, tracking number, parcel number, reference ; {y} = email, postcode, zip code
+then: track ; search ; find ; check status ; go
+done: out for delivery ; on its way ; dispatched on {d} ; arriving {d} ; delivered on {d} ; your parcel is at the depot
+not: report missing ; cancel order ; delivery information ; order again ; redirect parcel ; do not track
+
+## get the receipt for {x}
+say: I need proof that I bought {x} ; the warranty people want to see when I bought {x} ; I've lost the till slip for {x} ; work pays me back for {x}, I need something on paper ; print me something that shows I paid ; I need it for my expenses ; how do I prove I paid {m} on {d} ; where's the slip for {x} ; they want to see that I've paid ; I threw the paper for {x} away ; the insurance wants proof of what {x} cost ; I need confirmation of my payment for {x}
+label: receipt ; view receipt ; download receipt ; get receipt ; print receipt ; email receipt ; show receipt ; e-receipt ; proof of purchase ; send receipt ; payment receipt ; digital receipt ; request receipt ; payment confirmation ; order confirmation ; donation receipt ; resend receipt ; view payment details ; proof of payment ; print
+kept: my orders ; order details ; purchases ; order history ; payment history ; transactions ; my trips ; activity ; confirmation email
+form: {y} = email, email address, send to ; {n} = order number, transaction number ; {d} = date of purchase
+then: download ; print ; send ; save ; open PDF
+done: receipt sent ; your receipt is ready ; receipt downloaded ; we've emailed your receipt ; thank you for your purchase
+not: upload receipt ; scan receipt ; confirm receipt ; gift receipt ; read receipts ; delete order
+
+## get an invoice for {x}
+say: I need a bill with VAT on it ; my company has to have a proper invoice for {x} ; my accountant is asking for the {x} invoice ; put the firm's name on the bill ; make the bill for {x} out to {y} ; the {d} invoice is missing ; it has to have the tax number on it ; the bookkeeper needs {x} as a PDF ; the tax man wants to see {x} ; a receipt isn't enough, it needs our company on it ; where are the bills for my {x} contract ; we require an itemised bill for {x}
+label: invoice ; download invoice ; view invoice ; request invoice ; print invoice ; get invoice ; VAT invoice ; tax invoice ; invoices ; invoice PDF ; email invoice ; create invoice ; business invoice ; request VAT invoice ; view bill ; show invoice ; billing history ; resend invoice ; company invoice ; order invoice
+kept: my orders ; order details ; billing ; invoices ; order history ; documents ; account ; my bookings ; subscription
+form: {y} = company name, company, bill to, billing address ; {n} = VAT number, tax ID, order number ; {d} = month, period ; {q} = purchase order number, cost centre, reference
+then: download ; send ; generate ; save ; request ; print
+done: invoice sent to your email ; your invoice is ready ; invoice downloaded ; invoice created ; we'll email you the invoice
+not: pay invoice ; pay by invoice ; delivery note ; send an invoice ; dispute invoice ; cancel order
+
+## tell me when {x} is back in stock
+say: {x} is sold out, I still want it ; let me know once they have {x} again ; {x} in {y} is gone, when does it come back ; I missed the {x}, give me a shout when there's more ; ping me if {x} turns up again ; they've run out of {x} ; I'll wait for {x}, just keep me posted ; the {x} I want isn't available right now ; put me down for the next lot of {x} ; all the tickets for {x} are gone, maybe one frees up ; any chance of more {x} soon ; should {x} become available again, I'd like to know
+label: notify me ; notify me when available ; email me when available ; tell me when it's back ; back in stock alert ; stock alert ; email when back in stock ; let me know ; remind me ; join the waiting list ; join waitlist ; notify me when back in stock ; alert me ; set stock alert ; email me ; get notified ; keep me informed ; sign up for stock alert ; tell me when in stock ; register interest
+kept: product page ; wish list ; size selection ; sold out items ; item details ; alerts ; saved items
+form: {y} = size, colour, variant ; {p} = name, email, email address, your email
+then: notify me ; submit ; sign up ; save ; ok
+done: we'll email you when it's back ; you're on the list ; alert set ; we'll let you know ; thanks, we'll be in touch when it's in stock ; you will be notified
+not: add to wish list ; newsletter ; pre-order ; find in store ; view similar ; remove alert
+
+## tell me when {x} costs less than {m}
+say: {x} is too expensive right now ; I'd buy {x} if it was under {m} ; let me know when {x} goes on sale ; I'm waiting for {x} to come down ; keep an eye on the price of {x} ; {m} for {x} is my limit, give me a shout ; flights to {x} are mad at the moment, watch them for me ; ping me when {x} is reduced ; don't buy {x} yet, wait for a bargain ; has {x} got cheaper yet, keep checking ; if {x} drops below {m}, I'm in ; I'd like to hear about any reduction on {x}
+label: price alert ; set price alert ; watch price ; track price ; price drop alert ; notify me of price drops ; create price alert ; follow price ; alert me ; get price alerts ; price watch ; track prices ; email me when the price drops ; tell me when it's cheaper ; notify me when on sale ; sale alert ; watch this item ; add price alert ; get deal alerts ; turn on price alerts
+kept: product page ; price history ; flights ; search results ; wish list ; alerts ; saved searches ; item details
+form: {m} = target price, desired price, my price, notify me below, maximum price ; {p} = email, your email ; {d} = travel dates, dates
+then: set alert ; save ; create alert ; start tracking ; ok ; done
+done: price alert set ; we'll email you when the price drops ; you're tracking this price ; alert created ; we'll let you know if it gets cheaper
+not: notify me when available ; price match ; buy now ; newsletter ; delete alert ; make an offer
+
+## compare {x} with {y}
+say: which is better, {x} or {y} ; what's the difference between {x} and {y} ; {x} or {y}, I can't decide ; show me {x} next to {y} ; is {y} worth the extra money over {x} ; how does {x} stack up against {y} ; I'm torn between {x} and {y} ; what has {x} got that {y} hasn't ; {x} versus {y} ; help me choose, {x} or {y} ; weigh up {x} and {y} for me ; pros and cons of {x} and {y}
+label: compare ; add to compare ; compare products ; compare items ; compare now ; add to comparison ; compare selected ; side by side ; compare models ; compare prices ; compare plans ; compare with similar items ; see comparison ; comparison ; view comparison ; tick to compare ; show differences ; compare features ; select to compare ; product comparison
+kept: search results ; product page ; category page ; comparison list ; plans ; pricing ; similar items
+then: compare ; compare now ; show comparison ; view comparison ; go
+done: added to compare ; {n} items to compare ; comparing {n} products ; {x} and {y} side by side ; showing differences only
+not: clear comparison ; remove from comparison ; price history ; add to basket ; share ; buy both
+
+## save {x} for later
+say: not now, maybe next month ; I like {x} but I can't afford it yet ; keep {x} in mind for me ; I don't want to lose track of {x} ; let me sleep on {x} ; put {x} on my wish list ; {x} would be a nice present for {p} ; park {x} for now ; I want to come back to {x} ; hang on to {x} until payday ; heart the {x} ; that {x} is one to remember
+label: save for later ; add to wish list ; add to wishlist ; save ; add to favourites ; add to favorites ; move to wish list ; favourite ; like ; save item ; heart ; add to list ; bookmark ; add to my list ; save to list ; keep for later ; wish list ; watch ; remember this ; add to watch list
+kept: product page ; basket ; wish list ; saved items ; favourites ; search results ; my lists ; watch list
+form: {y} = list, which list, list name, create a new list
+then: save ; done ; add ; create list
+done: saved for later ; added to your wish list ; saved ; moved to saved items ; added to favourites ; {x} is on your list
+not: remove ; buy now ; save card for later ; save changes ; share list ; save search
+
+## write to the seller of {x}
+say: is {x} still for sale ; tell whoever is selling {x} that I'm interested ; offer {m} for {x} ; can I come and look at {x} on {d} ; ask them to hold {x} for me ; the shop hasn't said when {x} ships ; would they take {m} for {x} ; I'd like to talk to the owner of {x} ; drop the seller a line about {x} ; find out if {x} can be picked up on {d} ; let {p} know the {x} got here fine ; I should like to view {x} before I buy it
+label: contact seller ; message seller ; ask seller ; contact the shop ; send message ; message ; chat with seller ; contact ; write to seller ; contact advertiser ; email seller ; make an offer ; contact store ; reply to ad ; I'm interested ; message shop ; enquire ; get in touch ; contact vendor ; chat now
+kept: listing ; item page ; order details ; seller profile ; ad ; shop page ; about the seller ; messages
+form: {q} = message, your message, question ; {x} = subject, regarding, item ; {p} = your name, name ; {m} = offer, your price ; {d} = when would you like to view it
+then: send ; send message ; submit ; send enquiry ; send offer
+done: message sent ; your message has been sent to the seller ; the seller usually replies within {n} hours ; enquiry sent ; offer sent
+not: report seller ; follow seller ; block seller ; see other items ; become a seller ; buy now
+
+## ask a question about {x}
+say: does {x} fit {y} ; is {x} suitable for children ; what's {x} made of ; I'm not sure {x} works with {y} ; it doesn't say how big {x} is ; has anyone tried {x} with {y} ; how long does {x} last ; can you put {x} in the dishwasher ; there's something I'd like to know about {x} ; nobody tells me if {x} comes with {y} ; is {x} any good for a beginner ; will {x} run on my old {y}
+label: ask a question ; ask about this product ; have a question? ; ask a question about this item ; questions and answers ; product enquiry ; ask the community ; ask an expert ; got a question? ; post a question ; submit a question ; ask ; ask now ; enquire about this item ; question about this product ; ask our team ; ask other customers ; send a question ; ask the shop ; product question
+kept: product page ; questions and answers ; customer questions ; reviews ; item details ; contact us ; help
+form: {q} = your question, question, message, ask anything ; {p} = name, nickname, email ; {x} = product, item number, subject
+then: post ; submit ; send ; ask ; post question
+done: question posted ; thank you for your question ; we'll get back to you ; we'll email you when someone answers ; your question has been submitted
+not: frequently asked questions ; answer this question ; write a review ; report this product ; security question ; report a problem
+
+## write a review of {x} with {n} stars
+say: {x} is brilliant, everyone should know ; {x} broke after a week, warn people ; {n} stars for {x} ; I want to say what I think of {x} ; {x} was a waste of money ; they keep asking how I like {x} ; {x} does exactly what it says ; tell other shoppers about {x} ; I loved the book {x}, {n} from me ; thumbs down for {x} ; {x} was tasty, {n} out of five ; I was very satisfied with {x}, others may like to know
+label: write a review ; leave a review ; review this product ; rate this product ; add a review ; rate ; review ; write a product review ; rate and review ; give feedback ; leave feedback ; write a customer review ; your review ; share your thoughts ; rate it ; post a review ; tell us what you think ; add your rating ; submit a review ; be the first to review
+kept: product page ; reviews ; my orders ; order details ; customer reviews ; ratings ; purchases ; my reviews
+form: {n} = rating, stars, score, overall rating ; {q} = your review, comment, what did you like or dislike ; {y} = title, headline, summary ; {p} = name, nickname, display name
+then: submit ; post ; submit review ; publish ; send ; save
+done: thank you for your review ; review submitted ; your review is being checked ; review posted ; thanks for sharing ; your rating has been saved
+not: read reviews ; report review ; delete review ; ask a question ; return item ; contact seller
+
+## subscribe to {x}
+say: send me {x} every month ; I want {x} delivered regularly ; sign me up for {x} ; get me a box of {x} every {n} weeks ; I'd like to be a member of {x} ; the free trial is over, I'm keeping {x} ; I want to read {x} without the paywall ; {x} on a regular basis, please ; I never want to run out of {x} ; {x} with my breakfast every morning ; I'd like to join {x} from {d} ; count me in for {x}, the yearly one
+label: subscribe ; subscribe now ; start subscription ; join ; sign up ; become a member ; start free trial ; try for free ; subscribe and save ; choose plan ; go premium ; join now ; get started ; start membership ; buy membership ; deliver regularly ; become a supporter ; take out a subscription ; select plan ; get {x}
+kept: pricing ; plans ; subscriptions ; membership ; product page ; join us ; offers ; support us
+form: {x} = plan, subscription, membership type ; {n} = how often, frequency, deliver every ; {d} = start date, first delivery ; {p} = name, first name, last name, member
+then: start subscription ; subscribe ; confirm ; pay now ; join ; continue to payment
+done: you're subscribed ; welcome, you are now a member ; your subscription has started ; first delivery on {d} ; your free trial has begun ; thank you for subscribing
+not: unsubscribe ; one-time purchase ; subscribe to newsletter ; manage subscription ; gift a subscription ; sign in
+
+## pause the subscription to {x} from {d} to {y}
+say: I'm away for {n} weeks, no {x} please ; I don't need {x} until {y} ; put {x} on hold ; no {x} in {d}, we're on holiday ; I can't get to the gym for a while ; give the {x} box a rest ; stop {x} for a bit, but keep my account ; I broke my leg, what about my gym membership ; hold the paper from {d} to {y} ; money is tight, {x} has to wait until {y} ; take a break from {x} ; we're on vacation, no mail or {x} until {y}
+label: pause subscription ; pause ; freeze membership ; put on hold ; pause membership ; suspend subscription ; take a break ; holiday hold ; vacation hold ; suspend delivery ; snooze ; pause deliveries ; suspend ; hold my membership ; pause my plan ; freeze ; suspend temporarily ; interrupt subscription ; pause instead ; stop temporarily
+kept: subscriptions ; manage subscription ; membership ; my plan ; upcoming deliveries ; account ; billing
+form: {d} = from, pause from, start date ; {y} = until, resume on, end date ; {n} = how long, number of weeks, months ; {q} = reason
+then: pause ; confirm ; save ; confirm pause ; yes, pause
+done: subscription paused ; your membership is on hold ; we'll start again on {y} ; paused until {y} ; deliveries suspended ; you won't be charged while you're paused
+not: cancel subscription ; end membership ; resume ; delete account ; pause notifications ; downgrade
+
+## skip the next delivery of {x}
+say: we've still got plenty of {x} ; no {x} this week ; leave out the next {x} box ; we're away on {d}, don't send {x} ; I don't fancy this week's menu ; next month without {x}, then as usual ; too much {x} in the cupboard, miss one out ; the {d} delivery isn't needed ; no milk on {d} ; jump over the {d} box ; I'll sit this month out ; we won't be needing {x} on {d}
+label: skip ; skip delivery ; skip next delivery ; skip a month ; skip this week ; skip this box ; skip next order ; skip week ; skip shipment ; no delivery this week ; don't send this one ; miss this one ; not this week ; skip once ; skip upcoming order ; skip next shipment ; delay by a week ; move to next month ; leave this one out ; skip next box
+kept: upcoming deliveries ; subscriptions ; manage subscription ; delivery schedule ; my plan ; next box ; my menu
+then: confirm ; skip ; yes, skip ; save ; ok
+done: delivery skipped ; next delivery on {d} ; you won't get a box this week ; skipped, undo? ; you won't be charged this month ; this week is skipped
+not: skip to content ; skip this step ; cancel subscription ; pause subscription ; unskip ; cancel order
+
+## cancel the subscription to {x}
+say: I don't want {x} any more ; {x} costs too much every month ; I never use {x} ; stop {x} from charging me ; get me out of {x} ; no more {x} after {d} ; I forgot to stop the trial of {x} ; {x} keeps renewing, end that ; I want to quit {x} ; we've moved, so we're leaving the club ; {x} isn't worth it ; we get {x} through work now, so this one can go
+label: cancel subscription ; cancel membership ; end subscription ; cancel plan ; turn off auto-renew ; unsubscribe ; cancel ; end membership ; cancel renewal ; stop subscription ; cancel my plan ; leave ; terminate contract ; give notice ; don't renew ; cancel trial ; resign membership ; turn off automatic renewal ; cancel contract ; opt out of renewal
+kept: subscriptions ; manage subscription ; membership ; billing ; account ; my plan ; contracts ; settings
+form: {q} = reason, why are you leaving, feedback ; {d} = cancel on, end date, last day, effective from ; {n} = customer number, membership number, contract number
+then: cancel subscription ; confirm cancellation ; yes, cancel ; continue to cancel ; finish cancellation ; cancel now
+done: your subscription has been cancelled ; subscription canceled ; you have access until {d} ; we're sorry to see you go ; auto-renew is off ; your membership ends on {d}
+not: keep my subscription ; delete account ; pause subscription ; cancel order ; remind me later ; claim this offer
+
+## change the plan to {x}
+say: {x} has everything I need ; I'm paying for things I don't use ; I need more storage ; a cheaper one would do for me ; there are {n} of us now, the single one isn't enough ; I'd rather pay by the year ; go down to the basic one ; could we have the family version ; I keep running out of data ; move me up to {x} ; {x} is better value, put me on that ; I'm a pensioner now, do I get a different rate
+label: change plan ; upgrade ; downgrade ; switch plan ; upgrade plan ; change tariff ; change membership ; switch to annual ; switch to {x} ; see all plans ; update plan ; modify plan ; choose another plan ; change subscription ; change package ; upgrade now ; move to {x} ; switch to yearly ; swap plan ; change rate
+kept: subscription ; billing ; my plan ; plans ; pricing ; membership ; account ; settings ; my contract
+form: {x} = plan, tariff, package, new plan ; {d} = change from, effective date ; {n} = number of users, seats, people
+then: confirm ; switch ; confirm change ; upgrade ; continue ; pay difference
+done: plan changed ; you're now on {x} ; your new plan starts on {d} ; upgrade complete ; welcome to {x} ; your tariff has been changed
+not: cancel plan ; buy extra ; pause plan ; floor plan ; travel plan ; end subscription
+
+## redeem {n} points for {x}
+say: I've got {n} points, what can I do with them ; use my points for {x} ; turn my points into money off ; my points run out on {d} ; I've saved up enough stamps for {x} ; pay with what I've collected ; I want to spend my miles ; I've earned a free coffee ; cash in my rewards ; my loyalty card is full ; take {n} points off the bill ; can I fly to {y} with my miles
+label: redeem ; redeem points ; use points ; spend points ; use rewards ; claim reward ; pay with points ; redeem rewards ; convert points ; get reward ; cash in ; apply points ; exchange points ; use my points ; claim ; redeem miles ; use miles ; turn points into vouchers ; choose a reward ; collect reward
+kept: rewards ; loyalty ; my points ; points balance ; checkout ; bonus programme ; offers ; loyalty card ; benefits
+form: {n} = points, how many points, number of points ; {x} = reward, gift, voucher
+then: redeem ; confirm ; apply ; claim now ; use points ; ok
+done: points redeemed ; {n} points used ; your reward is ready ; {m} off with your points ; you have {n} points left ; show this code at the till
+not: earn points ; donate points ; buy points ; transfer points ; points history ; how points work
+
+## buy a gift card of {m} for {p}
+say: {p} has a birthday and I don't know what to get ; I want to give {p} {m} to spend at {x} ; something {p} can choose for themselves ; a present for {p} worth {m} ; last-minute present for {p} ; treat {p} to {x} with a voucher ; I need a present I can print out ; {p} loves {x}, get something for {d} ; give {p} an evening at {x} ; {m} as a gift for {p}, sent by email ; leaving present for {p}, {m} from all of us ; we'd like to thank {p} with a voucher for {m}
+label: buy a gift card ; gift cards ; gift vouchers ; send a gift card ; buy gift voucher ; gift card ; e-gift card ; buy voucher ; give a gift card ; give as a gift ; digital gift card ; print at home voucher ; shop gift cards ; gift certificate ; buy a gift certificate ; order gift voucher ; gift a membership ; send an e-gift ; gift it ; book token
+kept: gift cards ; gifts ; shop ; footer ; vouchers ; gift ideas ; products
+form: {p} = recipient, recipient name, to, recipient's email ; {m} = amount, value, choose amount, other amount ; {q} = message, personal message, greeting ; {d} = delivery date, send on ; {y} = from, sender, design
+then: add to basket ; buy now ; continue to payment ; checkout ; send
+done: your gift card has been sent to {p} ; gift card ordered ; your voucher is ready to print ; {p} will get it on {d} ; gift card sent ; thank you for your purchase
+not: redeem gift card ; check gift card balance ; apply gift card ; gift wrap ; gift receipt ; gift registry
+
+## donate {m} to {x}
+say: I'd like to support {x} with {m} ; {m} for the new church roof ; help out the food bank ; {x} needs money for the playground ; instead of flowers, {m} to {x} ; chip in for {x} ; sponsor {p}'s run with {m} ; a little something for the animal shelter each month ; put {m} in the pot for {x} ; I want to do some good with {m} ; {p} is running for charity, back them with {m} ; I wish to make a contribution of {m} to {x}
+label: donate ; donate now ; give ; give now ; make a donation ; support us ; sponsor me ; contribute ; give monthly ; donate online ; back this project ; sponsor {p} ; give {m} ; chip in ; help now ; donate today ; support this cause ; make a gift ; pledge ; support our work
+kept: donate ; support us ; how to help ; fundraising ; get involved ; appeal ; our campaign ; give
+form: {m} = amount, other amount, gift amount, I'd like to give ; {p} = name, first name, last name ; {q} = message, dedication, in memory of, comment ; {n} = one-off or monthly, how often
+then: continue ; donate ; give now ; confirm donation ; pay ; next
+done: thank you for your donation ; your gift makes a difference ; donation received ; thank you for your support ; we've emailed you a receipt ; {m} raised so far
+not: fundraise for us ; volunteer ; sign the petition ; cancel donation ; donate blood ; share this appeal
+
+## find a place in {x} from {d} to {y} for {n} people
+say: we want to go to {x} from {d} to {y} ; {n} of us need beds in {x} on {d} ; somewhere to sleep in {x} for {n} ; a weekend in {x} for two ; what's free in {x} over {d} ; a cottage near {x} where the dog can come ; rooms in {x} under {m} a night ; {x} with the kids, first week of {d} ; I need a hotel in {x} tonight ; any campsites near {x} with space on {d} ; where can {n} people stay in {x} ; {n} nights by the sea from {d}
+label: search ; find a stay ; check availability ; show results ; find a room ; where to? ; find a place to stay ; search stays ; find ; see availability ; search hotels ; where are you going? ; start your search ; show places ; find accommodation ; go ; explore ; update search ; find holiday homes ; check rates
+kept: home ; stays ; accommodation ; places to stay ; hotels ; holiday lets ; rooms ; book ; vacation rentals
+form: {x} = destination, where, location, town, region ; {d} = check-in, arrival, from, start date ; {y} = check-out, departure, to, end date ; {n} = guests, travellers, people, adults, who ; {m} = maximum price, budget, price per night
+then: search ; show {n} stays ; find ; check availability ; go ; apply filters
+done: {n} places found ; {n} stays in {x} ; available for your dates ; showing results for {x} ; {n} properties match ; we found {n} places for you
+not: list your place ; search this site ; host your home ; clear all ; flights ; car hire
+
+## choose {d} to {y} as the dates
+say: we arrive on {d} and leave on {y} ; {d} until {y} ; {n} nights from {d} ; we'd come on {d} and go home on {y} ; just one night, {d} ; our holiday starts on {d} ; coming {d}, going {y} ; out on {d}, back on {y} ; how about {d} to {y} ; any weekend in {d} ; it has to be the school holidays, {d} to {y} ; we'd be staying from {d} through {y}
+label: add dates ; select dates ; choose dates ; check-in ; check-out ; dates ; change dates ; arrival ; departure ; when? ; pick dates ; arrival date ; departure date ; calendar ; select check-in date ; any week ; enter dates ; travel dates ; outbound and return ; flexible dates
+kept: search ; booking ; calendar ; availability ; reservation ; trip details ; home
+form: {d} = check-in, arrival, from, start, depart, outbound ; {y} = check-out, departure, to, until, return, inbound ; {n} = nights, length of stay, duration
+then: apply ; done ; save ; search ; ok ; confirm dates
+done: {n} nights selected ; {d} to {y} ; your dates are available ; dates updated ; total for {n} nights
+not: clear dates ; date of birth ; add to calendar ; price calendar ; minimum stay ; key dates
+
+## change the number of guests to {n}
+say: there'll be {n} of us ; {p} is coming too ; my sister can't come, so we're only {n} ; we're bringing the baby ; {n} adults and two children ; one more person, please ; it's just me now ; the dog is coming along ; the table is for {n}, not four ; {p} dropped out ; I put two but we are {n} ; {n} tickets, {p} wants to see it as well
+label: guests ; add guests ; number of guests ; who? ; travellers ; travelers ; adults ; children ; change guests ; passengers ; party size ; rooms and guests ; edit guests ; add a guest ; number of people ; occupancy ; infants ; pets ; number of persons ; group size
+kept: search ; booking ; reservation ; trip details ; your booking ; checkout ; manage booking
+form: {n} = guests, adults, children, number of people, party size, passengers
+then: done ; apply ; save ; update ; ok ; confirm
+done: {n} guests ; guests updated ; booking updated for {n} people ; party size changed ; price updated for {n} guests
+not: guest book ; guest login ; continue as guest ; guest reviews ; guest list ; cancel booking
+
+## ask to book {x} from {d} to {y}
+say: we'd love to stay at {x} from {d} to {y} ; would {p} let us have {x} on {d} ; I'd like to hire the village hall on {d} ; could we get {x} for {n} people on {d} ; see if {x} will take us ; put in for {x} from {d} ; tell the owner we're after {x} for {d} ; would {x} be free for our party on {d} ; check with {p} whether {x} is okay for {n} nights ; I'd like to use the meeting room on {d}, {t} to {y} ; is it possible for our club to use {x} on {d} ; we'd be interested in {x} from {d} to {y}
+label: request to book ; send booking request ; request booking ; booking enquiry ; enquire ; send request ; enquire now ; request reservation ; ask to book ; booking request ; send enquiry ; apply to hire ; check with host ; inquire ; make an enquiry ; request a room ; submit request ; ask for availability ; provisional booking ; booking form
+kept: listing ; booking ; hire ; room hire ; availability ; contact ; prices ; reservation ; hall hire
+form: {d} = arrival, from, date, start ; {y} = departure, to, until, end ; {n} = guests, number of people, expected attendance ; {q} = message to the host, purpose, tell us about your trip, comments ; {p} = name, contact person, organisation ; {x} = room, property, which room ; {t} = start time, from what time
+then: send request ; request to book ; submit ; send ; confirm request
+done: request sent ; your booking request has been sent ; {p} has 24 hours to reply ; you won't be charged until it's accepted ; we will get back to you ; pending approval
+not: book instantly ; cancel request ; pay now ; contact us ; decline ; request a callback
+
+## book {x} at once for {d} to {y}
+say: we'll take {x} ; {x} is perfect, get it before it's gone ; lock in {x} for {d} ; no waiting, I want {x} for certain ; a room at {x} for {d}, please ; grab the last seats to {x} ; {x} from {d} to {y}, all sorted today ; two tickets to {x} on {d} ; {x} for {n} nights, done deal ; snap up {x} ; put us down for {x} on {d} ; I'd like a pitch at {x} for {d}
+label: book now ; reserve ; instant book ; book ; book instantly ; confirm booking ; reserve now ; confirm and pay ; complete booking ; make a booking ; book this room ; reserve your place ; buy ticket ; buy tickets ; I'll reserve ; secure your booking ; finish booking ; book online ; book a table ; book your stay
+kept: listing ; rooms ; booking ; search results ; availability ; checkout ; tickets ; offers ; what's on
+form: {x} = room, room type, fare ; {d} = check-in, arrival, date ; {y} = check-out, departure, return ; {n} = guests, number of tickets, nights ; {p} = lead guest, full name, first name, last name ; {q} = special requests
+then: confirm and pay ; complete booking ; book ; pay now ; confirm booking ; reserve
+done: booking confirmed ; you're all set ; your reservation is confirmed ; your booking number is {n} ; see you on {d} ; confirmation sent to your email
+not: request to book ; book a viewing ; book club ; hold this fare ; save for later ; group bookings
+
+## find my booking for {x}
+say: I booked {x} but can't see it anywhere ; where's my reservation for {x} ; I've got a confirmation number, {n} ; did our booking for {d} go through ; what have I actually booked at {x} ; I booked without an account, how do I get back to it ; look up {n} under {p} ; bring up our trip to {x} ; when was our table for again ; I can't find the email about {x} ; are we really down for {x} on {d} ; I'd like to check the details of my stay at {x}
+label: manage booking ; find my booking ; my bookings ; retrieve booking ; find booking ; view booking ; my trips ; look up reservation ; manage my booking ; view reservation ; my reservations ; find reservation ; find your trip ; view trip ; already booked? ; see my booking ; check my booking ; show booking ; my trip ; booking details
+kept: home ; account ; menu ; help ; bookings ; footer ; my account
+form: {n} = booking reference, confirmation number, booking number, reservation code ; {p} = last name, surname, lead guest ; {d} = departure date, arrival date ; {y} = email, departing from
+then: find booking ; search ; continue ; view booking ; log in ; retrieve
+done: your booking ; booking reference {n} ; here are your trip details ; status: confirmed ; {n} upcoming trips ; your reservation at {x}
+not: book now ; cancel booking ; new booking ; group bookings ; booking conditions ; find a room
+
+## change the booking for {x} to {d}
+say: we'd rather come on {d} ; something came up, {x} has to be another day ; can {x} be moved to {d} ; we want to stay one night longer at {x} ; I need the later train ; I got the wrong day for {x} ; could we have a bigger room at {x} ; our flight was changed, so we get there on {d} ; {x} a week later, please ; the table should be for {t}, not earlier ; the name on my ticket is spelt wrong ; push {x} back to {d}
+label: change booking ; modify booking ; edit booking ; manage booking ; change dates ; amend booking ; change reservation ; modify reservation ; change flight ; reschedule ; rebook ; change ticket ; change ; amend ; update reservation ; alter booking ; edit reservation ; change date or time ; move booking ; extend stay
+kept: my bookings ; my trips ; manage booking ; reservations ; upcoming ; booking details ; trips ; my tickets ; account
+form: {d} = new date, check-in, arrival ; {y} = check-out, departure, return ; {t} = new time, time ; {n} = guests, booking reference, confirmation number ; {q} = reason, message
+then: save changes ; confirm change ; send request ; update booking ; pay difference ; continue
+done: booking changed ; your reservation has been updated ; changes saved ; you're now booked for {d} ; change request sent ; new confirmation sent
+not: cancel booking ; book another ; change password ; delete booking ; print booking ; add to calendar
+
+## cancel the booking for {x}
+say: we can't make it to {x} ; {p} is ill, we have to call off {x} ; we're not going to {x} after all ; can I get out of {x} without paying ; give up our room at {x} ; our plans fell through for {d} ; I won't need the table on {d} ; tell {x} we're not coming ; I booked {x} for the wrong day, get rid of it ; my train on {d} is no use to me now ; somebody else can have my spot in {x} ; the trip to {x} is off
+label: cancel booking ; cancel reservation ; cancel trip ; cancel stay ; cancel ; cancel ticket ; cancel flight ; cancel my booking ; request cancellation ; cancel free of charge ; cancel for free ; refund ticket ; can't make it ; release my place ; give up my place ; cancel visit ; cancel rental ; withdraw booking ; cancel my place ; void ticket
+kept: my bookings ; my trips ; manage booking ; reservations ; upcoming ; booking details ; trips ; confirmation email ; my tickets
+form: {q} = reason, reason for cancelling, message to the host ; {n} = booking reference, confirmation number ; {p} = last name, surname
+then: confirm cancellation ; yes, cancel ; cancel booking ; cancel and refund ; submit ; continue
+done: your booking has been cancelled ; reservation canceled ; you'll be refunded {m} ; cancellation confirmed ; your stay was cancelled free of charge ; we've let the host know
+not: change booking ; keep booking ; cancellation policy ; cancel account ; go back ; cancel request
+
+## add a bag for {p} to the trip
+say: I'm travelling with a big suitcase ; hand luggage won't be enough ; {p} needs to check in a case ; my case is too heavy for the cabin ; I want to take my bike on the plane ; {n} kilos of luggage for {p} ; we've got more stuff than last time ; can I take skis on the flight to {x} ; there's a pushchair coming with us ; only a rucksack is included, I need more ; two more pieces of luggage on the way back ; we each need a case in the hold
+label: add bag ; add baggage ; add luggage ; add bags ; checked bag ; add hold luggage ; extra baggage ; add a suitcase ; buy luggage ; bags ; baggage ; add checked bag ; hold bag ; add sports equipment ; extra luggage ; add cabin bag ; upgrade baggage ; bag options ; buy extra bags ; add a bike
+kept: manage booking ; extras ; baggage ; add-ons ; check-in ; my trip ; customise your trip ; passengers
+form: {p} = passenger, traveller, who for ; {n} = number of bags, weight, kg ; {y} = flight, outbound, return, both ways
+then: add ; continue ; confirm ; pay now ; save ; add to trip
+done: bag added ; {n} bags added for {p} ; your extras have been saved ; luggage added to your booking ; baggage confirmed
+not: add to bag ; lost luggage ; baggage allowance ; track my bag ; remove bag ; no bags, thanks
+
+## add breakfast to the stay
+say: we'd like to eat there in the morning ; is breakfast included, if not I want it ; {n} breakfasts, please ; half board would be better ; I don't want to hunt for a cafe every morning ; {p} and I will have breakfast at the hotel ; all meals in, please ; we want dinner at the hotel as well ; a cooked breakfast on {d} ; I don't want to cook on holiday ; coffee and rolls in the morning would be nice ; we will be taking breakfast on all {n} days
+label: add breakfast ; include breakfast ; breakfast included ; bed and breakfast ; add meals ; with breakfast ; half board ; board basis ; meal plan ; breakfast option ; full board ; choose meal plan ; room with breakfast ; book breakfast ; order breakfast ; breakfast for {n} ; catering options ; upgrade to half board ; all inclusive ; board options
+kept: extras ; room options ; booking ; manage booking ; add-ons ; your stay ; rates ; food and drink
+form: {n} = number of people, guests, how many ; {d} = which days, dates ; {q} = dietary requirements, allergies ; {t} = breakfast time
+then: add ; save ; continue ; confirm ; update booking
+done: breakfast added ; breakfast is now included ; your booking has been updated ; {n} breakfasts added ; extras saved
+not: room only ; breakfast menu ; breakfast times ; self-catering ; remove ; book a table
+
+## add insurance to {x}
+say: what if I get ill before {d} ; I want my money back if we can't go ; cover {x} in case it breaks ; in case {p} gets sick before the trip ; I don't want to pay if I scratch the hire car ; {x} is fragile, what if I drop it ; I want to be able to pull out for any reason ; {x} should be covered against theft ; I'd sleep better if {x} was insured ; better safe than sorry with {x} ; if the trip falls through I don't want to lose {m} ; we would like to be covered for illness and accidents
+label: add insurance ; travel insurance ; add cover ; add protection ; protect my trip ; cancellation cover ; yes, protect my booking ; cancellation protection ; add travel insurance ; ticket protection ; insure ; include insurance ; add protection plan ; full cover ; damage waiver ; accident cover ; extended warranty ; get covered ; refund protection ; collision cover
+kept: extras ; checkout ; add-ons ; booking ; protect your trip ; basket ; payment ; cover options
+form: {p} = insured person, traveller, name ; {d} = start date, departure date ; {y} = end date, return date ; {x} = cover, level of cover, policy
+then: add ; continue ; confirm ; yes, add cover ; save
+done: insurance added ; you're covered ; your trip is protected ; cover added to your basket ; your policy documents will be emailed to you
+not: no thanks ; I'll take the risk ; make a claim ; remove insurance ; proof of insurance ; insurance terms
+
+## add the extra {x} to the stay
+say: we're coming by car and need somewhere to park ; the baby needs a cot ; can we stay in the room until {t} ; we need bedding and towels ; a high chair would be great ; could someone pick us up at the station ; I'd like a bottle of wine in the room ; we want the sauna one evening ; the van needs a plug at the pitch ; bikes for {n} people while we're there ; a bed for {p} in our room ; my mother uses a wheelchair, they should prepare for that
+label: add extras ; add to your stay ; add-ons ; extras ; add parking ; book parking ; add a cot ; add an extra bed ; late check-out ; early check-in ; add a pet ; airport transfer ; bed linen ; add services ; optional extras ; personalise your stay ; additional services ; special requests ; enhance your stay ; electric hook-up
+kept: manage booking ; your stay ; extras ; booking details ; services ; checkout ; options ; before you arrive
+form: {x} = extra, service, option ; {n} = quantity, how many, number of nights ; {q} = special requests, comments, anything else ; {d} = day, date ; {t} = time
+then: add ; save ; send request ; confirm ; continue ; update booking
+done: extra added ; added to your booking ; your request has been passed on ; we'll do our best to arrange it ; new total {m} ; extras saved
+not: remove ; upgrade room ; add a room ; extra charges ; no thanks ; skip extras
+
+## choose the seats {x}
+say: {p} and I want to sit together ; a window seat for me ; somewhere near the front ; I need more leg room ; not next to the toilets, please ; {n} places side by side in the stalls ; I'd like {x}, if it's still free ; put the kids next to me ; can we sit further back in the cinema ; somewhere quiet on the train, with a table ; don't put me in the middle ; where on the plane are we, can we change that
+label: choose seats ; select seats ; pick your seat ; seat selection ; reserve a seat ; seat map ; change seat ; select seat ; choose your seats ; book seats ; pick seats ; seats ; seating plan ; seat reservation ; choose on map ; best available ; assign seats ; view seat map ; choose seating ; add seat
+kept: booking ; manage booking ; check-in ; seats ; extras ; my trip ; seating plan ; tickets
+form: {x} = seat, row, seat number ; {p} = passenger, traveller ; {n} = number of seats, tickets ; {y} = class, section, coach, carriage, block
+then: confirm seats ; continue ; save ; done ; pay for seats ; next
+done: seats selected ; seat {x} is yours ; your seats have been saved ; seats reserved ; {p} is in seat {x} ; your seats are held for {n} minutes
+not: skip seat selection ; random seat ; release seats ; child seat ; car seat ; upgrade class
+
+## check in for {x}
+say: my flight to {x} is tomorrow ; I want to skip the queue at the airport ; I'm flying on {d}, sort out the formalities ; do the paperwork for {x} before we get there ; fill in the registration for the hotel ; I'm here for my {t} appointment ; we've arrived, what do we do now ; get me ready for boarding ; I don't want to stand in line at the desk ; I'm at the gym, let them know ; they sent me a form to fill in before we reach {x} ; I wish to register my arrival at {x}
+label: check in ; check in online ; online check-in ; check in now ; web check-in ; start check-in ; self check-in ; check me in ; mobile check-in ; express check-in ; I'm here ; I've arrived ; pre-arrival form ; registration form ; complete check-in ; guest registration ; digital check-in ; begin check-in ; check in here ; sign in on arrival
+kept: my trips ; manage booking ; home ; my bookings ; flights ; upcoming trips ; arrival ; your stay ; appointments
+form: {n} = booking reference, confirmation number, ticket number ; {p} = last name, surname, passenger ; {t} = arrival time ; {y} = nationality, country of residence ; {d} = date of birth, departure date
+then: continue ; confirm ; check in ; complete check-in ; next ; finish
+done: you're checked in ; check-in complete ; your boarding pass is ready ; welcome, please take a seat ; {p} is checked in ; your room is ready
+not: check-in date ; check-in times ; check out ; check in books ; cancel check-in ; bag drop
+
+## get the ticket for {x}
+say: what do I show at the door of {x} ; I need something to get into {x} ; the conductor will want to see my ticket ; where's the code they scan ; I paid for {x} but never got anything ; have {x} on my phone, ready to show ; {p} needs the paper for {x}, on a sheet to print ; I can't find the email with the tickets ; pull up my boarding card ; we're at the entrance, quick, the tickets ; my phone dies all the time, I want {x} on paper ; they won't let us in without the voucher for {x}
+label: view ticket ; download ticket ; show ticket ; get ticket ; print ticket ; my tickets ; e-ticket ; boarding pass ; view boarding pass ; mobile ticket ; show QR code ; add to wallet ; print at home ; open ticket ; download tickets ; get boarding pass ; email tickets ; resend tickets ; show my pass ; view voucher
+kept: my tickets ; my bookings ; my trips ; order details ; upcoming ; orders ; wallet ; confirmation
+form: {n} = order number, booking reference ; {p} = last name, email, name
+then: download ; print ; send ; open ; save to phone ; show
+done: your ticket is ready ; ticket downloaded ; show this code at the entrance ; tickets sent to your email ; added to your wallet ; have your ticket ready
+not: buy tickets ; transfer ticket ; sell ticket ; cancel ticket ; open a support ticket ; pay parking ticket
+
+## write to the host of {x}
+say: ask {p} where the key is ; tell the people at {x} we'll be late ; I need the door code for {x} ; let {p} know we're bringing a dog ; does {p} have a cot for the baby ; the wifi at {x} won't work, who do I tell ; can we park outside {x}, someone must know ; how do we get into {x} ; say thank you to {p} for {x} ; find out from {p} whether there's a hairdryer ; I've left my jumper at {x} ; I have an enquiry for the owners of {x}
+label: message host ; contact host ; send a message ; message ; contact property ; message property ; chat with host ; contact the owner ; write to host ; ask the host ; message your host ; contact accommodation ; email owner ; contact hotel ; text host ; call host ; contact landlord ; chat ; reply ; ask the property
+kept: my trips ; trip details ; inbox ; messages ; listing ; booking details ; about the host ; your stay
+form: {q} = message, your message, type a message, write a message ; {p} = to, host ; {d} = dates, check-in ; {n} = guests
+then: send ; send message ; submit ; reply
+done: message sent ; your message has been delivered ; {p} usually replies within an hour ; we've passed on your message ; delivered ; {p} will get back to you
+not: report host ; become a host ; contact customer service ; request to book ; block host ; host login
+
+## say that we arrive at {t}
+say: we'll be there around {t} ; our train gets in at {t}, so a bit later ; we won't make it before {t} ; tell them it'll be late, about {t} ; our plane lands at {t} ; stuck in traffic, more like {t} ; can someone let us in at {t} ; we'll get there after the desk closes ; expect us at {t} ; we're coming in on the {t} ferry ; is it okay if we turn up early, around {t} ; our estimated time of arrival is {t}
+label: arrival time ; estimated arrival time ; add arrival time ; tell us when you'll arrive ; set arrival time ; when will you arrive? ; expected arrival ; ETA ; let us know your arrival time ; update arrival time ; time of arrival ; late arrival ; share arrival time ; confirm arrival time ; add flight details ; I'll be late ; choose arrival time ; arrival details ; what time will you get here? ; running late
+kept: manage booking ; trip details ; your stay ; booking details ; check-in ; before you arrive ; arrival ; guest details
+form: {t} = arrival time, estimated time, what time, ETA, between ; {d} = arrival date ; {q} = comments, message, flight number ; {y} = arriving by, means of transport
+then: save ; send ; confirm ; update ; done
+done: arrival time saved ; thanks, we've told {p} ; we'll expect you at {t} ; arrival time updated ; the property knows when you're coming
+not: check-in times ; arrival date ; change dates ; opening hours ; check in now ; cancel booking
+
+## add {p} as a traveller
+say: {p} is coming on the trip as well ; {p} needs a ticket too ; I'm booking for {p} and me ; the second seat is for {p} ; there's one more passenger, {p} ; my wife travels with us, she's called {p} ; save {p}'s details so I don't have to type them each time ; I always travel with {p} ; {p}, born {d}, flies with me ; {p} joins us from {x} on ; put {p} on the booking ; {p} will be accompanying me
+label: add traveller ; add traveler ; add passenger ; add guest ; add a person ; add companion ; new traveller ; add another passenger ; add adult ; add child ; passenger details ; traveller details ; add travel companion ; add someone ; save traveller ; who's travelling? ; who's coming? ; add participant ; add names ; add a new passenger
+kept: booking ; passengers ; my profile ; saved travellers ; manage booking ; trip details ; checkout ; travel companions
+form: {p} = first name, last name, full name, name as in passport, title ; {d} = date of birth, born ; {y} = nationality, relationship, adult or child ; {n} = frequent flyer number, railcard, age
+then: save ; add ; continue ; done ; confirm ; next
+done: traveller added ; {p} has been added ; passenger saved ; details saved ; {n} travellers ; {p} is on the booking
+not: remove traveller ; invite a friend ; change lead guest ; add baggage ; add payee ; traveller reviews
+
+## split the payment with {p}
+say: {p} pays half ; I don't want to pay the whole lot up front ; {p} and I each pay our own part ; can {p} put some of it on their card ; half on my card, half on the other ; {n} of us are paying for this ; we're going Dutch ; {p} pays for their own ticket ; let {p} pay a part of {x} directly ; I can only put {m} on this card ; separate bills, please ; the whole class is chipping in for {x}
+label: split payment ; split the bill ; split cost ; pay part now ; split with friends ; pay your share ; share the cost ; split the cost ; pay in parts ; split fare ; use two cards ; split between cards ; pay with multiple cards ; group payment ; divide payment ; split this purchase ; share payment ; invite others to pay ; pay my part ; split bill
+kept: checkout ; payment ; payment options ; how would you like to pay ; trip details ; bill ; table ; ride details
+form: {p} = name, email, who's paying, invite ; {n} = number of people, split between ; {m} = amount, your share, first card
+then: continue ; send requests ; split ; confirm ; pay my share ; invite
+done: payment split ; {p} has been asked to pay {m} ; your share is {m} ; your part is paid ; waiting for {p} to pay ; invitation sent
+not: pay in full ; split shipment ; split screen ; cancel booking ; instalment plan ; add a tip
+
+## see the house rules of {x}
+say: can we smoke at {x} ; are dogs welcome at {x} ; is it okay to have a party there ; when do we have to be quiet at {x} ; what aren't we allowed to do at {x} ; by when do we have to be out ; are children allowed at {x} ; do we have to strip the beds ; can we bring visitors to {x} ; anything I should know before we stay at {x} ; what are the dos and don'ts at {x} ; is there a curfew at {x}
+label: house rules ; show house rules ; rules ; things to know ; property rules ; read house rules ; policies ; good to know ; hotel policies ; accommodation rules ; campsite rules ; terms of stay ; guest rules ; site rules ; hostel rules ; important information ; rules of the house ; the fine print ; house information ; what to know
+kept: listing ; property page ; things to know ; about this place ; booking details ; information ; trip details ; before you arrive
+done: check-in after {t} ; no smoking ; no parties or events ; quiet hours from {t} ; pets on request ; please leave the place as you found it
+not: cancellation policy ; privacy policy ; cookie policy ; report this listing ; booking conditions ; community rules
+
+## see all photos of {x}
+say: what does {x} look like inside ; I want to see the bathroom at {x} ; got any more pictures of {x} ; is the garden as nice as they say ; I'd like a closer look at {x} ; can I see {x} from the back ; there's only one picture of {x}, where's the rest ; let me have a nose around {x} ; how big does the kitchen look ; photos from people who've been to {x} ; show me round {x} ; I'd like to view the rooms before deciding on {x}
+label: show all photos ; view all photos ; all photos ; gallery ; see all photos ; photos ; view gallery ; more photos ; {n} photos ; photo tour ; image gallery ; open gallery ; see pictures ; enlarge ; view images ; pictures ; zoom in ; look inside ; view more images ; full screen
+kept: listing ; property page ; product page ; about ; rooms ; gallery ; item page ; venue
+done: photo {n} of {y} ; {n} of {y} ; close gallery ; swipe to see more ; back to listing
+not: add photos ; upload photo ; virtual tour ; report photo ; share ; order prints
+
+## see {x} on the map
+say: where exactly is {x} ; how far is {x} from the beach ; is {x} anywhere near the station ; what's around {x} ; which part of town is {x} in ; show me the ones near {y} ; is {x} in the middle of nowhere ; what street is {x} on ; is there a supermarket close to {x} ; I'd rather see them by area than in a list ; I've never heard of {x}, where's that ; in what area is {x} situated
+label: show map ; view on map ; map ; show on map ; view map ; map view ; see map ; location ; open map ; see location ; show location ; where you'll be ; view larger map ; explore the area ; find on map ; switch to map ; show results on map ; how to find us ; where is it? ; where we are
+kept: search results ; listing ; location ; contact ; find us ; property page ; about ; visit us
+done: {x} on the map ; {n} places in this area ; you are here ; show list ; exact location shown after booking ; zoom in to see more
+not: sitemap ; hide map ; report a map error ; floor plan ; share my location ; mind map
+
+## get directions to {x}
+say: how do I get to {x} ; what's the best way from {y} to {x} ; can I walk to {x} from here ; how long is the drive to {x} ; which bus goes to {x} ; I'm lost, I need to be at {x} by {t} ; how do we find {x} ; is there a train from {y} to {x} ; where do I turn off for {x} ; take me to {x} ; I'm at {y}, which way now ; what is the quickest route to {x}
+label: directions ; get directions ; how to get there ; route ; navigate ; take me there ; plan route ; how to find us ; getting here ; plan your journey ; show route ; start navigation ; driving directions ; walking directions ; public transport ; start ; plan my visit ; getting there ; find your way ; directions to here
+kept: map ; contact ; visit us ; location ; find us ; about ; place details ; trip details ; venue
+form: {y} = from, start, starting point, your location ; {x} = to, destination, end ; {t} = leave at, arrive by ; {d} = date
+then: get directions ; go ; show route ; search ; start
+done: fastest route ; {n} min by car ; {n} min walk ; arrive at {t} ; you have arrived ; in {n} miles turn left
+not: satellite view ; save place ; share location ; suggest an edit ; report a problem with the map ; print map
+
+## add the place {x} to the list {y}
+say: I want to go to {x} one day ; keep {x} for our trip to {y} ; {x} looks lovely, remember it ; put {x} with the others for {y} ; let's not forget {x} ; {x} is one for the bucket list ; shortlist {x} for {y} ; {p} told me about {x}, note it ; collect the nice cafes in {y} ; if we're ever in {y}, we must see {x} ; I like this one, but I'm still looking ; {x} could be something for {y}
+label: save ; add to list ; save to list ; save place ; add to favourites ; add to trip ; want to go ; add to wish list ; bookmark ; save to trip ; heart ; favourite ; add to my places ; add to collection ; star ; save this place ; shortlist ; create list ; add to itinerary ; pin it
+kept: place details ; listing ; saved ; my places ; lists ; wish lists ; favourites ; search results ; trips
+form: {y} = list, list name, choose a list, new list ; {q} = note, add a note
+then: done ; save ; create ; add ; ok
+done: saved to {y} ; added to your list ; {x} is saved ; place saved ; you'll find it under saved ; saved to your trip
+not: remove from list ; save changes ; share list ; follow list ; been there ; write a review
+
+## plan a route from {x} to {y} via {q}
+say: we're driving from {x} to {y} with a stop in {q} ; what's the nicest way from {x} to {y} ; a bike ride of {n} miles around {x} ; I have to go to {x}, then {y}, then back ; on foot from {x} to {y} in {n} days ; we need to be in {y} by {t}, when do we set off ; without motorways to {y}, please ; a day out with three stops ; a run of {n} miles from my front door ; {x}, {y} and {q} in one day, how ; which connection gets me to {y} before {t} ; how long would {x} to {y} take with a break in {q}
+label: plan a route ; create route ; plan route ; route planner ; add stop ; new route ; plan journey ; journey planner ; plan a trip ; trip planner ; add destination ; build a route ; plan my journey ; draw a route ; add waypoint ; make a route ; via ; optimise route ; plan a ride ; plan a walk
+kept: routes ; map ; planner ; journey planner ; explore ; my routes ; trips ; tours ; travel
+form: {x} = from, start, starting point, leaving from ; {y} = to, destination, end, going to ; {q} = via, stop, waypoint, add stop ; {d} = date, leaving on ; {t} = depart at, arrive by, time ; {n} = distance, length
+then: plan ; search ; save route ; find routes ; go ; get times
+done: route created ; route saved ; {n} miles in total ; your journey is planned ; {n} stops ; best route found
+not: delete route ; record activity ; reverse route ; report a closed road ; timetable changes ; share route
+
+## share the trip to {x} with {p}
+say: {p} should see where we're going ; let {p} know when I get home ; send {p} our plans for {x} ; {p} wants to follow where I am ; {p} is coming to {x} too, let them see everything ; so {p} knows which train I'm on ; my mum worries, let her see where my taxi is ; pass the {x} plans on to {p} ; {p} needs the address and times for {x} ; I want to plan {x} together with {p} ; keep {p} in the loop about {x} ; {p} should have a copy of our itinerary
+label: share trip ; share ; share itinerary ; invite to trip ; share my trip ; share ride ; share status ; send to a friend ; share journey ; invite travel companions ; share ETA ; invite friends ; share with others ; copy link ; share live location ; add trip members ; send itinerary ; share plans ; plan together ; forward booking
+kept: trip details ; my trips ; itinerary ; ride details ; booking confirmation ; safety ; upcoming trips
+form: {p} = name, email, invite, contact, send to ; {q} = message, note ; {y} = can view, can edit, permission
+then: send ; share ; invite ; copy link ; done
+done: trip shared ; invitation sent to {p} ; link copied ; {p} can now see your trip ; {p} has been invited ; you're sharing your trip with {p}
+not: stop sharing ; split fare ; make public ; leave trip ; post a review ; transfer booking
+
+## get a ride to {x} at {t}
+say: I need a taxi to {x} at {t} ; how do I get home from {y} tonight ; someone pick me up from {y} ; a cab to the airport, {t} ; we've missed the last bus ; get {p} a car from {y} ; I need wheels to {x} ; it's pouring, I'm not walking to {x} ; pick us up at {y} around {t}, there are {n} of us ; call me a minicab ; I've had a drink, so I can't drive home ; I require transport to {x} on {d} at {t}
+label: request ride ; book a ride ; order taxi ; book a taxi ; get a ride ; request ; ride now ; call a cab ; reserve a ride ; schedule a ride ; request a car ; book a cab ; confirm pick-up ; ride later ; book transfer ; order a car ; choose a ride ; find a driver ; order now ; get a car
+kept: ride ; home ; rides ; airport transfers ; taxi ; where to? ; map ; travel
+form: {y} = pick-up location, from, pick me up at, current location ; {x} = where to, destination, to, drop-off ; {t} = pick-up time, time, leave at ; {d} = date ; {n} = passengers, number of people ; {q} = note to driver, flight number
+then: confirm ; confirm pick-up ; request ; book ; book ride ; order
+done: your driver is on the way ; ride booked ; taxi ordered ; your driver arrives in {n} minutes ; looking for a driver ; pick-up confirmed for {t}
+not: drive with us ; cancel ride ; ride history ; share ride ; rent a car ; become a driver
+
+## report a problem with the place {x}
+say: the heating at {x} doesn't work ; {x} is filthy ; there's no hot water in {x} ; {x} is nothing like the pictures ; we can't get in, the code is wrong ; there are bugs in the bed at {x} ; {x} stinks of smoke ; nobody's here to give us the key ; the shower at {x} is leaking ; this isn't the flat we booked ; we can't sleep at {x}, it's so loud ; the apartment lacks half of what they promised
+label: report a problem ; report an issue ; get help ; I have a problem with my stay ; something isn't right ; report issue ; report a fault ; report a repair ; contact support ; help with this trip ; problem with the property ; make a complaint ; report a defect ; not as described ; I need help ; raise an issue ; log a fault ; tell us what's wrong ; complain ; ask for help
+kept: trip details ; help ; resolution centre ; support ; your stay ; booking details ; contact ; maintenance ; my trips
+form: {x} = property, booking, room ; {q} = describe the problem, what went wrong, details, description ; {y} = type of problem, category ; {d} = when did it happen, date
+then: submit ; send ; continue ; send report ; report ; next
+done: we've received your report ; we're sorry about this ; a member of our team will be in touch ; your case number is {n} ; the host has been informed ; thank you for letting us know
+not: report this listing ; report a bug ; report user ; write a review ; cancel booking ; report a stolen card
+
+## rate the stay at {x} with {n} stars
+say: {x} was lovely, tell everyone ; we had a great time at {x} ; never again {x} ; {n} stars for our week at {x} ; {x} was clean but noisy ; the breakfast at {x} was awful and people should know ; they asked how it was at {x} ; {x} deserves top marks ; warn others about {x} ; give {x} a good write-up ; leave {p} a few nice words about {x} ; we'd go back to {x} any time, let them know
+label: write a review ; leave a review ; rate your stay ; review ; rate ; add a review ; how was your stay? ; review your stay ; leave feedback ; give feedback ; rate this property ; tell us about your stay ; share your experience ; post a review ; rate this place ; submit a review ; add rating ; your opinion counts ; sign the guest book ; review this hotel
+kept: past trips ; my trips ; reviews ; trip details ; listing ; completed stays ; guest book ; my reviews ; pending reviews
+form: {n} = rating, stars, score, overall rating, how many stars ; {q} = your review, comment, tell us more, what did you like ; {y} = title, headline ; {p} = your name, name
+then: submit ; post ; publish ; send review ; next ; submit review
+done: thank you for your review ; review posted ; your feedback has been sent ; your review will appear once {p} has written one ; review submitted ; thanks for rating
+not: report a review ; read reviews ; delete review ; report a problem ; sort reviews ; rate the app
+
+## rate the driver {p} with {n} stars
+say: {p} drove really well ; {n} stars for the driver ; the taxi man was rude ; the courier was so kind, say something nice ; {p} drove like a maniac ; the driver got lost twice ; {p} was on the phone all the way ; a thumbs up for {p} ; I want to praise the delivery guy ; good company in the car, that {p} ; the one who brought the food was great ; smooth ride with {p}, {n} out of five
+label: rate driver ; rate your driver ; rate your trip ; rate your ride ; how was your ride? ; rate ; rate delivery ; how was your trip? ; leave feedback ; give stars ; give a compliment ; rate the courier ; how was your driver? ; thumbs up ; rate this ride ; how did {p} do? ; rate your courier ; how was the delivery? ; compliment ; leave a rating
+kept: past rides ; ride history ; your trips ; trip details ; receipt ; activity ; order details ; delivery details
+form: {n} = stars, rating, score ; {q} = comment, compliment, tell us more, what went well ; {p} = driver, courier
+then: submit ; send ; done ; rate ; next
+done: thanks for your feedback ; rating submitted ; you rated {p} {n} stars ; thanks for rating your driver ; feedback sent
+not: report driver ; tip driver ; contact driver ; become a driver ; block driver ; rate the app
+
+## give {p} a tip of {m}
+say: {p} was great, {m} extra for them ; {m} for the driver ; something on top for {p} ; round the bill up to {m} ; {p} carried it up four floors, that deserves a bit more ; {n} percent for the waiter ; keep the change, make it {m} ; a little thank you for {p} ; I've got no cash on me for {p} ; leave {n} percent on the bill ; the service was lovely, let them have {m} ; something for the band, {m}
+label: add tip ; tip ; leave a tip ; tip driver ; add a tip ; give a tip ; gratuity ; tip your courier ; add gratuity ; custom tip ; say thanks with a tip ; tip your server ; {n} percent ; other amount ; round up ; tip the crew ; tip jar ; tip {p} ; enter custom tip ; show your appreciation
+kept: checkout ; receipt ; ride details ; order details ; trip summary ; rate your driver ; bill ; payment
+form: {m} = amount, other amount, custom tip, tip amount ; {n} = percent, percentage ; {p} = driver, server, courier
+then: confirm ; add tip ; done ; send tip ; save ; pay tip
+done: tip added ; thank you, {p} gets the whole tip ; {m} tip sent ; your tip has been sent ; total with tip {m} ; {p} says thanks
+not: no tip ; tips and tricks ; travel tips ; top tips ; remove tip ; send us a tip
+
+## add the card {x}
+say: I've got a new bank card, use that from now on ; my old card ran out, here's the new one ; I want to pay with a different card in future ; remember my card for next time ; I don't want to type my card in every time ; put my work card on the account ; it says there's no card on my account ; link my bank card to the app ; save {p}'s card on here ; I want {x} on file ; {x} isn't in my wallet yet ; my bank sent me a new one, the number has changed
+label: add card ; add a card ; add new card ; add payment method ; add credit or debit card ; save card ; link a card ; new card ; add debit card ; add credit card ; link card ; save this card for next time ; register card ; add another card ; connect card ; add a payment card ; store card ; remember this card ; use a new card ; enter new card
+kept: payment methods ; wallet ; billing ; account ; my cards ; checkout ; saved cards ; settings
+form: {p} = name on card, cardholder, cardholder name ; {x} = nickname, card type ; {d} = expiry date, valid thru, expires ; {y} = billing address, postcode, zip code
+then: save ; add card ; save card ; continue ; verify ; confirm
+done: card added ; your card has been saved ; card ending in {n} added ; payment method added ; card verified ; card linked
+not: remove card ; add gift card ; order a new card ; add loyalty card ; apply for a credit card ; replace card
+
+## remove the card {x}
+say: my old card is still on there ; that card doesn't exist any more ; I don't want them to have my card details ; forget my card ending in {n} ; {p}'s card shouldn't be on my account ; {x} has run out, get it off ; I don't trust this shop with my card ; my ex's card is still saved ; stop keeping my card on file ; unlink my bank card ; clear out the cards I don't use ; there are two of the same card in my wallet
+label: remove card ; delete card ; remove ; delete ; remove payment method ; unlink card ; forget this card ; delete payment method ; delete this card ; unlink ; remove from wallet ; don't save my card ; erase card ; disconnect card ; remove saved card ; trash ; remove expired card ; delete saved card ; detach card ; forget card
+kept: payment methods ; wallet ; billing ; my cards ; saved cards ; account ; settings
+then: yes, remove ; delete ; confirm ; ok ; remove card
+done: card removed ; your card has been deleted ; payment method removed ; card unlinked ; you have no saved cards ; this card is no longer on your account
+not: cancel card ; block card ; edit card ; close account ; set as default ; replace card
+
+## add the address {y}
+say: I've got a second home at {y} ; parcels should be able to go to my work as well ; {p} lives at {y}, save that ; I've moved to {y} ; I send things to {p} a lot, keep the address ; the office is at {y}, put that in ; I'm at {y} for the summer ; my new place isn't in the list ; I want to send presents straight to {p} ; note down {y} for next time ; our club has new premises at {y} ; they only have my old address
+label: add address ; add new address ; new address ; add a new address ; add delivery address ; save address ; enter address manually ; add shipping address ; add another address ; create address ; use a new address ; add a place ; add location ; add home address ; add work address ; enter a new address ; deliver to a new address ; add an address ; enter address ; add address to book
+kept: addresses ; address book ; my account ; saved addresses ; checkout ; my details ; delivery addresses ; profile
+form: {y} = address line 1, street, house number, town, city, postcode, zip code, country, find your address ; {p} = full name, recipient, first name, last name ; {x} = label, nickname, name this address ; {q} = delivery instructions
+then: save ; save address ; add ; use this address ; continue ; confirm
+done: address added ; address saved ; your new address has been saved ; {y} is in your address book ; details updated
+not: delete address ; edit address ; email address ; billing address same as delivery ; use current location ; change delivery address
+
+## make {y} the main address
+say: everything should go to {y} from now on ; I always want my parcels at {y} ; it keeps picking my old address ; {y} first, please ; {y} unless I say otherwise ; why does it always choose the wrong address ; {y} is where I live now ; put {y} at the top of my addresses ; send all my orders to {y} in future ; {y} should be the one that's already ticked ; my usual address is {y} ; {y} is to be used for all deliveries
+label: set as default ; make default ; default address ; use as default ; set as main address ; make this my default address ; set as primary ; primary address ; default delivery address ; make primary ; always use this address ; set default ; use as my main address ; set as default address ; preferred address ; mark as default ; default shipping address ; save as default ; main address ; use as standard
+kept: addresses ; address book ; saved addresses ; my account ; edit address ; my details ; profile ; delivery addresses
+then: save ; ok ; confirm ; update ; save changes
+done: default address updated ; this is now your main address ; {y} is your default address ; changes saved ; primary address changed ; address set as default
+not: delete address ; reset to default ; restore default settings ; set as billing address ; edit ; default language
+
+## change the payment method to {x}
+say: take it from {x} instead ; don't use my old card for {y} any more ; my bank has changed, charge the new one ; the payment failed, try {x} ; I want {y} to come off a different card ; they should collect the money from {x} from now on ; my card for {y} has expired ; pay {y} with my other card ; I'd rather pay by direct debit than by card ; bill my work card for {y} instead ; that account is about to be closed, use {x} ; please debit {x} for {y} in future
+label: change payment method ; update payment method ; edit payment method ; change ; use a different card ; update card ; change card ; use another payment method ; switch payment method ; edit payment details ; update billing info ; change payment ; pay another way ; choose another card ; change bank details ; change bank account ; update payment details ; select payment method ; pay with something else ; try another card
+kept: payment methods ; billing ; subscription ; checkout ; payment ; account ; manage subscription ; order details
+form: {x} = payment method, pay with, card, bank account ; {p} = name on card, account holder ; {d} = expiry date ; {y} = subscription, contract
+then: save ; update ; confirm ; use this card ; continue ; save changes
+done: payment method updated ; your payment details have been changed ; we'll charge {x} from now on ; billing information saved ; new card saved ; payment method changed
+not: remove payment method ; pay now ; cancel subscription ; payment history ; change currency ; change payout method

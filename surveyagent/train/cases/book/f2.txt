@@ -8,7 +8,7 @@ not: opening balance ; credit limit ; statement balance ; minimum payment ; pend
 ## how much went on it (spent on {x} in {d})
 type: money
 ask: how much did I spend on {x} in {d} ; what have we spent on {x} since {d} ; how much went on {x} {d} ; what did {x} set me back in {d} ; how much have I blown on {x} {d} ; add up what I paid for {x} in {d} ; my {x} spending for {d} ; what were our {x} costs in {d} ; did we spend a lot on {x} in {d} ; how much of my money goes on {x} ; {x} expenses {d} ; what am I paying out for {x} each month ; how expensive was {x} for us in {d} ; where did all the {x} money go in {d} ; tally up {x} for {d} ; how much have we handed over to {x} since {d} ; total of the {x} receipts from {d} ; did {x} cost more in {d} than usual
-page: total spent ; spent this month ; spent so far ; you spent {v} on {x} ; {v} spent on {x} ; spending on {x} ; total spend ; money out ; paid out ; outgoings ; expenditure ; outlay ; total expenses ; category total ; {x} total ; month to date ; year to date ; total for {d} ; {v} across {n} transactions ; total debits
+page: total spent ; spent this month ; spent so far ; you spent {v} on {x} ; {x} cost you {v} ; spending on {x} ; total spend ; money out ; paid out ; outgoings ; expenditure ; outlay ; total expenses ; category total ; {x} total ; month to date ; year to date ; total for {d} ; {v} across {n} transactions ; total debits
 kept: spending ; spending by category ; insights ; trends ; reports ; transactions ; statements ; income and expenditure ; where my money goes
 not: money in ; budget ; left to spend ; average spend ; spending limit ; minimum spend
 
@@ -22,7 +22,7 @@ not: owes you ; you are owed ; you get back ; you lent ; group total ; settled
 ## what I get back from someone (what {p} owes me)
 type: money
 ask: what does {p} owe me ; how much do I get back from {p} ; does {p} still owe me money ; what am I owed by {p} ; how much did I lend {p} ; how much has {p} got to give me ; what should {p} be paying me ; what's still to come from {p} ; is {p} in debt to me ; what can I ask {p} for ; how much money of mine has {p} got ; did {p} pay me everything or is there some left ; how much is {p} short ; amount {p} needs to send me ; how much did I put down for {p} ; {p} owes me for {x}, how much ; has {p} got a tab with me ; what do I collect from {p}
-page: {p} owes you {v} ; owes you ; you are owed ; owed to you ; you get back {v} ; gets back ; you lent {v} ; {p} borrowed {v} from you ; {p} pays you {v} ; to receive ; to collect ; due to you ; due from {p} ; outstanding from {p} ; request {v} from {p} ; receivable ; money owed to me ; you will receive {v} ; {p} has still to pay {v} ; your credit with {p}
+page: {p} owes you {v} ; owes you ; you are owed ; balance in your favour ; you get back {v} ; gets back ; you lent {v} ; {p} borrowed {v} from you ; {p} pays you {v} ; to receive ; to collect ; due to you ; due from {p} ; outstanding from {p} ; request {v} from {p} ; receivable ; money owed to me ; you will receive {v} ; {p} has still to pay {v} ; your credit with {p}
 kept: balances ; friends ; settle up ; group balances ; requests ; shared expenses ; who owes what ; debtors ; money lent
 not: you owe ; you borrowed ; your share ; {p} is owed ; total owed ; {p} paid
 
@@ -36,7 +36,7 @@ not: settle up ; settlement date ; show settled expenses ; settlement fee ; sett
 ## who laid out the money (who paid for {x})
 type: person
 ask: who paid for {x} ; who picked up the bill for {x} ; who put down the money for {x} ; who covered {x} ; who bought {x} ; whose card did {x} go on ; who forked out for {x} ; who treated us to {x} ; who fronted the cash for {x} ; who got stuck with the bill for {x} ; did {p} pay for {x} or somebody else ; who footed the bill for {x} ; find the payer of {x} ; who do we owe for {x} ; who settled up at the till for {x} ; who shelled out for {x} ; who picked up the tab for {x} ; out of whose pocket was {x}
-page: paid by ; paid by {v} ; {v} paid ; {v} paid for {x} ; paid for by {v} ; payer ; who paid ; bought by ; purchased by ; covered by {v} ; payment by {v} ; spent by ; expense by {v} ; ordered by ; cardholder ; account holder ; advanced by ; funded by ; {v} picked up {x} ; courtesy of {v}
+page: paid by ; paid by {v} ; {v} paid ; {v} paid for {x} ; on {v}'s card ; payer ; who paid ; bought by ; purchased by ; covered by {v} ; payment by {v} ; spent by ; expense by {v} ; ordered by ; cardholder ; account holder ; advanced by ; funded by ; {v} picked up {x} ; courtesy of {v}
 kept: expense details ; expenses ; activity ; transactions ; receipt ; group ; history ; payment details
 not: added by ; paid to ; payee ; approved by ; split between ; paid for
 
@@ -50,7 +50,7 @@ not: split payment ; pay in instalments ; paid by ; split order ; split shipment
 ## one person's part (share of {p} in {x})
 type: money
 ask: what is {p}'s share of {x} ; how much does {p} pay for {x} ; how much of {x} falls on {p} ; what's my cut of {x} ; how much was my bit of {x} ; how much is {x} each ; what does {x} come to per head ; how much is {p} in for on {x} ; what portion of {x} goes to {p} ; how much did {p} have to chip in for {x} ; {p}'s contribution to {x} ; what do I put in for {x} ; how much did {x} cost {p} in the end ; what is {p} down for on {x} ; how much per person was {x} ; what's my half of {x} ; how much of {x} is mine to pay ; part of {p} in the {x} bill
-page: your share ; share ; {p}'s share ; individual share ; your part ; portion ; contribution ; your contribution ; {p} owes {v} ; {v} for {p} ; cost per person ; per person ; {v} per head ; {v} each ; each pays {v} ; you pay {v} ; your half ; amount per member ; cost per household ; pro rata share
+page: your share ; share ; {p}'s share ; individual share ; your part ; portion ; contribution ; allocated to {p} ; {p} owes {v} ; {v} for {p} ; cost per person ; per person ; {v} per head ; {v} each ; each pays {v} ; you pay {v} ; your half ; amount per member ; cost per household ; pro rata share
 kept: expense details ; split ; breakdown ; group ; balances ; cost sharing ; members ; summary
 not: total ; total amount ; share this ; share link ; share price ; paid by
 

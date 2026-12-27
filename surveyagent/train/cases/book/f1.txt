@@ -1,0 +1,573 @@
+## when can I get in (check-in time)
+type: time
+ask: when can we get in ; what time is check-in ; from when is the room ready ; how early can we arrive ; when do we get the key ; at what time can I fetch the keys for {x} ; earliest check-in at {x}? ; when are we allowed into the cottage on {d} ; if we turn up at noon will they let us in ; how soon can we dump our stuff in the room ; when will {x} be ready for us ; what time does our stay start on {d} ; can we be there by {t} or is that too soon ; from what hour may we move into the flat ; when can I put the tent up at {x} ; look up what time they let new guests in ; tell me the arrival time for {x} ; is the apartment free for us by lunchtime
+page: check-in ; check-in time ; check-in from {v} ; check in after {v} ; arrival ; arrival time ; arrive from {v} ; arrivals from {v} onwards ; earliest arrival ; key pick-up from {v} ; keys can be collected from {v} ; access from {v} ; your room is ready at {v} ; rooms available from {v} ; pitches are free from {v} ; the cottage is yours from {v} ; start of stay ; we look forward to welcoming you from {v} ; move-in time ; please do not arrive before {v}
+kept: house rules ; good to know ; booking details ; before you arrive ; practical information ; your stay ; arrival and departure ; FAQ ; my booking
+not: check-out ; departure ; latest check-in ; online check-in ; check-in desk ; flight arrival
+
+## how late can we still turn up (latest check-in)
+type: time
+ask: how late can we still turn up ; what is the latest we can check in ; we land at {t}, will we still get into the hotel ; is anybody there if we come at {t} ; how long will they wait up for us on {d} ; what if our train is late and we arrive after {t} ; can I check in at midnight ; up to what time can we pick up the keys ; when does the front desk shut ; is {t} too late to arrive at {x} ; until when is reception manned ; will someone let us in if we come in the night ; what's the cut-off for arriving at the campsite ; last check-in at {x} ; when do they lock the hostel up ; by when do we need to be at {x} on the first day ; how long do they keep our room for us ; we won't make it before {t}, is that a problem
+page: latest check-in ; last check-in {v} ; check-in until {v} ; check-in closes at {v} ; latest arrival ; we can let you in until {v} ; arrive no later than {v} ; reception closes at {v} ; reception open until {v} ; front desk hours ; reception hours ; late arrivals after {v} ; if you arrive after {v}, please call us ; arrivals after {v} by arrangement only ; key collection until {v} ; no check-in after {v} ; the gates are locked at {v} ; please tell us if you will be later than {v} ; reception is staffed until {v} ; we hold your room until {v}
+kept: arrival and departure ; house rules ; good to know ; reception ; before you arrive ; contact ; FAQ ; booking confirmation
+not: check-in from ; latest check-out ; last entry ; gate closes ; late fee ; bar open until
+
+## by when must we be out (check-out time)
+type: time
+ask: by what time do we have to be out ; latest check-out? ; do we have to leave early on {d} ; when is check-out at {x} ; how long can we stay in the room on the last day ; until when may we keep the key ; what time do we hand the keys back ; when do they want us gone on {d} ; have we got time for a lie-in before we go home ; when do the cleaners need the flat empty ; how late can we leave {x} ; is {t} too late to check out ; when do I have to give up the room ; by when should our bags be out of the door ; vacate {x} by when ; look up the checkout time for {x} ; when do we get kicked out on {d} ; what time must the hall be cleared after the party
+page: check-out ; check-out time ; checkout by {v} ; check out before {v} ; departure ; departure time ; leave by {v} ; latest departure ; please vacate the room by {v} ; rooms must be vacated by {v} ; keys must be returned by {v} ; key drop-off by {v} ; please be out by {v} ; the room is yours until {v} ; end of stay ; departures no later than {v} ; pitches must be cleared by {v} ; we ask guests to leave by {v} ; hand back the keys by {v} ; hall to be left empty by {v}
+kept: house rules ; before you leave ; booking details ; arrival and departure ; practical information ; departure checklist ; guest guide ; good to know
+not: check-in ; arrival ; late check-out fee ; proceed to checkout ; flight departure ; express checkout
+
+## can our cases stay there for a while (leaving luggage)
+type: yesno
+ask: can our cases stay there for a while ; can we leave our bags there before check-in ; is there somewhere to leave luggage at {x} ; could we fetch the suitcases later on the last day ; do they look after bags after check-out ; are there lockers at {x} ; is there a cloakroom for big bags ; have they got left luggage at {x} ; will they hold our stuff until {t} ; can I store a suitcase at {x} for the day ; we're early, can we at least drop the bags off ; is there a place to lock up a rucksack ; will the front desk keep my suitcase till the evening ; any lockers for valuables at the pool ; may the pram stay at the entrance ; luggage storage at the station? ; is there a bag check at {x}
+page: yes: luggage storage ; yes: luggage storage available ; yes: left luggage ; yes: you can leave your bags with us ; yes: luggage room ; yes: lockers available ; yes: drop your bags off early ; yes: free cloakroom ; yes: we are happy to look after your bags ; yes: baggage storage ; yes: coin-operated lockers ; yes: bag check ; yes: buggy park ; no: no luggage storage ; no: no left luggage facilities ; no: no lockers ; no: we cannot store luggage ; no: we have nowhere to keep large bags ; no: luggage cannot be left before check-in ; no: lockers out of use
+kept: facilities ; amenities ; good to know ; before you arrive ; plan your visit ; station services ; FAQ ; visitor information ; cloakroom and lockers
+not: luggage allowance ; lost luggage ; baggage claim ; cold storage ; ski storage ; storage space
+
+## where do I get the key (picking up the key)
+type: text
+ask: where do I get the key ; how do we get into the flat ; who gives us the keys to {x} ; how does the key handover work ; where have they left the key ; is there a key safe or does someone meet us ; how do I pick up the keys for {x} ; do I have to fetch the key somewhere else ; will anyone be there to let us in ; how are we supposed to get in if nobody's home ; where is the lockbox ; do we get the key from the neighbour ; what are the arrival instructions for {x} ; where's the key to the village hall kept ; is it a real key or a code for the door ; who holds a key to the church ; how can I open up the clubhouse on {d} ; what do I do once I'm standing outside {x}
+page: key collection ; key pick-up ; getting the key ; how to get in ; self check-in ; check-in method ; key handover ; access instructions ; arrival instructions ; entry instructions ; where to find the key ; the key is in {v} ; collect the keys from {v} ; pick up your key at {v} ; keys are held by {v} ; you will find the key {v} ; your host will meet you {v} ; key available from {v} ; ask for the key at {v} ; the key is with {v}
+kept: before you arrive ; arrival guide ; check-in instructions ; your stay ; guest guide ; hiring the hall ; booking confirmation ; how to find us
+not: key features ; lost key ; key deposit ; key facts ; key stage ; key card charge
+
+## what opens the little box (code of the key safe)
+type: code
+ask: what's the code for the key box ; which number opens the key safe ; what do I dial on the lockbox ; combination for the little box by the door ; how do I open the box with the key in it ; have they sent us the key safe code yet ; what are the digits for the lockbox at {x} ; I'm standing at the key box, what do I type in ; key box code? ; what numbers do I turn the padlock to ; the box with the keys won't open, what was the code ; read me the four digits for the key safe ; what do we need to get the keys out of the locker ; remind me of the combination {p} sent us ; which combo did the host give for the keys ; look up the key cabinet code for {x} ; how do I get the key out at {x}
+page: key box code ; key safe code ; key safe number ; lockbox code ; lock box code ; lock combination ; combination ; padlock code ; key locker code ; key cabinet code ; key collection code ; code for the key box is {v} ; the key safe opens with {v} ; enter {v} and pull down the lid ; turn the dials to {v} ; your key box code is {v} ; to open the key safe, press {v} ; set the lock to {v} ; open the lockbox with {v} ; use {v} to open the box
+kept: check-in instructions ; arrival guide ; messages ; your stay ; booking confirmation ; access details ; before you arrive
+not: door code ; discount code ; postcode ; Wi-Fi password ; booking code ; room safe
+
+## what do I type at the door (door code)
+type: code
+ask: what's the code for the door ; how do I get through the front door at night ; which number do I punch in at the gate ; what's the PIN for the building ; the keypad wants a code, what is it ; door code for {x} ; gate code? ; what do I press to open the main entrance ; do we have an entry code for {x} ; what was the number for the barrier ; how does the lock on our flat open ; access code for the clubhouse ; what's the code for the shower block ; what do we tap in to get into the stairwell ; PIN for room {n} ; which digits open the street door ; how can we get in after reception has closed ; did {p} send me the code for the back door
+page: door code ; entry code ; access code ; gate code ; front door code ; building code ; keypad code ; door PIN ; entrance code ; barrier code ; smart lock code ; night entrance code ; room code ; your PIN is {v} ; the code for the main door is {v} ; enter {v} on the keypad ; type {v} and press the green button ; after hours, use code {v} ; key in {v} followed by the hash ; press {v} and then the pound key
+kept: access details ; check-in instructions ; arrival guide ; your stay ; messages ; members' area ; booking confirmation ; how to get in
+not: key safe code ; promo code ; zip code ; dress code ; country code ; verification code
+
+## which network is ours (name of the Wi-Fi)
+type: text
+ask: what's the Wi-Fi called ; which network do I pick ; name of the internet at {x} ; which of these networks belongs to the flat ; what's the SSID ; what do I connect my phone to at {x} ; which one do we log on to ; do guests have their own Wi-Fi and what is it called ; which hotspot is the library's ; find me the network name for {x} ; what should I look for in the list of networks ; is it the guest network or the other one ; what name does the router have ; how do I find the café's internet ; Wi-Fi name please ; there are five wifis here, which is theirs ; what does the network at {x} go by ; under what name does the hotel Wi-Fi show up
+page: Wi-Fi name ; WiFi name ; network name ; network ; SSID ; Wi-Fi network ; wireless network ; guest network ; hotspot name ; name of the network ; connect to {v} ; select {v} from the list ; choose the network {v} ; our Wi-Fi is called {v} ; the network is {v} ; join {v} ; look for {v} in your settings ; guest Wi-Fi {v} ; log on to {v} ; use the network {v}
+kept: guest guide ; Wi-Fi ; internet access ; house manual ; facilities ; your stay ; welcome book ; using our computers ; FAQ
+not: Wi-Fi password ; network error ; social networks ; user name ; bus network ; property name
+
+## what do I type in for the internet (Wi-Fi password)
+type: code
+ask: what's the Wi-Fi password ; Wi-Fi code for {x} ; what do I type in to get on the internet ; have you got the wifi key ; it asks for a password for the network, which one ; how do the kids get their tablets online at {x} ; what's the login for the internet ; passphrase for the guest network ; where's the wifi password written ; what was the code for the wireless again ; how can I log on to the Wi-Fi at {x} ; what are the Wi-Fi details for the cottage ; I need the network key for {x} ; which password goes with the network {y} ; get me onto the Wi-Fi at {x} ; how do I get online in the library ; has the internet password changed ; can you tell me the pass for the wifi
+page: Wi-Fi password ; WiFi password ; Wi-Fi code ; network key ; password ; WPA key ; passphrase ; internet password ; wireless key ; security key ; guest password ; network password ; Wi-Fi access code ; today's Wi-Fi code ; Wi-Fi login ; Wi-Fi voucher ; the password is {v} ; log in with the password {v} ; the code for the internet is {v} ; type in {v} when asked for the password
+kept: guest guide ; house manual ; Wi-Fi ; internet access ; welcome book ; your stay ; messages ; room information ; library services
+not: forgot password ; change password ; account password ; network name ; door code ; password must contain
+
+## can we leave the car there (is there parking)
+type: yesno
+ask: can we leave the car there ; is there parking at {x} ; do they have a car park ; is there somewhere to park near {x} ; can I park outside the house ; does the flat come with a parking space ; any parking? ; do we get our own space for the car ; have they got a garage for the car ; is there room for {n} cars ; does {x} have a parking lot ; can you park in the street at {x} ; will I be able to park the camper van ; is it worth coming by car to {x} ; is there off-street parking ; are there spaces for visitors at the town hall ; will I find a parking spot near {x} ; can the minibus park there
+page: yes: free parking ; yes: on-site parking ; yes: private parking ; yes: parking available ; yes: car park ; yes: off-street parking ; yes: free parking on premises ; yes: parking space included ; yes: driveway for {n} cars ; yes: ample parking ; yes: garage parking ; yes: visitor permit provided ; yes: free street parking nearby ; yes: parking lot behind the building ; no: no parking ; no: no parking on site ; no: there is no car park ; no: parking not available ; no: we have no parking of our own ; no: please come by public transport
+kept: amenities ; facilities ; getting here ; plan your visit ; location ; how to find us ; things to know ; parking ; travel and parking
+not: bicycle parking ; parking fine ; parking sensors ; parking ticket ; pay a parking charge
+
+## where do I put the car (place to park)
+type: place
+ask: where do I put the car ; where can I park for {x} ; which car park is closest to {x} ; where's the parking ; where should we leave the car on {d} ; what's the best place to park for {x} ; which bay is ours ; where do visitors park ; address of the car park for the sat nav ; which level of the garage is our space on ; I'm driving to {x}, where to with the car ; nearest parking garage to {x} ; where can the coach wait ; in which street can I park without a permit ; where's our parking spot ; is the car park at the front or round the back ; where do the parents park for the match ; which entrance is it for the car park at {x}
+page: parking ; car park ; where to park ; parking location ; nearest car park ; visitor parking ; guest parking ; bay number ; parking garage ; parking lot entrance ; parking is at {v} ; park in {v} ; park behind {v} ; you can park at {v} ; your parking space is {v} ; public car park at {v} ; street parking on {v} ; the closest car park is {v} ; overflow parking at {v} ; please use the car park {v}
+kept: getting here ; parking ; how to find us ; directions ; plan your visit ; arrival guide ; travel and parking ; map
+not: bike parking ; parking charges ; staff parking ; no parking ; parking permit ; parking app
+
+## what do they charge for the car (price of parking)
+type: money
+ask: what do they charge for the car ; how much is parking at {x} ; is parking free ; do we have to pay to park ; what does the car park cost for a day ; parking fee? ; what's the damage for parking overnight ; how much an hour is the car park by {x} ; does the parking cost extra ; do I need change for the parking meter ; what will I pay to leave the car for {n} days ; daily rate for the garage ; is the parking included or on top ; how much is a guest permit for the street ; do members pay for parking ; how much for long-stay parking at the airport ; is it dear to park in {x} ; what does a parking spot run per night
+page: parking fee ; parking charges ; parking price ; parking rates ; car park tariff ; hourly rate ; daily maximum ; overnight charge ; free parking ; parking costs {v} ; parking {v} per day ; {v} per night for parking ; private parking {v} ; on-site parking for {v} ; pay and display {v} ; up to {n} hours {v} ; first {n} hours free ; garage space {v} ; valet parking {v} ; all-day ticket {v}
+kept: parking ; parking charges ; plan your visit ; getting here ; extras ; amenities ; fees ; good to know
+not: parking fine ; penalty charge ; admission ; car hire ; toll ; congestion charge
+
+## may the dog come along (pets)
+type: yesno
+ask: may the dog come along ; can I bring my dog ; are pets allowed at {x} ; do they take animals ; is {x} dog-friendly ; are we allowed to bring the cat ; is a small dog all right at {x} ; can the puppy sleep in the room ; what about our dog ; are dogs OK on the train ; is it all right to come with {n} dogs ; pets yes or no ; see if the hotel accepts pets ; can dogs go into the gardens ; any chance of bringing the dog to {x} ; does the campsite allow dogs ; are dogs let onto the beach in {d} ; will the café let me in with the dog
+page: yes: dogs are welcome ; yes: pet-friendly ; yes: pets allowed ; yes: well-behaved dogs welcome ; yes: dogs on leads welcome ; yes: up to {n} dogs ; yes: pets welcome on request ; yes: dog fee {n} per night ; yes: we love dogs ; yes: four-legged friends are welcome ; no: no pets ; no: pets not allowed ; no: sorry, we cannot take animals ; no: no dogs ; no: assistance dogs only ; no: guide dogs only ; no: service animals only ; no: not suitable for pets ; no: no animals allowed ; no: we regret that we cannot accept dogs
+kept: house rules ; pets ; dogs ; policies ; good to know ; amenities ; plan your visit ; FAQ ; visitor rules
+not: petting zoo ; pet food ; pet shop ; hot dogs ; pet insurance ; lost pets
+
+## can you have a cigarette there (smoking)
+type: yesno
+ask: can you have a cigarette there ; is smoking allowed at {x} ; may I smoke on the balcony ; do they have smoking rooms ; can we light up anywhere ; where can smokers go ; is vaping OK inside ; can I nip out for a ciggie at {x} ; can {p} smoke in the garden ; are e-cigarettes all right on the train ; is there a smoking area ; do they take smokers ; could I book a room where you can smoke ; did we book a smoking room ; can I have a cigar after dinner there ; may guests smoke in the courtyard ; any spot where I can vape ; is it OK to smoke at the open window
+page: yes: smoking allowed ; yes: smoking permitted ; yes: smoking rooms available ; yes: designated smoking area ; yes: smoking on the balcony only ; yes: you may smoke outside ; yes: smokers welcome ; yes: smoking room ; yes: ashtrays are provided outside ; no: no smoking ; no: non-smoking ; no: smoke-free ; no: smoking is not allowed ; no: smoking is not permitted anywhere on the premises ; no: all rooms are non-smoking ; no: strictly no smoking or vaping ; no: no smoking, including e-cigarettes ; no: a cleaning charge applies if you smoke in the room ; no: smoking prohibited ; no: non-smoking property
+kept: house rules ; policies ; good to know ; things to know ; room details ; visitor rules ; conditions of hire ; amenities
+not: smoke alarm ; smoke detector ; smoked salmon ; stop smoking service
+
+## can the kids come (children welcome)
+type: yesno
+ask: can the kids come ; are children welcome at {x} ; can you go there with a toddler ; do they take families ; is {x} suitable for little ones ; are we allowed to bring a baby ; can {p} come, she is only {n} ; is {x} child-friendly ; will they let us in with a buggy ; is this a place for children ; may under-fives stay at {x} ; could we go as a family with three children ; are minors allowed in ; is there anything for the children to do there ; is it OK to bring the grandchildren ; do they like having kids around ; is {x} good for a {n} year old ; can I take my nephew to {x}
+page: yes: children welcome ; yes: family-friendly ; yes: children of all ages are welcome ; yes: suitable for children ; yes: kids welcome ; yes: families welcome ; yes: great for families ; yes: children's menu ; yes: family rooms ; yes: play area ; yes: babies and toddlers welcome ; no: adults only ; no: not suitable for children ; no: no children under {n} ; no: over 18s only ; no: we do not accept children ; no: couples only ; no: not suitable for infants ; no: sorry, no kids ; no: for guests aged {n} and over
+kept: house rules ; families ; for families ; children and extra beds ; good to know ; policies ; plan your visit ; FAQ
+not: children's ward ; school visits ; child ticket ; children's books ; child protection policy ; number of children
+
+## a bed for the baby (is there a cot)
+type: yesno
+ask: is there a cot ; do they have a crib we can use ; can we get a cot in the room ; have they got a baby bed at {x} ; where will the baby sleep ; is a crib available at {x} ; can they put a little bed up for {p} ; does the cottage have a high chair and a cot ; do they lend out baby beds ; is there something for an infant to sleep in ; can I book a cot along with the room ; is the place equipped for a baby ; can I leave the travel cot at home ; cot for a one-year-old? ; can the hotel give us a cot on {d} ; does the rental come with a portable crib ; anything for babies there, cot and so on
+page: yes: cot available ; yes: crib available ; yes: travel cot ; yes: baby cot on request ; yes: cots are free of charge ; yes: cot {n} per night ; yes: crib on request ; yes: cot and high chair provided ; yes: baby bed ; yes: infants sleep free in a cot ; yes: portable crib ; yes: we can put a cot in your room ; no: no cots available ; no: no cot ; no: cribs are not available ; no: please bring your own cot ; no: we do not provide cots ; no: there is no room for a cot ; no: cots and extra beds are not available
+kept: children and extra beds ; amenities ; facilities ; for families ; extras ; room details ; house rules ; good to know
+not: extra bed ; sofa bed ; cottage ; cotton sheets ; bunk bed ; cot mattress
+
+## when must it be quiet (quiet hours)
+type: time
+ask: when must it be quiet ; when are the quiet hours at {x} ; from when do we have to keep it down ; until what time can we play music ; when does the noise have to stop ; how late can we sit outside and chat ; is there a noise curfew ; what time is lights out at the hostel ; can we have the party going till {t} ; when must the music go off in the hall ; from what hour can the kids make a racket again ; when are cars not allowed to drive on the site ; night rest from when to when ; by when should it be silent in the evening ; any rules about noise at night ; how long may we celebrate at {x} ; what time do the neighbours want their peace ; quiet time in the dorm
+page: quiet hours ; quiet time ; night rest ; noise curfew ; quiet hours from {v} ; no noise after {v} ; please be quiet after {v} ; silence from {v} ; music off by {v} ; no loud music after {v} ; lights out at {v} ; night-time rest {v} ; please keep noise to a minimum between {v} ; please respect our neighbours after {v} ; no parties or events after {v} ; all music must end by {v} ; no cars on the site between {v} ; the courtyard closes at {v} ; noise to stop by {v} ; please leave quietly after {v}
+kept: house rules ; campsite rules ; conditions of hire ; good to know ; site rules ; policies ; things to know ; guest guide
+not: quiet room ; quiet coach ; quiet carriage ; quiet location ; quietest times ; quiet garden
+
+## how long can I still get out of it (free cancellation until)
+type: date
+ask: how long can I still get out of it ; until when can I cancel for free ; what's the last day to cancel {x} without paying ; by when do I have to decide ; when does free cancellation end ; if I call it off on {d} will it cost me anything ; how many days before can we still cancel ; is it too late to back out for nothing ; can I still pull out of {x} without a penalty ; up to which day is {x} free to cancel ; when does it become non-refundable ; how late can I change my mind about {x} ; when's the cut-off for cancelling ; do I have till {d} to cancel ; last chance to call the trip off at no cost ; what is the deadline for getting out of the booking ; until what date do we get everything back ; cancel {x} by when
+page: free cancellation until {v} ; free cancellation before {v} ; free cancellation ends {v} ; cancel free of charge until {v} ; cancel by {v} for a full refund ; fully refundable until {v} ; free to cancel up to {v} ; cancellation deadline ; last day for free cancellation ; you can cancel at no cost until {v} ; no charge if you cancel before {v} ; refundable until {v} ; non-refundable after {v} ; from {v} the full price is due ; cancel without penalty until {v} ; please let us know by {v} if you can't come ; cancellations up to {v} before arrival ; cancel at least {v} in advance ; cancel by
+kept: cancellation policy ; booking details ; your booking ; terms and conditions ; cancel booking ; rate details ; conditions of hire ; FAQ
+not: cancellation fee ; cancelled on ; cancel subscription ; offer ends ; payment due ; non-refundable rate
+
+## what do I get back if I call it off (refund on cancelling)
+type: money
+ask: what do I get back if I call it off ; how much do I get back if I cancel ; what will it cost me to cancel {x} ; do we get our money back if we can't go ; if {p} falls ill what happens to the money ; how much would I lose by cancelling ; what's the refund if I cancel on {d} ; do they keep the whole lot if we don't turn up ; what is the cancellation charge for {x} ; is any of it refundable ; what's left of the money if we cancel now ; do I still have to pay if I don't go ; will I get the full amount back for {x} ; what percentage do they give back ; how big is the penalty for pulling out ; can I get a refund on the tickets ; how much are we stung for if we cancel late
+page: refund ; refund amount ; amount to be refunded ; total refund ; cancellation fee ; cancellation charge ; cancellation costs ; cancellation penalty ; no-show fee ; refund if you cancel today ; you will get back {v} ; you will be refunded {v} ; {v} of the price is refunded ; you pay {v} if you cancel ; we keep {v} ; we charge {v} for late cancellation ; partial refund {v} ; {v} of the booking total will be charged ; no-shows are charged {v} ; after that we charge {v}
+kept: cancellation policy ; cancel booking ; refunds ; terms and conditions ; your booking ; payment details ; ticket conditions ; FAQ
+not: refund of deposit ; tax refund ; refund status ; return ticket ; free cancellation until ; returns
+
+## what they hold in case we break something (security deposit)
+type: money
+ask: what do they hold in case we break something ; how much is the security deposit ; is there a damage deposit ; what do I leave as a guarantee ; will they block money on my card ; do I need cash for the deposit on arrival ; do we pay something we get back later ; what's the breakage deposit for the cottage ; what gets held on my credit card at the desk ; which bond do they want for {x} ; refundable deposit for {x}, what is it ; how much of it is just a deposit ; what do I have to put down for damages ; is the landlord asking for caution money ; how big is the hold they put on the card ; what stays with them till I bring {x} back ; security on the rental car, how much ; deposit for hiring the hall
+page: security deposit ; damage deposit ; refundable deposit ; breakage deposit ; housekeeping deposit ; returnable deposit ; bond ; caution money ; incidentals hold ; card authorization ; amount held ; a deposit of {v} is required on arrival ; a hold of {v} will be placed on your card ; pre-authorisation of {v} ; refundable damage deposit {v} ; deposit {v} returned after your stay ; we ask for {v} as security ; cash deposit {v} ; {v} is blocked on your card ; your {v} deposit will be returned after inspection
+kept: fees ; house rules ; important information ; conditions of hire ; price details ; good to know ; terms and conditions ; rental terms
+not: down payment ; deposit due on booking ; deposit account ; damage waiver ; bottle deposit ; fixed deposit
+
+## what do I pay first (part to pay when booking)
+type: money
+ask: what do I pay first for {x} ; how much do I pay up front ; what's due when we book ; what's the down payment ; do we have to pay it all at once ; how much do they want now and how much later ; which deposit secures the booking ; do I need to put any money down to hold {x} ; reserving a place on {x}, what does that cost me now ; what's the first instalment for the trip ; can I book now and pay the rest later ; what do I send them to keep the dates free ; is part of {x} payable in advance ; is there a booking deposit ; what does it take to hold the table for {n} people ; how much leaves my account today ; do they want money before we come ; what percentage goes out on booking
+page: deposit ; deposit due now ; due now ; due today ; down payment ; advance payment ; booking deposit ; prepayment ; first instalment ; first installment ; initial payment ; amount payable now ; deposit required ; payable at time of booking ; pay now {v} ; a deposit of {v} secures your booking ; pay {v} today and the rest later ; non-refundable deposit of {v} ; {v} holds your place ; {v} due at reservation
+kept: payment ; payment schedule ; price details ; booking summary ; how to book ; terms and conditions ; your booking ; checkout
+not: security deposit ; balance due ; remaining balance ; pay at the property ; damage deposit ; total
+
+## what the cleaning costs (cleaning fee)
+type: money
+ask: how much is the cleaning fee ; what do they charge for cleaning ; is the cleaning included ; do we have to pay for the final clean ; what does end of stay cleaning cost at {x} ; can somebody clean up after us and what does it cost ; is there a cleaning charge on top ; would we save anything by cleaning {x} ourselves ; what goes to the cleaners ; do I pay for cleaning every night or just once ; housekeeping fee? ; if we leave the hall dirty, what do they charge ; how much of the price is cleaning ; do they add anything for cleaning after a dog ; what's the cleaning lady going to cost us ; price of the final cleaning for {x} ; who pays for the cleaning when we leave {x}
+page: cleaning fee ; cleaning charge ; cleaning costs ; final cleaning ; end of stay cleaning ; end cleaning ; exit cleaning ; one-off cleaning fee ; housekeeping fee ; cleaning on departure ; cleaning fee for pets ; cleaning included ; cleaning {v} ; plus {v} cleaning ; {v} per stay for cleaning ; compulsory final cleaning {v} ; optional cleaning service {v} ; extra cleaning charged at {v} ; includes {v} cleaning fee ; we charge {v} if the hall is not left clean
+kept: price details ; price breakdown ; fees ; extras ; conditions of hire ; good to know ; booking summary ; additional costs
+not: daily cleaning ; dry cleaning ; cleaning products ; service fee ; cleanliness ; cleaning rota
+
+## what the website takes for itself (service fee)
+type: money
+ask: how much is the service fee ; what does the website take for itself ; which extra fees do they add for {x} ; what's the booking fee ; are there hidden costs ; why is it {n} more at the end ; how much commission is on top ; what are they charging us just for booking ; is there an admin charge ; would I save the fee by booking direct with {x} ; what's the handling fee on the tickets ; how much of the total is fees ; any surcharges to watch out for ; what does the site charge per ticket ; resort fee at {x}? ; do they add a charge for paying by card ; what comes on top of the price for {x}
+page: service fee ; service charge ; booking fee ; handling fee ; admin fee ; administration charge ; processing fee ; transaction fee ; convenience fee ; platform fee ; guest service fee ; fees and charges ; resort fee ; facility fee ; card surcharge ; a booking fee of {v} applies ; plus {v} booking fee ; {v} fee per ticket ; includes {v} in fees ; {v} is added at checkout
+kept: price details ; price breakdown ; basket ; checkout ; fees ; booking summary ; terms and conditions ; payment
+not: cleaning fee ; entrance fee ; delivery fee ; customer service ; Sunday service ; service included
+
+## what do we pay for all of it (total price of the stay)
+type: money
+ask: what do we pay for all of it ; how much is the whole stay at {x} ; what does it come to altogether ; total for {n} nights ; {x} from {d} till {d}, how much is that ; what's the full price with everything in ; is a week in {x} under {n} ; what did we pay for the hotel in {x} ; what's the final bill going to be ; cost of the trip, fees and all ; how much are we in for with the cottage ; what do {n} people pay for the weekend ; grand total for the booking please ; do they want more than {n} for {x} all in ; what will I be charged in the end ; add up what our holiday costs ; both rooms together, how much ; what does {x} set us back for {n} days
+page: total ; total price ; grand total ; total cost ; total for your stay ; total including taxes and fees ; price for {n} nights ; total amount ; amount due ; booking total ; total to pay ; all-in price ; total stay ; trip total ; price for your dates ; your price ; {v} for {n} nights ; {v} including taxes ; you pay {v} ; {v} in total
+kept: price details ; booking summary ; your booking ; confirmation ; payment ; receipt ; invoice ; checkout
+not: price per night ; subtotal ; deposit ; total guests ; total rooms ; tourist tax
+
+## what does one night cost (price per night)
+type: money
+ask: what does one night cost ; how much a night is {x} ; nightly rate? ; what do they want for a night in {x} ; price for the room on {d} ; a double room, how much is that ; what's the rate at {x} on a weekday ; is it dearer at the weekend ; how much for a bed in the dorm ; what does it cost to pitch a tent for the night ; work out the price per night at {x} ; what's a single room going for ; rates for {x} in {d} ; what do they charge a night for a camper van ; is it under {n} a night ; find the cheapest night at {x} ; what do you pay to sleep there ; what's a night on the visitors' mooring
+page: per night ; price per night ; nightly rate ; room rate ; average nightly rate ; rate per night ; overnight stay ; price per room ; per room per night ; tonight's rate ; standard rate ; single room ; double room ; pitch per night ; {v} per night ; {v} a night ; {v} / night ; from {v} per night ; {v} nightly ; rooms from {v}
+kept: rates ; prices ; rooms and rates ; tariffs ; availability ; price details ; our rooms ; camping fees
+not: total ; per person ; per week ; parking per night ; number of nights ; tourist tax
+
+## what does it come to each (price per person)
+type: money
+ask: what does it come to each ; how much is it per person ; what's the price a head ; what does each of us pay for {x} ; is that for both of us or each ; how much for just one person ; what would it cost if {n} of us go ; how much does one extra guest cost ; cost for a single traveller ; split between {n} people how much is it ; what do I pay if I go alone ; is the price for the room or for every person ; what do they charge for a third person in the room ; what's the tour a person ; rate for two sharing ; what does {p} have to pay for {x} ; what's it each for the boat trip ; single supplement on the {x} holiday
+page: per person ; price per person ; per adult ; each ; per guest ; per head ; per person per night ; based on two sharing ; cost per head ; per traveller ; per traveler ; single supplement ; price per participant ; {v} pp ; {v} p.p. ; {v} per person ; {v} each ; from {v} pp ; extra person {v} ; additional guest {v}
+kept: prices ; rates ; price details ; what it costs ; tour details ; packages ; group bookings ; dates and prices
+not: per night ; per room ; total ; per vehicle ; maximum persons ; per group
+
+## how few nights will they take (shortest stay)
+type: duration
+ask: how few nights will they take ; what's the minimum stay ; can we book just one night ; do I have to stay a whole week ; what is the shortest we can rent {x} for ; is a weekend possible at {x} ; how many nights at least ; why can't I book {n} nights ; can I come for a single night on {d} ; do they let for less than a week ; are short breaks possible ; minimum nights for {x} in {d} ; will they do two nights over the bank holiday ; must it be from Saturday to Saturday ; what's the least number of days I can hire {x} ; do they accept one-nighters ; how long do we have to stay as a minimum ; smallest booking at {x}
+page: minimum stay ; min. stay ; minimum nights ; minimum length of stay ; shortest stay ; minimum rental period ; minimum hire period ; minimum {v} ; {v} minimum ; {v}-night minimum ; at least {v} ; minimum booking {v} ; we let from {v} ; bookings from {v} upwards ; stays of {v} or more ; a minimum of {v} applies in high season ; short breaks from {v} ; weekly lets only ; Saturday to Saturday only ; weekly rentals
+kept: availability ; calendar ; booking conditions ; house rules ; rates ; good to know ; dates and prices ; terms of hire
+not: maximum stay ; minimum age ; minimum spend ; short stay parking ; length of stay ; minimum charge
+
+## how many can sleep there (for how many people)
+type: number
+ask: how many can sleep there ; for how many people is {x} ; how many of us fit in ; does it sleep {n} ; what's the maximum number of guests ; is there room for {n} of us ; how many people does the room hold ; does the hall seat {n} ; can we bring a fifth person ; how big a group can they take ; capacity of {x} ; is the table big enough for {n} ; will all {n} of us get in ; what's the limit on the boat ; what's the most people allowed in the flat ; could my sister come and stay as well ; would the function room take a party of {n} ; up to how many guests
+page: sleeps ; sleeps {v} ; guests ; maximum guests ; maximum occupancy ; number of guests ; persons ; capacity ; maximum capacity ; group size ; up to {v} people ; for {v} people ; suitable for {v} guests ; accommodates {v} ; seats {v} ; {v} guests maximum ; seating for {v} ; {v} standing ; no more than {v} persons ; room for {v}
+kept: overview ; at a glance ; property details ; room details ; house rules ; about this space ; the hall ; facilities
+not: guest reviews ; guest account ; number of rooms ; minimum group size ; infants ; guest list
+
+## how many rooms to sleep in (bedrooms)
+type: number
+ask: how many rooms to sleep in are there ; how many bedrooms does {x} have ; do the kids get their own room ; is there a separate bedroom ; how many rooms has the flat got ; is it a studio or does it have a bedroom ; would everyone have a room to themselves ; number of bedrooms in {x} ; is it a two-bed or a three-bed ; can grandma have a room of her own ; is the bedroom shut off from the living room ; are there enough bedrooms for {n} couples ; do we all have to sleep in one room ; bedroom count for {x} ; does the cottage have {n} bedrooms ; how are the bedrooms split between the floors ; how many bedrooms did we book
+page: bedrooms ; number of bedrooms ; bedroom ; separate bedroom ; studio ; bedrooms and beds ; rooms ; sleeping areas ; layout ; {v} bedrooms ; {v} bedroom ; {v}-bed apartment ; {v} BR ; {v} double bedrooms ; {v} en-suite bedrooms ; {v}-room flat ; all {v} bedrooms are upstairs ; the cottage has {v} bedrooms ; master bedroom plus {v} ; with {v} bedrooms
+kept: overview ; property details ; sleeping arrangements ; the cottage ; about this place ; accommodation ; floor plan ; at a glance
+not: beds ; bathrooms ; meeting rooms ; rooms left ; bedroom furniture ; bedding
+
+## what do we sleep on (the beds)
+type: list
+ask: what do we sleep on ; what beds are there in {x} ; is it a double or two singles ; how many beds are in the room ; do we have to share a bed ; are they twin beds at {x} ; how are the beds set up ; is one of them a sofa bed ; king size or queen? ; can the beds be pushed together ; are there bunks for the children ; how wide is the double bed ; who ends up on the couch ; does everyone have a proper bed ; what kind of bed is in our room ; is there a pull-out for the third person ; bed type at {x} ; one big bed or separate ones
+page: beds ; bed type ; bed types ; sleeping arrangements ; bed configuration ; number of beds ; where you'll sleep ; twin beds ; king-size bed ; king bed ; queen bed ; sofa bed ; bunk beds ; double or twin ; pull-out sofa ; {v} beds ; {v} double beds ; {v} single beds ; sleeps {n} in {v} ; the room has {v}
+kept: room details ; sleeping arrangements ; where you'll sleep ; property details ; our rooms ; accommodation ; floor plan ; room types
+not: bedrooms ; bed linen ; bed and breakfast ; flower beds ; hospital beds ; extra bed charge
+
+## how many showers for all of us (bathrooms)
+type: number
+ask: how many showers for all of us ; how many bathrooms are there ; do we have our own bathroom ; is the bathroom shared ; how many toilets does {x} have ; is there a second loo ; en suite or down the hall ; do we have to queue for the shower in the morning ; is the bath private at {x} ; one bathroom or two ; how many people share the bathroom ; does every bedroom have its own shower ; number of baths in the rental ; where do we wash, is it in the room ; is there a WC on both floors ; does the house have {n} bathrooms ; are the washing facilities shared ; enough bathrooms for {n} people?
+page: bathrooms ; number of bathrooms ; bathroom ; baths ; private bathroom ; shared bathroom ; en suite ; shower rooms ; separate WC ; half bath ; toilets ; family bathroom ; private facilities ; wet room ; {v} bathrooms ; {v} bathroom ; {v} baths ; {v} bath ; {v} shower rooms ; {v} WCs
+kept: overview ; property details ; room details ; bathroom ; accommodation ; about this place ; facilities ; floor plan
+not: bedrooms ; bathtub ; bathrobe ; accessible toilet ; bath towels ; public toilets
+
+## how big is the place (floor space)
+type: number
+ask: how big is {x} ; how many square metres is the flat ; what's the size of the room ; is it a tiny room or a decent one ; square footage of {x} ; how much space do we have ; will we be falling over each other in there ; how large is our pitch ; floor area? ; what are the dimensions of the hall ; is {x} bigger than {n} square feet ; how roomy is the apartment ; what does the room measure ; is the superior room any bigger ; poky or spacious, what is {x} ; how wide is the pitch for the caravan ; is there space in the room for all our luggage ; how many sq ft do you get
+page: size ; room size ; floor area ; floor space ; living space ; living area ; square footage ; area ; total area ; surface area ; dimensions ; pitch size ; interior size ; {v} m² ; {v} sqm ; {v} sq ft ; {v} square feet ; {v} square metres ; the hall measures {v} ; approx. {v}
+kept: room details ; property details ; at a glance ; floor plan ; our rooms ; facts and figures ; hall hire ; about this space
+not: bed size ; group size ; file size ; text size ; shoe size ; garden size
+
+## how high up is it (which floor)
+type: text
+ask: how high up is the flat ; which floor is it on ; do we have to climb stairs ; what storey is {x} on ; are we on the ground floor ; how many flights up ; is our room upstairs ; which level is {x} on ; right at the top of the building or lower down? ; which button do I press in the elevator ; is {x} on the first floor or the second ; which floor do I get out at for {x} ; can we get a room on the ground level ; where in the building is it ; is it a basement flat ; will we be high up with a view ; what floor is the children's library on ; which story is our apartment on
+page: floor ; floor number ; level ; storey ; story ; ground floor ; first floor ; top floor ; basement ; upper floor ; lower ground floor ; street level ; on the {v} floor ; {v} floor ; level {v} ; floor {v} of {n} ; the flat is on the {v} ; you'll find us on the {v} floor ; take the stairs to the {v} floor ; up {v} flights of stairs
+kept: property details ; about this place ; getting in ; location ; building guide ; accessibility ; how to find us ; where things are
+not: floor area ; floor plan ; number of floors ; underfloor heating ; dance floor ; noise level
+
+## can we get up there without the stairs (is there a lift)
+type: yesno
+ask: is there a lift ; does {x} have an elevator ; can we get up there without stairs ; can I get to the room with a bad knee ; does the lift go all the way to our floor ; any lift at the station ; is the lift working ; can my mother get to floor {n} without climbing ; have they got a stairlift ; could I go up by elevator with the suitcases ; do all the floors have lift access ; is there another way up than the stairs ; lift or no lift at {x} ; can I take the pram up in a lift ; has the lift been repaired ; would the wheelchair go up in an elevator ; is there an escalator or an elevator at {x} ; does the building have one of those platform lifts
+page: yes: lift ; yes: elevator ; yes: lift to all floors ; yes: elevator in building ; yes: there is a lift ; yes: lift access ; yes: passenger lift ; yes: elevator access ; yes: step-free by lift ; yes: platform lift ; yes: take the lift to the {n} floor ; no: no lift ; no: no elevator ; no: there is no lift ; no: stairs only ; no: walk-up ; no: lift out of order ; no: access by stairs only ; no: unfortunately the building has no lift ; no: the upper floor can only be reached by stairs
+kept: amenities ; facilities ; accessibility ; property details ; good to know ; getting around ; access ; station information
+not: ski lift ; lift pass ; lift share ; chairlift ; face lift
+
+## are there towels and sheets (linen)
+type: yesno
+ask: are there towels and sheets at {x} ; are towels provided ; is there bed linen ; do they have towels for us ; do the beds come made up ; can we leave our own bedding at home ; do we get towels at the pool ; is bedding part of the deal ; will there be sheets on the beds ; can I hire a towel at {x} ; are there pillows and duvets in the cottage ; does the hostel give you sheets ; are the beds made when we get there ; is linen supplied for {n} people ; can we rent bed linen from them ; does {x} supply the bedclothes ; are bath towels there as well ; tea towels and hand towels, are they there
+page: yes: towels provided ; yes: bed linen provided ; yes: linen and towels included ; yes: bedding supplied ; yes: fresh towels daily ; yes: towels, bed sheets, soap and toilet paper ; yes: beds are made up on arrival ; yes: linen hire {n} per person ; yes: towel hire available ; yes: duvets and pillows provided ; yes: towels are included in the price ; no: towels not included ; no: please bring your own towels ; no: linen not provided ; no: bring your own bedding ; no: bed linen is not supplied ; no: you need a sleeping bag ; no: beach towels are not provided ; no: no towels
+kept: amenities ; what's included ; facilities ; extras ; good to know ; what to bring ; guest guide ; house rules
+not: towel rail ; table linen ; linen shirts ; kitchen towels ; bedding plants
+
+## do we get breakfast (breakfast included)
+type: yesno
+ask: do we get breakfast ; is breakfast included ; does the price come with breakfast ; is breakfast in the room price ; will there be something to eat in the morning ; is it bed and breakfast ; did I book breakfast for {x} ; is brekkie part of the deal ; have we got breakfast with our room ; is the breakfast free for the kids ; is there a free breakfast ; is food in the morning thrown in ; does the rate at {x} cover breakfast ; are we getting a cooked breakfast ; is the breakfast buffet paid for already ; with or without breakfast, what did we book ; can we eat breakfast at {x} without paying extra ; check that breakfast is in our booking
+page: yes: breakfast included ; yes: includes breakfast ; yes: bed and breakfast ; yes: B&B ; yes: with breakfast ; yes: free breakfast ; yes: complimentary breakfast ; yes: continental breakfast included ; yes: price includes a cooked breakfast ; yes: half board ; yes: full board ; yes: breakfast is part of your rate ; no: room only ; no: breakfast not included ; no: without breakfast ; no: self-catering ; no: breakfast available for {n} ; no: breakfast at extra charge ; no: we do not serve breakfast ; no: add breakfast
+kept: rate details ; your booking ; meals ; food and drink ; dining ; what's included ; room details ; extras ; good to know
+not: breakfast times ; breakfast club ; breakfast menu ; breakfast bar ; all-day breakfast
+
+## when is breakfast served (breakfast time)
+type: time
+ask: when is breakfast served ; what time can we have breakfast ; until when can you still get breakfast ; how early does breakfast start ; when do I have to be down for breakfast ; is breakfast later at the weekend ; can we eat before {t} ; breakfast hours at {x} ; when do they clear away the buffet ; if I get up at {t} is there still breakfast ; from what time is there coffee in the morning ; what time does the breakfast room open ; we leave at {t}, can we get breakfast before that ; when's brekkie on {d} ; between what times do they do breakfast ; how long does breakfast go on ; when do they serve the full English ; what time does the diner quit serving breakfast
+page: breakfast ; breakfast times ; breakfast hours ; breakfast is served from {v} ; breakfast served {v} ; breakfast from {v} ; breakfast between {v} ; breakfast until {v} ; served daily {v} ; breakfast room open {v} ; breakfast buffet {v} ; weekday breakfast {v} ; weekend breakfast {v} ; early breakfast from {v} ; we serve breakfast from {v} ; last orders for breakfast {v} ; kitchen opens at {v} ; breakfast finishes at {v} ; breakfast ends {v} ; start the day with breakfast from {v}
+kept: dining ; food and drink ; restaurant ; your stay ; guest guide ; good to know ; hotel information ; welcome pack
+not: breakfast price ; breakfast club ; lunch ; dinner ; breakfast menu ; check-out
+
+## what do we get for the money (included in the price)
+type: list
+ask: what do we get for the money ; what's included in the price ; what does the ticket cover ; what's thrown in with {x} ; do we have to pay extra for anything ; is lunch included in the tour ; are the flights part of the package ; what is in the {x} package ; what comes with the room ; is {y} included in {x} ; does the day pass include {y} ; which extras are already paid for ; are electricity and heating in the rent ; does the price cover everything ; what am I paying for exactly ; are the rides free once you're in ; list what we get with {x} ; what do we still have to pay for on the spot
+page: included ; what's included ; includes ; price includes ; included in the price ; this package includes ; inclusions ; included services ; what you get ; all-inclusive ; the price includes {v} ; your ticket includes {v} ; inclusive of {v} ; comes with {v} ; your stay includes {v} ; with your ticket you also get {v} ; covers {v} ; free with admission {v} ; your rate includes {v} ; {v} included
+kept: what's included ; tour details ; package details ; tickets ; rate details ; overview ; inclusions ; good to know
+not: not included ; excluded ; exclusions ; optional extras ; including tax ; available at extra cost
+
+## how far is it (distance to {x})
+type: number
+ask: how far is it to {x} ; how far is {x} from {y} ; can you walk to {x} from there ; is {x} close to {y} ; how many kilometres to {x} ; how many miles out of town is it ; is it a long way from the station ; how long is the walk to {x} ; is {x} within walking distance ; what's the distance to the town centre ; how near is the next supermarket ; would we need a car to get to {x} from there ; how many minutes to the slopes ; any shops nearby ; is the hotel central or out in the sticks ; how many blocks is it to {x} ; have we got far to go to the beach ; nearest bus stop, how far
+page: distance ; distance to {x} ; distance from {y} ; walking distance ; nearest {x} ; {x} {v} ; {v} from {x} ; {v} to {x} ; {v} away ; {v} walk from {x} ; {v} drive from {x} ; {v} minutes on foot ; within {v} of {x} ; only {v} from {x} ; just {v} to {x} ; {x} is {v} away ; {v} km ; {v} miles ; a {v} stroll to {x} ; {v} blocks from {x}
+kept: location ; surroundings ; neighbourhood ; neighborhood ; what's nearby ; getting here ; map ; points of interest ; local area
+not: total distance ; stopping distance ; distance learning ; distance run ; long-distance calls
+
+## where exactly is it (address)
+type: place
+ask: where exactly is {x} ; what's the address of {x} ; which street is it in ; what do I put in the sat nav ; I can't find {x} on the map, where is it ; what's the postcode for {x} ; whereabouts in {y} is {x} ; which house number is it ; where do I have to go ; zip code and street for {x} ; what do I tell the taxi driver ; where are you based ; where do I send a letter to {x} ; what neighborhood is the apartment in ; get me the full address of our hotel ; where do we have to turn up on {d} ; what town is {x} in ; where's the place we booked
+page: address ; our address ; where we are ; location ; street address ; postal address ; visitor address ; property address ; postcode ; zip code ; venue ; sat nav postcode ; GPS coordinates ; find us at {v} ; visit us at {v} ; we are at {v} ; located at {v} ; our office is at {v} ; situated in {v} ; entrance on {v}
+kept: contact ; contact us ; find us ; how to find us ; location ; getting here ; visit us ; about ; your booking
+not: email address ; billing address ; IP address ; delivery address ; address book ; change of address
+
+## what is the way there (directions)
+type: text
+ask: what's the best way to {x} from the station ; how do I get to {x} ; how do we get there without a car ; directions to {x} ; which bus goes to {x} ; which exit do I take off the motorway ; I'm lost, which way is {x} ; can you get to {x} by train ; where do I get off for {x} ; is there a shuttle to {x} ; how do you reach {x} by public transportation ; which road leads up to the house ; walking route from {y} to {x} ; tell me how to drive to {x} ; what's the nearest stop to {x} ; once we're in the village, how do we find {x} ; do I take the tram or the bus to {x} ; easiest way in from the airport
+page: directions ; how to get here ; getting here ; how to find us ; getting there ; by car ; by train ; by bus ; by bike ; on foot ; public transport ; from the airport ; from the motorway ; nearest station ; nearest stop ; travel information ; take the {v} ; take exit {v} ; leave the motorway at {v} ; follow the signs to {v}
+kept: getting here ; how to find us ; directions ; plan your visit ; travel information ; location ; contact ; map
+not: directions for use ; board of directors ; travel insurance ; getting started ; stage directions
+
+## who looks after us there (host or contact person)
+type: person
+ask: who looks after us there ; who is the host ; who do I ask for at {x} ; whose flat is it ; who lets the cottage ; who's the owner of {x} ; what's the landlady's name ; who's in charge of bookings at {x} ; who do I speak to about {x} ; who runs the place ; who is our contact person on {d} ; who will meet us at {x} ; what is the tour leader called ; who's the caretaker of the hall ; which person do I turn to if something's broken ; who handles group visits ; name of the manager at {x} ; who's our rep out there
+page: host ; your host ; contact person ; contact ; owner ; property manager ; booking secretary ; caretaker ; tour leader ; landlord ; holiday rep ; meet your host ; hosted by {v} ; your hosts are {v} ; managed by {v} ; run by {v} ; your contact is {v} ; ask for {v} ; please contact {v} ; bookings are handled by {v}
+kept: contact ; about the host ; your host ; about us ; who's who ; your booking ; hiring the hall ; meet the team
+not: become a host ; web host ; emergency contact ; contact lenses ; host a party ; contact form
+
+## what number do I ring (phone number)
+type: phone
+ask: what number do I ring ; what's the phone number of {x} ; how can I call {x} ; can I phone them ; number for the front desk ; what do I dial if the key doesn't work at night ; what's the host's mobile ; have they got a landline ; telephone number for bookings ; I want to talk to someone at {x}, what's the number ; how do I get hold of {x} ; what's {p}'s number ; is there a hotline for {x} ; which number is it for lost property ; give me a number where I can reach {x} ; can I text the host ; how do I ring {x} from abroad ; helpline number of {x}
+page: phone ; telephone ; tel. ; phone number ; mobile ; cell ; landline ; front desk ; helpline ; toll-free ; out-of-hours number ; call us ; call us on {v} ; call {v} ; ring us on {v} ; give us a ring on {v} ; reservations {v} ; reach us at {v} ; by phone on {v} ; text or call {v}
+kept: contact ; contact us ; about ; help ; get in touch ; your booking ; imprint ; customer service ; find us
+not: fax ; registration number ; VAT number ; room number ; flight number ; charity number
+
+## when are they open on {d} (opening hours)
+type: time
+ask: when are they open on {d} ; what are the opening hours of {x} ; when does {x} open ; from what time can we go in on {d} ; what time do they open up in the morning ; how early can I go to {x} on {d} ; what are your hours {d} ; when can I go to the tip ; is there anybody at the town hall at {t} ; when is the library open ; hours for {x} over the holidays ; what time does the gate open at {x} ; do they shut for lunch ; between what times can I drop in at {x} ; can I pop into {x} after work on {d} ; when is the museum open in winter ; opening times for {x} on {d} ; are they in all day {d} or just the morning
+page: opening hours ; opening times ; hours ; open ; business hours ; hours of operation ; today's hours ; visiting hours ; office hours ; regular hours ; summer opening ; holiday hours ; {d} {v} ; open from {v} ; open daily {v} ; we are open {v} ; doors open {v} ; open on {d} from {v} ; gates open {v} ; pop in any time between {v}
+kept: opening hours ; visit ; plan your visit ; visit us ; contact ; about ; hours and admission ; times and prices ; home
+not: closed ; last entry ; happy hour ; opening night ; job openings ; grand opening
+
+## can I go there on {d} (are they open that day)
+type: yesno
+ask: can I go there on {d} ; is {x} open on {d} ; are you open today ; is {x} open right now ; will {x} be open on the bank holiday ; do they open on Sundays ; is the shop open at {t} on {d} ; check whether {x} opens over Christmas ; any point going to {x} on {d} ; are they working {d} ; is anyone there on {d} ; can we visit {x} in winter ; is the park still open this late in the year ; have they opened again yet ; does the market run on {d} ; can I catch them at the office on {d} ; open on New Year's Day? ; is {x} open to the public at all
+page: yes: open ; yes: open today ; yes: open now ; yes: open on {d} ; yes: open daily ; yes: open seven days a week ; yes: open all year round ; yes: open on public holidays ; yes: open as usual ; yes: open 24 hours ; yes: we are back open ; no: closed ; no: closed on {d} ; no: closed today ; no: closed for the season ; no: temporarily closed ; no: closed until {d} ; no: permanently closed ; no: closed for refurbishment ; no: not open to the public
+kept: opening hours ; home ; plan your visit ; holiday hours ; news ; notices ; contact ; visit us
+not: open air ; open day ; closing date ; road closed ; open source ; closed shoes
+
+## which day should we not come (closing days)
+type: date
+ask: which day should we not come ; which day is {x} closed ; what days are they shut ; do they have a day off in the week ; on which days can't we visit {x} ; is there a weekday when it's closed ; when's the restaurant's rest day ; do they shut over the winter ; when is {x} closed for holidays ; what days don't they open ; are there days in {d} when {x} isn't open ; how long are they closed for the summer break ; which dates are blocked out for visits ; any closures coming up at {x} ; are museums there shut on Mondays ; on what days is nobody there ; when does the surgery have its day off ; closing days of {x}
+page: closed ; closing day ; closing days ; closure dates ; annual closure ; holiday closures ; planned closures ; rest day ; days closed ; closed on {v} ; closed {v} ; closed every {v} ; we are closed {v} ; not open on {v} ; winter break {v} ; open daily except {v} ; no visits on {v} ; closed over {v} ; closed for our summer holidays {v} ; we take a break on {v}
+kept: opening hours ; plan your visit ; holiday hours ; notices ; news ; visitor information ; contact ; calendar
+not: road closure ; closing time ; closing date ; closed group ; closed captions
+
+## when do they shut (closing time)
+type: time
+ask: when do they shut ; when does {x} close ; how late is {x} open ; until when can I stay at {x} ; how long are they open tonight ; is {x} still open at {t} ; when do they throw people out ; closing time at {x} on {d} ; till what time can I drop by ; do I still have time to go to {x} today ; how late does the shop stay open ; when do they lock up ; does {x} close early on {d} ; until what time can I bring books back today ; by when do we have to leave the museum ; would I still catch them at {t} ; what time does the kitchen close ; look up when {x} closes on {d}
+page: closing time ; closes ; closing ; open late ; closes at {v} ; closes {v} ; open until {v} ; open till {v} ; closed from {v} ; we close at {v} ; we shut at {v} ; doors close at {v} ; the park closes at {v} ; last orders {v} ; closes soon {v} ; early closing {v} ; late opening until {v} ; all visitors must leave by {v} ; the building closes at {v} ; gates locked at {v}
+kept: opening hours ; opening times ; plan your visit ; contact ; visit us ; today ; hours ; home
+not: last entry ; closing date ; registration closes ; sale ends ; closed today ; applications close
+
+## how late can I still get in (last entry)
+type: time
+ask: how late can I still get in ; when is last entry ; when do they stop letting people in ; what's the latest I can arrive at {x} ; until when do they sell tickets at the door ; if we get there at {t} will they still let us in ; last admission at {x} on {d}? ; what time does the ticket office close ; by when must we be at the museum ; is it worth going at {t} or is it too late ; when does the last group go in ; up to what time can you enter {x} ; when does the pool stop admitting people ; how long before closing do they shut the entrance ; latest entry for {x} ; do we have to be inside by {t} ; what's the cut-off for getting in on {d}
+page: last entry ; last admission ; latest entry ; last entrance ; final admission ; last entry {v} ; last admission {v} ; last time slot {v} ; final entry {v} ; last visitors {v} ; no entry after {v} ; no admission after {v} ; ticket office closes at {v} ; tickets on sale until {v} ; last tickets sold at {v} ; last entry {v} before closing ; entrance closes at {v} ; please arrive before {v} ; admission until {v} ; you can come in until {v}
+kept: opening hours ; plan your visit ; tickets ; opening times ; visitor information ; hours and admission ; prices ; FAQ
+not: closing time ; free entry ; entry form ; entry fee ; first entry ; competition entries
+
+## what does it cost to get in (admission for adults)
+type: money
+ask: how much is it to get in ; what does a ticket cost for an adult ; entrance fee for {x} ; how much is admission to {x} ; what do grown-ups pay ; is it free to go in ; how much for {n} adults ; what's the price of a ticket to {x} ; what do they charge at the door ; do you have to pay to see {x} ; how dear is {x} ; what does it cost two people to visit {x} ; full price ticket, how much ; what's the cover charge on {d} ; how much do I need for the entrance ; what's a day ticket for {x} ; what would I pay as a normal visitor ; tickets at the door, what do they go for
+page: adults ; adult ; adult ticket ; admission ; admission fee ; entrance fee ; entry fee ; standard ticket ; general admission ; full price ; day ticket ; free entry ; entry {v} ; admission {v} ; tickets from {v} ; adults pay {v} ; {v} per adult ; tickets cost {v} ; {v} on the door ; suggested donation {v}
+kept: tickets ; prices ; admission ; tickets and prices ; plan your visit ; entrance fees ; hours and admission ; what it costs
+not: child ; concessions ; group rate ; membership ; adult education ; booking fee
+
+## what do the kids pay (admission for children)
+type: money
+ask: what do the kids pay ; how much is it for children ; are kids free ; from what age do children have to pay ; child ticket for {x}, how much ; does a {n} year old need a ticket ; what does {p} pay, he's {n} ; do babies get in for nothing ; what's the under-16 price ; how much is a child fare to {x} ; is there a junior rate ; up to what age is it free ; do we pay for the baby ; how much to take {n} children to {x} ; do children go half price ; what does it cost for my grandson ; how much for a teenager at {x} ; family of four, what do the little ones cost
+page: children ; child ; child ticket ; kids ; junior ; youth ; infants ; child fare ; reduced rate for children ; ages {n} to {n} ; children {v} ; kids pay {v} ; {v} per child ; under {n}s go free ; children under {n} free ; free for children up to {n} ; children half price ; accompanied children free ; toddlers free ; kids under {n} {v}
+kept: tickets ; prices ; admission ; family tickets ; plan your visit ; fares ; what it costs ; FAQ
+not: adult ; child seat ; children's area ; childcare ; number of children ; children's party
+
+## is it cheaper for some of us (reduced price)
+type: yesno
+ask: is it cheaper for {p} ; do pensioners pay less ; is there a reduction for students ; are there concessions at {x} ; do I get anything off with my student card ; is there a senior discount ; do we get a group rate with {n} people ; is there a family ticket ; do people on benefits get it cheaper ; do carers get in free ; does my disability card count for anything ; is {x} cheaper for locals ; is there a military discount ; can I pay the reduced rate at {x} ; could we save anything by going as a family ; special price for over-65s? ; do members get money off at {x} ; do teachers get a deal
+page: yes: concessions available ; yes: concession ; yes: reduced rate ; yes: student discount ; yes: senior discount ; yes: discount for {p} ; yes: reduced admission ; yes: family ticket ; yes: group discount ; yes: carers go free ; yes: {n}% off with a valid student card ; yes: pay what you can ; yes: residents' discount ; yes: over-{n}s pay less ; yes: members half price ; no: no concessions ; no: no discounts ; no: one price for all ; no: concessions do not apply ; no: no reduced tickets
+kept: tickets ; prices ; concessions ; discounts ; admission ; group visits ; tickets and prices ; FAQ ; membership
+not: discount code ; sale ; reduced mobility ; clearance ; price reduced ; noise reduction
+
+## must we say beforehand that we are coming (booking ahead)
+type: yesno
+ask: do I have to book in advance ; do we need a reservation for {x} ; is booking required ; do I need to book a slot at {x} ; must we reserve a table ; do you have to get tickets beforehand ; do I need an appointment at the town hall ; is it tickets in advance only ; do we have to sign up first for the tour ; should I ring ahead before we come ; is it timed tickets at {x} ; must I put my name down for {x} ; have I got to buy the tickets online ; will they send us away without a booking ; is a seat reservation compulsory on {x} ; do I have to say we're coming ; does it need booking on {d} ; is it necessary to pre-book
+page: yes: booking required ; yes: booking essential ; yes: advance booking required ; yes: reservations required ; yes: by appointment only ; yes: pre-booking is essential ; yes: tickets must be booked in advance ; yes: you must book a time slot ; yes: timed entry ; yes: online tickets only ; yes: please book ahead ; yes: registration required ; yes: seat reservation compulsory ; no: no booking required ; no: no need to book ; no: just turn up ; no: walk-ins welcome ; no: drop in ; no: no reservation necessary ; no: tickets available on the door
+kept: tickets ; book ; plan your visit ; how to book ; FAQ ; reservations ; visitor information ; events
+not: book now ; bookings closed ; my bookings ; book club ; fully booked ; guest book
+
+## how much time do we need there (length of the visit)
+type: duration
+ask: how much time do we need there ; how long does the visit take ; is an hour enough for {x} ; how long does the tour last ; can we do {x} in half a day ; what should I allow for {x} ; when will we be done if we start at {t} ; do most people spend all day at {x} ; duration of {x} ; is it a whole day out or just an hour ; how many hours is the boat trip ; what time will we be out again ; can we squeeze in {x} before lunch ; walking round {x} takes how long ; will it keep the kids busy for an afternoon ; does {x} go on for ages ; running time of the show, with the break ; will {x} be over by {t}
+page: duration ; length of visit ; length of tour ; recommended visit time ; running time ; typical visit ; time needed ; duration {v} ; allow {v} ; allow at least {v} ; the tour lasts {v} ; lasts about {v} ; takes around {v} ; plan {v} for your visit ; most visitors spend {v} ; running time {v} ; average visit {v} ; {v} including interval ; the walk takes {v} ; a visit takes {v}
+kept: plan your visit ; tour details ; overview ; at a glance ; visitor information ; FAQ ; about the tour ; good to know
+not: opening hours ; start time ; journey time ; waiting time ; parking time ; length of course
+
+## when does it set off (departure of {x})
+type: time
+ask: when does {x} leave ; what time does my train go ; when do we take off ; departure time of {x} to {y} ; when's the next one to {y} ; what time does the ferry sail ; at what time does the coach set off on {d} ; how soon does {x} go ; when is the first bus to {y} on {d} ; when are we flying on {d} ; will I still catch {x} if I'm there at {t} ; what time is our flight ; when is {x} due out ; look up the next {x} to {y} ; what time did I book the train for ; when do the boats run to {y} ; when does {x} pull out of {y} ; how long have I got before {x} goes
+page: departs ; departure ; departure time ; dep. ; scheduled departure ; take-off ; sailing time ; outbound ; pick-up time ; expected departure ; departs {v} ; departs at {v} ; dep {v} ; leaves at {v} ; leaves {y} at {v} ; sails at {v} ; next departure {v} ; departing {v} ; leaving {v} ; new departure time {v}
+kept: departures ; timetable ; my trips ; itinerary ; live departures ; booking details ; schedule ; travel plan ; e-ticket
+not: arrival ; check-out ; departure date ; departure lounge ; boarding time ; departure tax
+
+## when do we get there (arrival of {x})
+type: time
+ask: when do we get there ; when does {x} arrive ; when do we land ; when will I be in {y} if I take the {t} ; what time does {p}'s train get in ; arrival time of flight {n} ; when should I pick up {p} from the station ; how late will it be when we reach {y} ; when's the plane from {y} due ; what time does the ferry dock ; are we there before {t} ; when does the bus pull into {y} ; when is {p} landing ; do we get in before midnight ; ETA for {x} ; what time am I back in {y} ; when does the {t} from {y} come in ; how long till {x} is here
+page: arrives ; arrival ; arrival time ; arr. ; estimated arrival ; scheduled arrival ; ETA ; arrives {v} ; arrives at {v} ; arr {v} ; due {v} ; due in {v} ; expected {v} ; landed {v} ; lands at {v} ; reaches {y} at {v} ; gets in at {v} ; arriving {v} ; arrival at {y} {v} ; docks at {v}
+kept: arrivals ; timetable ; live arrivals ; my trips ; itinerary ; flight status ; journey details ; schedule ; travel plan
+not: departure ; check-in from ; new arrivals ; arrival hall ; delivery ; arrival date
+
+## how long are we on the road (journey time)
+type: duration
+ask: how long are we on the road ; how long does it take to get to {x} ; journey time from {y} to {x} ; how many hours is it by train ; is it a long trip to {x} ; are we stuck on the bus for hours ; what's the quickest you can get to {x} ; the crossing, how long is that ; how much time does the ride take ; travel time to {x}? ; door to door, what are we looking at ; how much longer does the coach take than the train ; will I be travelling all day on {d} ; hours in the air to {x} ; by car, how long is it ; can I get to {x} in under {n} hours ; is the flight to {x} short enough for the kids ; if I set off at {t}, how long till I'm there
+page: duration ; journey time ; travel time ; total travel time ; flight time ; flight duration ; total duration ; crossing time ; trip duration ; driving time ; length of journey ; journey takes {v} ; {v} journey ; {v} direct ; takes {v} ; in just {v} ; {v} by train ; {v} by car ; fastest journey {v} ; average journey time {v}
+kept: journey details ; timetable ; search results ; route ; itinerary ; travel information ; trip details ; flight details
+not: waiting time ; departure time ; layover ; transfer time ; time zone ; travel date
+
+## how late can we still get home (last bus or train)
+type: time
+ask: how late can we still get home from {x} ; when's the last bus back ; what time does the last train leave ; last train to {x} on {d} ; until when do buses run at night ; is there still a train after {t} ; when's the last ferry off the island ; is there anything after midnight to {x} ; when do we have to go to catch the last one ; by when should we be at the stop so we're not stranded ; how long do the trams go on for tonight ; when does the service stop in the evening ; can we get back from {x} at {t} ; latest return boat? ; when does the shuttle do its last run ; which is the last cable car down ; final departure to {x} tonight ; will we still get a bus after the concert
+page: last bus ; last train ; last departure ; last service ; last ferry ; final departure ; end of service ; last train {v} ; last bus {v} ; last departure {v} ; last return {v} ; last sailing {v} ; last boat back {v} ; service ends at {v} ; buses run until {v} ; last run {v} ; last ride down {v} ; the last train leaves at {v} ; night service until {v} ; last shuttle {v}
+kept: timetable ; schedule ; first and last trains ; travel information ; departures ; getting here ; route ; service times ; night buses
+not: last stop ; last entry ; last updated ; first train ; last name ; last minute deals
+
+## where does the train stand (platform)
+type: number
+ask: where does the train stand ; which platform does {x} go from ; what track is {x} on ; platform for the {t} to {y} ; which stand does the bus leave from ; where do I have to stand for the train to {y} ; has the platform changed ; which bay is the coach in ; where do I catch {x} ; what platform am I coming in on ; which side do I wait on for {y} ; do I have to go over the bridge for the train to {y} ; track number for {x} ; which bus stop letter do I need for {y} ; where does {p}'s train pull in ; have they put up the platform yet ; which platform is our connection at in {y}
+page: platform ; plat. ; track ; stand ; bay ; coach bay ; departure platform ; platform change ; platform {v} ; pl. {v} ; track {v} ; stand {v} ; bay {v} ; departs from platform {v} ; leaves from stand {v} ; now departing from platform {v} ; new platform {v} ; arriving on platform {v} ; stop {v} ; stance {v}
+kept: live departures ; departures ; my journey ; journey details ; station information ; e-ticket ; arrivals ; departure board
+not: carriage ; coach number ; booking platform ; train number ; track your order ; standing room
+
+## where do we board (gate)
+type: code
+ask: where do we board ; which gate is it ; what gate does {x} go from ; gate for the flight to {y} ; has the gate been announced ; where do I go after security ; where do they want us for boarding {x} ; has the gate changed for {x} ; which part of the airport do we leave from ; what's our gate number ; which pier is our plane at ; which door do we go out of for {y} ; at what gate does {p} come out ; which gate do we go through for the match ; at which gate is {x} waiting ; tell me the gate as soon as it's up ; do I need the A gates or the B gates
+page: gate ; gate number ; departure gate ; boarding gate ; arrival gate ; entrance gate ; pier ; concourse ; gate to be announced ; gate {v} ; boarding at gate {v} ; go to gate {v} ; proceed to gate {v} ; gate changed to {v} ; new gate {v} ; your gate is {v} ; now boarding at {v} ; leaves from gate {v} ; turnstile {v} ; enter through gate {v}
+kept: flight status ; boarding pass ; departures ; my trips ; departure board ; flight details ; airport guide ; tickets
+not: gate closes ; gate opens ; gate code ; terminal ; seat ; payment gateway
+
+## when do we have to be there (boarding and gate closing)
+type: time
+ask: when do we have to be at the airport ; what time does the gate close ; when does boarding start ; how early should I be at the station for {x} ; how long before the flight do I have to be there ; until when can I drop my bag ; when do they start letting people on ; latest time for checking in at the desk ; if I get there at {t} will I still make the flight ; by when must we be on board ; how much time should I leave for security ; doors of {x} shut at what time ; what time should we be at the port ; when do I need to turn up for the coach to {y} ; how late can I get to the gate ; boarding time for {x} ; have we got time for a coffee before boarding ; what time does bag drop close
+page: boarding ; boarding time ; gate closes ; boarding closes ; bag drop closes ; boarding starts {v} ; boarding from {v} ; boarding ends {v} ; gate closes at {v} ; gate opens {v} ; be at the gate by {v} ; arrive at the airport {v} before departure ; check-in closes {v} ; counters close {v} ; last boarding {v} ; doors close {v} before departure ; please arrive at least {v} early ; final call {v} ; be there by {v} ; please be at the quay by {v}
+kept: boarding pass ; flight details ; my trips ; before you fly ; itinerary ; departures ; travel information ; booking confirmation
+not: departure ; arrival ; gate number ; boarding school ; dog boarding ; boarding pass number
+
+## do I have to change (number of changes)
+type: number
+ask: do I have to change trains ; how many changes are there to {x} ; how often do we have to change on the way ; is it a direct flight ; does {x} go straight there ; how many stopovers ; is there a through train to {x} ; can I stay on the same bus all the way ; how many times do we get on and off ; non-stop or with a layover? ; is the trip in one go or in several legs ; number of connections to {x} ; do I have to transfer at {y} ; will I have to swap buses with all this luggage ; is there one without changing ; any stops on the flight to {x} ; how many trains do I need to take to {x}
+page: changes ; number of changes ; stops ; non-stop ; nonstop ; direct ; direct service ; direct flight ; no changes ; transfers ; connections ; through train ; {v} changes ; {v} change ; {v} stops ; {v} stop ; {v} transfers ; via {y} ; change at {y} ; change trains {v} times
+kept: journey details ; search results ; itinerary ; route ; trip details ; flight details ; timetable ; connections
+not: change booking ; change of date ; platform change ; change seat ; money transfer ; bus stop
+
+## what may I take into the cabin (hand luggage)
+type: text
+ask: what may I take into the cabin ; how much hand luggage can I take ; how big can my carry-on be ; does my rucksack count as a bag ; will my case fit under the seat ; cabin bag size for {x} ; can I take a handbag as well as a case ; how heavy may the cabin bag be ; what am I allowed to carry on board ; what size bag can I bring into the stadium ; is a small trolley free ; how many bags can I have with me on the train ; is the {n} cm case too big ; one bag or two in the cabin ; carry-on rules for {x} ; personal item, how big ; can I bring a backpack into {x} ; do I have to check my little suitcase in
+page: hand luggage ; hand baggage ; cabin baggage ; cabin bag ; carry-on ; carry-on baggage ; carry-on allowance ; personal item ; underseat bag ; cabin allowance ; bag policy ; maximum size ; dimensions ; one cabin bag up to {v} ; cabin bag {v} ; small bag under the seat {v} ; small rucksack {v} ; bags no larger than {v} ; you may bring {v} on board ; hand luggage up to {v}
+kept: baggage ; baggage allowance ; luggage ; fare details ; before you fly ; bag policy ; my booking ; travel information ; FAQ
+not: checked baggage ; excess baggage ; luggage storage ; lost luggage ; baggage claim ; luggage shop
+
+## how many cases can we take (checked luggage)
+type: text
+ask: how much luggage can we take ; is a suitcase included in the ticket ; how many kilos can my case weigh ; have I paid for hold luggage ; how many pieces can {p} check ; luggage allowance for {x} ; weight limit for suitcases ; what does the ticket say about bags ; does the pushchair count as luggage ; how many cases each ; are skis allowed in the hold ; is {n} kg too heavy ; did we book a bag for {p} ; how many pounds can a checked bag be ; what's the limit before they charge us extra ; big bags on the coach, how many ; do we have baggage on our booking ; can I bring a second suitcase
+page: checked baggage ; checked luggage ; hold luggage ; hold baggage ; baggage allowance ; luggage allowance ; free baggage allowance ; checked bags ; maximum weight per bag ; baggage included ; registered baggage ; pieces of luggage ; no checked baggage ; {v} checked bag ; {v} kg ; max. {v} per bag ; one suitcase up to {v} ; {v} of luggage per person ; bags up to {v} ; your fare includes {v}
+kept: baggage ; baggage allowance ; my booking ; fare details ; luggage ; travel information ; ticket details ; extras ; manage booking
+not: hand luggage ; excess baggage fee ; baggage claim ; baggage tag ; lost baggage ; luggage lockers
+
+## is it running late (delay of {x})
+type: yesno
+ask: is it running late ; is {x} delayed ; has my flight been delayed ; are there delays to {y} ; is the {t} to {y} behind schedule ; any hold-ups on the line to {y} ; do I have to wait longer for {x} ; has {x} been put back ; is {p}'s plane late ; are the trains playing up today ; is there a problem with {x} ; will we be late into {y} ; have they pushed back the departure of {x} ; is {x} going to be later than planned ; did {x} get held up ; are the buses disrupted on {d} ; is {x} stuck somewhere ; late running on {x}?
+page: yes: delayed ; yes: running late ; yes: late ; yes: delayed by {n} minutes ; yes: {n} min late ; yes: expected {t} ; yes: new time {t} ; yes: severe delays ; yes: minor delays ; yes: disruption ; yes: running approximately {n} minutes late ; yes: departure postponed ; yes: this service has been delayed ; no: on time ; no: running on time ; no: good service ; no: no delays ; no: no reported problems ; no: as scheduled ; no: no disruptions
+kept: live departures ; service status ; flight status ; travel updates ; arrivals ; departures ; service alerts ; my journey
+not: claim for a delay ; delivery delay ; delayed payment ; planned works ; delay compensation
+
+## does it run to time (is {x} punctual)
+type: yesno
+ask: does it run to time ; is {x} on time ; does {x} leave as planned ; will we get there when it says ; is everything running normally on {x} ; is the flight on schedule ; will {p}'s plane land when it should ; are the buses running as normal on {d} ; is it still leaving at {t} ; is {x} punctual today ; are the ferries sailing today ; is the departure time still right ; all good with my flight? ; can I count on the {t} to {y} today ; is our connection OK ; do we take off at {t} as booked ; service as usual on {x}? ; is the line to {y} clear
+page: yes: on time ; yes: running on time ; yes: on schedule ; yes: as scheduled ; yes: as planned ; yes: good service ; yes: normal service ; yes: no delays ; yes: no reported problems ; yes: services are running normally ; yes: all sailings as timetabled ; no: delayed ; no: late ; no: {n} minutes late ; no: cancelled ; no: canceled ; no: expected {t} ; no: disruption ; no: amended service ; no: sailings suspended
+kept: live departures ; service status ; flight status ; travel updates ; arrivals ; departures ; service alerts ; my trips
+not: real time ; part time ; on-time delivery ; time zone ; first time
+
+## where am I sitting (my seat)
+type: code
+ask: where am I sitting ; which seat do I have ; what's my seat number on {x} ; which carriage are we in ; are {p} and I next to each other ; did I get a window seat ; which row are we in ; seat for {p} ; where are our seats at the theatre ; row and seat on my ticket ; have they given us seats yet ; which coach do I get on ; aisle or window for me? ; where do we sit on {d} ; do we have reserved seats, and which ; which block are we in at the stadium ; show my seat reservation ; stalls or balcony, where did I book
+page: seat ; seats ; seat number ; your seat ; your seats ; row and seat ; coach and seat ; seat reservation ; reserved seat ; assigned seat ; seat assignment ; seat {v} ; row {v} ; coach {n}, seat {v} ; carriage {n}, seat {v} ; block {n}, row {n}, seat {v} ; seats allocated {v} ; you are in {v} ; table {v} ; berth {v}
+kept: boarding pass ; e-ticket ; my tickets ; booking details ; my trips ; seat selection ; itinerary ; manage booking
+not: select seat ; seats available ; child seat ; seat map ; seats left ; number of seats
+
+## what do I quote when I ring up (booking number)
+type: code
+ask: what do I quote when I ring up ; what's my booking number ; confirmation number for {x} ; booking reference for the flight ; what's the six-letter code for my flight ; what is my PNR ; reservation number for {x} ; which number do I show at the desk ; find the reference for the trip to {x} ; which code do I need to check in for {x} ; what number did they give me when I booked ; ref for our holiday ; under what number is {x} booked ; what do I tell the hotel so they find us ; record locator for my flight ; where's the code from the confirmation ; my reservation code please ; what's the number on the booking for {x}
+page: booking number ; booking reference ; booking ref. ; reservation number ; confirmation number ; confirmation code ; booking code ; reference ; reference number ; PNR ; record locator ; reservation code ; itinerary number ; booking ID ; trip number ; your reference is {v} ; your booking {v} is confirmed ; please quote {v} ; booked under {v} ; use code {v} to manage your booking
+kept: confirmation ; my bookings ; my trips ; booking details ; manage booking ; e-ticket ; itinerary ; booking confirmation
+not: customer number ; flight number ; ticket number ; order number ; booking date ; invoice number
+
+## who is coming along (travellers on the booking)
+type: list
+ask: who is coming along to {x} ; who is travelling with me ; whose names are on the booking ; did I book for {p} too ; is {p} on my ticket ; who's on the trip to {x} ; which people have I booked for ; have I put the kids on the booking ; who else is in our party ; names of the passengers ; who did I put down for {x} ; is {p} down to come ; show the passengers on my flight ; who's sharing the room with me ; who is in our group for {x} ; for whom have I got tickets ; are we all on the same booking ; how many of us did I book for
+page: passengers ; travellers ; travelers ; guests ; passenger names ; names of travellers ; who's going ; your party ; passenger details ; guest names ; participants ; lead passenger ; other guests ; travel companions ; passenger list ; travelling with {v} ; traveling with {v} ; booked for {v} ; room shared with {v} ; {v} and {n} others
+kept: booking details ; my trips ; passengers ; manage booking ; itinerary ; your booking ; guest details ; travel party
+not: number of guests ; add passenger ; passenger rights ; guest reviews ; frequent traveller ; guest login
+
+## when are we off again (start of the next trip)
+type: date
+ask: when are we off again ; when does my next trip start ; how long till our holiday ; what day do we leave for {x} ; when's my next flight ; when are we going to {x} ; which day do we set off ; how many days until {x} ; when am I travelling next ; have I got a trip coming up ; when is the trip to {x} ; what date is my booking for {x} ; when do I have to start packing ; is it this week or next that we go to {x} ; when does our vacation begin ; next time I'm away, when is it ; from which day are we in {x} ; date of our trip to {x}
+page: upcoming trip ; next trip ; departure date ; start date ; travel date ; travel dates ; date of travel ; outbound date ; trip begins ; days to go ; departs on {v} ; your trip starts {v} ; your trip to {x} {v} ; leaving on {v} ; from {v} to {d} ; starts on {v} ; your next journey {v} ; your stay begins {v} ; trip starts in {v} ; off to {x} on {v}
+kept: my trips ; upcoming trips ; my bookings ; itinerary ; travel plans ; dashboard ; upcoming ; my journeys ; home
+not: past trips ; return date ; booking date ; departure time ; trip cost ; saved trips
+
+## when do we come back (day of return)
+type: date
+ask: when do we come back from {x} ; what day do we fly home ; when am I home again ; when does our holiday end ; until when are we in {x} ; which day is the return flight ; how long are we away for ; last day of our trip ; when does {p} get back from {x} ; are we back by {d} ; how many nights are we in {x} ; when's the journey home ; on which day do we check out of {x} ; what date did I pick for the way back ; till when have we booked {x} ; when do we leave {x} again ; what's our last night in {x} ; look up the date of the flight back
+page: return ; return date ; returning ; inbound ; return flight ; return journey ; end date ; trip ends ; check-out date ; homeward journey ; returning on {v} ; back on {v} ; your trip ends {v} ; from {d} to {v} ; until {v} ; home on {v} ; returns {v} ; last night {v} ; your stay ends on {v} ; flying home {v}
+kept: my trips ; booking details ; itinerary ; your booking ; travel dates ; manage booking ; trip overview ; e-ticket
+not: outbound ; return policy ; return ticket price ; return an item ; tax return ; departure time
+
+## how old do you have to be (from what age)
+type: number
+ask: how old do you have to be for {x} ; from what age can you do {x} ; is {p} old enough for {x} ; what's the minimum age ; can my {n} year old go on {x} ; is there an age limit ; from how many years is {x} suitable ; do I have to be 18 to get in ; what age can kids go in on their own ; how young is too young for {x} ; age limit for the big slide ; can teenagers stay at {x} without parents ; how old must you be to check in ; what's the youngest they take at {x} ; what age do they let you rent the car ; is {x} something for a {n} year old ; which age is {x} meant for ; can under-18s go to {x}
+page: minimum age ; min. age ; age limit ; age restriction ; recommended age ; age guidance ; {v}+ ; ages {v} and up ; from {v} years ; suitable from age {v} ; you must be at least {v} years old ; {v} years or older ; over {v}s only ; for children aged {v} and over ; no under {v}s ; not suitable for children under {v} ; under {v}s must be accompanied by an adult ; guests must be {v} or older to check in ; strictly {v} and over ; the minimum age to hire is {v}
+kept: good to know ; house rules ; visitor information ; FAQ ; safety ; plan your visit ; restrictions ; terms and conditions ; before you book
+not: age of the building ; children's ages ; minimum height ; minimum stay ; maximum age ; Stone Age
+
+## what do I put on (what to wear)
+type: text
+ask: what do I put on for {x} ; what should I wear to {x} ; is there a dress code ; do I have to dress up ; can I go in jeans ; do I need a tie at {x} ; are trainers OK ; what shoes do I need for {x} ; is it black tie ; how smart does it have to be ; do women have to cover their shoulders in {x} ; can I wear shorts in the church ; do we need walking boots for the tour ; which clothes are best for {x} ; do they turn you away in sandals ; what are people wearing to the do on {d} ; is it muddy, do we need wellies ; sneakers or dress shoes for {x}
+page: dress code ; what to wear ; attire ; clothing ; footwear ; suitable footwear ; appropriate clothing ; swimwear ; smart casual ; black tie ; casual dress ; sturdy shoes ; please wear {v} ; we recommend wearing {v} ; please come in {v} ; {v} must be worn ; guests are asked to wear {v} ; shoulders and knees must be covered ; closed-toe shoes required ; dress for the weather
+kept: good to know ; before you come ; what to wear ; FAQ ; plan your visit ; tour details ; invitation ; visitor information ; house rules
+not: clothing shop ; dress size ; wardrobe ; lost property ; school uniform ; menswear
+
+## can you get round it on wheels (wheelchair access)
+type: yesno
+ask: can you get round {x} in a wheelchair ; is {x} wheelchair accessible ; can I bring my mum in her wheelchair ; is there a ramp ; is it step-free ; can someone who can't manage stairs get in ; is there disabled access at {x} ; is {x} suitable for people with a walking frame ; can I get in with a mobility scooter ; is the station accessible ; will {p} manage it with a walker ; is the entrance level ; are the doors wide enough for a wheelchair ; is it OK for disabled visitors ; handicap accessible? ; is there an accessible way in ; can we get the wheelchair onto the bus ; does the tour work for wheelchair users
+page: yes: wheelchair accessible ; yes: step-free access ; yes: fully accessible ; yes: accessible entrance ; yes: level access ; yes: ramp available ; yes: ramp at the side entrance ; yes: accessible toilets ; yes: wheelchairs available to borrow ; yes: disabled access ; yes: suitable for wheelchair users ; yes: barrier-free ; no: not wheelchair accessible ; no: not accessible to wheelchair users ; no: no step-free access ; no: steps at the entrance ; no: limited access for wheelchair users ; no: unfortunately not suitable for wheelchairs ; no: no wheelchair access ; no: access is by steep steps only
+kept: accessibility ; access ; access statement ; plan your visit ; facilities ; visitor information ; getting here ; amenities
+not: accessibility settings ; accessibility of this website ; access code ; internet access ; access card ; members' access
+
+## how long will we stand in line (waiting time)
+type: duration
+ask: how long will we stand in line ; how long is the wait at {x} ; what's the waiting time for {x} ; when will it be our turn ; do we have to queue for long ; how many minutes till we get a go on the big wheel ; what's the line like at {x} ; are they quick at the walk-in clinic today ; how soon can they seat us ; wait for a table at {x} ; how bad is the security line right now ; how much longer for {x} ; would I have to hang around for ages at the town hall ; is there a long queue for {x} ; current wait at {x}? ; when would I get in if I joined the line now ; is the queue for {x} moving
+page: waiting time ; wait time ; current wait ; estimated wait ; queue time ; queueing time ; approximate waiting time ; expected waiting time ; time in queue ; longest wait ; no waiting ; no queue ; {v} wait ; {v} min wait ; wait from this point {v} ; you will wait about {v} ; average wait {v} ; your turn in {v} ; next available in {v} ; currently {v} from here
+kept: live wait times ; queue times ; waiting times ; today ; visitor information ; security ; attractions ; appointments ; home
+not: waiting list ; waiting room ; response time ; opening times ; waiting for payment ; journey time
+
+## is it heaving there (how busy it is)
+type: text
+ask: is it heaving at {x} ; how busy is {x} right now ; when is the quietest time to go ; is {x} packed on {d} ; when are the fewest people there ; are there many people at the pool ; is it crowded on {d} ; what's the best time to avoid the crowds ; will it be rammed at the weekend ; how full is the gym at {t} ; is it worth going now or is everybody there ; when is {x} least busy ; will I get a seat on the {t} train ; what time is rush hour at {x} ; how many people are in there at the moment ; will we have the place to ourselves ; busiest day at {x}? ; is {x} a madhouse in the holidays
+page: how busy it is ; popular times ; peak times ; quiet times ; quietest times ; busiest times ; current occupancy ; visitors at the moment ; crowd level ; not busy ; very busy ; usually quiet ; less busy than usual ; busier than usual ; as busy as it gets ; occupancy {v} ; {v} full ; quietest between {v} ; busiest on {v} ; expected to be {v}
+kept: plan your visit ; live occupancy ; popular times ; when to visit ; visitor information ; today ; best time to visit ; home
+not: quiet hours ; business hours ; fully booked ; quiet room ; peak price ; occupancy tax
+
+## in what language is it (languages)
+type: list
+ask: in what language is the tour ; which languages do they speak at {x} ; is there an English tour ; do they speak {y} there ; what languages is the audio guide in ; does the guide speak English ; will I understand anything, what language is it in ; do the staff know any {y} ; are there signs in {y} ; is the leaflet available in {y} ; which language is {x} held in ; do they have anything in {y} for my parents ; is the film dubbed or in {y} ; what does the host speak ; languages at {x} ; are there tours for people who don't speak {y} ; can we do {x} in {y} ; is there someone at the desk who speaks {y}
+page: languages ; language ; languages spoken ; tour languages ; language of the tour ; original version ; live guide ; multilingual staff ; we speak {v} ; available in {v} ; guided tours in {v} ; audio guide in {v} ; offered in {v} ; staff speak {v} ; held in {v} ; with subtitles in {v} ; the host speaks {v} ; information available in {v} ; also in {v} ; leaflets in {v}
+kept: tour details ; good to know ; about the host ; audio guide ; visitor information ; guided tours ; facilities ; FAQ
+not: change language ; language courses ; website language ; language school ; body language
+
+## when does somebody show us round (guided tours)
+type: time
+ask: when does somebody show us round {x} ; when are the guided tours ; what time is the next tour ; is there a tour on {d} ; how often do the tours go ; tour times at {x} ; when does the English tour start ; can we get a guide on {d}, what times ; when can I join a tour of {x} ; what time do I have to be there for the walk ; are there public tours at the weekend ; first tour of the day? ; when are they doing the tower tour ; do they do evening tours of {x} ; when's the last tour ; at which times can you see the cellars ; which tours are running today ; when does the guide set off with the group
+page: guided tours ; tour times ; daily tours ; public tours ; start times ; tour schedule ; tours at {v} ; tours start at {v} ; next tour {v} ; guided tours daily at {v} ; tours every {v} ; tours run from {v} ; hourly from {v} ; guided walk {v} ; the tour starts at {v} ; free tour {v} ; tours in English {v} ; last tour {v} ; join us for a tour at {v} ; tours by volunteers at {v}
+kept: guided tours ; tours ; what's on ; plan your visit ; tickets ; visit ; calendar ; events
+not: virtual tour ; tour operator ; audio guide ; tour price ; world tour ; tour length
+
+## where do we gather (meeting point)
+type: place
+ask: where do we gather ; where do we meet for {x} ; where's the meeting point ; where does the tour start ; how will I find the guide ; where do I have to wait for the shuttle ; which corner are we meeting on ; where does the walk begin ; where will we be picked up ; starting point for {x}? ; at what spot can I join the group ; by which entrance is the guide waiting ; where's everybody getting together on {d} ; where does the coach collect us ; in front of what do we meet ; where should we be at {t} ; the tour leaves from where exactly ; where do we link up with the others
+page: meeting point ; meeting place ; where to meet ; starting point ; start point ; pick-up point ; pickup location ; departure point ; rendezvous ; meet at {v} ; meet us outside {v} ; tour starts at {v} ; meet your guide {v} ; your guide will be waiting {v} ; the walk starts from {v} ; assemble at {v} ; please gather at {v} ; tours leave from {v} ; we set off from {v} ; look for {v}
+kept: tour details ; meeting and pick-up ; your ticket ; booking confirmation ; event details ; how to find us ; practical information ; map
+not: meeting room ; committee meeting ; fire assembly point ; end point ; parcel pick-up ; meeting time
+
+## what goes in the bag (what to bring)
+type: list
+ask: what goes in the bag for {x} ; what do we need to bring ; what should I pack for {x} ; do I need my passport ; which papers do I have to show ; is there anything I mustn't forget for {x} ; do we need cash ; packing list for {x} ; what do I have to have with me on {d} ; do I need to print the ticket ; should we take a picnic ; what do you take along to {x} ; do I need to bring ID to {x} ; what have I got to show at the door ; what's everyone supposed to bring ; do I need my own helmet ; have we got to bring towels to {x} ; what will I need on the day
+page: what to bring ; what to pack ; packing list ; things to bring ; required documents ; kit list ; recommended items ; equipment needed ; not provided ; please bring {v} ; bring {v} ; don't forget {v} ; you will need {v} ; please have {v} ready ; please carry {v} ; you must show {v} ; bring your own {v} ; remember to pack {v} ; have your {v} with you ; {v} is required at check-in
+kept: before you arrive ; before you go ; what to bring ; practical information ; tour details ; FAQ ; good to know ; checklist ; important information
+not: what's included ; bring a friend ; prohibited items ; what not to bring ; lost property ; bring and buy sale
+
+## from when can I get my boarding pass (online check-in)
+type: text
+ask: from when can I get my boarding pass ; when can I check in online ; how soon before the flight can I check in ; when does online check-in open for {x} ; can I check in for {x} yet ; how many hours before can I do the check-in ; when do the boarding cards come out ; is check-in open already for the flight on {d} ; web check-in times for {x} ; is it too late to check in online ; what day can I check us in ; earliest online check-in? ; why can't I check in yet ; when should I set the alarm to check in for {x} ; when does check-in start on the app ; is {d} too soon to check in for the flight ; check-in for our flight home, from when ; can I already do the check-in on my phone
+page: online check-in ; web check-in ; mobile check-in ; check-in window ; check-in is open ; check-in not yet open ; check in now ; online check-in from {v} ; check-in opens {v} ; check-in opens {v} before departure ; check-in starts {v} ; check-in available from {v} ; you can check in from {v} ; we'll remind you to check in on {v} ; available {v} before departure ; closes {v} before departure ; check in up to {v} before departure ; boarding passes available from {v} ; opens in {v} ; come back on {v} to check in
+kept: check-in ; online check-in ; my trips ; manage booking ; flight status ; before you fly ; boarding pass ; my booking
+not: hotel check-in ; bag drop ; gate closes ; check-in desk ; check-out ; self check-in
+
+## can we go swimming (is the pool open)
+type: yesno
+ask: can we go swimming on {d} ; is the pool open ; is there a swimming pool at {x} ; can we have a dip at {x} ; does {x} have a pool we can use ; is the outdoor pool open yet ; will the pool be open when we're there ; is the paddling pool going ; can the kids splash about at {x} ; is the lido open on {d} ; do they have an indoor pool ; can hotel guests use the pool ; has the pool reopened ; is swimming on today ; have they filled the pool for the summer yet ; can I do a few lengths before work ; pool open at {t}? ; could I swim laps at {x} on {d}
+page: yes: pool open ; yes: swimming pool ; yes: outdoor pool ; yes: indoor pool ; yes: heated pool ; yes: pool open from {t} ; yes: the pool is open daily ; yes: free use of the pool ; yes: public swimming ; yes: open for swimming ; yes: pool open all year round ; yes: lane swimming {t} ; no: pool closed ; no: the pool is closed ; no: pool closed for maintenance ; no: closed for the season ; no: pool opens in {d} ; no: no pool ; no: closed for a private event ; no: the swimming pool is out of use
+kept: facilities ; amenities ; pool ; leisure centre ; opening hours ; swimming ; spa and wellness ; timetable ; notices
+not: pool table ; car pool ; paddling pools for sale ; swimming lessons ; pool of candidates ; swimwear
+
+## can we have a sweat (is the sauna open)
+type: yesno
+ask: can we have a sweat in the sauna ; is the sauna open ; can we use the sauna at {x} ; do they have a sauna ; is the sauna on tonight ; can I go for a sauna on {d} ; does the hotel have a steam room ; is the wellness area open on {d} ; is the hot tub working ; can we book the sauna for an hour ; do guests get to use the sauna ; does the sauna run in summer ; do they fire up the sauna at the weekend ; has the sauna been fixed ; can I warm up in the sauna after swimming ; does the spa at {x} open during our stay ; will the sauna be hot at {t} ; are the thermal baths open on {d}
+page: yes: sauna open ; yes: sauna ; yes: sauna, steam room and hot tub ; yes: Finnish sauna ; yes: sauna available ; yes: spa open ; yes: wellness area open daily ; yes: free use of the sauna ; yes: sauna heated from {t} ; yes: sauna on request ; yes: access to the spa included ; yes: private sauna ; no: sauna closed ; no: the sauna is out of order ; no: sauna closed until further notice ; no: sauna closed in summer ; no: no sauna ; no: spa closed for renovation ; no: sauna currently unavailable ; no: wellness area closed
+kept: spa and wellness ; wellness ; facilities ; amenities ; sauna ; leisure ; opening hours ; notices ; swimming pool
+not: sauna accessories ; sauna towels ; spa town ; sauna etiquette ; tanning bed

@@ -1,0 +1,901 @@
+## play {x}
+say: put {x} on ; I want to hear {x} ; let's have some {x} ; I'm in the mood for {x} ; can we watch {x} now ; stick {x} on for the kids ; I feel like listening to {x} ; get {x} going ; give me {x} while I do the ironing ; how about a bit of {x} ; {x} on the telly, please ; start {x} from the beginning
+label: play ; play now ; watch now ; listen now ; watch ; listen ; start ; play all ; play video ; start watching ; start listening ; play from the beginning ; play episode 1 ; play track ; play album ; play film ; play audio ; click to play ; listen to this article ; hear it
+kept: home ; search results ; library ; my music ; episodes ; player ; videos ; listen again ; recordings
+done: now playing ; playing {x} ; now playing {x} ; on air ; you're listening to {x} ; you're watching {x}
+not: play trailer ; preview ; rent ; buy ; start free trial ; subscribe to watch
+
+## pause {x}
+say: hold it there ; stop {x} for a second ; someone's at the door, hang on ; I need a quick loo break ; wait, wait, stop it ; freeze {x} while I get the phone ; don't go on without me ; quiet for a moment, I've got a call ; bathroom break, stop the movie ; dinner's ready, stop {x} there ; give me a minute, hold {x} ; I'll be right back, don't let {x} run on
+label: pause ; pause video ; pause playback ; pause audio ; stop ; stop playing ; hold ; pause episode ; play/pause ; stop playback ; pause music ; tap to pause ; pause track ; stop listening ; pause (space) ; pause podcast ; pause reading ; stop video
+kept: player ; now playing ; mini player ; playback controls ; bottom bar ; video
+done: paused ; playback paused ; {x} is paused ; on hold ; press play to continue
+not: pause subscription ; pause membership ; pause watch history ; stop casting ; stop recording ; close player
+
+## skip to the next track
+say: not this one, something else ; I'm sick of this song ; what else have you got ; get me past this track ; I've heard this one too often ; on to the following episode ; move along, please ; I don't fancy this one ; the one after this, please ; we've seen this episode already ; next song please ; ugh, skip it
+label: next ; skip ; next track ; next song ; skip track ; next episode ; next video ; skip song ; forward ; skip to next ; next item ; next chapter ; watch next episode ; next one ; skip this ; next up ; following track ; next lesson
+kept: player ; now playing ; playback controls ; up next ; episodes ; mini player ; bottom bar
+done: now playing ; skipped ; now playing {x} ; on to {x}
+not: play next ; add to queue ; skip ad ; next page ; next step ; skip intro
+
+## go back to the previous track
+say: one back, please ; that last song again ; I liked the one before ; back to the one we just had ; oops, I skipped too far ; I didn't mean to skip that ; the song before this one ; yesterday's episode, not this one ; hang on, I wanted the earlier one ; what was that lovely one just now ; can I have the last one again ; go to the track before
+label: previous ; previous track ; previous song ; previous episode ; last track ; prev ; previous video ; go back one ; play previous ; previous item ; previous chapter ; one back ; last song ; earlier episode ; track back ; previous one ; previous lesson ; skip to previous ; play previous episode
+kept: player ; now playing ; playback controls ; recently played ; episodes ; mini player ; history
+done: now playing ; now playing {x} ; back to {x} ; playing the last one again
+not: back ; previous page ; rewind 10 seconds ; back to results ; start over ; previous orders
+
+## repeat {x}
+say: play {x} over and over ; keep {x} going round ; loop {x} ; I could hear {x} all day ; {x} on a loop, please ; when {x} is over, start it again ; same song again and again ; the baby only sleeps when {x} keeps going ; let {x} run in circles ; never let {x} end ; {x} until I say stop ; I want {x} on repeat all evening
+label: repeat ; loop ; repeat one ; repeat all ; enable repeat ; turn on repeat ; repeat track ; repeat song ; loop video ; repeat this song ; loop playlist ; repeat playlist ; play on repeat ; repeat mode ; repeat: off ; loop this track ; play in a loop ; keep repeating ; repeat album
+kept: player ; now playing ; playback controls ; player settings ; more options ; video menu ; bottom bar
+done: repeat on ; repeating this track ; looping ; repeat one on ; {x} is on repeat
+not: disable repeat ; turn off repeat ; repeat order ; repeat booking ; reload ; repeat prescription
+
+## shuffle {x}
+say: play {x} in any old order ; mix up {x} ; surprise me with something from {x} ; {x} in random order ; not always the same order, please ; jumble {x} up ; I don't want to know which song comes next ; {x}, all mixed up ; it always starts with the same song ; let chance pick from {x} ; {x} on random, thanks ; just throw everything from {x} together
+label: shuffle ; shuffle play ; shuffle all ; random ; play in random order ; enable shuffle ; turn on shuffle ; random play ; mix ; shuffle songs ; shuffle playlist ; random order ; play at random ; shuffle and play ; surprise me ; play shuffled ; shuffle: off ; shuffle album ; random mix
+kept: player ; now playing ; playlist ; album ; my music ; playback controls ; library ; artist page
+done: shuffle on ; shuffling {x} ; playing in random order ; shuffle is on ; mixed order
+not: disable shuffle ; turn off shuffle ; play in order ; sort by ; change order ; random recipe
+
+## turn the volume up
+say: I can't hear a thing ; louder, please ; it's too quiet ; crank it up ; a bit more volume ; grandad can't make out what they're saying ; turn it up a notch ; give me more sound ; I'm in the kitchen and can't hear it ; we can barely hear {x} ; full blast, please ; could you make it louder
+label: volume up ; volume ; louder ; increase volume ; turn up ; volume + ; raise volume ; sound ; volume slider ; adjust volume ; sound level ; more volume ; volume control ; turn volume up ; audio level ; higher volume ; turn it up ; speaker volume
+kept: player ; now playing ; playback controls ; sound ; audio settings ; mini player ; speakers ; bottom bar
+done: volume {n}% ; volume at {n} ; volume increased ; maximum volume
+not: volume down ; quieter ; mute ; volume discount ; upgrade sound quality
+
+## turn the volume down
+say: that's too loud ; not so loud, please ; the neighbours will complain ; the baby's asleep, keep it low ; a bit softer ; bring the noise down ; ouch, my ears ; just quietly in the background ; I can't hear myself think ; half as loud would do ; it's blasting at me ; tone it down a little
+label: volume down ; volume ; quieter ; decrease volume ; turn down ; volume - ; lower volume ; reduce volume ; sound ; volume slider ; softer ; adjust volume ; less volume ; sound level ; turn volume down ; volume control ; lower the sound ; speaker volume
+kept: player ; now playing ; playback controls ; sound ; audio settings ; mini player ; speakers ; bottom bar
+done: volume {n}% ; volume at {n} ; volume lowered ; minimum volume
+not: volume up ; louder ; mute ; turn down offer ; decline ; turn down heating
+
+## mute the sound
+say: no sound, please ; kill the sound ; I'm in a meeting, silence it ; pictures yes, noise no ; make it silent ; hush now ; I'm on the train without headphones ; cut the audio ; not a peep out of it ; that jingle is getting on my nerves ; shut it up ; sound off, I'm in the library
+label: mute ; sound off ; turn off sound ; mute audio ; mute video ; silence ; mute tab ; volume off ; turn sound off ; no sound ; switch sound off ; mute sound ; speaker off ; play without sound ; audio off ; turn off audio ; silent ; mute (m) ; mute player
+kept: player ; now playing ; playback controls ; sound ; audio settings ; video ; bottom bar
+done: muted ; sound off ; sound is off ; the video is muted ; tap to unmute
+not: unmute ; mute microphone ; mute conversation ; mute notifications ; mute {p} ; block
+
+## turn the sound back on
+say: why is there no sound ; I can see it but not hear it ; give me the audio again ; the video has gone dumb ; I've got my headphones in now ; let me hear {x} again ; bring the sound back ; it's playing but nothing comes out ; they're moving their lips and I hear nothing ; stop being silent ; meeting's over, sound on ; where has the music gone
+label: unmute ; tap to unmute ; sound on ; turn on sound ; turn sound on ; click for sound ; enable sound ; audio on ; unmute video ; switch sound on ; volume on ; play with sound ; muted ; allow sound ; enable audio ; click to unmute ; turn audio on ; unmute sound
+kept: player ; video ; now playing ; playback controls ; sound ; audio settings ; feed
+done: sound on ; unmuted ; sound is on ; you can hear it now
+not: mute ; unmute microphone ; unmute conversation ; turn on notifications ; join with audio ; unmute {p}
+
+## play {x} faster
+say: he talks so slowly ; {x} drags on, get it moving ; I haven't got all evening, double speed ; one and a half times, please ; {x} at {n} times the speed ; this lecture is putting me to sleep ; can {x} go a bit quicker ; I want to get through {x} by bedtime ; hurry {x} along ; the narrator is too slow for me ; speed {x} up ; rush me through {x}
+label: playback speed ; speed ; 1.5x ; 2x ; faster ; 1.25x ; speed up ; increase speed ; playback rate ; audio speed ; narration speed ; play faster ; reading speed ; speed: normal ; change speed ; listening speed ; double speed ; 1.75x ; tempo
+kept: player ; settings ; player settings ; now playing ; gear ; playback controls ; more options ; video menu
+form: {n} = speed, playback speed, rate
+then: done ; apply ; close
+done: speed {n}x ; playing at {n}x ; playback speed changed ; speed set to {n} ; 1.5x speed
+not: slower ; 0.5x ; fast delivery ; speed test ; fast forward ; internet speed
+
+## play {x} slower
+say: they speak too fast for me ; I can't keep up with {x} ; half speed, please ; I'm learning the steps, not so fast ; my French isn't that good, give me time ; {x} at {n} times the normal speed, I can't follow ; let me hear {x} word by word ; it sounds like chipmunks ; I'm practising the guitar part, drop the tempo ; back to normal speed ; slow {x} down ; he rattles it off, I can't take notes
+label: playback speed ; speed ; 0.5x ; 0.75x ; slower ; slow down ; decrease speed ; reduce speed ; normal speed ; 1x ; normal ; slow motion ; playback rate ; audio speed ; play slower ; half speed ; slow ; change speed ; reading speed ; tempo
+kept: player ; settings ; player settings ; now playing ; gear ; playback controls ; more options ; video menu
+form: {n} = speed, playback speed, rate
+then: done ; apply ; close
+done: speed {n}x ; playing at half speed ; playback speed changed ; back to normal speed ; speed set to {n}
+not: faster ; 2x ; lower quality ; pause ; sleep timer ; slow connection
+
+## jump ahead {n} seconds in {x}
+say: skip this boring bit ; let's get to the good part ; past the adverts, please ; go on to minute {n} ; no need for the opening credits ; take me to {t} in {x} ; wind it on a bit ; I know this scene, move on ; fast forward a little ; spare me the waffle at the start of {x} ; straight to the chorus ; move {x} on by {n} seconds
+label: forward 10 seconds ; skip forward ; fast forward ; +10 ; +30 ; forward 30 seconds ; skip ahead ; skip intro ; jump forward ; skip recap ; seek forward ; +15 ; go forward 10 seconds ; jump to ; skip 10 seconds ; seek ; skip 30 seconds ; skip credits ; skip opening ; progress bar
+kept: player ; now playing ; playback controls ; chapters ; timeline ; video ; progress bar
+done: +10 seconds ; skipped {n} seconds ; now at {t} ; intro skipped ; chapter {n}
+not: skip to main content ; next episode ; skip for now ; rewind 10 seconds ; forward message ; next track
+
+## go back {n} seconds in {x}
+say: what did she just say ; I missed that bit ; play that last line again ; I dozed off, take me back ; wind it back to {t} ; let me hear that once more ; I didn't catch the name ; sorry, I was talking, run that again ; back up a few seconds ; rewind {x} a little ; say that again ; to the start of {x} again
+label: rewind ; back 10 seconds ; skip back ; -10 ; -15 ; rewind 10 seconds ; back 15 seconds ; replay 10 seconds ; skip backward ; jump back ; seek back ; go back 30 seconds ; rewind 30 seconds ; start over ; watch from start ; replay ; restart ; go back 10 seconds ; seek backwards
+kept: player ; now playing ; playback controls ; chapters ; timeline ; video ; progress bar
+done: -10 seconds ; back {n} seconds ; now at {t} ; starting from the beginning
+not: previous episode ; previous track ; back ; previous page ; undo ; reset
+
+## play {x} next
+say: {x} should come after this one ; when this song is over I want {x} ; {x} straight after this ; bump {x} to the front of the queue ; then {x}, before anything else ; {x} gets to go first after this ; once this finishes, on with {x} ; squeeze {x} in before the rest ; let {x} be the next one ; the kids want {x} right after this ; don't stop this, but {x} is up after it ; follow this up with {x}
+label: play next ; play after this ; play this next ; queue next ; up next ; add next ; next in queue ; play it next ; watch next ; move to top of queue ; insert next ; play after current track ; add to top of queue ; put next in line ; play right after ; next in line ; add to front of queue ; set as next track ; play next in queue
+kept: more options ; song menu ; three dots ; search results ; album ; queue ; playlist ; up next
+done: playing next ; {x} will play next ; added to play next ; coming up next ; {x} is up next
+not: next ; add to queue ; play now ; clear queue ; next track ; play last
+
+## add {x} to the queue
+say: {x} can come on later ; line up {x} ; after all these I'd like {x} ; {x} as well, whenever it's its turn ; stack {x} behind the others ; have {x} waiting ; I don't want to stop this, but {x} later ; get {x} in line ; {x} for later tonight ; tack {x} on at the end ; can the party hear {x} at some point ; keep it coming with {x}
+label: add to queue ; queue ; add to up next ; play last ; play later ; + queue ; queue song ; add to play queue ; queue it ; put in queue ; add to end of queue ; line up ; enqueue ; add to now playing ; queue episode ; add all to queue ; queue up ; add to waiting list
+kept: more options ; song menu ; three dots ; search results ; album ; episodes ; queue
+done: added to queue ; {x} added to your queue ; in the queue ; 1 song queued ; {n} songs in the queue
+not: clear queue ; remove from queue ; play next ; play now ; join the queue ; add to playlist
+
+## add {x} to the playlist {y}
+say: {x} belongs on {y} ; {x} would go well with {y} ; this song is perfect for {y} ; get {x} onto {y} ; chuck {x} in {y} ; {y} needs {x} ; keep this track in {y} ; {x} is one for {y} ; the whole album {x} can go on {y} ; drop this one into {y} ; we want to dance to {x}, so on {y} with it ; {y} isn't complete without {x}
+label: add to playlist ; save to playlist ; add to a playlist ; add to {y} ; save ; add to mix ; add song ; add songs ; add this song ; put on playlist ; save to ; add to other playlist ; add track ; choose playlist ; add to my playlists ; add to this playlist ; add episode ; add music ; add to mixtape
+kept: more options ; song menu ; three dots ; now playing ; album ; playlists ; library ; search results
+form: {y} = playlist, choose a playlist, find a playlist, add to ; {x} = song, track, search for songs or episodes
+then: add ; done ; save ; ok ; add anyway
+done: added to {y} ; saved to {y} ; added to playlist ; {x} is now on {y} ; 1 song added
+not: remove from this playlist ; add to queue ; delete playlist ; follow playlist ; new playlist ; make public
+
+## take {x} off the playlist {y}
+say: {x} doesn't fit on {y} ; I'm fed up with {x}, get it off {y} ; no more {x} on {y} ; {x} ruins the mood on {y} ; {y} is better without {x} ; who put {x} on {y}, get rid of it ; {x} is on {y} twice ; lose {x} from {y} ; kick {x} out of {y} ; we don't want {x} at the party, off {y} with it ; every time {x} comes up in {y} I skip it ; {x} has outstayed its welcome on {y}
+label: remove from this playlist ; remove from playlist ; remove ; remove song ; remove track ; delete from playlist ; take off playlist ; remove from {y} ; take off ; remove from list ; remove this song ; delete track ; remove episode ; remove video ; remove from mix ; delete from this list ; minus ; remove from this list ; remove selected
+kept: playlist ; edit playlist ; song menu ; more options ; three dots ; my playlists ; library
+then: remove ; yes, remove ; done ; save ; confirm
+done: removed from {y} ; removed from playlist ; {x} is no longer on {y} ; 1 song removed ; playlist updated
+not: delete playlist ; remove all songs ; clear playlist ; remove from library ; remove download ; unfollow playlist
+
+## make a playlist called {x}
+say: I need some songs for {x} ; let's collect music for {x} ; put together some tunes for {x} ; a mixtape for {x} would be nice ; I want my own list of songs, {x} ; somewhere to gather my running songs ; we need music for the wedding, call it {x} ; I'm starting a collection of songs named {x} ; a new list for the car ride, please ; can we have a party mix named {x} ; the choir pieces should all be together under {x} ; the gym class needs its own set of tunes, {x}
+label: new playlist ; create playlist ; make a playlist ; create a playlist ; add playlist ; create new playlist ; start a playlist ; + new playlist ; make a mix ; new mix ; build a playlist ; create ; create your first playlist ; new list ; start a mixtape ; create mix ; new collection ; add new playlist
+kept: library ; playlists ; my music ; your library ; add to playlist ; side menu ; collection
+form: {x} = name, playlist name, title, give your playlist a name ; {q} = description, add an optional description ; {y} = privacy, who can see it
+then: create ; save ; done ; ok
+done: playlist created ; {x} created ; your playlist is ready ; now add some songs ; let's find something for your playlist
+not: delete playlist ; import playlist ; share playlist ; edit playlist ; new playlist folder
+
+## like {x}
+say: I love {x} ; {x} is great ; {x} is a keeper ; {x} made me smile, let them know ; I'm a fan of {x} ; {x} deserves a heart ; thumbs up for {x} ; more songs like {x}, please ; show {p} that I enjoyed {x} ; a big fat heart for {x} ; yes, {x}, that's my kind of thing ; cute, {x}, let {p} know I think so
+label: like ; love ; heart ; thumbs up ; I like this ; like this video ; like post ; love this ; add to liked songs ; give it a heart ; like this ; love it ; I like it ; save to liked songs ; favourite ; favorite ; kudos ; applaud ; clap ; cheer
+kept: player ; now playing ; below the video ; feed ; post ; song menu ; comments ; photo page
+done: liked ; you like this ; added to liked songs ; you and {n} others like this ; we'll show you more like this
+not: dislike ; unlike ; share ; follow ; report ; subscribe
+
+## dislike {x}
+say: {x} is rubbish ; I can't stand {x} ; I never want to hear {x} again ; thumbs down for {x} ; {x} isn't my thing ; don't give me stuff like {x} ; spare me {x} ; {x} is awful, show me less of that ; not a fan of {x} ; ugh, {x}, no thanks ; {x} is garbage ; why do they always offer me {x}
+label: dislike ; thumbs down ; I don't like this ; not for me ; not interested ; don't recommend this ; fewer like this ; show less like this ; less of this ; not my taste ; don't play this again ; never play again ; show fewer posts like this ; not a fan ; don't suggest again ; I dislike this ; don't show me this ; hide this song ; less like this
+kept: player ; now playing ; below the video ; feed ; song menu ; more options ; recommendations
+done: disliked ; we'll show you less like this ; you won't hear this again ; feedback noted ; thanks, we'll recommend fewer like this
+not: like ; report ; block channel ; unfollow ; don't recommend channel ; unsubscribe
+
+## turn on the subtitles in {x}
+say: I can't follow what they're saying in {x} ; {x} with the words underneath ; I'm hard of hearing ; words on the screen, please ; I want to read along with {x} ; they mumble, can I have text ; {x} in the original with {y} text below ; no sound on the train, so I need to read it ; the accents in {x} are hard to follow ; I need {y} subs for {x} ; put captions on ; what are they singing, show me the words
+label: subtitles ; captions ; cc ; closed captions ; turn on captions ; turn on subtitles ; subtitles/cc ; subs ; audio and subtitles ; show subtitles ; subtitles on ; closed captioning ; show captions ; live captions ; subtitles for the hard of hearing ; sdh ; auto-generated captions ; subtitle language ; enable captions ; captions on
+kept: player ; settings ; audio and subtitles ; speech bubble ; gear ; playback controls ; accessibility ; languages
+form: {y} = subtitle language, language, subtitles
+then: apply ; done ; save
+done: subtitles on ; captions on ; captions are on ; subtitles: {y} ; {y} (auto-generated)
+not: subtitles off ; turn off captions ; upload subtitles ; app language ; audio language ; report captions
+
+## turn off the subtitles in {x}
+say: the words are in the way ; I understand {x} fine without the text ; get rid of the writing at the bottom ; no captions, thanks ; why is there text all over {x} ; I don't need to read along ; lose the subs ; the text covers half the picture ; those captions are distracting ; I'm practising my Spanish, no reading along ; {x} without the words below ; the captions lag behind, I'd rather do without
+label: subtitles off ; captions off ; turn off captions ; turn off subtitles ; off ; cc ; hide subtitles ; no subtitles ; disable captions ; none ; hide captions ; closed captions off ; switch off subtitles ; remove subtitles ; disable subtitles ; without subtitles ; captions: on ; subtitles
+kept: player ; settings ; audio and subtitles ; speech bubble ; gear ; playback controls ; accessibility
+done: subtitles off ; captions off ; captions are off ; subtitles: none ; subtitles turned off
+not: turn on captions ; mute ; delete subtitles ; turn off sound ; download subtitles ; edit subtitles
+
+## change the audio language of {x} to {y}
+say: {x} in {y}, please ; I don't understand a word of {x}, have it in {y} ; can we hear {x} in {y} ; the kids want {x} in {y} ; the original, not the dubbed one ; why are they all speaking {y} ; I'd rather have the real voices ; switch {x} over to {y} ; have they got {x} spoken in {y} ; {y} voices for {x} ; granny only speaks {y}, so {x} in {y} for her ; I'd like the original soundtrack for {x}
+label: audio ; audio language ; audio track ; language ; audio and subtitles ; change audio ; spoken language ; dubbed ; original audio ; {y} (original) ; audio tracks ; original version ; languages ; voice language ; soundtrack ; available languages ; dubbed version ; switch language ; {y} audio ; dub
+kept: player ; settings ; audio and subtitles ; speech bubble ; gear ; languages ; playback controls ; episode details
+form: {y} = audio, audio language, language, audio track
+then: apply ; done ; save ; ok
+done: audio: {y} ; language changed ; audio language changed to {y} ; now playing in {y} ; {y} audio selected
+not: site language ; display language ; subtitle language ; app language ; change region ; audio quality
+
+## change the picture quality of {x} to {y}
+say: {x} is all blurry ; the picture keeps stuttering ; I want {x} nice and sharp ; {x} is eating up my data ; best picture you've got ; {x} in HD ; it looks as if it was filmed through a sock ; it stops and loads all the time ; {x} in {y} quality, please ; our internet out here is slow, make {x} lighter ; pixels everywhere, can it be crisper ; lower the resolution so {x} stops freezing
+label: quality ; video quality ; resolution ; hd ; 1080p ; 720p ; auto ; 4k ; picture quality ; streaming quality ; higher picture quality ; data saver ; playback quality ; 480p ; best available ; stream quality ; low data mode ; high definition ; standard definition ; change quality
+kept: player ; settings ; gear ; player settings ; playback settings ; data usage ; video menu
+form: {y} = quality, resolution, streaming quality, data usage
+then: apply ; save ; done
+done: quality changed ; playing in {y} ; quality: {y} ; streaming in HD ; now in high definition
+not: upgrade plan ; upgrade to premium ; print quality ; buy in HD ; report a video problem
+
+## show {x} in full screen
+say: {x} is tiny, make it bigger ; blow {x} up ; I want to see {x} large ; get rid of everything around {x} ; use the whole monitor for {x} ; {x} as big as it gets ; I can hardly see {x} ; cinema mode for {x} ; {x} should fill the screen ; {x} big, nothing else ; I haven't got my glasses, make {x} huge ; the back row of the class can't see {x}
+label: full screen ; fullscreen ; enter full screen ; expand ; maximise ; maximize ; enlarge ; view full screen ; full screen mode ; theatre mode ; theater mode ; cinema mode ; full view ; go full screen ; open full screen ; view larger ; full window ; toggle full screen ; view full size
+kept: player ; video ; playback controls ; photo viewer ; toolbar ; view menu ; picture ; map
+done: press esc to exit full screen ; exit full screen ; full screen on ; to leave full screen, press esc
+not: exit full screen ; minimise ; picture in picture ; pop out ; close ; zoom out
+
+## continue watching {x}
+say: where was I in {x} ; pick up {x} where I left off ; let's finish {x} ; we fell asleep halfway through {x} ; back to {x} ; I only saw half of {x} ; carry on with {x} ; the rest of {x}, please ; I still have a bit of {x} left ; which episode of {x} were we on ; I never got to the end of {x} ; on with {x}, same place as last night
+label: continue watching ; resume ; continue ; resume watching ; carry on watching ; keep watching ; pick up where you left off ; resume playback ; continue listening ; watch the rest ; resume from {t} ; play from {t} ; continue playing ; resume episode ; jump back in ; finish watching ; continue where you left off ; continue series ; still watching
+kept: home ; continue watching ; recently watched ; my list ; history ; my shows ; keep watching ; jump back in
+done: resuming from {t} ; playing from where you left off ; welcome back ; {n} minutes left ; now playing {x}
+not: start over ; play from the beginning ; remove from continue watching ; mark as watched ; restart ; clear watch history
+
+## put {x} on the watch list
+say: I'd like to see {x} some time ; {x} sounds good, maybe at the weekend ; don't let me forget {x} ; {x} for a rainy day ; {p} told me about {x}, keep it for later ; no time now, but I want to watch {x} ; {x} is on my to-watch pile ; we should watch {x} one evening ; remember {x} for movie night ; {x} for the long flight ; everyone's talking about {x}, I'll need to see it ; {x} isn't out yet, but I want to catch it
+label: add to watchlist ; add to my list ; watch later ; save to watch later ; my list ; + my list ; add to list ; save for later ; watchlist ; + watchlist ; add to watch list ; want to watch ; save ; bookmark ; plan to watch ; I want to see this ; listen later ; to watch ; remind me
+kept: film page ; details ; home ; search results ; my list ; more options ; recommendations ; coming soon
+done: added to your watchlist ; added to my list ; saved to watch later ; {x} is on your list ; in my list
+not: remove from my list ; watch now ; rent ; buy ; download ; share
+
+## mark {x} as watched
+say: I've seen {x} already ; {x} was on telly last week, saw it there ; I know {x}, stop offering it ; we finished {x} at {p}'s place ; saw {x} at the cinema ; I saw {x} years ago ; I already know how {x} ends ; episode {n} of {x}, seen ; heard {x} in the car already ; no need to show {x} as new ; {x} is done, what comes after it ; cross {x} off, saw it on the plane
+label: mark as watched ; mark watched ; watched ; seen it ; I've seen this ; already seen ; mark as seen ; seen ; mark as played ; already watched ; add to watched ; log film ; mark episode as watched ; mark season as watched ; I've watched this ; mark as finished ; set as watched ; tick as watched
+kept: episodes ; more options ; film page ; season ; watchlist ; continue watching ; my shows ; three dots
+done: marked as watched ; watched ; added to your watched films ; you've seen {x} ; season {n} complete
+not: mark as unwatched ; mark all as watched ; remove from history ; watch now ; delete ; rate
+
+## set a sleep timer for {n} minutes
+say: I'm off to bed, turn it off in {n} minutes ; stop when I've nodded off ; switch off after this episode ; I always fall asleep to this ; let it run for {n} minutes, then quiet ; it shouldn't play all night ; stop playing at {t} ; the kids may listen for half an hour, then lights out ; go quiet after this chapter ; {n} more minutes, then silence ; play something till I drop off ; my daughter listens in bed, it should stop by itself after {n} minutes
+label: sleep timer ; sleep ; set sleep timer ; stop after ; turn off after ; timer ; end of episode ; end of track ; end of chapter ; bedtime ; 30 minutes ; stop playing in ; stop audio in ; auto off ; off timer ; stop playback at ; sleep mode ; switch off in ; end of this episode ; bedtime timer
+kept: player ; now playing ; player settings ; more options ; moon ; three dots ; playback controls ; settings
+form: {n} = minutes, duration, stop after, custom time ; {t} = stop at, time
+then: start ; set ; done ; ok ; save
+done: sleep timer set ; playback will stop in {n} minutes ; your sleep timer is on ; stopping at the end of this episode ; good night
+not: turn off timer ; cancel sleep timer ; kitchen timer ; wake-up alarm ; bedtime reminder ; pause
+
+## cast {x} to {y}
+say: put {x} on the big screen ; I want {x} on the telly, not on my phone ; let's all watch {x} on {y} ; {x} should come out of the kitchen speaker ; throw {x} onto {y} ; play {x} through {y} ; the others can't see it on my laptop ; beam {x} to {y} ; use {y} for the sound ; get {x} up on the TV ; {x} in the living room, please ; the screen in the club room should show {x}
+label: cast ; cast to device ; play on tv ; connect to a device ; devices ; play on ; cast to tv ; watch on tv ; send to tv ; connect device ; available devices ; play to ; screen mirroring ; stream to device ; choose a device ; play on another screen ; connect to speaker ; speakers ; transfer playback ; cast to
+kept: player ; now playing ; devices ; playback controls ; more options ; video ; connected devices ; speaker menu
+form: {y} = device, select a device, available devices, cast to
+then: connect ; cast ; done ; start casting
+done: playing on {y} ; casting to {y} ; connected to {y} ; now showing on {y} ; listening on {y}
+not: stop casting ; disconnect ; forget device ; remove device ; log out of all devices ; buy a device
+
+## upload the photos of {x}
+say: my holiday pictures should be in here ; get the pictures off my phone onto this ; I took some snaps of {x} ; here are the photos from {x} ; put the {x} pics up in {y} ; I've got {n} pictures for you ; grandma wants to see the photos of {x} ; bring in my pictures from the camera ; I'd like to show everyone the {x} photos ; all the shots from {d} need to go online ; the club page needs our photos of {x} ; back up my snaps of {x}
+label: upload ; upload photos ; add photos ; add pictures ; import ; choose files ; browse ; select photos ; choose photos ; add images ; upload images ; drag photos here ; upload from computer ; import photos ; upload pictures ; select files ; add from device ; add photos/videos ; drop files to upload ; send us your photos
+kept: photos ; gallery ; album ; my photos ; media ; toolbar ; create ; pictures ; plus button
+form: {x} = files, photos, choose files ; {y} = album, add to album, folder ; {q} = caption, description
+then: upload ; open ; done ; start upload ; add ; save
+done: upload complete ; {n} photos uploaded ; {n} items added ; your photos are in ; all done, {n} pictures added ; backup complete
+not: download ; delete ; free up space ; change profile picture ; order prints ; change cover photo
+
+## make an album called {x}
+say: I want the {x} pictures together in one place ; everything from {x} in one album ; the {x} photos deserve their own place ; somewhere for all the pictures of {p} ; bundle up the pictures from {d} ; can the {x} photos have their own page ; gather the best shots of {x} ; our snaps from {x} are all over the place, collect them ; start something for the {x} pictures ; an album just for {p}'s first year ; I'd like a place for photos of the garden, name it {x} ; the school fete photos should be findable under {x}
+label: create album ; new album ; add album ; make an album ; create new album ; + album ; start an album ; create ; new gallery ; create gallery ; + new album ; create photo album ; new collection ; new photo album ; start a new album ; add gallery ; create an album ; add to a new album
+kept: albums ; photos ; library ; gallery ; my photos ; collections ; create ; plus button
+form: {x} = album title, title, name, album name, add a title, untitled album ; {q} = description, add a description ; {d} = date ; {y} = location, place
+then: create ; save ; done ; add photos ; create album
+done: album created ; {x} created ; your album is ready ; this album is empty, add photos ; new album {x}
+not: delete album ; create a shared album ; share album ; order photo book ; edit album ; create movie
+
+## add {x} to the album {y}
+say: {x} goes in {y} ; the pictures of {x} belong in {y} ; {y} is missing {x} ; stick {x} in the {y} album ; {x} is a nice one for {y} ; the best ones should be in {y} ; sort {x} in with the {y} ones ; I want {x} to show up in {y} ; {p} should find {x} in {y} ; file {x} under {y} ; pop these snaps into {y} ; {x} was taken on the same day, so {y}
+label: add to album ; add to ; add to existing album ; add photos ; save to album ; put in album ; add to {y} ; add photos to album ; choose album ; add to shared album ; add to gallery ; copy to album ; select photos ; add items ; add to collection ; organize ; organise ; add to an album ; include in album
+kept: photo menu ; more options ; three dots ; selected photos ; plus button ; album ; toolbar ; share menu
+form: {y} = album, choose album, select album, search albums
+then: add ; done ; save ; ok
+done: added to {y} ; {n} photos added to {y} ; 1 item added to album ; saved to album ; {y} updated
+not: remove from album ; new album ; move to bin ; delete ; set as album cover ; move to locked folder
+
+## take {x} out of the album {y}
+say: {x} shouldn't be in {y} ; {x} doesn't belong with the {y} pictures ; I look dreadful in {x}, not in {y} please ; {y} without {x} ; keep {x}, but not in {y} ; {x} slipped into {y} by mistake ; weed {x} out of {y} ; {x} is from a different holiday, out of {y} ; there are too many in {y}, drop {x} ; {p} doesn't want {x} shown in {y} ; {x} spoils {y} ; how did {x} get into {y}, it's got nothing to do with it
+label: remove from album ; remove ; take out of album ; remove photo ; remove from this album ; remove from {y} ; remove from gallery ; remove from shared album ; remove item ; take out ; remove from collection ; unlink from album ; remove photos ; delete from album ; remove selected ; exclude from album ; remove from set ; remove from folder
+kept: album ; photo menu ; more options ; three dots ; selected photos ; edit album ; toolbar
+then: remove ; yes, remove ; ok ; done ; confirm
+done: removed from album ; {x} removed from {y} ; 1 item removed ; the photo is still in your library ; {n} photos removed from the album
+not: delete photo ; delete album ; move to bin ; move to trash ; delete permanently ; leave album
+
+## write the caption {q} under {x}
+say: say who is in {x} ; under {x} it should say {q} ; people should know what {x} shows ; {x} needs a few words ; tell the story behind {x} ; put {q} below {x} ; there's no text with {x} yet ; describe {x} for the others ; explain {x} in a line ; {q}, that's what goes with {x} ; nobody will know where {x} was, so add {q} ; the names of everyone in {x} should be with it, {q}
+label: add a caption ; add caption ; write a caption ; caption ; add a description ; description ; edit caption ; add description ; say something about this photo ; add text ; image description ; alt text ; describe this photo ; edit description ; add details ; photo description ; write something ; add a note ; add a caption...
+kept: photo details ; info ; edit ; photo page ; album ; details ; photo menu ; more options
+form: {q} = caption, description, text, alt text, say something ; {x} = photo
+then: save ; done ; post ; update ; ok
+done: caption saved ; description updated ; caption added ; changes saved ; your text has been added
+not: delete caption ; add a comment ; closed captions ; turn on captions ; tag people ; share
+
+## change the title of the photo {x} to {y}
+say: {x} is a silly name for this picture ; this photo should be called {y} ; {x} still has that number for a name ; give {x} a proper name ; {y} would suit {x} better ; the picture is labelled wrong, it's {y} ; no one knows what {x} means, make it {y} ; it says {x} but it's really {y} ; let's name this one {y} ; the heading over {x} should be {y} ; I'd rather call {x} {y} ; the file is called {x}, which tells you nothing, {y} is better
+label: rename ; edit title ; change title ; title ; edit ; rename photo ; edit name ; change name ; add a title ; file name ; edit photo details ; photo title ; edit info ; edit details ; name this photo ; give it a title ; image title ; edit photo info ; rename file
+kept: photo details ; info ; edit ; photo page ; more options ; details ; three dots ; properties
+form: {y} = title, name, new name, file name, photo title
+then: save ; done ; rename ; ok ; update
+done: title changed ; renamed to {y} ; changes saved ; photo updated ; title updated
+not: delete ; rename album ; edit photo ; change cover photo ; change username ; name this person
+
+## change the date of the photo {x} to {d}
+say: {x} was taken on {d}, not today ; the camera clock was wrong ; {x} shows up in the wrong year ; {x} is an old picture from {d} ; the scan of {x} says today, but it's from {d} ; {x} is out of order in my timeline ; this one dates from {d} ; {x} belongs with the ones from {d} ; the day on {x} is wrong ; that was our wedding, {d} at {t} to be exact ; we forgot to set the camera, {x} was {d} ; granddad's old slides, {x} must be from about {d}
+label: edit date ; change date ; date ; edit date and time ; adjust date ; date taken ; change date and time ; edit date & time ; set date ; correct date ; adjust date and time ; taken on ; change date taken ; add a date ; shift dates ; photo date ; modify date ; edit time ; fix date
+kept: photo details ; info ; details ; edit ; more options ; properties ; photo page ; three dots
+form: {d} = date, date taken, taken on, day, new date ; {t} = time, time taken ; {y} = time zone
+then: save ; done ; ok ; apply ; update
+done: date changed ; date updated ; {x} now has the date {d} ; date and time saved ; moved to {d} in your timeline
+not: sort by date ; filter by date ; delete ; date added ; revert to original
+
+## change the place of the photo {x} to {y}
+say: {x} was taken in {y} ; that wasn't at home, it was {y} ; the map puts {x} in the wrong spot ; {x} has no place yet, we were in {y} ; this beach is in {y} ; {x} is from our trip to {y} ; it thinks {x} is somewhere else, it's {y} ; pin {x} to {y} ; I want to see {x} on the map at {y} ; {x} shows {y}, please note that ; it was at {y} that we took {x} ; no, not there, {x} was over in {y}
+label: edit location ; add location ; change location ; location ; add a place ; where was this taken? ; set location ; add to map ; place ; adjust location ; edit place ; tag location ; pin on map ; geotag ; change place ; place taken ; correct location ; choose a place ; add a location ; put on the map
+kept: photo details ; info ; details ; map ; edit ; photo page ; more options ; places
+form: {y} = location, place, search for a place, where was this taken?, address, town
+then: save ; done ; ok ; apply
+done: location added ; location updated ; {x} is now on the map at {y} ; place saved ; location changed to {y}
+not: remove location ; share my location ; turn on location ; change delivery location ; use my current location
+
+## say that {p} is in the photo {x}
+say: that's {p} in {x} ; the one on the left is {p} ; {x} shows {p} ; this face is {p} ; who's that in {x}, it's {p} ; {p} is the baby in {x} ; put {p}'s name on {x} ; that isn't my brother, it's {p} ; I recognise {p} in {x} ; {p} is standing at the back of {x} ; tag {p} in {x} ; the little girl next to me is {p}
+label: tag people ; add name ; tag ; who is this? ; add a name ; tag photo ; name this person ; tag someone ; tag a person ; add person ; who's this? ; people ; tag friends ; name ; label faces ; add tag ; identify person ; is this {p}? ; edit people
+kept: people ; faces ; photo details ; info ; people and pets ; photo page ; more options ; details ; albums
+form: {p} = name, who is this?, add a name, type a name, search for people
+then: done ; save ; tag ; ok ; done tagging ; yes
+done: {p} tagged ; name saved ; you tagged {p} ; with {p} ; we'll recognise {p} next time ; person added
+not: remove tag ; hide person ; untag ; invite people ; report photo ; share with {p}
+
+## mark the photo {x} as a favourite
+say: {x} is the best picture of all ; I love this shot of {x} ; {x} is one for the wall ; I want to find {x} again quickly ; {x} gets a star ; out of all of these, {x} ; {x} is gorgeous, keep it handy ; that one's lovely, star it ; {x} goes with my best pictures ; this one of {p} is precious ; a heart on {x} please, so I spot it ; if I could only keep one, it'd be {x}
+label: favourite ; favorite ; add to favourites ; add to favorites ; star ; heart ; mark as favourite ; mark as favorite ; like ; love ; add star ; pick ; flag ; save to favourites ; mark as best ; add to favourite photos ; love this photo ; fave
+kept: photo viewer ; photo menu ; toolbar ; more options ; favourites ; favorites ; photo page
+done: added to favourites ; added to favorites ; marked as favourite ; starred ; {x} is in your favourites
+not: remove from favourites ; unfavourite ; delete ; set as profile picture ; set as wallpaper ; share
+
+## hide the photo {x}
+say: nobody needs to see {x} ; I don't want {x} popping up ; keep {x} out of sight ; {x} is private ; the kids shouldn't stumble over {x} ; I don't want to be reminded of {x} ; {x} makes me sad, put it away ; don't delete {x}, just don't show it ; {x} is embarrassing, tuck it away ; leave {x} out of the main view ; {x} is only a receipt, not with my photos please ; my mother-in-law is looking through my pictures, {x} had better not be there
+label: hide ; hide photo ; archive ; move to archive ; hide from photos ; move to hidden ; hide from timeline ; move to locked folder ; hide this photo ; make private ; only me ; hide from gallery ; hide picture ; don't show in feed ; hide from view ; hide from memories ; move to private album ; hide from others ; make invisible
+kept: photo menu ; more options ; three dots ; selected photos ; privacy ; photo page ; share menu
+then: hide ; hide photo ; archive ; ok ; confirm ; move
+done: photo hidden ; moved to archive ; archived ; this photo is hidden ; moved to your hidden album ; only you can see this
+not: delete ; move to bin ; unhide ; report photo ; delete permanently ; remove from album
+
+## crop {x}
+say: cut off the edge of {x} ; there's too much sky in {x} ; get that stranger out of the side of {x} ; just the face from {x} ; {x} should be square ; I only want the middle of {x} ; the finger in the corner of {x} must go ; {x} has a lot of empty wall ; take a bit off the left of {x} ; tighter around {p}, please ; you see too much of the table in {x} ; trim {x}
+label: crop ; crop photo ; crop image ; trim ; resize ; cut ; crop and rotate ; adjust crop ; crop picture ; aspect ratio ; square ; straighten ; select area ; crop tool ; crop & straighten ; edit photo ; edit image ; reframe ; position and size ; free crop
+kept: edit ; photo editor ; tools ; adjust ; editing tools ; toolbar ; photo menu
+then: save ; apply ; done ; save copy ; ok ; crop
+done: photo cropped ; changes saved ; image updated ; photo saved ; saved as a copy
+not: delete ; revert ; compress ; discard changes ; rotate
+
+## rotate {x}
+say: {x} is lying on its side ; {x} is upside down ; I have to tilt my head to see {x} ; the right way up, please ; {x} is sideways ; {x} should be upright ; the scan came out the wrong way round ; {x} is standing on its head ; a quarter turn for {x} ; everyone in {x} is lying down, they were standing ; turn {x} round ; page {n} of {x} is the wrong way up
+label: rotate ; rotate left ; rotate right ; turn ; rotate 90 degrees ; rotate photo ; rotate image ; turn left ; turn right ; rotate clockwise ; rotate anticlockwise ; rotate counterclockwise ; turn photo ; rotate page ; rotate view ; rotate picture ; turn upright ; crop and rotate ; rotate by 90
+kept: edit ; photo editor ; tools ; toolbar ; photo viewer ; more options ; crop ; view menu
+then: save ; done ; apply ; save copy
+done: photo rotated ; rotated ; image saved ; changes saved ; photo updated
+not: flip ; mirror ; delete ; revert ; auto-rotate screen ; refresh
+
+## undo the edits to {x}
+say: I want the original {x} back ; {x} looked better before ; I've messed up {x} ; put {x} back to how it was ; all the filters off {x} ; those colours on {x} are horrible, forget it ; {x} the way the camera took it ; {x} without my changes ; I cropped too much off {x} ; start again with {x} ; that filter was a mistake ; go back to the untouched {x}
+label: revert ; revert to original ; undo edits ; reset ; restore original ; undo changes ; undo all ; undo ; reset photo ; remove edits ; revert changes ; reset all ; back to original ; discard edits ; remove filter ; reset image ; undo all edits ; restore original photo ; reset adjustments
+kept: edit ; photo editor ; more options ; toolbar ; photo menu ; history ; three dots
+then: revert ; revert to original ; reset ; yes, undo ; ok ; save
+done: reverted to original ; edits undone ; original restored ; changes removed ; photo reset
+not: save over original ; delete original ; delete ; save copy ; redo ; reset settings
+
+## show {x} as a slideshow
+say: let {x} run by themselves ; sit back and watch {x} ; {x} one after another, please ; I don't want to click through all of {x} ; a picture show of {x} for the family ; flick through {x} for me ; run the pictures from {x} at granny's party ; every few seconds the next picture ; all of {x} in a row on the big screen ; can {x} change by itself while we eat ; let everyone enjoy the {x} photos on the TV ; hands free, one picture of {x} at a time
+label: slideshow ; play slideshow ; start slideshow ; slide show ; play ; view slideshow ; present ; start presentation ; play all photos ; run slideshow ; auto play ; view as slideshow ; begin slideshow ; watch slideshow ; start show ; picture show ; play from start ; play photos
+kept: album ; photo viewer ; more options ; gallery ; three dots ; toolbar ; view menu ; photos
+done: slideshow started ; slideshow running ; photo {n} of {y} ; press esc to exit ; pause slideshow
+not: create movie ; stop slideshow ; order prints ; make a video ; share slideshow ; create animation
+
+## write a mail to {p}
+say: {p} should hear from me ; drop {p} a line ; tell {p} by e-mail that {q} ; I need to get in touch with {p} ; {p} is waiting for a message from me ; shoot {p} an email about {x} ; ask {p} by mail whether {q} ; I haven't written to {p} for ages ; a few lines to {p} about {x}, copy to {y} ; the landlord has to know about {x}, in writing ; kindly inform {p} that {q} ; e-mail {p} about {x}
+label: compose ; new email ; new message ; write ; new mail ; write email ; create email ; send email ; email ; write a message ; compose new ; new ; write mail ; e-mail {p} ; start a new message ; create message ; compose email ; + new ; write to {p}
+kept: inbox ; mail ; mailbox ; contacts ; side menu ; toolbar ; messages ; home
+form: {p} = to, recipient, send to, address ; {x} = subject, topic, about ; {q} = message, body, text, your message ; {y} = cc, copy to
+then: send ; send message ; send email ; send now
+done: message sent ; your message has been sent ; email sent ; sent ; thank you for your message
+not: reply ; forward ; discard draft ; new folder ; new meeting ; newsletter
+
+## answer the mail from {p}
+say: {p} is waiting for an answer ; write back to {p} ; get back to {p} about {x} ; tell {p} yes ; {p} asked me something in that mail ; I owe {p} an answer ; say {q} to {p}'s mail ; {p} wrote to me, respond with {q} ; {x} needs a response ; thank {p} for the mail about {x} ; let {p} know I got it and that {q} ; what {p} asked, the answer is {q}
+label: reply ; answer ; respond ; write back ; reply to sender ; reply to {p} ; write a reply ; click here to reply ; reply to this message ; send a reply ; reply to email ; quick reply ; reply by email ; write a response ; respond to message ; your reply ; answer message ; reply privately
+kept: inbox ; message ; open email ; toolbar ; below the message ; conversation ; more options ; messages
+form: {q} = message, reply, your reply, write your reply, body ; {y} = cc, copy to ; {p} = to
+then: send ; send reply ; reply ; send now
+done: reply sent ; message sent ; your reply has been sent ; you replied on {d} ; answered
+not: reply all ; forward ; delete ; archive ; mark as spam ; report
+
+## answer everyone on {x}
+say: all of them should get my answer ; everyone on {x} needs to know that {q} ; tell the whole lot that {q} ; not just {p}, everybody ; let the whole group know {q} ; all the parents on {x} should see this ; answer {x} so that no one is left out ; keep everybody in the loop on {x} ; say {q} to all who got {x} ; write back to the entire committee about {x} ; respond to everybody at once ; whoever was copied in on {x} gets the same answer
+label: reply all ; reply to all ; answer all ; respond to all ; reply to everyone ; reply to group ; write to all ; answer everyone ; send to all ; reply to all recipients ; message everyone ; reply to whole group ; respond to everyone ; answer the group ; reply-all ; reply to list ; reply to all participants ; answer to all ; post to group
+kept: inbox ; message ; open email ; toolbar ; more options ; three dots ; conversation ; below the message
+form: {q} = message, reply, body ; {y} = cc, add recipients
+then: send ; send to all ; reply all ; send anyway
+done: reply sent ; message sent ; sent to {n} people ; your reply has been sent to everyone ; sent to all recipients
+not: reply ; forward ; delete ; invite all ; mark all as read ; select all
+
+## forward {x} to {p}
+say: {p} should see {x} too ; pass {x} on to {p} ; {x} is really meant for {p} ; let {p} read {x} ; {x} might interest {p} ; {p} needs a copy of {x} ; {p} asked for that mail about {x} ; hand {x} on to {p} ; {p} never got {x} ; this one is for {p}, not me ; {x} came to me by mistake, it's {p}'s ; let {p} have {x}, with a note that {q}
+label: forward ; fwd ; forward message ; forward email ; pass on ; send on ; forward to ; send to someone else ; send a copy ; forward mail ; forward this email ; redirect ; share by email ; forward to {p} ; email to a friend ; send to a friend ; forward as attachment ; pass it on ; forward conversation
+kept: inbox ; message ; open email ; toolbar ; more options ; three dots ; below the message ; share menu
+form: {p} = to, recipient, forward to, send to ; {q} = message, add a note, comment
+then: send ; forward ; send now
+done: message forwarded ; forwarded ; message sent ; {x} has been passed on to {p} ; you forwarded this on {d}
+not: fast forward ; reply all ; reply ; forwarding settings ; forward all incoming mail ; next
+
+## send the mail to {p} later, on {d} at {t}
+say: {p} shouldn't get it before {d} ; it's midnight, {p} can have it in the morning ; hold the mail to {p} until {d} ; let it go out at {t} on {d} ; it's a surprise, not before {d} ; write it now, post it {d} ; {p} gets it on the birthday itself ; not now, {d} at {t} ; have it land in {p}'s inbox at {t} ; don't send it yet, wait until {t} ; time it for {d} ; it's Sunday, my boss needn't see it until Monday
+label: schedule send ; send later ; schedule ; schedule message ; send at ; schedule email ; delay send ; pick date and time ; send tomorrow morning ; schedule for later ; delayed delivery ; set date and time ; send on a date ; delay delivery ; choose when to send ; timed sending ; send at a specific time ; send on ; schedule delivery ; tomorrow morning
+kept: send menu ; compose ; new message ; arrow next to send ; more options ; options ; drafts ; scheduled
+form: {d} = date, day, send on, delivery date ; {t} = time, at
+then: schedule send ; schedule ; send later ; ok ; save ; confirm
+done: send scheduled ; scheduled for {d} at {t} ; message will be sent on {d} ; your email is scheduled ; waiting to be sent
+not: send ; send now ; cancel send ; schedule a meeting ; snooze ; remind me later
+
+## save the mail to {p} as a draft
+say: I'll finish the mail to {p} later ; don't send it to {p} yet ; keep what I've written so far ; I have to go, leave the mail to {p} as it is ; put the letter to {p} aside ; the mail to {p} isn't ready ; I want to sleep on it first ; hold on to my text for {p} ; half done, keep it ; just store it, no sending ; I'm missing a number for {p}'s mail, park it ; my train's here, I'll write the rest to {p} tonight
+label: save draft ; save as draft ; save ; save and close ; keep draft ; save for later ; store draft ; save to drafts ; finish later ; save and exit ; save & close ; save message ; continue later ; save without sending ; keep as draft ; save and finish later ; save unsent message ; store as draft ; leave and save
+kept: compose ; new message ; toolbar ; drafts ; more options ; send menu ; message form
+then: save ; yes, save ; save draft ; ok ; keep
+done: draft saved ; saved in drafts ; saved at {t} ; message saved as draft ; we've kept your draft
+not: discard draft ; delete draft ; discard ; don't save ; send ; save as template
+
+## attach {x} to the mail
+say: {x} has to go with it ; put {x} in the mail ; {p} needs the file {x} too ; I forgot to put {x} with it ; send {x} along ; {x} should be in there as well ; the letter is no use without {x} ; {p} asked for {x} as a PDF ; pop {x} in with the message ; there's no file with it yet, take {x} ; here's the scan of {x}, it belongs to the mail ; include {x}, please
+label: attach ; attach file ; attach files ; add attachment ; attachment ; paper clip ; insert file ; add file ; attachments ; include a file ; upload file ; browse ; add files ; attach a document ; choose file ; add a document ; insert photo ; attach from computer ; upload attachment ; attach photo
+kept: compose ; new message ; toolbar ; insert ; message form ; plus button ; contact form ; paper clip
+form: {x} = file, attachment, choose file, document
+then: open ; attach ; insert ; add ; upload ; done
+done: attached ; 1 attachment ; file attached ; {x} added ; upload complete ; {x} attached to your message
+not: remove attachment ; delete file ; download attachment ; save all attachments ; insert link ; insert signature
+
+## mark {x} as unread
+say: I haven't really read {x} yet ; {x} should be bold again ; I want to look at {x} again later ; pretend I haven't seen {x} ; leave {x} as new ; I opened {x} by accident ; {x} must not get lost among the read ones ; keep the dot on {x} ; I've only skimmed {x} ; act as if {x} had just come in ; my husband hasn't seen {x} yet, so keep it as new ; I clicked {x} but haven't got time for it now
+label: mark as unread ; mark unread ; unread ; set as unread ; mark as new ; keep as new ; mark as not read ; keep unread ; mark message as unread ; mark chat as unread ; set to unread ; mark as unseen ; flag as unread ; mark this as unread ; mark conversation as unread ; mark unread from here ; mark as unopened ; reset to unread
+kept: inbox ; message list ; toolbar ; more options ; three dots ; open email ; right-click menu ; messages
+done: marked as unread ; 1 conversation marked as unread ; message marked as unread ; {x} is unread again ; shown as new
+not: mark as read ; mark all as read ; show unread only ; delete ; archive ; mark as spam
+
+## mark {x} as read
+say: I know what's in {x} ; {x} doesn't need to stay bold ; I've seen {x} on my phone ; {x} has been read ; the little dot next to {x} should go ; nothing new in {x} for me ; stop showing {x} as new ; yes, yes, I've seen {x} ; {x} is old news ; {p} told me what's in {x}, no need to open it ; I got {x} by post as well ; tell the school I've seen {x}
+label: mark as read ; mark read ; read ; set as read ; mark message as read ; I've read this ; mark as seen ; dismiss ; mark as viewed ; set to read ; mark thread as read ; seen ; read and understood ; mark chat as read ; mark as opened ; acknowledge ; mark conversation as read ; mark topic as read ; confirm reading ; mark selected as read
+kept: inbox ; notifications ; message list ; toolbar ; more options ; bell ; unread ; messages ; noticeboard
+done: marked as read ; 1 message marked as read ; you have read this ; conversation marked as read ; read on {d}
+not: mark as unread ; mark all as read ; delete ; archive ; mark as spam ; turn off notifications
+
+## mark everything in {x} as read
+say: {n} new messages, and I don't care about any of them ; I've gone through all of {x} ; that's all old news in {x} ; get rid of that red number on {x} ; a clean slate in {x}, please ; I'm not going to read all that in {x} ; I was away for weeks, start {x} afresh ; no more bold lines in {x} ; the bell should stop showing a number ; clear the new ones in {x} in one go ; pretend I've read the whole of {x}
+label: mark all as read ; mark all read ; mark everything as read ; mark forum as read ; all read ; mark topics read ; mark all notifications as read ; mark all as seen ; mark folder as read ; set all to read ; catch up ; read all ; mark all messages as read ; mark board as read ; all seen ; mark all chats as read ; mark site read
+kept: notifications ; bell ; inbox ; forum ; messages ; unread ; folder menu ; activity ; news
+then: ok ; yes ; mark all as read ; confirm
+done: all caught up ; no new messages ; no unread notifications ; you're up to date ; {n} messages marked as read ; nothing new
+not: delete all ; clear all ; clear history ; archive all ; empty folder ; turn off notifications
+
+## mark {x} as spam
+say: {x} is junk ; I never signed up for {x} ; {x} looks like a scam ; stop {x} from landing in my inbox ; that's not a real prize, it's rubbish ; {x} is nothing but advertising ; who is sending me this crap ; {x} smells fishy ; I don't know these people, it's junk mail ; {x} is trying to trick me ; {x} belongs with the junk ; they want my bank details in {x}, that's fake
+label: report spam ; mark as spam ; spam ; junk ; mark as junk ; move to junk ; this is spam ; report junk ; move to spam ; report phishing ; report as spam ; junk email ; mark as phishing ; flag as spam ; unwanted mail ; report as junk ; block and report ; send to junk ; report suspicious message
+kept: inbox ; toolbar ; more options ; open email ; three dots ; message list ; right-click menu
+then: report spam ; report ; ok ; confirm ; yes
+done: marked as spam ; conversation reported as spam ; moved to junk ; thanks for reporting this ; moved to spam folder ; we'll put mails like this in junk from now on
+not: not spam ; not junk ; unsubscribe ; empty spam ; delete ; trust sender
+
+## take {x} out of the spam folder
+say: {x} isn't junk ; {x} landed in the wrong folder ; I was waiting for {x} and it was in spam ; that's a genuine mail from {p} ; {p} is no spammer ; why does {x} always end up in junk ; I want {x} in my normal inbox ; rescue {x} from the junk ; the school's mail got filtered out ; let mails from {p} through ; I know the sender of {x}, it's fine ; {p} swears they mailed me, it's probably sitting in junk
+label: not spam ; not junk ; report not spam ; this is not spam ; mark as not junk ; mark as safe ; move to inbox ; it's not spam ; mark as not spam ; trust sender ; safe sender ; mark as not phishing ; looks safe ; unspam ; it's not junk ; recover message ; always allow ; add to safe senders ; remove spam label
+kept: spam ; junk ; junk email ; spam folder ; toolbar ; open email ; more options ; message list
+then: move ; report not spam ; ok ; confirm ; move to inbox
+done: moved to inbox ; marked as not spam ; message moved back to inbox ; we'll let mails from {p} through ; conversation unmarked as spam ; {p} added to safe senders
+not: delete forever ; empty spam ; delete all spam messages now ; report phishing ; block sender ; unsubscribe
+
+## move {x} to the folder {y}
+say: {x} goes under {y} ; {x} is cluttering my inbox, {y} is the place ; keep {x} with the {y} stuff ; sort {x} into {y} ; I want to find {x} in {y} later ; tuck {x} away in {y} ; {x} belongs with the other {y} mails ; put the letters from {p} in {y} ; out of the inbox and into {y} with {x} ; {x} is in the wrong place, it's {y} material ; file {x} in {y} ; sweep everything about {x} into {y}
+label: move to ; move ; move to folder ; move to {y} ; folder ; file ; file in ; label as ; labels ; choose folder ; change folder ; put in folder ; file under ; move message ; sort into folder ; add label ; move conversation ; transfer to folder ; organise ; move here
+kept: inbox ; toolbar ; open email ; more options ; message list ; right-click menu ; folders ; selected messages ; files
+form: {y} = folder, move to, destination, search folders, label
+then: move ; ok ; move here ; done ; apply
+done: moved to {y} ; conversation moved to {y} ; 1 message moved ; {x} is now in {y} ; filed under {y}
+not: copy to ; new folder ; delete folder ; move to bin ; move to spam ; archive
+
+## make a folder called {x}
+say: I want a place for all my {x} stuff ; {x} needs its own drawer ; somewhere to keep the {x} papers ; put the things about {x} together ; my inbox is a mess, {x} should be separate ; inside {y} I need a spot just for {x} ; I'd like to keep {x} apart from the rest ; a new home for the {x} documents ; there's nowhere for the {x} files yet ; start a folder for {x} ; tax papers all over, give me one called {x} ; let's have a separate pile for {x}
+label: new folder ; create folder ; add folder ; create new folder ; + new folder ; make folder ; new label ; create new label ; add a folder ; create a folder ; new subfolder ; create subfolder ; new directory ; folder ; add label ; new ; create ; + folder
+kept: files ; folders ; my files ; side menu ; new ; mail ; documents ; toolbar ; right-click menu
+form: {x} = name, folder name, label name, untitled folder ; {y} = location, parent folder, nest under, inside
+then: create ; ok ; save ; done ; add
+done: folder created ; {x} created ; new folder {x} ; the folder is ready ; label created
+not: delete folder ; move to folder ; upload folder ; share folder ; rename folder ; download folder
+
+## block mails from {p}
+say: I never want to hear from {p} again ; no more mails from {p} ; {p} keeps pestering me ; {p} won't stop writing ; stop {p} from getting through ; my ex keeps e-mailing me, {p} ; whatever {p} sends, I don't want it ; put {p} on the blacklist ; how do I keep {p} out of my inbox ; shut the door on {p} ; {p} is a nuisance, turn everything from there away ; I've asked {p} to stop twice, now that's it
+label: block sender ; block ; block {p} ; block this sender ; add to blocked senders ; block contact ; blacklist ; reject sender ; block address ; block email address ; add to block list ; stop mail from this sender ; block messages from {p} ; ban sender ; always send to junk ; block user ; block this person ; block future emails ; add to blacklist
+kept: inbox ; open email ; more options ; three dots ; junk ; blocked senders ; mail settings ; right-click menu ; sender details
+form: {p} = email address, address, sender, who do you want to block?
+then: block ; ok ; confirm ; yes, block ; add ; save
+done: sender blocked ; {p} has been blocked ; you won't get mails from {p} any more ; future messages go to spam ; added to blocked senders
+not: unblock ; block and delete ; delete contact ; report phishing ; unsubscribe ; add to safe senders
+
+## snooze {x} until {d}
+say: {x} can wait till {d} ; not now, show me {x} again on {d} ; I'll deal with {x} at {t} ; I can't think about {x} today ; {x} is no use before {d} ; come back with {x} next week ; get {x} out of my face until {d} ; let {x} pop up again at {t} ; {x} later, I'm busy ; bring that mail back on {d} ; {x} after the holidays, please ; ping me about {x} once I'm back at my desk
+label: snooze ; remind me later ; later ; snooze until ; show later ; later today ; tomorrow ; next week ; this weekend ; pick date and time ; postpone ; remind me ; hide until ; come back later ; snooze email ; not now ; bring back later ; set aside ; ask me later ; in an hour
+kept: inbox ; toolbar ; open email ; more options ; message list ; notifications ; reminders ; snoozed
+form: {d} = date, day, snooze until ; {t} = time
+then: save ; snooze ; ok ; done ; set
+done: snoozed until {d} ; conversation snoozed ; we'll show it again on {d} ; back on {d} at {t} ; {x} comes back {d}
+not: unsnooze ; delete ; archive ; mute ; dismiss ; schedule send
+
+## take back the mail I just sent to {p}
+say: oh no, that went to the wrong {p} ; stop, that mail wasn't finished ; I didn't mean to send that to {p} ; quick, before {p} reads it ; I forgot the attachment, hold it ; {p} must not see that mail ; I pressed send too early ; can I pull back the mail to {p} ; wrong address, stop it ; that went to {p} by mistake ; unsend it, there's a mistake in it ; hang on, I wasn't done, don't let that mail go
+label: undo ; undo send ; recall this message ; unsend ; recall ; recall message ; cancel send ; cancel sending ; take back ; stop sending ; call back ; withdraw message ; unsend message ; retract ; recall email ; recall sent message ; stop delivery ; cancel scheduled send ; undo sending
+kept: sent ; sent items ; bottom of screen ; message sent notice ; open email ; more options ; outbox
+then: undo ; recall ; ok ; yes ; confirm
+done: sending undone ; message recalled ; message not sent ; your message is back in drafts ; send cancelled
+not: send again ; resend ; view message ; discard draft ; forward ; delete
+
+## set an out-of-office reply from {d} to {y}
+say: I'm on holiday from {d} to {y} ; tell people I'm away until {y} ; I won't read my mail next week ; anyone who writes before {y} should read {q} ; I'm back on {y}, let people know ; nobody should expect an answer from me before {y} ; I'm off sick, put a notice on my mail ; we're shut between {d} and {y}, tell whoever writes ; automatic answer while I'm on vacation ; I'm on maternity leave from {d}, everyone who mails should hear that ; while I'm gone {p} stands in for me ; gone fishing until {y}, whoever mails should get that back
+label: automatic replies ; out of office ; vacation responder ; auto-reply ; out of office message ; holiday reply ; vacation reply ; away message ; automatic reply ; turn on automatic replies ; set up auto-reply ; vacation responder on ; absence note ; autoresponder ; out-of-office assistant ; set away message ; holiday message ; vacation message ; auto response
+kept: settings ; mail settings ; general ; account ; preferences ; options ; status
+form: {d} = start, first day, from, start date ; {y} = end, last day, until, to, end date ; {x} = subject ; {q} = message, text, your reply
+then: save ; save changes ; turn on ; ok ; activate
+done: automatic replies are on ; your out of office is set ; vacation responder on ; changes saved ; people who write to you will get this message
+not: turn off automatic replies ; forwarding ; signature ; request time off ; report absence ; delete rule
+
+## send {p} the message {q}
+say: tell {p} {q} ; let {p} know {q} ; ask {p} if {q} ; text {p} that {q} ; ping {p} about {x} ; {p} ought to know {q} ; say hello to {p} from me ; {p} is waiting, I'm running late ; give {p} a shout about {x} ; I want to chat with {p} ; write {q} in the group ; have a word with {p} about {x}
+label: send message ; message ; new message ; new chat ; chat ; send ; write a message ; start chat ; send a message ; start a conversation ; type a message ; dm ; direct message ; private message ; contact ; message {p} ; chat with {p} ; new conversation ; send pm ; contact member
+kept: messages ; chats ; contacts ; profile ; direct messages ; inbox ; conversations ; members ; people
+form: {p} = to, name, who, search people, recipient ; {q} = message, type a message, your message, write something
+then: send ; send message ; post ; done
+done: sent ; delivered ; message sent ; seen ; just now ; your message has been sent
+not: call ; video call ; message everyone ; delete chat ; report ; broadcast
+
+## delete the message {x}
+say: I shouldn't have written {x} ; get rid of {x} before {p} sees it ; {x} went to the wrong chat ; oops, wrong group ; {x} was a mistake, make it vanish ; nobody should read {x} ; wipe {x} from the chat ; I regret {x} ; {x} was meant for someone else ; that picture I just sent has to go ; I want to take back what I said about {x} ; my kid was playing with the phone, that gibberish has to go
+label: delete ; delete message ; delete for everyone ; unsend ; remove ; remove message ; unsend message ; delete this message ; take back ; remove for everyone ; delete for all ; withdraw ; erase message ; remove for all ; retract message ; undo send ; delete selected ; delete my message ; recall message
+kept: message menu ; chat ; three dots ; conversation ; long press ; more options ; message options ; actions
+then: delete ; delete for everyone ; remove ; yes, delete ; unsend ; ok
+done: message deleted ; you deleted this message ; this message was deleted ; you unsent a message ; message removed
+not: delete for me ; remove for you ; delete chat ; clear chat ; delete account ; block
+
+## edit the message {x} to say {q}
+say: there's a typo in {x} ; I meant {q}, not {x} ; {x} should read {q} ; fix what I just wrote ; I wrote the wrong time, it's {t} ; spelling mistake in my last message ; that came out wrong, make it {q} ; swap {x} for {q} in my message ; I left a word out of {x} ; autocorrect got me again, it's {q} ; {x} isn't what I wanted to say, {q} is ; scratch that, it should have been {q}
+label: edit ; edit message ; change ; correct ; modify ; edit text ; edit sent message ; change message ; edit my message ; revise ; pencil ; edit last message ; amend ; correct message ; update message ; edit this message ; rewrite ; edit your message ; make a correction
+kept: message menu ; chat ; three dots ; conversation ; long press ; more options ; message options ; actions
+form: {q} = message, edit message, text
+then: save ; save changes ; done ; send ; update
+done: edited ; message edited ; changes saved ; message updated ; (edited)
+not: delete ; edit profile ; reply ; forward ; edit group ; clear chat
+
+## react with {y} to {x}
+say: give {x} a {y} ; a {y} for {x} ; a thumbs up is enough as an answer to {x} ; {x} made me laugh, let them see ; I don't want to write anything, just a heart ; put a {y} on {x} ; show {p} I've seen {x} ; clap for {x} ; {y} under {p}'s message ; a smiley on {x} will do ; no words needed for {x}, {y} says it all ; tell {p} nice one with a little {y}
+label: react ; add reaction ; reaction ; add emoji ; emoji ; reactions ; pick a reaction ; smiley ; choose emoji ; react to message ; like ; thumbs up ; heart ; laugh ; add a smiley ; emoji reaction ; react with emoji ; respond with emoji ; more reactions ; applaud
+kept: message menu ; chat ; below the message ; message ; post ; long press ; hover menu ; comments
+form: {y} = search emoji, emoji, reaction
+done: you reacted with {y} ; reaction added ; you reacted to {x} ; {y} 1
+not: remove reaction ; reply ; delete ; report ; unlike ; forward
+
+## mute the chat {x}
+say: {x} buzzes all day long ; {x} is driving me mad with its pings ; I don't need to hear about every message in {x} ; leave me in {x}, but quietly ; no more beeping from {x} ; silence {x} for {n} hours ; my phone never stops because of {x} ; peace and quiet from {x} until {d} ; {x} can write, just don't ring ; I'll read {x} when I feel like it ; stop {x} from bothering me at work ; the class chat {x} is doing my head in
+label: mute ; mute notifications ; mute chat ; mute conversation ; mute group ; silence ; turn off notifications ; notifications off ; mute for 8 hours ; mute for 1 hour ; mute always ; do not disturb ; hide alerts ; mute thread ; mute channel ; stop notifications ; mute until ; mute this chat ; mute for a week
+kept: chat settings ; chat menu ; group info ; three dots ; conversation ; notifications ; chats ; channel settings
+form: {n} = for how long, duration, mute for ; {d} = until
+then: mute ; ok ; save ; done
+done: chat muted ; notifications muted ; muted until {d} ; you won't get notifications from {x} ; {x} is muted
+not: unmute ; leave group ; block ; delete chat ; mute microphone ; pause all notifications
+
+## make a group called {x} with {p}
+say: {p} and the others and me in one chat ; I'd like to write to all of us at once ; one chat for the whole family ; a chat for the trip with {p} ; get {p} together in {x} ; we need a place to plan {x} ; put {p} in a chat named {x} ; bring everyone from the team into one chat ; let's open a chat for the neighbours ; set up a room for {x} ; the parents of the class need a chat, {x} ; start something for the {x} crowd
+label: new group ; create group ; new group chat ; start a group ; create a group ; group chat ; add group ; make a group ; + new group ; create new group ; new team ; create team ; new channel ; create channel ; set up a group ; new community ; start group chat ; create room ; new circle ; found a group
+kept: chats ; messages ; groups ; contacts ; new chat ; my groups ; plus button ; teams ; side menu
+form: {x} = group name, name, subject, title, channel name ; {p} = members, add participants, add people, invite, who to add ; {q} = description, about ; {y} = privacy, who can join
+then: next ; create ; done ; create group ; save
+done: group created ; {x} created ; you created the group {x} ; you added {p} ; your group is ready
+not: join group ; leave group ; delete group ; find groups ; group settings ; group booking
+
+## ask the others the question {q}
+say: does anyone know {q} ; can somebody tell me {q} ; I'm stuck with {x}, maybe someone can help ; has anyone here tried {x} ; what do people think about {x} ; I'd like some advice on {x} ; put {q} to the group ; throw {q} out there ; see if anybody has an idea about {x} ; somebody in {y} is bound to know {q} ; somebody must have had this trouble with {x} ; I'd be grateful for tips on {x}
+label: ask a question ; new topic ; new thread ; start a new topic ; new post ; post a question ; new question ; ask ; create post ; start a discussion ; create topic ; post new thread ; start a thread ; ask the community ; new discussion ; write a post ; ask here ; start new conversation ; submit a question ; create new topic
+kept: forum ; community ; questions ; discussions ; message board ; help ; q&a ; noticeboard ; boards
+form: {x} = title, subject, topic, summary, headline ; {q} = question, body, message, details, description, what do you want to know? ; {y} = category, board, forum, tags, group
+then: post ; post your question ; submit ; publish ; ask ; create topic
+done: question posted ; your question has been published ; topic created ; your post is live ; thanks, your question is waiting for approval
+not: contact support ; answer ; edit question ; delete question ; search ; request a call
+
+## write the answer {q} to {x}
+say: I know the answer to {x} ; I can help with {x} ; {x}, that's easy, {q} ; tell them {q} about {x} ; {p} asked about {x}, I've had the same ; I'd say {q} to {x} ; let {p} know how I solved {x} ; I've got a tip for {x} ; they want to know {x}, it's {q} ; help {p} out with {x} ; nobody has replied to {x}, so {q} ; I went through the same with {x}, {q} fixed it
+label: answer ; write an answer ; post reply ; reply ; your answer ; add answer ; answer this question ; add an answer ; respond ; post answer ; quick reply ; reply to topic ; reply to thread ; write a reply ; add a reply ; I know the answer ; give an answer ; submit answer ; add a response ; I can answer this
+kept: question page ; topic ; thread ; below the question ; forum ; discussion ; questions ; end of thread
+form: {q} = answer, your answer, reply, message, body, write your answer here
+then: post your answer ; post reply ; submit ; post ; publish ; send
+done: answer posted ; your answer has been posted ; reply added ; thanks for your answer ; your reply is live ; thank you for helping
+not: add a comment ; ask a question ; quote ; report ; accept answer ; delete
+
+## write the comment {q} under {x}
+say: I want to say something about {x} ; my two cents on {x} ; tell {p} what I think of {x} ; congratulate {p} under {x} ; {q}, that's what I think about {x} ; leave a few words at {x} ; say {q} below {x} ; {x} deserves a remark ; I've got an opinion on {x} ; chip in on {x} ; let me add that {q} to {x} ; whoever wrote {x} should hear that {q}
+label: comment ; add a comment ; write a comment ; leave a comment ; post comment ; comments ; add comment ; join the discussion ; have your say ; join the conversation ; say something ; what do you think? ; reply ; leave a reply ; add your comment ; share your thoughts ; add a public comment ; add to the discussion ; post a comment
+kept: below the post ; comments ; post ; article ; feed ; photo page ; discussion ; video ; end of article
+form: {q} = comment, your comment, write a comment, message, text ; {p} = name, your name ; {y} = email, your email
+then: post ; post comment ; comment ; send ; submit ; publish
+done: comment posted ; your comment has been added ; your comment is awaiting moderation ; thanks for your comment ; comment added
+not: hide comments ; turn off comments ; report comment ; delete comment ; share ; sort comments
+
+## vote {x} up
+say: {x} is a good answer ; {x} helped me ; {x} deserves to be at the top ; I agree with {x} ; one point for {x} ; {x} is spot on ; {x} was really useful, show it ; more people should see {x} ; I'm with {p} on {x} ; plus one for {x} ; that solved it, give {x} a point ; that idea about {x} is excellent, I'm behind it
+label: upvote ; vote up ; +1 ; helpful ; up ; agree ; this was helpful ; useful ; mark as helpful ; thumbs up ; this answer is useful ; yes ; like ; up vote ; good answer ; recommend ; insightful ; arrow up ; give a point ; support this idea
+kept: answer ; next to the answer ; comments ; post ; question page ; reviews ; below the review ; thread ; ideas
+done: upvoted ; thanks for your feedback ; you found this helpful ; your vote has been counted ; {n} people found this helpful
+not: downvote ; this answer is not useful ; accept answer ; report ; flag ; share
+
+## vote {x} down
+say: {x} is plain wrong ; {x} doesn't help anybody ; that's a bad answer ; {x} should sink to the bottom ; I disagree with {x} ; minus one for {x} ; {x} is nonsense ; {x} doesn't answer the question ; nobody should follow the advice in {x} ; {x} was no use to me ; {x} is miles off the topic ; {x} is out of date, people shouldn't rely on it
+label: downvote ; vote down ; -1 ; not helpful ; down ; disagree ; unhelpful ; not useful ; thumbs down ; this answer is not useful ; no ; dislike ; down vote ; bad answer ; mark as unhelpful ; arrow down ; this did not help ; wrong ; doesn't answer the question
+kept: answer ; next to the answer ; comments ; post ; question page ; reviews ; below the review ; thread
+done: downvoted ; thanks for your feedback ; your vote has been counted ; vote saved ; we're sorry it didn't help
+not: upvote ; report ; flag ; delete ; block user ; hide
+
+## accept the answer {x}
+say: {x} solved it ; {x} did the trick ; {p}'s tip worked ; my question is settled, thanks to {x} ; {x} is the right one ; tell everyone {x} is the solution ; it works now, {p} was right ; {x} was what I was looking for ; no more answers needed, {x} works ; that's the one, {x} ; I went with {x} in the end and it's fixed ; case closed, {x} nailed it
+label: accept answer ; accept ; mark as solution ; accept as solution ; best answer ; mark as best answer ; solved ; mark as solved ; this solved my problem ; mark as answer ; choose as best answer ; this answered my question ; tick ; accept this answer ; correct answer ; pick as solution ; set as solution ; select as best answer ; mark as correct
+kept: my questions ; question page ; next to the answer ; answers ; below the answer ; thread ; my topics ; answer menu
+then: accept ; yes ; confirm ; ok
+done: answer accepted ; marked as solution ; solved ; you accepted this answer ; thanks, this topic is now solved ; best answer chosen
+not: accept cookies ; upvote ; unaccept ; close question ; reject ; report
+
+## edit the post {x}
+say: I made a mistake in {x} ; something needs adding to {x} ; {x} isn't right any more ; correct the typo in {x} ; put an update in {x} ; {x} should say {q} ; I forgot to mention something in {x} ; the date in {x} is wrong ; reword {x} ; take that sentence out of {x} ; {x} needs fixing ; the price in {x} has changed, it's {m} now
+label: edit ; edit post ; edit your post ; modify ; change ; edit message ; edit topic ; edit this post ; edit question ; edit answer ; edit comment ; pencil ; update post ; improve question ; amend ; correct ; revise ; edit article ; edit entry ; edit my post
+kept: my posts ; post menu ; three dots ; below the post ; more options ; my profile ; my topics ; thread
+form: {q} = text, body, message, what's on your mind?, content ; {x} = title, subject ; {y} = reason for editing, edit summary
+then: save ; save changes ; save edits ; update ; done ; publish
+done: post updated ; changes saved ; last edited just now ; your post has been edited ; edited
+not: delete post ; edit profile ; reply ; report ; edit history ; lock
+
+## delete the post {x}
+say: I don't want {x} up there any more ; {x} was a stupid idea ; the sofa's gone, {x} can come down ; take {x} down ; get {x} off the forum ; I posted {x} twice ; nobody needs to read {x} any longer ; I wish I'd never posted {x} ; {x} is out of date, away with it ; pull {x} ; the kittens are all taken, no need for {x} now ; {x} should vanish from my page
+label: delete ; delete post ; remove ; remove post ; delete topic ; delete thread ; take down ; delete comment ; delete this post ; delete my post ; move to trash ; move to bin ; delete question ; delete answer ; unpublish ; withdraw post ; delete entry ; bin ; delete ad
+kept: my posts ; post menu ; three dots ; below the post ; more options ; my profile ; timeline ; thread
+then: delete ; yes, delete ; remove ; confirm ; ok ; delete post
+done: post deleted ; your post has been removed ; post removed ; this post is no longer available ; moved to trash ; topic deleted
+not: edit ; hide post ; archive post ; report ; delete account ; leave group
+
+## share the post {x} with {p}
+say: {p} has to see {x} ; {x} would make {p} laugh ; show {x} to {p} ; {p} would love {x}, tell them {q} ; let {p} have the link to {x} ; {x} is just the thing for {p} ; {p} was asking about exactly this, {x} ; has {p} seen {x} yet ; pass {x} along to {p} ; {x} reminds me of {p}, they should get it ; my sister should read {x}, only her though ; I'd like {p} to know about {x}
+label: share ; send to ; send ; share with friends ; tell a friend ; forward ; copy link ; share this ; share post ; pass on ; share via ; send to a friend ; share article ; share by e-mail ; send in message ; share with {p} ; get link ; share link ; email this ; send as message
+kept: below the post ; post menu ; post ; article ; feed ; share menu ; three dots ; top of page
+form: {p} = to, send to, search people, who to ; {q} = message, say something about this, add a message
+then: send ; share ; done ; ok ; copy
+done: sent to {p} ; link copied ; shared with {p} ; sent ; your message has been sent
+not: repost ; share to feed ; share on my profile ; share publicly ; stop sharing ; report
+
+## repost {x} on my own page
+say: spread the word about {x} ; my friends should all read {x} ; pass {x} around ; {x} is worth telling others about ; get {x} out to everybody ; {x} should be on my own page too ; the whole village should hear about {x} ; {x} ought to reach as many people as possible ; all my followers need to see {x} ; I want {x} on my wall, with {q} ; there's a lost cat in {x}, let everybody know ; help {x} make the rounds
+label: repost ; share ; reblog ; share to feed ; share on my profile ; cross-post ; share now ; share post ; share publicly ; share to my page ; repost with your thoughts ; share to timeline ; share this ; repost this ; share with followers ; share with everyone ; spread the word ; share to group ; quote post ; share again
+kept: below the post ; post menu ; post ; feed ; share menu ; three dots ; article ; timeline
+form: {q} = message, say something about this, your thoughts, add a comment
+then: repost ; share ; post ; share now ; publish
+done: you reposted this ; shared to your feed ; your post has been shared ; reposted ; shared on your profile ; posted
+not: boost post ; promote ; undo repost ; send to a friend ; report ; delete
+
+## save the post {x}
+say: I want to read {x} again ; {x} is handy, keep it ; no time for {x} now, later ; don't let me lose {x} ; {x} for the weekend ; I'll need {x} when we paint the kitchen ; put a bookmark in {x} ; hold on to {x} ; I must come back to {x} ; stash {x} away ; {x} has a tip I'll want next spring ; where do I put {x} so I find it again
+label: save ; bookmark ; save post ; save for later ; add to bookmarks ; read later ; save to collection ; keep ; add to reading list ; save this post ; bookmark topic ; clip ; bookmark this ; favourite ; save article ; save thread ; add to saved items ; save link ; remember this
+kept: below the post ; post menu ; three dots ; article ; feed ; more options ; thread ; share menu
+done: saved ; post saved ; bookmarked ; added to your reading list ; you can find it under saved ; saved to your items
+not: unsave ; remove bookmark ; save changes ; share ; download ; save image
+
+## follow the topic {x}
+say: I want to know when there's something new about {x} ; keep me posted on {x} ; tell me when someone answers in {x} ; {x} interests me ; don't let me miss anything on {x} ; {x} is worth keeping an eye on ; more about {x} in my feed ; give me a shout when {x} gets a reply ; I'm curious how {x} goes on ; let me know if anything happens in {x} ; I've got the same trouble as in {x}, keep me updated ; ping me whenever there's movement in {x}
+label: follow ; subscribe ; watch ; follow topic ; follow this question ; watch topic ; notify me of replies ; subscribe to thread ; follow post ; get notifications ; watch thread ; track ; notify me ; turn on notifications ; follow discussion ; subscribe to topic ; email me when someone replies ; watch this topic ; follow this thread ; keep me updated
+kept: topic ; thread ; forum ; below the question ; top of thread ; topics ; question page ; more options ; discover
+done: following ; you are following this topic ; you will be notified of new replies ; subscribed ; watching ; we'll e-mail you when someone answers
+not: unfollow ; unsubscribe ; stop watching ; subscribe to newsletter ; report ; follow {p}
+
+## open a poll about {x}
+say: let's see what everyone thinks about {x} ; put {x} to the vote ; who wants what for {x} ; I need to know which day suits most people ; find a date for {x} that suits everybody ; the group should choose between {x} and {y} ; majority decides about {x} ; {x} or {y}, let them pick ; a show of hands on {x} ; we can't agree on {x}, everyone should have a say ; members should have until {d} to vote on {x} ; get everyone's opinion on {x}
+label: create poll ; new poll ; poll ; add poll ; start a poll ; create a poll ; start a vote ; new survey ; add a poll ; find a date ; create vote ; set up a poll ; create survey ; new vote ; propose dates ; make a poll ; ask the group ; start voting ; scheduling poll
+kept: chat ; group ; new post ; plus button ; forum ; compose ; attachments ; polls ; events
+form: {x} = question, ask a question, title, what do you want to ask? ; {y} = options, option 1, choices, answers, add option ; {d} = closing date, ends on, deadline, poll length
+then: create ; send ; post ; start poll ; done ; publish
+done: poll created ; your poll is live ; poll started ; waiting for votes ; share the link with your group ; 0 votes
+not: end poll ; delete poll ; close poll ; vote ; view results
+
+## vote for {x} in the poll {y}
+say: I'm for {x} ; {x} gets my vote ; I pick {x} in {y} ; put me down for {x} ; {x} suits me best ; my choice is {x} ; {d} works for me ; in {y} I'd go with {x} ; count me as {x} ; we'd rather have {x} ; I'm fine with {x} but not with the others ; a cross next to {x}, please
+label: vote ; cast your vote ; submit vote ; vote now ; vote for this ; take part ; have your say ; choose ; take the poll ; cast vote ; select ; take part in poll ; vote in poll ; choose an option ; send my vote ; my vote ; vote for {x} ; participate ; select an option ; give your opinion
+kept: poll ; chat ; group ; forum ; polls ; home ; events ; surveys ; side column
+form: {x} = option, your choice, choose one, select one or more ; {p} = your name, name
+then: vote ; submit ; send ; submit vote ; save ; confirm
+done: thanks for voting ; your vote has been counted ; you voted for {x} ; vote recorded ; {n} votes
+not: view results ; create poll ; remove vote ; end poll ; see who voted ; skip
+
+## renew the book {x}
+say: I haven't finished {x} yet ; {x} is due on {d} and I'm only halfway ; I need {x} for another two weeks ; can I hang on to {x} ; I want to keep {x} a bit longer ; {x} has to go back soon but I still need it ; another fortnight with {x} would be nice ; push back the return date of {x} ; I can't get to the library before {d} ; the kids still want {x} ; don't let {x} go overdue ; extend {x}, please
+label: renew ; renew item ; extend loan ; renew all ; extend ; renew loan ; renew selected ; renew now ; extend due date ; extend loan period ; renew this item ; renew book ; keep longer ; request renewal ; renew checked items ; renew online ; renew my books ; extend borrowing period ; prolong loan
+kept: my loans ; checked out ; my account ; borrowed items ; checkouts ; on loan ; my library ; current loans ; loans and renewals
+then: renew ; yes ; confirm ; ok ; renew selected items
+done: renewed ; new due date {d} ; your loan has been extended ; {x} is now due on {d} ; renewal successful ; renewed until {d}
+not: return ; renew membership ; renew library card ; reserve ; cancel hold ; pay fine
+
+## reserve the book {x}
+say: I'd like to read {x} next ; {x} is out, put me on the list ; somebody else has {x}, I want it after them ; can the library keep {x} for me ; I want to pick up {x} at {y} ; get {x} in for me ; {x} is always checked out ; I'm after {x}, is it in ; {x} for the book club, please ; have {x} put aside for me ; hold {x} for me ; I'd be glad if {x} were waiting at the desk
+label: reserve ; place hold ; request ; place a hold ; reserve this item ; hold ; put on hold ; request item ; reserve book ; place reservation ; make a reservation ; order ; request this title ; reserve it ; join the waiting list ; add to holds ; order from another branch ; order for pick-up ; hold this item ; reserve copy
+kept: catalogue ; catalog ; search results ; item page ; title details ; availability ; my library ; library search
+form: {y} = pickup location, pick-up branch, collect from, branch, library ; {d} = need by, not needed after, valid until
+then: place hold ; confirm ; submit ; reserve ; request ; ok
+done: hold placed ; your reservation has been placed ; you are number {n} in the queue ; {x} has been reserved ; we'll let you know when it's ready ; request successful
+not: cancel hold ; buy this book ; reserve a room ; reserve a computer ; suspend hold ; borrow
+
+## cancel the reservation of the book {x}
+say: I don't need {x} any more ; I bought {x} myself ; {p} lent me {x}, so never mind ; someone else can have {x} ; take me off the waiting list for {x} ; I won't be picking up {x} ; let the next one have {x} ; I've lost interest in {x} ; no need to hold {x} for me ; changed my mind about {x} ; I ordered {x} by mistake ; the book club has moved on, {x} can go to somebody else
+label: cancel hold ; cancel reservation ; cancel request ; remove hold ; delete reservation ; cancel ; cancel selected ; delete hold ; withdraw reservation ; remove reservation ; cancel selected holds ; don't need it any more ; cancel order ; release item ; give up my place ; remove ; no longer required ; cancel this hold
+kept: my holds ; my reservations ; requests ; my account ; on hold ; my library ; ready for collection ; waiting list
+then: yes, cancel ; confirm ; cancel hold ; ok ; yes
+done: hold cancelled ; hold canceled ; your reservation has been cancelled ; request removed ; {x} is no longer reserved for you ; 1 hold deleted
+not: suspend hold ; cancel membership ; delete account ; renew ; place hold ; cancel all
+
+## give {x} back
+say: I've finished {x}, the next reader can have it ; I'm done with {x} ; {x} can go back ; I don't want {x} to count against my limit ; finished {x} last night ; {x} wasn't for me, they can have it back ; we don't need the drill any more, take it back ; my loan of {x} is over ; {p} can have {x} back ; I've read {x} already ; hand {x} back to the library ; it's time {x} went home to the library
+label: return ; return early ; return item ; return now ; give back ; return title ; return to library ; return book ; return loan ; check in ; hand back ; end loan ; return this e-book ; return borrowed item ; return e-book ; mark as returned ; bring back ; early return
+kept: my loans ; checked out ; loans ; borrowed ; bookshelf ; my library ; on loan ; shelf
+then: return ; yes, return ; confirm ; ok ; return early
+done: returned ; thanks for returning {x} ; {x} has been returned ; item returned ; your loan has ended ; 1 title returned
+not: renew ; return to search ; returns policy ; return an order ; report as lost ; delete
+
+## change the pick-up branch of {x} to {y}
+say: I'd rather collect {x} in {y} ; {y} is closer to me ; I'll be in {y} that week ; the {y} library is on my way to work ; can {x} go to {y} ; I picked the wrong branch for {x}, it's {y} ; have {x} waiting at {y} ; we've moved, so {y} from now on ; not the main library, {y} please ; {y} has the longer opening hours, send {x} there ; {x} should be at {y} for me ; the bus doesn't go there any more, can I fetch {x} in {y}
+label: change pickup location ; change pick-up branch ; change branch ; edit hold ; change location ; change collection point ; update pickup location ; pickup location ; collect from ; change library ; edit pick-up location ; modify pickup library ; choose another branch ; change pick-up point ; preferred branch ; home branch ; pick up at ; edit request ; change where I collect ; switch branch
+kept: my holds ; my reservations ; hold details ; my account ; requests ; on hold ; preferences ; manage hold
+form: {y} = pickup location, branch, library, collect from, pick-up point
+then: save ; update ; change ; confirm ; ok ; submit
+done: pickup location changed ; you can collect {x} from {y} ; location updated ; your hold has been updated ; new pick-up branch {y}
+not: cancel hold ; delete hold ; suspend hold ; change address ; find a branch ; opening hours
+
+## suggest that the library buys {x}
+say: you haven't got {x}, could you get it ; {x} is missing from the shelves ; the library ought to have {x} ; I can't find {x} in the catalogue ; please buy {x} ; it'd be nice to have {x} in the library ; wouldn't {x} be something for you ; I'd love to borrow {x} but you don't stock it ; everyone's talking about {x}, get a copy ; {x} by {p} isn't here yet ; put {x} on the library's wish list ; our reading group would be glad if you stocked {x}
+label: suggest a purchase ; suggest a title ; purchase suggestion ; recommend a purchase ; suggest a book ; suggest an item ; request a purchase ; can't find it? suggest it ; recommend a title ; suggest for purchase ; new purchase suggestion ; request a book ; make a suggestion ; tell us what to buy ; suggest to library ; wish list ; book request ; recommend to library ; readers' suggestions
+kept: catalogue ; catalog ; my account ; services ; search results ; no results ; contact us ; suggestions ; my library
+form: {x} = title, book title, name of the item ; {p} = author, writer ; {q} = notes, comments, reason, why should we buy it? ; {y} = format, item type, isbn, publisher ; {d} = year, publication date
+then: submit ; send ; submit your suggestion ; suggest ; send suggestion
+done: suggestion submitted ; thank you for your suggestion ; we'll look into buying {x} ; your suggestion has been sent ; we'll let you know if we get it
+not: buy now ; recommend to a friend ; write a review ; suggest a correction ; donate books ; reserve
+
+## pay the library fine for {x}
+say: {x} came back late, what do I owe ; I owe the library {m} ; there's {m} on my library card ; my card is blocked because of a fine ; I was late with {x}, let's sort out the money ; clear my library debt ; I lost {x} and have to pay for it ; get rid of that late fee ; can I pay the {m} online instead of at the desk ; I want to borrow again, so the {m} has to go ; settle what's open for {x} ; what's the damage for {x}, I want it off my card
+label: pay fines ; pay fine ; pay now ; pay online ; fines ; pay charges ; pay fees ; pay late fee ; settle fees ; pay selected ; pay all fines ; pay outstanding charges ; pay balance ; overdue charges ; pay {m} ; pay overdue fees ; make a payment ; charges ; pay amount owed
+kept: my account ; fines ; fees ; charges ; my library ; fines and fees ; amount owed ; account balance
+form: {m} = amount, amount to pay ; {y} = payment method, pay with
+then: continue ; pay ; confirm ; pay now ; submit payment
+done: payment received ; your fines have been paid ; you owe nothing ; no outstanding charges ; thank you, your fees are settled
+not: donate ; dispute fine ; view payment history ; request fee waiver ; renew ; top up card
+
+## borrow the e-book {x}
+say: I want to read {x} on my tablet ; {x} for my e-reader, please ; can I have {x} straight away, as an e-book ; something to read tonight, {x} ; {x} on my phone for the journey ; is the digital copy of {x} free ; I'd like to listen to {x} in the car, from the library ; I'll take {x} out ; lend me {x} ; it's Sunday and the library's shut, but I want {x} ; the audiobook of {x} from the library, please ; let me have {x} for {n} days on my e-reader
+label: borrow ; borrow now ; check out ; borrow e-book ; borrow title ; get e-book ; read now ; borrow this book ; loan ; checkout ; borrow audiobook ; borrow for 14 days ; borrow for 21 days ; take out ; borrow this title ; instant loan ; borrow digital copy ; start loan ; borrow online
+kept: e-books ; digital library ; catalogue ; catalog ; search results ; item page ; audiobooks ; online library
+form: {n} = lending period, loan period, days, borrow for
+then: borrow ; confirm checkout ; confirm ; ok ; check out
+done: borrowed ; {x} is on your shelf ; you have borrowed {x} until {d} ; checked out ; your loan expires on {d}
+not: buy ; read a sample ; return ; place hold ; recommend ; add to wish list
+
+## put {x} on the meal plan for {d}
+say: we're having {x} on {d} ; {d} is {x} day ; let's cook {x} on {d} ; how about {x} on {d} ; {x} for dinner on {d} ; I fancy {x} this {d} ; {d}, nothing planned yet, {x} would be nice ; pencil in {x} for {d} ; {p} is coming on {d}, let's do {x} ; make {d} a {x} night ; {x} for {y} on {d}, there'll be {n} of us ; the kids asked for {x}, {d} would work
+label: add to meal plan ; add to plan ; plan ; add to calendar ; add to planner ; add meal ; plan meal ; add to week ; schedule ; add recipe ; plan this recipe ; cook on ; add dinner ; add to menu ; add to meal planner ; add to weekly menu ; plan for ; cook this week ; add a dish ; + add meal
+kept: recipe ; meal plan ; meal planner ; weekly plan ; this week ; menu plan ; recipe menu ; calendar ; planner
+form: {d} = day, date, which day?, when ; {x} = recipe, meal, dish, search recipes ; {y} = breakfast, lunch or dinner, meal type ; {n} = servings, portions
+then: add ; save ; done ; ok ; add to plan ; plan it
+done: added to your meal plan ; {x} is planned for {d} ; added to {d} ; meal added ; on the menu for {d}
+not: remove from plan ; clear week ; generate new plan ; add to shopping list ; start cooking ; upgrade plan
+
+## take {x} off the meal plan on {d}
+say: no {x} on {d} after all ; we're eating out on {d} ; {d} without cooking ; {x} is off the menu ; {p} isn't coming, so no {x} on {d} ; we've got leftovers, forget {x} on {d} ; I don't feel like {x} on {d} ; leave {d} empty ; scrap {x} on {d} ; we'll be away on {d}, no dinner needed ; {d} is pizza from the takeaway, not {x} ; strike {x} from the week
+label: remove from plan ; remove ; remove from meal plan ; delete meal ; remove meal ; delete from plan ; unplan ; remove from calendar ; take off plan ; skip meal ; delete ; remove dish ; not cooking ; remove from menu ; take off ; eating out ; clear slot ; remove from week ; cancel meal
+kept: meal plan ; meal planner ; weekly plan ; this week ; day view ; meal menu ; three dots ; calendar
+then: remove ; yes, remove ; ok ; delete ; confirm
+done: removed from your plan ; meal removed ; {d} is free again ; {x} is off the plan ; nothing planned for {d}
+not: delete recipe ; clear day ; clear week ; delete plan ; remove from favourites ; remove from shopping list
+
+## move {x} on the meal plan to {d}
+say: {x} on {d} instead ; let's have {x} on {d} rather than today ; not enough time for {x} tonight, do it {d} ; {d} would be better for {x} ; push {x} back to {d} ; have {x} a day later ; the fish has to be eaten first, {x} can wait until {d} ; I'd rather cook {x} at the weekend ; {x} clashes with football, {d} is better ; bring {x} forward to {d} ; we got home late, {x} tomorrow then ; nobody's home that evening, so {x} goes to {d}
+label: move ; move meal ; move to ; change day ; move to another day ; reschedule ; change date ; move to {d} ; move to tomorrow ; edit day ; drag to move ; move dish ; postpone ; cook on another day ; pick another day ; move recipe ; shift ; do it later ; choose a different day
+kept: meal plan ; meal planner ; weekly plan ; meal menu ; this week ; day view ; three dots ; calendar
+form: {d} = day, date, move to, new day ; {y} = meal, lunch or dinner, slot
+then: move ; save ; ok ; done ; confirm
+done: moved to {d} ; {x} is now on {d} ; plan updated ; meal moved ; your week has been updated
+not: delete ; remove from plan ; clear day ; copy ; swap ; move to folder
+
+## swap {x} and {y} on the meal plan
+say: {x} on {y}'s day and the other way round ; {y} first, then {x} ; turn {x} and {y} around ; let {x} and {y} change places ; the mushrooms won't keep, {y} before {x} ; I'd sooner have {y} today and {x} later ; have {y} when {x} was due and vice versa ; {x} and {y} the other way about ; trade {x} for {y} in the week ; we're home early today, so {y} now and {x} when {y} was planned ; do {y} on the busy day and {x} when there's time ; mix-up in the week, {x} and {y} are on each other's days
+label: swap ; swap meals ; swap days ; switch ; swap with ; exchange ; trade places ; change order ; switch days ; swap dishes ; swap places ; switch meals ; swap with another day ; reorder ; interchange ; swap two meals ; drag to swap ; rearrange ; swap around
+kept: meal plan ; meal planner ; weekly plan ; meal menu ; this week ; edit plan ; three dots
+form: {y} = swap with, meal, day, which day?
+then: swap ; save ; ok ; done ; confirm
+done: meals swapped ; {x} and {y} have changed places ; plan updated ; days swapped
+not: replace ; suggest another recipe ; generate new plan ; clear week ; remove ; substitute ingredient
+
+## put the ingredients for {x} on the shopping list
+say: what do I have to buy for {x} ; I need everything for {x} ; we're making {x}, get the list ready ; shopping for {x}, we'll be {n} people ; write down what goes into {x} ; I've got nothing in for {x} ; {x} on Sunday, so what do we need from the shop ; note down what we need for {x} ; the things for {x} should be on my list ; I'm off to the store, {x} is for dinner ; all the stuff for {x} on the grocery list ; we're out of almost everything for {x}
+label: add to shopping list ; add ingredients ; add to grocery list ; add all ingredients ; add all to list ; shopping list ; add ingredients to shopping list ; add to list ; add to groceries ; create shopping list ; send to shopping list ; add missing ingredients ; add {n} items ; save to shopping list ; put on shopping list ; make shopping list ; ingredients to list ; generate shopping list
+kept: recipe ; ingredients ; below the ingredients ; meal plan ; recipe menu ; this week ; shopping list ; groceries
+form: {n} = servings, portions, people ; {y} = list, which list
+then: add ; add to list ; done ; add selected ; save ; ok
+done: ingredients added ; {n} items added to your shopping list ; added to shopping list ; your list is ready ; everything for {x} is on the list
+not: order ingredients ; buy ingredients ; add to basket ; clear list ; add to pantry ; print ingredients
+
+## put {x} into the pantry
+say: we've got {x} at home ; there's still {x} in the cupboard ; I bought {n} of {x} ; {x} is in the fridge ; we have plenty of {x} ; just unpacked {x} ; {n} tins of {x} in the cellar ; don't buy {x}, we have it in ; I've stocked up on {x} ; {x} has been in the freezer since {d} ; I've got {x} in, it's good until {d} ; grandma gave us {n} jars of {x}
+label: add to pantry ; add item ; add to my kitchen ; I have this ; add to stock ; add to fridge ; new item ; in stock ; add food ; add to inventory ; put in pantry ; add to freezer ; I have it ; already have it ; add to cupboard ; scan item ; add product ; at home ; add to larder ; + add item
+kept: pantry ; my kitchen ; fridge ; stock ; inventory ; food cupboard ; larder ; supplies ; shopping list
+form: {x} = item, food, name, product, what do you have? ; {n} = quantity, amount, how many ; {d} = best before, expiry date, use by, expires on ; {y} = location, shelf, where, category
+then: add ; save ; done ; ok ; add another
+done: added to pantry ; {x} is in your pantry ; item added ; {n} {x} in stock ; pantry updated ; stock updated
+not: remove from pantry ; clear pantry ; used up ; add to shopping list ; add to basket
+
+## take {x} out of the pantry
+say: the {x} is all gone ; we're out of {x} ; {p} ate the last of the {x} ; no {x} left ; I used up the {x} ; the {x} went off, I threw it out ; we've only got {n} of {x} left ; somebody finished the {x} ; {x} is mouldy, it's in the bin ; the cupboard says {x} but there isn't any ; I gave the {x} to {p} ; there was {x} in the soup, that was the last of it
+label: remove from pantry ; used up ; remove ; out of stock ; finished ; use up ; all gone ; consumed ; delete item ; mark as used ; take out ; use ; ran out ; eaten ; throw away ; wasted ; I'm out of this ; remove item ; consume ; none left
+kept: pantry ; my kitchen ; fridge ; stock ; inventory ; food cupboard ; larder ; item menu ; supplies
+form: {n} = how much, amount used, quantity ; {q} = reason, why?
+then: remove ; ok ; confirm ; save ; yes ; done
+done: removed from pantry ; {x} is used up ; item removed ; stock updated ; {x} is no longer in your pantry
+not: clear pantry ; delete all ; reset pantry ; add to pantry ; delete category ; remove from recipe
+
+## mark {x} as cooked
+say: we had {x} last night ; I made {x} today ; {x} was delicious, {n} stars ; {x} is eaten ; tonight it was {x} ; cooked {x} for {p} on {d} ; I've tried {x} now ; {x} came out well ; dinner's done, it was {x} ; we finally got round to {x} ; that was the third time we've had {x} ; everyone liked {x}, plates are empty
+label: mark as cooked ; cooked ; I made this ; made it ; I cooked this ; cooked it ; mark as made ; done cooking ; finished cooking ; mark as done ; I made it ; tried it ; log meal ; finish ; mark as eaten ; add to cooked ; tried and tested ; we ate this ; log as cooked ; I've made this
+kept: recipe ; meal plan ; recipe menu ; end of recipe ; this week ; cooking history ; my recipes ; day view
+form: {d} = date cooked, when did you make it? ; {n} = rating, stars ; {q} = notes, how did it go?
+then: save ; done ; ok ; submit ; skip
+done: marked as cooked ; well done ; added to your cooking history ; cooked {n} times ; enjoy your meal ; last cooked today
+not: start cooking ; remove from plan ; delete ; mark as not cooked ; upload a photo
+
+## make {x} for {n} people
+say: we're {n} for dinner ; there are only two of us ; {p} and the kids are coming, so {n} of us ; twice as much of {x} ; half of {x} would be enough ; I'm cooking {x} for a crowd of {n} ; {x} feeds four but we're {n} ; scale {x} to {n} ; how much rice for {n} people ; I want leftovers, double {x} ; {n} plates of {x} ; the amounts in {x} are for a whole army, I'm on my own
+label: servings ; portions ; serves ; yield ; adjust servings ; change servings ; number of people ; people ; scale recipe ; double ; half ; number of servings ; 2x ; makes ; persons ; increase servings ; decrease servings ; scale ; for how many? ; recalculate
+kept: recipe ; ingredients ; above the ingredients ; meal plan ; recipe settings ; top of recipe ; cooking view
+form: {n} = servings, portions, serves, number of people, yield
+then: update ; apply ; ok ; save ; recalculate ; done
+done: ingredients for {n} people ; serves {n} ; amounts updated ; recipe adjusted to {n} servings ; now for {n}
+not: serving suggestion ; serving size ; nutrition per serving ; edit recipe ; metric ; add to plan
+
+## add the recipe {x}
+say: I want to write down grandma's {x} ; keep my own {x} in here ; I've got a recipe for {x} on a scrap of paper ; {p} gave me the recipe for {x} ; this {x} is from another site, keep it here ; {x} is missing from my recipes ; my famous {x} should be in the collection ; type up how I make {x} ; I've invented a new {x} ; get {x} from {y} into my cookbook ; the bake sale was all about my {x}, others want to know how ; before I forget how mom makes {x}, let's get it down here
+label: add recipe ; new recipe ; create recipe ; add a recipe ; import recipe ; submit a recipe ; write a recipe ; + recipe ; add your own recipe ; create a recipe ; share a recipe ; import from website ; paste link ; upload recipe ; add my recipe ; save recipe from web ; post a recipe ; enter recipe ; scan recipe ; send us your recipe
+kept: recipes ; my recipes ; cookbook ; recipe book ; my kitchen ; collection ; side menu ; plus button
+form: {x} = title, recipe name, name, name of dish ; {n} = servings, serves, portions ; {t} = prep time, cooking time, total time ; {y} = ingredients, ingredient, link, url, website ; {q} = instructions, method, directions, steps, preparation
+then: save ; save recipe ; publish ; import ; done ; submit
+done: recipe saved ; {x} has been added ; recipe added to your cookbook ; recipe imported ; thanks for sharing your recipe ; your recipe is online
+not: delete recipe ; add to meal plan ; save to favourites ; browse recipes ; random recipe ; print recipe
+
+## edit the recipe {x}
+say: I always use less sugar in {x} ; there's something wrong in {x} ; {x} needs half an hour longer ; put {y} in {x} instead of butter ; my version of {x} is a bit different ; {x} says {n} eggs, but I take more ; leave the garlic out of {x} for good ; note in {x} that {q} ; the amounts in {x} aren't right ; I've found a better way to do {x} ; {x} came out too salty, half the salt next time ; only {n} minutes in the oven for {x} from now on
+label: edit recipe ; edit ; change recipe ; modify ; modify recipe ; edit ingredients ; adapt recipe ; make changes ; customise ; customize ; my version ; edit steps ; edit this recipe ; adjust recipe ; update recipe ; tweak ; change ; edit method ; edit instructions ; pencil
+kept: my recipes ; recipe ; recipe menu ; cookbook ; more options ; three dots ; recipe book ; top of recipe
+form: {x} = title, recipe name ; {y} = ingredients, ingredient ; {n} = amount, quantity, servings ; {t} = prep time, cooking time ; {q} = instructions, method, directions, notes
+then: save ; save changes ; update ; done ; save as new recipe
+done: recipe updated ; changes saved ; {x} has been changed ; your version has been saved
+not: delete recipe ; discard changes ; reset to original ; copy recipe ; edit profile ; report a mistake
+
+## start the cooking view of {x}
+say: I'm making {x} now, show me step by step ; let's get cooking, {x} ; one step at a time for {x} ; my hands are covered in flour, keep the screen on ; guide me through {x} ; I'm in the kitchen and ready for {x} ; big letters so I can read {x} from the stove ; take me through {x} ; what do I do first for {x} ; the screen goes dark while I make {x} ; apron's on, on with {x} ; read me the steps of {x} as I go
+label: start cooking ; cook mode ; cooking mode ; cook now ; start ; step by step ; begin cooking ; let's cook ; start recipe ; cooking view ; keep screen on ; prevent screen from going dark ; keep screen awake ; guided cooking ; hands-free mode ; cook along ; step-by-step mode ; view steps ; kitchen mode ; cook this
+kept: recipe ; top of recipe ; method ; instructions ; recipe menu ; meal plan ; today ; directions
+done: step 1 of {n} ; your screen will stay on ; cook mode on ; let's begin ; next step
+not: mark as cooked ; exit cook mode ; print recipe ; add to plan ; watch video ; jump to recipe
+
+## set a timer for {n} minutes
+say: the pasta needs {n} minutes ; tell me when {n} minutes are up ; {x} has to be in the oven for {n} minutes ; give me a shout in {n} minutes ; don't let the eggs boil longer than {n} minutes ; beep in {n} minutes ; {n} minutes from now ; {x} comes out at {t} ; I always forget the rice, {n} minutes ; count down {n} minutes ; let me know when {x} is ready ; the dough should rest for {n} minutes
+label: timer ; start timer ; set timer ; new timer ; add timer ; kitchen timer ; countdown ; start ; start countdown ; set a timer ; start {n} minute timer ; cooking timer ; egg timer ; {n} minutes ; {n} min ; oven timer ; remind me in ; tap to start timer ; start the clock
+kept: cooking view ; cook mode ; recipe step ; method ; tools ; clock ; timers ; instructions
+form: {n} = minutes, duration, length, how long ; {x} = name, label, timer name
+then: start ; ok ; set ; done ; start timer
+done: timer started ; {n} minutes left ; timer set for {n} minutes ; counting down ; timer running
+not: stop timer ; cancel timer ; reset ; sleep timer ; stopwatch ; delete timer
+
+## restore the old version of {x} from {d}
+say: {x} was fine on {d} ; someone has ruined {x} ; I want {x} back as it was on {d} ; {p} deleted half of {x} ; yesterday's {x} was better ; the paragraph in {x} has disappeared ; bring back how {x} looked before {p} changed it ; {x} got overwritten, get the old one ; turn {x} back to {d} ; all my work in {x} is gone ; can we go back to the {x} we had last week ; the cat walked over the keyboard, {x} was fine this morning
+label: restore this version ; version history ; restore ; previous versions ; revert ; revert to this version ; see version history ; older versions ; roll back ; restore previous version ; manage versions ; go back to this version ; file history ; versions ; rollback ; page history ; revert to this revision ; use this version ; return to this version ; make current version
+kept: file menu ; version history ; history ; more options ; details ; revisions ; activity ; info ; file
+form: {d} = version, date, choose a version
+then: restore ; ok ; yes, restore ; confirm ; revert ; save
+done: version restored ; restored to {d} ; {x} is back to the version of {d} ; your document has been reverted ; previous version restored
+not: delete version ; delete all versions ; restore from bin ; download this version ; make a copy ; name this version
+
+## ask for access to {x}
+say: I can't open {x} ; {x} says I'm not allowed ; {p} forgot to let me into {x} ; it won't let me see {x} ; I need to get into {x} ; there's a lock on {x} ; {p} sent me {x} but I can't read it ; I should be able to see {x}, I'm in the team ; get {p} to open {x} for me, because {q} ; I can read {x} but I need to write in it too ; {x} is closed to me ; the minutes of the meeting, {x}, are locked for me
+label: request access ; ask for access ; request permission ; ask for permission ; request edit access ; ask to join ; request to join ; apply for access ; need access? ; get access ; ask owner for access ; ask to edit ; request an invitation ; send request ; request editing ; let me in ; message the owner ; ask for an invitation ; ask to be added
+kept: access denied ; you need access ; no permission page ; shared files ; file page ; locked page ; group page ; share
+form: {q} = message, reason, why do you need access?, add a note ; {y} = access level, role, view or edit
+then: send ; send request ; request access ; submit ; ok
+done: request sent ; your request has been sent ; waiting for approval ; you'll get an e-mail when it's approved ; the owner has been told ; access requested
+not: grant access ; remove access ; cancel request ; switch account ; create account ; report
+
+## let {p} edit {x}
+say: {p} should be able to write in {x} too ; {p} can only read {x}, that's not enough ; {p} is going to help me with {x} ; {p} needs to fix things in {x} ; {p} may work on {x} with me ; {p} says {x} is locked, open it up for {p} ; {p} does the {x} page from now on ; full rights for {p} on {x} ; {p} should be down as {y} for {x} ; give {p} the right to change {x} ; our new secretary {p} has to keep {x} up to date ; looking isn't enough, {p} has to type in {x} as well
+label: can edit ; editor ; change role ; change access ; permissions ; edit access ; change permissions ; allow editing ; access level ; role ; make editor ; contributor ; give edit access ; manage access ; can write ; full access ; editing rights ; write access ; change rights ; can make changes
+kept: share ; sharing ; members ; people with access ; manage access ; permissions ; team ; settings ; who has access
+form: {p} = name, person, member ; {y} = role, access level, permission, rights
+then: save ; done ; update ; apply ; ok ; send
+done: access updated ; {p} can now edit ; permissions changed ; role changed to editor ; {p} is now an editor
+not: can view ; transfer ownership ; make owner ; remove access ; anyone with the link can edit ; delete user
+
+## let {p} only read {x}
+say: {p} shouldn't be able to change {x} ; {p} keeps messing up {x} ; reading is enough for {p} ; {p} may see {x} but not touch it ; {x} is finished, {p} only needs to look at it ; no more changes by {p} in {x} ; {p} has too many rights in {x} ; hands off {x} for {p} ; {p} deleted things in {x}, that mustn't happen again ; lock {x} for {p} ; {p} has left the committee, looking is still fine ; from now on {p} can look at {x} but that's all
+label: can view ; viewer ; view only ; read only ; change role ; can comment ; change access ; permissions ; make viewer ; can read ; restrict editing ; access level ; change permissions ; reader ; role ; limit access ; guest ; read access ; stop editing ; commenter
+kept: share ; sharing ; members ; people with access ; manage access ; permissions ; team ; settings ; who has access
+form: {p} = name, person, member ; {y} = role, access level, permission, rights
+then: save ; done ; update ; apply ; ok
+done: access updated ; {p} can now only view ; role changed to viewer ; permissions changed ; {p} is now a viewer
+not: can edit ; make owner ; remove access ; delete user ; remove from team ; block

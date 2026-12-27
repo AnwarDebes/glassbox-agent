@@ -1,0 +1,883 @@
+## make an appointment with {p} on {d} at {t}
+say: get me in to see {p} on {d} ; I need to see {p} some time this week ; has {p} got anything free on {d} ; can {p} fit me in at {t} ; find me a slot with {p} on {d} ; I'd like to come in on {d} at {t} ; put me down for {t} with {p} ; book me in with {p} ; sort out a time with {p} for {d} ; I want {p} to have a look at {x} ; the dog has to go to the vet's on {d} ; my hair needs cutting, {d} would be good
+label: make an appointment ; book appointment ; book now ; book online ; schedule appointment ; schedule a visit ; schedule now ; request an appointment ; new appointment ; find a time ; see available times ; choose a slot ; pick a time ; arrange a visit ; reserve a time ; book a consultation ; check availability ; online booking ; get an appointment
+kept: appointments ; bookings ; contact us ; our services ; opening hours ; online services ; for patients ; visit us ; our team
+form: {p} = doctor, practitioner, staff member, stylist, who would you like to see ; {d} = date, day, preferred date ; {t} = time, slot, preferred time ; {x} = service, treatment, type of appointment, what is it about ; {q} = reason for visit, notes, message, anything we should know
+then: confirm booking ; book ; confirm appointment ; complete booking ; send request ; reserve
+done: your appointment is booked ; appointment confirmed ; you're booked in for {d} at {t} ; we look forward to seeing you ; we've emailed you a confirmation ; see you on {d}
+not: cancel appointment ; change appointment ; past appointments ; book a demo ; walk-in hours ; urgent care
+
+## move the {x} appointment to {d} at {t}
+say: I can't make {x}, have they got anything on {d} ; push my {x} appointment back to {d} ; {d} would suit me better for {x} ; can I come on {d} instead ; {x} clashes with work, find me another time ; bring {x} forward to {d} ; put {x} off until {d} ; something came up, I need a different time for {x} ; I'd rather have {x} in the afternoon ; get me a later slot for {x} ; could {x} be at {t} instead ; postpone {x} by a week
+label: reschedule ; move appointment ; change appointment ; change date ; change time ; change date or time ; pick another time ; choose a different slot ; rebook ; amend booking ; modify booking ; postpone ; edit appointment ; move to another day ; find another time ; new time ; alter booking ; need a different time? ; bring forward ; switch slot
+kept: my appointments ; upcoming appointments ; my bookings ; manage booking ; booking details ; your visits ; confirmation email ; my account
+form: {x} = appointment, booking, which appointment ; {d} = new date, date, preferred day ; {t} = new time, time, slot ; {q} = reason for change, message
+then: confirm change ; save changes ; confirm new time ; update booking ; reschedule ; confirm
+done: your appointment has been moved ; appointment rescheduled ; your new time is {d} at {t} ; booking updated ; we've changed your appointment ; your old slot has been released
+not: cancel appointment ; book another appointment ; add to calendar ; change address ; change practitioner ; delete booking
+
+## cancel my appointment with {p} on {d}
+say: I'm not going to {p} on {d} after all ; I can't make it to {p} on {d} ; tell {p} I'm not coming on {d} ; I don't need the appointment on {d} any more ; give up my slot with {p} ; get me out of seeing {p} on {d} ; let them know I won't be there on {d} ; call off the visit to {p} ; someone else can have my {t} with {p} ; scrap my {t} with {p} ; my tooth's better, no dentist on {d} ; forget about {p} on {d}
+label: cancel appointment ; cancel booking ; cancel visit ; cancel my slot ; I can't attend ; can't make it ; unable to attend ; release slot ; give up this slot ; cancel reservation ; withdraw booking ; remove appointment ; no longer needed ; delete appointment ; cancel this visit ; I won't be coming ; cancel ; call off ; I need to cancel
+kept: my appointments ; upcoming appointments ; manage booking ; my bookings ; appointment details ; your visits ; appointment reminder ; confirmation email
+form: {q} = reason for cancelling, reason, comment ; {n} = booking reference, appointment number, confirmation number ; {d} = appointment date
+then: yes, cancel ; confirm cancellation ; cancel appointment ; yes, cancel my appointment ; submit ; continue
+done: your appointment has been cancelled ; appointment canceled ; booking cancelled ; thank you for letting us know ; your slot is free for someone else ; we've told {p} you're not coming
+not: reschedule ; keep appointment ; don't cancel ; go back ; cancel membership ; delete account
+
+## add {x} to the calendar on {d} at {t}
+say: put {x} in the diary for {d} ; pencil in {x} on {d} at {t} ; {x} is on {d}, write it down ; jot down {x} for {d} ; block out {d} for {x} ; I've got {x} at {t} on {d} ; stick {x} in my calendar ; enter {x} for {t} on {d} ; we're having {x} on {d} at {y} ; mark {d} down as {x} ; schedule {x} with {p} for {d} ; our club has {x} on {d}, tell the village
+label: add event ; new event ; create event ; create ; add to calendar ; add entry ; new entry ; schedule event ; quick add ; add a date ; new meeting ; schedule a meeting ; submit an event ; add an activity ; post an event ; announce an event ; book time ; new date ; add to diary ; list your event
+kept: calendar ; my calendar ; diary ; events ; agenda ; schedule ; planner ; what's on ; day view
+form: {x} = title, event name, subject, what, add title ; {d} = date, day, start date, when, from ; {t} = time, start time, starts at ; {y} = place, location, venue, where ; {p} = guests, invite people, attendees, participants ; {q} = description, details, notes
+then: save ; create ; add ; done ; save and close ; submit
+done: event added ; event saved ; event created ; {x} is in your calendar ; your event has been submitted ; invitations sent
+not: delete event ; clear calendar ; subscribe to calendar ; add calendar ; import calendar ; print calendar
+
+## change the event {x}
+say: {x} is at {y} now, not where I wrote ; {x} starts at {t} instead ; the time for {x} is wrong, it should be {t} ; fix the entry for {x} ; {x} has moved to {y} ; {x} should be called {y} ; I got the date of {x} wrong, it's {d} ; {x} runs an hour longer than planned ; correct the place for {x} ; {p} is coming to {x} too, put that in ; put the new address on {x} ; {x} begins at {t}, not earlier
+label: edit ; edit event ; change event ; edit details ; modify ; update event ; change details ; open event ; amend ; edit entry ; edit series ; more options ; manage event ; change time or place ; revise ; edit listing ; change ; edit date ; event options
+kept: calendar ; event details ; my events ; day view ; week view ; agenda ; diary ; organiser tools
+form: {x} = title, event name, subject ; {d} = date, day, starts on ; {t} = time, start, from, begins at ; {y} = place, location, venue, room ; {p} = guests, add guests, participants ; {q} = description, notes, details
+then: save ; save changes ; update ; done ; apply ; send update
+done: event updated ; changes saved ; your event has been changed ; guests have been told about the change ; saved ; the entry has been updated
+not: delete event ; duplicate event ; cancel event ; discard changes ; edit profile ; hide event
+
+## delete {x} on {d} from the calendar
+say: {x} on {d} isn't happening ; {x} has been called off ; {x} is off, clear it out of the diary ; wipe {x} from my calendar ; there's no {x} on {d} after all ; free up {d}, {x} has fallen through ; I don't need {x} in my calendar ; tell everyone {x} is cancelled ; {x} is in there twice, lose one ; get {x} off my calendar ; not enough people for {x}, so it won't take place ; that {d} entry can go
+label: delete event ; delete ; remove event ; cancel event ; remove from calendar ; bin ; trash ; cancel meeting ; delete entry ; remove ; discard event ; take off calendar ; cancel and notify guests ; call off event ; remove from my events ; delete this event ; erase ; withdraw event
+kept: calendar ; event details ; my events ; day view ; week view ; agenda ; diary ; organiser tools
+form: {q} = message to guests, cancellation message, reason
+then: delete ; yes, delete ; send cancellation ; confirm ; this event ; OK
+done: event deleted ; event removed ; event cancelled ; guests have been told ; moved to trash ; {x} is no longer in your calendar
+not: delete calendar ; delete series ; all events ; hide calendar ; duplicate ; unsubscribe from calendar
+
+## repeat {x} every {d}
+say: {x} is every {d} from now on ; {x} happens once a month ; we do {x} each {d} at {t} ; same time every week for {x} ; make {x} a weekly thing ; {x} comes round every {n} weeks ; put {x} in for every {d} until the summer ; I have {x} every other {d} ; {x} is on every single day ; it's a birthday, so {x} comes back every year ; turn {x} into a regular slot ; we meet for {x} on the first {d} of the month
+label: repeat ; repeats ; recurring ; make recurring ; does not repeat ; repeat event ; recurrence ; repeat weekly ; every week ; set frequency ; series ; custom repeat ; recurring event ; frequency ; regular event ; repeat every ; repeat options ; how often? ; weekly ; regular or one-off
+kept: event details ; edit event ; more options ; calendar ; date and time ; recurrence pattern ; new event ; schedule
+form: {n} = every, interval, repeat every ; {d} = repeat on, on these days, weekday, starts on ; {t} = time, start time ; {x} = title, event name
+then: done ; save ; OK ; apply ; set
+done: repeats every week ; repeats every {d} ; recurring event created ; series saved ; every {n} weeks on {d} ; weekly on {d}
+not: never ; end repeat ; duplicate ; delete series ; copy event ; delete all events
+
+## skip {x} on {d} just this once
+say: no {x} on {d}, the rest stays ; leave out {x} this week only ; {x} isn't on this {d} because of the holidays ; give {x} a miss on {d} ; don't run {x} on {d} but carry on after that ; we're away on {d}, so no {x} that day ; {x} is off this week but back next week ; miss out {d} for {x} ; take only {d} out of the {x} series ; I'll pass on {x} this time ; {x} drops out on {d} ; no veg box next week, the fridge is full
+label: skip ; skip this one ; skip once ; skip this week ; skip next ; skip this date ; skip delivery ; only this event ; this event only ; just this one ; delete this occurrence ; this occurrence only ; not this week ; not this time ; pause for one week ; exclude date ; add exception ; skip next run ; cancel this date ; miss a week
+kept: calendar ; event details ; upcoming deliveries ; schedule ; recurring events ; my subscription ; routines ; next dates
+then: this event ; only this one ; confirm ; OK ; skip ; yes, skip
+done: skipped ; {d} has been skipped ; this date has been removed ; next one on {d} ; no delivery this week ; the rest of the series is unchanged
+not: all events ; entire series ; this and following events ; cancel subscription ; delete series ; end repeat
+
+## remind me of {x} on {d} at {t}
+say: don't let me forget {x} on {d} ; give me a nudge about {x} at {t} ; ping me {n} minutes before {x} ; I always forget {x}, tell me the day before ; let me know when {x} is coming up ; I need to remember {x} on {d} ; wake me up for {x} at {t} ; send me a text before {x} ; make sure I think of {x} at {t} ; warn me an hour before {x} starts ; have my phone buzz at {t} for {x} ; give me a shout when it's time for {x}
+label: remind me ; set reminder ; add reminder ; new reminder ; create reminder ; reminder ; notify me ; notification ; alert ; add alert ; add notification ; email reminder ; text reminder ; turn on reminders ; get a reminder ; remind me later ; follow up ; send me a reminder ; alert me before
+kept: reminders ; calendar ; tasks ; to do ; event details ; notifications ; my account ; alerts
+form: {x} = title, remind me to, what, reminder text, subject ; {d} = date, day, on ; {t} = time, at, alert time ; {n} = minutes before, how long before, lead time
+then: save ; set ; done ; add ; OK
+done: reminder set ; we'll remind you on {d} ; reminder saved ; you'll get a notification at {t} ; reminder added ; we'll email you before {x}
+not: dismiss ; mute notifications ; turn off reminders ; send reminder to guests ; payment reminder ; delete reminder
+
+## accept the invitation to {x}
+say: I'm coming to {x} ; yes to {x} ; count me in for {x} ; tell {p} I'll be at {x} ; put me down as coming on {d} ; we'd love to come to {x} ; I'm up for {x} ; {d} works for me, say yes ; let {p} know we'll be there ; there'll be {n} of us at {x} ; sure, I'm in ; wouldn't miss {x} for the world
+label: accept ; yes ; going ; I'm going ; attend ; I'll be there ; will attend ; count me in ; accept invitation ; RSVP yes ; join ; I'm in ; joyfully accepts ; attending ; confirm attendance ; coming ; yes, I'll come ; happy to come ; I can make it ; join event
+kept: invitations ; invites ; calendar ; events ; inbox ; RSVP ; notifications ; meeting requests ; who's coming
+form: {n} = number of guests, how many people, adults, party size ; {q} = message to the host, dietary requirements, note
+then: send ; send RSVP ; submit ; confirm ; send reply
+done: you're going ; you accepted this invitation ; thanks for your reply ; see you there ; {p} has been told you're coming ; you're on the guest list
+not: decline ; maybe ; propose new time ; accept cookies ; accept terms ; accept all
+
+## decline the invitation to {x}
+say: I can't make it to {x} ; tell {p} I won't be at {x} ; no thanks to {x} ; I'm not going to {x} ; sorry, we're away on {d} ; count me out for {x} ; {d} doesn't work for me, say no ; give {p} my apologies for {x} ; I'd rather not go to {x} ; turn down {x} politely ; we'll have to miss {x} ; say we've got other plans on {d}
+label: decline ; no ; not going ; can't go ; can't make it ; I can't come ; decline invitation ; RSVP no ; regretfully declines ; send apologies ; send regrets ; won't attend ; not attending ; no thanks ; sorry, I can't ; unable to attend ; turn down ; not this time ; count me out ; I'm out
+kept: invitations ; invites ; calendar ; events ; RSVP ; notifications ; meeting requests ; inbox
+form: {q} = message, reason, note to the organiser, add a note
+then: send ; decline ; submit ; send response ; confirm
+done: you declined this invitation ; you're not going ; thanks for letting us know ; your reply has been sent ; sorry you can't make it ; we'll miss you
+not: accept ; maybe ; cancel event ; delete event ; block sender ; report as spam
+
+## answer maybe to {x}
+say: I'm not sure about {x} yet ; I might come to {x} ; put me down as a maybe for {x} ; can't say yet if I'll be there on {d} ; tell {p} I'll try to make it ; {x} depends on work, so perhaps ; leave {x} open for now ; I'll only know nearer the time for {x} ; fifty-fifty for {x} ; pencil me in for {x}, no promises ; possibly, if I get a babysitter ; I still have to check whether {d} works
+label: maybe ; tentative ; might go ; interested ; not sure yet ; possibly ; perhaps ; I'll let you know ; undecided ; tentatively accept ; may attend ; don't know yet ; reply maybe ; decide later ; unsure ; if need be ; mark as tentative ; yes, if necessary ; can't say yet
+kept: invitations ; invites ; calendar ; events ; RSVP ; meeting requests ; group events ; date poll ; notifications
+form: {q} = message, note, comment
+then: send ; save ; submit ; send response
+done: you replied maybe ; you might go ; your answer has been saved ; marked as tentative ; you can change your answer later ; response sent
+not: yes ; no ; decline ; accept ; share event ; hide event
+
+## suggest {d} at {t} instead for {x}
+say: {d} at {t} would be better for {x} ; ask {p} if we can do {x} on {d} ; how about {d} for {x} ; I can't do that day, but {d} is fine ; tell {p} I'm only free at {t} ; could {x} be an hour later ; see if {p} is happy to meet at {t} instead ; get back to {p} with {d} for {x} ; offer {p} {d} at {t} ; that time is no good for me, {t} is ; put forward {d} for {x} ; would {p} mind having {x} on {d}
+label: propose new time ; suggest another time ; suggest new time ; propose a different time ; offer alternative ; suggest a date ; add a date option ; propose alternative ; request a different time ; ask to reschedule ; new proposal ; none of these work for me ; suggest changes ; tentative and propose new time ; decline and propose new time ; alternative times ; counter-proposal ; offer another time ; other date
+kept: invitations ; meeting requests ; calendar ; event details ; requests ; messages ; date poll ; RSVP options
+form: {d} = date, proposed date, new day ; {t} = time, start time, from ; {q} = message, note to the organiser, why
+then: send proposal ; send ; propose ; submit ; suggest
+done: your proposal has been sent ; new time suggested ; we've asked {p} about {d} ; waiting for {p} to reply ; you proposed a new time ; suggestion sent
+not: accept ; decline ; find a time ; cancel meeting ; edit event ; delete option
+
+## report {p} as ill on {d}
+say: {p} is ill ; {p} won't be in on {d} ; {p} can't come to school today ; I'm keeping {p} at home with a temperature ; {p} has been sick all night ; {p} has come down with something ; {p} is under the weather, tell the school ; {p} has chickenpox and stays home from {d} ; let the nursery know {p} is poorly ; {p} caught a bug, no school {d} ; my daughter's got a tummy ache, she's off today ; {p} is coughing badly, better not send her
+label: report absence ; report sick ; report a child absent ; call in sick ; add absence ; new absence ; mark as absent ; notify absence ; absent today ; sick note ; report illness ; my child is ill ; absence form ; log an absence ; tell us about an absence ; off sick ; sick today ; inform school ; excuse absence ; report pupil absence
+kept: absence ; attendance ; my child ; messages ; for parents ; parent portal ; forms ; contact the office
+form: {p} = child, pupil, student, name, who ; {d} = date, day, from, first day of absence ; {q} = reason, symptoms, comment, note
+then: send ; report ; submit ; confirm ; save
+done: absence reported ; we have noted the absence ; thank you, the school has been told ; get well soon ; {p} is marked as absent on {d} ; absence recorded
+not: absence statistics ; cancel absence ; request leave of absence ; attendance report ; leave school ; report a concern
+
+## call in sick at work on {d}
+say: I'm not well, I can't work today ; I've got the flu, tell {p} ; I won't be in today ; let my boss know I'm ill ; I'm staying in bed ; the doctor has signed me off from {d} ; I've been throwing up all night ; I feel awful, no work for me ; my back's gone, I can't come in ; I'm going home early, I feel sick ; I'm off sick from {d} ; put me down as ill for {n} days
+label: report sick ; call in sick ; sick leave ; report sickness ; new sick leave ; add sickness ; log sickness ; sickness absence ; I'm ill ; I'm sick ; self-certify ; self-certification form ; upload sick note ; submit fit note ; report illness ; record sickness ; unplanned absence ; sick day ; add sick day ; notify sickness
+kept: absences ; time off ; sick leave ; self-service ; attendance ; HR ; leave ; my absences
+form: {d} = first day, from, start date, sick since ; {n} = number of days, expected duration ; {p} = manager, who should be told, supervisor ; {y} = sick note, certificate, attachment ; {q} = comment, note, reason
+then: submit ; send ; report ; save ; confirm
+done: sickness reported ; your manager has been told ; get well soon ; sick leave saved ; we've noted that you're ill ; please send us your certificate by {d}
+not: request holiday ; cancel shift ; report an accident ; back to work ; sick pay ; sickness statistics
+
+## report {p} as absent on {d} because {q}
+say: {p} has the dentist on {d}, so no school in the morning ; we're at a wedding on {d}, {p} won't be there ; {p} needs {d} off school for {q} ; can {p} miss school on {d} ; {p} has a hospital appointment on {d} ; take {p} out of class for {q} ; may {p} stay away on {d} because {q} ; {p} has a driving test on {d} ; {p} is away for a funeral ; {p} has to leave early on {d} because {q} ; our flight goes on the last day of term, {p} will be missing ; {p} is playing in the finals on {d}, not in class
+label: request leave of absence ; leave of absence ; request absence ; planned absence ; authorised absence request ; excuse absence ; excused absence ; holiday in term time ; time off school ; exemption request ; apply for exemption ; pre-arranged absence ; early dismissal ; apology for absence ; other absence ; send a note ; parent note ; request time out of school ; advance notice of absence ; absence request form
+kept: absence ; attendance ; forms ; for parents ; parent portal ; leave requests ; school office ; policies and forms
+form: {p} = child, pupil, student name, name ; {d} = date of absence, from, first day, date ; {t} = leaving at, from time, pick-up time ; {q} = reason, reason for absence, explanation, details
+then: send request ; submit ; send ; apply ; confirm
+done: your request has been sent to the school ; absence request received ; the head teacher will decide ; absence excused ; absence authorised ; we'll let you know whether it is approved
+not: report sick ; withdraw from school ; unexcused absence ; absence statistics ; school holidays ; change of school
+
+## take back the absence of {p} on {d}
+say: {p} is coming to school on {d} after all ; {p} is better, she'll be in on {d} ; {p} isn't ill any more ; I reported {p} sick by mistake ; scrap the sick note for {p} ; wrong child, {p} is fine ; tell the school {p} is back from {d} ; the dentist cancelled, so {p} will be in class ; that absence for {p} was a mistake ; undo what I sent about {p} being off ; {p} doesn't need {d} off any more ; I'm well again, back at work on {d}
+label: cancel absence ; withdraw absence ; delete absence ; remove absence ; undo absence ; report return ; back at school ; return to school ; present after all ; withdraw report ; end absence ; end sick leave ; mark as present ; edit absence ; report fit for work ; back to work ; correct absence ; shorten absence ; healthy again ; retract
+kept: absence ; attendance ; reported absences ; my child ; absence history ; parent portal ; sick leave ; messages
+form: {p} = child, pupil, name ; {d} = return date, back on, date ; {q} = reason, comment
+then: confirm ; yes, delete ; withdraw ; send ; save
+done: absence withdrawn ; absence removed ; the report has been cancelled ; {p} is marked as present ; welcome back ; the school has been informed
+not: report absence ; extend absence ; new absence ; remove child ; leave school ; print absence note
+
+## say that {p} will be {n} minutes late
+say: {p} is running late ; {p} will be in by {t} ; we overslept, {p} is on the way ; the bus didn't come, {p} gets there at {t} ; {p} won't be there before {t} ; I'm stuck in traffic, there by {t} ; expect {p} around {t} ; {p} is held up ; don't wait for {p}, she's {n} minutes behind ; {p} has the dentist first and comes in at {t} ; {p} will miss the first lesson ; tell them I'm not going to be on time
+label: report late arrival ; running late ; late arrival ; will be late ; I'm late ; late ; report lateness ; arriving late ; delayed ; notify delay ; coming later ; tardy ; report tardy ; late start ; let them know I'm late ; expected arrival ; sign in late ; on my way ; I'm running behind
+kept: attendance ; absence ; my child ; messages ; today ; parent portal ; shift details ; appointment details ; group chat
+form: {p} = child, name, who ; {n} = minutes late, how late, delay ; {t} = expected arrival, arrival time, arriving at ; {d} = date, day ; {q} = reason, message, note
+then: send ; notify ; submit ; confirm ; report
+done: late arrival reported ; thanks for letting us know ; we've noted that {p} is coming later ; marked as late ; the teacher has been told ; {p} is expected at {t}
+not: report absence ; late fee ; late work ; pay late ; cancel appointment ; clock in
+
+## let {p} pick up {x} on {d}
+say: {p} is fetching {x} from school on {d} ; grandma collects {x} today ; I can't get {x} myself, {p} is coming ; {x} goes home with {p} on {d} ; tell the nursery {p} is at the gate at {t} ; {p} is allowed to take {x} home ; hand {x} over to {p} on {d} ; it's {p}'s turn to get {x} on {d} ; change of plan, {p} is doing pick-up ; {p} is standing in for me at the school gate ; {x} can leave with {p} at {t} ; the childminder is picking {x} up, her name is {p}
+label: pick-up ; who is collecting? ; collection arrangements ; change pick-up person ; authorised to collect ; authorized pick-up ; add pick-up person ; collected by ; picked up by ; going home with ; pick-up note ; dismissal change ; add a carer ; pick-up permission ; home time plan ; collection notice ; add authorised adult ; who's picking up today?
+kept: my child ; pick-up ; drop-off and collection ; contacts ; messages ; today ; attendance ; emergency contacts ; day planner
+form: {p} = picked up by, collected by, adult, name of person, authorised person ; {x} = child, pupil, whose pick-up ; {d} = date, day ; {t} = time, pick-up time ; {q} = note, remarks, message
+then: save ; send ; confirm ; add ; submit
+done: pick-up person saved ; {p} may collect {x} ; we've told the group ; pick-up updated ; thank you, noted for today ; dismissal change received
+not: goes home alone ; click and collect ; pick up in store ; school bus timetable ; remove contact ; pick-up locations
+
+## let {x} go home alone on {d}
+say: {x} may walk home by herself on {d} ; {x} takes the bus home today ; nobody needs to fetch {x} on {d} ; {x} can leave on his own at {t} ; don't keep {x} waiting for me, she knows the way ; {x} cycles home on {d} ; send {x} home after the last lesson ; {x} is old enough to go without me ; {x} is walking to a friend's after school ; let {x} out at {t}, she'll walk ; {x} has a key, nobody has to come ; {x} is allowed to leave without a grown-up
+label: goes home alone ; allowed to walk home ; may leave alone ; leaves on their own ; walks home ; goes home by bus ; no pick-up needed ; permission to go home alone ; unaccompanied ; walk home permission ; leaves unaccompanied ; change of transport home ; dismissal change ; home by bike ; walker ; bus rider
+kept: my child ; pick-up ; drop-off and collection ; today ; messages ; attendance ; permissions ; day planner
+form: {x} = child, pupil, name of child ; {d} = date, day, from ; {t} = time, leaving at, send home at ; {q} = note, remarks, message
+then: save ; send ; confirm ; submit
+done: noted, {x} may go home alone ; saved ; we've told the group ; permission recorded ; dismissal change received ; {x} leaves at {t}
+not: collected by ; add pick-up person ; authorised to collect ; request leave of absence ; report absence ; school bus timetable
+
+## sign {p} up for {x}
+say: {p} wants to do {x} ; get {p} a place in {x} ; {p} would like to join {x} ; put {p}'s name down for {x} ; {p} is going on {x} ; is there still room for {p} in {x} ; we'd like {p} to go to {x} ; {p} fancies {x} this term ; add {p} to {x} ; {x} starts on {d} and {p} should be in it ; enter {p} for {x} ; {p} is taking part in {x}
+label: sign up ; register ; enrol ; enroll ; register now ; join ; book a place ; enter now ; sign up for this course ; apply for a place ; participate ; take part ; add participant ; register a child ; registration ; enrolment form ; reserve a spot ; put my name down ; I want to join ; secure your place
+kept: courses ; activities ; clubs ; events ; programme ; what's on ; holiday activities ; youth section ; training
+form: {p} = name, participant, child's name, full name, attendee ; {x} = course, activity, group, session, class ; {d} = start date, session date, which date ; {n} = number of participants, how many places ; {q} = comments, medical information, anything we should know
+then: register ; submit ; confirm registration ; sign up ; complete enrolment ; next
+done: you're registered ; registration complete ; {p} is signed up for {x} ; your place is confirmed ; thank you for signing up ; we have received your registration
+not: sign in ; sign up for our newsletter ; create account ; log in ; become a member ; subscribe
+
+## take {p} off {x}
+say: {p} doesn't want to do {x} any more ; {p} is dropping out of {x} ; {p} has lost interest in {x} ; pull {p} out of {x} ; {x} isn't for {p}, get her out ; {p} won't carry on with {x} next term ; give {p}'s place in {x} to someone else ; {p} is leaving {x} ; scratch {p} from {x} ; we're stopping {x} for {p} ; {p} can't go to {x} after all ; from {d} there's no more {x} for {p}
+label: unregister ; unenrol ; unenroll ; withdraw ; withdraw from course ; drop class ; drop ; leave ; leave group ; cancel registration ; cancel place ; deregister ; sign off ; opt out ; remove participant ; take me off the list ; give up place ; cancel enrolment ; quit course ; leave team
+kept: my courses ; my registrations ; my activities ; participants ; clubs ; bookings ; my child ; enrolments ; team list
+form: {p} = participant, name, who ; {x} = course, activity, group ; {d} = effective from, leaving on, cancel from ; {q} = reason for leaving, reason, comment
+then: confirm ; yes, withdraw ; leave ; cancel registration ; submit ; yes, remove
+done: {p} has been taken off {x} ; registration cancelled ; you have left the course ; you've been unenrolled ; your place has been released ; withdrawal confirmed
+not: delete account ; sign out ; leave feedback ; leave a review ; cancel membership ; delete course
+
+## join the waiting list for {x}
+say: {x} is full, tell me if someone drops out ; let me know when a place in {x} comes free ; put me in the queue for {x} ; I'd still like {x} if anybody cancels ; get me in line for {x} ; keep me in mind for {x} ; {x} is booked out, put us down anyway ; I want to be next for {x} ; if there's a cancellation on {d}, I'll take it ; add {p} as a reserve for {x} ; {x} is sold out but I want to come ; any chance of a late place in {x}
+label: join waiting list ; join the waitlist ; waitlist ; waiting list ; add me to the waiting list ; notify me of a space ; tell me when a place is free ; register interest ; put me on the list ; request a place ; get notified ; standby ; reserve list ; cancellation list ; join queue ; waitlist me ; alert me if a slot opens ; full, join waiting list ; earlier appointment wanted
+kept: courses ; classes ; events ; appointments ; admissions ; course details ; sold out ; housing ; childcare places
+form: {p} = name, who for, child's name ; {x} = course, session, event, class ; {d} = preferred date, wanted from ; {n} = number of places, how many people, party size ; {q} = comment, message
+then: join ; confirm ; add me ; submit ; sign up
+done: you're on the waiting list ; you're number {n} on the waiting list ; we'll contact you if a place comes up ; added to waitlist ; you're in the queue ; we'll let you know as soon as there is space
+not: leave waiting list ; book now ; view waiting list ; mailing list ; wish list ; price alert
+
+## hand in the homework for {x}
+say: I'm done with the {x} essay, send it to the teacher ; {x} is due tonight, get it in ; here's my {x} homework ; give {p} my {x} worksheet ; put my {x} project where the teacher can mark it ; {p} needs my {x} by {d} ; my {x} assignment is ready to go ; use {y} as my {x} homework ; turn my {x} paper in before {t} ; the file for {x} has to go to school ; send off the {x} coursework ; {x} is finished, let {p} have it
+label: hand in ; turn in ; submit ; submit assignment ; add submission ; upload work ; submit homework ; hand in work ; upload file ; add or create ; attach file ; submit your work ; send to teacher ; start submission ; upload answer ; upload solution ; start assignment ; hand in for marking ; add your work ; drop box
+kept: homework ; assignments ; classwork ; tasks ; my courses ; to do ; course page ; due this week ; submissions
+form: {x} = assignment, task, subject, title ; {y} = file, attachment, choose file, your work ; {q} = comment to the teacher, text, online text, private comment
+then: submit ; turn in ; hand in ; save changes ; confirm ; yes, submit
+done: handed in ; turned in ; submitted for grading ; your work has been submitted ; submission received on {d} ; your teacher can now see your work
+not: save as draft ; unsubmit ; remove submission ; mark as done ; delete file ; take back
+
+## mark the homework for {x} as done
+say: I've already done {x} ; {x} is finished, cross it off ; no more {x} to do ; I did {x} on paper ; that's {x} out of the way ; {p} has done the {x} homework ; {x} is off my plate ; put a tick next to {x} ; I've learnt the words for {x} ; nothing left to do for {x} ; {x} homework's finished, can I go out ; I read the chapter for {x}
+label: mark as done ; mark as complete ; mark done ; done ; completed ; tick off ; check off ; finished ; I've done this ; set to done ; complete ; task completed ; homework done ; all done ; mark as finished ; tick when done ; hand in without file ; I'm finished
+kept: homework ; to do ; assignments ; planner ; homework diary ; this week ; tasks ; my child ; classwork
+done: done ; completed ; marked as done ; nice work ; no homework left for {d} ; moved to completed
+not: hand in ; mark as not done ; delete homework ; mark all as done ; undo ; hide
+
+## ask for more time for {x} until {d}
+say: I won't get {x} finished in time ; can I hand in {x} later ; I need {n} more days for {x} ; could {p} give me until {d} for {x} ; {x} is taking longer than I thought ; push the deadline for {x} back to {d} ; I was ill and couldn't finish {x} ; is there any way to get an extra week for {x} ; {x} by tomorrow is impossible ; can the due date for {x} be moved ; I can't get the papers for {x} together so fast ; the time for {x} is too tight
+label: request extension ; ask for an extension ; extension request ; apply for an extension ; request more time ; extend deadline ; request late submission ; special consideration ; extenuating circumstances ; ask for more time ; request a later date ; need more time ; apply for deferral ; extend due date ; postpone deadline ; late pass ; mitigating circumstances ; defer ; request new deadline
+kept: assignments ; assignment details ; student support ; forms ; my case ; coursework ; assessment ; help ; deadlines
+form: {x} = assignment, module, task, what for ; {d} = new due date, requested date, until ; {n} = number of days, extra days ; {q} = reason, explanation, supporting statement, circumstances
+then: send request ; submit ; submit request ; send ; apply
+done: your request has been sent ; extension requested ; extension granted until {d} ; your new deadline is {d} ; we'll get back to you about your request ; waiting for approval
+not: submit assignment ; drop class ; withdraw ; extend subscription ; late fee ; extra time in exams
+
+## sign the consent form for {x}
+say: {p} is allowed to go on {x} ; yes, {p} may take part in {x} ; I agree to {x} ; we're fine with {p} going to {x} ; give the school the go-ahead for {x} ; {p} has my permission for {x} ; they need my OK for {x} ; the slip for {x} still needs my name on it ; they can take photos of {p}, that's fine ; I'm happy for {p} to have {x} ; {p} says I forgot to sign for {x} ; get the {x} paperwork signed for school
+label: give consent ; sign ; sign form ; I agree ; I consent ; permission slip ; sign permission slip ; give permission ; consent form ; sign electronically ; review and sign ; sign now ; e-sign ; add signature ; acknowledge and sign ; agree and sign ; allow ; grant permission ; approve trip ; parental consent
+kept: forms ; consents ; permissions ; trips ; letters ; my child ; documents ; to sign ; school trips
+form: {p} = child, pupil, student's name, name of child ; {x} = trip, activity, form ; {d} = date, date signed ; {q} = comments, medical notes, special requirements
+then: submit ; sign and submit ; confirm ; send ; finish ; save
+done: consent given ; form signed ; thank you for signing ; your permission has been recorded ; signed on {d} ; the school has received your consent
+not: withdraw consent ; decline ; I do not consent ; cookie settings ; download form ; sign in
+
+## choose {x} for {p}'s lunch on {d}
+say: {p} would like {x} for lunch on {d} ; I'll have {x} on {d} ; put {p} down for {x} on {d} ; school dinners for {p} on {d} please ; {x} sounds good for {d} ; get {p} a hot lunch on {d} ; {p} eats at school on {d} ; what's on the menu, I'll take {x} ; no pork for {p}, {x} instead ; sort out {p}'s lunches for next week ; {p} is having {x} in the canteen ; {n} times {x} for {d}, please
+label: choose meal ; select meal ; order lunch ; order meal ; book lunch ; book meal ; pre-order ; add meal ; choose menu ; add to order ; pick a meal ; lunch order ; school dinner booking ; make a choice ; order school meals ; hot lunch ; select menu ; meal choice ; reserve meal ; choose dish
+kept: menu ; lunch ; school meals ; canteen ; cafeteria ; weekly menu ; catering ; meal plan ; dinner money
+form: {p} = child, pupil, name ; {d} = day, date, week ; {x} = meal, main course, menu, choice ; {n} = portions, quantity ; {q} = dietary requirements, allergies, notes
+then: order ; confirm order ; save ; book ; add to basket ; place order
+done: meal ordered ; lunch booked for {d} ; your choice has been saved ; {p} is down for {x} ; order confirmed ; enjoy your meal
+not: cancel meal ; top up account ; view menu ; allergens ; packed lunch ; clear order
+
+## cancel {p}'s lunch on {d}
+say: {p} won't need lunch on {d} ; {p} isn't eating at school on {d} ; no school dinner for {p} this week ; {p} is bringing sandwiches on {d} ; {p} is ill, don't make a meal for her ; I won't be in the canteen on {d} ; we're away from {d}, so no meals ; take {p} off the lunch list for {d} ; {p} is having packed lunch instead ; don't charge me for lunch on {d} ; {p} gets picked up before lunch on {d} ; the class is on a trip {d}, nobody eats here
+label: cancel meal ; cancel lunch ; cancel order ; unbook ; deselect ; no meal ; no lunch today ; remove meal ; not eating ; cancel for today ; opt out ; sign off from lunch ; take off order ; no thank you ; packed lunch ; undo order ; meal not needed ; cancel booking ; home for lunch
+kept: lunch ; my orders ; school meals ; canteen ; ordered meals ; weekly menu ; catering ; my child
+form: {p} = child, pupil, name ; {d} = day, date, from
+then: confirm ; yes, cancel ; save ; confirm cancellation
+done: meal cancelled ; lunch cancelled for {d} ; {p} won't be charged ; your order has been removed ; the kitchen has been told ; the cost has been credited to your account
+not: cancel contract ; close meal account ; choose meal ; cancel all orders ; remove child ; order lunch
+
+## write to the teacher {p} that {q}
+say: tell {p}'s teacher that {q} ; there's something I need to ask {p} about {x} ; let {p} know that {q} ; drop {p} a line about {x} ; could you ask {p} whether {q} ; get in touch with the teacher about {x} ; {p} should know that {q} ; I want to talk to {p} about my son's marks ; shoot {p} a quick note about {x} ; pass on to {p} that {q} ; is {p} still at school, I need a word with her ; contact {p} about the homework
+label: message ; send message ; new message ; write message ; contact teacher ; message teacher ; compose ; write to teacher ; email teacher ; start conversation ; new conversation ; chat ; ask a question ; contact form tutor ; get in touch ; send a note ; write ; send email ; new chat
+kept: messages ; inbox ; teachers ; staff ; contacts ; my child ; communication ; class page ; staff directory
+form: {p} = to, recipient, teacher, select recipients ; {x} = subject, topic, about ; {q} = message, text, your message, write a message
+then: send ; send message ; submit ; send now
+done: message sent ; your message has been sent ; sent ; we'll pass your message on ; {p} usually replies within {n} days ; delivered
+not: reply to all ; message all parents ; class announcement ; delete conversation ; discard ; report message
+
+## book a slot with {p} at the parents' evening on {d}
+say: I want to see {p} at parents' evening ; what times are left with {p} on {d} ; get us five minutes with {p} on {d} ; we'd like to talk to {p} about our son's progress ; put us down for {t} with {p} ; parents' evening is on {d}, we can come from {t} ; sign us up for the parent-teacher conference ; we need a time with the maths teacher too ; get me a conference time with {p} ; both of us are free at {t} for the teacher talks ; does {p} still have a gap at {t} ; sort out who we see when on {d}
+label: book a slot ; book appointment ; parents' evening booking ; book parents' evening ; parent-teacher conference sign-up ; sign up for a time ; choose a time ; select slot ; pick a slot ; reserve slot ; schedule conference ; available times ; meet the teacher ; make bookings ; book a meeting ; consultation evening ; sign up for conferences ; add teacher ; find times
+kept: parents' evening ; parent consultations ; conferences ; events ; calendar ; my bookings ; for parents ; letters home ; school events
+form: {p} = teacher, staff member, subject teacher ; {d} = date, evening ; {t} = time, slot, from, available from ; {x} = child, pupil, child's name ; {q} = what would you like to talk about, note to the teacher, comment
+then: book ; confirm ; accept ; save ; finish booking ; confirm booking
+done: your slot is booked ; you have a meeting with {p} at {t} ; bookings confirmed ; see you at parents' evening ; your appointments have been sent by email ; slot reserved
+not: cancel booking ; clear all bookings ; I can't attend ; message teacher ; print appointments ; view reports
+
+## request {d} off work
+say: I'd like {d} off ; can I have {d} free ; I won't be working on {d} ; ask {p} whether I can take {d} off ; I want to go away from {d} for {n} days ; book me a long weekend ; I need a holiday in August ; use one of my vacation days on {d} ; put in for leave on {d} ; I'm off on {d}, let the boss know ; give me a half day on {d} ; the rest of my holidays in December, please
+label: request time off ; book time off ; request leave ; new leave request ; book holiday ; holiday request ; request vacation ; apply for leave ; annual leave request ; PTO request ; add time off ; new absence ; request absence ; book leave ; vacation request ; ask for time off ; plan leave ; take a day off ; add leave ; enter leave
+kept: time off ; leave ; holidays ; absences ; vacation ; self-service ; leave balance ; team calendar ; HR
+form: {d} = from, start date, first day, date ; {n} = number of days, duration, how many days ; {x} = type of leave, leave type, absence type ; {p} = approver, manager, cover, stand-in ; {q} = comment, note, reason
+then: submit ; send request ; request ; apply ; send for approval ; submit request
+done: request sent ; your leave request has been submitted ; waiting for approval ; pending with {p} ; time off requested ; your manager has been notified
+not: report sick ; cancel request ; cancel leave ; team absences ; carry over days ; sell leave
+
+## take back my request for {d} off
+say: I'm working on {d} after all ; I don't need {d} off any more ; our holiday fell through, I'll be in on {d} ; give me back my leave day from {d} ; forget that I wanted {d} off ; we're not going away on {d} ; put {d} back on my holiday allowance ; the trip's off, I can work on {d} ; tell {p} I'll be at work on {d} ; I asked for the wrong week ; keep my vacation day for later, I'm in on {d} ; change of plans, I'm not taking {d} off
+label: cancel request ; withdraw request ; cancel leave ; cancel time off ; cancel holiday ; delete request ; retract request ; revoke ; withdraw leave ; cancel leave request ; recall request ; cancel vacation ; remove time off ; cancel booking ; take back request ; delete absence ; undo request ; request cancellation
+kept: my requests ; time off ; leave ; holidays ; upcoming leave ; my absences ; leave history ; self-service
+form: {d} = dates, from, which days ; {q} = reason, comment, note to manager
+then: confirm ; yes, cancel ; withdraw ; submit ; cancel request
+done: request withdrawn ; leave cancelled ; your days have been credited back ; cancellation sent for approval ; time off cancelled ; {n} days returned to your balance
+not: new request ; cancel contract ; edit request ; report sick ; reject request ; resign
+
+## swap my shift on {d} with {p}
+say: can {p} take my shift on {d} and I do hers ; I'd like to trade {d} for {y} ; {p} and I want to change shifts ; I work {d}, but {y} would suit me better ; {p} does {d} and I'll do {y} ; change places with {p} on {d} ; see if anyone will switch with me on {d} ; I'll take {p}'s early one if {p} takes my late ; put {p} in for me on {d}, I'll do {y} ; {p} said yes to changing {d} with me ; my night shift for somebody's day shift ; exchange my {d} for {p}'s {y}
+label: swap shift ; swap ; trade shift ; shift swap ; request swap ; request a swap ; propose swap ; switch shifts ; exchange shift ; change shift ; offer swap ; find a swap ; shift exchange ; trade ; swap with a colleague ; shift trade request ; swap request ; change with ; ask to swap
+kept: my shifts ; rota ; roster ; schedule ; shift swaps ; requests ; duty plan ; team schedule ; shift details
+form: {d} = my shift, shift to give, date ; {p} = swap with, colleague, employee, teammate ; {y} = shift wanted, their shift, in exchange for ; {q} = message, note, reason
+then: send request ; request swap ; submit ; confirm ; ask ; send
+done: swap request sent ; waiting for {p} to accept ; shift swapped ; your swap has been approved ; {p} has been asked ; your rota has been updated
+not: drop shift ; give away shift ; cancel shift ; pick up shift ; delete shift ; call in sick
+
+## offer my shift on {d} to the others
+say: can anybody cover for me on {d} ; I can't work on {d}, who wants it ; I'd like to give my {d} shift away ; find someone to do my shift on {d} ; my {d} shift is up for grabs ; I need cover for {d} at {t} ; get rid of my shift on {d} ; could {p} take over from me on {d} ; let the team know my {d} is free to take ; I want to drop {d} if someone else will do it ; does anyone want extra hours on {d} ; hand my late shift to {p}
+label: offer shift ; offer up ; drop shift ; give away shift ; give up shift ; release shift ; post shift ; find cover ; find a replacement ; request cover ; put up for grabs ; offer to team ; offer to colleagues ; hand over shift ; transfer shift ; make available ; put on shift board ; need cover ; give shift to ; offer to everyone
+kept: my shifts ; rota ; roster ; schedule ; shift board ; open shifts ; shift marketplace ; shift details ; requests
+form: {d} = shift, date, which shift ; {p} = offer to, colleague, team member, who can take it ; {q} = message, note, reason
+then: offer ; send ; post ; confirm ; submit
+done: your shift has been offered ; shift posted ; we've asked your team ; it's still your shift until someone takes it ; offer sent ; {p} has taken your shift
+not: delete shift ; cancel shift ; swap shift ; pick up shift ; call in sick ; job offers
+
+## take the open shift on {d}
+say: I'd like to work on {d} as well ; is there any extra work going on {d} ; I can cover {d} ; put me down for the shift on {d} ; I'll do {p}'s shift on {d} ; I want more hours this week ; grab the {d} shift before someone else does ; I'm free on {d}, give me something to do ; I'll step in on {d} ; tell them I can come in on {d} ; if there's overtime on {d}, I'm in ; I'll have the late one on {d}
+label: pick up shift ; take shift ; claim shift ; grab shift ; pick up ; claim ; I'm available ; apply for shift ; request shift ; accept shift ; cover shift ; volunteer ; bid for shift ; book shift ; I'll take it ; open shifts ; sign up for shift ; add me to this shift ; self-assign
+kept: open shifts ; available shifts ; shift board ; rota ; roster ; schedule ; overtime ; unfilled shifts ; bank shifts
+then: confirm ; pick up ; yes, take it ; send request ; claim
+done: shift added to your schedule ; you've picked up this shift ; the shift is yours ; request sent to your manager ; shift confirmed ; you're working on {d}
+not: drop shift ; offer shift ; decline shift ; swap shift ; not interested ; hide shift
+
+## log {n} hours for {x} on {d}
+say: I worked {n} hours on {x} on {d} ; put {n} hours down for {x} ; {d} was {n} hours on {x} ; I spent {n} hours with {p} on {d} ; I was at it from {t} until the evening ; write up my hours for {d} ; I did {n} hours' overtime on {d} ; book {n} hours to {x} ; {x} took me {n} hours ; I started at {t} and did {n} hours ; I forgot to put in my hours for {d} ; charge {n} hours to {x}
+label: log time ; add time ; log hours ; enter hours ; add hours ; new time entry ; add entry ; time entry ; record time ; track time ; book time ; enter time ; log work ; add timesheet row ; add line ; report hours ; fill in hours ; manual entry ; register hours ; enter working time
+kept: timesheet ; time tracking ; my hours ; time ; work log ; projects ; attendance ; timecard ; week view
+form: {n} = hours, duration, time spent, quantity ; {x} = project, task, job, cost centre, client ; {d} = date, day, work date ; {t} = start, from, start time ; {q} = description, what did you do, comment, note
+then: save ; add ; log ; done ; save entry ; submit
+done: time logged ; {n} hours added ; entry saved ; hours recorded ; your hours for {d} have been saved ; time entry created
+not: start timer ; delete entry ; submit timesheet ; clear week ; log out ; log in
+
+## clock in for work
+say: I'm at work now ; I'm starting my shift ; my working day begins ; I've just got in ; begin counting my hours ; put me down as in ; I'm on duty from now ; let the system know I've arrived for work ; start the clock ; punch in for {x} ; my break is over, I'm back ; I've sat down at my desk, start my time
+label: clock in ; punch in ; check in ; start shift ; start work ; start timer ; start ; begin shift ; start day ; start time ; I'm here ; arrival ; clock on ; start tracking ; resume work ; end break ; begin work ; book on ; start my day ; in
+kept: time clock ; attendance ; my time ; home ; today ; timesheet ; dashboard ; shifts ; staff area
+form: {x} = job, project, location, task ; {q} = note, comment
+then: confirm ; start ; yes ; OK ; clock in
+done: you're clocked in ; clocked in at {t} ; your shift has started ; have a good day ; you're on the clock ; working since {t}
+not: clock out ; start break ; sign in ; log in ; end shift ; clock settings
+
+## clock out of work
+say: I'm done for today ; I'm going home ; knocking off now ; stop counting my hours ; I'm off, finish my shift ; call it a day ; that's my eight hours done ; I'm leaving the office ; my shift is over ; that's me finished for {d} ; stop the clock ; I forgot to punch out last night
+label: clock out ; punch out ; check out ; end shift ; finish work ; stop timer ; stop ; end day ; finish shift ; clock off ; stop work ; leaving ; departure ; end time ; book off ; sign off ; stop tracking ; finish for today ; out ; log departure
+kept: time clock ; attendance ; my time ; home ; today ; timesheet ; dashboard ; shifts ; staff area
+then: confirm ; yes, clock out ; OK ; finish ; submit
+done: you're clocked out ; clocked out at {t} ; shift ended ; you worked {n} hours today ; see you tomorrow ; your time has been recorded
+not: start break ; log out ; clock in ; checkout ; discard entry ; delete shift
+
+## submit my timesheet for {d}
+say: my hours for {d} are all in, send them off ; the office needs my hours for {d} ; send {p} my hours for last week ; I'm finished with my timesheet ; get my week signed off ; my time card is complete ; let payroll have my hours ; close off my hours for {d} ; I want to be paid for {d}, pass on my hours ; hand over the hours for the month ; everything's filled in for {d}, off it goes ; {p} is waiting for my hours
+label: submit timesheet ; submit ; submit for approval ; send for approval ; submit week ; complete week ; finish timesheet ; sign timesheet ; approve and submit ; release timesheet ; send to manager ; close week ; hand in hours ; submit hours ; certify timesheet ; lock week ; submit timecard ; confirm hours ; sign off hours ; submit period
+kept: timesheet ; my timesheets ; time and attendance ; this week ; pay period ; time card ; payroll ; hours overview
+form: {d} = week ending, period, week ; {p} = approver, manager, supervisor ; {q} = comment, note to approver
+then: submit ; confirm ; sign and submit ; yes, submit ; OK
+done: timesheet submitted ; waiting for approval ; your hours have been sent to {p} ; submitted for approval ; thank you, your hours are in ; this week is now locked
+not: save draft ; recall timesheet ; reject timesheet ; delete timesheet ; copy last week ; reset
+
+## approve {x} from {p}
+say: {p} can have {x} ; {x} is fine by me ; say yes to {x} from {p} ; give {x} the green light ; {x} looks good, let it through ; OK the request from {p} ; I've checked {x}, it's all right ; wave {x} through ; {p} is waiting for my go-ahead on {x} ; no objections to {x} from me ; {p}'s holiday is fine with me ; sign off on {x}
+label: approve ; accept ; allow ; OK ; sign off ; authorise ; authorize ; grant ; approve request ; accept request ; confirm ; release ; give approval ; approve this ; endorse ; agree ; clear for payment ; looks good ; let in ; mark as approved
+kept: approvals ; requests ; to approve ; inbox ; tasks ; pending ; my team ; waiting for you ; moderation
+form: {q} = comment, note, remark
+then: confirm ; approve ; submit ; yes, approve ; done
+done: approved ; request approved ; {p} has been notified ; you approved {x} ; {x} has been released ; moved to approved
+not: reject ; approve all ; send back ; delegate ; delete request ; request changes
+
+## reject {x} from {p}
+say: {p} can't have {x} ; say no to {x} from {p} ; {x} is not OK, send it back ; I'm not happy with {x} ; {x} is too expensive, don't let it through ; knock back {x} ; {p} has to redo {x} ; I won't sign off {x} ; I don't know {p}, don't let him in ; that request from {p} is a no ; we need {p} on {d}, so no day off ; veto {x}
+label: reject ; decline ; deny ; refuse ; turn down ; not approved ; disapprove ; send back ; return ; reject request ; deny request ; dismiss ; no ; return for correction ; needs work ; don't allow ; ignore request ; mark as rejected ; return to sender ; do not approve
+kept: approvals ; requests ; to approve ; pending ; my team ; inbox ; moderation ; waiting for you
+form: {q} = reason, reason for rejection, comment, why
+then: reject ; confirm ; submit ; yes, reject ; send
+done: request rejected ; declined ; {p} has been told ; you turned down {x} ; {x} was sent back to {p} ; not approved
+not: approve ; delete ; block user ; archive ; reject all ; remove member
+
+## assign {x} to {p}
+say: {p} should do {x} ; {x} is {p}'s job now ; give {x} to {p} ; let {p} take care of {x} ; {p} is looking after {x} ; make {p} responsible for {x} ; put {p} on {x} ; I can't do {x}, {p} will ; hand {x} over to {p} ; {x} goes to {p} ; have {p} deal with {x} ; I'll do {x} myself, put my name on it
+label: assign ; assign to ; assignee ; assign task ; add assignee ; reassign ; unassigned ; change owner ; owner ; delegate ; responsible ; who's doing this? ; hand over ; assign to me ; add person ; set assignee ; add member ; person in charge ; allocate ; take this on
+kept: task details ; tasks ; board ; project ; backlog ; team ; ticket ; rota ; my work
+form: {p} = assignee, assign to, person, owner, responsible ; {x} = task, title ; {d} = due date, deadline ; {q} = note, comment
+then: save ; assign ; done ; OK ; apply
+done: assigned to {p} ; {p} has been assigned ; task handed over ; {p} is now responsible ; assignee changed ; we've let {p} know
+not: unassign ; remove assignee ; share ; mention ; invite to project ; delete task
+
+## mark the task {x} as done
+say: {x} is taken care of ; I finished {x} this morning ; {p} has sorted {x} ; {x} can come off the list ; we've got {x} behind us ; I bought {x}, scratch it off ; {x} is fixed now ; that's {x} wrapped up ; that's {x} dealt with ; job done on {x} ; {x} went out to {p}, so that's that ; nothing more to do on {x}
+label: mark complete ; complete task ; mark as complete ; mark as done ; done ; tick off ; check off ; complete ; completed ; finish ; resolve ; mark as resolved ; close task ; finished ; set to done ; close ticket ; move to done ; task done ; tick ; strike off
+kept: my tasks ; to do ; board ; task details ; today ; checklist ; project ; inbox ; shopping list
+done: task completed ; done ; marked complete ; 1 task completed ; nice work ; moved to done
+not: delete task ; reopen ; archive ; mark all as complete ; mark as read ; close account
+
+## change the status of {x} to {y}
+say: {x} is in progress now ; I've started on {x} ; {x} is waiting for {p} ; put {x} on hold ; {x} is blocked ; move {x} to {y} ; {x} is ready for review ; {x} has gone out, show it as {y} ; set {x} back to {y} ; {x} should say {y} ; {x} belongs in the {y} column ; {x} has got as far as {y}
+label: status ; change status ; set status ; update status ; move to ; move card ; in progress ; on hold ; to do ; blocked ; waiting ; ready for review ; start progress ; workflow ; stage ; mark as ; state ; edit status ; move to column ; set to
+kept: task details ; board ; ticket ; project ; list view ; orders ; my tasks ; pipeline ; case
+form: {y} = status, state, stage, new status, column ; {q} = comment, note, resolution
+then: save ; update ; apply ; done ; confirm
+done: status changed to {y} ; status updated ; {x} moved to {y} ; saved ; {x} is now {y} ; changes saved
+not: archive ; delete ; marital status ; system status ; set your status message ; change type
+
+## set the priority of {x} to {y}
+say: make {x} a {y} priority ; {x} should be {y}, not what it says now ; put {x} down as {y} ; {x} counts as {y} from today ; the importance of {x} is wrong, it's {y} ; treat {x} as {y} ; {x} goes in with the {y} ones ; I'd rate {x} as {y} ; {p} says {x} is {y} priority ; how urgent is {x}, I'd say {y}
+label: priority ; set priority ; change priority ; importance ; urgency ; edit priority ; severity ; priority level ; update priority ; choose priority ; prioritise ; ranking ; how urgent is it?
+kept: task details ; tasks ; board ; backlog ; ticket ; to do ; list view ; edit task
+form: {y} = priority, importance, urgency, severity, level
+then: save ; done ; apply ; OK ; update
+done: priority changed ; priority set to {y} ; task updated ; {x} is now {y} ; changes saved
+not: priority support ; priority boarding ; priority delivery ; change status ; change type ; delete task
+
+## make {x} urgent
+say: {x} can't wait ; do {x} first ; {x} is more important than the rest ; bump {x} up ; push {x} to the top ; drop everything else for {x} ; {x} needs to be dealt with straight away ; put a red flag on {x} ; {x} is burning, get on it ; everybody should see that {x} comes first ; {x} has become really pressing ; {p} is breathing down my neck about {x}
+label: urgent ; high priority ; mark as urgent ; mark as important ; flag ; star ; raise priority ; increase priority ; top priority ; move to top ; critical ; highest ; high ; important ; rush ; pin to top ; prioritise ; add flag
+kept: task details ; tasks ; board ; backlog ; ticket ; to do ; list view ; inbox
+then: save ; done ; apply ; OK
+done: marked as urgent ; priority set to high ; flagged ; {x} moved to the top ; marked as important ; starred
+not: low priority ; unflag ; escalate ; priority support ; priority delivery ; delete task
+
+## give {x} a lower priority
+say: {x} can wait ; {x} isn't that pressing ; there's no rush with {x} ; put {x} on the back burner ; {x} would be nice to have, no more ; leave {x} until there's time ; {x} doesn't matter that much ; bump {x} down ; {x} needn't be at the top ; take the red flag off {x} ; {x} isn't urgent any more ; do {x} last
+label: low priority ; lower priority ; decrease priority ; no priority ; not urgent ; low ; lowest ; minor ; trivial ; move to bottom ; remove flag ; unflag ; unstar ; remove star ; mark as not important ; not important ; some day ; nice to have
+kept: task details ; tasks ; board ; backlog ; ticket ; to do ; list view ; inbox
+then: save ; done ; apply ; OK
+done: priority set to low ; priority changed ; flag removed ; {x} moved down ; no longer marked as important
+not: high priority ; urgent ; delete task ; archive ; mark as done ; remove task
+
+## set the due date of {x} to {d}
+say: {x} has to be done by {d} ; {x} is due on {d} ; {p} needs {x} by {d} ; give {x} until {d} ; no later than {d} for {x} ; the deadline for {x} is {d} ; {x} must be ready on {d} ; finish {x} by {d} ; let's say {d} for {x} ; {x} can take until {d} ; I want {x} off the table by {d} ; {x} has slipped to {d}
+label: due date ; set due date ; add due date ; deadline ; set deadline ; add date ; due ; target date ; end date ; change due date ; schedule ; finish by ; complete by ; no date ; pick a date ; due on ; dates ; to be done by ; when? ; set date
+kept: task details ; tasks ; board ; project plan ; to do ; timeline ; edit task ; calendar view
+form: {d} = due date, deadline, date, by when, end date ; {t} = time, due time ; {x} = task, title
+then: save ; done ; OK ; set ; apply
+done: due date set ; due on {d} ; deadline saved ; date updated ; task updated ; we'll remind you before {d}
+not: remove due date ; clear date ; start date ; expiry date ; payment due ; date created
+
+## comment {q} on {x}
+say: write {q} under {x} ; tell them {q} on {x} ; add a note to {x} that {q} ; I've got something to say about {x} ; leave {p} a note on {x} ; reply to {p} under {x} ; mention on {x} that {q} ; give my opinion on {x} ; put {q} below {x} ; ask under {x} whether {q} ; let everybody on {x} know {q} ; chip in on {x} with {q}
+label: comment ; add comment ; write a comment ; leave a comment ; post a comment ; reply ; add a note ; respond ; join the discussion ; join the conversation ; say something ; have your say ; add your comment ; write a reply ; add remark ; discuss ; post reply ; comments ; leave a reply ; share your thoughts
+kept: comments ; discussion ; activity ; task details ; notes ; ticket ; article ; conversation ; forum
+form: {q} = comment, your comment, message, write something, note
+then: post ; send ; comment ; save ; submit ; add
+done: comment added ; your comment has been posted ; your comment is awaiting moderation ; comment saved ; posted just now ; thanks for your comment
+not: delete comment ; resolve ; report comment ; turn off comments ; hide comment ; reply to customer
+
+## add the subtask {y} to {x}
+say: {y} is part of {x} ; break {x} down into smaller steps ; for {x} we also need to {y} ; put {y} under {x} ; {x} needs another step, {y} ; before {x} is done, someone has to {y} ; add {y} to the checklist for {x} ; split {x} up, first bit is {y} ; don't forget {y} as part of {x} ; {y} belongs to {x} ; give {x} a step called {y} ; one more thing to do for {x} is {y}
+label: add subtask ; new subtask ; create subtask ; add step ; add checklist ; add item ; add checklist item ; break down ; split task ; create child issue ; add child task ; add to-do ; next step ; add sub-item ; subtasks ; checklist ; add an item ; add action item ; indent
+kept: task details ; tasks ; checklist ; project ; board ; ticket ; to do ; card details
+form: {y} = name, title, step, item, what needs to be done ; {p} = assignee, who ; {d} = due date
+then: add ; save ; create ; done
+done: subtask added ; step added ; item added to the checklist ; subtask created ; saved ; 0 of {n} done
+not: add task ; delete task ; convert to task ; duplicate task ; link issue ; remove checklist
+
+## apply for the job {x}
+say: I want to work as {x} ; I'm interested in the {x} job ; send my CV to {y} for {x} ; put me forward for {x} ; go for the {x} position ; {x} would be just right for me ; get my resume over to {y} ; I'd like to be considered for {x} ; throw my hat in the ring for {x} ; they're looking for {x}, I'd like to do it ; I saw the ad for {x}, get me in ; try for the {x} vacancy
+label: apply ; apply now ; apply for this job ; apply online ; quick apply ; start application ; send application ; submit application ; apply for this role ; apply on company website ; apply with CV ; upload CV ; upload resume ; I'm interested ; express interest ; one-click apply ; continue application ; apply by email ; send your CV ; apply here
+kept: jobs ; careers ; vacancies ; work with us ; job details ; job openings ; join our team ; current opportunities ; recruitment
+form: {x} = position, role, job title, vacancy ; {d} = earliest start date, available from, start date ; {m} = salary expectations, desired salary, expected pay ; {n} = notice period, how many weeks' notice ; {q} = cover letter, why do you want to work here, message, motivation
+then: submit application ; send application ; submit ; send ; next ; review application
+done: application sent ; your application has been submitted ; thank you for applying ; we've received your application ; you applied on {d} ; we'll be in touch
+not: save job ; withdraw application ; job alert ; share job ; post a job ; apply filters
+
+## apply for {x} for {p}
+say: I'd like to get {x} ; how do I claim {x} ; am I entitled to {x}, if so send it off ; I need help with the rent, get me {x} ; put in for {x} for {p} ; we want a nursery place for {p} ; start my claim for {x} ; {p} should get {x} from {d} ; sort out {x} with the council ; I lost my job, what can I get ; our club needs {m} for {x}, is there a grant ; get {p} into {y} from {d}
+label: apply ; apply online ; apply now ; start now ; make a claim ; claim ; start claim ; new application ; start application ; application form ; claim now ; begin application ; apply for a grant ; apply for support ; online application ; start your application ; check if you're eligible ; submit a claim ; request funding ; apply for a place
+kept: benefits ; services ; online services ; forms ; how to apply ; grants ; applications ; housing ; families
+form: {p} = applicant, name, full name, claimant, on behalf of ; {x} = type of application, benefit, service ; {y} = school, nursery, first choice ; {d} = from when, start date, claim from ; {m} = amount applied for, amount needed, how much do you need ; {n} = number of people in household, household size ; {q} = reason, further information, your situation
+then: submit application ; send ; submit claim ; send application ; declare and submit ; next
+done: application received ; your claim has been submitted ; your reference number is {n} ; we will write to you ; we've got your application ; a decision usually takes {n} weeks
+not: withdraw application ; report a change ; appeal ; stop claim ; apply filters ; report benefit fraud
+
+## withdraw my application for {x}
+say: I don't want {x} any more ; I've found something else, forget {x} ; tell {y} I'm no longer interested in {x} ; take my name out of the running for {x} ; I've changed my mind about {x} ; I've accepted another job, pull out of {x} ; stop my claim for {x} ; don't process {x}, I don't need it now ; scrap what I sent in for {x} ; I'm not going ahead with {x} ; {y} needn't look at my papers any more ; take back my application for {x}
+label: withdraw application ; withdraw ; withdraw claim ; cancel application ; withdraw candidacy ; retract application ; no longer interested ; delete application ; remove application ; pull application ; stop application ; cancel claim ; I'm no longer available ; end application ; take back application ; discontinue application ; cancel request ; revoke application
+kept: my applications ; applications ; application status ; submitted applications ; my claims ; candidate profile ; my requests ; case details
+form: {x} = application, position, which application ; {n} = reference number, application number ; {q} = reason, reason for withdrawal, comment
+then: withdraw ; yes, withdraw ; confirm ; confirm withdrawal ; submit
+done: application withdrawn ; you have withdrawn your application ; your claim has been cancelled ; we've taken you out of the process ; withdrawn on {d} ; you are no longer being considered for {x}
+not: delete profile ; delete account ; edit application ; save draft ; print application ; decline offer
+
+## upload the missing {x} for my application
+say: they're still missing my {x} ; here's the {x} you asked for ; I forgot to attach {x} ; send them a copy of my {x} ; {x} wasn't with my application, add it ; they want to see proof of {x} ; I got a letter saying {x} is missing ; hand in {x} afterwards ; get {x} over to the office by {d} ; put the scan of {x} in my file ; the {x} has arrived now, pass it on ; I've got a photo of {x} for them
+label: upload document ; upload ; add document ; upload documents ; attach file ; add attachment ; submit evidence ; submit documents ; upload missing documents ; provide documents ; send us documents ; choose file ; browse ; add file ; upload evidence ; supply information ; upload proof ; respond to request ; add supporting document ; drop files here
+kept: my application ; documents ; outstanding items ; to do ; case details ; messages ; missing documents ; evidence ; my file
+form: {x} = document type, type of evidence, description, title ; {n} = reference number, case number ; {q} = comment, note, message
+then: upload ; submit ; send ; save ; confirm ; finish
+done: document uploaded ; file received ; upload complete ; thank you, we have everything we need ; your documents are being checked ; no outstanding documents
+not: download document ; delete document ; replace document ; new application ; remove file ; view document
+
+## ask how far my application for {x} is
+say: any news on {x} ; what's happening with {x} ; how far along is {x} ; why is {x} taking so long ; I haven't heard back about {x} ; have they looked at {x} yet ; when will {x} be ready ; is {x} still being processed ; where are we with {x} ; I sent {x} in on {d} and heard nothing ; chase up {x} ; have they decided about {x}
+label: check status ; track application ; application status ; status enquiry ; track my application ; track progress ; view status ; ask about your application ; where is my application? ; check progress ; request an update ; follow up ; status check ; track your case ; progress ; case status ; enquire ; look up your case ; contact us about your application ; ask for an update
+kept: my applications ; track ; my requests ; messages ; case details ; contact us ; services ; help
+form: {n} = reference number, case number, application ID, tracking number ; {d} = date submitted, date of application ; {x} = subject, type of application ; {q} = message, question, your enquiry
+then: check ; search ; send ; submit ; view ; track
+done: your application is being processed ; received ; in progress ; a decision has been made ; ready for collection ; we'll answer your question within {n} working days
+not: withdraw application ; new application ; service status ; edit application ; system status ; order status
+
+## register my move to {y} on {d}
+say: we've moved to {y} ; I live at {y} now ; tell the town hall my new address ; my address isn't {x} any more, it's {y} ; I've got a new flat in {y} ; we're leaving {x} for {y} on {d} ; put me on the register in {y} ; {p} is moving in with me on {d} ; same town, new house, please note it down ; let the council know we've moved house ; all my letters should go to {y} from {d} ; the removal van comes on {d}, after that we're in {y}
+label: register a change of address ; change of address ; report a move ; I'm moving ; moving house ; moving home ; register address ; register residence ; update address ; tell us you've moved ; notify change of address ; moving in ; moving within the town ; new resident registration ; change address ; report change of address ; have you moved? ; register at new address ; I've moved
+kept: moving ; residents ; council tax ; registration ; citizens' services ; town hall ; my details ; online services ; address
+form: {y} = new address, street, postcode, town, moving to ; {x} = old address, previous address, moving from ; {d} = moving date, date of move, date moved in, from ; {p} = who is moving, names, household members ; {n} = number of people moving, household size
+then: submit ; send ; confirm ; save ; next ; register
+done: change of address registered ; your new address has been saved ; thank you, we've updated your details ; registration complete ; your change of address takes effect on {d} ; welcome to {y}
+not: moving out ; moving abroad ; redirect my post ; removal companies ; end tenancy ; billing address
+
+## order the certificate {x} for {p}
+say: I need a copy of {p}'s {x} ; get me {x} for {p} ; I've lost my {x} ; they want to see {p}'s {x} ; how do I get hold of {x} ; can the registry send me {x} ; I need {n} copies of {x} ; my new employer asks for {x} ; have {x} posted to {y} ; an official paper that says {p} lives here ; send for {p}'s {x} ; {x} for {p}, with a stamp please
+label: order a certificate ; order a copy ; request certificate ; apply for a certificate ; order certificate online ; get a copy ; request a copy ; certified copy ; birth, marriage and death certificates ; copies of certificates ; proof of residence ; request an extract ; order documents ; replacement certificate ; request vital records ; order now ; issue certificate ; extract from the register ; certificates and records
+kept: certificates ; births, deaths and marriages ; registry office ; vital records ; documents ; citizens' services ; town clerk ; online services ; records
+form: {x} = type of certificate, document, record ; {p} = name on the certificate, full name at birth, person ; {d} = date of event, date of birth, date of marriage ; {y} = delivery address, send to, postal address ; {n} = number of copies, quantity ; {q} = purpose, reason for request
+then: order ; continue to payment ; submit request ; pay and submit ; place order ; send
+done: your certificate has been ordered ; request received ; it will be posted within {n} working days ; your copy is on its way ; thank you for your order ; ready to download
+not: register a birth ; register a death ; gift certificate ; verify a certificate ; sample certificate ; correct a certificate
+
+## get a permit for {x}
+say: I want to park outside my house ; I'm not allowed to do {x} without a paper, get me one ; we're putting up a skip on {d}, what do we need ; can I get a parking badge for {y} ; I'd like to build {x}, get me the paperwork ; we want to close the street for a party on {d} ; my visitor needs to park here for {n} days from {d} ; get me permission for {x} ; I'd like to fish in {y} ; may we have a bonfire on {d} ; sort out a licence for {x} ; I need a resident's pass for {y}
+label: apply for a permit ; get a permit ; buy a permit ; new permit ; permit application ; apply for a licence ; request permit ; resident permit ; visitor permit ; parking permit ; get a licence ; get a license ; planning application ; building permit ; event permit ; apply for permission ; apply online ; skip licence ; street party application ; get a pass
+kept: permits ; permits and licences ; parking ; planning and building ; licensing ; services ; apply ; streets and parking ; residents
+form: {x} = type of permit, purpose, activity, what do you need it for ; {y} = location, zone, street, address ; {d} = start date, valid from, date ; {n} = number of days, duration ; {p} = applicant, permit holder, name ; {q} = description, details
+then: submit ; continue to payment ; apply ; pay and finish ; send application ; buy now
+done: permit issued ; your permit is valid until {d} ; application received ; your permit starts on {d} ; permit approved ; we'll send your permit by post
+not: renew permit ; cancel permit ; pay a parking fine ; check permit ; report illegal parking ; skip hire
+
+## extend my permit for {x} until {d}
+say: my permit for {x} runs out soon ; keep my parking pass going ; I need {x} for another year ; my resident badge is about to expire ; I want to hold on to {x} until {d} ; add {n} months to my {x} permit ; is my {x} still valid, if not get it sorted ; my visa is ending, I want to stay until {d} ; {x} is up soon, do it again ; carry on with my {x} licence ; get my {x} card prolonged ; same permit as last year, please
+label: renew ; renew permit ; extend ; extend permit ; renew licence ; renew license ; renewal ; renew now ; apply for renewal ; extend validity ; prolong ; renew online ; request extension ; update permit ; renew pass ; apply to extend ; extend stay ; renew for another year ; start renewal
+kept: my permits ; permits ; licences ; parking ; renewals ; my account ; expiring soon ; services
+form: {x} = permit type, permit, licence ; {d} = new end date, valid until, extend to ; {n} = duration, period, how many months ; {q} = reason, remarks
+then: renew ; continue to payment ; confirm ; pay ; submit ; pay and renew
+done: permit renewed ; your permit is now valid until {d} ; renewal complete ; extension granted ; we've extended your permit ; your new permit is on its way
+not: new permit ; cancel permit ; replace lost permit ; change vehicle ; surrender permit ; auto-renew
+
+## give back my permit for {x}
+say: I don't need my {x} permit any more ; I've sold the car, stop the parking permit ; we've moved, end my resident permit ; hand my {x} licence back ; can I get money back for the rest of my {x} permit ; I've given up {x}, so no more licence ; close my {x} permit from {d} ; take my car off the permit ; I stopped {x} long ago, why am I still paying ; tell them I'm done with {x} ; my {x} badge can go back ; I gave up fishing, the card can lapse
+label: cancel permit ; return permit ; surrender permit ; surrender licence ; give up permit ; hand back permit ; end permit ; stop permit ; cancel and refund ; request a refund ; return pass ; no longer needed ; terminate permit ; cancel licence ; relinquish ; revoke permit ; deactivate permit ; close permit ; hand in badge
+kept: my permits ; permits ; parking ; licences ; manage permit ; my account ; refunds ; services
+form: {x} = permit, permit type ; {n} = permit number, licence number ; {d} = end date, cancel from, last day ; {q} = reason, reason for cancelling, comments
+then: confirm ; cancel permit ; yes, cancel ; submit ; send
+done: permit cancelled ; your permit has ended ; permit returned ; your refund of {m} is on its way ; permit no longer valid ; we've closed your permit
+not: renew permit ; change vehicle ; replace lost permit ; suspend permit ; delete account ; report stolen badge
+
+## pay the fee of {m} for {x}
+say: I owe {m} for {x} ; settle the bill for {x} ; I got a fine for {x}, get it over with ; how do I transfer the {m} for {x} ; there's still {m} open for {x} ; clear what I owe for {x} ; cough up the {m} for {x} ; sort out the charge for {x} ; {x} costs {m}, do it by card ; {x} needs paying before {d} ; get rid of the outstanding {m} ; the school wants {m} for the trip
+label: pay now ; pay ; make a payment ; pay fee ; pay online ; pay bill ; pay fine ; pay a charge ; settle ; pay outstanding amount ; pay invoice ; pay by card ; continue to payment ; pay it ; checkout ; pay balance ; pay penalty notice ; settle balance ; pay in full ; go to payment
+kept: payments ; fees ; invoices ; outstanding fees ; my account ; bills ; balance ; fines and charges ; finance
+form: {m} = amount, amount to pay, sum, other amount ; {n} = reference number, invoice number, notice number ; {x} = payment for, type of payment, description ; {p} = pupil, member's name, paid for
+then: pay {m} ; confirm payment ; pay now ; submit payment ; complete payment ; authorise payment
+done: payment successful ; thank you for your payment ; paid ; payment received ; we've emailed you a receipt ; nothing left to pay
+not: set up direct debit ; save card for later ; turn on autopay ; challenge a fine ; add a donation ; request a refund
+
+## pay {x} in instalments
+say: I can't pay all of {x} at once ; can I spread the cost of {x} ; let me pay {x} off bit by bit ; {m} a month would work for {x} ; split {x} into {n} payments ; I'm short this month, can I pay {x} in parts ; the whole sum for {x} is too much for me ; I need longer to pay {x} ; a bit each month until {x} is paid ; the most I can manage is {m} a month ; have {x} now and pay over {n} months ; agree a payment plan for {x}
+label: pay in instalments ; pay in installments ; pay by instalments ; payment plan ; set up a payment plan ; spread the cost ; spread payments ; pay monthly ; split payment ; pay in {n} ; monthly payments ; request a payment arrangement ; pay over time ; instalment plan ; agree a plan ; arrange to pay ; part payment ; choose monthly plan ; flexible payment ; request instalments
+kept: payments ; payment options ; invoices ; trouble paying ; help with payments ; checkout ; fees ; my account ; financial support
+form: {n} = number of instalments, number of payments, months, term ; {m} = monthly amount, amount per month, first payment ; {d} = first payment date, payment day, start date ; {x} = invoice, debt, reference ; {q} = reason, financial situation
+then: agree ; confirm plan ; set up plan ; submit request ; accept ; continue
+done: payment plan set up ; your plan has been agreed ; {n} payments of {m} ; first payment on {d} ; request received ; we've spread your payments
+not: pay in full ; pay later ; cancel payment plan ; loan offer ; increase credit limit ; apply for a credit card
+
+## object to the decision on {x}
+say: I don't agree with {x} ; the decision about {x} is wrong ; I want someone to look at {x} again ; they turned down {x}, fight it ; that fine isn't fair ; I'm not paying for {x}, I did nothing wrong ; challenge the ticket from {d} ; tell them {x} is a mistake because {q} ; I won't put up with their no on {x} ; have {x} reviewed ; contest {x} ; they got my {x} wrong, have it put right
+label: appeal ; object ; lodge an objection ; file an appeal ; submit an appeal ; challenge a decision ; contest ; dispute ; appeal this decision ; request a review ; ask for a reconsideration ; mandatory reconsideration ; make representations ; contest a ticket ; raise a dispute ; disagree with a decision ; start an appeal ; submit objection ; challenge a fine ; request a hearing
+kept: decisions ; my case ; letters ; appeals ; penalty notices ; complaints ; disputes ; your rights ; notices
+form: {n} = reference number, notice number, case number ; {d} = date of decision, date of letter, date of notice ; {x} = decision, type of decision, subject ; {q} = reason for appeal, grounds, why do you disagree, statement
+then: submit appeal ; send ; submit ; lodge ; sign and send ; continue
+done: your appeal has been received ; objection submitted ; we will review the decision ; your case has been reopened ; we'll write to you within {n} weeks ; appeal lodged on {d}
+not: accept decision ; pay fine ; withdraw appeal ; pay now ; give feedback ; report a problem
+
+## report the street light at {y} as broken
+say: the street lamp at {y} is out ; it's pitch dark at {y} at night ; the light outside {y} keeps flickering ; there's a lamp post down at {y} ; no light on the footpath by {y} ; someone needs to fix the lamp at {y} ; tell the council the lights in {y} are off ; the lantern at {y} burns all day ; the street lighting in {y} has failed ; a bulb has gone at the corner of {y} ; I can't see where I'm walking on {y} ; lamp post number {n} is dead
+label: report a street light ; report a fault ; report a problem ; street light out ; report a faulty street light ; street lighting fault ; broken street light ; report it ; report an issue ; lamp not working ; street lamp defect ; lighting problem ; report a defect ; new report ; submit a service request ; tell us about a street light ; street light outage ; damage report ; report a lamp post ; report something
+kept: report it ; street lighting ; roads and pavements ; streets ; services ; report a problem ; city services ; highways ; 311 services
+form: {y} = location, address, street, where is it, pin on the map, nearest house number ; {n} = lamp post number, column number, pole number ; {x} = type of problem, category, fault ; {d} = date noticed, since when ; {q} = description, details, what is wrong
+then: submit ; send report ; report ; submit report ; continue
+done: report received ; thank you for your report ; we've passed it on to the lighting team ; your report number is {n} ; we aim to fix it within {n} days ; fault logged
+not: report power cut ; report power outage ; report a crime ; track a report ; request a new street light ; report abuse
+
+## report a hole in the road at {y}
+say: there's a big pothole at {y} ; the road at {y} is full of holes ; I nearly came off my bike at {y} ; my tyre burst on {y}, tell the council ; the pavement at {y} is broken ; someone should fill the hole on {y} ; the tarmac is coming up at {y} ; a paving slab is loose outside {y} ; {y} is falling to bits ; the surface of {y} needs repairing ; there's a crater in front of {y} ; the sidewalk on {y} is cracked
+label: report a pothole ; pothole ; report road damage ; report a road problem ; report a fault ; report a problem ; report it ; report an issue ; road defect ; damaged pavement ; sidewalk repair ; report a street defect ; broken pavement ; road surface ; request pothole repair ; submit a service request ; report damage ; new report ; flag a hazard ; report a highway problem
+kept: report it ; roads and pavements ; potholes ; streets ; highways ; public works ; report a problem ; city services ; 311 services
+form: {y} = location, street, road name, where is it, pin on the map, nearest house number ; {n} = depth, size, how deep ; {x} = type of defect, category, problem ; {d} = date noticed, when did you see it ; {q} = description, details, what can you see
+then: submit ; send report ; report ; submit report ; continue
+done: report received ; thank you, we'll inspect the road ; your report number is {n} ; pothole reported ; our team will take a look ; passed to the highways team
+not: claim for damage ; roadworks ; road closures ; report abuse ; pay road tax ; track a report
+
+## order a bigger {x} bin for {y}
+say: our bin is always overflowing ; the {x} bin is too small for us ; there are five of us now, the bin won't do ; I'd like a larger {x} bin ; swap our small bin for a big one ; the rubbish doesn't fit any more ; we need more room for nappies ; get us a {n} litre bin ; we throw away more {x} than the bin holds ; the trash can is full after two days ; I want a bigger garbage cart ; upgrade our {x} bin
+label: order a bin ; request a bigger bin ; larger bin ; change bin size ; bin exchange ; swap bin ; request a larger bin ; upgrade bin ; order a larger container ; bigger bin ; extra capacity ; new bin request ; request a cart ; change container ; bigger cart ; bin size ; order new bin ; exchange container ; larger cart size ; replace bin
+kept: bins and recycling ; waste ; rubbish and recycling ; household waste ; trash and recycling ; refuse collection ; bins ; waste charges ; services
+form: {x} = type of bin, waste type, container type ; {n} = size, litres, capacity, gallons ; {y} = address, property, delivery address ; {d} = from when, delivery date, change from ; {q} = reason, comments, why do you need a bigger bin
+then: order ; submit request ; submit ; send ; confirm order ; continue to payment
+done: bin ordered ; your new bin will be delivered on {d} ; request received ; we'll swap your bin within {n} days ; thank you for your order ; please leave your old bin out on {d}
+not: move to bin ; empty bin ; smaller bin ; additional bin ; missed bin ; return a bin
+
+## report that the {x} bin was not emptied on {d}
+say: they forgot our bin on {d} ; the bin men didn't come ; our {x} bin is still full ; nobody picked up the trash on {d} ; our street was left out this week ; the lorry drove straight past us ; the {x} hasn't been collected ; come back for our bins ; the recycling is still standing outside {y} ; everyone else's bin was done but not ours ; the garbage truck skipped our house ; the yellow bags are still lying there
+label: report a missed collection ; missed bin ; missed collection ; report missed bin ; bin not emptied ; missed pickup ; report missed pickup ; bin not collected ; my bin was missed ; missed trash ; report a missed bin collection ; collection problem ; report it ; waste complaint ; not collected ; recycling not picked up ; report a problem with your bins ; request a return visit ; missed recycling ; log a missed collection
+kept: bins and recycling ; rubbish and recycling ; trash and recycling ; collection days ; waste ; report it ; collections ; services
+form: {x} = type of bin, which bin, waste type ; {d} = collection day, date missed, when should it have been collected ; {y} = address, property, postcode ; {q} = details, comments
+then: submit ; report ; send ; submit report ; continue
+done: report received ; sorry we missed your bin ; we'll be back within {n} working days ; please leave your bin out ; missed collection logged ; thank you for telling us
+not: order a new bin ; collection calendar ; report fly-tipping ; empty bin ; cancel collection ; holiday collections
+
+## request a bulky waste collection for {x} on {d}
+say: I've got an old {x} to get rid of ; can someone take away my {x} ; have {x} picked up on {d} ; the {x} won't fit in the car for the tip ; I need the council to fetch {x} ; where do I put the old sofa ; come and collect {x} from {y} ; our old fridge has to go ; there's a mattress in the hall nobody wants ; get my junk hauled away on {d} ; we're clearing the cellar, who takes it all ; put me down for the next big rubbish day
+label: book a bulky waste collection ; bulky waste ; book a collection ; request a pickup ; schedule a pickup ; bulk pickup ; large item collection ; bulk trash pickup ; special collection ; request special pickup ; arrange a collection ; collect large items ; junk pickup ; order bulky waste pickup ; furniture collection ; big item pickup ; waste pick-up on call ; register bulky waste ; book a bulky pickup ; household junk
+kept: bulky waste ; rubbish and recycling ; waste ; bins and recycling ; trash and recycling ; household waste ; collections ; services ; large items
+form: {x} = items, what do you want collected, description of items, type of waste ; {n} = number of items, quantity, cubic metres ; {d} = collection date, preferred date, day ; {y} = address, collection point, where will you leave the items ; {q} = notes, access information
+then: book ; confirm booking ; continue to payment ; submit request ; request pickup ; pay and book
+done: your collection is booked for {d} ; pickup scheduled ; please put the items out by {t} ; booking confirmed ; we'll collect your items on {d} ; your booking number is {n}
+not: cancel collection ; report fly-tipping ; tip opening times ; missed collection ; skip hire ; garden waste subscription
+
+## confirm my appointment on {d}
+say: yes, I'm coming on {d} ; tell the surgery I'll be there at {t} ; {d} at {t} is still fine ; the dentist wants to know if I'm coming ; reply yes to the reminder about {d} ; they texted to ask if I'll turn up, I will ; {p} will be there on {d} ; no change, we're coming on {d} ; let {p} know {d} still stands ; I'll definitely be at {x} on {d} ; the visit on {d} is going ahead ; the engineer can come on {d}, I'll be in
+label: confirm ; confirm appointment ; confirm visit ; confirm attendance ; I'll be there ; yes, I'll attend ; I'm coming ; will attend ; confirm my visit ; yes ; I can attend ; reply yes ; confirm booking ; still coming ; confirm your slot ; attend ; accept appointment ; keep appointment ; confirm date ; I confirm
+kept: my appointments ; upcoming visits ; appointment reminder ; visits ; messages ; my bookings ; calendar ; to do
+then: confirm ; submit ; yes ; done
+done: appointment confirmed ; thanks for confirming ; we're expecting you on {d} ; see you on {d} at {t} ; your visit is confirmed ; confirmed
+not: confirm cancellation ; cancel appointment ; can't attend ; reschedule ; check in ; confirm payment
+
+## check in for my appointment on {d}
+say: I'm in the waiting room ; I've arrived for {t} ; let them know I'm here ; do the paperwork before I see {p} ; I'm at the surgery for {p} ; I'm outside in the car park ; get the front desk stuff for {d} out of the way ; I'm here for my {t} appointment ; sign me in at reception ; fill in what they need before {d} ; we're here, tell {p} ; save me queuing at the desk on {d}
+label: check in ; check in online ; I'm here ; start check-in ; arrived ; pre-check-in ; online check-in ; I've arrived ; self check-in ; early check-in ; complete check-in ; begin check-in ; patient check-in ; sign in for your visit ; notify arrival ; mobile check-in ; check in now ; get ready for your visit ; confirm arrival
+kept: appointments ; upcoming visits ; visit details ; today ; before your visit ; front desk ; health record ; appointment reminder
+form: {p} = patient, name, who is the visit for ; {d} = appointment date ; {t} = appointment time ; {q} = reason for visit, symptoms, what brings you in
+then: submit ; finish ; complete check-in ; confirm ; next ; done
+done: you're checked in ; you're all set for your visit ; please take a seat ; we'll call you when it's your turn ; check-in complete ; the team knows you're here
+not: check out ; cancel appointment ; flight check-in ; sign in ; check availability ; log out
+
+## renew the prescription for {x}
+say: I'm nearly out of {x} ; I need more {x} ; my {x} tablets are running low ; get me another pack of {x} ; ask {p} for the same {x} as last time ; can I have my {x} again ; my {x} runs out on {d} ; the usual {x}, please ; another {n} {x}, same as before ; top up my {x} from the pharmacy ; {p} takes {x} and needs a new script ; my {x} inhaler is empty
+label: renew prescription ; request refill ; refill ; refill prescription ; order repeat prescription ; repeat prescription ; request a repeat ; reorder ; request medication ; order medication ; order again ; renew ; request renewal ; follow-up prescription ; request prescription ; request new prescription ; refill now ; ask for a repeat prescription ; order medicines ; get more
+kept: medications ; prescriptions ; medicines ; repeat prescriptions ; pharmacy ; my health record ; current medications ; online services ; patient portal
+form: {x} = medication, medicine, name of drug, item ; {n} = quantity, how many, pack size ; {p} = patient, name, prescribing doctor ; {y} = pharmacy, pick-up location, where to collect ; {q} = message to the practice, comments, notes
+then: submit request ; request ; send ; order ; confirm ; submit
+done: request sent ; your prescription has been requested ; ready for collection in {n} days ; we've sent your prescription to the pharmacy ; refill requested ; your doctor will check the request
+not: stop medication ; remove medication ; cancel request ; hide medication ; transfer prescription ; report side effects
+
+## ask the doctor {p} about {x}
+say: I have a question for {p} about {x} ; is it normal that {q} ; I've got a rash and don't know what to do ; should I stop taking {x}, what does {p} say ; I've had {x} since {d}, what should I do ; can I get advice without going in ; get {p}'s opinion on {x} ; write to the surgery that {q} ; I'm worried about {x} ; {p} said to get in touch if {q} ; the wound looks odd, send {p} a photo ; find out from {p} whether {q}
+label: ask a question ; ask your doctor ; message your doctor ; contact your doctor ; ask the practice ; send a message ; new message ; message your care team ; get medical advice ; online consultation ; request advice ; ask a medical question ; contact the surgery ; start a consultation ; write to the practice ; non-urgent advice ; ask a nurse ; describe your problem ; send a question ; medical question
+kept: messages ; inbox ; contact us ; care team ; ask a question ; patient portal ; practice ; online services ; get help
+form: {p} = to, doctor, provider, recipient ; {x} = subject, topic, what is it about ; {d} = since when, when did it start ; {q} = message, your question, describe your symptoms, details
+then: send ; submit ; send message ; send question ; next
+done: message sent ; your question has been sent ; we'll reply within {n} working days ; the practice has received your message ; thank you, a doctor will look at this ; you'll get a notification when {p} replies
+not: call emergency services ; find a doctor ; book appointment ; ask the community ; chat with support ; billing question
+
+## show me the {x} results from {d}
+say: are my bloods back ; what came out of the test on {d} ; did {p} get the lab results ; I want to know my cholesterol ; how did my blood test go ; is there news from the lab ; I had an X-ray on {d}, what does it say ; have the {x} results come in ; what are {p}'s levels ; am I positive or negative ; let me look at my lab report ; I had {x} done on {d}, what did they find
+label: test results ; view results ; lab results ; see results ; results ; view report ; open report ; my results ; show results ; blood test results ; view test result ; new result ; download results ; latest results ; laboratory ; findings ; see details ; investigations ; imaging results ; view document
+kept: test results ; health record ; my record ; lab results ; medical records ; results ; documents ; messages ; patient portal
+form: {n} = sample number, order number, reference ; {d} = date of test, from, sample taken on ; {x} = type of test, test name
+then: view ; show ; open ; continue
+done: result available ; your results are ready ; within normal range ; not detected ; reviewed by {p} ; result from {d}
+not: search results ; exam results ; share results ; book a test ; order a test kit ; hide result
+
+## fill in the health form for {p}
+say: they want to know what illnesses {p} has had ; the doctor sent me some questions before {d} ; do the forms for my first visit ; put down what medicines {p} takes ; I still have to answer the health questions ; tell the camp about {p}'s health ; I'm a new patient, here are my details ; get the medical questionnaire out of the way ; {p} has {x}, that has to go in the form ; nothing to report, {p} is healthy ; I was sent a form for {p}, do it now ; write down {p}'s medical history
+label: fill in form ; fill out form ; health questionnaire ; medical history form ; complete form ; start questionnaire ; complete questionnaire ; new patient form ; registration form ; health form ; patient intake form ; start form ; open form ; medical form ; pre-visit questionnaire ; begin ; answer questions ; update medical history ; health declaration ; continue form
+kept: forms ; questionnaires ; to do ; before your visit ; new patients ; my health record ; documents ; tasks ; upcoming visits
+form: {p} = patient, name, child's name, full name ; {x} = conditions, illnesses, current medication, operations ; {y} = family doctor, GP practice, pharmacy ; {q} = details, other information, anything else we should know
+then: submit ; send ; save and continue ; finish ; sign and submit ; next
+done: form submitted ; questionnaire complete ; thank you for filling in the form ; your answers have been sent to the practice ; you're all done ; form received on {d}
+not: download blank form ; print form ; clear form ; reset ; delete answers ; contact form
+
+## add {x} to {p}'s allergies
+say: {p} is allergic to {x} ; {p} has to keep away from {x} ; {p} gets a rash from {x} ; {p} mustn't eat {x} ; I react badly to {x} ; make sure they know {p} can't take {x} ; {x} makes {p}'s throat swell up ; {x} brings {p} out in hives ; put {x} down as an allergy ; no {x} for {p}, ever ; we found out {p} doesn't tolerate {x} ; {p} ended up in hospital because of {x}
+label: add allergy ; add an allergy ; new allergy ; report allergy ; add allergen ; update allergies ; edit allergies ; add intolerance ; allergies ; add reaction ; dietary requirements ; add food allergy ; add dietary restriction ; add item ; declare an allergy ; add to health record ; add condition ; allergy information ; special diet
+kept: allergies ; health record ; health summary ; my child ; medical information ; profile ; dietary needs ; personal details ; food preferences
+form: {x} = allergy, allergen, substance, allergic to ; {p} = patient, child, person, family member ; {y} = severity, how serious ; {d} = since, first noticed, onset date ; {q} = reaction, symptoms, what happens, notes
+then: save ; add ; submit ; done ; confirm
+done: allergy added ; {x} has been added to your allergies ; health record updated ; saved ; we've noted the allergy ; the practice will check your changes
+not: no known allergies ; remove allergy ; filter by allergen ; delete ; pollen forecast ; allergens
+
+## add {p} to my family
+say: my son should be on my account too ; put {p} on our family membership ; we've had a baby, {p}, born on {d} ; I look after my mother's appointments as well ; let me see {p}'s things from my login ; {p} is my {x}, we live together ; {p} needs to be under my account ; I'm booking for my daughter, set her up ; my wife wants to use it as well ; link {p} to me ; I've got three kids, only two are on here ; include {p} in the family plan
+label: add family member ; add a child ; add person ; add dependant ; add dependent ; add member ; add a profile ; link family member ; add household member ; new family member ; invite family member ; add child ; connect accounts ; add another person ; request proxy access ; link child ; create child account ; add someone you care for ; new profile ; set up family group
+kept: family ; my family ; household ; profiles ; linked accounts ; family members ; account settings ; children ; membership
+form: {p} = name, first name, last name, full name ; {d} = date of birth, born on, birthday ; {x} = relationship, relation to you, role ; {n} = membership number, patient number, pupil number
+then: save ; add ; send invitation ; confirm ; submit ; link
+done: family member added ; {p} is now part of your family ; invitation sent to {p} ; profile created ; {p} has been linked to your account ; saved
+not: remove family member ; leave family group ; invite friends ; family history ; delete profile ; switch profile
+
+## switch to {p}
+say: I need this for {p}, not for me ; show me {p}'s page ; now the same for my other child ; go over to {p} ; let me see {p}'s side of things ; that's the wrong child, I meant {p} ; change from me to {p} ; look at it as {p} ; now {p}, please ; open {p}'s record ; I'm doing this for my mother ; put it on {p}'s profile
+label: switch profile ; switch account ; switch user ; change person ; change child ; choose profile ; select patient ; switch to ; change user ; view as ; act on behalf of ; select child ; who is this for? ; change profile ; manage another person ; for someone else ; other family member ; my children ; select family member ; on behalf of
+kept: profile menu ; family ; my children ; account menu ; linked accounts ; profiles ; my account ; patients
+form: {p} = person, child, profile, patient, select person
+then: switch ; continue ; select ; confirm ; OK
+done: you're now viewing {p}'s record ; switched to {p} ; acting for {p} ; hello, {p} ; showing {p} ; you are viewing {p}'s account
+not: log out ; remove profile ; add profile ; delete profile ; switch plan ; switch language
+
+## log {n} minutes of {x} on {d}
+say: I went for a {n} minute run on {d} ; I did {x} for {n} minutes ; I've been to the gym ; I swam {n} lengths today ; put down my run from {d} ; I walked {n} kilometres ; {n} miles on the bike this morning ; count today's {x} ; I did my exercises ; forgot my watch, but I did {x} on {d} ; we played {x} for an hour ; {x} from {t}, {n} minutes, pretty sweaty
+label: log workout ; add workout ; log activity ; add activity ; add exercise ; record activity ; new workout ; log exercise ; add training ; enter activity manually ; manual entry ; add session ; record ; save workout ; log run ; track activity ; new activity ; upload activity ; add manually ; enter workout
+kept: activities ; workouts ; diary ; training log ; exercise ; today ; progress ; my training ; journal
+form: {x} = activity, type, sport, exercise ; {n} = duration, minutes, distance, reps ; {d} = date, day, when ; {t} = start time, time ; {q} = notes, how did it feel, description
+then: save ; log ; add ; done ; finish ; save activity
+done: workout logged ; activity saved ; nice work ; well done, {n} minutes added ; workout complete ; added to your diary
+not: start workout ; delete activity ; discard ; log out ; share activity ; workout plans
+
+## log my weight as {n}
+say: I'm {n} kilos today ; I weigh {n} ; the scales said {n} this morning ; down to {n} now ; the nurse weighed me, {n} ; put in {n} for today ; I'm up to {n} again ; {p} weighs {n} now ; just got off the scales, {n} ; my weight on {d} was {n} ; {n} stone this week ; {n} pounds, before breakfast
+label: log weight ; add weight ; enter weight ; record weight ; update weight ; weigh in ; add weigh-in ; new weight ; add entry ; add measurement ; log weigh-in ; weight today ; current weight ; track weight ; add data ; new measurement ; add value ; record your weight ; today's weight
+kept: weight ; progress ; measurements ; body ; health data ; diary ; my stats ; check-in ; charts
+form: {n} = weight, current weight, kg, lb, value ; {d} = date, day, measured on ; {t} = time ; {q} = note, comment
+then: save ; add ; done ; log ; update
+done: weight saved ; weight logged ; entry added ; you've lost {n} since you started ; {n} to go ; progress updated
+not: goal weight ; target weight ; starting weight ; delete entry ; shipping weight ; reset progress
+
+## set my goal to {n} {x}
+say: I want to walk {n} steps a day ; I'm aiming for {n} {x} a week ; I'd like to read {n} books this year ; get me down to {n} by {d} ; I want to save {m} by {d} ; my target is {n} {x} ; I should drink more water, say {n} glasses ; I want to run {x} by {d} ; make it {n} {x} instead of what I have now ; let's try for {n} {x} by {d} ; keep me at {n} {x} a day ; from now on {n} {x} every week
+label: set goal ; set a goal ; add goal ; new goal ; create goal ; edit goal ; change goal ; choose a goal ; set target ; my goal ; update goal ; daily goal ; goal weight ; weekly target ; start a challenge ; set your target ; adjust goal ; personal goals ; pick a goal ; set savings goal
+kept: goals ; my goals ; targets ; progress ; my plan ; profile ; challenges ; settings ; savings
+form: {n} = target, goal, amount, how many, daily target ; {x} = goal type, category, what do you want to achieve, goal name ; {d} = by when, target date, end date ; {m} = target amount, how much do you want to save ; {q} = why, motivation, notes
+then: save ; set goal ; done ; start ; create goal ; next
+done: goal set ; your new goal is {n} {x} ; goal saved ; let's go ; goal updated ; you're on your way
+not: delete goal ; reset goal ; goal reached ; share goal ; abandon goal ; log progress
+
+## join the {x} class on {d} at {t}
+say: I want to go to {x} on {d} ; save me a spot in {x} at {t} ; I'd like to do {x} on {d} ; get me into the {t} {x} ; is there a mat left in {x} on {d} ; I'm coming to {x} with {p} on {d} ; I feel like {x} tonight ; {x} with {p} at {t} sounds good ; keep a bike free for me in {x} on {d} ; put me in the early {x} class ; I'll be at {x} on {d} ; one for {x} on {d}, please
+label: book class ; join class ; book ; reserve ; reserve spot ; book a spot ; sign up ; book my place ; join ; save my spot ; attend ; add to my schedule ; book session ; I'm in ; check availability ; claim spot ; drop in ; register for class ; book this class ; spots available
+kept: classes ; timetable ; class schedule ; book a class ; group fitness ; studio ; what's on ; today's classes ; live classes
+then: confirm booking ; book ; confirm ; reserve ; pay and book ; yes, book it
+done: you're booked ; see you in class ; your spot is reserved ; class booked for {d} at {t} ; you're in ; booking confirmed
+not: join now ; become a member ; join waiting list ; cancel booking ; buy credits ; class description
+
+## cancel my place in the {x} class on {d}
+say: I can't make {x} on {d} ; I won't be at {x} tonight ; give my spot in {x} to somebody else ; I'm too tired for {x} ; get me out of {x} before they charge me ; no {x} for me on {d} ; I pulled a muscle, so no {x} ; take me off {x} at {t} ; let {p} know I'm not coming to {x} ; I've got to work, so {x} is out on {d} ; I double-booked, drop {x} ; free up my mat in {x}
+label: cancel class ; cancel booking ; cancel spot ; cancel reservation ; leave class ; drop class ; can't make it ; unbook ; release spot ; cancel my place ; cancel ; late cancel ; give up spot ; remove booking ; withdraw ; I can't attend ; un-reserve ; remove from my schedule ; not coming
+kept: my classes ; my bookings ; upcoming classes ; my schedule ; class details ; timetable ; bookings ; my account
+then: yes, cancel ; confirm cancellation ; cancel booking ; confirm ; cancel class
+done: booking cancelled ; your spot has been released ; you're no longer booked on {x} ; your credit has been returned ; class cancelled ; no charge for this cancellation
+not: cancel membership ; freeze membership ; keep my spot ; no-show ; cancel all bookings ; book again
+
+## start the {x} plan on {d}
+say: I'd like to follow {x} from {d} ; I want to get fit in {n} weeks ; get me going with {x} ; let's do {x} ; I'm ready to begin {x} ; I'd like a programme for my back ; put me on {x} ; pick {x} for me, starting {d} ; I've never run before, where do I begin ; day one of {x} is {d} ; try the meal plan for {x} ; let {x} tell me what to do each day
+label: start plan ; start ; start programme ; start program ; begin ; get started ; choose plan ; start now ; join plan ; follow plan ; activate plan ; add plan ; start day 1 ; use this plan ; enrol in programme ; let's go ; start this week ; start challenge ; set up my plan ; start training
+kept: plans ; training plans ; programmes ; meal plans ; my plan ; explore ; challenges ; coaching ; workouts
+form: {d} = start date, start on, event date ; {n} = length, weeks, how many weeks ; {x} = plan, goal, level ; {t} = reminder time, time of day
+then: start ; confirm ; start plan ; continue ; save
+done: your plan starts on {d} ; plan started ; you're on day 1 ; plan added to your calendar ; welcome to {x} ; your first session is on {d}
+not: start free trial ; upgrade plan ; choose a subscription ; pricing plans ; stop plan ; reset plan
+
+## delete the entry {x} from {d}
+say: {x} shouldn't be in there ; I put {x} in twice ; {x} from {d} is wrong, get rid of it ; that {x} on {d} never happened ; take {x} out of my diary ; I logged {x} by mistake ; lose the duplicate from {d} ; remove what I put in for {d} ; I don't want {x} on the list any more ; scrub {x} from my log ; wipe out {x} from {d} ; {x} is in the wrong place, take it away
+label: delete ; remove ; delete entry ; remove entry ; erase ; discard ; bin ; trash ; move to trash ; clear entry ; delete this entry ; delete item ; remove item ; remove from diary ; delete log ; undo entry ; delete record ; delete activity ; remove from list
+kept: diary ; log ; history ; entry details ; my entries ; journal ; list ; more options ; edit entry
+then: delete ; yes, delete ; confirm ; OK ; yes, remove
+done: entry deleted ; removed ; {x} has been deleted ; 1 item removed ; entry removed from your diary ; moved to trash
+not: delete all ; clear history ; delete account ; archive ; reset diary ; delete diary
+
+## lock the {x} door
+say: did I leave the {x} door open ; make sure nobody can get in ; shut the {x} so no one gets in ; I'm out, secure the {x} door ; bolt the {x} door ; I've gone to bed, close up downstairs ; the {x} isn't locked, sort it ; turn the key in the {x} ; check the {x} door and shut it properly ; we've left, everything shut please ; deadbolt the {x} door ; I forgot to lock up
+label: lock ; lock door ; lock now ; tap to lock ; lock all doors ; unlocked ; secure ; hold to lock ; lock front door ; lock up ; close lock ; deadbolt ; lock remotely ; lock all ; slide to lock ; press to lock ; engage lock ; bolt ; lock the house
+kept: doors ; locks ; home ; devices ; security ; front door ; smart lock ; entrance ; rooms
+done: locked ; door locked ; the {x} door is now locked ; all doors locked ; secured ; locked at {t}
+not: unlock ; unlatch ; lock screen ; lock account ; child lock ; remove lock
+
+## unlock the {x} door
+say: let {p} in ; {p} is standing outside ; open up for {p} ; I've got my hands full, get the {x} door ; I'm home, let me in ; the cleaner is at the {x} door ; I forgot my key ; buzz {p} in ; the parcel man needs to get into the {x} ; the {x} door won't open, it's bolted ; I'm coming up the drive, have the {x} open ; undo the {x} door
+label: unlock ; unlock door ; open door ; open ; tap to unlock ; hold to unlock ; unlock now ; locked ; buzz in ; let in ; unlatch ; release door ; slide to unlock ; open lock ; unlock front door ; open entrance ; door release ; grant access ; press to open
+kept: doors ; locks ; home ; devices ; front door ; intercom ; entry ; security ; smart lock
+then: confirm ; unlock ; yes, unlock ; OK
+done: unlocked ; door unlocked ; the {x} door is open ; opened at {t} ; it will lock again in {n} minutes ; door released
+not: lock ; unlock all doors ; unlock account ; unlock offer ; unlock premium ; share key
+
+## turn on the {x} in the {y}
+say: it's dark in the {y} ; I can't see a thing in here ; I want the {x} going when I get home ; get the {x} running in the {y} ; put the {x} on in the {y} ; some light in the {y}, please ; fire up the {x} ; could we have the {x} on ; why isn't the {x} on yet ; start the {x} ; {x} on ; light up the {y}
+label: turn on ; on ; switch on ; power on ; power ; start ; enable ; activate ; tap to turn on ; toggle ; on/off ; light on ; start now ; run ; wake ; resume ; currently off ; on switch
+kept: devices ; rooms ; lights ; home ; living room ; switches ; appliances ; favourites ; dashboard
+done: on ; turned on ; the {x} is on ; {x} is now running ; {n} lights on ; switched on in the {y}
+not: turn off ; off ; all on ; turn on notifications ; turn on location ; restart
+
+## turn off the {x} in the {y}
+say: the {x} is still on in the {y} ; kill the {x} ; nobody's in the {y}, no need for {x} ; we're going to bed, no more {x} ; stop the {x} ; the {x} is too loud, make it stop ; I left the {x} running ; {x} off ; put the {x} out in the {y} ; cut the power to the {x} ; don't waste electricity in the {y} ; shut down the {x}
+label: turn off ; off ; switch off ; power off ; stop ; disable ; deactivate ; shut down ; shut off ; lights out ; tap to turn off ; end ; standby ; currently on ; stop now ; power ; on/off ; off switch
+kept: devices ; rooms ; lights ; home ; living room ; switches ; appliances ; favourites ; dashboard
+then: turn off ; yes, turn off ; confirm ; OK
+done: off ; turned off ; the {x} is off ; all lights are off ; {x} stopped ; switched off in the {y}
+not: turn on ; all off ; turn off alarm ; turn off notifications ; remove device ; factory reset
+
+## dim the {x} in the {y}
+say: make the {x} a bit darker ; {n} percent is enough for the {x} ; bring the {x} down low ; softer light in the {y} ; the {x} is blinding me ; turn the {x} down a notch ; half brightness for the {x} ; it's too bright in the {y} ; lower the lights for the film ; just a glimmer in the {y}, please ; the glare from the {x} hurts my eyes ; take the {x} down to {n} percent
+label: dim ; dimmer ; darker ; less light ; decrease brightness ; reduce brightness ; dim lights ; dimming ; brightness ; adjust brightness ; set brightness ; light level ; intensity ; level ; set level ; lower ; turn down ; soften
+kept: lights ; rooms ; devices ; living room ; home ; light settings ; lamps ; favourites
+form: {n} = brightness, level, percent, intensity ; {y} = room, area
+then: done ; save ; set ; OK ; apply
+done: dimmed ; brightness {n} percent ; set to {n} percent ; brightness updated ; lights at {n} percent
+not: brighter ; full brightness ; turn off ; screen brightness ; dark mode ; colour temperature
+
+## make the {x} in the {y} brighter
+say: I can't read, more light ; full light in the {y} ; the {x} is far too dim ; it's gloomy in the {y} ; turn the {x} right up ; {x} at {n} percent, I need to see ; I'm straining my eyes in the {y} ; lights up, the film is over ; a bit more from the {x} ; it's too dark to cook in the {y} ; crank the {x} up to {n} percent ; give me everything the {x} has got
+label: brighter ; brighten ; more light ; increase brightness ; full brightness ; brightness ; adjust brightness ; set brightness ; light level ; intensity ; level ; set level ; turn up ; raise ; maximum ; bright
+kept: lights ; rooms ; devices ; living room ; home ; light settings ; lamps ; favourites
+form: {n} = brightness, level, percent, intensity ; {y} = room, area
+then: done ; save ; set ; OK ; apply
+done: brightness {n} percent ; set to {n} percent ; brightened ; brightness updated ; lights at {n} percent
+not: dim ; darker ; decrease brightness ; night light ; screen brightness ; colour temperature
+
+## make it warmer in the {y}
+say: it's freezing in the {y} ; we're cold ; my feet are like ice ; turn the heating up ; have it nice and warm in the {y} tonight ; I'm shivering in here ; put the heating on, it's chilly ; more heat in the {y} ; get the radiators going ; the {y} never gets warm enough ; take the chill off the {y} ; I need a jumper to sit in the {y}
+label: warmer ; raise temperature ; increase ; up ; turn up ; boost ; heat up ; increase temperature ; heating boost ; more heat ; hotter ; temperature up ; one hour boost ; plus ; heating on ; warm up
+kept: heating ; climate ; thermostat ; rooms ; home ; heating and cooling ; living room ; hot water
+form: {y} = room, zone ; {n} = temperature, degrees, target
+then: set ; save ; apply ; OK ; done
+done: temperature raised ; heating to {n} ; heating boosted for {n} minutes ; target {n} ; it's warming up ; set to {n} degrees
+not: cooler ; lower temperature ; decrease ; heating off ; frost protection ; holiday mode
+
+## make it cooler in the {y}
+say: it's boiling in here ; it's far too hot in the {y} ; I can't sleep, it's so warm in the {y} ; turn the heating down a bit ; we're sweating in the {y} ; it's stuffy in the {y} ; it's like an oven in here ; no need for so much heat in the {y} ; put the air con on in the {y} ; a few degrees less in the {y} ; we're wasting heat in the {y} ; get some cold air into the {y}
+label: cooler ; lower temperature ; decrease ; down ; turn down ; reduce temperature ; cool down ; decrease temperature ; temperature down ; colder ; less heat ; minus ; cooling ; cool ; eco ; setback
+kept: heating ; climate ; thermostat ; rooms ; home ; heating and cooling ; air conditioning ; living room
+form: {y} = room, zone ; {n} = temperature, degrees, target
+then: set ; save ; apply ; OK ; done
+done: temperature lowered ; cooling to {n} ; target {n} ; set to {n} degrees ; heating turned down ; it's cooling down
+not: warmer ; increase ; boost ; heating off ; holiday mode ; outside temperature
+
+## set the {y} to {n} degrees
+say: I'd like it {n} degrees in the {y} ; {n} is enough in the {y} at night ; bring the {y} down to {n} ; turn the heating up to {n} ; crank the heat up to {n} ; cool the {y} down to {n} ; knock the thermostat down to {n} ; the baby's asleep, no more than {n} in the {y} ; keep the {y} at {n} ; {n} in the {y}, please ; it should be {n} when I get home ; the {y} is only comfortable at {n}
+label: temperature ; set temperature ; target temperature ; heat to ; cool to ; adjust temperature ; change temperature ; hold temperature ; thermostat ; set point ; desired temperature ; comfort temperature ; temperature setting ; set to ; choose temperature
+kept: heating ; climate ; thermostat ; rooms ; home ; heating and cooling ; air conditioning ; living room ; hot water
+form: {n} = temperature, degrees, target, set point ; {y} = room, zone
+then: set ; save ; apply ; OK ; done ; hold
+done: set to {n} degrees ; heating to {n} ; target {n} ; temperature updated ; the {y} will reach {n} at about {t} ; cooling to {n}
+not: outside temperature ; heating off ; holiday mode ; units ; frost protection ; delete schedule
+
+## start the scene {x}
+say: {x} time ; run {x} ; put the house in {x} mode ; get everything ready for {x} ; set the mood for {x} ; we're having {x}, get the lights right ; do the {x} thing again ; I'd like it like {x} in here ; good night, we're off to bed ; we're leaving home, do the usual ; I'm home, lights and music please ; movie night, make it cosy
+label: start scene ; run scene ; activate ; activate scene ; play ; run ; run now ; good night ; movie night ; leaving home ; I'm home ; good morning ; start routine ; execute ; launch ; trigger ; run routine ; apply scene ; start ; use scene
+kept: scenes ; routines ; automations ; home ; shortcuts ; favourites ; moods ; quick actions ; modes
+done: scene activated ; {x} is running ; {x} started ; routine complete ; {n} devices changed ; mode set to {x}
+not: edit scene ; delete scene ; create scene ; copy scene ; start recording ; start free trial
+
+## make a schedule that starts {x} at {t} on {d}
+say: I want {x} on every evening at {t} ; the heating should come on at {t} on {d} ; do {x} by itself at {t} ; have {x} going when I get up at {t} ; water the garden at {t} every other day ; {x} should run while we're out ; have the blinds go up at {t} on weekdays ; program {x} for {t} ; I'm sick of doing {x} by hand every day ; let {x} start on its own at {t} ; put {x} on a timer ; a light in the {y} from {t} while we're on holiday
+label: add schedule ; new schedule ; create schedule ; schedule ; add timer ; set timer ; timer ; new automation ; create automation ; create routine ; add routine ; weekly schedule ; program ; programme ; set times ; add time ; add time slot ; time switch ; on a schedule ; plan
+kept: schedules ; timers ; automations ; routines ; heating ; device settings ; weekly plan ; programmes ; home
+form: {x} = device, action, what should happen, name ; {t} = start time, time, from, turn on at ; {d} = days, repeat, weekday ; {n} = duration, how long, minutes ; {y} = room, zone
+then: save ; done ; create ; next ; activate
+done: schedule saved ; schedule created ; next run {d} at {t} ; timer set ; automation is on ; {x} will turn on at {t}
+not: delete schedule ; pause schedule ; run now ; skip next ; reset to default ; view schedule
+
+## delete the schedule for {x}
+say: {x} needn't come on by itself any more ; stop {x} from starting every morning ; I'd rather do {x} by hand ; no more timer for {x} ; {x} keeps going on at {t}, stop that ; the {x} routine can go ; I don't need the {t} timer now ; lose the old plan for {x} ; the kids are off school, scrap the {t} wake-up lights ; take the timer off {x} ; clear the times for {x} ; why does {x} start at {t}, get rid of that
+label: delete schedule ; remove schedule ; delete timer ; remove timer ; delete automation ; delete routine ; delete ; clear schedule ; remove time slot ; cancel schedule ; cancel timer ; remove automation ; delete programme ; erase schedule ; delete this timer ; stop schedule ; remove routine ; clear times ; trash
+kept: schedules ; timers ; automations ; routines ; edit schedule ; device settings ; heating ; weekly plan
+then: delete ; yes, delete ; confirm ; OK ; remove
+done: schedule deleted ; timer removed ; automation deleted ; no schedules ; {x} will no longer start by itself ; schedule cleared
+not: delete all schedules ; turn off schedule ; remove device ; factory reset ; skip once ; delete home
+
+## arm the alarm while we are out
+say: we're going away for the weekend, keep an eye on the house ; I'm leaving, protect the house ; put the burglar alarm on ; set the alarm for when we're out ; everyone's out, switch the security on ; make sure it goes off if someone breaks in ; keep the house safe until {d} ; the shop is shut, alarm on ; I forgot to set the alarm when I left ; guard the {x} while we're gone ; nobody's home until {t}, watch every room ; last one out, alarm please
+label: arm ; arm away ; set alarm ; full set ; away ; away mode ; turn on alarm ; activate alarm ; arm system ; arm all ; enable alarm ; protect ; switch on alarm ; full arm ; armed ; arm whole house ; leave and arm ; alarm on
+kept: security ; alarm ; home ; modes ; security system ; protection ; dashboard ; house ; sensors
+then: arm ; confirm ; arm now ; OK
+done: system armed ; alarm is on ; armed away ; alarm set ; leave now, arming in {n} seconds ; your home is protected
+not: disarm ; arm stay ; part set ; panic ; sound alarm ; bypass sensor
+
+## arm the alarm for the night
+say: watch the downstairs while we sleep ; turn on the alarm for tonight ; we're off upstairs, alarm on for the ground floor ; bedtime, guard the doors and windows ; we're in, but keep burglars out ; alarm on, only not in the {x} ; the cat is loose, so doors and windows only ; I'm home alone, secure the outside ; the usual night alarm, please ; part of the house is enough, we're in the {x} ; don't let the alarm catch me going to the loo ; protect us while we're asleep
+label: arm home ; arm stay ; part set ; night mode ; stay ; arm night ; night set ; partial arm ; perimeter only ; home mode ; arm perimeter ; set for night ; sleep mode ; stay mode ; part arm ; doors and windows only ; at home
+kept: security ; alarm ; home ; modes ; security system ; protection ; dashboard ; sensors
+then: arm ; confirm ; arm now ; OK
+done: armed stay ; armed for the night ; part set ; night mode is on ; alarm is on, you can move around inside ; perimeter armed
+not: arm away ; full set ; away mode ; disarm ; panic ; bypass sensor
+
+## disarm the alarm
+say: I'm back, don't let the siren go off ; {p} is coming in, alarm off ; turn the burglar alarm off ; it's only us, stand down ; the alarm's going off by mistake, stop it ; we're up, take the night alarm off ; let the cleaner in without setting anything off ; I set off the alarm by accident ; switch the house back to normal ; stop guarding the house ; no more alarm, we're home ; opening the shop now, alarm off please
+label: disarm ; turn off alarm ; unset ; unset alarm ; deactivate alarm ; switch off ; off ; disarm system ; stop alarm ; alarm off ; switch off alarm ; silence ; disable alarm ; disarm now ; I'm home ; stand down ; end alarm ; stop siren ; disarmed ; cancel alarm
+kept: security ; alarm ; home ; modes ; security system ; dashboard ; alerts ; protection
+then: disarm ; confirm ; enter ; OK ; yes, disarm
+done: system disarmed ; alarm is off ; disarmed by {p} ; alarm unset ; welcome home ; ready to arm
+not: arm ; panic ; delete system ; mute notifications ; call for help ; remove sensor
+
+## submit the {x} meter reading {n}
+say: my electricity meter says {n} ; the gas is at {n} ; the water meter shows {n} ; tell the supplier we're at {n} ; here's my number from the cellar, {n} ; it's time to read the meter, {n} ; they want to know what's on the {x} meter ; we've used a lot, the meter's on {n} ; give them {n} for {x} as of {d} ; pass on {n} for the gas ; I moved out on {d} and the {x} stood at {n} ; the dial for {x} is showing {n}
+label: submit a meter reading ; submit reading ; enter meter reading ; give a reading ; add reading ; meter reading ; send reading ; report meter reading ; submit read ; enter reading ; new reading ; send us your reading ; read your meter ; give us a meter reading ; record reading ; add a meter read ; report usage ; upload meter photo ; submit gas reading ; enter meter value
+kept: meter readings ; readings ; my account ; usage ; energy ; consumption ; my meters ; billing ; water and sewer
+form: {n} = reading, meter reading, new reading, value, kWh ; {d} = reading date, date, read on ; {x} = meter, meter type, fuel ; {q} = comment, note
+then: submit ; send ; save ; confirm ; next ; submit reading
+done: reading received ; thank you for your meter reading ; your reading has been submitted ; we'll use it for your next bill ; reading saved ; last reading {n} on {d}
+not: order a smart meter ; report a meter fault ; view past readings ; estimated reading ; pay bill ; end contract

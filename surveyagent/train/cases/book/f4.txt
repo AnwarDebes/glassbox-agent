@@ -1,0 +1,496 @@
+## how much {x} for {n} people (amount of an ingredient)
+type: number
+ask: how much {x} ; how much {x} do I need ; how much {x} for {n} ; how much {x} goes in ; how much {x} does {y} need ; how many {x} go into {y} ; how many {x} are needed for {y} ; how much {x} should I use ; how many grams of {x} ; how many cups of {x} ; how many spoonfuls of {x} ; what amount of {x} ; what quantity of {x} do I take ; how much {x} per person ; how much {x} does the recipe call for ; there are {n} of us, how much {x} ; what do I weigh out for {x} ; how many {x} do I need for {y}
+page: quantity ; amount ; qty ; amount needed ; quantity required ; measure ; {v} of {x} ; you will need {v} of {x} ; add {v} of {x} ; use {v} of {x} ; take {v} of {x} ; stir in {v} of {x} ; weigh out {v} of {x} ; measure out {v} ; calls for {v} of {x} ; allow {v} of {x} per person ; {v} per person ; {v} per head ; for {n} people {v} ; for {n} servings {v}
+kept: ingredients ; recipe ; recipe details ; you will need ; what you need ; shopping list ; adjust servings ; quantities ; method
+not: amount per serving ; servings ; serves ; pack size ; minimum quantity ; per 100 g
+
+## what do I need for {x} (ingredients)
+type: list
+ask: what are the ingredients ; ingredients for {x} ; what do I need for {x} ; what do I have to have for {x} ; which ingredients does {x} have ; what's in {x} ; what goes into {x} ; what is {x} made of ; what do I have to buy for {x} ; which {y} are in {x} ; which {y} belong in {x} ; which {y} go in {x} ; what do they put in {x} ; what's inside {x} ; what goes in {x} ; what do I need to make {x} ; what are the ingredients of {x} ; all the stuff for {x}
+page: ingredients ; ingredient list ; main ingredients ; you will need ; you'll need ; what you need ; what you'll need ; pantry staples ; what's in it ; for the dough ; for the base ; for the sauce ; for the filling ; for the topping ; for the marinade ; for the dressing ; made with {v} ; made from {v} ; you need {v} ; to make {x} you need {v}
+kept: ingredients ; recipe ; recipe details ; full recipe ; view recipe ; shopping list ; you will need ; what's in it ; my recipes
+not: equipment ; utensils ; nutrition ; substitutions ; related recipes ; ingredient of the month
+
+## how long does {x} take to cook (cooking time)
+type: duration
+ask: how long does {x} take to cook ; how long do I cook {x} ; how long does {x} have to boil ; how long do I bake {x} ; how long do I fry {x} ; how long do I roast {x} ; how long must {x} simmer ; how long does {x} need in the oven ; how long should {x} be in the oven ; how many minutes does {x} need ; when is {x} done ; when is {x} ready ; when can I take {x} out of the oven ; what's the cooking time ; how many minutes a side ; how long do I boil {x} ; how long in the oven for {x} ; what do I set the timer to
+page: cooking time ; cook time ; cook ; baking time ; bake time ; oven time ; cook for {v} ; bake for {v} ; boil for {v} ; simmer for {v} ; roast for {v} ; fry for {v} ; steam for {v} ; grill for {v} ; in the oven for {v} ; in the preheated oven for {v} ; over a low heat for {v} ; microwave for {v} ; {v} on each side ; cooks in {v}
+kept: method ; directions ; instructions ; recipe ; recipe details ; cooking instructions ; preparation ; at a glance ; how to cook
+not: prep time ; total time ; resting time ; chilling time ; marinating time ; cooking classes
+
+## how long does {x} take altogether (total time)
+type: duration
+ask: how long does {x} take ; how long does {x} take in total ; how long will {x} take ; how long does it take to make {x} ; how much time do I need for {x} ; how much time does {x} take ; how long will it take to prepare {x} ; is {x} quick ; is {x} fast to make ; can I make {x} in {n} ; can I make {x} in half an hour ; how long until {x} is on the table ; how long from start to finish ; if we eat at {t}, when must I start ; have I got time for {x} ; how long before we can eat ; what's the total time ; how long will I be in the kitchen
+page: total time ; total ; time ; ready in ; ready in {v} ; takes {v} ; takes about {v} ; time needed ; time required ; overall time ; duration ; done in {v} ; on the table in {v} ; start to finish {v} ; {v} from start to finish ; {v} in total ; allow {v} ; total cooking time ; preparation and cooking ; prep and cook
+kept: recipe ; recipe details ; at a glance ; about this recipe ; overview ; method ; directions ; recipe info ; summary
+not: prep time ; cook time ; cooking time ; resting time ; hands-on time ; delivery time
+
+## how hot must the oven be (oven temperature)
+type: number
+ask: how hot should the oven be ; how hot does the oven have to be for {x} ; what temperature for {x} ; at what temperature do I bake {x} ; which temperature does {x} need ; what's the oven temperature ; what do I set the oven to ; how many degrees for {x} ; how many degrees does the oven need ; which gas mark ; what do I preheat the oven to ; what heat do I roast {x} at ; how high do I turn the oven up ; how hot for {x} ; what temperature if I use the fan ; does {x} go in a hot oven or a slow one ; what should the dial on the cooker say ; what temp for {x}
+page: oven temperature ; oven temp ; temperature ; baking temperature ; preheat the oven to {v} ; preheat oven to {v} ; heat the oven to {v} ; heat oven to {v} ; set the oven to {v} ; turn the oven on to {v} ; bake at {v} ; roast at {v} ; cook at {v} ; gas mark {v} ; fan oven {v} ; conventional oven {v} ; bake in a {v} oven ; turn the oven down to {v} ; reduce the heat to {v} ; air fryer at {v}
+kept: method ; directions ; instructions ; recipe ; recipe details ; cooking instructions ; baking instructions ; at a glance ; step 1
+not: core temperature ; internal temperature ; serving temperature ; storage temperature ; room temperature ; water temperature
+
+## what is step {n} (the next thing to do)
+type: text
+ask: what is step {n} ; what do I do in step {n} ; what's the next step ; what's next ; what do I do next ; what comes next ; what comes after {x} ; what do I do after {x} ; what happens after step {n} ; what's the first step ; what's the last thing to do ; how do I begin ; what do I do once {x} ; what do I do with {x} ; when does {x} go in ; I've done {x}, now what ; at what point do I add {x} ; where do I carry on after step {n}
+page: step {n} ; step {n} {v} ; step {n} of {y} ; stage {n} ; next step ; next step {v} ; first step ; last step ; final step ; start by {v} ; begin by {v} ; first, {v} ; then {v} ; next, {v} ; after that, {v} ; meanwhile, {v} ; finally, {v} ; to finish, {v} ; to serve, {v} ; once cooled, {v}
+kept: method ; directions ; instructions ; steps ; preparation ; step by step ; how to make it ; cook mode ; start cooking
+not: step count ; steps today ; step-free access ; next recipe ; tips ; ingredients
+
+## is there {x} in {y} (allergy)
+type: yesno
+ask: is there {x} in {y} ; are there {x} in {y} ; does {y} contain {x} ; does {y} have {x} in it ; is {y} {x} free ; can I eat {y} if I'm allergic to {x} ; can {p} eat {y} if she is allergic to {x} ; {p} is allergic to {x}, can he eat {y} ; I'm {x} intolerant, can I eat {y} ; can someone with a {x} allergy eat {y} ; {p} can't eat {x}, can she have {y} ; are there traces of {x} in {y} ; is {y} safe with a {x} allergy ; do they put {x} in {y} ; is {y} made with {x} ; is {y} suitable for people who don't eat {x} ; will {y} set off my {x} allergy ; do I have to watch out for {x} in {y}
+page: yes: contains {x} ; yes: contains traces of {x} ; yes: may contain {x} ; yes: may contain traces of {x} ; yes: made with {x} ; yes: allergens: {x} ; yes: {x} is one of the ingredients ; yes: not suitable for people with a {x} allergy ; yes: prepared in a kitchen where {x} is used ; yes: made in a factory that handles {x} ; no: {x}-free ; no: free from {x} ; no: free of {x} ; no: does not contain {x} ; no: contains no {x} ; no: made without {x} ; no: no added {x} ; no: no {x} in this recipe ; no: safe for {x} allergy sufferers ; no: suitable for a {x}-free diet
+kept: allergens ; allergen information ; ingredients ; dietary information ; diet and allergies ; product information ; recipe ; menu ; nutrition
+not: free delivery ; free range ; contents ; container ; allergy clinic ; filter by allergen
+
+## how many calories has one portion (calories of {x})
+type: number
+ask: how many calories ; how many calories does {x} have ; how many calories are in {x} ; how much calories has {x} ; how many calories per serving ; calories of {x} ; does {x} have many calories ; what's the calorie content of {x} ; what's the calorie count ; is {x} high in calories ; how many cals in {x} ; how many kcal are in {x} ; how fattening is {x} ; how much energy is in {x} ; how many kilojoules ; how healthy is {x} ; is {x} a light meal ; will {x} wreck my diet
+page: calories ; kcal ; energy ; energy value ; energy (kcal) ; energy per serving ; calories per serving ; calories per portion ; cal/serving ; calorie count ; amount per serving ; {v} kcal ; {v} calories ; {v} cal ; {v} kJ ; {v} kcal per serving ; {v} calories per portion ; {v} cals each ; each serving contains {v} ; each portion provides {v}
+kept: nutrition ; nutrition facts ; nutritional information ; nutritional values ; nutrition per serving ; per serving ; recipe ; recipe details ; dietary information
+not: calories burned ; calories from fat ; calorie goal ; daily value ; per 100 g ; calories left
+
+## how hard is it (difficulty)
+type: text
+ask: how hard is {x} ; is {x} hard ; how difficult is {x} ; is {x} difficult ; is {x} easy ; how easy is {x} ; what's the difficulty of {x} ; can a beginner make {x} ; is {x} for beginners ; can I make {x} as a beginner ; how tricky is {x} ; what level is {x} ; how complicated is {x} ; do I have to be a good cook ; is {x} fiddly ; could {p} make {x} alone ; is {x} simple enough for the kids ; is {x} a lot of work
+page: difficulty ; difficulty level ; level of difficulty ; degree of difficulty ; level ; skill level ; skill ; skills needed ; cooking skill ; effort ; ease ; how hard ; how easy ; complexity ; challenge ; experience needed ; {v} difficulty ; {v} level ; rated {v} for difficulty ; for {v} cooks
+kept: recipe ; recipe details ; at a glance ; about this recipe ; overview ; details ; recipe info ; summary
+not: spice level ; water level ; sugar level ; level access ; ease of use ; hardback
+
+## how many does it serve (portions)
+type: number
+ask: how many does {x} serve ; how many people does {x} serve ; how many people is {x} for ; for how many people is {x} ; for how many persons is {x} ; how many people does {x} feed ; will {x} feed {n} ; how many {y} does {x} make ; how many servings ; how many portions is {x} ; is {x} enough for {n} ; will {x} stretch to {n} ; how many can eat from {x} ; how many is {x} for ; do I have to double {x} for {n} ; what does {x} yield ; there's {n} of us, is {x} big enough ; how many mouths can I fill with {x}
+page: serves ; serves {v} ; servings ; portions ; yield ; yields {v} ; makes {v} ; makes about {v} ; makes approx. {v} ; feeds {v} ; enough for {v} ; sufficient for {v} ; for {v} people ; for {v} persons ; recipe for {v} ; ingredients for {v} ; number of servings ; number of portions ; {v} servings ; {v} portions
+kept: recipe ; ingredients ; recipe details ; at a glance ; servings ; about this recipe ; overview ; adjust servings ; recipe info
+not: serving size ; serving suggestion ; per serving ; served with ; to serve ; calories per serving
+
+## what is for dinner on {d} (meal plan)
+type: text
+ask: what's for dinner ; what's for dinner {d} ; what are we having for dinner {d} ; what are we eating {d} ; what do we eat {d} ; what's for tea {d} ; what are we having {d} ; what are we cooking {d} ; what is planned for {d} ; what did we plan for {d} ; what's on the meal plan for {d} ; what's on the menu {d} ; what's for supper {d} ; what meal is on {d} ; what did we say we'd eat on {d} ; what will there be to eat {d} ; what's the evening meal on {d} ; what's {p} making for us {d}
+page: dinner ; supper ; tea ; evening meal ; main meal ; tonight ; tonight's dinner ; tonight's meal ; today's meal ; dish of the day ; on the menu ; cooking today ; for dinner {v} ; {d} dinner ; dinner on {d} ; meal for {d} ; planned for {d} ; on {d} we're having {v} ; tonight we're having {v} ; {v} is planned for {d}
+kept: meal plan ; meal planner ; weekly menu ; week plan ; this week ; planner ; menu ; my week ; calendar
+not: dinner ideas ; dinner recipes ; quick dinners ; dinner party ; dinner reservations ; breakfast
+
+## which day is still free (gap in the meal plan)
+type: date
+ask: which day is still free ; which evening has nothing planned ; on which days is nothing planned yet ; which days are free ; which days don't have a dinner yet ; which day has no dinner ; is there a day without a meal ; which day is empty ; which days are still open ; which day haven't I planned ; on which night do we not know what to eat ; where is there a gap in the week ; what day could we have {x} ; where can I fit in {x} this week ; which evening is free ; are there any blank days ; when is there room for {x} ; which day shall I put {x} on
+page: nothing planned ; nothing planned yet ; nothing planned for {v} ; no meal planned ; no meal planned for {v} ; no dinner planned ; no plans for {v} ; not planned yet ; {v} is free ; {v} is still free ; {v} is empty ; empty ; free ; open slot ; add a meal ; add dinner ; add a recipe ; plan a meal ; plan this day ; choose a recipe
+kept: meal plan ; meal planner ; week plan ; this week ; week view ; planner ; weekly menu ; calendar ; my week
+not: free delivery ; free trial ; free recipes ; gluten free ; planned meals ; leftovers
+
+## what has to be used up first (food close to its date)
+type: text
+ask: what has to be used up first ; what do I have to use up soon ; what do we need to eat first ; what do I need to eat soon ; what's going off soon ; what will expire soon ; which food is about to expire ; what expires first ; what's going to go bad soon ; which food is going bad ; which food won't keep much longer ; what goes out of date {d} ; what in the fridge is about to go off ; what should be used first ; what do I have to get through before it spoils ; what's about to expire ; what's on its last legs ; what has the shortest date
+page: use first ; use up first ; eat first ; use soon ; use up soon ; eat soon ; expiring soon ; expires soon ; expiring next ; about to expire ; nearly out of date ; needs using up ; short date ; use within {n} days ; use today ; use it or lose it ; {v} expires soon ; {v} expires in {n} days ; {v} needs using up ; {v} is about to expire
+kept: pantry ; fridge ; freezer ; expiring soon ; my kitchen ; food stock ; inventory ; larder ; use it up
+not: used up ; running low ; last used ; recently added ; offers expiring soon ; out of stock
+
+## until when is {x} good (use-by date)
+type: date
+ask: until when is {x} good ; how long is {x} still good ; is {x} still good ; when does {x} expire ; has {x} expired ; when does {x} go off ; when does {x} go bad ; expiry date of {x} ; best before date of {x} ; what's the use-by date on {x} ; how long does {x} keep ; can I still eat {x} ; can we still drink {x} ; until when can we eat {x} ; when does {x} have to be used by ; is {x} still okay ; has {x} gone out of date ; what's the expiration date of {x}
+page: use by ; use by {v} ; best before ; best before {v} ; best before end ; best by ; best by {v} ; expires ; expires {v} ; expiry ; expiry date ; expiration date ; sell by ; eat by {v} ; freeze by {v} ; use within {v} ; good until {v} ; keeps until {v} ; keeps for {v} ; consume before {v}
+kept: pantry ; fridge ; freezer ; my kitchen ; food stock ; item details ; inventory ; larder ; storage
+not: opened on ; bought on ; added on ; frozen on ; offer expires ; batch number
+
+## do we still have {x} (at home)
+type: yesno
+ask: do we have {x} ; do we still have {x} ; do we have any {x} ; have we got {x} ; have we still got {x} ; is there any {x} left ; is there still {x} in the fridge ; do we have {x} at home ; is there enough {x} ; how much {x} do we have left ; have we run out of {x} ; are we low on {x} ; any {x} in the cupboard ; is the {x} all gone ; is {x} finished ; did I use up the {x} ; has {p} eaten all the {x} ; what about {x}, have we any
+page: yes: in the fridge ; yes: in the freezer ; yes: in the pantry ; yes: in the cupboard ; yes: at home ; yes: in stock ; yes: on hand ; yes: you have {x} ; yes: {n} left ; yes: plenty left ; yes: running low ; no: used up ; no: all gone ; no: none left ; no: 0 left ; no: out of stock ; no: run out ; no: not in your pantry ; no: you are out of {x} ; no: missing from your pantry
+kept: pantry ; fridge ; freezer ; my kitchen ; stock ; inventory ; larder ; store cupboard ; food at home
+not: in stock online ; in store ; stock cubes ; stock check ; available for delivery ; leftover recipes
+
+## do I still have to buy {x} (open on the shopping list)
+type: yesno
+ask: do I still have to buy {x} ; do I have to buy {x} ; do we need {x} ; do we still need {x} ; do we need to get more {x} ; is {x} on the list ; is {x} already on the shopping list ; has {x} been bought ; has anybody bought {x} ; did {p} buy {x} ; has someone bought {x} ; should I pick up {x} ; have I put {x} in the trolley ; is {x} crossed off ; am I meant to bring {x} from the shop ; did I write {x} on the list ; is {x} sorted or shall I get it ; do I have to get {x}
+page: yes: to buy ; yes: still to buy ; yes: left to buy ; yes: to get ; yes: still needed ; yes: not bought yet ; yes: missing ; yes: you need {x} ; yes: on your list ; yes: on the shopping list ; no: bought ; no: already bought ; no: got it ; no: in the trolley ; no: in the basket ; no: in the cart ; no: ticked off ; no: checked off ; no: already in your pantry ; no: not on your list
+kept: shopping list ; grocery list ; groceries ; my list ; lists ; shared list ; to buy ; weekly shop ; to get
+not: buy now ; buy again ; wish list ; frequently bought together ; buying guide ; add to list
+
+## what did I note about {x} (my notes)
+type: text
+ask: what are my notes on {x} ; what did I note about {x} ; what did I write about {x} ; what did I write down about {x} ; what did I write next to {x} ; did I write anything about {x} ; what does my note for {x} say ; what was my note on {x} ; what was my comment on {x} ; what did I want to remember about {x} ; what did I change last time I made {x} ; what did {p} say about {x} ; which tip did I put down for {x} ; what was I going to do differently with {x} ; did I note anything about {x} ; what have I jotted down for {x} ; how did I say {x} turned out ; what did I scribble on {x}
+page: my notes ; your notes ; your note ; notes ; note ; personal note ; private note ; family notes ; notes from {p} ; my comment ; your comment ; my remarks ; remarks ; memo ; note to self ; note: {v} ; you wrote {v} ; you noted {v} ; last time {v} ; next time {v}
+kept: notes ; my notes ; recipe notes ; comments ; details ; notebook ; my recipes ; favourites ; journal
+not: add a note ; chef's notes ; sick note ; delivery note ; release notes ; notices
+
+## when must {x} be given back (due date of a loan)
+type: date
+ask: when must I return {x} ; when do I have to give back {x} ; when do I have to return {x} ; when do I have to bring {x} back ; when is {x} due ; when is {x} due back ; when must {x} be returned ; due date of {x} ; return date of {x} ; when does {x} have to be back ; when does {x} need to go back ; how long can I keep {x} ; until when do I have {x} ; is {x} overdue ; when do I have to take {x} back ; how many days can I keep {x} ; what date is stamped in {x} ; is {p} late with {x}
+page: due back ; due ; due date ; date due ; due {v} ; due on {v} ; due back {v} ; return by ; return by {v} ; return date ; please return {v} ; to be returned by {v} ; on loan until {v} ; borrowed until {v} ; loan ends ; loan ends {v} ; loan expires ; bring back by {v} ; must be back by {v} ; must be returned on or before {v}
+kept: my loans ; loans ; my account ; checked out ; on loan ; checkouts ; borrowed items ; my books ; borrowing
+not: date borrowed ; issued on ; checked out on ; amount due ; payment due ; hold expires
+
+## how many books have I borrowed (number of loans)
+type: number
+ask: how many books have I borrowed ; how many books do I have out ; how many books do I have on loan ; how many books have I got from the library ; how many library books do I have at home ; how many books are on my card ; how many do I have checked out ; how many items have I checked out ; how many loans do I have ; how many does {p} have out ; how many books are borrowed at the moment ; how many titles are out in my name ; how many have to go back to the library ; have I got more than {n} books out ; how many {x} did I take out {d} ; count what I've borrowed ; how big is my pile from the library ; number of books on {p}'s ticket
+page: loans ; current loans ; active loans ; number of loans ; items on loan ; books on loan ; items checked out ; checked out ; checkouts ; items out ; borrowed items ; you have {v} items on loan ; you have {v} books checked out ; you have borrowed {v} ; you currently have {v} items ; {v} items on loan ; {v} items checked out ; {v} items out ; {v} loans ; {v} of {n} loans used
+kept: my account ; my loans ; loans ; checked out ; account summary ; borrowing ; my library ; dashboard ; my books
+not: loan history ; past loans ; loan limit ; loan period ; reservations ; total copies
+
+## what have I got out (titles on loan)
+type: list
+ask: what have I got out from the library ; which books have I borrowed ; what did I borrow ; my borrowed books ; which books do I have on loan ; what books do I have out ; what have I got on loan ; which books have I got at the moment ; what do I have checked out ; which books do I have to return ; what do I have to take back ; which books are on my account ; what did {p} get from the library ; did I borrow {x} ; have I still got {x} from the library ; show me what I took out ; list my loans ; what am I reading at the moment
+page: my loans ; current loans ; items on loan ; books on loan ; on loan to you ; checked out ; items checked out ; active checkouts ; currently borrowed ; borrowed items ; borrowed by you ; your books ; titles out ; items out ; currently reading ; you have borrowed {v} ; you borrowed {v} ; {v} is on loan to you ; {v} due back {d} ; {v} due {d}
+kept: my loans ; loans ; current loans ; my account ; checked out ; my books ; checkouts ; borrowing ; my library
+not: loan history ; previously borrowed ; most borrowed ; recommended for you ; wish list ; on order
+
+## do I have fines (charges on the library card)
+type: yesno
+ask: do I have any fines ; do I have to pay a fine ; do I owe the library anything ; do I owe anything to the library ; do I have to pay any late charges ; do I have any unpaid fees ; are there any fees on my account ; are there any fines on my account ; have I got an outstanding fine ; do I have any debts at the library ; did they fine me for {x} ; is my library account clear ; does {p} have anything to pay at the library ; have I got any late fees ; is my card blocked because of fees ; is there an unpaid fine on my account ; did bringing {x} back late cost me anything ; do I have fines at the library
+page: yes: you have outstanding fines ; yes: unpaid fines ; yes: fines owed ; yes: outstanding charges ; yes: unpaid charges ; yes: overdue charges ; yes: you owe {n} ; yes: late fee added ; yes: pay your fines ; yes: fees to pay ; yes: account blocked ; no: no fines ; no: you have no fines ; no: no charges ; no: no outstanding fees ; no: nothing to pay ; no: you owe nothing ; no: no money owed ; no: account clear ; no: all fines paid
+kept: my account ; fines ; fines and fees ; fees ; charges ; fees and charges ; payments ; account summary ; borrowing
+not: fine art ; membership fee ; fines policy ; list of charges ; reservation fee ; fees explained
+
+## how much do I owe the library (amount of the fines)
+type: money
+ask: how much do I owe the library ; what are my fines ; how much are my fines ; how much is the fine for {x} ; what is the fine for {x} ; how high is my fine ; what do I have to pay in fines ; how much do I have to pay for the late {x} ; how much do I have to pay for the overdue {x} ; how much do I owe in fines ; how much is the late fee for {x} ; how much do I have to pay the library ; how much must I pay before I can borrow again ; how much do they charge per day ; what do I pay if I've lost {x} ; how much does {p} owe for books ; what's the penalty for being late with {x} ; what do I owe for late books
+page: fines ; total fines ; outstanding fines ; overdue fine ; late fee ; overdue charge ; outstanding charges ; unpaid fees ; charges ; amount owed ; amount due ; total due ; balance ; to pay ; replacement cost ; you owe {v} ; your fines come to {v} ; {v} outstanding ; {v} per item per day ; {v} for each day overdue
+kept: my account ; fines ; fines and fees ; fees ; charges ; fees and charges ; payments ; account summary ; borrowing rules
+not: fines paid ; maximum fine ; membership fee ; reservation fee ; printing credit ; deposit
+
+## is {x} there to borrow (available at the library)
+type: yesno
+ask: is {x} available ; is there a copy of {x} ; can I borrow {x} ; can I take out {x} ; can I get {x} {d} ; does the library have {x} ; has the library got {x} ; is {x} in the library ; is {x} checked out ; is {x} on loan ; is {x} on the shelf ; is {x} in stock ; is anybody else reading {x} ; has somebody else got {x} ; is {x} in at the moment ; is {x} in ; do I have to wait for {x} ; can {x} be lent out or only read there
+page: yes: available ; yes: available now ; yes: available to borrow ; yes: on shelf ; yes: on the shelf ; yes: in stock at {y} ; yes: {n} copies available ; yes: {n} of {y} available ; yes: checked in ; no: on loan ; no: checked out ; no: all copies on loan ; no: all copies in use ; no: unavailable ; no: not available ; no: due back {d} ; no: in-library use only ; no: reference only ; no: not for loan ; no: on order
+kept: catalogue ; catalog ; availability ; search results ; copies ; holdings ; item details ; where to find it ; book details
+not: available languages ; available formats ; available online ; available from ; loan period ; availability alerts
+
+## where is {x} on the shelf (shelf mark)
+type: place
+ask: where is {x} ; where do I find {x} ; where can I find {x} ; where in the library is {x} ; on which shelf is {x} ; which shelf is {x} on ; shelf number of {x} ; what's the shelf mark of {x} ; what's the call number of {x} ; in which section is {x} ; which aisle for {x} ; what floor is {x} on ; where have they put {x} ; what number is on the back of {x} ; under which letter is {x} ; is {x} with the children's books ; how do I find {x} once I'm inside ; where does {x} stand
+page: shelf mark ; call number ; call no. ; class number ; classmark ; spine label ; shelf ; shelf number ; shelf location ; shelving location ; section ; collection ; floor ; aisle ; where to find it ; shelved at {v} ; shelved under {v} ; find it in {v} ; you will find it in {v} ; located in {v}
+kept: item details ; availability ; catalogue ; catalog record ; copies ; holdings ; where is it ; floor plan ; find in library
+not: shelf life ; virtual shelf ; pick-up location ; collection times ; floor plan ; opening hours
+
+## which branch has {x} (library with a copy)
+type: place
+ask: which branch has {x} ; in which branch is {x} ; which library has {x} ; which library has a copy of {x} ; in which library can I get {x} ; where can I borrow {x} ; where is {x} available ; where's the nearest copy of {x} ; is {x} at {y} or somewhere else ; do I have to go to another library for {x} ; what other libraries have {x} ; in which town do they have {x} ; is {x} held at my local branch ; who's got {x} in round here ; does the mobile library carry {x} ; does {y} have {x} or only the main library ; what branch is {x} at ; find me a library that has {x}
+page: branch ; library ; holding library ; owning library ; home library ; item location ; current location ; location ; nearest copy ; where to borrow ; held by ; held at {v} ; available at {v} ; on the shelf at {v} ; in at {v} ; copies at {v} ; find it at {v} ; also at {v} ; {n} available at {v} ; can be borrowed from {v}
+kept: availability ; copies ; locations ; holdings ; all branches ; libraries ; find a copy ; item details ; catalogue
+not: library card ; library news ; pick-up branch ; your home branch ; change branch ; branch opening hours
+
+## my place in the queue for {x} (position on the waiting list)
+type: number
+ask: my place in the queue for {x} ; how many people are ahead of me for {x} ; how many people are waiting before me for {x} ; how many people are in front of me for {x} ; what number am I in the queue for {x} ; what position am I in for {x} ; where am I on the waiting list for {x} ; where am I in line for {x} ; how many are waiting for {x} ; how many reservations are before me for {x} ; how long do I have to wait for {x} ; when will it be my turn for {x} ; what's my place on the waiting list ; how long is the queue for {x} ; am I next for {x} ; how many holds are ahead of me ; how's my reservation for {x} coming along ; is {p} high up the list for {x}
+page: queue position ; position in queue ; place in queue ; place in line ; position ; your position ; hold position ; waiting list position ; number in queue ; holds queue ; people waiting ; you are number {v} ; you are {v} in the queue ; you are {v} in line ; number {v} in line ; {v} people ahead of you ; {v} holds ahead of you ; {v} in front of you ; {v} people waiting ; {v} of {n} holds
+kept: my holds ; holds ; reservations ; my reservations ; reserved items ; requests ; my requests ; waiting list ; my account
+not: number of copies ; copies on order ; estimated wait ; ready for pick-up ; holds available ; open positions
+
+## until when is {x} kept for me (last day to collect)
+type: date
+ask: until when is {x} kept ; how long do they keep {x} ; how long will {x} be held ; how long is {x} on hold ; how long will they hold {x} ; when do I have to pick up {x} ; by when do I have to pick up {x} ; until when can I pick up {x} ; when do I have to collect {x} ; until when do I have to collect {x} ; how long is {x} reserved ; what's the pick-up deadline for {x} ; when does {x} go back on the shelf ; how long can I leave {x} at the library ; when do they give {x} to the next person ; until what day is {x} put aside for {p} ; until when is my reservation valid ; how soon do I have to come for {x}
+page: collect by ; collect by {v} ; please collect {v} ; pick up by ; pick up by {v} ; pick-up deadline ; last day for collection ; held until ; held until {v} ; hold until ; hold expires ; hold expires {v} ; reservation expires ; reserved until {v} ; reserved for you until {v} ; kept for you until {v} ; will be held until {v} ; available for pick-up until {v} ; ready to collect until {v} ; on the hold shelf until {v}
+kept: my holds ; holds ; reservations ; my reservations ; ready for pick-up ; ready to collect ; requests ; my account ; notifications
+not: due back ; hold placed ; placed on ; not needed after ; suspended until ; estimated wait
+
+## is {x} ready to pick up (reserved book, medicine, papers)
+type: yesno
+ask: is {x} ready ; is {x} ready to be picked up ; is {x} ready for collection ; can I pick up {x} ; can I collect {x} ; can I fetch {x} ; has {x} come in ; has {x} arrived yet ; has the {x} I reserved arrived ; is {x} waiting there ; can I come and get {x} now ; is {x} ready for pick-up ; have they put {x} aside yet ; is {p}'s medicine ready at the chemist ; are they still working on {x} ; did my order at the pharmacy come in ; is my new {x} there yet ; have they filled my prescription
+page: yes: ready for collection ; yes: ready to collect ; yes: ready for pick-up ; yes: ready to pick up ; yes: ready for you ; yes: available for pick-up ; yes: waiting for you ; yes: on the hold shelf ; yes: has arrived ; yes: can now be collected ; yes: you can collect {x} ; no: not ready yet ; no: being prepared ; no: in preparation ; no: in processing ; no: in transit ; no: on order ; no: on its way to {y} ; no: waiting for stock ; no: we will let you know when it is ready
+kept: my holds ; reservations ; prescriptions ; my orders ; my requests ; ready for pick-up ; my applications ; notifications ; messages
+not: ready in ; ready to cook ; ready meals ; get ready ; collection points ; already collected
+
+## how often can I still renew {x} (renewals left)
+type: number
+ask: can I renew {x} ; can I renew {x} again ; how often can I still renew {x} ; how many more times can {x} be renewed ; how many renewals are left ; how many renewals do I have left for {x} ; can I extend {x} ; can I extend the loan of {x} ; how many times can I extend {x} ; can {x} be extended ; can I keep {x} longer ; can I keep {x} for another week ; can {x} be renewed ; am I allowed to prolong {x} ; how often can {x} be renewed ; how often can {p} put off returning {x} ; is there any way to hang on to {x} ; how many renewals do I still have
+page: renewals ; renewals left ; renewals remaining ; remaining renewals ; renewals allowed ; renewals available ; number of renewals ; maximum renewals ; renewal limit ; extensions left ; {v} renewals left ; {v} renewals remaining ; {v} more renewals ; {v} extensions left ; can be renewed {v} times ; can be renewed {v} more times ; you can renew {v} more times ; you may extend this loan {v} more times ; renew up to {v} times ; renewable {v} times
+kept: my loans ; loans ; checked out ; loan details ; renewals ; my account ; borrowing ; my books ; borrowing rules
+not: times renewed ; last renewed ; renewal date ; renewal fee ; automatic renewal ; renew membership
+
+## who wrote {x} (author)
+type: person
+ask: who wrote {x} ; who has written {x} ; who is the author ; who is the author of {x} ; who is the writer of {x} ; which author wrote {x} ; who is {x} by ; what's the name of the author ; who was {x} written by ; whose book is {x} ; from whom is {x} ; did {p} write {x} ; is {x} by {p} ; who came up with {x} ; who's behind {x} ; who penned {x} ; whose recipe is {x} ; who's the writer
+page: by ; by {v} ; author ; authors ; author(s) ; author name ; main author ; writer ; creator ; contributor ; written by ; written by {v} ; text by {v} ; words by {v} ; story by {v} ; a novel by {v} ; a book by {v} ; the new novel by {v} ; recipe by {v} ; {v} is the author of
+kept: book details ; title details ; about this book ; catalogue ; catalog record ; item details ; about the author ; search results ; description
+not: illustrated by ; translated by ; narrated by ; reviewed by ; published by ; more by this author
+
+## when is my appointment for {x} (day)
+type: date
+ask: when is my appointment ; when is my {x} appointment ; when is my appointment for {x} ; when is my next appointment ; when is my next {x} appointment ; on which day is my appointment with {p} ; when is my {x} ; when is {x} ; what day is {x} ; on what date is {x} ; when do I have my {x} ; when do I have to go to {x} ; when am I going to {x} ; when do I see {p} ; what day am I booked in for {x} ; what date did they give me for {x} ; when do they want me in for {x} ; how long is it until my {x}
+page: appointment ; your appointment ; next appointment ; upcoming appointment ; appointment date ; date and time ; date ; when ; next visit ; date of visit ; scheduled for {v} ; booked for {v} ; confirmed for {v} ; appointment on {v} ; you have an appointment on {v} ; your appointment is on {v} ; you are booked in on {v} ; see you on {v} ; we look forward to seeing you on {v} ; please attend on {v}
+kept: my appointments ; appointments ; upcoming ; upcoming visits ; my bookings ; calendar ; my health ; dashboard ; confirmation
+not: book an appointment ; past appointments ; available appointments ; last visit ; booked on ; date of birth
+
+## at what time is my appointment for {x} (hour)
+type: time
+ask: what time is my appointment ; what time is my {x} ; what time is my {x} appointment ; at what time is my appointment for {x} ; at what time is {x} ; what time is {x} on {d} ; what time does {x} start ; what time does {p} see the doctor ; when exactly is my {x} ; when do they expect me ; is {x} in the morning or the afternoon ; at what hour is {x} ; what time did they book me in ; is {x} before or after lunch ; which slot have I got for {x} ; when do I have to leave work for {x} ; my {x} is on {d}, but what time ; what time do I see {p}
+page: time ; appointment time ; time of appointment ; start time ; time slot ; slot ; hour ; starts at {v} ; begins at {v} ; your appointment is at {v} ; you have an appointment at {v} ; scheduled at {v} ; scheduled for {v} ; booked for {v} ; confirmed for {v} ; you are expected at {v} ; we will see you at {v} ; the doctor will see you at {v} ; {d} at {v} ; come at {v}
+kept: appointment details ; my appointments ; appointments ; visit details ; upcoming ; my bookings ; calendar ; confirmation ; today
+not: opening times ; waiting time ; travel time ; time zone ; end time ; booked at
+
+## how early must I be there for {x} (arrival before the appointment)
+type: text
+ask: when do I have to be there ; what time do I have to be at {x} ; when exactly do I have to be at {x} ; how early do I have to be at {x} ; how early should I arrive ; when should I be there ; by when must I be at {x} ; how long before {x} should I come ; do I have to arrive earlier ; how many minutes before should I arrive ; what time should I turn up for {x} ; when do I need to check in for {x} ; from when can I check in ; is it all right to come just on time ; how much earlier should {p} be there ; when do I need to be at {x} ; can I arrive at the last minute ; how early should I be there
+page: arrival time ; arrive by ; arrive by {v} ; please arrive {v} ; please arrive by {v} ; arrive {v} early ; arrive {v} before your appointment ; arrive at least {v} before ; please be there {v} ; please be here {v} ; please come {v} early ; come {v} before your appointment ; be at reception by {v} ; report to reception {v} before ; check in by {v} ; check in at {v} ; please check in {v} before ; check-in opens ; check-in opens at {v} ; allow {v} for check-in
+kept: appointment details ; my appointments ; before your visit ; before you come ; check-in ; visit details ; what to expect ; good to know ; confirmation
+not: arrivals ; arrived ; late arrivals ; appointment time ; travel time ; check-out
+
+## with whom is my appointment (doctor, nurse)
+type: person
+ask: who is my appointment with ; which doctor is my appointment with ; who is my {x} appointment with ; who do I see at {x} ; who will I see {d} ; who am I seeing {d} ; which doctor am I seeing ; who is my doctor ; what's the name of my doctor ; what's the name of the dentist ; who does {x} ; who's doing my {x} ; who is treating {p} ; which nurse is giving me {x} ; is it the same doctor as last time ; what is my doctor's name ; who's the specialist for {x} ; who will examine me
+page: with ; with {v} ; doctor ; your doctor ; clinician ; practitioner ; provider ; physician ; consultant ; specialist ; therapist ; dentist ; nurse ; staff member ; healthcare professional ; seen by ; appointment with {v} ; your appointment is with {v} ; you will see {v} ; you will be seen by {v}
+kept: appointment details ; my appointments ; appointments ; upcoming ; visit details ; our team ; my care team ; confirmation ; calendar
+not: referred by ; booked by ; prescribed by ; patient name ; emergency contact ; registered doctor
+
+## where do I have to go for {x} (place of the appointment)
+type: place
+ask: where is my appointment ; where is my appointment with {p} ; where is my {x} appointment ; where is my {x} ; where is {x} ; where do I have to go {d} ; where do I have to go for {x} ; where is {x} being done ; which hospital is {x} at ; which clinic is {x} at ; at which clinic is my appointment ; what's the address for {x} ; where are they doing {x} ; is {x} at the surgery or at the hospital ; where do I need to go for {x} ; which entrance do I use for {x} ; which clinic do I go to ; which site are they sending me to
+page: location ; appointment location ; where ; venue ; place ; address ; site ; clinic ; surgery ; hospital ; practice ; facility ; health centre ; medical center ; entrance ; held at {v} ; takes place at {v} ; your appointment is at {v} ; please come to {v} ; please attend {v}
+kept: appointment details ; my appointments ; appointments ; visit details ; how to find us ; directions ; getting here ; our locations ; confirmation
+not: where to park ; site map ; practice nurse ; location services ; home address ; other clinics
+
+## which room is my appointment in (room, desk, ward)
+type: place
+ask: which room is my appointment in ; which room is {x} in ; in which room is my {x} ; which room do I have to go to ; on which floor is {x} ; what floor is {x} on ; what room is {p} in ; which ward is {p} on ; where do I have to report ; where do I check in for {x} ; where do I wait for {x} ; what's the room number for {x} ; which door do I knock on ; where exactly in the building is {x} ; do I go straight up or to reception ; is {x} upstairs ; which desk do I go to ; which department is {x} in
+page: room ; room number ; room no. ; consulting room ; treatment room ; exam room ; ward ; floor ; level ; department ; suite ; desk ; waiting area ; in room {v} ; on the {v} floor ; check in at {v} ; report to {v} ; please wait in {v} ; please go to {v} ; you will be seen in {v}
+kept: appointment details ; my appointments ; visit details ; check-in ; how to find us ; floor plan ; hospital map ; before your visit ; confirmation
+not: room temperature ; room hire ; changing rooms ; emergency room ; floor plan ; floor area
+
+## what is the result of {x} (test result)
+type: text
+ask: what's the result of {x} ; what are my {x} results ; what are my test results ; how were my {x} results ; what did {x} say ; what did {x} show ; what is my {x} ; what was my {x} ; are my {x} results back ; are the results of {x} in ; how did my {x} turn out ; how was my {x} ; how high is my {x} ; what came out of {x} ; what did the lab say about {x} ; what did they find in {x} ; was {x} positive ; did {p}'s {x} come back clear
+page: result ; your result ; test result ; latest result ; lab result ; {x} result ; value ; your value ; measured value ; reading ; level ; findings ; outcome ; conclusion ; impression ; clinical report ; doctor's comment ; your {x} is {v} ; your {x} was {v} ; tested {v}
+kept: test results ; results ; lab results ; my results ; blood tests ; my health record ; medical record ; reports ; patient portal
+not: reference range ; normal range ; search results ; result date ; date collected ; previous result
+
+## is {x} normal (within the range)
+type: yesno
+ask: is {x} normal ; is my {x} OK ; is my {x} okay ; are my results okay ; is my {x} too high ; is my {x} too low ; is my {x} all right ; is everything all right with {x} ; is {x} in the normal range ; do I have to worry about {x} ; is anything wrong with my {x} ; are my {x} results good ; is {x} where it should be ; did {x} come back bad ; is {x} out of range ; is there a problem with {x} ; is {x} abnormal ; how bad is {p}'s {x}
+page: yes: normal ; yes: within normal range ; yes: within the reference range ; yes: in range ; yes: healthy range ; yes: normal, no action needed ; yes: no further action ; yes: no abnormalities found ; yes: satisfactory ; yes: all clear ; no: abnormal ; no: out of range ; no: outside the normal range ; no: above normal ; no: below normal ; no: high ; no: low ; no: raised ; no: borderline ; no: please contact the surgery about this result
+kept: test results ; results ; lab results ; my results ; blood tests ; my health record ; reports ; my health
+not: normal range ; reference range ; normal opening hours ; high street ; lower limit ; upper limit
+
+## when is the next vaccination (next dose due)
+type: date
+ask: when is my next vaccination ; when is my next jab ; when is the next shot for {p} ; when is my {x} booster due ; when is the {x} shot due ; when do I need my next {x} shot ; when is {p} due for {x} ; when do I have to get vaccinated again ; how long does my {x} jab last ; how long am I protected against {x} ; when does my {x} protection run out ; is my {x} vaccination still good ; when do I get the second dose of {x} ; when is the {x} vaccination due ; is {p} behind with any jabs ; when do I need a {x} booster ; which immunisations are coming up ; when is my next shot
+page: next dose ; next dose due ; next due ; next vaccination ; next immunisation ; next immunization ; next shot ; next booster ; booster due ; booster due {v} ; booster recommended {v} ; vaccination due {v} ; second dose {v} ; due ; due date ; due {v} ; due from {v} ; repeat in {v} ; protected until {v} ; valid until
+kept: vaccinations ; immunisations ; immunizations ; vaccine record ; vaccination record ; my health record ; health record ; pet record ; reminders
+not: date given ; given on ; last dose ; dose number ; batch number ; side effects
+
+## how much do I take of {x} (dose)
+type: text
+ask: how much {x} should I take ; how much {x} do I take ; how many {x} should I take ; how many {x} do I have to take ; how many {x} do I take at once ; how many tablets of {x} ; what's the dose of {x} ; what dose of {x} do I take ; what's the dosage for {x} ; how much of {x} does {p} get ; how many {x} do I take a day ; how strong is my {x} ; how many milligrams of {x} ; how many puffs of {x} ; do I take a whole {x} or half ; how many ml of {x} do I give {p} ; how thick do I put on {x} ; has my {x} been put up
+page: dose ; dosage ; your dose ; recommended dose ; dose per intake ; amount per dose ; strength ; how much to take ; directions ; take {v} ; take {v} by mouth ; swallow {v} ; apply {v} ; inhale {v} ; inject {v} ; give {v} by mouth ; use {v} per application ; {v} per dose ; {v} at a time ; one dose is {v}
+kept: medications ; my medication ; my medicines ; current medication ; prescriptions ; repeat prescriptions ; treatment plan ; medicine details ; leaflet
+not: pack size ; missed dose ; last taken ; maximum daily dose ; booster dose ; side effects
+
+## how often do I take {x} (times a day)
+type: text
+ask: how often do I take {x} ; how often do I have to take {x} ; how many times a day do I take {x} ; when do I take {x} ; when should I take {x} ; how often should I use {x} ; how often does {p} need {x} ; do I take {x} in the morning ; do I take {x} every day ; do I take {x} before or after meals ; how many hours between two {x} ; at what times does {p} get {x} ; {x} with food or on an empty stomach ; is {x} once or twice a day ; every how many hours can I have {x} ; do I need {x} before bed ; when's the next {x} due ; can I take {x} again already
+page: frequency ; how often ; how often to take ; when to take ; how to take ; directions ; schedule ; dosing schedule ; times per day ; intervals ; {v} times a day ; {v} times daily ; {v} a day ; {v} daily ; every {v} hours ; to be taken {v} ; take it {v} ; use {v} a day ; as needed, up to {v} ; {v} before meals
+kept: medications ; my medication ; my medicines ; current medication ; prescriptions ; medication schedule ; treatment plan ; medicine details ; leaflet
+not: last taken ; last ordered ; quantity ; review date ; delivery schedule ; side effects
+
+## how many repeats are left of {x} (refills)
+type: number
+ask: how many repeats do I have for {x} ; how many repeats do I have left ; how many repeats are left of {x} ; how many refills are left ; how many refills do I still have ; are there any refills left for {x} ; how often can I still get {x} ; do I have refills for {x} ; can I order {x} again ; can I still get {x} on this prescription ; do I need a new prescription for {x} ; can I reorder {x} without seeing the doctor ; is there a repeat on {x} ; do I need a new prescription ; was that my last lot of {x} ; can the chemist give {p} {x} again ; can I get more {x} ; do I have to go back to the doctor for more {x}
+page: repeats ; repeats left ; repeats remaining ; number of repeats ; authorised repeats ; refills ; refills left ; refills remaining ; fills remaining ; issues remaining ; {v} repeats left ; {v} repeats remaining ; {v} refills left ; {v} refills remaining ; {v} more refills ; {v} issues left ; refill {v} times ; may be repeated {v} times ; you can order this {v} more times ; {v} of {n} repeats remaining
+kept: repeat prescriptions ; prescriptions ; prescription details ; medications ; my medicines ; my medication ; current medication ; refills ; pharmacy
+not: last issued ; last refill ; request a refill ; refill reminder ; quantity ; review date
+
+## which pharmacy (where the medicine is)
+type: place
+ask: which pharmacy is my prescription at ; which pharmacy has my {x} ; which pharmacy do I use ; what is my pharmacy ; what's my usual pharmacy ; where is my prescription ; where was my prescription sent ; which pharmacy will {x} go to ; which pharmacy did they send it to ; at which pharmacy can I pick up {x} ; at which chemist is my medicine ; where can I collect my {x} ; where do I pick up my {x} ; where did the doctor send {x} ; which drugstore has my pills ; is {x} going to the chemist in {y} ; from which pharmacy does {p} get her tablets ; where do I collect my {x}
+page: pharmacy ; your pharmacy ; pharmacy name ; nominated pharmacy ; preferred pharmacy ; chosen pharmacy ; default pharmacy ; usual pharmacy ; dispensing pharmacy ; dispensed by ; chemist ; collection point ; sent to {v} ; collect from {v} ; pick up at {v} ; pick up from {v} ; ready at {v} ; filled at {v} ; your prescription has been sent to {v} ; your medicine is at {v}
+kept: prescriptions ; prescription details ; pharmacy ; my pharmacy ; repeat prescriptions ; medications ; my details ; preferences ; profile
+not: find a pharmacy ; change pharmacy ; pharmacy opening hours ; pharmacy services ; online pharmacy ; prescribed by
+
+## phone number of {x} (telephone)
+type: phone
+ask: what's the phone number ; what's the phone number of {x} ; what's the {x} phone number ; what's the number of {x} ; how do I call {x} ; how do I phone {x} ; what number can I call {x} on ; how can I reach {x} by phone ; which number do I have to call ; what number do I ring for {x} ; how can I call {x} ; have you got a number for {x} ; how do I get hold of {x} ; is there a hotline ; what's {p}'s number ; what's the extension for {x} ; how can I phone {x} ; I should like to telephone {x}
+page: phone ; tel ; telephone ; phone number ; telephone number ; contact number ; mobile ; cell ; landline ; direct line ; helpline ; hotline ; switchboard ; extension ; call us ; call us on {v} ; call {v} ; ring us on {v} ; dial {v} ; you can reach us at {v}
+kept: contact ; contact us ; get in touch ; about us ; how to find us ; our team ; directory ; who's who ; help
+not: fax ; your phone number ; registration number ; VAT number ; mobile app ; mobile library
+
+## until when is the referral valid (expiry of the referral)
+type: date
+ask: until when is my referral valid ; how long is my referral valid ; how long is my referral to {x} valid ; when does my referral expire ; when does my referral for {x} expire ; when does my referral run out ; is my referral still valid ; how long can I use the referral ; until when can I use the referral for {x} ; when does my referral to {x} run out ; do I need a new referral ; is the letter from my doctor still valid ; can I still see {x} with the old referral ; when does the approval for {x} end ; is my referral still good ; till when does the insurance cover {x} ; does {p} have to go back for another referral ; when does my doctor's note for {x} lapse
+page: referral valid until ; referral expires ; referral expires {v} ; referral end date ; valid until ; valid until {v} ; valid to ; valid through {v} ; valid for {v} ; expires ; expires {v} ; expiry date ; expiration date ; end date ; authorisation ends ; authorized through {v} ; approved until {v} ; must be used by {v} ; please book before {v} ; use this referral by {v}
+kept: referrals ; my referrals ; referral details ; letters ; documents ; authorizations ; appointments ; my health ; insurance
+not: referral date ; date of referral ; referred by ; referred to ; refer a friend ; valid from
+
+## when is the {x} waste collected (bin day)
+type: date
+ask: when is {x} collected ; when will {x} be collected ; when is the {x} waste collected ; when do they collect {x} ; when does {x} get picked up ; on which day is {x} picked up ; when is the next {x} collection ; when do I put out {x} ; when do I have to put {x} out ; when does {x} get emptied ; when is bin day ; when is trash day ; when is garbage day ; when does the {x} truck come ; which day do the bin men come ; when do I have to put {x} at the kerb ; when does {x} go to the curb ; have I missed the {x} collection
+page: next collection ; next pick-up ; next bin day ; next emptying ; collection day ; collection date ; bin day ; pick-up day ; trash day ; {x} collection ; {x} collection {v} ; next {x} collection ; your next collection is {v} ; your bin day is {v} ; collected on {v} ; will be collected on {v} ; we collect {x} on {v} ; {x} is picked up {v} ; put out on {v} ; bins out by {v}
+kept: bins and recycling ; bin collections ; waste and recycling ; waste ; trash and recycling ; collection calendar ; recycling calendar ; refuse ; my street
+not: missed collection ; last collection ; collection point ; bulky waste ; order a new bin ; click and collect
+
+## which bin goes out on {d} (kind of waste)
+type: text
+ask: which bin is it {d} ; which bin goes out {d} ; which bin has to go out {d} ; which bin do we put out {d} ; which bin is collected {d} ; what gets collected {d} ; what do they collect {d} ; what kind of waste is collected {d} ; which bin is next ; what is being collected {d} ; what do I put out {d} ; is it paper or plastic {d} ; is it recycling week ; green bin or black bin ; which rubbish do they take {d} ; is it general waste or recycling {d} ; what goes to the kerb {d} ; what trash goes out {d}
+page: this week ; this week's collection ; next collection ; next collection: {v} ; collecting today ; bins due ; bin type ; waste type ; type of waste ; today: {v} ; tomorrow: {v} ; put out {v} ; put out your {v} ; put your {v} out ; on {d} we collect {v} ; {v} collection on {d} ; {v} collection {d} ; {v} will be collected on {d} ; your {v} will be emptied on {d} ; your {v} is due {d}
+kept: bins and recycling ; bin collections ; waste and recycling ; trash and recycling ; collection calendar ; recycling calendar ; my collections ; this week ; my street
+not: missed collection ; bulky waste ; what goes in which bin ; order a new bin ; collection point ; this week's events
+
+## when is the fee for {x} due (last day to pay)
+type: date
+ask: when do I have to pay {x} ; when is {x} due ; when is the fee for {x} due ; by when do I have to pay {x} ; by what date do I have to pay {x} ; until when do I have to pay {x} ; when does {x} have to be paid ; when is the next payment for {x} due ; when is my next instalment due ; when is the deadline for {x} ; what's the last day to pay {x} ; by when must {x} be paid ; how long have I got to pay {x} ; am I too late to pay {x} ; what's the due date for {x} ; when must I pay {x} ; by when must {p} settle {x} ; when do they take {x} from my account
+page: due date ; due ; due {v} ; due by {v} ; payment due ; fee due ; pay by ; pay by {v} ; please pay by {v} ; payable by {v} ; to be paid by {v} ; must be received by {v} ; payment deadline ; last day to pay ; final date for payment ; next instalment ; next installment ; instalment due {v} ; falls due on {v} ; will be debited on {v}
+kept: payments ; my payments ; fees ; fees and charges ; bills ; invoices ; taxes ; notices ; my account
+not: amount due ; total due ; due back ; paid on ; invoice date ; date of issue
+
+## how much is the fee for {x} (what the office charges)
+type: money
+ask: what does {x} cost ; how much is {x} ; how much does {x} cost ; how much does it cost to get {x} ; what's the fee for {x} ; how much is the fee for {x} ; how much are the fees for {x} ; what are the costs for {x} ; what's the price of {x} ; how much do I have to pay for {x} ; what do I pay for {x} ; what do they charge for {x} ; do I have to pay for {x} ; is {x} free ; is there a charge for {x} ; what will {x} set me back ; does {p} pay less for {x} ; what does it cost to get {x}
+page: fee ; fees ; cost ; charge ; price ; application fee ; administration fee ; processing fee ; fee payable ; amount payable ; {x} fee ; the fee is {v} ; it costs {v} ; a new {x} costs {v} ; there is a charge of {v} ; you will have to pay {v} ; {v} per application ; standard service {v} ; fast track {v} ; adults {v}
+kept: fees ; fees and charges ; price list ; costs ; what it costs ; services ; how to apply ; a to z of services ; passports and ID
+not: late fee ; cancellation fee ; fee waiver ; fees paid ; delivery charge ; deposit
+
+## what is the status of my application for {x} (how far it is)
+type: text
+ask: what's the status of my application ; what's the status of {x} ; how is my application for {x} going ; how is my application for {x} coming along ; is my application approved ; has {x} been approved ; has {x} been granted ; has {x} been accepted ; how far is my {x} ; what stage is {x} at ; is there any progress on {x} ; any news on {x} ; what happened to my application for {x} ; is my {x} application being processed ; what's happening with my {x} ; have they decided about {x} ; did they receive {p}'s application ; was {x} turned down
+page: status ; application status ; current status ; case status ; processing status ; {x} status ; status of your application ; stage ; current stage ; phase ; progress ; decision ; outcome ; latest update ; your application is {v} ; your application has been {v} ; your application was {v} ; your request is {v} ; your request has been {v} ; we have {v} your application
+kept: my applications ; applications ; track my application ; application details ; my requests ; my cases ; case details ; dashboard ; messages
+not: marital status ; employment status ; service status ; start application ; application fee ; application form
+
+## how long does the office take for {x} (processing time)
+type: duration
+ask: how long does {x} take ; how long will {x} take ; how long does it take to get {x} ; how long does it take until I get {x} ; how long does it take to process {x} ; what's the processing time for {x} ; how long do I have to wait for {x} ; when will I get {x} ; when can I expect {x} ; when will my {x} be ready ; how many weeks does {x} take ; how long does the town need for {x} ; how fast can I get {x} ; when do I get {x} ; how quickly do they deal with {x} ; how long until I get {x} ; do I get {x} on the spot ; how far ahead should I apply for {x}
+page: processing time ; average processing time ; turnaround ; turnaround time ; waiting time ; current waiting time ; time to decision ; how long it takes ; usually takes {v} ; takes up to {v} ; takes about {v} ; it can take {v} ; allow {v} ; please allow {v} ; within {v} ; decision within {v} ; ready after {v} ; you will hear from us within {v} ; we aim to reply within {v} ; {v} from the date of application
+kept: how to apply ; services ; application details ; processing times ; good to know ; frequently asked questions ; my applications ; passports and ID ; what happens next
+not: opening times ; delivery time ; application deadline ; valid for ; appointment length ; response rate
+
+## who handles my case (case worker)
+type: person
+ask: who handles my case ; which person handles {x} ; who is handling {x} ; who is dealing with {x} ; who is responsible for {x} ; who is in charge of {x} ; who is my contact person ; who can I contact about {x} ; who do I talk to about {x} ; who do I speak to about {x} ; who is working on {x} ; who's my case worker ; who is my case officer ; who is looking after {x} ; which clerk has my papers ; who takes care of {x} ; to whom do I write about {x} ; which officer has {p}'s case
+page: case worker ; case officer ; case manager ; officer in charge ; person in charge ; responsible officer ; clerk ; your adviser ; your contact ; contact person ; point of contact ; handled by ; handled by {v} ; dealt with by {v} ; processed by ; assigned to ; assigned to {v} ; your case is with {v} ; please ask for {v} ; your contact is {v}
+kept: case details ; my cases ; my applications ; application details ; contact ; your contacts ; letters ; messages ; who's who
+not: applicant ; submitted by ; emergency contact ; contact form ; head of department ; agent
+
+## which papers are missing for {x} (outstanding documents)
+type: list
+ask: which papers are missing ; which documents are missing ; which documents are still missing for {x} ; is anything missing for {x} ; what is still missing ; what's missing from my application ; what do I still have to hand in ; what do I still need to send in ; which papers do they still need ; which documents do I still need to submit ; does anything still need to be sent ; what documents do they still want from me ; have they got everything for {x} ; is my application complete ; what do I still have to submit ; what do I have to upload ; what proof are they waiting for ; what does {p} still have to bring them
+page: missing documents ; documents missing ; missing information ; missing ; still required ; still needed ; outstanding documents ; outstanding ; requested documents ; not yet received ; to be submitted ; action required ; we still need {v} ; we are waiting for {v} ; please send us {v} ; please upload {v} ; please provide {v} ; awaiting {v} ; we have not received {v} ; your application is missing {v}
+kept: my applications ; application details ; documents ; my documents ; upload documents ; checklist ; to do ; messages ; requests
+not: documents received ; submitted documents ; optional documents ; download forms ; lost property ; missing person
+
+## what do I have to bring for {x} (documents to show)
+type: list
+ask: what do I have to bring ; what do I have to bring for {x} ; what documents do I have to bring ; which papers must I bring for {x} ; what should I bring to {x} ; what do I have to take to {x} ; what do I have to take with me for {x} ; what do I need for {x} ; which documents do I need for {x} ; which papers do I need for {x} ; do I need to bring {y} for {x} ; do I need my passport ; what ID do they want ; do I need a photo for {x} ; what do they want to see for {x} ; is my driving licence enough ; what must {p} have with him ; what documents do I need
+page: what to bring ; please bring ; please bring {v} ; bring with you ; bring {v} with you ; bring along {v} ; you must bring {v} ; you must show {v} ; you will need ; you will need {v} ; required documents ; documents required ; documents needed ; necessary documents ; supporting documents ; accepted ID ; requirements ; don't forget {v} ; have {v} ready ; please have {v} with you
+kept: what to bring ; before you come ; before your appointment ; appointment details ; how to apply ; requirements ; checklist ; services ; good to know
+not: what not to bring ; what you will receive ; bring a friend ; documents received ; download documents ; optional extras
+
+## until when is my permit valid (expiry of {x})
+type: date
+ask: until when is my {x} valid ; how long is my {x} valid ; for how long is my {x} valid ; is my {x} still valid ; until when is my permit valid ; when does my {x} expire ; when is my {x} expiring ; has my {x} expired ; when does my {x} run out ; do I have to renew my {x} ; when do I need to renew my {x} ; is my {x} still good ; when's my {x} up for renewal ; do I need a new {x} ; how long can I still park with my {x} ; is my {x} out of date ; what's the expiry date on my {x} ; till when does {p}'s {x} last
+page: valid until ; valid until {v} ; valid to ; valid thru ; valid through {v} ; expires ; expires {v} ; expires on {v} ; expiry date ; expiration date ; date of expiry ; end date ; permit ends ; permit expires ; period of validity ; good until {v} ; runs until {v} ; renew by {v} ; renewal due {v} ; must be renewed before {v}
+kept: my permits ; permits ; permit details ; parking permits ; licences ; licenses ; my documents ; renewals ; my account
+not: valid from ; date of issue ; issued on ; start date ; permit number ; application deadline
+
+## what is my file number (reference of the case)
+type: code
+ask: what's my file number ; what's my case number ; what's my reference number ; what's the reference number of my application ; what's the case number of {x} ; what's the application number of {x} ; what number does {x} have ; what is the reference of {x} ; what's the number of my application ; which number do I quote for {x} ; which number do I have to give ; under what number is {x} ; what number have they given {x} ; what do I write on the letter as a reference ; what's my application number ; they asked me for a number, which one is it ; where's the number of {p}'s case ; what's the docket number
+page: file number ; file no. ; case number ; case no. ; case ID ; case reference ; reference number ; reference no. ; reference ; ref ; our ref ; our reference ; your reference ; application number ; application ID ; request number ; docket number ; please quote {v} ; always quote {v} ; your reference is {v}
+kept: my applications ; application details ; case details ; my cases ; my requests ; confirmation ; letters ; documents ; messages
+not: phone number ; house number ; account number ; tax number ; file size ; reference library
+
+## where is the office {x} (address)
+type: place
+ask: where is {x} ; what's the address ; what's the address of {x} ; what is the {x} address ; where do I find {x} ; where can I find {x} ; where is {x} located ; how do I get to {x} ; which street is {x} on ; in which building is {x} ; where does {x} have its office ; where do I send my letter to {x} ; where's the town hall ; what's the postcode of {x} ; what's the zip code for {x} ; where do they do {x} ; has {x} moved ; where's the nearest {x}
+page: address ; our address ; office address ; street address ; postal address ; mailing address ; visitor address ; location ; main office ; where to find us ; visit us ; visit us at {v} ; find us at {v} ; you will find us at {v} ; located at {v} ; we are at {v} ; our office is at {v} ; write to us at {v} ; come and see us at {v} ; send it to {v}
+kept: contact ; contact us ; how to find us ; visit us ; directions ; offices ; departments ; locations ; about us
+not: visit us online ; email address ; your address ; billing address ; change of address ; web address
+
+## which room is the office {x} in (room, counter, floor)
+type: place
+ask: which room is {x} in ; on which floor is {x} ; what floor is {x} on ; what's the room number of {x} ; where in the building is {x} ; where in the town hall is {x} ; where in the town hall do I find {x} ; what counter is {x} ; what counter do I go to for {x} ; what room do I go to for {x} ; which desk deals with {x} ; which window for {x} ; in which room does {p} sit ; what's the office number of {x} ; do I have to go upstairs for {x} ; where do I queue for {x} ; which corridor is {x} on ; is {x} on the ground floor
+page: room ; room number ; room no. ; office number ; building and room ; counter ; desk ; window ; floor ; level ; wing ; suite ; door ; counter {v} ; in room {v} ; {v} floor ; you will find us in room {v} ; please go to counter {v} ; take the lift to {v} ; take the elevator to {v}
+kept: contact ; departments ; offices ; how to find us ; floor plan ; staff directory ; services ; who's who ; visitor information
+not: room hire ; rooms to rent ; meeting rooms ; waiting room ; floor plan ; council chamber
+
+## is the office {x} open on {d} at {t} (open or closed)
+type: yesno
+ask: is {x} open ; is {x} open {d} ; is {x} open on {d} at {t} ; is {x} still open at {t} ; is {x} open now ; is {x} closed {d} ; are you open {d} ; are they open {d} ; can I go to {x} on {d} ; can I still get to {x} at {t} ; are they there at {t} on {d} ; is anybody at {x} {d} ; are you closed {d} ; is {x} shut {d} ; does {x} close for lunch ; can I drop in at {x} without an appointment ; will I catch anyone at {x} at {t} ; is {x} open over the holidays
+page: yes: open ; yes: open now ; yes: open today ; yes: open on {d} ; yes: open until {t} ; yes: open all day ; yes: we are open ; yes: late opening {d} ; yes: open without appointment ; yes: drop-in on {d} ; no: closed ; no: closed now ; no: closed today ; no: closed on {d} ; no: {d} closed ; no: closed until {d} ; no: closed for lunch ; no: closed to the public ; no: opens at {t} ; no: by appointment only
+kept: opening hours ; opening times ; office hours ; hours ; contact ; contact us ; visit us ; departments ; plan your visit
+not: open an account ; open data ; open vacancies ; opening ceremony ; phone lines open ; closing date
+
+## when does {x} open and close (opening hours)
+type: time
+ask: when is {x} open ; when does {x} open ; when does {x} open {d} ; when does {x} close ; when are you open ; what are the opening hours ; opening hours of {x} ; {x} opening times ; what time does {x} open {d} ; what time does {x} close ; until when is {x} open ; how long is {x} open {d} ; how late is {x} open ; what time do you open ; which days is {x} open ; when do they shut ; what hours does {x} keep ; when is there someone at {x}
+page: opening hours ; opening times ; office hours ; hours ; business hours ; hours of operation ; public hours ; visiting hours ; walk-in hours ; closing time ; open {v} ; open daily {v} ; open from {v} ; open until {v} ; opens at {v} ; closes at {v} ; we are open from {v} ; on {d} from {v} ; staffed from {v} ; doors open at {v}
+kept: opening hours ; opening times ; office hours ; hours ; contact ; contact us ; visit us ; plan your visit ; about us
+not: telephone hours ; delivery hours ; quiet hours ; hours worked ; open positions ; opening balance
+
+## what is the temperature in {x} (how warm it is)
+type: number
+ask: what's the temperature in {x} ; what's the temperature of {x} ; what is the {x} temperature ; what temperature is {x} ; how warm is it in {x} ; how warm is {x} ; how cold is it in {x} ; how cold is {x} ; how hot is it in {x} ; how many degrees is it in {x} ; is it warm enough in {x} ; is it cold in {x} ; what does the thermometer say ; is it freezing in {x} ; is {x} too warm for the baby ; has {x} heated up yet ; do I need to put the heating on in {x} ; is it colder in {x} than in {y}
+page: temperature ; current temperature ; actual temperature ; room temperature ; indoor temperature ; inside temperature ; air temperature ; water temperature ; temp ; indoor ; inside ; measured ; current ; currently {v} ; now {v} ; inside {v} ; {v} degrees ; {v} indoors ; {x} is at {v} ; it is {v} in {x}
+kept: climate ; heating ; thermostats ; rooms ; sensors ; dashboard ; my home ; devices ; home
+not: target temperature ; set temperature ; set to ; outside temperature ; feels like ; humidity
+
+## is {x} on (light, heating, machine)
+type: yesno
+ask: is {x} on ; is {x} still on ; is {x} on in {y} ; did I leave {x} on ; did I turn off {x} ; did I switch off {x} ; have I switched {x} off ; is {x} off ; are all the {x} off ; are {x} off in {y} ; is {x} running ; did {p} turn {x} off ; did I forget to turn off {x} ; are any {x} still burning ; is {x} going at the moment ; is everything off in {y} ; did {x} switch itself off ; did I shut down {x}
+page: yes: on ; yes: is on ; yes: turned on ; yes: switched on ; yes: currently on ; yes: on since {t} ; yes: {n} lights on ; yes: running ; yes: active ; yes: in use ; no: off ; no: is off ; no: turned off ; no: switched off ; no: currently off ; no: all lights off ; no: not running ; no: standby ; no: idle ; no: stopped
+kept: devices ; all devices ; lights ; appliances ; switches ; rooms ; heating ; my home ; dashboard
+not: turn on ; turn off ; switch on ; off-peak ; on schedule ; notifications on
+
+## is {x} locked (door, window, gate shut)
+type: yesno
+ask: is {x} locked ; are all {x} locked ; did I lock {x} ; have I locked {x} ; is {x} open ; is {x} closed ; did I close {x} ; did I leave {x} open ; is {x} shut ; are all the windows shut ; did {p} lock up ; is the house locked up ; has {x} been left open ; did I forget to close {x} ; can anyone just walk in ; is the bolt on ; have the kids left {x} open again ; are we all locked up for the night
+page: yes: locked ; yes: is locked ; yes: closed ; yes: is closed ; yes: shut ; yes: secured ; yes: all doors locked ; yes: all windows closed ; yes: locked since {t} ; yes: closed at {t} ; no: unlocked ; no: is unlocked ; no: not locked ; no: open ; no: is open ; no: still open ; no: left open ; no: ajar ; no: open since {t} ; no: open for {n} minutes
+kept: doors and windows ; doors ; locks ; security ; sensors ; garage ; devices ; my home ; dashboard
+not: lock ; unlock door ; lock code ; open now ; automatic locking ; opening hours
+
+## who is at home (people in the house)
+type: person
+ask: who is at home ; who is home ; is {p} at home ; is {p} home ; is {p} home yet ; has {p} come home ; has {p} got home ; is {p} back ; is anyone home ; is someone at home ; who's in ; is everyone home ; is the house empty ; who is still out ; is anybody in ; am I the only one here ; who's left the house ; where is everybody
+page: at home ; currently at home ; home now ; here now ; who's home ; people at home ; in the house ; present ; presence ; occupants ; last to arrive ; {v} is home ; {v} is at home ; {v} are home ; {v} are at home ; {v} arrived home ; {v} came home at {t} ; {v} got home at {t} ; {v} is back ; only {v} is home
+kept: people ; family ; presence ; members ; household ; who's home ; my home ; dashboard ; activity
+not: away ; left home ; home address ; home page ; welcome home ; work from home
+
+## how much power did we use this month (consumption)
+type: number
+ask: how much power did we use ; how much energy did we use {d} ; how much electricity did we use {d} ; how much electricity have we used this month ; what's our electricity consumption this month ; what's our energy consumption in {d} ; how much energy have we used so far ; how many kilowatt hours have we used ; how many kWh did we use {d} ; how much electricity does {x} use ; how many units have we used ; are we using more than last month ; how much leccy have we got through ; how much gas did we use {d} ; how much water did we use {d} ; is {x} eating a lot of power ; what's our consumption so far ; how much has gone through the meter
+page: this month ; used this month ; usage this month ; energy used ; electricity used ; units used ; kWh used ; used so far ; consumption ; energy consumption ; power consumption ; electricity usage ; total usage ; total consumption ; monthly usage ; month to date ; you have used {v} ; {v} used this month ; {v} so far this month ; {v} kWh
+kept: energy ; usage ; consumption ; energy usage ; my usage ; statistics ; history ; reports ; dashboard
+not: last month ; average usage ; meter reading ; cost this month ; price per kWh ; solar production
+
+## how full is the battery of {x} (charge left)
+type: number
+ask: how much battery does {x} have ; how much battery is left in {x} ; how full is the battery of {x} ; what's the battery level of {x} ; is the battery of {x} empty ; is the battery in {x} low ; is the {x} battery low ; which {x} has a low battery ; does {x} need a new battery ; is {x} charged ; how much charge does {x} have left ; how many percent is {x} at ; what percentage is {x} at ; do I have to change the batteries in {x} ; is {x} nearly flat ; is {x} about to die ; how long before {x} needs charging ; has {x} got enough juice
+page: battery ; battery level ; battery status ; battery charge ; battery remaining ; battery life ; charge ; charge level ; remaining charge ; state of charge ; power level ; battery {v} ; battery at {v} ; battery is at {v} ; low battery {v} ; charged to {v} ; {v} charged ; {v} battery ; {v} remaining ; {v} left
+kept: devices ; device details ; device info ; sensors ; batteries ; status ; settings ; maintenance ; my home
+not: battery type ; battery health ; battery saver ; battery capacity ; battery included ; service charge
+
+## when was {x} last opened (last activity)
+type: time
+ask: when was {x} last opened ; when was {x} opened ; when was {x} opened the last time ; when was the last time {x} was opened ; when did {x} last open ; what time did {x} open {d} ; what time was {x} opened {d} ; did someone open {x} ; when did somebody last open {x} ; when did someone last use {x} ; has {x} been opened ; did anyone open {x} after {t} ; was {x} opened during the night ; when did {p} go out ; when was there last any movement at {x} ; how long ago did {x} open ; has anybody been in through {x} ; since when has {x} been open
+page: last opened ; last opened {v} ; last opened at {v} ; last open ; last opening ; opened {v} ; opened at {v} ; was opened at {v} ; door opened {v} ; last activity ; last event ; last triggered ; last motion ; last movement ; last change ; last access ; last entry ; last used ; last unlocked ; unlocked at {v}
+kept: activity ; activity log ; history ; event log ; sensors ; doors and windows ; security ; timeline ; notifications
+not: last closed ; last updated ; last synced ; last login ; opening hours ; grand opening
+
+## is the alarm set (armed or not)
+type: yesno
+ask: is the alarm set ; is the alarm on ; is the alarm armed ; is the alarm activated ; is the alarm system on ; is the alarm active ; have I set the alarm ; did I turn on the alarm ; is the house alarm set ; is the burglar alarm on ; is the house armed ; is {x} armed ; did {p} put the alarm on ; is the alarm off ; is the house protected ; did I remember the alarm ; is the security system active ; did somebody switch off the alarm
+page: yes: armed ; yes: alarm on ; yes: alarm is on ; yes: alarm set ; yes: alarm is set ; yes: armed away ; yes: armed home ; yes: system armed ; yes: armed since {t} ; yes: protection active ; yes: night mode on ; no: disarmed ; no: alarm off ; no: alarm is off ; no: alarm not set ; no: not armed ; no: system disarmed ; no: unset ; no: ready to arm ; no: protection off
+kept: security ; alarm ; alarm system ; security system ; status ; my home ; home ; dashboard ; protection
+not: alarm clock ; wake-up alarm ; smoke alarm ; alarm history ; alarm code ; arm now
+
+## when does the filter have to be changed (maintenance due)
+type: date
+ask: when does the filter have to be changed ; when does the filter have to be replaced ; when do I have to change the filter in {x} ; when do I have to replace the filter of {x} ; when does the filter need changing ; does the filter need to be replaced ; when do I need a new filter ; when's the next filter change ; how long is the filter still good ; how long will the filter last ; how much longer does the filter last ; is it time to change the filter ; how many days are left on the filter ; when do I have to clean the filter ; when is {x} due for maintenance ; when is the next service of {x} ; is the filter worn out ; when is the filter change due
+page: filter change due ; next filter change ; next filter change {v} ; filter due ; filter life ; filter life left ; filter good until {v} ; filter replacement due ; filter replacement due {v} ; replacement due ; replace filter ; replace filter by {v} ; replace filter in {v} ; change filter by {v} ; change filter in {v} ; clean filter in {v} ; next service ; next maintenance ; maintenance due ; service due {v}
+kept: maintenance ; filter ; filters ; device details ; ventilation ; air purifier ; service ; reminders ; status
+not: filter results ; filter by ; clear filters ; filters applied ; filter size ; last replaced
+
+## has the damage {x} been repaired (repair done)
+type: yesno
+ask: has {x} been repaired ; has someone repaired {x} ; have they repaired {x} ; is {x} repaired ; has {x} been fixed ; did they fix {x} ; is {x} fixed ; is {x} working again ; is {x} still broken ; has the damage to {x} been fixed ; what's the status of the broken {x} ; has {x} been mended ; did somebody come about {x} ; has the landlord done anything about {x} ; have they seen to {x} ; is my report about {x} closed ; has the plumber been ; can {p} use {x} again
+page: yes: repaired ; yes: fixed ; yes: resolved ; yes: completed ; yes: repair completed ; yes: work completed ; yes: has been repaired ; yes: back in working order ; yes: done ; yes: closed ; no: open ; no: reported ; no: in progress ; no: under repair ; no: not yet repaired ; no: awaiting parts ; no: repair scheduled for {d} ; no: engineer assigned ; no: under investigation ; no: out of order
+kept: repairs ; my repairs ; my reports ; reported problems ; damage reports ; report history ; maintenance ; tickets ; tenant portal
+not: report a repair ; report a problem ; repair costs ; open now ; fixed price ; opening hours
+
+## who lives here (household members)
+type: list
+ask: who lives here ; who lives in our household ; who is living at our address ; how many people live here ; which people live in this house ; who are the members of our household ; who are the people in my household ; who are the household members ; who lives with me ; who is registered at our address ; who belongs to the household ; which family members are in {x} ; who shares this home ; is {p} part of the household ; how many people are in our household ; which people are entered for our flat ; who lives in our house ; which tenants are there at {x}
+page: household members ; members of the household ; members of this household ; home members ; members ; family members ; people in this home ; people in this household ; people ; residents ; occupants ; tenants ; persons in household ; registered persons ; registered at this address ; living at this address ; also living here ; who lives here ; {v} live here ; {v} lives here
+kept: household ; my household ; family ; members ; people ; home settings ; my details ; residents ; users
+not: board members ; become a member ; member since ; members only ; family calendar ; guests
