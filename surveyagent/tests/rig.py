@@ -3,6 +3,8 @@ import asyncio, base64, functools, http.server, json, os, shlex, shutil, tempfil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
+# with TSETLIN_HOST="www.example.org" the pages are served under a name of the open web: the agent then decides as it does out there, whether the open page is meant at all
+HOST = os.environ.get("TSETLIN_HOST", "")
 EXT = os.environ.get("TSETLIN_EXT") or str(HERE / "extension")  # another copy can be tested while this one is being worked on
 # the lists with weekdays and dates mean the same on every day of the year: pages and agent believe that it is this day (TSETLIN_DAY="" is the real clock)
 CLOCK = """() => { if (globalThis.gbxDay_) return; globalThis.gbxDay_ = 1; const R = Date, off = new R('%s').getTime() - R.now(), P = new Proxy(R, {construct: (t, a, n) => a.length ? Reflect.construct(t, a, n === P ? t : n) : new R(R.now() + off),
@@ -32,7 +34,7 @@ def serve(folder, login=""):
         request_queue_size = 128  # several browsers load their pages at the same moment
     srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+    return srv, f"http://{HOST or '127.0.0.1'}:{srv.server_address[1]}"
 
 
 class Rig:
@@ -45,7 +47,7 @@ class Rig:
 
     async def start(self):
         self.ctx = await self.pw.chromium.launch_persistent_context(self.folder, channel="chromium", headless=False, viewport={"width": self.size[0], "height": self.size[1]}, timezone_id=os.environ.get("TSETLIN_TZ") or None,
-            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]) + shlex.split(os.environ.get("TSETLIN_ARGS", "")))
+            args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"] + ([] if self.shown else ["--headless=new"]) + ([f"--host-resolver-rules=MAP {HOST} 127.0.0.1,MAP * ~NOTFOUND,EXCLUDE 127.0.0.1"] if HOST else []) + [x for x in shlex.split(os.environ.get("TSETLIN_ARGS", "")) if not (HOST and x.startswith("--host-resolver-rules"))])
         if self.clock:
             await self.ctx.add_init_script(f"({self.clock})()")
         for _ in range(100):

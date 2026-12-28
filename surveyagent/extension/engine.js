@@ -271,6 +271,7 @@ async function needYou(t, why, done) {
 async function humanWall(t) {
   const sorry = u => /google\.[a-z.]+\/sorry\//.test(u), shut = async () => { const tab = await chrome.tabs.get(t.tabId); if (sorry(tab.url) || tab.status !== 'complete') return true; const l = await callPage(t, {type: 'walls'}, {}).catch(() => []); return !l.length || l.some(r => r.human || r.verify); };
   const host = hostOf((await chrome.tabs.get(t.tabId)).url).replace(/^www\./, '');
+  if (/(?:^|\.)(?:google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com|startpage\.com|qwant\.com)$/.test(host) && /[?&](?:q|p|query)=|\/sorry\//.test((await chrome.tabs.get(t.tabId)).url)) { E.log(t, {t: 'note', text: host + ' wants to see a human, so I ask another search engine.'}); t.shut = [...new Set([...(t.shut || []), host])]; return false; }
   if (!sorry((await chrome.tabs.get(t.tabId)).url)) for (let i = 0; i < 6; i++) { if (t.stopAsked) throw STOP; t.beat = Date.now(); await sleep(600); if (!await shut()) return true; }
   if (await needYou(t, 'this page wants to know that you are human. Do it on the page, then press Continue', async () => !await shut())) return true;
   E.log(t, {t: 'note', text: host + ' wants to see a human, so I go on without it.'}); t.shut = [...new Set([...(t.shut || []), host])]; return false;
@@ -334,9 +335,12 @@ async function permit(t, cat, text, watch, o = {}) {
   t.why = said === 'no' ? 'Stopped: under Limits, \u201c' + nameOf(cat) + '\u201d is set to never' : 'Stopped by you at: ' + text;
   return false;
 }
+// A page is there when its own words are there. Many websites go on loading counters and advertisements for ten seconds and more: that is not waited for.
+const NAVS = new Map(); chrome.webNavigation.onBeforeNavigate.addListener(d => { if (!d.frameId) NAVS.set(d.tabId, {before: Date.now(), at: 0}); }); chrome.webNavigation.onCommitted.addListener(d => { if (!d.frameId) NAVS.set(d.tabId, {...(NAVS.get(d.tabId) || {}), at: Date.now()}); }); chrome.tabs.onRemoved.addListener(id => NAVS.delete(id));
+async function wordsThere(tabId) { const n = NAVS.get(tabId); if (!n || !n.at || n.at < (n.before || 0) || Date.now() - n.at < 900) return false; const r = await chrome.scripting.executeScript({target: {tabId}, func: () => document.readyState !== 'loading' && !!document.body && document.body.innerText.trim().length > 200}).then(r => r[0].result).catch(() => false); return r === true; }
 async function settle(tabId, first = 0) {
   if (first) await sleep(first);
-  for (let i = 0, dead = 0; i < 100; i++) { const tab = await chrome.tabs.get(tabId); if (tab.status === 'complete') return tab; if (tab.status === 'unloaded' && ++dead === 10) await chrome.tabs.reload(tabId).catch(() => {}); await sleep(100); }  // a tab the browser has put to sleep is woken
+  for (let i = 0, dead = 0; i < 100; i++) { const tab = await chrome.tabs.get(tabId); if (tab.status === 'complete') return tab; if (i > 6 && i % 3 === 1 && await wordsThere(tabId)) return tab; if (tab.status === 'unloaded' && ++dead === 10) await chrome.tabs.reload(tabId).catch(() => {}); await sleep(100); }  // a tab the browser has put to sleep is woken
   return chrome.tabs.get(tabId);
 }
 // Go to an address and be there. The browser can drop such a request, or leave a tab with no process behind it (it happens
@@ -355,6 +359,7 @@ async function visit(t, url) {
     for (const start = Date.now(); Date.now() - start < 12000;) {
       const tab = await chrome.tabs.get(t.tabId); left = left || tab.status === 'loading' || tab.url !== was; dead = tab.status === 'unloaded' ? dead + 1 : 0;
       if (left && tab.status === 'complete' && (tab.url !== was || url === was || Date.now() - start > 400)) return tab;
+      if (left && Date.now() - start > 1000 && tab.url !== was && await wordsThere(t.tabId)) return tab;
       if (dead > 8 || (!left && Date.now() - start > 1600)) break;  // nothing is coming
       await sleep(Date.now() - start < 300 ? 15 : 50);
     }
@@ -831,7 +836,7 @@ async function exec(t, s) {
       if (s.here) return pursue(t, s, gbxGoalOf(s));  // on a site this task has gone to, "search for" means that site's own search
       try { await chrome.search.query({text: s.q, tabId: t.tabId}); } catch (e) { await visit(t, 'https://duckduckgo.com/?q=' + encodeURIComponent(s.q)); }
       await settle(t.tabId, 300); await calm(t); t.went = false; t.asked = s.q;
-      if (s.src !== undefined && !s.inGoal && /google\.[a-z.]+\/sorry\//.test((await chrome.tabs.get(t.tabId)).url)) { E.log(t, {t: 'note', text: 'Google wants a human check, so another search engine is used.'}); await elsewhere(t, {goal: 'lookup', q: s.q}); return {ok: true}; }
+      if (s.src !== undefined && !s.inGoal && (/google\.[a-z.]+\/sorry\//.test((await chrome.tabs.get(t.tabId)).url) || (await callPage(t, {type: 'walls'}, {}).catch(() => [])).some(r => r.human || r.verify))) { E.log(t, {t: 'note', text: 'Google wants a human check, so another search engine is used.'}); await elsewhere(t, {goal: 'lookup', q: s.q}); return {ok: true}; }
       return browser('search', s.q); }
     case 'channelvideos': {
       let base = null;

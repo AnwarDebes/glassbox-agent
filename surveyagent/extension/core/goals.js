@@ -37,7 +37,7 @@
   // a goal: the planner (planner.js) works out the actions, one at a time, from what it sees
   const goal = (kind, what, text, host) => ({type: 'goal', goal: kind, q: what, host: host || '', text});
   const latest = who => [goal('latest', who, 'Play the newest video from ' + q(who), yt)];
-  const playIt = what => [goal('play', what, 'Play ' + q(what), yt)];
+  const playIt = said => { const what = String(said).replace(/^(?:about|on)\s+(?:the\s+)?(?=\S)/i, ''); return [goal('play', what, 'Play ' + q(what), yt)]; };
 
   function read(s) {
     let r, w;

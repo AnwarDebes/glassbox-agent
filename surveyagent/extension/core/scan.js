@@ -18,7 +18,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const ROLEKIND = {button: 'button', link: 'link', tab: 'tab', menuitem: 'menuitem', checkbox: 'checkbox', radio: 'radio', switch: 'switch',
     option: 'option', combobox: 'combo', textbox: 'text', searchbox: 'text', menuitemcheckbox: 'menuitem', menuitemradio: 'menuitem', treeitem: 'menuitem'};
   const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) : s; };
-  const txt = (el, n = 120) => el ? clip(gbxWoven(el) ? gbxFlat(el).join('') : el.innerText || el.textContent, n) : '';
+  const TXT = new Map(), txt = (el, n = 120) => { if (!el) return ''; let t = TXT.get(el); if (t === undefined) { if (gbxWoven(el)) t = gbxFlat(el).join(''); else { const all = el.textContent || ''; t = all.length > 12000 && el.childElementCount && !/^(?:STYLE|SCRIPT)$/.test((el.firstElementChild || {}).tagName || '') ? all.slice(0, 6000) : el.innerText || all; } t = String(t || '').replace(/\s+/g, ' ').trim(); TXT.set(el, t); } return t.length > n ? t.slice(0, n) : t; };
   const shown = el => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || (el.checkVisibility && !el.checkVisibility())) return false; // what lies in a part that is folded up still has its size
     const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
   // drawn only while the mouse is over its row: the control has no colour yet, but it is there and can be hit
@@ -93,7 +93,8 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   const low = s => String(s).toLowerCase();
   // A box to tick that is only drawn: a small square or ring with checkbox or radio in its class, and words beside it.
   const TICKED = /(?:^|[-_ ])(?:check-?box|checkmark|tick-?box|radio)(?:[-_ ]|$)|check-?box/i, MARKED = /(?:^|[-_ ])(?:is-)?(?:checked|selected|active|ticked|on)(?:[-_ ]|$)/i;
-  const tickBox = el => { if (!/^(?:DIV|SPAN|LI|LABEL|BUTTON|TR|TD)$/.test(el.tagName) || el.querySelector('input')) return null; const cls = e => e.getAttribute('class') || '', b = [el, ...el.querySelectorAll('*')].slice(0, 14).find(e => { if (!TICKED.test(cls(e))) return false; const r = e.getBoundingClientRect(); return r.width >= 10 && r.width <= 30 && Math.abs(r.width - r.height) < 6 && !/[\p{L}\p{N}]/u.test(e.textContent); }); if (!b || (el !== b && el.getBoundingClientRect().height > 90)) return null;
+  const HANDLE = /(?:^|[\s_-])(?:slider|handle|thumb|knob|scroll\w*|resiz\w*|drag\w*|splitter|track)(?:$|[\s_-])/i, isHandle = globalThis.gbxIsHandle = el => el.getAttribute('role') === 'slider' || HANDLE.test(el.getAttribute('class') || '') || (el.parentElement && el.parentElement.getAttribute('role') === 'slider');
+  const tickBox = el => { if (!/^(?:DIV|SPAN|LI|LABEL|BUTTON|TR|TD)$/.test(el.tagName) || el.querySelector('input') || isHandle(el)) return null; const cls = e => e.getAttribute('class') || '', b = [el, ...el.querySelectorAll('*')].slice(0, 14).find(e => { if (!TICKED.test(cls(e))) return false; const r = e.getBoundingClientRect(); return r.width >= 10 && r.width <= 30 && Math.abs(r.width - r.height) < 6 && !/[\p{L}\p{N}]/u.test(e.textContent); }); if (!b || (el !== b && el.getBoundingClientRect().height > 90)) return null;
     const r = b.getBoundingClientRect(), css = getComputedStyle(b), round = /%/.test(css.borderRadius) ? parseFloat(css.borderRadius) >= 45 : parseFloat(css.borderRadius) >= r.width * 0.45, no = /(?:^|[-_ ])(?:un|not-?)(?:checked|selected|active|ticked)/i; return {kind: round && /radio/i.test(cls(b)) ? 'radio' : 'checkbox', on: (MARKED.test(cls(b)) && !no.test(cls(b))) || (el !== b && MARKED.test(cls(el)) && !no.test(cls(el)))}; };
   // The same without any name in the code of the page: a small square with a tick in it stands before the words, or an empty one beside others of its kind that have a tick
   const TICK_ = /^[\u2713\u2714\u2611\u2705\u2612\u2715]?$/u, squareOf = el => { if (!/^(?:DIV|SPAN|LI|LABEL|BUTTON|A|P)$/.test(el.tagName) || el.querySelector('input,button,a,select') || el.childElementCount > 6) return null; const b = [...el.querySelectorAll('span,i,div,b,em,svg')].slice(0, 6).find(e => { const r = e.getBoundingClientRect(); if (r.width < 9 || r.width > 26 || Math.abs(r.width - r.height) > 4) return false; const t = (e.textContent || '').trim(), c = getComputedStyle(e); return TICK_.test(t) && (parseFloat(c.borderTopWidth) > 0 || !/^(?:rgba\(0, 0, 0, 0\)|transparent)$/.test(c.backgroundColor)) && !/50%|999/.test(c.borderRadius); }); if (!b) return null; const t = (el.textContent || '').trim(), q = b.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.height > 70 || q.left - r.left > 40 || !/\p{L}{2}/u.test(t) || t.length > 90 ? null : {b, on: /[\u2713\u2714\u2611\u2705\u2612\u2715]/u.test(b.textContent || '')}; };
@@ -158,14 +159,16 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
   // words that only the style sheet writes, before or after an element; the letters of icon fonts are none
   const drawn = el => { for (const p of ['::before', '::after']) { const m = /^"(.*)"$/.exec(getComputedStyle(el, p).content || ''); if (m && /\p{L}{2}/u.test(m[1]) && !/[\uE000-\uF8FF]/.test(m[1])) return m[1]; } return ''; };
   const hint = el => clip([el.id, el.getAttribute('name'), el.getAttribute('data-testid'), el.getAttribute('data-action'),
-    (el.getAttribute('class') || '').split(/\s+/).filter(c => /search|menu|close|next|prev|back|cart|login|user|account|settings|submit|send|play|share|like|edit|delete|add|remove|trash|star|flag|archive|reply|forward|favou?rite|bookmark|pin(?![a-z])|download|copy|print|more/i.test(c)).join(' ')]
+    (el.getAttribute('class') || '').split(/\s+/).filter(c => /search|menu|close|next|prev|back|cart|login|user|account|settings|submit|send|play|share|like|edit|delete|add|remove|trash|star|flag|archive|reply|forward|favou?rite|bookmark|pin(?![a-z])|download|copy|print|more|destroy|dismiss|discard/i.test(c)).join(' ').replace(/\bdestroy\b/gi, 'delete')]
     .filter(Boolean).join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' '), 80);
   const BOX = 'li,tr,article,fieldset,[role=group],[role=radiogroup],[role=listitem],[role=row],[class*=card i],[class*=item i],[class*=product i],[class*=row i],[class*=question i]';
   const DLG = 'dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true]';
   const banner = el => { const b = el.closest('[id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i]');
     return !!b && /fixed|sticky/.test(getComputedStyle(b).position); };
-  const regionOf = el => el.closest(DLG) || banner(el) ? 'dialog' : el.closest('nav,[role=navigation]') ? 'nav' : el.closest('header,[role=banner]') ? 'header'
-    : el.closest('footer,[role=contentinfo]') ? 'footer' : el.closest('aside') ? 'aside' : el.closest('form') ? 'form' : 'main';
+  // the head of a list or of a card (<section><header>) is not the head of the page: the field for a new entry stands there, and the filters stand in its foot
+  const pageBar = globalThis.gbxPageBar = (el, sel) => { for (let b = el.closest(sel); b; b = b.parentElement && b.parentElement.closest(sel)) { if (!/^(?:HEADER|FOOTER)$/.test(b.tagName) || /^(?:banner|contentinfo|navigation)$/.test(b.getAttribute('role') || '') || !(b.parentElement && b.parentElement.closest('main,[role=main],article,section,dialog,[role=dialog]'))) return b; const r = b.getBoundingClientRect(); if (b.tagName === 'HEADER' && r.top + scrollY < 70 && r.width > innerWidth * 0.75 && b.querySelectorAll('a[href]').length > 2) return b; } return null; };
+  const regionOf = el => el.closest(DLG) || banner(el) ? 'dialog' : el.closest('nav,[role=navigation]') ? 'nav' : pageBar(el, 'header,[role=banner]') ? 'header'
+    : pageBar(el, 'footer,[role=contentinfo]') ? 'footer' : el.closest('aside') ? 'aside' : el.closest('form') ? 'form' : 'main';
 
   const found = [], seen = new Set(), rows = new Set(), lists = new Set(), LOOKS = /^(?:DIV|SPAN|LI|IMG|svg|TD|TH|TR|P|I|B|EM|STRONG|SMALL|LABEL|A|H[1-6]|ARTICLE|SECTION|DD|DT|FIGURE|VIDEO|CANVAS|UL|OL|NAV|MENU|TABLE|TBODY|DL|HEADER|SUP|SUB|MARK|TIME|CODE|S|U|DEL|BIG|ABBR|FONT)$/, tip = e => e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-tooltip') || '';
   const DOES = /(?<![a-z])(?:trash|bin|delete|remove|star|favou?rite|flag|pin|archive|reply|forward|send|close|cancel|back|edit|pencil|more|menu|dots|kebab|like|heart|share|retweet|repost|comment|bookmark|save|download|print|copy|snooze|mute|expand|collapse|plus|minus|add|cart|play|pause|next|prev|previous|search|settings|refresh|check|done|undo|redo|zoom|attach|info|help)(?![a-z])/i;
@@ -230,20 +233,20 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
       if (['combo', 'button', 'other'].includes(kind) && el.tagName !== 'INPUT' && gbxWoven(el) && gbxWithin(el, 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select').some(shown)) continue;
       if (/^(?:other|option|button|image)$/.test(kind)) { let in_ = false; for (let a = el, k = 0, far = false; a && k < 9 && !in_; k++) { const p = a.assignedSlot || a.parentElement || (a.getRootNode().host || null); if (!p) break; if (a.assignedSlot || !a.parentElement) far = true; if (p.matches('[role=listbox],[role=menu],[role=dialog],dialog,form')) break; if (far && p.matches('button,[role=button],a[href],[role=combobox],[role=tab],[role=menuitem]') && p.getBoundingClientRect().height < 90) in_ = true; a = p; } if (in_) continue; } }
     const drawnOn = kind === 'other' || kind === 'button' || kind === 'switch' ? pill(el) : null;
-    if (drawnOn) kind = 'switch'; const tick = !drawnOn && (kind === 'other' || kind === 'button') ? tickBox(el) || ticked(el) : null; if (tick) kind = tick.kind;
+    if (drawnOn) kind = 'switch'; const tick = !drawnOn && (kind === 'other' || kind === 'button') && !isHandle(el) ? tickBox(el) || ticked(el) : null; if (tick) kind = tick.kind;
     const list = !drawnOn && !tick && (kind === 'other' || kind === 'button') ? drop(el) : null;
     if (list && list.menu) { kind = 'button'; } else if (list) kind = 'combo';
     let target = el, dim = 0, hid = 0; const veiled = el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true});
     if (veiled && /^(?:button|link|menuitem|other|tab|option|combo)$/.test(kind)) { if (faint(el)) dim = 1; else if (HOV && hidden < 160 && revealed(el)) { hid = 1; hidden++; } else continue; }
     else if (!shown(el)) {  // a real box hidden behind a drawn one: its label is what gets clicked
       if (kind !== 'checkbox' && kind !== 'radio' && kind !== 'switch' && kind !== 'file') continue;
-      target = el.labels && [...el.labels].find(shown);
+      target = (el.labels && [...el.labels].find(shown)) || (kind !== 'file' && faint(el) ? el : null);
       if (!target) continue;
     }
     if (kind === 'other') { const up = el.parentElement && el.parentElement.closest('a[href],button,[role=button],[role=link]'); if (up) continue; if (!tip(el) && el.childElementCount && !txt(el, 60)) { const k = [...el.querySelectorAll('[aria-label],[title]')].filter(shown); if (k.length === 1) target = k[0]; } }
     if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT' && el.tagName !== 'TEXTAREA' && ['checkbox', 'radio', 'switch', 'combo'].includes(kind) && [...el.querySelectorAll('input,select')].some(i => i.type !== 'hidden' && (shown(i) || (kind !== 'combo' && i.labels && [...i.labels].some(shown))))) continue;
     const r = target.getBoundingClientRect(), box = wantCtx || kind === 'radio' || kind === 'option' ? el.closest(BOX) : null, label = tick ? nameOf(el, kind).replace(/^\s*[\u2713\u2714\u2611\u2705\u2612]\s*/u, '') : nameOf(el, kind);
-    const boxText = box ? txt(box, 400) : '';
+    const boxText = box ? txt(box, 400) : '', cut_ = kind === 'link' && /^(.{4,}?)\s*(?:\.{3}|\u2026)$/.exec(label), full_ = cut_ && [el.title, el.getAttribute('aria-label')].map(x => clip(x, 200)).find(x => x && x.length > cut_[1].length + 2 && !/(?:\.{3}|\u2026)$/.test(x) && low(x).startsWith(low(cut_[1])));
     const c = {id: cands.length, kind, label, itype: el.tagName === 'INPUT' ? (el.type || 'text') : '', auto: el.getAttribute('autocomplete') || '',
       alts: [el.getAttribute('placeholder'), hint(el), el.title, kind === 'link' ? (el.getAttribute('href') || '').split(/[?#]/)[0].split('/').filter(Boolean).pop() : '']
         .map(a => clip(a, 80)).filter(a => a && a !== label),
@@ -255,6 +258,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
       options: kind === 'select' ? [...el.options].map(o => clip(o.text, 80)) : null,
       submit: (el.tagName === 'INPUT' && el.type === 'submit') || (el.tagName === 'BUTTON' && el.type !== 'button' && el.type !== 'reset' && !!el.form),
       focused: document.activeElement === el, dlg: false, href: kind === 'link' ? el.href || '' : ''};
+    if (full_) { c.alts = [label, ...c.alts.filter(a => a !== full_)]; c.label = full_; }
     c.dlg = c.region === 'dialog'; if (dim) c.dim = 1; if (hid) { c.hid = 1; c.inView = true; }
     if (c.kind === 'password') c.value = c.value ? '\u2022' : '';  // a typed password never leaves the page
     if (list && list.menu) c.pop = 1; else if (list) { if (c.label && c.label !== list.name && low(c.label) !== low(list.value)) c.alts.push(c.label); c.label = list.name || (list.inner ? list.value || list.place : ''); c.value = list.value; c.drawn = 1; if (list.place) c.place = list.place; drops.set(el, list); }

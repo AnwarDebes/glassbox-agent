@@ -42,7 +42,9 @@ E.fileFor = async (t, text, f = {}) => {
   const named = fits(E.docs).filter(d => { const n = gbxPlain(d.name.replace(/\.[a-z0-9]{1,5}$/i, '')).trim(); return n.length > 2 && low.includes(' ' + n + ' '); }); if (named.length) return data(newest(named));
   for (const [kind, rx] of PAPER_KIND) if (rx.test(src)) { const l = fits(E.docs.filter(d => d.kind === kind)); if (l.length) return data(newest(l)); if (kind === 'cv' && E.profile().basics.full_name) { const p = await E.cvFor(null); if (p && fitsAccept(f.accept, p)) return [p]; } return none('Memory holds no ' + {cv: 'CV', letter: 'cover letter', diploma: 'diploma'}[kind]); }
   if (PICTURE.test(src)) { const l = newest(fits(E.docs.filter(d => /^image\//.test(d.type)))); return l.length ? data(l) : none('Memory holds no picture'); }
-  const left = newest(fits(E.docs.filter(d => d.kind === 'other'))); return left.length ? data(left) : none('Memory holds no file for this');
+  const left = newest(fits(E.docs.filter(d => d.kind === 'other'))); if (!left.length) return none('Memory holds no file for this');
+  // "the receipt for the fir branches": another file is not handed over instead of it
+  const KIND_ = /(?<!\p{L})(?:receipts?|contracts?|certificates?|passports?|licen[cs]es?|tickets?|id\s?cards?|prescriptions?|agreements?|kvittering\p{L}*|quittung\p{L}*|re\u00e7us?|recibos?|scontrin\p{L}*)(?!\p{L})/iu.exec(src), words = low.split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 3 && !/^(?:attach|upload|file|files|this|that|with|from|into|please|send|them|here)$/.test(w)), hit = left.filter(d => gbxPlain(d.name.replace(/\.[a-z0-9]{1,5}$/i, '')).split(/[^\p{L}\p{N}]+/u).some(x => x.length > 3 && words.some(w => w === x || (globalThis.gbxSimWord && gbxSimWord(w, x) >= 0.86)))); if (hit.length) return data(hit); if (KIND_ && E.docs.length > 1) return none('None of the files in Memory is the ' + KIND_[0]); return data(left);
 };
 // papers the agent wrote are kept as long as the task or the application they belong to
 E.keepFile = async f => { const id = newId('w'); await E.write({['file:' + id]: {name: f.name, type: f.type, b64: f.b64, at: Date.now()}}); return {id, name: f.name, type: f.type}; };
