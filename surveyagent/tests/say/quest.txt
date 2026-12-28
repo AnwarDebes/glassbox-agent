@@ -1,0 +1,160 @@
+# kind | question | kind and unit of the answer
+kind | What does Mila have first on Tuesday? | what
+kind | When does Oskar finish school on Friday? | when
+kind | Does Oskar have PE on Wednesday? | yesno
+kind | What did Mila get in her French dictation? | rating
+kind | How much is the art club? | money
+kind | How much stock do I need for the lentil soup? | amount
+kind | How many calories does one portion have? | count kcal
+kind | How many people is the fish pie for? | count people
+kind | How long does the ferry take? | length
+kind | How long ago was that? | when
+kind | How long is the exhibition on? | when
+kind | How often does the ferry run in winter? | often
+kind | How much weight have I lost so far? | amount kg
+kind | How high is the tower? | length km
+kind | How far is it to the station? | length km
+kind | Who paid for the boat tour? | who
+kind | Which teacher do we have in maths? | who
+kind | Which room is history in on Tuesday? | code
+kind | What is the code for the key box at Moss Cottage? | code
+kind | What's the tracking number of the parcel? | code
+kind | What did Priya want to know about the light bulbs? | words
+kind | What did I write about the mushroom risotto last time? | words
+kind | Why was my taxi expense rejected? | why
+kind | Where was the photo of the jetty taken? | where
+kind | Could you please find out for me when we can fetch the key? | when
+kind | Do you know how much the ticket is? | money
+kind | By what time do we have to be out in the morning? | when
+kind | Until when can I cancel for free? | when
+kind | What's the phone number of the clinic? | phone
+kind | How much money would I get back if I called it off now? | money
+kind | What is Priya's part of the December rent? | money
+kind | Which of the homes has room for the most people? | which
+kind | How warm does it get in July? | length deg
+kind | May we bring our dog here? | yesno
+# right | question | value | words it was taken from | yes, or why it is no answer
+right | Who paid for the boat tour? | Jonas |  | yes
+right | Who paid for the boat tour? | Lisbon trip |  | it is no person
+right | Who booked the boat? | olavmoe | Tern, Booked by: olavmoe | yes
+right | Who is on duty? | 14:30 |  | it is no person
+right | Who is the largest employer? | the fish factory in Nordvik |  | yes
+right | When does our next trip start? | 22 May 2027 |  | yes
+right | When does our next trip start? | Moss Cottage |  | it is no day and no time
+right | When is last entry? | 45 minutes before we close |  | yes
+right | When is the next payday? | Dec 31 |  | yes
+right | When was the church built? | 1774 |  | yes
+right | How much is a week with all the fees? | €1,678 |  | yes
+right | How much is a week with all the fees? | with all the fees |  | it is what was asked about
+right | How much does parking cost? | free |  | yes
+right | How much does parking cost? | Car park |  | it is no sum
+right | How many calories does it have? | 430 kcal |  | yes
+right | How many calories does it have? | 10 photos | 10 photos | it is a number of something else
+right | How many people is it for? | 6 | Serves 6 | yes
+right | How high is the light tower? | 112 steps | 112 steps | it is a number of something else
+right | How often does the bus run? | every 20 minutes |  | yes
+right | How often does the bus run? | Harbour Street |  | it does not say how often
+right | Which room is it in? | B09 |  | yes
+right | What is the code for the key box? | If you cancel |  | it is no code
+right | What is the code for the key box? | 4417 |  | yes
+right | Where does the course take place? | Boat hall, ground floor |  | yes
+right | Where does the course take place? | €12.00 |  | it is no place
+right | What did Priya want to know? | You, Ollie, Priya |  | it is only names
+right | What did Priya want to know? | Which size did you get? |  | yes
+right | What does Dr. Falk say about my blood values? | , 22 Dec |  | it is cut in the middle
+right | What do I have to bring? | your old card and |  | it is cut in the middle
+right | What is there for dinner? | Dinner |  | it is what was asked about
+right | What is the phone number? | 01603 555 0142 |  | yes
+right | What is the phone number? | Contact |  | it is no telephone number
+right | What is the e-mail address? | hello@museum.example |  | yes
+right | How much space is left? | No photos match “space left”. |  | it says that nothing was found
+# yes | question | what is to be found out, its thing
+yes | Do I owe Ollie anything? | owe ollie
+yes | Does Marco still owe me money? | owe marco
+yes | Am I settled up with Marco? | owe marco
+yes | Is the Mitte office still open on Thursday at 5 pm? | hours mitte office
+yes | Have I ever run a marathon? | ever marathon
+yes | Am I on track with my running goal? | track running
+yes | Is the Recipes album shared with anybody? | shared recipes
+yes | Do I still have to buy milk? | todo milk
+yes | Do we need eggs? | todo eggs
+yes | Was Marco at the museum? | member museum
+yes | Is there a washing machine in Moss Cottage? | exists washing machine
+yes | Are there any eggs left? | exists eggs
+yes | Is the electricity for December already in the list? | inlist electricity
+yes | Is milk on the list? | inlist milk
+yes | Does the hotel have a pool? | has pool
+yes | Has the host confirmed Quay Loft? | state quay loft
+yes | Has the desk lamp shipped yet? | state desk lamp
+yes | Did I get my money back for the fountain pen? | state fountain pen
+yes | Do I have to work this weekend? | work
+yes | Are all invoices paid? | null
+# not | what somebody wants done: it belongs to other skills
+not | Send a reminder to Marco
+not | Could you mark the task as done?
+not | Can you add milk to the list?
+not | Would you please book a table for two?
+not | Will you remind me tomorrow?
+not | Please pay the dog tax
+not | Add two eggs to the shopping list
+not | Take the honey out of the pantry
+not | Why don't you archive it?
+not | Why not move it to Friday?
+not | How about renaming it to Summer?
+not | What about deleting the old ones?
+not | What if you change the date to Monday?
+not | Let's meet on Friday at 3
+not | Shall we book it?
+not | Can I book the sauna for Friday at 7?
+not | May I have the window seat?
+not | Could I change my appointment to Tuesday?
+not | Can we move the meeting to Thursday?
+not | Can I see the invoice?
+not | Can you turn the volume down?
+not | Could you tell Mrs Keene that Mila is ill?
+not | Turn off the light in the hall
+not | Open the letter about the trip
+not | Show me the photos of Grandma
+not | Mark all messages as read
+not | Cancel my appointment on 4 February
+not | Move the dentist to Friday
+not | Rename the album to Lake
+not | Share the album with Theo
+not | Settle up with Ollie
+not | Set the number of guests to four
+not | Give the risotto five stars
+not | Change my phone number to 0151 2345678
+not | Sign me up for the art club
+not | Write to the host that we come at six
+not | Buy the cheapest kettle
+not | Order the same as last time
+not | Download the invoice for November
+not | Remind me to water the plants
+not | Search for flights to Oslo
+not | Go to the settings
+not | Would it be possible to swap the shift?
+not | Would you mind closing the window?
+not | Do you mind checking me in?
+not | Renew the books for another week
+not | Tick off the intervals
+not | Log the run of this morning, 8 km
+# mine | questions that are
+mine | When is the dentist?
+mine | Can I cancel for free?
+mine | Can we bring our dog?
+mine | Could you tell me when the pool opens?
+mine | Is the pool open?
+mine | How much is parking?
+mine | Which bus goes there?
+mine | What did Ida write?
+mine | opening hours on Sunday?
+mine | Why was my claim rejected?
+mine | Do I have to work this weekend?
+mine | Can I get my money back?
+right | What do I have first on Monday? | Monday Dec 21 (02:14) | Monday Dec 21 | it is only a day
+right | What is planned for Thursday? | Leg day (45 min) | Leg day | yes
+right | Who covers the afternoon? | Bo Lind, Front desk | Afternoon Bo Lind Front desk | yes
+right | Who paid for the taxi? | Taxi to the hotel | Taxi to the hotel | it is no person
+kind | Which room is Bea Santos in? | code
+mine | When does Harbour Park close?
+not | Could you close the window?

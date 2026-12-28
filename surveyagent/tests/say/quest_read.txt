@@ -1,0 +1,90 @@
+# look | question | what the answer holds, or null
+island | How many people live on Velholm? | 1,284
+island | How high is the highest point of the island? | 187
+island | When was the church in Nordvik built? | 1774
+island | Who designed the lighthouse? | Carl Wille
+island | How long does the ferry take? | 1 hour and 50
+island | Who is the mayor? | Ragna Tveit
+island | When was the bridge to Lilleholm opened? | 14 June 1972
+island | How big is the island? | 41.7
+island | Which languages do they speak there? | Norwegian
+island | How often does the ferry run in winter? | three times
+island | How much does it rain in October? | 240 mm
+island | What is the largest lake called? | Langevatn
+island | When is the Wool Festival? | second weekend of September
+island | Who wrote The Salt Year? | Astri Lunde
+island | How many eagles are there? | 30
+island | What is the postal code? | 5982
+island | How warm does it get in July? | 16
+island | Which branch has the most jobs? | Fishing
+island | How long is the island? | 12 k
+island | When did the airfield close? | 2004
+island | How many red deer are there today? | 400
+island | Where was Astri Lunde born? | Nordvik
+island | How far is the island from the mainland? | 38
+island | What is the island known for? | sea eagles
+island | Who is the largest employer? | fish factory
+island | How often does the ferry go in summer? | six times
+congress | When does Tom Whitlock speak? | 11:15
+congress | Which room is the cost planning workshop in? | Weser
+congress | How much is a student ticket? | 75
+congress | Where does the conference take place? | Congress Centre Lindhafen
+congress | Who gives the keynote? | Amira Haddad
+congress | What time do the doors open? | 8:15
+congress | How much is a night at the Hotel Anker? | 118
+congress | Until when can I cancel for free? | 18 February
+congress | Which tram do I have to take? | 7
+congress | How long is lunch on Thursday? | 1 h 30
+congress | When is the conference? | 18 and 19 March
+congress | What does parking cost? | 12
+congress | How many places does the workshop have? | null
+congress | Who organises the conference? | Lindhafen Timber Association
+visit | How much is a family ticket with the tower? | 31
+events | How long is the winter exhibition on? | null
+events | When does the exhibition about knots end? | 17 January
+painting | Who painted The Herring Fleet? | Ingrid Aasen
+tower | How high is the light tower? | 31 m
+tower | How old do children have to be to climb the tower? | 6
+visit | Which bus goes to the museum? | 4
+events | When is the talk about ice? | 5 January
+schools | How many pupils can a school class have? | 28
+events | Which event costs the most? | Net mending
+events | Who is giving the talk on 5 January? | Rusk
+people | Who is the director of the museum? | Aksel Moen
+schools | How long does Rope and knot take? | 2 hours
+schools | Who do I have to call to book a school class? | Jonna Lie
+visit | When is last entry? | 45 minutes
+leave | How many vacation days do I have left? | 9.5
+shifts | When do I work on Thursday? | 3:00 PM
+shifts | Who is on the late shift with me on Friday? | Omar Farouk
+expenses | How much did I earn in November? | null
+payslip | How much federal tax did I pay in October? | 411.00
+expenses | How much federal tax did I pay in October? | null
+shifts | Who is my manager? | null
+leave | How many sick days have I taken? | 2
+order | What's the tracking number of the parcel with the atlas? | RP 77120 3391 GB
+order | Who took in the parcel with the atlas? | Okafor
+help | How long do I have to send something back? | 30 days
+lamp | How heavy is the lamp? | 2.1 kg
+giftcards | How much is still left on the gift card from Aunt Solveig? | 12.35
+giftcards | Which gift card runs out first? | 0417
+returns | What is the state of the napkins I sent back? | being checked
+help | When do I get my money back? | 5 working days
+island | Are there snakes on Velholm? | No
+congress | Is lunch included for students? | No
+congress | Will the talks be recorded? | null
+visit | Is the museum open on Mondays in winter? | No
+visit | Can we bring a pushchair? | Yes
+visit | Is there a café? | Yes
+visit | Are dogs allowed? | No
+visit | May I take photos? | Yes
+visit | Is there a lift in the tower? | No
+expenses | Has my expense for the train to Hartford been approved? | Yes
+leave | Has my vacation in February been approved? | null
+shifts | Do I have to work this weekend? | No
+shifts | Do I have to work on Thursday? | Yes
+shifts | Am I off on Saturday? | Yes
+lamp | Is the Harlow lamp dimmable? | No
+shops | Is the shop in Ely open on Sundays? | No
+shops | Is the shop in Norwich open on Sundays? | Yes
+returns | Can I return the socks? | null
