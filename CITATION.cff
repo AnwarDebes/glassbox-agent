@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "Glassbox Agent: a browser agent that runs on readable rules"
+type: software
+authors:
+  - family-names: "Debes"
+    given-names: "Anwar"
+version: 5.0.0
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/AnwarDebes/glassbox-agent"
+keywords:
+  - tsetlin machine
+  - browser agent
+  - web automation
+  - interpretable machine learning

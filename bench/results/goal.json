@@ -1,0 +1,22 @@
+{
+ "classes": [
+  "latest",
+  "play",
+  "answer",
+  "lookup",
+  "none"
+ ],
+ "test": 30,
+ "tm": {
+  "accuracy": 0.9,
+  "acted": 21,
+  "acted_right": 20,
+  "goals": 24
+ },
+ "nn": {
+  "accuracy": 0.8333333333333334,
+  "acted": 18,
+  "acted_right": 18,
+  "goals": 24
+ }
+}

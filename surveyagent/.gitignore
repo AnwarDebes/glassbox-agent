@@ -1,7 +1,0 @@
-/data/
-*.so
-*.dll
-*_cache.npz
-__pycache__/
-*.exe
-*.bin

@@ -1,0 +1,92 @@
+{
+ "line": {
+  "facts": 88,
+  "kinds": 13,
+  "examples": 53148,
+  "test_examples": 9714,
+  "tm": {
+   "accuracy": 0.9697,
+   "clauses": 1001
+  },
+  "nn": {
+   "accuracy": 0.9811
+  },
+  "hardest": [
+   [
+    0.916,
+    "sub",
+    1400
+   ],
+   [
+    0.933,
+    "point",
+    1486
+   ],
+   [
+    0.96,
+    "headline",
+    125
+   ],
+   [
+    0.962,
+    "skip",
+    53
+   ],
+   [
+    0.974,
+    "entry",
+    1716
+   ],
+   [
+    0.987,
+    "text",
+    759
+   ]
+  ]
+ },
+ "seg": {
+  "facts": 45,
+  "kinds": 7,
+  "examples": 22158,
+  "test_examples": 4142,
+  "tm": {
+   "accuracy": 0.958,
+   "clauses": 548
+  },
+  "nn": {
+   "accuracy": 0.9703
+  },
+  "hardest": [
+   [
+    0.881,
+    "field",
+    327
+   ],
+   [
+    0.938,
+    "school",
+    528
+   ],
+   [
+    0.94,
+    "company",
+    947
+   ],
+   [
+    0.96,
+    "title",
+    949
+   ],
+   [
+    0.993,
+    "degree",
+    449
+   ],
+   [
+    0.993,
+    "place",
+    461
+   ]
+  ]
+ }
+}

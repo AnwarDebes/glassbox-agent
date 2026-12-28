@@ -1,0 +1,47 @@
+{
+ "key": {
+  "facts": 416,
+  "kinds": 74,
+  "examples": 82730,
+  "test_examples": 12711,
+  "tm": {
+   "accuracy": 0.9479,
+   "clauses": 4151
+  },
+  "nn": {
+   "accuracy": 0.9774
+  },
+  "hardest": [
+   [
+    0.473,
+    "question_choice",
+    395
+   ],
+   [
+    0.676,
+    "date",
+    136
+   ],
+   [
+    0.783,
+    "question_text",
+    345
+   ],
+   [
+    0.787,
+    "question_yesno",
+    544
+   ],
+   [
+    0.858,
+    "card",
+    134
+   ],
+   [
+    0.872,
+    "consent_marketing",
+    297
+   ]
+  ]
+ }
+}

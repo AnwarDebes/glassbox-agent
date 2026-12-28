@@ -1,0 +1,47 @@
+{
+ "next": {
+  "facts": 44,
+  "kinds": 17,
+  "examples": 50882,
+  "test_examples": 12528,
+  "tm": {
+   "accuracy": 0.9943,
+   "clauses": 1675
+  },
+  "nn": {
+   "accuracy": 0.9967
+  },
+  "hardest": [
+   [
+    0.922,
+    "fix",
+    294
+   ],
+   [
+    0.929,
+    "give_up",
+    98
+   ],
+   [
+    0.963,
+    "confirm",
+    107
+   ],
+   [
+    0.983,
+    "log_in",
+    175
+   ],
+   [
+    0.984,
+    "done",
+    809
+   ],
+   [
+    0.99,
+    "close_popup",
+    400
+   ]
+  ]
+ }
+}
