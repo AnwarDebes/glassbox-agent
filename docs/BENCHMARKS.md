@@ -7,15 +7,15 @@ The short version: it is quick and dependable at work of a kind it knows, and we
 
 | Benchmark | What a task is | Tasks | Solved | Time for a solved task (median) |
 |---|---|---|---|---|
-| [MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus), the 125 tasks of BrowserGym's board, seeds 0 to 4 | one small page: forms, lists, drawing, dragging, a mailbox, a terminal | 625 | **98.1 %** | 1.4 s |
-| [WebArena-Infinity](https://github.com/web-arena-x/webarena-infinity), easy and medium | one of 13 whole web apps: mail, issues, payments, invoices, health records, design | 520 | **91.3 %** | 3.8 s |
+| [MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus), the 125 tasks of BrowserGym's board, seeds 0 to 4 | one small page: forms, lists, drawing, dragging, a mailbox, a terminal | 625 | **98.4 %** | 0.9 s |
+| [WebArena-Infinity](https://github.com/web-arena-x/webarena-infinity), easy and medium | one of 13 whole web apps: mail, issues, payments, invoices, health records, design | 520 | **91.5 %** | 3.8 s |
 | the same, hard: the first 20 tasks of each app, 260 of the 1,100 | several acts, or a condition that has to be looked up first | 260 | **17.3 %** | 6.4 s |
 
 What others report, to give the numbers a place. They were measured by other people with other programs around the model, so read them as a rough scale, not as a race:
 
 | | MiniWoB++ (125 tasks) | WebArena-Infinity |
 |---|---|---|
-| Glassbox Agent, rules only | 98.1 % | 91.3 % (easy and medium), 17.3 % (260 of the hard ones) |
+| Glassbox Agent, rules only | 98.4 % | 91.5 % (easy and medium), 17.3 % (260 of the hard ones) |
 | Large language models as agents | 56.6 to 74.9 % ([BrowserGym board](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard), read 24 December 2026) | 45.9 to 69.3 % over all levels, hard at best 54.2 % ([its page](https://web-arena-x.github.io/webarena-infinity/)) |
 
 ### How to read them
@@ -26,7 +26,7 @@ What others report, to give the numbers a place. They were measured by other peo
 * A MiniWoB++ task counts when the page gives a reward above 0, as on BrowserGym's board. The time limit of ten seconds that the original has is off there and here. Where the sentence on the page holds a sample of a colour or a small picture instead of
   a word, that part stays visible, because it cannot be said in words.
 * A WebArena-Infinity task counts when the check of the benchmark passes at the end. 9 of the 520 easy and medium tasks pass before anything was done; they are in the number, as in the benchmark's own rule. The clock of the pages is set to 6 March 2026, the week the apps were written for.
-* Of the 215 hard tasks it did not solve, it said so in 130, ran out of time in 33, and called 52 finished although something was missing. So after long work with several conditions, look at what it did.
+* Of the 44 easy and medium tasks it did not solve, none was called finished without a remark. Of the 215 hard tasks it did not solve, it said so in 130, ran out of time in 33, and called 52 finished although something was missing. So after long work with several conditions, look at what it did.
 * A solved check is not the whole story. An agent can also do harm on the way: change another row, overwrite a text. The logs of the runs were read for this, and most rules that forbid an act come from there. See [How it works](HOW-IT-WORKS.md).
 
 `python bench/run_public.py` repeats these runs.

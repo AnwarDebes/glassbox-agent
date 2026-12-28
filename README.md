@@ -68,8 +68,8 @@ Measured on public benchmarks that others made, without changing them. The full 
 
 | | |
 |---|---|
-| [MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus), 125 kinds of small tasks, five of each | 98.1 % |
-| [WebArena-Infinity](https://github.com/web-arena-x/webarena-infinity), 13 whole web apps, easy and medium tasks | 91.3 % |
+| [MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus), 125 kinds of small tasks, five of each | 98.4 % |
+| [WebArena-Infinity](https://github.com/web-arena-x/webarena-infinity), 13 whole web apps, easy and medium tasks | 91.5 % |
 | the same, hard tasks (260 of 1,100): several acts, or a condition that has to be looked up first | 17.3 % |
 | 30 orders on real websites, after the repairs | 30 of 30 |
 | Websites it had never met, orders in roundabout everyday words, first try | 13 % |
