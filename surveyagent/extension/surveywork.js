@@ -32,6 +32,8 @@
     const best = l[0]; if (!best || own >= 0.86 || !(best.named ? best.s >= 0.52 : best.kept && best.s >= 0.66) || (l[1] && l[1].named === best.named && best.s - l[1].s < 0.02)) return null; const say = gbxActOrder(best), at = X.L.url; E.log(t, {t: 'note', text: 'I take it as: ' + say + '.'});
     // the pages where a button for it stands, those with the thing first
     const thing = best.gaps.x || '', fits = map.pages.map(p => ({p, s: ([...p.labels, ...p.more].some(y => gbxActLabel(best.a, y) >= 0.9) ? 2 : 0) + (thing && p.rows.some(r => gbxFit(thing, r) > 0.7) ? 1.5 : 0) + ([p.name, ...p.heads].some(y => gbxActKept(best.a, y) >= 0.9) ? 1 : 0)})).filter(x => x.s >= 1).sort((a, b) => b.s - a.s); if (!fits.length) return null;
+    // first with the book in hand: its names for the button, for the fields, for the last step and for the proof
+    if (E.actDo) { const r = await E.actDo(t, M, H, best, {text, pages: fits.slice(0, 3).map(x => x.p), go: p => goTo(t, H, map, p), roam: false}); if (r && r.stop) return r; if (r && r.ok) return {ok: true, said: r.said || ''}; if (r && r.done) return {ok: false, final: true, why: r.why || 'The page gave no sign that it is done'}; if (r && r.why) E.log(t, {t: 'note', text: r.why + '.'}); }
     for (const {p} of fits.slice(0, 2)) { if (!await goTo(t, H, map, p)) continue; const r = await E.solver(t, M, H, {}).act(say, {D: gbxActDeed(best, say), book: best}); if (r.ok) return {ok: true, said: r.said || ''}; if (r.stop || r.final) return r; } if (X.L && X.L.url !== at) { await visit(t, at); X.L = null; await H.see(); } E.log(t, {t: 'note', text: 'That did not work. I read it once more, word by word.'}); return null; };
   E.skill({name: 'meant', at: 57, run: (t, M, H, text) => E.meantWork(t, M, H, text)});
 }

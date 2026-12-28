@@ -70,7 +70,8 @@ async def main():
         # ---- a plan that fails is tried again later, and the person hears of it once
         DOWN["on"] = True
         await rig.js(RESET, [])
-        await rig.js("t => API.run(t)", f"Every day at 7, open {d}/down and click Show offers")
+        # half a day away, so that its usual time does not come before the third try
+        await rig.js("t => API.run(t)", f"Every day at {(time.localtime().tm_hour + 12) % 24:02d}:00, open {d}/down and click Show offers")
         whys = []
         for k in range(4):
             await rig.js("() => { E.plans[0].next = Date.now() - 1000; E.set.timeout = 1; return tick(); }")

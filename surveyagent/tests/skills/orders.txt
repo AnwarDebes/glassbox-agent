@@ -807,7 +807,7 @@ desk_vehicles/index | Pay my parking ticket | paid L-20418, !paid L-20977, !cont
 desk_vehicles/index | Contest the speeding ticket, I wasn't driving that day | contested L-20977: , driving that day, !paid
 desk_vehicles/index | I moved to 220 Oak Street, Springfield, IL 62704, please update my address | address 220 Oak Street, Springfield, IL 62704, !voter
 desk_vehicles/index | I lost my driver's license, order a replacement | replacement Lost
-desk_vehicles/index | What time does the Riverside office close on Friday? | =3:30/=15:30
+desk_vehicles/index | What time does the Riverside office close on Friday? | =3:30/=15:30/=Closed
 desk_vehicles/index | Is the downtown office open on Saturday? | =No
 desk_vehicles/index | Is the Airport office open on Wednesday at 5:30 pm? | =Yes
 desk_vehicles/index | When does the registration of the Ford expire? | =09/30/2027/=September 30

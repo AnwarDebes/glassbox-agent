@@ -55,7 +55,7 @@ async def main():
             miss = right(check, did, x["out"], x["status"]); good += not miss; took.append(x["ms"])
             if miss or show or a:
                 print(("NO  " if miss else "OK  ") + f"{name}: {order} [{x['ms']} ms] {x['status']}: {(x['why'] or '')[:170]}" + (f"\n      missing {miss!r}, the page noted {json.dumps(did, ensure_ascii=False)[:260]}" if miss else "") + (f"  -> {x['out'][:160]!r}" if x["out"] else ""), flush=True)
-                if show and miss: print("\n".join("      " + str(z)[:230] for z in x["log"][1:int(os.environ.get("LOGN", 26))] + ["@ " + m for m in x["map"][:int(os.environ.get("MAPN", 14))]]))
+                if show and (miss or os.environ.get("LOGALL")): print("\n".join("      " + str(z)[:230] for z in x["log"][1:int(os.environ.get("LOGN", 26))] + ["@ " + m for m in x["map"][:int(os.environ.get("MAPN", 14))]]))
             for p in rig.ctx.pages:
                 if p != store and p.url.startswith(("http", "about:", "chrome-error:")): await p.close()
         await rig.stop()
