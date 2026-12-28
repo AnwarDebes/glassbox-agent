@@ -1,0 +1,88 @@
+# a website builder
+
+## publish the website
+say: the site is finished, the world may see it now ; let's launch it ; I've fixed the typo on the front page, now get that out to the visitors ; right, everybody can look at my website from now on ; out into the open with my homepage ; would you put everything I've changed today on the real site please ; my customers still see the old version, they should get the new one ; site live pls ; we open on Monday, so the website has to be reachable by then ; I don't want it sitting there as a draft any longer, it should be on the web ; go ahead and publish what I've got ; done editing, send it to the internet ; could the changes show up for visitors as well and not only in the editor ; make what I see in the editor the real thing ; time to go online with it ; happy with how it looks, ship it
+label: publish ; publish site ; publish changes ; go live ; launch ; update site ; put online ; make site public ; push live ; publish now ; launch website ; deploy site ; release changes ; update live site ; publish to web ; set live
+kept: editor ; top bar ; site settings ; dashboard ; overview ; publishing
+then: publish ; publish now ; confirm ; yes, go live
+done: your site is live ; your changes have been published ; your website is now online ; site updated ; all changes are visible to visitors
+not: preview ; save draft ; unpublish ; take offline ; schedule ; discard changes ; upgrade plan ; delete site
+
+## take the website offline
+say: nobody should be able to open my website for now ; website off the net please ; I'm closing the business, the homepage has to go dark ; pull the whole site from the web, but don't throw anything away ; there's a photo on it I had no right to use, get the site off the internet quickly ; we're rebuilding everything and I'd rather people saw nothing at all ; take it down, the whole thing ; could you see to it that my address shows nothing any more ; the site was only meant for the wedding, it needn't be online any longer ; unpublish my pages, all of them ; not reachable from outside, just for me in the editor ; get rid of the public version and keep my work ; switch the homepage off until I've spoken to the lawyer ; people keep finding our old website and I don't want that ; yank the site until we've sorted out the prices ; for the time being there should be no website of mine to look at
+label: unpublish ; unpublish site ; take offline ; take site down ; deactivate site ; disable site ; make site private ; set to offline ; switch off website ; hide website ; pause site ; stop publishing ; site status ; website online ; shut down site
+kept: site settings ; general ; visibility ; publishing ; dashboard ; advanced
+then: unpublish ; confirm ; take offline ; yes
+done: your site is offline ; your website is no longer public ; site unpublished ; visitors can't see your site any more
+not: delete site ; publish ; cancel plan ; transfer site ; coming soon page ; disconnect domain ; duplicate site
+
+## show a coming-soon page until {d}
+say: put up a sign saying we open on {d} ; visitors should only read that we'll be back on {d} ; under construction until {d} ; the new site isn't ready before {d}, give people a friendly notice in the meantime ; I'd like a page that says opening shortly and nothing more ; closed for repairs till {d}, that's all anyone needs to see ; we're working on the website, hang a be-right-back note on the door ; can strangers get a little holding text whilst I carry on building ; until {d} nobody looks behind the curtain, just a teaser please ; a countdown to {d} in place of the homepage ; don't show the half-finished pages, tell folks we start {d} ; mainteance mode on, we're moving things around til {d} ; let people leave their e-mail while they wait for the launch ; it looks awful right now, so cover it with a short message for the time being ; hide the building site behind a notice, the grand opening is {d}
+label: coming soon page ; coming soon mode ; maintenance mode ; under construction ; enable maintenance mode ; site visibility ; set to coming soon ; show placeholder page ; holding page ; splash page ; temporarily closed ; opening soon ; launch page ; countdown page ; pre-launch page
+kept: site settings ; visibility ; general ; privacy ; publishing ; tools
+form: {d} = launch date, end date, back online on, until ; {q} = message, headline, text for visitors
+then: save ; enable ; turn on ; apply
+done: maintenance mode is on ; visitors now see your coming soon page ; coming soon page enabled ; your site is hidden behind a notice
+not: publish ; unpublish ; delete site ; password protection ; disable maintenance mode ; go live
+
+## add a page called {x}
+say: I need a page for {x} ; {x} deserves a page of its own ; my site has nothing about {x} yet, make room for it ; one more page please, name it {x} ; start an empty page, I'll write about {x} later ; a separate page where people can read about {x} ; we offer {x} now and that ought to have its own place on the website ; create me a {x} page next to the others ; could you set up an extra page, {x} is what it's called ; fresh page, title {x} ; besides the homepage there should be something for {x} ; gotta have an {x} page on there ; add a page to the site for the {x} ; put {x} on a new page instead of squeezing it in at the front ; the website still lacks a page with the {x} ; let's give {x} some space by itself, behind its own link
+label: add page ; new page ; create page ; + page ; add a page ; blank page ; insert page ; new blank page ; add site page ; create a new page ; page from template ; add new ; start with a blank page ; new site page
+kept: pages ; pages panel ; site menu ; editor ; navigation ; structure
+form: {x} = page name, page title, title, name
+then: create ; add ; done ; save
+done: page added ; your new page has been created ; {x} was added to your site ; page created
+not: add section ; duplicate page ; delete page ; new post ; new folder ; import page ; add link ; add product
+
+## put the page {x} in the menu
+say: nobody finds {x} because it isn't up there in the bar ; {x} should be one of the points you can click at the top ; a link to {x} at the top of every page ; people ought to get to {x} straight from the navigation ; I made the page {x} but it doesn't turn up in the menu ; menu item for {x} ; let visitors reach {x} from anywhere on the site ; could {x} have its own entry up in the header ; put {x} up there next to home and contact ; the {x} page is buried somewhere, bring it into the main bar ; include {x} in the links across the top please ; my clients keep asking where {x} is, so make it a tab at the top ; show {x} in the navigation bar ; in the menu, that's where {x} belongs ; get {x} into the nav
+label: add to menu ; show in menu ; show in navigation ; display in navigation ; add to navigation ; visible in menu ; include in menu ; add menu item ; link in navigation ; show page in header ; add to header ; navigation label ; manage menu ; add pages to menu ; main navigation
+kept: navigation ; menus ; pages ; header ; page settings ; structure
+form: {x} = page, menu item, link to, select page
+then: add ; save ; save menu ; done
+done: menu updated ; {x} was added to your menu ; navigation saved ; the page is now visible in the menu
+not: hide from menu ; remove from menu ; delete page ; add subpage ; new folder ; rename ; create new menu
+
+## take the page {x} out of the menu
+say: {x} needn't be in the bar at the top, the page itself can stay ; only people with the link should find {x}, not everyone browsing the menu ; menu without {x} please ; too many entries up there, {x} can go ; drop {x} from the navigation but don't delete it ; the {x} link clutters our header ; I'd rather {x} didn't show up among the tabs ; visitors shouldn't stumble over {x} when they look at the menu ; keep the page {x}, just get its link out of the top bar ; we're not offering {x} at the moment so it can vanish from the navigation ; hide {x} in the menu until spring ; could the entry for {x} disappear from the header whilst I'm still writing it ; the thank-you page isn't something to click on, leave it out of the nav ; my menu is far too long, take out {x} ; no more {x} across the top
+label: hide from menu ; hide in navigation ; remove from menu ; hide page ; don't show in menu ; exclude from navigation ; not in menu ; unlink from navigation ; remove menu item ; move to not linked ; hide from navigation ; remove from navigation ; hide in header ; hidden page
+kept: navigation ; menus ; pages ; page settings ; not linked ; header
+then: save ; done ; apply ; save menu
+done: {x} is hidden from the menu ; menu updated ; page removed from navigation ; the page is still online but no longer in your menu
+not: delete page ; add to menu ; unpublish ; delete menu ; password protect ; rename ; show in menu
+
+## put {x} under {y} in the menu
+say: {x} belongs below {y}, as a second level ; when you hover over {y}, {x} should fold out ; make {x} a sub-point of {y} ; {y} gets a little dropdown with {x} in it ; I don't want {x} next to {y} but underneath it ; under {y}: {x} ; our menu is a mess, tuck {x} away beneath {y} ; {x} is part of {y}, so it should open up from there ; could {x} be one step in from {y} in the navigation ; nest {x} inside {y} ; people click {y} first and then see {x}, that's how the menu should work ; group {x} together with the other things below {y} ; let {x} drop down from {y} please ; no tab of its own for {x}, hang it off {y} instead ; have {y} as the heading and {x} as one of its children
+label: make subpage ; nest under ; add submenu ; parent page ; parent item ; indent ; add subpage ; create dropdown ; drop-down menu ; move under ; set as child page ; sub-item ; nest item ; submenu ; add sub-item ; move into folder
+kept: navigation ; menus ; pages ; site structure ; menu editor
+form: {y} = parent page, parent item, parent ; {x} = menu item, page
+then: save ; save menu ; done
+done: menu saved ; {x} is now a subpage of {y} ; navigation updated ; your menu was changed
+not: delete ; remove from menu ; move to top level ; duplicate page ; hide page ; add page
+
+## make {x} the home page
+say: when somebody types in our address they should land on {x} ; {x} first, that's what visitors get when they come ; from now on {x} greets people who come to the site ; the way in to my website ought to be {x} ; I don't like the old welcome page, {x} is much better at the very front ; {x} as the front page please ; open the site with {x} ; could {x} be what you see straight away under our address ; swap the page behind the bare address for {x} ; we do mostly {x} these days, so begin with that page ; whoever clicks on our logo should end up at {x} ; let everything start at {x} ; people arrive at the blog, but they should arrive at {x} ; make {x} the home page instead of the one we have ; the little house in the page list belongs to {x} now
+label: set as homepage ; make homepage ; set as home page ; use as front page ; homepage ; home page ; front page ; start page ; set as start page ; static front page ; set as landing page ; default page ; make this the main page ; choose homepage ; your homepage displays
+kept: pages ; page settings ; reading settings ; site settings ; general ; navigation
+form: {x} = homepage, front page, start page, select page
+then: save ; set ; confirm ; save changes
+done: {x} is now your homepage ; homepage updated ; your start page was changed ; settings saved
+not: delete page ; duplicate page ; unpublish ; add page ; posts page ; edit homepage ; hide from menu
+
+## change the colour of {x} to {y}
+say: {x} in {y} instead of that dull grey ; the {x} should be painted {y} ; {y} is the shade I want for {x} ; our logo is {y}, so the {x} has to match ; the {x} is far too bright, a calm {y} would be nicer ; could the {x} go {y} please ; not that tone for the {x}, use {y} ; nobody can read {x} on that background, make it {y} ; give the {x} a {y} tint ; change the color of the {x}, it has to be {y} ; I'm fed up with blue, do {x} in {y} ; it'll be Christmas soon, so let the {x} turn {y} ; everything else keeps its hue, only the {x} becomes {y} ; {x} is still yellow and was meant to be {y} ; paint over the {x} with {y} ; we've got new brand colours, for the {x} that means {y}
+label: colour ; color ; background colour ; text color ; fill ; palette ; edit colors ; custom color ; change colour ; theme colours ; pick a colour ; color picker ; site colors ; brand colours ; colour scheme ; accent colour
+kept: design ; site styles ; theme ; appearance ; customise ; style editor
+form: {y} = colour, hex code, color value, colour name ; {x} = element, section, apply to
+then: apply ; save ; done
+done: style saved ; colour updated ; your changes have been saved ; design updated
+not: reset to default ; change theme ; change font ; delete section ; dark mode ; opacity ; change template
+
+## change the font of {x} to {y}
+say: the letters in {x} are ugly, {y} would look nicer ; {y} as the typeface for {x} ; I want {x} written in {y} ; set {x} in {y}, that type is easier to read ; our brochure is printed in {y}, so the lettering of {x} should be the same ; different lettering for {x}, namely {y} ; could we try {y} on the {x}, the curly script is hard on the eyes ; {x} looks so old-fashioned with those serifs, {y} would freshen it up ; the writing on {x} doesn't suit us, take {y} ; I can't bear that comic lettering in {x} any longer, let it be {y} ; swap the typewriter look of {x} for {y} ; font of the {x}: {y} ; every letter of {x} ought to be in {y} ; older readers struggle with {x}, a plain type like {y} would help them ; use {y} for all the words in {x}, nothing else
+label: font ; fonts ; typeface ; font family ; text style ; typography ; edit fonts ; change font ; font pack ; heading font ; body font ; site fonts ; custom font ; text settings ; choose font
+kept: design ; site styles ; theme ; typography ; customise ; style editor ; appearance
+form: {y} = font, font family, typeface, search fonts ; {x} = headings, body text, apply to, text element
+then: apply ; save ; done
+done: font updated ; style saved ; your fonts have been changed ; design updated
+not: font size ; bold ; change colour ; upload font ; reset fonts ; change theme ; language

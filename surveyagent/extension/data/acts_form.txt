@@ -1273,6 +1273,170 @@ get me someone from the shop
 ask the staff {q}
 is there a number I can ring
 how do I get hold of the office
+publish the website
+the site @out, the world may see it now	the site @out
+let us launch it
+I have fixed the typo on the front page, now get that out to the visitors	I have fixed the typo on the front page
+right, everybody can look at my website from now on	everybody can look at my website from now on
+out into the open with my homepage
+would you put @all I @change today on the real site please
+my customers still see the old version, they should get the new one	my customers still see the old version
+site live please
+we open on Monday, so the website has to be reachable by then	we open on Monday	so the website has to be reachable by then
+@nomore it sitting there as a draft any longer, it should be on the web	@nomore it sitting there	a draft any longer
+go ahead and publish what I have got
+done editing, send it to the internet	send it to the internet
+could the changes show up for visitors as well and not only in the editor	could the changes show up for visitors	not only in the editor
+make what I see in the editor the real thing
+time to go online with it
+happy with how it looks, ship it	happy with how it looks
+take the website offline
+nobody should be able to open my website for now
+website off the net please
+i am closing the business, the homepage has to go dark	i am closing the business	the homepage has to go dark
+pull the whole site from the web, but do not throw anything away	pull the whole site from the web	but do not throw anything away
+there is a photo on it I had no right to use, get the site off the internet quickly	get the site off the internet quickly
+we are rebuilding @all and @want people saw nothing at all	we are rebuilding @all	@want people saw nothing at all
+take it down, the whole thing
+could you see to it that my address shows nothing any more
+the site was only @mean for the wedding, it needn't be online any longer	the site was only @mean for the wedding	it needn't be online any longer
+unpublish my pages, @all	unpublish my pages
+not reachable from outside, just for me in the editor	not reachable from outside
+get rid of the public version and keep my work	get rid of the public version	keep my work
+switch the homepage off until I have spoken to the lawyer
+people keep finding our old website and @nomore that	people keep finding our old website
+yank the site until we have sorted out the prices
+for the time being there should be no website of mine to look at
+show a coming-soon page until {d}
+put up a sign saying we open on {d}
+visitors should only read that we will be back on {d}
+under construction until {d}
+the new site is not ready before {d}, give people a friendly notice in the meantime	the new site is not ready before {d}
+@want a page that says opening shortly and nothing more
+closed for repairs till {d}, that is all anyone needs to see	closed for repairs till {d}
+we are working on the website, hang a be-right-back note on the door
+can strangers get a little holding text whilst I carry on building
+until {d} nobody looks behind the curtain, just a teaser please	until {d} nobody looks behind the curtain
+a countdown to {d} in place of the homepage
+do not show the half-finished pages, tell folks we start {d}	tell folks we start {d}
+mainteance mode on, we are moving things around til {d}	we are moving things around til {d}
+let people leave their e-mail while they wait for the launch
+it looks awful right now, so cover it with a short message for the time being
+hide the building site behind a notice, the grand opening is {d}	the grand opening is {d}
+add a page called {x}
+@want a page for {x}
+{x} deserves a page of its own
+my site has nothing about {x} yet, make room for it	my site has nothing about {x} yet
+one more page please, name it {x}	name it {x}
+start an empty page, I will write about {x} later	I will write about {x} later
+a separate page where people can read about {x}
+we offer {x} now and that ought to have its own place on the website	we offer {x} now
+create me a {x} page next to the others
+could you set up an extra page, {x} is what it is called	{x} is what it is called
+fresh page, title {x}
+besides the homepage there should be something for {x}
+got to have an {x} page on there
+add a page to the site for the {x}
+put {x} on a new page @instead squeezing it in at the front
+the website still lacks a page with the {x}
+let us give {x} some space by itself, behind its own link	let us give {x} some space by itself
+put the page {x} in the menu
+nobody finds {x} because it is not up there in the bar	nobody finds {x}
+{x} should be one of the points you can click at the top
+a link to {x} at the top of every page
+people ought to get to {x} straight from the navigation
+I made the page {x} but it does not turn up in the menu	I made the page {x}
+menu item for {x}
+let visitors reach {x} from anywhere on the site
+could {x} have its own entry up in the header
+put {x} up there next to home and contact
+the {x} page is buried somewhere, bring it into the main bar	the {x} page is buried somewhere
+include {x} in the links across the top please
+my clients keep asking where {x} is, so make it a tab at the top	my clients keep asking where {x} is
+show {x} in the navigation bar
+in the menu, that is where {x} belongs	that is where {x} belongs
+get {x} into the nav
+take the page {x} @out the menu
+{x} needn't be in the bar at the top, the page itself can stay	{x} needn't be in the bar at the top
+only people with the link should find {x}, not everyone browsing the menu	only people with the link should find {x}
+menu without {x} please
+too many entries up there, {x} can go
+drop {x} from the navigation but do not delete it	drop {x} from the navigation
+the {x} link clutters our header
+@want {x} did not show up among the tabs
+visitors should not stumble over {x} when they look at the menu
+keep the page {x}, just get its link @out the top bar	keep the page {x}
+we are not offering {x} at the moment so it can vanish from the navigation	we are not offering {x} at the moment
+hide {x} in the menu until spring
+could the entry for {x} disappear from the header whilst i am still writing it
+the thank-you page is not something to click on, leave it @out the nav
+my menu is far too long, take out {x}	take out {x}
+no more {x} across the top
+put {x} under {y} in the menu
+{x} belongs below {y}, as a second level	{x} belongs below {y}
+when you hover over {y}, {x} should fold out
+make {x} a sub-point of {y}
+{y} gets a little dropdown with {x} in it
+@nomore {x} next to {y} but underneath it	@nomore {x} next to {y}
+under {y}: {x}
+our menu is a mess, tuck {x} away beneath {y}	tuck {x} away beneath {y}
+{x} is part of {y}, so it should open up from there	{x} is part of {y}
+could {x} be one step in from {y} in the navigation
+nest {x} inside {y}
+people click {y} first and then see {x}, that is how the menu should work
+group {x} together with the other things below {y}
+let {x} drop down from {y} please
+no tab of its own for {x}, hang it off {y} @instead
+have {y} as the heading and {x} as one of its children
+make {x} the home page
+when somebody types in our address they should land on {x}
+{x} first, that is what visitors get when they come
+from now on {x} greets people who come to the site
+the way in to my website ought to be {x}
+@nomore the old welcome page, {x} is much better at the very front	{x} is much better at the very front
+{x} as the front page please
+open the site with {x}
+could {x} be what you see straight away under our address
+swap the page behind the bare address for {x}
+we do mostly {x} these days, so begin with that page	we do mostly {x} these days
+whoever clicks on our logo should end up at {x}
+let @all start at {x}
+people arrive at the blog, but they should arrive at {x}	but they should arrive at {x}
+make {x} the home page @instead the one we have
+the little house in the page list belongs to {x} now
+change the colour of {x} to {y}
+{x} in {y} @instead that dull grey
+the {x} should be painted {y}
+{y} is the shade @want for {x}
+our logo is {y}, so the {x} has to match
+the {x} is far too bright, a calm {y} would be nicer
+could the {x} go {y} please
+not that tone for the {x}, use {y}
+nobody can read {x} on that background, make it {y}
+give the {x} a {y} tint
+change the color of the {x}, it has to be {y}
+i @nomore blue, do {x} in {y}
+it will be Christmas soon, so let the {x} turn {y}	so let the {x} turn {y}
+@all else keeps its hue, only the {x} becomes {y}	only the {x} becomes {y}
+{x} is still yellow and was @mean to be {y}
+paint over the {x} with {y}
+we have got new brand colours, for the {x} that means {y}	for the {x} that means {y}
+change the font of {x} to {y}
+the letters in {x} are ugly, {y} would look nicer
+{y} as the typeface for {x}
+@want {x} written in {y}
+set {x} in {y}, that type is easier to read	set {x} in {y}
+our brochure is printed in {y}, so the lettering of {x} should be the same
+different lettering for {x}, namely {y}
+@can try {y} on the {x}, the curly script is hard on the eyes	@can try {y} on the {x}
+{x} looks so old-fashioned with those serifs, {y} would freshen it up
+the writing on {x} does not suit us, take {y}
+I can not bear that comic lettering in {x} any longer, let it be {y}
+swap the typewriter look of {x} for {y}
+font of the {x}: {y}
+every letter of {x} ought to be in {y}
+older readers struggle with {x}, a plain type like {y} would help them
+use {y} for all the words in {x}, nothing else	use {y} for all the words in {x}
 make an appointment with {p} on {d} at {t}
 get me in to see {p} on {d}
 @want {p} some time this week
@@ -5300,3 +5464,741 @@ hands off {x} for {p}
 lock {x} for {p}
 {p} has left the committee, looking is still fine
 from now on {p} can look at {x} but that is all	from now on {p} can look at {x}
+buy {n} GB of extra data
+@out data again, get me another {n} GB	get me another {n} GB
+{n} more gigs please
+my internet @out @broken slow, {n} GB more should do until the end of the month	{n} GB more should do until the end of the month
+the data's all gone and it is only the tenth
+can you put {n} GB on top, just for this month	can you put {n} GB on top
+I will never last till the first with what is left on my phone
+videos will not load any more because I have hit my limit
+just this once @want {n} gigs extra
+@want more internet for the train ride tonight, about {n} GB	about {n} GB
+we burnt through @all on holiday, buy me some more
+get my phone back up to speed
+{n} GB would get me through the week
+@can have a little more to surf with, {n} gigabytes or so	{n} gigabytes or so
+used up all the fast stuff, what about another {n} GB	what about another {n} GB
+it says i am throttled now and I still have work to do
+another {n} gigabytes for the phone, whatever it costs	another {n} gigabytes for the phone
+turn on roaming for {y}
+we land in {y} tonight and my phone has to work there	we land in {y} tonight
+i am in {y} and there is no internet at all on my mobile
+let my phone use the networks in {y}
+no bars since we crossed the border into {y}	we crossed the border into {y}
+going to {y} for a fortnight, make sure I still get data	going to {y} for a fortnight
+@want reachable while i am in {y}
+it says mobile data is not allowed outside the country, change that
+maps will not load here in {y}
+@want to use my phone overseas
+my wife can not get online in {y}, sort that out for her	my wife can not get online in {y}
+next week it is {y}, so open my phone up for foreign networks	next week it is {y}
+{y} tomorrow, roaming on
+before I fly @want the internet abroad allowed
+could you see to it that I can surf in {y} as well
+cell phone should work in {y} the minute we get off the plane
+stuck at the airport in {y} without any connection
+turn off roaming
+@nomore to pay a fortune because my phone goes online abroad	@nomore to pay a fortune	my phone goes online abroad
+no data outside the country please
+last time the bill after the holiday was horrendous, never again	last time the bill after the holiday was horrendous
+make sure the phone stays offline when I cross the border
+stop my mobile from using foreign networks
+we live right by the border and it keeps catching the neighbours' network	we live right by the border	it keeps catching the neighbours' network
+my son must not go online on the school trip to another country
+shut off the internet abroad, the hotel has wifi	shut off the internet abroad	the hotel has wifi
+I only @want my phone at home
+nothing should cost extra while i am away
+afraid of a huge phone bill after the cruise
+keep it from going online on the ship
+data in my own country and nowhere else	data in my own country
+back home now, so abroad can be closed again	back home now	so abroad can be closed again
+roaming off, for all our numbers	for all our numbers
+could you see that I can not run up costs in another country @mistake
+get a travel pass for {y} for {d}
+{d} in {y}, @want a package so that surfing does not cost the earth
+holiday bundle for {y} please, {d}
+we are off to {y} and @want pay one fixed price than by the megabyte
+internet for {y}, {d} would be enough
+how about some of those foreign gigabytes for my trip to {y}
+just {d} of data over there, nothing longer
+I fly to {y} on business and @want something that covers {d}
+last summer the phone cost more than the hotel, so this time a flat price for {y}
+calls and data in {y} for {d}, all in one	data in {y} for {d}
+{y} is not @paid by my contract, so @want the extra for {d}
+can you get me one of those travel things for {y}
+something cheap for the phone while i am in {y}, {d}
+my plan only works at home and I will be gone {d}
+a pass for {y} would be handy, {d}
+put an abroad package on my number before we leave for {y}
+a bit of foreign data for {d}, @nomore any surprises
+block the SIM card in {x}
+I lost {x} and @nomore anybody to call with it	I lost {x}
+{x} was stolen on the bus, quick, shut the card down	{x} was stolen on the bus
+no one should be able to use {x} at my cost
+{x} @out
+somebody nicked {x}, please make the number @broken	somebody nicked {x}
+left {x} in a cab and the driver is not answering	left {x} in a cab
+bar @all on {x} straight away
+my bag's been snatched with {x} in it
+if a thief runs up a bill on {x} i am finished
+can not find {x} anywhere, better be safe and freeze the card	can not find {x} anywhere
+SIM in {x} off, right now	SIM in {x} off
+whoever has {x} now must @nomore my data
+my daughter dropped {x} in the lake, kill the card inside	my daughter dropped {x} in the lake
+could you lock the card in {x} until I know where it is
+{x} @nocome, stop the number for the time being
+the card @out {x} has fallen into the wrong hands
+unblock the SIM card in {x}
+found {x} again, it was under the car seat	found {x} again
+{x} turned up, so let it ring again	{x} turned up
+the police gave {x} back to me, please open the line	the police gave {x} back to me
+I would blocked the card in {x}, that can be undone now	I would blocked the card in {x}
+{x} is back, calls and internet on please	{x} is back
+turns out {x} was only in my other coat
+@can use {x} again now that it is been handed in
+take the bar off {x}
+{x} is still @broken although I have had it back since yesterday
+no @want to keep {x} frozen any more
+false alarm, {x} was at my sister's	{x} was at my sister's
+put {x} back into service
+make the number in {x} work again
+my lad has found {x}, get him connected	my lad has found {x}
+@want to call from {x} again, the card is still locked	@want to call from {x} again
+somebody honest handed in {x} at the lost property office
+order a replacement SIM for {x}
+the card in {x} @broken, send me another one	the card in {x} @broken
+{x} keeps saying no SIM, I think the chip is worn out	{x} keeps saying no SIM
+new SIM card for {x}
+my old card does not fit into {x}, @want the tiny size	my old card does not fit into {x}
+after {x} was stolen @want the same number on a fresh card
+could you post me a card for {x}, same number please	could you post me a card for {x}
+the chip from {x} snapped in half
+@want a nano one @instead that big old thing
+I lost the little card when I changed phones
+{x} has been without a card since the theft, get me one	{x} has been without a card
+another card for {x}, by post to my home	another card for {x}
+@nomore a new number, just a new chip for {x}	just a new chip for {x}
+SIM in {x} is fried
+mine's ten years old and can not do the fast network, send a newer one
+the dog chewed up the card @out {x}
+{x} does not find its card any more, however often I take it out	{x} does not find its card any more
+activate the new SIM for {x}
+the new card for {x} came in the post today, make it work	the new card for {x} came in the post today
+I have put the new chip into {x}, now it only has to be switched on	I have put the new chip into {x}
+{x} still shows no network with the card I just got
+card has arrived, please get {x} going
+here is the new SIM, link it to {x}	link it to {x}
+start up the card that was in the letter
+old one out, new one in, now {x} needs to go live	now {x} needs to go live
+set {x} up with the card from the starter pack
+could you bring {x} to life, the SIM is already in	could you bring {x} to life
+the number should work on the new card in {x} from today
+we bought a starter set for {x} and @want to use it now	we bought a starter set for {x}
+the card has been lying in the drawer for weeks, time to put it to use in {x}	time to put it to use in {x}
+fresh SIM, nothing happens yet
+get the replacement card running so that {x} rings again	that {x} rings again
+my old card @out @broken, so the new one for {x} has to take over	so the new one for {x} has to take over
+{x} is ready, only the card is still asleep	{x} is ready
+move my number onto an eSIM in {x}
+{x} has no slot for a card any more
+@want to do away with the plastic card and have it all inside {x}	have it all inside {x}
+put my number straight onto {x}, without a card	put my number straight onto {x}
+my new phone has arrived, {x}, and the number has to get into it somehow
+eSIM for {x}
+@can have the digital kind of card in {x}
+give me that square code to scan so {x} can take over my line	{x} can take over my line
+i am going over from the old chip to the built-in one in {x}
+two numbers on {x} would be great, so one of them has to be electronic	two numbers on {x} would be great
+no more fiddling with little cards, load it onto {x}	load it onto {x}
+turn my card into a virtual one
+{x} asks me to scan something for the mobile line
+get the line from my old phone into {x} without waiting for the post
+my watch only works with the electronic one
+electronic card please, {x} is brand new	{x} is brand new
+download my line onto {x}
+bring my number {x} over from {y}
+@want to keep {x} when I leave {y}
+my old number has to come along, {x} is still with {y}
+{x} has been mine for twenty years, so please do not give me another one
+my contract with {y} ends and {x} should carry on here
+I have got the letters and digits from {y} that you @want for the move
+pull {x} @out {y} and into my new plan	pull {x} @out {y}
+all my customers know {x}, it must not change
+leaving {y}, number stays
+I was given some random number but @want {x} back
+{y} was my last provider, get my number from them
+could {x} be moved across from {y} by the end of the month
+no new number please, everybody has {x}
+keep {x}, drop {y}
+mum's number {x} should come over here from {y} too
+number transfer for {x}
+I signed up yesterday, now fetch my number from {y}
+get the code to take my number {x} to another provider
+i am leaving, but {x} comes with me	but {x} comes with me
+the new company wants a code for {x}
+how do I set {x} free so the others can take it over	how do I set {x} free
+found something cheaper elsewhere and i am not giving up {x}	i am not giving up {x}
+let {x} go, i am changing networks	let {x} go
+they are asking me for some nine-letter code
+i am switching carriers and @nomore to lose {x}	@nomore to lose {x}
+unlock {x} for a move
+code for {x}, please, i am off	code for {x}
+I have signed with somebody else who needs permission to pull {x} over
+{x} has to be freed before Friday or the switch falls through
+make {x} portable
+the lady in the shop said I would get something here to hand to my next network
+@want out, but keep {x}	but keep {x}
+give me whatever @want to carry {x} to a different company
+release {x} and I will be @out your hair
+put a limit of {m} on the extra costs of {x}
+{x} must never cost more than {m} extra a month
+stop @all on {x} once {m} is reached
+last month {x} ran up a huge bill, {m} is the most I will pay from now on
+{m} and not a penny more on {x}
+i am scared of a shock when the bill for {x} comes
+set a ceiling for {x} at {m}
+the kids keep ringing @paid numbers, so {m} tops
+cut {x} off when it goes over {m}
+a brake on the extras for {x} please, say {m}
+no more than {m} on top of the normal price
+can you make sure {x} does not go above {m}
+my daughter spends too much on {x}, hold it down to {m}
+cap of {m} for {x}
+{x} should be safe from surprise charges
+if {x} runs up more than {m}, shut it down for the month	if {x} runs up more than {m}
+I would sleep better if {x} could not go over {m}
+add a line for {p} to my plan
+{p} needs a number of {p}'s own now
+{p} starts school in autumn and is getting a first phone	{p} starts school in autumn
+put {p} on my contract as well
+second card on my account, for {p}
+{p} pays far too much alone, let us have {p} with us	{p} pays far too much alone	let us have {p} with us
+@want one more number in the family, it is for {p}
+could {p} join our phone deal
+another SIM for {p}, billed to me	another SIM for {p}
+{p} should go on the family offer too
+i am buying {p} a phone and @want a contract to go with it	i am buying {p} a phone
+one more card please
+kid number two is old enough for a mobile
+take {p} in with us, it is cheaper together	take {p} in with us
+for {p} the small one with little data would do
+sign up a further number under my name, {p} will use it	{p} will use it
+let {p} phone on my bill
+give {p} {n} GB of my data
+{p} @out and I have got loads left, pass on {n} GB
+{n} gigs from me to {p}
+@nomore it all, let {p} have {n} GB	let {p} have {n} GB
+{p} can not go online any more, help out with {n} GB of mine
+{n} gigabytes over to {p}, please	{n} gigabytes over to {p}
+could you slip {p} {n} GB
+{p} is stuck without internet on the way home
+what is left over this month should go to {p}
+my leftovers for {p}, {n} GB is fine
+got a text from {p} begging for {n} GB, let us be nice	got a text from {p} begging for {n} GB
+send some of my internet over to {p}
+move {n} GB from my number to {p}'s
+let {p} have half of mine
+i am on wifi all day anyway, so {n} GB can go to {p}	so {n} GB can go to {p}
+{p} needs it more than I do
+a present for {p}, {n} GB
+cap {p}'s data at {n} GB
+{p} eats up all our data, {n} GB a month has to be enough
+{n} gigs for {p} and then it stops	{n} gigs for {p}
+@nomore {p} online all day, so only {n} GB
+hold {p} down to {n} GB
+{p} gets {n} GB, the rest is for us	{p} gets {n} GB
+my teenager uses up @all by the fifth of the month
+no more than {n} GB for {p}
+after {n} GB {p}'s internet should cut out
+set aside {n} GB for {p} and not more	set aside {n} GB for {p}
+can {p}'s phone be kept to {n} gigabytes
+{p} has to learn to make do
+slow {p} down once the {n} GB @out
+ration {p}'s internet
+the family pot is always empty because of {p}
+{n} GB a month for {p}, that will teach restraint	{n} GB a month for {p}
+give {p} a smaller slice, {n} GB at most
+see the list of calls from {d}
+who did I ring in {d}
+show me every call made in {d}
+@want proof that I phoned the landlord in {d}
+the bill for {d} looks too high, @want to go through the calls one by one	the bill for {d} looks too high
+which numbers were dialled in {d}
+@want a number I rang in {d}
+print-@out my calls, {d}
+something's odd about {d}, let me see who was phoned and for how long	something's odd about {d}
+detailed list please, {d}, for the tax office
+@want to check what I was charged for, call by call
+somebody used my phone in {d}, find out who was called	somebody used my phone in {d}
+every call with time and length
+open the long version of the bill for {d}
+@want the breakdown for {d} because of work calls	@want the breakdown for {d}
+line by line, what did I phone for in {d}	what did I phone for in {d}
+my husband wants to know who I spoke to in {d}, give me the whole list	my husband wants to know who I spoke to in {d}
+block premium numbers on {x}
+{x} must not be able to ring those expensive numbers
+my boy called a quiz show from {x} and it cost a fortune	my boy called a quiz show from {x}
+no more pay-per-minute calls from {x}
+bar the costly hotlines on {x}
+there is a charge for some ringtone club on {x}, that must not happen again	there is a charge for some ringtone club on {x}
+keep {x} away from texts that cost money
+{x} is for the kids, so nothing that costs extra	{x} is for the kids
+shut out the dear numbers on {x}
+@nomore to pay for outside stuff through {x}
+TV voting and that sort of thing should @broken from {x}	that sort of thing should @broken from {x}
+{x}, all special-rate numbers off
+put a stop to @paid hotlines before grandad dials one again
+one wrong tap and I have got a subscription on {x}, prevent that	I have got a subscription on {x}
+please make {x} unable to dial anything that costs more than a normal call
+our {x} was used for a chat line, close that door	our {x} was used for a chat line
+I fear those subscription traps on {x}
+send my calls on to {x}
+when somebody rings my mobile, it should ring on {x} @instead	it should ring on {x} @instead
+i am in a meeting all day, let {x} take my calls	let {x} take my calls
+put @all through to {x}
+my phone @broken, so let callers reach me on {x}	so let callers reach me on {x}
+I can not pick up this week, {x} will answer for me	{x} will answer for me
+calls to {x} from now on please
+no reception in the office, send whoever calls to {x}	send whoever calls to {x}
+{x} should ring when I do not answer
+on holiday from tomorrow, have {x} take over my phone	have {x} take over my phone
+pass callers along to {x} while i am driving
+@want reached at {x} for a while
+if my line's busy, they should land at {x}	they should land at {x}
+leaving my mobile at home, so get the calls onto {x}	so get the calls onto {x}
+redirect the phone to {x} until Monday
+could people who dial my number end up at {x}
+anyone who wants me, {x}
+turn off the voicemail
+@nomore people to talk to that machine
+no more mailbox on my phone
+it always jumps in after three rings, get rid of it	it always jumps in after three rings
+nobody should be able to leave me messages
+just let it ring, do not send them to a recording	just let it ring	do not send them to a recording
+I never listen to the messages anyway
+abroad the answering thing costs me money every time, so off with it	abroad the answering thing costs me money every time
+please stop callers from ending up with the answering machine
+my mother keeps speaking to the recording and thinks it is me	my mother keeps speaking to the recording
+can the answerphone be shut off for good
+whoever can not reach me should send a text @instead
+i @nomore twenty messages a day
+callers get a robot before I can even pick up, end that	callers get a robot before I can even pick up
+do away with that voice on my number
+my mailbox is always full and annoys everybody, get it @out the way	my mailbox is always full	get it @out the way
+the beep and please speak now nonsense has to go	please speak now nonsense has to go
+show the PUK for {x}
+I typed the PIN wrong three times and now {x} wants some other code	now {x} wants some other code
+{x} is locked and asks for an eight-digit number	{x} is locked
+@notyet the unlocking code for {x}
+PUK for {x}
+{x} will not let me in any more after too many tries
+my kid played with {x} and now the card is locked	my kid played with {x}
+I threw away the letter with the codes for {x}
+give me the long code for {x}
+{x} says enter PUK and I have not a clue	{x} says enter PUK
+forgot the PIN of the card, {x} is useless until I get the other number	{x} is useless until I get the other number
+@want the super PIN for {x}, I have got one try left	@want the super PIN for {x}
+the card in {x} is on strike, wrong PIN	the card in {x} is on strike
+can you look up the second code belonging to {x}
+locked myself @out {x} this morning
+whatever was printed on the plastic frame of the card, I have lost it and {x} wants it	{x} wants it
+help, {x} only shows a field for a code I do not know
+get the new phone {x} with my plan
+my two years are up, @want {x} this time	@want {x} this time
+time for something new, {x} please
+swap my old handset for {x} and keep the contract	swap my old handset for {x}
+I have had this phone for ages and the deal says I may have another one
+{x} on a monthly payment with my contract
+another two years with you if I get {x}
+@can get {x} cheaper because I have been a customer for so long	@can get {x} cheaper
+the battery's had it, {x} would be nice with the next contract	{x} would be nice with the next contract
+upgrade time, @want {x}
+I would sign again for {x}
+let me pay {x} off bit by bit with the phone bill
+the contract @out soon, let me have {x} with the new one	let me have {x} with the new one
+a phone with the extension please, {x}
+{x}, same number, same plan
+@want {x} without paying @all at once
+my screen is one big crack, what about {x} on the contract	what about {x} on the contract
+stop the @paid extra {x} on my phone bill
+i am paying every month for {x} and never asked for it	i am paying every month for {x}
+{x} has to go from my bill
+what is {x} doing on my phone bill, get rid of it	what is {x} doing on my phone bill
+@nomore {x} any more
+without {x} from next month please
+that {x} thing I booked @mistake, make it go away	that {x} thing I booked @mistake
+the trial of {x} is over and now it costs money, end it	the trial of {x} is over
+{x} was only @mean for the holiday
+take {x} off my contract, the rest stays as it is	take {x} off my contract
+three months free, now they charge for {x}, out with it	now they charge for {x}
+somehow I clicked my way into {x}, @want out	somehow I clicked my way into {x}
+no {x} next month
+my phone bill would be lower without {x}
+drop {x} but do not touch my number
+there is a subscription called {x} that I know nothing about
+we can do without {x}, let it @out	we can do without {x}
+write {p} an invoice of {m} for {x}
+{x} @out, so {p} can have the bill now, {m}
+bill {p} {m} for {x}
+I did {x} for {p} last week and we agreed on {m}
+{m} from {p} for {x}, make it official
+could you draw up something {p} can pay from, it is {m}
+{p} still has not had a bill from me for {x}
+charge {p} for {x}, {m} plus tax
+new invoice please, {p}, {x}, {m}
+@want @paid for {x}, write it up
+{p} owes us {m} for {x} and needs it on paper	{p} owes us {m} for {x}
+type up the bill for {p}, the amount is {m}
+we @nomore at {p}'s, let us invoice {x}
+make one out to {p}, {m}, with our tax number and @all
+time to earn something, {x} at {p}'s place comes to {m}	{x} at {p}'s place comes to {m}
+{p} keeps asking what to transfer for {x}
+hey can you bill {p} for {x}, shd be {m}
+send the invoice {x} to {p}
+{p} is waiting for the bill, get {x} out
+e-mail {p} the bill for {x}
+{x} is still sitting in the drafts, off with it
+{x} is ready, {p} can have it
+could you mail {p} their invoice
+{p} never got {x}, try once more	{p} never got {x}
+let the bill go out today
+I finished writing {x}, now it has to reach {p}
+shoot {p} the {x} invoice
+post {x} to {p} by letter, they @nomore e-mails	post {x} to {p} by letter
+{p} says there is nothing from us in the inbox yet
+@nomore {x} lying around here any longer, {p} should see it and pay
+{x} out to {p}
+please get that bill over to {p}, they asked twice
+put {x} in {p}'s mailbox as a PDF	put {x} in {p}'s mailbox
+the accounts department at {p} is asking where {x} is
+mark the invoice {x} as @paid
+the money for {x} is in
+{x} came in this morning, tick that one off	{x} came in this morning
+got the cash for {x}
+they settled {x} at last
+{x} is no longer open, the full amount is here	{x} is no longer open
+we can close {x}, the customer @paid @all	we can close {x}
+I see {x} on my bank statement, update the books	I see {x} on my bank statement
+@paid: {x}
+get {x} off the overdue list, the money arrived	get {x} off the overdue list
+put {x} down as settled
+the customer handed me the whole sum for {x} in cash
+please do not let a reminder go out for {x}, it was @paid yesterday	please do not let a reminder go out for {x}
+payment received for {x}
+that bill from the other day went through, nothing owing on it now
+books still say {x} is outstanding but it is not, they transferred it	books still say {x} is outstanding
+all of {x} has landed in our account
+record a part payment of {m} on the invoice {x}
+{m} of {x} has come in, the rest is still open	{m} of {x} has come in
+only {m} arrived for {x}
+the customer @paid {m} towards {x}
+{x}: {m} so far
+they have sent a first instalment of {m}, put it against {x}
+take {m} off what is still owed on {x}
+half of it came today, {m}
+down payment of {m} received on {x}
+I got {m} in cash on account for {x}
+{x} is not settled yet but {m} is here
+please note that {m} has been @paid on the big bill
+they could only manage {m} this month for {x}
+enter {m} for {x} and leave the balance open	enter {m} for {x}
+knock {m} off {x}, that is what they transferred	knock {m} off {x}
+customer sent less than the full amount, just {m}
+a bit of the money for {x} has turned up, not @all
+send {p} a reminder about the unpaid invoice {x}
+{p} still has not @paid {x}
+{x} is three weeks @late, chase {p}
+nudge {p} about {x}
+@notyet the money for {x}, {p} should hear from us
+the due date of {x} has passed and nothing came from {p}
+second notice to {p} please
+{p} has forgotten our bill, be polite about it
+I hate asking, but {p} really must pay {x} now	but {p} really must pay {x} now
+give {p} a push, {x} is overdue
+dunning letter for {p}
+{p} ignored {x} so far, get a bit firmer	{p} ignored {x}
+no payment from {p} for {x} yet, write to them	no payment from {p} for {x} yet
+tell {p} that {x} is still open
+@late payer, {p}, {x}
+@can get {p} to finally settle {x}, it is been over a month	@can get {p} to finally settle {x}
+send them a friendly reminder that they owe us for {x}
+write {p} a credit note of {m} for {x}
+{p} was charged {m} too much for {x}, put that right	{p} was charged {m} too much for {x}
+give {p} {m} back on {x}
+credit {p} {m}
+credit note, {p}, {m}, because of {x}
+one of the parts for {x} came back from {p}, that is {m} less
+{p} complained about {x} and we agreed to let them off {m}
+we billed {x} twice, so {p} gets one of them credited
+the invoice @out out to {p}, but {m} of it @wrong
+{p} returned {x}, correct that in the books
+I made a mistake on {p}'s bill, they @want {m} in their favour
+reduce what we charged for {x} by {m} with a proper document
+{p}'s account should be {m} in credit
+we owe {p} {m} after the mess with {x}, write them something	we owe {p} {m} after the mess with {x}
+make it up to {p} with {m} off what we already invoiced
+take {m} back @out the {x} bill
+can not change the old invoice any more, so issue a correction for {m}
+cancel the invoice {x}
+{x} @wrong, it should not exist
+void {x}
+the order behind {x} fell through, so the bill has to go	the order behind {x} fell through
+that invoice went to the wrong customer, kill it
+{x} @wrong from top to bottom, make it invalid	{x} @wrong from top to bottom
+nobody needs to pay {x} any more
+scrap {x}, I will write a fresh bill
+the client pulled out, so {x} no longer counts	so {x} no longer counts
+please annul {x} but keep it in the list for the tax people	please annul {x}
+the deal is off, so undo {x} with a proper cancellation	so undo {x} with a proper cancellation
+we never did the work on {x}, take the bill back	we never did the work on {x}
+{x} must not count towards our turnover
+I sent {x} out too early, withdraw it	I sent {x} out too early
+invoice {x} null and void
+can the bill for {x} be called off
+get rid of the wrong invoice properly, with a cancellation document
+make {p} a quote of {m} for {x}
+{p} wants to know what {x} would cost, say {m}
+quote {p} {m} for {x}
+{x} would be {m}, put that in writing for {p}
+offer for {p}, {x}, {m}
+before we start on {x}, {p} @want an estimate
+I looked at {x} with {p} and reckon {m}
+{p} asked for a price
+draw up an offer over {m} so that {p} can decide
+we would do {x} for {m}, let {p} know formally
+{p} is comparing firms for {x}, we should be in there with {m}
+before {p} goes to somebody else, offer {x} at {m}
+work out a proposal for {p} and put {m} under it
+{p} has to show the boss a figure for {x} first, {m}, not binding
+estimate for {p}'s job, roughly {m}
+what we would charge {p} for {x}, as a proper document please
+they @want it in black and white, {m} for the whole job
+turn the quote for {x} into an invoice
+they said yes to {x}, now bill it
+the customer accepted our offer for {x}, so on to the invoice	the customer accepted our offer for {x}
+{x} is approved and finished, make the estimate a proper bill	{x} is approved
+quote to invoice, {x}
+@nomore to type {x} in all over again, take it from the quotation	@nomore to type {x} in all over again
+use the {x} offer as the invoice	use the {x} offer
+they signed the estimate, so charge them the same
+the {x} job went exactly as quoted, invoice that	the {x} job went exactly
+same figures as the {x} quote, but as a bill	the {x} quote
+from the accepted proposal for {x} please make the invoice
+our price for {x} was fine with them and the work is done, let us cash in	our price for {x} was fine with them
+carry the {x} quotation over to billing
+what we offered for {x} can now be charged
+copy the quote across so that it becomes a bill
+estimate {x} got the green light, bill the client from it	estimate {x} got the green light
+bill {p} {m} automatically every {d}
+{p} pays {m} each {d}, @nomore to write that bill by hand	{p} pays {m} each {d}
+same invoice to {p} every {d}
+{p} is on a maintenance contract, {m} per {d}
+let the {m} bill go out to {p} by itself
+charge {p} {m} a {d} from now on without asking me
+it is always the same with {p}, {m} every {d}, can that run on its own
+put {p} on a billing schedule
+the retainer with {p} starts now, {m} every {d}
+I keep forgetting {p}'s {d} invoice, take that off my hands
+repeat the invoice to {p} each {d} until further notice
+standing bill, {p}, {m}, every {d}
+automate {p}'s invoices
+once a {d} {p} should find a bill over {m} in the post from us
+set {p} up so they are invoiced {m} without me lifting a finger
+recurring invoice for {p} please, it is a subscription
+stop the recurring invoice to {p}
+{p} has cancelled the contract, so no more automatic bills	{p} has cancelled the contract
+do not invoice {p} on repeat any longer
+{p} got billed again although we ended it last month
+end the monthly billing for {p}
+the regular bill must not go out again, {p} is leaving us	{p} is leaving us
+no further invoices for {p} after this one
+our retainer with {p} is over
+switch off {p}'s repeating invoice
+{p} complains that the bills keep coming by themselves
+take {p} off the billing schedule
+{p} only wanted the subscription for a year, and the year is up	{p} only wanted the subscription for a year
+@nomore next month's bill going out to {p}
+finish the invoice series for {p}
+the automatic one to {p}, turn it off please	the automatic one to {p}
+billing {p} every month was right until now, but we @broken for them	billing {p} every month was right until now
+add {p} as a new customer
+{p} is a new client of ours
+we have won {p}, put them in the customer list	we have won {p}
+{p} is not among our customers yet
+set up {p} with address and tax number	set up {p} with address
+new customer, {p}
+I have got {p}'s business card here, enter it	I have got {p}'s business card here
+before I can bill {p} @want them in the books
+create a record for {p}, they are buying from us now	create a record for {p}
+{p} ordered for the first time today, so they @want a customer number	{p} ordered for the first time today
+get {p} into the firm's address book
+take down {p}'s billing details for later
+our first job for {p} starts next week, open a file for them	our first job for {p} starts next week
+add {p} to our clients
+could you register {p}, it is a company we will be invoicing	could you register {p}
+I can not find {p} when I write a bill, so make an entry	I can not find {p} when I write a bill
+the bakery round the corner wants to work with us, note their details
+file the receipt from {x} for {m}
+I @paid {m} at {x} for the firm, here is the slip	I @paid {m} at {x} for the firm
+receipt from {x}, {m}
+get the {x} till slip into the books
+the slip from {x} must not get lost, the tax office will ask for it
+put it with the business costs, {x}, {m}
+bought printer paper at {x} for the office, {m}
+keep this one for the tax man, {m}
+scan what they gave me at the {x} counter
+business purchase at {x}, {m}, @paid by card
+my pockets are full of receipts, start with the one from {x}
+record that we spent {m} at {x}
+that lunch with the client at {x} was {m}, file it	that lunch with the client at {x} was {m}
+the {x} receipt needs to be in there before the quarter ends
+we had costs of {m} at {x}, book them with the photo	we had costs of {m} at {x}
+petrol for the van, {m}, I took a picture of the slip
+can this crumpled bit of paper from {x} go into the accounts
+enter the bill of {m} from the supplier {p}
+{p} sent us a bill, {m}
+we owe {p} {m}, put it in	we owe {p} {m}
+the invoice from {p} came in the post
+{p} wants {m} by the end of the month
+incoming bill, {p}, {m}
+record what {p} is charging us
+our wholesaler {p} has billed {m}
+I have {p}'s invoice on my desk, get it into the accounts
+so that we do not forget to pay {p} {m}, note it down	so that we do not forget to pay {p} {m}
+add {p}'s invoice to what we have to pay
+the goods from {p} are here and they @want {m} for them
+book {p} under payables with {m}
+here is another one from {p}, due @broken weeks
+{m} goes to {p}, please log it as a purchase	{m} goes to {p}
+type in the supplier invoice before we get a reminder
+the van repair by {p} cost us {m}, the paper is attached	the van repair by {p} cost us {m}
+match the bank payment of {m} to the invoice {x}
+the {m} on the bank account belongs to {x}
+{m} came in without a reference, it is for {x}
+link the {m} deposit with {x}
+that transfer of {m} was {x}
+{x} and the {m} from yesterday go together
+assign the incoming {m} to {x}
+there is a bank payment nobody has matched, it was for {x}
+the bank line over {m} pays {x}
+tie the {m} in the statement to {x}
+the program does not recognise the {m}, tell it that is {x}
+pair up the bank entry and {x}
+{m} on the statement, {x} in the books, same thing
+I know what the {m} is, it is the money for {x}
+clear {x} against the {m} that the bank shows
+connect the payment we got with the open invoice
+do the bank reconciliation for {x}, it is the {m} one
+book {x} to the account {y} in the accounts
+{x} belongs under {y} in our books, not where it @change	{x} belongs under {y} in our books
+post {x} to {y}
+for tax purposes {x} is {y}
+the program booked {x} wrongly, it should be {y}
+my accountant says {x} goes under {y}
+change the posting of {x}, it is {y}
+wrong ledger account for {x}, {y} is right
+file the cost of {x} with the {y}
+{x} was for the van, so {y}
+recode {x} as {y}
+when we do the yearly accounts {x} has to sit in {y}
+get {x} @out sundries and into {y}
+treat {x} as {y}, not as private
+{x} is deductible as {y}, book it like that
+the bookkeeping has {x} as entertainment but it was {y}
+write off the invoice {x}
+{x} will never be @paid
+the firm behind {x} @out @broken
+give up on {x}, book it as a loss	give up on {x}
+{x} is a bad debt
+we will not see the money for {x} any more
+I have chased them long enough for {x}, it @out	I have chased them long enough for {x}
+the customer from {x} has disappeared without paying
+chalk {x} up as a loss	chalk {x} up
+it is not worth a lawyer, forget the money for {x}	forget the money for {x}
+{x} uncollectible
+i @nomore {x} showing up as open, they will never pay	i @nomore {x} showing up
+take {x} @out the receivables, they are insolvent	take {x} @out the receivables
+accept that {x} is lost money
+no hope for {x}, the books should show that	no hope for {x}
+let that unpaid bill go, they went bankrupt
+give {p} {n} days to pay their invoices
+payment terms for {p}, {n} days
+{p} asked for more time on our bills, {n} days is fine
+net {n} for {p}
+do not make {p}'s invoices due at once, allow {n} days
+{p} always pays @late anyway, so let us say {n} days
+invoices due after {n} days, that goes for {p}
+we promised {p} {n} days' credit
+what {p} owes us should be payable within {n} days
+{n} days for {p} from now on, @instead two weeks	{n} days for {p} from now on
+change when {p} has to pay, {n} days after the date
+as a good customer {p} may take {n} days over a bill
+shorten {p}'s time limit to {n} days, they have been slow	shorten {p}'s time limit to {n} days
+{p} needs a longer deadline on our invoices
+new due date rule for {p}, {n} days
+let them pay a bit later than the others
+add a @late fee of {m} to the invoice {x}
+{x} is so @late that {m} goes on top
+charge {m} extra on {x} for paying @late
+I warned them, now {x} costs {m} more	now {x} costs {m} more
+put {m} interest on {x}
+the third reminder for {x} should include {m} in charges
+slap {m} on {x}, they are two months behind	slap {m} on {x}
+penalty of {m} on {x}
+they ignored every reminder, so it is {m} on top
+add {m} for the delay
+@late payers pay {m} more, start with {x}
+our terms say {m} when it is overdue, apply that to {x}
+reminder costs of {m} go on {x}
+@can ask for {m} because {x} was not @paid in time
+increase {x} by {m}, reason, overdue	increase {x} by {m}
+let them feel that they @late with {x}, make it dearer
+take {n} percent off the invoice for {p}
+{n} percent discount for {p}
+knock {n} percent off {p}'s bill
+I promised {p} a rebate of {n} percent
+{p} is a regular, make their bill {n} percent cheaper
+because of the delay {p} pays {n} percent less
+minus {n} percent for {p}
+give {p} our friends' price, {n} percent under the list
+on {p}'s invoice, {n} percent reduction please
+we agreed {n} percent with {p}
+lower the total for {p} by {n} percent
+{p} ordered a lot, so {n} percent comes off
+put a discount line on the invoice
+let {p} have {n} percent off this time only
+make {p}'s bill a bit smaller, {n} percent or so
+can the invoice show what they save, {n} percent
+give the tax adviser {p} access to the books
+{p} does our taxes and has to see @all	{p} does our taxes
+let our accountant {p} in
+{p} needs to look at the figures of the firm
+my tax adviser asked for a login, it is {p}
+open the books to {p}
+{p} should be able to fetch the receipts without asking me
+our bookkeeper is {p} now, give them a key	our bookkeeper is {p} now
+i @nomore sending folders to {p}, they can look for themselves	i @nomore sending folders to {p}
+accountant access for {p}
+{p} will do the year-end accounts, so they @want in	{p} will do the year-end accounts
+connect us with {p}'s tax office
+we changed accountants, the new one is {p}	the new one is {p}
+let the lady who does our VAT work in here directly
+hook {p} up so they can pull the numbers	hook {p} up
+our accountant wants to see the ledger from her own desk
+send in the VAT return for {d}
+the VAT for {d} is due
+file the VAT for {d}
+{d} sales tax, off to the tax office	{d} sales tax
+the tax office wants our turnover for {d}
+get the {d} VAT @out the way
+VAT {d}, @all is booked, hand it in
+i am afraid of missing the deadline for {d}, send the VAT now	i am afraid of missing the deadline for {d}
+pass our sales tax and input tax for {d} on to the authorities	input tax for {d} on to the authorities
+quarterly return, {d}
+report what we took and @paid in VAT during {d}	@paid in VAT during {d}
+we closed the books for {d} today, so the return can go	we closed the books for {d} today
+the advance return must be in by the tenth
+let us do the sales tax filing for {d}
+could you transmit the VAT figures
+another {d}, another VAT form, please send it off for us

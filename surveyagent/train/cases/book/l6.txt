@@ -1,0 +1,197 @@
+# a mobile phone plan
+
+## buy {n} GB of extra data
+say: I've run out of data again, get me another {n} GB ; {n} more gigs please ; my internet has gone dead slow, {n} GB more should do until the end of the month ; the data's all gone and it's only the tenth ; can you put {n} GB on top, just for this month ; I'll never last till the first with what's left on my phone ; videos won't load any more because I've hit my limit ; just this once I need {n} gigs extra ; need more internet for the train ride tonight, about {n} GB ; we burnt through everything on holiday, buy me some more ; get my phone back up to speed ; {n} GB would get me through the week ; could I have a little more to surf with, {n} gigabytes or so ; used up all the fast stuff, what about another {n} GB ; it says I'm throttled now and I still have work to do ; another {n} gigabytes for the phone, whatever it costs
+label: buy extra data ; add data ; data top-up ; get more data ; data add-on ; book more data ; data boost ; refill data ; extra gigabytes ; buy a data pack ; one-time data ; speed up again ; restore full speed ; more GB ; extra high-speed data ; surf on
+kept: my plan ; data usage ; usage ; add-ons ; extras ; remaining data ; overview
+form: {n} = amount of data, gigabytes, pack size, data volume
+then: buy now ; add to my plan ; confirm ; book for a fee
+done: your extra data is ready to use ; {n} GB have been added to your plan ; you are back at full speed ; your data pack is valid until the end of the billing month
+not: change plan ; automatic data refill ; upgrade to unlimited ; roaming pass ; gift data ; cancel add-on
+
+## turn on roaming for {y}
+say: we land in {y} tonight and my phone has to work there ; I'm in {y} and there's no internet at all on my mobile ; let my phone use the networks in {y} ; no bars since we crossed the border into {y} ; going to {y} for a fortnight, make sure I still get data ; I'd like to be reachable while I'm in {y} ; it says mobile data isn't allowed outside the country, change that ; maps won't load here in {y} ; need to use my phone overseas ; my wife can't get online in {y}, sort that out for her ; next week it's {y}, so open my phone up for foreign networks ; {y} tomorrow, roaming on ; before I fly I want the internet abroad allowed ; could you see to it that I can surf in {y} as well ; cell phone should work in {y} the minute we get off the plane ; stuck at the airport in {y} without any connection
+label: data roaming ; roaming ; turn on roaming ; use abroad ; international roaming ; allow roaming ; mobile data abroad ; use data outside the country ; international usage ; enable roaming ; roaming services ; travelling abroad ; use my phone abroad ; roaming on or off
+kept: SIM settings ; roaming ; my plan ; network settings ; abroad ; travel ; services
+form: {y} = country, travel country, destination, region, zone
+then: save ; turn on ; confirm ; allow
+done: roaming is on ; you can now use your phone in {y} ; your settings have been saved ; the change can take up to an hour, please restart your phone
+not: turn off roaming ; buy a travel pass ; call barring ; calls from home to other countries ; change plan ; block roaming
+
+## turn off roaming
+say: I don't want to pay a fortune because my phone goes online abroad ; no data outside the country please ; last time the bill after the holiday was horrendous, never again ; make sure the phone stays offline when I cross the border ; stop my mobile from using foreign networks ; we live right by the border and it keeps catching the neighbours' network ; my son must not go online on the school trip to another country ; shut off the internet abroad, the hotel has wifi ; I only need my phone at home ; nothing should cost extra while I'm away ; afraid of a huge phone bill after the cruise ; keep it from going online on the ship ; data in my own country and nowhere else ; back home now, so abroad can be closed again ; roaming off, for all our numbers ; could you see that I can't run up costs in another country by accident
+label: turn off roaming ; disable roaming ; block roaming ; no data abroad ; bar use abroad ; roaming lock ; stop roaming ; data roaming off ; foreign network block ; deactivate international roaming ; home network only ; roaming barred ; do not allow roaming ; roaming on or off
+kept: SIM settings ; roaming ; cost control ; network settings ; my plan ; blocks and limits
+then: save ; turn off ; confirm ; block now
+done: roaming is off ; your phone will no longer use data abroad ; your settings have been saved ; you can turn roaming on again at any time
+not: turn on roaming ; travel pass ; block SIM card ; turn off mobile data ; cancel contract ; block a number
+
+## get a travel pass for {y} for {d}
+say: {d} in {y}, I want a package so that surfing doesn't cost the earth ; holiday bundle for {y} please, {d} ; we're off to {y} and I'd rather pay one fixed price than by the megabyte ; internet for {y}, {d} would be enough ; how about some of those foreign gigabytes for my trip to {y} ; just {d} of data over there, nothing longer ; I fly to {y} on business and need something that covers {d} ; last summer the phone cost more than the hotel, so this time a flat price for {y} ; calls and data in {y} for {d}, all in one ; {y} isn't covered by my contract, so I need the extra for {d} ; can you get me one of those travel things for {y} ; something cheap for the phone while I'm in {y}, {d} ; my plan only works at home and I'll be gone {d} ; a pass for {y} would be handy, {d} ; put an abroad package on my number before we leave for {y} ; a bit of foreign data for {d}, I don't want any surprises
+label: travel pass ; roaming pass ; buy a travel pack ; travel add-on ; international pass ; day pass abroad ; weekly pass ; roaming bundle ; travel data ; data for abroad ; world pack ; holiday package ; travel option ; book a travel package ; international data pass ; country package
+kept: roaming ; travel ; add-ons ; abroad ; extras ; international
+form: {y} = country, destination, where are you going, travel country ; {d} = duration, valid for, start date, number of days
+then: buy pass ; book now ; activate ; confirm order
+done: your travel pass is booked ; the pass starts when you first go online in {y} ; your pass for {y} is valid for {d} ; we have sent you a text message with the details
+not: turn on roaming ; buy extra data for home ; change plan ; calls from home to other countries ; cancel pass ; automatic renewal
+
+## block the SIM card in {x}
+say: I lost {x} and don't want anybody to call with it ; {x} was stolen on the bus, quick, shut the card down ; no one should be able to use {x} at my cost ; {x} is gone ; somebody nicked {x}, please make the number dead ; left {x} in a cab and the driver isn't answering ; bar everything on {x} straight away ; my bag's been snatched with {x} in it ; if a thief runs up a bill on {x} I'm finished ; can't find {x} anywhere, better be safe and freeze the card ; SIM in {x} off, right now ; whoever has {x} now must not use my data ; my daughter dropped {x} in the lake, kill the card inside ; could you lock the card in {x} until I know where it is ; {x} is missing, stop the number for the time being ; the card out of {x} has fallen into the wrong hands
+label: block SIM card ; lock SIM ; suspend SIM ; report lost or stolen ; suspend line ; freeze SIM ; bar SIM ; lost phone ; stolen phone ; temporarily suspend service ; lost or stolen device ; deactivate SIM card ; block my number ; pause line ; put a bar on my phone
+kept: SIM card ; my devices ; lines ; lost or stolen ; security ; my account ; SIM management
+form: {x} = SIM card, line, device, phone number ; {q} = reason, what happened
+then: block now ; confirm ; yes, block SIM ; suspend
+done: the SIM card has been blocked ; nobody can call or go online with this card ; your line is suspended ; you can unblock the card at any time
+not: unblock SIM ; order replacement SIM ; cancel contract ; block a caller ; change PIN ; block premium numbers ; activate SIM
+
+## unblock the SIM card in {x}
+say: found {x} again, it was under the car seat ; {x} turned up, so let it ring again ; the police gave {x} back to me, please open the line ; I'd blocked the card in {x}, that can be undone now ; {x} is back, calls and internet on please ; turns out {x} was only in my other coat ; can I use {x} again now that it's been handed in ; take the bar off {x} ; {x} is still dead although I've had it back since yesterday ; no need to keep {x} frozen any more ; false alarm, {x} was at my sister's ; put {x} back into service ; make the number in {x} work again ; my lad has found {x}, get him connected ; I want to call from {x} again, the card is still locked ; somebody honest handed in {x} at the lost property office
+label: unblock SIM ; unlock SIM card ; reactivate SIM ; resume service ; lift the block ; remove block ; restore line ; unsuspend ; I found my phone ; turn the line back on ; end suspension ; remove bar ; reconnect ; release SIM ; SIM card on
+kept: SIM card ; my devices ; lines ; lost or stolen ; suspended lines ; SIM management
+form: {x} = SIM card, line, device, phone number
+then: unblock now ; confirm ; resume ; yes, unblock
+done: the SIM card has been unblocked ; your line is active again ; it can take a few minutes until you have a signal ; welcome back, your service has been restored
+not: block SIM ; order replacement SIM ; show PUK ; cancel contract ; activate new SIM ; network unlock code
+
+## order a replacement SIM for {x}
+say: the card in {x} is broken, send me another one ; {x} keeps saying no SIM, I think the chip is worn out ; new SIM card for {x} ; my old card doesn't fit into {x}, I need the tiny size ; after {x} was stolen I want the same number on a fresh card ; could you post me a card for {x}, same number please ; the chip from {x} snapped in half ; need a nano one instead of that big old thing ; I lost the little card when I changed phones ; {x} has been without a card since the theft, get me one ; another card for {x}, by post to my home ; don't want a new number, just a new chip for {x} ; SIM in {x} is fried ; mine's ten years old and can't do the fast network, send a newer one ; the dog chewed up the card out of {x} ; {x} doesn't find its card any more, however often I take it out
+label: order replacement SIM ; replace SIM card ; new SIM card ; request a new SIM ; swap SIM ; SIM replacement ; exchange SIM card ; order a SIM ; get another SIM ; broken SIM card ; send me a new SIM card ; SIM swap ; change SIM size ; reissue SIM ; SIM card not working
+kept: SIM card ; SIM management ; my devices ; orders ; help ; my account
+form: {x} = line, phone number, for which number ; {y} = delivery address, SIM size, card type
+then: order now ; confirm order ; continue ; send
+done: your new SIM card is on its way ; you will get the card in two to three days ; your old card works until you activate the new one ; thank you for your order
+not: activate SIM ; order an extra SIM for family ; block SIM ; new contract ; change phone number ; buy a phone
+
+## activate the new SIM for {x}
+say: the new card for {x} came in the post today, make it work ; I've put the new chip into {x}, now it only has to be switched on ; {x} still shows no network with the card I just got ; card has arrived, please get {x} going ; here's the new SIM, link it to {x} ; start up the card that was in the letter ; old one out, new one in, now {x} needs to go live ; set {x} up with the card from the starter pack ; could you bring {x} to life, the SIM is already in ; the number should work on the new card in {x} from today ; we bought a starter set for {x} and I want to use it now ; the card has been lying in the drawer for weeks, time to put it to use in {x} ; fresh SIM, nothing happens yet ; get the replacement card running so that {x} rings again ; my old card has gone dead, so the new one for {x} has to take over ; {x} is ready, only the card is still asleep
+label: activate SIM ; activate SIM card ; I have a new SIM ; start using my SIM ; register SIM ; SIM activation ; put my SIM into service ; link SIM card ; enter SIM number ; set up my SIM ; turn on new SIM ; enable SIM ; activate card ; finish setting up ; I have received my SIM
+kept: SIM card ; get started ; my orders ; SIM management ; activation ; my account
+form: {x} = line, phone number ; {n} = SIM number, card number, last digits of the card, number on the card
+then: activate ; continue ; confirm ; switch now
+done: your new SIM card is active ; your old card has been switched off ; please restart your phone ; activation can take up to an hour
+not: order a new SIM ; block SIM ; switch to eSIM ; show PUK ; cancel order ; top up credit
+
+## move my number onto an eSIM in {x}
+say: {x} has no slot for a card any more ; I'd like to do away with the plastic card and have it all inside {x} ; put my number straight onto {x}, without a card ; my new phone has arrived, {x}, and the number has to get into it somehow ; eSIM for {x} ; can I have the digital kind of card in {x} ; give me that square code to scan so {x} can take over my line ; I'm going over from the old chip to the built-in one in {x} ; two numbers on {x} would be great, so one of them has to be electronic ; no more fiddling with little cards, load it onto {x} ; turn my card into a virtual one ; {x} asks me to scan something for the mobile line ; get the line from my old phone into {x} without waiting for the post ; my watch only works with the electronic one ; electronic card please, {x} is brand new ; download my line onto {x}
+label: switch to eSIM ; get an eSIM ; convert to eSIM ; activate eSIM ; transfer eSIM ; download eSIM ; set up eSIM ; show QR code ; change SIM type ; order eSIM ; move to digital SIM ; eSIM profile ; install eSIM ; replace card with eSIM ; add eSIM
+kept: SIM card ; SIM management ; my devices ; eSIM ; change SIM ; my account
+form: {x} = device, phone model, device number ; {y} = line, phone number
+then: switch now ; create eSIM ; show code ; confirm ; install
+done: your eSIM is ready ; scan the code with your phone ; your plastic card no longer works ; the eSIM has been installed on {x}
+not: order a plastic SIM ; block SIM ; add a line ; bring your number ; delete eSIM ; buy a phone
+
+## bring my number {x} over from {y}
+say: I want to keep {x} when I leave {y} ; my old number has to come along, {x} is still with {y} ; {x} has been mine for twenty years, so please don't give me another one ; my contract with {y} ends and {x} should carry on here ; I've got the letters and digits from {y} that you need for the move ; pull {x} out of {y} and into my new plan ; all my customers know {x}, it mustn't change ; leaving {y}, number stays ; I was given some random number but I'd rather have {x} back ; {y} was my last provider, get my number from them ; could {x} be moved across from {y} by the end of the month ; no new number please, everybody has {x} ; keep {x}, drop {y} ; mum's number {x} should come over here from {y} too ; number transfer for {x} ; I signed up yesterday, now fetch my number from {y}
+label: keep my number ; transfer my number ; port in ; number transfer ; switch and keep your number ; port my number ; bring my number ; number porting ; enter transfer code ; keep your existing number ; move my number here ; start transfer ; add my old number ; use my old number ; bring your own number
+kept: my number ; get started ; my order ; number transfer ; my plan ; switch to us
+form: {x} = mobile number, number to transfer, old number ; {y} = current provider, old provider, previous network ; {q} = transfer code, porting code, customer number, account PIN
+then: start transfer ; submit ; continue ; confirm
+done: we have asked for your number ; {x} will be moved in the next few days ; we will text you when it is done ; your temporary number works until then
+not: get a new number ; request a code to leave ; cancel transfer ; change number ; activate SIM ; cancel contract
+
+## get the code to take my number {x} to another provider
+say: I'm leaving, but {x} comes with me ; the new company wants a code for {x} ; how do I set {x} free so the others can take it over ; found something cheaper elsewhere and I'm not giving up {x} ; let {x} go, I'm changing networks ; they're asking me for some nine-letter code ; I'm switching carriers and don't want to lose {x} ; unlock {x} for a move ; code for {x}, please, I'm off ; I've signed with somebody else who needs permission to pull {x} over ; {x} has to be freed before Friday or the switch falls through ; make {x} portable ; the lady in the shop said I'd get something here to hand to my next network ; want out, but keep {x} ; give me whatever I need to carry {x} to a different company ; release {x} and I'll be out of your hair
+label: request transfer code ; get my PAC ; number transfer PIN ; transfer out ; leave and keep my number ; release number for porting ; port out ; get porting code ; authorise number transfer ; generate transfer PIN ; take my number with me ; opt in for porting ; leaving us ; move to another network ; get authorisation code
+kept: my number ; leaving us ; number transfer ; contract ; security ; help ; my account
+form: {x} = phone number, line, number to release ; {y} = new provider, reason for leaving
+then: request code ; send code ; confirm ; release number
+done: your transfer code is ... ; the code is valid for 30 days ; {x} has been released ; we have sent the code by text message
+not: cancel and lose my number ; bring a number here ; change number ; change plan ; end contract now ; network unlock code
+
+## put a limit of {m} on the extra costs of {x}
+say: {x} must never cost more than {m} extra a month ; stop everything on {x} once {m} is reached ; last month {x} ran up a huge bill, {m} is the most I'll pay from now on ; {m} and not a penny more on {x} ; I'm scared of a shock when the bill for {x} comes ; set a ceiling for {x} at {m} ; the kids keep ringing paid numbers, so {m} tops ; cut {x} off when it goes over {m} ; a brake on the extras for {x} please, say {m} ; no more than {m} on top of the normal price ; can you make sure {x} doesn't go above {m} ; my daughter spends too much on {x}, hold it down to {m} ; cap of {m} for {x} ; {x} should be safe from surprise charges ; if {x} runs up more than {m}, shut it down for the month ; I'd sleep better if {x} couldn't go over {m}
+label: spending cap ; set a limit ; cost control ; bill cap ; spend limit ; cost limit ; charge limit ; usage cap ; limit extra charges ; set a spending limit ; monthly limit ; bill limit ; protect me from high bills ; manage spend cap ; out-of-plan limit
+kept: cost control ; blocks and limits ; my plan ; usage ; bill ; account settings ; family controls
+form: {m} = limit, maximum amount, cap, monthly limit ; {x} = line, phone number, which number
+then: save limit ; confirm ; turn on ; apply
+done: your limit of {m} has been set ; we will text you when 80 percent is used ; extra services stop when the limit is reached ; your spending cap has been saved
+not: remove the cap ; data limit ; top up credit ; change plan ; raise my credit limit ; block SIM card
+
+## add a line for {p} to my plan
+say: {p} needs a number of {p}'s own now ; {p} starts school in autumn and is getting a first phone ; put {p} on my contract as well ; second card on my account, for {p} ; {p} pays far too much alone, let's have {p} with us ; we want one more number in the family, it's for {p} ; could {p} join our phone deal ; another SIM for {p}, billed to me ; {p} should go on the family offer too ; I'm buying {p} a phone and need a contract to go with it ; one more card please ; kid number two is old enough for a mobile ; take {p} in with us, it's cheaper together ; for {p} the small one with little data would do ; sign up a further number under my name, {p} will use it ; let {p} phone on my bill
+label: add a line ; add family member ; add another SIM ; new line ; add a number ; add member ; order an extra SIM ; family plan ; add to my plan ; partner card ; additional line ; extra SIM for family ; add a child ; second line ; bring your family
+kept: my lines ; family plan ; my plan ; shop ; account ; add-ons ; members
+form: {p} = name, user of the line, family member ; {y} = plan for the new line, card type ; {d} = date of birth, start date
+then: add line ; order now ; continue ; confirm order
+done: the new line has been added ; {p}'s SIM card is on its way ; you now have two lines on your account ; {p} is part of your family plan
+not: remove line ; change plan ; transfer ownership ; invite a friend for a bonus ; end contract ; replace SIM card
+
+## give {p} {n} GB of my data
+say: {p} has run out and I've got loads left, pass on {n} GB ; {n} gigs from me to {p} ; I never use it all, let {p} have {n} GB ; {p} can't go online any more, help out with {n} GB of mine ; {n} gigabytes over to {p}, please ; could you slip {p} {n} GB ; {p} is stuck without internet on the way home ; what's left over this month should go to {p} ; my leftovers for {p}, {n} GB is fine ; got a text from {p} begging for {n} GB, let's be nice ; send some of my internet over to {p} ; move {n} GB from my number to {p}'s ; let {p} have half of mine ; I'm on wifi all day anyway, so {n} GB can go to {p} ; {p} needs it more than I do ; a present for {p}, {n} GB
+label: gift data ; share data ; send data ; transfer data ; give data ; data gifting ; share my gigabytes ; pass on data ; donate data ; send gigabytes ; data transfer ; share with family ; give away data ; gift gigabytes ; share allowance
+kept: data usage ; my plan ; family plan ; data sharing ; usage ; my allowance
+form: {p} = recipient, phone number, family member, who gets it ; {n} = amount, gigabytes, how much data
+then: send ; confirm gift ; share now ; transfer
+done: {n} GB have been sent to {p} ; your gift is on its way ; {p} has been told by text ; your remaining data is now ...
+not: buy extra data ; set data limit ; ask for data ; add a line ; stop sharing ; change plan
+
+## cap {p}'s data at {n} GB
+say: {p} eats up all our data, {n} GB a month has to be enough ; {n} gigs for {p} and then it stops ; I don't want {p} online all day, so only {n} GB ; hold {p} down to {n} GB ; {p} gets {n} GB, the rest is for us ; my teenager uses up everything by the fifth of the month ; no more than {n} GB for {p} ; after {n} GB {p}'s internet should cut out ; set aside {n} GB for {p} and not more ; can {p}'s phone be kept to {n} gigabytes ; {p} has to learn to make do ; slow {p} down once the {n} GB are gone ; ration {p}'s internet ; the family pot is always empty because of {p} ; {n} GB a month for {p}, that'll teach restraint ; give {p} a smaller slice, {n} GB at most
+label: data limit ; set data limit ; limit data ; usage limit ; data allowance ; manage family data ; data cap ; set allowance ; usage controls ; family data controls ; restrict data ; data share per member ; allocate data ; monthly data limit ; limit usage
+kept: family plan ; members ; data usage ; parental controls ; my lines ; usage controls
+form: {p} = member, line, phone number ; {n} = limit, gigabytes, monthly allowance
+then: save ; apply ; set limit ; confirm
+done: {p}'s data is now limited to {n} GB ; the limit has been saved ; {p} will get a message when 80 percent is used ; the change starts at once
+not: remove limit ; gift data ; buy extra data ; block SIM card ; remove line ; spending cap
+
+## see the list of calls from {d}
+say: who did I ring in {d} ; show me every call made in {d} ; I need proof that I phoned the landlord in {d} ; the bill for {d} looks too high, I want to go through the calls one by one ; which numbers were dialled in {d} ; I'm looking for a number I rang in {d} ; print-out of my calls, {d} ; something's odd about {d}, let me see who was phoned and for how long ; detailed list please, {d}, for the tax office ; I'd like to check what I was charged for, call by call ; somebody used my phone in {d}, find out who was called ; every call with time and length ; open the long version of the bill for {d} ; need the breakdown for {d} because of work calls ; line by line, what did I phone for in {d} ; my husband wants to know who I spoke to in {d}, give me the whole list
+label: call list ; itemised bill ; call history ; usage details ; call records ; calls and texts ; usage history ; detailed usage ; call log ; itemised calls ; view call details ; connection record ; talk activity ; download call details ; single call statement
+kept: bill ; bills ; usage ; my account ; documents ; billing history ; usage history
+form: {d} = month, billing period, from and to, date range ; {x} = line, phone number
+then: show ; view ; download ; apply
+done: calls and texts for {d} ; the list has been downloaded ; showing all calls of {d} ; no calls found in this period
+not: pay bill ; delete history ; turn off the itemised bill ; block a number ; change plan ; data usage
+
+## block premium numbers on {x}
+say: {x} must not be able to ring those expensive numbers ; my boy called a quiz show from {x} and it cost a fortune ; no more pay-per-minute calls from {x} ; bar the costly hotlines on {x} ; there's a charge for some ringtone club on {x}, that mustn't happen again ; keep {x} away from texts that cost money ; {x} is for the kids, so nothing that costs extra ; shut out the dear numbers on {x} ; I never want to pay for outside stuff through {x} ; TV voting and that sort of thing shouldn't work from {x} ; {x}, all special-rate numbers off ; put a stop to paid hotlines before grandad dials one again ; one wrong tap and I've got a subscription on {x}, prevent that ; please make {x} unable to dial anything that costs more than a normal call ; our {x} was used for a chat line, close that door ; I fear those subscription traps on {x}
+label: block premium numbers ; call barring ; bar premium rate ; content lock ; block third-party charges ; block paid services ; number blocking ; premium texts off ; block special numbers ; charge to bill off ; purchase blocking ; service blocks ; block pay by phone bill ; restrict calls ; barring options ; third-party block
+kept: blocks and limits ; barring ; security ; SIM settings ; cost control ; my plan ; parental controls
+form: {x} = line, phone number, which number ; {y} = kind of number, category
+then: save ; turn on block ; confirm ; apply
+done: premium numbers are now blocked on {x} ; the block has been set up ; your settings have been saved ; third-party services can no longer charge this number
+not: unblock numbers ; block a caller ; block SIM card ; turn off roaming ; spending cap ; block international calls
+
+## send my calls on to {x}
+say: when somebody rings my mobile, it should ring on {x} instead ; I'm in a meeting all day, let {x} take my calls ; put everything through to {x} ; my phone is broken, so let callers reach me on {x} ; I can't pick up this week, {x} will answer for me ; calls to {x} from now on please ; no reception in the office, send whoever calls to {x} ; {x} should ring when I don't answer ; on holiday from tomorrow, have {x} take over my phone ; pass callers along to {x} while I'm driving ; I want to be reached at {x} for a while ; if my line's busy, they should land at {x} ; leaving my mobile at home, so get the calls onto {x} ; redirect the phone to {x} until Monday ; could people who dial my number end up at {x} ; anyone who wants me, {x}
+label: call forwarding ; call diversion ; forward calls ; divert calls ; set up forwarding ; divert all calls ; call transfer ; redirect calls ; forward when busy ; forward when unanswered ; forwarding number ; manage call forwarding ; calls to another number ; divert to
+kept: call settings ; my number ; SIM settings ; services ; phone settings ; calls ; line settings
+form: {x} = forward to, target number, divert to ; {y} = when, always, busy, no answer ; {n} = after how many seconds
+then: save ; turn on ; activate ; confirm
+done: your calls are now sent to {x} ; call forwarding is on ; your settings have been saved ; you can turn forwarding off at any time
+not: turn off forwarding ; block calls ; voicemail ; hide my number ; change number ; move my number to another provider
+
+## turn off the voicemail
+say: I don't want people to talk to that machine ; no more mailbox on my phone ; it always jumps in after three rings, get rid of it ; nobody should be able to leave me messages ; just let it ring, don't send them to a recording ; I never listen to the messages anyway ; abroad the answering thing costs me money every time, so off with it ; please stop callers from ending up with the answering machine ; my mother keeps speaking to the recording and thinks it's me ; can the answerphone be shut off for good ; whoever can't reach me should send a text instead ; I'm fed up with twenty messages a day ; callers get a robot before I can even pick up, end that ; do away with that voice on my number ; my mailbox is always full and annoys everybody, get it out of the way ; the beep and please speak now nonsense has to go
+label: voicemail off ; turn off voicemail ; deactivate mailbox ; disable voicemail ; switch off mailbox ; answering service ; voicemail settings ; mailbox off ; answerphone off ; remove voicemail ; stop voicemail ; voicemail ; voice mailbox ; deactivate answering machine
+kept: call settings ; voicemail ; mailbox ; services ; my number ; line settings
+then: turn off ; save ; confirm ; deactivate
+done: your voicemail is off ; callers can no longer leave a message ; your settings have been saved ; the mailbox has been deactivated
+not: listen to messages ; change greeting ; call forwarding ; delete all messages ; reset voicemail PIN ; turn on voicemail
+
+## show the PUK for {x}
+say: I typed the PIN wrong three times and now {x} wants some other code ; {x} is locked and asks for an eight-digit number ; where's the unlocking code for {x} ; PUK for {x} ; {x} won't let me in any more after too many tries ; my kid played with {x} and now the card is locked ; I threw away the letter with the codes for {x} ; give me the long code for {x} ; {x} says enter PUK and I haven't a clue ; forgot the PIN of the card, {x} is useless until I get the other number ; need the super PIN for {x}, I've got one try left ; the card in {x} is on strike, wrong PIN ; can you look up the second code belonging to {x} ; locked myself out of {x} this morning ; whatever was printed on the plastic frame of the card, I've lost it and {x} wants it ; help, {x} only shows a field for a code I don't know
+label: show PUK ; PUK code ; view PUK ; PIN and PUK ; SIM unlock code ; get PUK ; unlock SIM with PUK ; SIM PIN help ; PIN blocked ; display PUK ; forgotten SIM PIN ; personal unlocking key ; SIM codes ; PIN unlock key ; SIM card details
+kept: SIM card ; SIM management ; my devices ; security ; help ; line details
+form: {x} = line, phone number, SIM card ; {q} = password, security question
+then: show ; reveal ; send by text ; confirm
+done: your PUK is ... ; enter the PUK on your phone and choose a new PIN ; the code has been sent to you ; careful, after ten wrong tries the card is lost
+not: block SIM ; order replacement SIM ; change account password ; network unlock code ; activate SIM ; unblock a stolen phone
+
+## get the new phone {x} with my plan
+say: my two years are up, I'd like {x} this time ; time for something new, {x} please ; swap my old handset for {x} and keep the contract ; I've had this phone for ages and the deal says I may have another one ; {x} on a monthly payment with my contract ; another two years with you if I get {x} ; could I get {x} cheaper because I've been a customer for so long ; the battery's had it, {x} would be nice with the next contract ; upgrade time, I'm after {x} ; I'd sign again for {x} ; let me pay {x} off bit by bit with the phone bill ; the contract runs out soon, let me have {x} with the new one ; a phone with the extension please, {x} ; {x}, same number, same plan ; want {x} without paying everything at once ; my screen is one big crack, what about {x} on the contract
+label: upgrade phone ; upgrade now ; get a new phone ; renew and get a phone ; extend contract ; phone upgrade ; choose a new device ; early upgrade ; renew contract ; new phone with contract ; device upgrade ; check my upgrade ; upgrade options ; add a device to my plan ; pick a phone
+kept: upgrade ; my plan ; shop ; contract ; devices ; offers for you ; my account
+form: {x} = model, device, colour, storage size ; {n} = instalments, monthly payment, contract length
+then: continue ; add to basket ; order now ; agree and order
+done: thank you for your order ; your new phone is on its way ; your contract has been extended ; you will pay for {x} with your monthly bill
+not: buy the phone without a contract ; cancel contract ; trade in ; SIM only ; change plan ; insure my phone ; add a line
+
+## stop the paid extra {x} on my phone bill
+say: I'm paying every month for {x} and never asked for it ; {x} has to go from my bill ; what's {x} doing on my phone bill, get rid of it ; I don't use {x} any more ; without {x} from next month please ; that {x} thing I booked by accident, make it go away ; the trial of {x} is over and now it costs money, end it ; {x} was only meant for the holiday ; take {x} off my contract, the rest stays as it is ; three months free, now they charge for {x}, out with it ; somehow I clicked my way into {x}, I want out ; no {x} next month ; my phone bill would be lower without {x} ; drop {x} but don't touch my number ; there's a subscription called {x} that I know nothing about ; we can do without {x}, let it run out
+label: cancel add-on ; remove add-on ; cancel option ; remove extra ; deactivate service ; manage add-ons ; unsubscribe from service ; end option ; remove from plan ; cancel third-party service ; opt out ; active services ; stop service ; turn off add-on ; delete option ; my subscriptions
+kept: my plan ; add-ons ; active services ; third-party services ; extras ; bill ; subscriptions
+form: {x} = add-on, option, service ; {d} = end date, cancel on
+then: cancel add-on ; confirm ; yes, remove ; continue
+done: {x} has been cancelled ; you can use {x} until the end of the month ; the option has been removed from your plan ; you will not be charged for {x} again
+not: cancel contract ; change plan ; book add-on ; pause my line ; cancel the whole line ; block SIM card
