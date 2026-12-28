@@ -72,7 +72,7 @@ notifications | varslene/varslingene/varslingen | aviseringarna/notiserna | noti
 manage | administrere | hantera/administrera | administrere/håndtere | verwalten | beheren | - | administrar | gestire | gerir/gerenciar
 track | spore | spåra | spore | verfolgen/nach+verfolgen | traceren | - | - | tracciare | rastrear
 redeem | løse+inn | lösa+in | indløse | ein+lösen | verzilveren/in+wisselen | - | canjear | riscattare | resgatar
-record | registrere/føre | registrera/rapportera | registrere | erfassen/auf+zeichnen | registreren | - | fichar | registrare | registrar
+record | registrere | registrera/rapportera | registrere | erfassen/auf+zeichnen | registreren | - | fichar | registrare | registrar
 negotiate | forhandle | förhandla/pruta | forhandle | verhandeln | onderhandelen | négocier | negociar/regatear | negoziare | negociar
 contact | kontakte/ta+kontakt med | kontakta/ta+kontakt med | kontakte/tage+kontakt til | kontaktieren | contacteren | contacter | contactar+con/contactar | contattare | contatar/contactar
 reorder | etterbestille | efterbeställa | genbestille/efterbestille | nach+bestellen/nach+kaufen | bij+bestellen/na+bestellen | recommander | - | riordinare | -

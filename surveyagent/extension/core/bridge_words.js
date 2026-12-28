@@ -1368,7 +1368,7 @@ visit|besøke|besöka/hälsa+på|besøge|besuchen/vorbei+schauen|bezoeken/langs+
 keep|beholde/ta+vare på|behålla/spara|beholde/gemme|behalten/auf+heben/auf+bewahren|houden=houd/bewaren/behouden|garder/conserver|conservar/quedarse+con/mantener=mantén, mantenga|tenere=tieni, tenga/conservare/mantenere|manter=mantém, mantenha/ficar+com/guardar
 switch|-|-|-|-|wisselen+van|changer+de/changer+d'|cambiar+de|-|trocar+de/mudar+de
 swap|bytte+vakt/bytte|byta|bytte|tauschen/wechseln|ruilen/wisselen|échanger/permuter|cambiar/intercambiar|scambiare|trocar
-file|føre/arkivere|arkivera|arkivere|ab+heften/ein+ordnen/ab+legen|op+bergen|classer/ranger|archivar/guardar|archiviare|arquivar
+file|arkivere|arkivera|arkivere|ab+heften/ein+ordnen/ab+legen|op+bergen|classer/ranger|archivar/guardar|archiviare|arquivar
 die|dø|dö|dø|sterben=stirb/versterben=verstirb|sterven=sterf/overlijden|mourir/décéder|morir=muere, muera/fallecer|morire=muori, muoia|morrer/falecer
 marry|gifte+seg med/gifte|gifta+sig med/gifta|gifte+sig med/gifte|heiraten|trouwen|épouser/se+marier avec|casarse+con|sposare/sposarsi+con|casar+com/casar-se+com
 grow|vokse/dyrke|växa/odla|vokse/dyrke|wachsen/an+bauen/züchten|groeien/kweken|pousser/cultiver|crecer/cultivar|crescere/coltivare|crescer/cultivar
@@ -1492,7 +1492,7 @@ notifications|varslene/varslingene/varslingen|aviseringarna/notiserna|notifikati
 manage|administrere|hantera/administrera|administrere/håndtere|verwalten|beheren|-|administrar|gestire|gerir/gerenciar
 track|spore|spåra|spore|verfolgen/nach+verfolgen|traceren|-|-|tracciare|rastrear
 redeem|løse+inn|lösa+in|indløse|ein+lösen|verzilveren/in+wisselen|-|canjear|riscattare|resgatar
-record|registrere/føre|registrera/rapportera|registrere|erfassen/auf+zeichnen|registreren|-|fichar|registrare|registrar
+record|registrere|registrera/rapportera|registrere|erfassen/auf+zeichnen|registreren|-|fichar|registrare|registrar
 negotiate|forhandle|förhandla/pruta|forhandle|verhandeln|onderhandelen|négocier|negociar/regatear|negoziare|negociar
 contact|kontakte/ta+kontakt med|kontakta/ta+kontakt med|kontakte/tage+kontakt til|kontaktieren|contacteren|contacter|contactar+con/contactar|contattare|contatar/contactar
 reorder|etterbestille|efterbeställa|genbestille/efterbestille|nach+bestellen/nach+kaufen|bij+bestellen/na+bestellen|recommander|-|riordinare|-
