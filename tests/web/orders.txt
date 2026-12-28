@@ -18,7 +18,7 @@ https://news.ycombinator.com/ | What is the top story and how many points does i
 https://github.com/ | How many stars does the repository cair/tmu have? | =\d{3}
 https://en.wikipedia.org/wiki/Main_Page | How high is Galdhøpiggen and in which municipality is it? | =2,469, =Lom
 https://en.wikipedia.org/wiki/Main_Page | Search for Fridtjof Nansen and tell me when he was born | =10 October 1861
-https://en.wikipedia.org/wiki/Trondheim | Show this article in Norwegian | #html[lang^="n"]
+https://en.wikipedia.org/wiki/Trondheim | Show this article in Norwegian | #html[lang^="n"], @Vis historikk
 https://en.wikipedia.org/wiki/Oslo | How many people live in Oslo and who is the mayor? | =7\d\d,\d{3}
 https://en.wikipedia.org/wiki/Main_Page | When was the University of Bergen founded and how many students does it have? | =1946, =\d\d,\d{3}
 https://www.nrk.no/ | How tall is the Eiffel Tower? | =330

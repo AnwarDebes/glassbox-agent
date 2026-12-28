@@ -1,6 +1,6 @@
 # Benchmarks
 
-Measured on one laptop (Intel i7-1165G7, 32 GB, no graphics card in use) on 28 December 2026 with version 5.0.0, unless another version is named. No language model was asked at any point.
+Measured on one laptop (Intel i7-1165G7, 32 GB, no graphics card in use) on 28 December 2026 with version 5.0.0, unless another version is named (5.0.1 changed how a page in another language and a phone number are found, nothing the benchmarks touch; the 30 real websites below were run with 5.0.1). No language model was asked at any point.
 The short version: it is quick and dependable at work of a kind it knows, and weak at orders in roundabout language on websites it has never met.
 
 ## Whole tasks, benchmarks made by others
@@ -46,7 +46,7 @@ This is the weak side of an agent without a language model, and the number that 
 ## Real websites
 
 `python tests/run_web.py --yes` runs 30 orders on real websites: shops and forms that were made for practice, to-do lists, Wikipedia, GitHub, Hacker News, a university, the weather. The orders came up while the agent was shown to its author live. At first contact 10 of 36 came out right. Every
-failure was traced to a general cause and repaired; the last run did **30 of 30**, half of them within 7 s, loading included.
+failure was traced to a general cause and repaired; the last run did **30 of 30**, half of them within 4.5 s, loading included.
 
 ## Which control comes next
 
@@ -111,7 +111,7 @@ wrong price, in 5,285 actions and 8.3 minutes.
 | One look at the article "Oslo" in Wikipedia (13,500 elements, 2,000 controls) | about 1 s |
 | Which of the controls fits the order | 1 to 10 ms |
 | A whole everyday order on a small page, loading included (median of `run_daily.py`) | 0.8 s |
-| A whole order on a real website, loading included (median of `run_web.py`) | 7 s |
+| A whole order on a real website, loading included (median of `run_web.py`) | 4.5 s |
 
 ## What it cannot do
 

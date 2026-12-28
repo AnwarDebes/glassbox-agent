@@ -41,7 +41,7 @@ globalThis.gbxScan = opts => { if (globalThis.gbxLetGo) gbxLetGo();
     if (tag === 'INPUT') {
       if (type === 'hidden') return null;
       if (type === 'file') return 'file';
-      if (type === 'checkbox' || type === 'radio') return role === 'switch' ? 'switch' : type;
+      if (type === 'checkbox' || type === 'radio') return role === 'switch' ? 'switch' : role === 'button' && type === 'checkbox' ? 'button' : type;
       if (['submit', 'button', 'reset', 'image'].includes(type)) return 'button';
       if (type === 'password') return 'password';
       return role === 'combobox' ? 'combo' : 'text';

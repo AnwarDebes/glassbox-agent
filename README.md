@@ -10,7 +10,7 @@ learned by Tsetlin Machines. One decision takes milliseconds. A task on a small 
 
 ## Get it
 
-1. Download `glassbox-agent-5.0.0.zip` from [Releases](https://github.com/AnwarDebes/glassbox-agent/releases/latest) and unpack it.
+1. Download the zip file from [Releases](https://github.com/AnwarDebes/glassbox-agent/releases/latest) and unpack it.
 2. Open `chrome://extensions` and switch on **Developer mode** (top right).
 3. Press **Load unpacked** and choose the unpacked folder.
 4. Click the icon in the toolbar, or press `Alt+Shift+G`.
