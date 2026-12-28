@@ -143,6 +143,8 @@ const E = globalThis.E = {
         if (!r.ok && !r.stop && !r.final && t.interactive && s.target && s.target.text && !s.target.quoted && ['click', 'doubleclick', 'rightclick', 'check', 'uncheck'].includes(s.type) && (r.seen || []).some(x => gbxLevel(gbxWords(s.target.text), x) >= 1) && mayAsk(t)) r = await pageStep(t, s, {timeout: 0.3});
         if (!r.ok && !r.stop && !r.final && !s.again && (ANOTHER.has(s.type) || (s.type === 'switchtab' && !/(?<!\p{L})(?:tabs?|windows?|fane\p{L}*|vindu\p{L}*)(?!\p{L})/iu.test(s.src || ''))) && E.steps.mission && (s.src || s.text)) { s.again = 1; E.log(t, {t: 'note', text: (r.why ? String(r.why).replace(/\.?$/, '. ') : '') + 'I look for another way.'});
           const m = {type: 'mission', src: s.src || s.text, text: s.src || s.text, rule: '', /* who says "Click X" and sits before the page means this page: when it is not here, they are asked */ ...(t.interactive && ['click', 'doubleclick', 'rightclick', 'hover', 'check', 'uncheck'].includes(s.type) ? {near: 1} : {})}, r2 = await E.steps.mission(t, m).catch(e => { if (e === STOP || e.cap) throw e; return {ok: false}; }); if (r2.ok || r2.stop) r = r2; }
+        // nothing here is called the way it was said: the nearest things that can be done here are shown, and the one that is chosen is done
+        if (!r.ok && !r.stop && t.interactive && mayAsk(t) && t.acts_ && E.oneOfThese) { const r2 = await E.oneOfThese(t, s); if (r2) r = r2; }
         if (!r.ok && !r.stop && goesOn(t)) { await setAside(t, r.why || 'The step failed', r.final); continue; }
         if (!r.ok) { s.state = 'failed'; throw r.stop ? STOP : new Error(r.why || 'The step failed'); }
         s.state = 'done'; E.changed(); await E.saveRun(t);
