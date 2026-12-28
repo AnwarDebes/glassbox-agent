@@ -1,0 +1,116 @@
+[words]
+# Clubs, houses, work, money, homes: what everyday pages say beside the words of the other files
+annual fee | årsavgift/årskontingent | årsavgift | årskontingent | jahresbeitrag/jahresgebühr | jaarcontributie/jaarbijdrage | cotisation annuelle | cuota anual | quota annuale | anuidade/quota anual
+gymnastics | turn/gymnastikk | gymnastik | gymnastik | turnen/gymnastik | turnen/gymnastiek | gymnastique | gimnasia | ginnastica | ginástica
+children's gymnastics | barneturn | barngymnastik | børnegymnastik | kinderturnen | kindergym | gymnastique enfants/baby gym | gimnasia infantil | ginnastica per bambini | ginástica infantil
+ski trip | skitur | skidresa/skidutflykt | skitur/skirejse | skifreizeit/skiausflug/skireise/skifahrt | skireis | sortie ski/séjour au ski | excursión de esquí/viaje de esquí | gita sulla neve/settimana bianca | viagem de esqui/viagem à neve
+self-defence | selvforsvar | självförsvar | selvforsvar | selbstverteidigung | zelfverdediging | autodéfense/self-défense | defensa personal | autodifesa/difesa personale | defesa pessoal
+treasurer | kasserer | kassör | kasserer | kassenwart/kassenwartin/kassierer/kassiererin/schatzmeister/schatzmeisterin | penningmeester | trésorier/trésorière | tesorero/tesorera | tesoriere | tesoureiro/tesoureira
+chairperson | styreleder | ordförande | formand/forperson | vorsitzende/vorsitzender | voorzitter | président/présidente | presidente/presidenta | presidente | presidente
+contact person | kontaktperson/kontaktpersoner | kontaktperson/kontaktpersoner | kontaktperson/kontaktpersoner | ansprechperson/ansprechpersonen/ansprechpartner/ansprechpartnerin | contactpersoon/contactpersonen | personne à contacter/interlocuteur | persona de contacto | referente/persona di contatto | pessoa de contacto/pessoa de contato
+newsletter | nyhetsbrev | nyhetsbrev | nyhedsbrev | rundschreiben/rundbrief | nieuwsbrief | lettre d'information/infolettre | boletín informativo | bollettino | boletim informativo
+member list | medlemsliste/medlemsregister | medlemslista/medlemsregister | medlemsliste/medlemsregister | mitgliederverzeichnis/mitgliederliste | ledenlijst | annuaire des membres/liste des membres | directorio de socios/lista de socios | elenco dei soci | lista de sócios
+membership application | innmeldingsskjema/søknad om medlemskap | medlemsansökan | indmeldelsesblanket | aufnahmeantrag/beitrittserklärung/mitgliedsantrag | inschrijfformulier | bulletin d'adhésion/demande d'adhésion | solicitud de ingreso/hoja de inscripción | modulo di iscrizione/domanda di iscrizione | pedido de adesão/ficha de inscrição
+statutes | vedtekter | stadgar | vedtægter | satzung/vereinssatzung | statuten | statuts | estatutos | statuto | estatutos
+minors | mindreårige/mindreårig | minderåriga/minderårig | mindreårige/mindreårig | minderjährige/minderjährigen/minderjähriger | minderjarigen/minderjarige | mineurs/mineur | menores de edad/menores | minorenni/minorenne | menores de idade/menores
+racket | racket/racketer | racket/racketar | ketsjer/ketcher | schläger/tennisschläger | racket/rackets | raquette/raquettes | raqueta/raquetas | racchetta/racchette | raquete/raquetes
+rental fee | leieavgift | hyresavgift | lejeafgift | leihgebühr/mietgebühr | leengeld/huurprijs | frais de location | tarifa de alquiler | costo di noleggio | taxa de aluguer/taxa de aluguel
+closing time | stengetid/stengetider | stängningstid/stängningstider | lukketid/lukketider | schließzeit/schließzeiten | sluitingstijd/sluitingstijden | heure de fermeture/heures de fermeture | hora de cierre/horario de cierre | orario di chiusura | hora de fecho/horário de encerramento
+common room | fellesrom/fellesstue | gemensamhetslokal/samlingslokal | fællesrum/fælleslokale | gemeinschaftsraum | gemeenschappelijke ruimte | salle commune | sala común/salón comunitario | sala comune/sala condominiale | sala comum/salão de festas
+intercom | porttelefon/calling | porttelefon | dørtelefon | gegensprechanlage/sprechanlage/türsprechanlage/klingelanlage | intercom/deurtelefoon | interphone/visiophone | interfono/telefonillo/portero automático | citofono/videocitofono | intercomunicador/interfone
+quarter | kvartal | kvartal | kvartal | quartal/vierteljahr | kwartaal | trimestre/trimestres | trimestre/trimestres | trimestre/trimestri | trimestre/trimestres
+entrance hall | inngangsparti/oppgang | entréhall/trapphus | opgang/indgangsparti | eingangsbereich/hauseingang/eingangshalle | entreehal | hall d'entrée/hall | vestíbulo/zaguán | atrio/androne | hall de entrada/átrio
+summons | innkalling/innkallinger | kallelse/kallelser | indkaldelse/indkaldelser | vorladung/einberufung | convocatie/oproep | convocation/convocations | convocatoria/convocatorias/citación | convocazione/convocazioni | convocatória/convocatórias
+paper | papir | papper | papir | papier/papierform | papier | papier | papel | - | papel
+shutters | persienner/rullegardin | persienner/jalusi | persienner/jalousi | rollladen/rolladen/rollläden/jalousie/jalousien | rolluik/rolluiken | volet/volets/store/stores | persiana/persianas | tapparella/tapparelle/serranda | persiana/persianas/estores
+alarm system | alarmanlegg/boligalarm | larmanläggning/hemlarm | alarmanlæg | alarmanlage | alarmsysteem/alarminstallatie | système d'alarme | sistema de alarma | impianto d'allarme | sistema de alarme
+garage door | garasjeport/garasjeporten | garageport/garageporten | garageport | garagentor | garagedeur | porte du garage/porte de garage | puerta del garaje | porta del garage | porta da garagem/portão da garagem
+classified ad | småannonse/småannonser | småannons/småannonser | rubrikannonce/rubrikannoncer | kleinanzeige/kleinanzeigen | zoekertje/zoekertjes | petite annonce/petites annonces | anuncio clasificado/anuncios clasificados | piccolo annuncio/piccoli annunci | anúncio classificado/classificados
+viewing | visning/visninger | visning/visningar | fremvisning/fremvisninger | besichtigung/besichtigungen/wohnungsbesichtigung | bezichtiging/bezichtigingen | visite du logement/visite de l'appartement | visita al piso/visita a la vivienda | visita dell'appartamento | visita ao imóvel/visita ao apartamento
+living space | boareal/bruksareal | boyta/boarea | boligareal | wohnfläche | woonoppervlakte | surface habitable | superficie útil | superficie abitabile | área útil
+CV | cv | cv/meritförteckning | cv | lebenslauf/lebensläufe | cv/curriculum vitae | cv/curriculum vitae | currículum/currículo/curriculum | curriculum/curriculum vitae/cv | currículo/currículum
+cover letter | søknadsbrev/søknadstekst | personligt brev | ansøgningsbrev | anschreiben/bewerbungsschreiben/motivationsschreiben | motivatiebrief/sollicitatiebrief | lettre de motivation | carta de presentación/carta de motivación | lettera di presentazione/lettera motivazionale | carta de apresentação/carta de motivação
+remaining vacation | gjenstående ferie/feriesaldo | kvarvarande semester/semestersaldo | resterende ferie/feriesaldo | resturlaub/urlaubskonto | resterende vakantiedagen/verlofsaldo | solde de congés/congés restants | días de vacaciones restantes/saldo de vacaciones | ferie residue/saldo ferie | saldo de férias/férias restantes
+working hours | arbeidstid/timeliste | arbetstid/tidrapport | arbejdstid/timeseddel | arbeitszeit/arbeitszeiten/stundenzettel | werkuren/urenstaat | heures travaillées/temps de travail | horas trabajadas/jornada laboral | ore lavorate/orario di lavoro | horas trabalhadas/horário de trabalho
+rota | vaktplan/vaktliste | arbetsschema | vagtplan | dienstplan/schichtplan/einsatzplan | dienstrooster/werkrooster | planning des équipes | cuadrante/cuadrante de turnos | piano turni | escala de turnos
+substitution plan | vikarplan | vikarieschema | vikarskema | vertretungsplan/vertretungen | vervangingsrooster | plan de remplacement/remplacements | sustituciones | sostituzioni/supplenze | substituições/plano de substituições
+disposal | avfallshåndtering/avhending | avfallshantering | bortskaffelse/affaldshåndtering | entsorgung/abfallentsorgung | afvalverwerking | élimination des déchets | eliminación de residuos | smaltimento/smaltimento rifiuti | eliminação de resíduos/descarte
+house rules | husordensregler/husregler | ordningsregler/trivselregler | husorden | hausordnung | huisregels/huisreglement | règlement intérieur | normas de la casa/reglamento interno/normas de convivencia | regolamento condominiale/regole della casa | regulamento interno/regras da casa
+monthly payment | månedsbeløp/månedlig beløp | månadsbelopp | acontobeløb/månedligt beløb | abschlag/abschlagszahlung/monatsbetrag | maandbedrag/termijnbedrag | mensualité/mensualités | cuota mensual/mensualidad | rata mensile/canone mensile | mensalidade/prestação mensal
+callback | tilbakeringing | återuppringning | tilbagekald | rückruf/rückrufe/rückrufwunsch | terugbelverzoek | rappel téléphonique | devolución de llamada | richiamata/richiesta di richiamata | retorno de chamada
+transactions | transaksjoner/bevegelser | transaktioner/kontohändelser | transaktioner/posteringer | umsätze/kontoumsätze/kontobewegungen | transacties | opérations/transactions | movimientos/transacciones | movimenti/transazioni/operazioni | transações/movimentos
+payment reference | betalingsmelding/melding til mottaker | meddelande till mottagaren/betalningsreferens | meddelelse til modtager/betalingsreference | verwendungszweck | betalingskenmerk | motif du virement/libellé | concepto/concepto de la transferencia | causale | descritivo/descrição da transferência
+fixtures | kampoppsett/terminliste | spelschema/matchschema | kampprogram | spielplan/spielpläne | wedstrijdschema/speelschema | calendrier des matchs/calendrier des rencontres | calendario de partidos | calendario delle partite | calendário de jogos
+players | spillere/spiller/spillerliste | spelare/spelarlista | spillere/spiller/spillerliste | spieler/spielerin/spielerinnen/spielerliste | spelers/speler/spelerslijst | joueurs/joueuses/joueur/joueuse | jugadores/jugadoras/jugador/jugadora | giocatori/giocatrici/giocatore/giocatrice | jogadores/jogadoras/jogador/jogadora
+tennis court | tennisbane/tennisbaner/tennisbanen | tennisbana/tennisbanor/tennisbanan | tennisbane/tennisbaner | tennisplatz/tennisplätze | tennisbaan/tennisbanen | court de tennis/terrain de tennis | pista de tenis/cancha de tenis | campo da tennis/campi da tennis | campo de ténis/quadra de tênis
+court | - | - | - | spielfeld/spielfelder | - | - | pista/pistas/cancha/canchas | - | quadra/quadras
+admission price | inngangspris/billettpris/inngangspriser | inträde/biljettpris/entréavgift | entrépris/entrépriser | eintrittspreis/eintrittspreise | toegangsprijs/entreeprijs/toegangsprijzen | prix d'entrée/tarif d'entrée | precio de la entrada/precios de entrada | prezzo del biglietto/prezzi d'ingresso | preço de entrada/preços dos bilhetes
+guided tour | omvisning/omvisninger/guidet tur | guidad visning/guidade visningar/guidad tur | rundvisning/rundvisninger/guidet tur | führung/führungen | rondleiding/rondleidingen | visite guidée/visites guidées | visita guiada/visitas guiadas | visita guidata/visite guidate | visita guiada/visitas guiadas
+survey | spørreundersøkelse/undersøkelse | enkät/undersökning | spørgeskema/undersøgelse | umfrage/umfragen/befragung | peiling | sondage/sondages | encuesta/encuestas | sondaggio/sondaggi | enquete/inquérito/sondagem
+contract term | avtaleperiode/bindingstid | avtalstid/bindningstid | aftaleperiode/bindingsperiode | vertragslaufzeit/laufzeit/mindestlaufzeit | contractduur/looptijd | durée du contrat/durée d'engagement | duración del contrato/permanencia | durata del contratto | duração do contrato/fidelização
+data volume | datamengde | datamängd/surfmängd | datamængde | datenvolumen | databundel/datategoed | volume de données/données mobiles | datos móviles | traffico dati | volume de dados/dados móveis
+two-factor login | totrinnsbekreftelse/tofaktorautentisering | tvåstegsverifiering/tvåfaktorsautentisering | totrinsbekræftelse/tofaktorgodkendelse | zwei-faktor-anmeldung/zwei-faktor-authentifizierung/anmeldung in zwei schritten | tweestapsverificatie/tweefactorauthenticatie | double authentification/authentification à deux facteurs/validation en deux étapes | verificación en dos pasos/autenticación de dos factores | verifica in due passaggi/autenticazione a due fattori | verificação em duas etapas/autenticação de dois fatores
+difficulty | vanskelighetsgrad | svårighetsgrad | sværhedsgrad | schwierigkeitsgrad/schwierigkeit | moeilijkheidsgraad/moeilijkheid | difficulté/niveau de difficulté | dificultad | difficoltà | dificuldade
+preparation time | tilberedningstid | tillagningstid | tilberedningstid | zubereitungszeit/zubereitungsdauer | bereidingstijd | temps de préparation | tiempo de preparación | tempo di preparazione | tempo de preparo/tempo de preparação
+vaccination card | vaksinasjonskort | vaccinationskort/vaccinationsbevis | vaccinationskort | impfpass/impfausweis | vaccinatieboekje | carnet de vaccination | cartilla de vacunación | libretto vaccinale | caderneta de vacinação/boletim de vacinas
+referral | henvisning/henvisninger | remiss/remisser | henvisning/henvisninger | überweisungsschein/überweisung zum facharzt | verwijzing/verwijsbrief | lettre d'adressage | derivación/volante médico | impegnativa | encaminhamento
+tradesman | håndverker/håndverkere | hantverkare | håndværker/håndværkere | handwerker/handwerkerin | vakman/klusjesman | artisan/artisans | operario/operarios | artigiano/artigiani | artesão
+pickup point | hentested/utleveringssted | utlämningsställe | udleveringssted/pakkeshop | abholort/abholstation/paketshop/ausgabestelle | afhaalpunt/ophaalpunt | point relais/point de retrait | punto de recogida | punto di ritiro | ponto de recolha/ponto de retirada
+porter's lodge | - | - | - | pförtnerloge/hausmeisterbüro | - | loge/loge du gardien/loge de la gardienne | portería/conserjería | portineria | portaria
+delivery address | leveringsadresse | leveransadress | leveringsadresse | lieferadresse/lieferanschrift | bezorgadres/afleveradres | adresse de livraison | dirección de envío/dirección de entrega | indirizzo di consegna/indirizzo di spedizione | endereço de entrega/morada de entrega
+free cancellation | gratis avbestilling | gratis avbokning | gratis afbestilling | kostenlose stornierung/kostenlos stornierbar | gratis annuleren | annulation gratuite | cancelación gratuita | cancellazione gratuita | cancelamento grátis/cancelamento gratuito
+electricity contract | strømavtale | elavtal | elaftale | stromvertrag | energiecontract/stroomcontract | contrat d'électricité | contrato de luz/contrato de electricidad | contratto della luce/contratto luce | contrato de eletricidade/contrato de luz
+water cut | vannavstenging | vattenavstängning | vandafbrydelse | wasserabstellung/wassersperre | waterafsluiting | coupure d'eau | corte de agua | interruzione dell'acqua | corte de água
+power cut | strømbrudd/strømstans | strömavbrott | strømafbrydelse | stromausfall/stromabschaltung | stroomstoring/stroomonderbreking | coupure d'électricité/coupure de courant/panne de courant | corte de luz/corte de electricidad/apagón | interruzione di corrente/blackout | corte de energia/falha de energia
+
+course | - | - | kursus/kurset/kurser/kurserne | - | - | - | - | - | -
+item | - | - | - | posten | - | - | - | - | -
+needle | nål/nåler | nål/nålar | nål/nåle | nadel/nadeln | naald/naalden | aiguille/aiguilles | aguja/agujas | ago/aghi | agulha/agulhas
+notifications | varslene/varslingene/varslingen | aviseringarna/notiserna | notifikationerne | - | - | - | - | - | -
+
+[verbs]
+manage | administrere | hantera/administrera | administrere/håndtere | verwalten | beheren | - | administrar | gestire | gerir/gerenciar
+track | spore | spåra | spore | verfolgen/nach+verfolgen | traceren | - | - | tracciare | rastrear
+redeem | løse+inn | lösa+in | indløse | ein+lösen | verzilveren/in+wisselen | - | canjear | riscattare | resgatar
+record | registrere/føre | registrera/rapportera | registrere | erfassen/auf+zeichnen | registreren | - | fichar | registrare | registrar
+negotiate | forhandle | förhandla/pruta | forhandle | verhandeln | onderhandelen | négocier | negociar/regatear | negoziare | negociar
+contact | kontakte/ta+kontakt med | kontakta/ta+kontakt med | kontakte/tage+kontakt til | kontaktieren | contacteren | contacter | contactar+con/contactar | contattare | contatar/contactar
+reorder | etterbestille | efterbeställa | genbestille/efterbestille | nach+bestellen/nach+kaufen | bij+bestellen/na+bestellen | recommander | - | riordinare | -
+excuse | - | - | - | entschuldigen | - | justifier | justificar | giustificare | justificar
+cut off | stenge+av | stänga+av | lukke+for/afbryde | ab+stellen/ab+drehen | af+sluiten | couper | cortar | interrompere | cortar
+manage | klare | hinna/klara | klare | schaffen | redden | - | - | - | -
+
+[states]
+paid | - | - | - | - | - | réglé/réglée/réglés/réglées | - | - | -
+preferred | foretrukket/foretrukne/foretrukken | föredragen/föredraget/föredragna | foretrukken/foretrukne/foretrukket | bevorzugt/bevorzugte/bevorzugter/bevorzugtes/bevorzugten | - | préféré/préférée/préférés/préférées | - | preferito | -
+provided | - | - | - | gestellt/bereitgestellt | - | fourni/fournie/fournis/fournies | - | fornito/fornita | fornecido/fornecida
+
+[label]
+de | auf die warteliste=join the waiting list, auf die warteliste setzen=join the waiting list, auf den merkzettel=add to wish list, merkzettel=wish list, essen bestellen=order food, beitrag melden=report post, beitrag schreiben=write post, beitrag erstellen=create post, beitrag löschen=delete post, beitrag bearbeiten=edit post, beitrag teilen=share post, anzeige aufgeben=place an ad, kostenlos stornierbar=free cancellation, ja abmelden=yes sign out, ja anmelden=yes sign up, ja löschen=yes delete, ja stornieren=yes cancel, zur warteliste=waiting list, gutschein einlösen=redeem voucher, spielerliste=players, reiseziel=destination, umfrage=survey
+fr | régler=pay, payer en trois fois=pay in 3 instalments, payer en 3 fois=pay in 3 instalments, payer en quatre fois=pay in 4 instalments, payer en 4 fois=pay in 4 instalments, payer en plusieurs fois=pay in instalments, frais de port=shipping cost, je participe=attend, je ne participe pas=do not attend, motif=reason, faire opposition=block the card, opposition sur carte=block the card, retirer ma candidature=withdraw my application, déposer une annonce=place an ad, déposer mon cv=upload my cv, retour gratuit=free returns, m'inscrire sur liste d'attente=join the waiting list, s'inscrire sur liste d'attente=join the waiting list, m'inscrire en liste d'attente=join the waiting list, liste d'attente=waiting list, emploi du temps=timetable, suivre ma commande=track my order, tarifs=prices, confirmer le paiement=confirm payment, valider le paiement=confirm payment, valider la demande=confirm the request, j'accepte=accept, terminer=finish, effectuer le paiement=make payment
+es | apuntarme a la lista de espera=join the waiting list, apuntarse a la lista de espera=join the waiting list, lista de espera=waiting list, hecho=done, publicar un anuncio=place an ad, retirar mi candidatura=withdraw my application, cambiar turno=swap shift, extracto=statement, pagar en tres plazos=pay in 3 instalments, pagar en 3 plazos=pay in 3 instalments, pagar a plazos=pay in instalments, fraccionar el pago=pay in instalments, dar de baja el contrato=cancel the contract, asistiré=attend, no asistiré=do not attend, seguir mi pedido=track my order, candidatura=application, subir currículum=upload my cv, realizar pago=make payment, realizar el pago=make payment, sí=yes
+it | iscriviti alla lista d'attesa=join the waiting list, mettiti in lista d'attesa=join the waiting list, lista d'attesa=waiting list, paga a rate=pay in instalments, paga in tre rate=pay in 3 instalments, paga in 3 rate=pay in 3 instalments, segui il mio ordine=track my order, pubblica un annuncio=place an ad, giocatori=players, paga=pay, paga ora=pay now, paga adesso=pay now, effettua il pagamento=make payment, fine=done
+pt | entrar na lista de espera=join the waiting list, lista de espera=waiting list, pagar em prestações=pay in instalments, parcelar=pay in instalments, pagar parcelado=pay in instalments, acompanhar pedido=track order, jogadores=players, enviar pedido=send request, efetuar pagamento=make payment
+nl | op de wachtlijst=join the waiting list, zet mij op de wachtlijst=join the waiting list, in termijnen betalen=pay in instalments, gespreid betalen=pay in instalments, volg mijn bestelling=track my order
+no | sett meg på venteliste=join the waiting list, venteliste=waiting list, del opp betalingen=pay in instalments, betal i avdrag=pay in instalments, betal=pay, bekreft time=confirm appointment
+sv | ställ mig i kö=join the waiting list, ställ dig i kö=join the waiting list, väntelista=waiting list, delbetala=pay in instalments, dela upp betalningen=pay in instalments
+da | skriv mig på venteliste=join the waiting list, venteliste=waiting list, betal i rater=pay in instalments, betal=pay, afslut=finish, afvis=decline
+
+[joints]
+due by | betales innen/forfaller innen | betalas senast | betales senest | zu zahlen bis/zahlbar bis/zu bezahlen bis/fällig bis | te betalen voor/te betalen vóór | à régler avant le/à régler avant/à payer avant le/à payer avant/à régler au plus tard le | a pagar antes del/a pagar antes de | da pagare entro il/da pagare entro | a pagar até
+handled by | behandles av/saksbehandles av | handläggs av | behandles af | bearbeitet von/betreut von | behandeld door | suivi par/suivie par/suivis par/suivies par/traité par/traitée par | gestionado por/tramitado por/a cargo de | seguito da/seguita da/gestito da | tratado por/a cargo de
+in instalments | i avdrag/i rater | på avbetalning/i delbetalningar | i rater | in raten/auf raten | in termijnen | en plusieurs fois | a plazos/en cuotas | a rate | em prestações/em parcelas
+
+[object]
+de | an+melden + bulky waste/waste/vehicle/business/trade = register, an+melden + newsletter/mailing list = subscribe to, verwalten + * = manage
+fr | régler + service charges/charge/invoice/bill/fee/rent/fine/balance/amount/contribution/construction work/works/insurance = pay, suivre + order/parcel/shipment/package/delivery = track, suivre + request/application/file/case/folder/complaint = handle, couper + water/electricity/heating/gas/power = cut off, déposer + ad/ads/classified ad = place
+es | seguir + order/parcel/shipment/package/delivery = track, cortar + water/electricity/gas/power/light = cut off
+it | seguire + order/parcel/shipment/package = track, seguire + request/application/file/case = handle
+pt | seguir + order/parcel/shipment/package = track, acompanhar + order/parcel/shipment/package = track
+
+[first]
+fr | trimestre=quarter, réglé=paid, réglée=paid, réglés=paid, réglées=paid
+de | posten=item
+es | trimestre=quarter
+it | trimestre=quarter
+pt | trimestre=quarter

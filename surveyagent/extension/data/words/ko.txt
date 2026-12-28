@@ -38,6 +38,7 @@
 넣고=put
 넣기=put
 넣어=put
+첫 번째=first
 넣어 주세요=put
 넣어서=put
 넣어줘=put

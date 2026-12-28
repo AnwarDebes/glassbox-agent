@@ -164,7 +164,7 @@
 في=in
 علي=on/to
 هذا=this
-يوم=today
+يوم=day/today
 ما=
 هل=
 تم=been

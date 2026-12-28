@@ -282,7 +282,7 @@
 共有=share/sharing/shared
 午前=am
 リ=remind
-予約=book
+予約=reservation/book
 開く=open
 ログイン=sign in/login
 すると=get

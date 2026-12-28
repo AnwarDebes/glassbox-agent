@@ -1,0 +1,75 @@
+# Everyday words that were still missing or were read as their opposite: ticking off, using, the sound, boxes to tick; what the same verb means with another object.
+# en | no | sv | da | de | nl | fr | es | it | pt        in the form of bridge_words.txt
+
+[verbs]
+check off | - | pricka+av/stryka+från listan | strege+ud/tjekke+af | ab+haken | af+vinken/af+strepen | barrer/rayer | tachar | spuntare/depennare | riscar
+use | forbruke | förbruka/nyttja | forbruge | verbrauchen/gebrauchen | verbruiken | consommer/employer | consumir/emplear | consumare | consumir/gastar
+clear | - | - | - | leer+räumen/leer+machen/aus+leeren | leeg+halen | - | - | - | -
+show | - | - | - | ein+blenden | in+blenden | - | - | - | -
+unarchive | - | - | - | - | - | désarchiver | desarchivar | - | desarquivar
+unpin | løsne | lossa | frigøre | ab+pinnen/los+lösen | los+maken | désépingler | desfijar/desanclar | - | desafixar
+subscribe to | - | - | - | - | - | abonner+à=abonne-moi à, abonnez-moi à, abonne-nous à | - | - | -
+unsubscribe from | - | - | - | - | - | désabonner+de=désabonne-moi de, désabonnez-moi de, désabonne-nous de/désabonner+du=désabonne-moi du, désabonnez-moi du | - | - | -
+unfollow | - | - | - | - | - | arrêter+de suivre=arrête, arrêtez/cesser+de suivre=cesse, cessez | - | smettere+di seguire=smetti | -
+insure | forsikre | försäkra | forsikre | versichern | verzekeren | assurer | asegurar | assicurare | segurar
+shoot | skyte | skjuta | skyde | schießen=schieß | schieten | tirer | disparar | sparare | disparar/atirar
+remove | stryke | stryka | stryge | streichen=streich | schrappen=schrap | - | - | - | -
+sign out | - | - | - | - | - | - | dar+de baja=dame de baja, deme de baja, danos de baja | - | -
+look after | passe | passa | passe | auf+passen/hüten | op+passen | garder | cuidar | badare | cuidar
+spend | bruke+opp | spendera/lägga+ut | bruge+op | aus+geben=gib | uit+geven=geef | dépenser | gastar | spendere | gastar
+
+[words]
+goal | mål | mål | mål | tore | doelpunt/doelpunten | but/buts | gol/goles | gol/goal | golo/golos
+checkbox | avkrysningsboks/avkryssingsboks | kryssruta | afkrydsningsfelt | kästchen/häkchen | vakje/selectievakje/vinkje | case/case à cocher | casilla/casilla de verificación | casella/casella di spunta | caixa de seleção
+mute | - | - | - | stummschaltung | - | - | - | - | -
+location services | posisjonstjenester | platstjänster | lokationstjenester | ortung/ortungsdienste/standortdienste | locatievoorzieningen | géolocalisation/localisation | geolocalización | geolocalizzazione | geolocalização
+childcare | barnepass/barnevakt/sfo-plass | barnpassning/barnomsorg | børnepasning/pasning | betreuung/kinderbetreuung/ganztagsbetreuung/nachmittagsbetreuung/hort | opvang/kinderopvang/naschoolse opvang | garderie/périscolaire/accueil périscolaire | guardería/ludoteca/aula matinal | doposcuola/pre-scuola | creche/atl
+early shift | tidligvakt/dagvakt | morgonpass/tidigt pass | morgenvagt/dagvagt | frühschicht/frühdienst | vroege dienst/ochtenddienst | équipe du matin/service du matin | turno de mañana | turno di mattina/turno del mattino | turno da manhã
+late shift | kveldsvakt/seinvakt | kvällspass | aftenvagt | spätschicht/spätdienst | late dienst/avonddienst | équipe du soir/service du soir | turno de tarde | turno di sera/turno del pomeriggio | turno da tarde
+night shift | nattevakt | nattpass | nattevagt | nachtschicht/nachtdienst | nachtdienst | équipe de nuit/service de nuit | turno de noche | turno di notte | turno da noite
+summer party | sommerfest | sommarfest | sommerfest | sommerfest | zomerfeest | fête d'été/fête de l'été | fiesta de verano | festa d'estate | festa de verão
+pack | pakke/pakker | paket/förpackning/förpackningar | pakke/pakker | packung/packungen/päckchen | pak/pakken/pakje/pakjes | paquet/paquets/boîte/boîtes | paquete/paquetes | confezione/confezioni/pacco | pacote/pacotes/embalagem
+lentil soup | linsesuppe | linssoppa | linsesuppe | linsensuppe/linseneintopf | linzensoep | soupe de lentilles/soupe aux lentilles | sopa de lentejas/lentejas | zuppa di lenticchie | sopa de lentilhas
+cauliflower | blomkål | blomkål | blomkål | blumenkohl/karfiol | bloemkool | chou-fleur | coliflor | cavolfiore | couve-flor
+
+next | - | - | - | - | - | - | que viene | - | que vem
+sound | - | - | - | - | - | audio | - | - | -
+
+[states]
+italian | italiensk | italienska/italiensk | italiensk | italienisch | italiaans | italien/italienne | italiano/italiana | italiano/italiana | italiano/italiana
+english | engelsk | engelska/engelsk | engelsk | englisch | engels | anglais/anglaise | inglés/inglesa | inglese | inglês/inglesa
+spanish | spansk | spanska/spansk | spansk | spanisch | spaans | espagnol/espagnole | español/española | spagnolo/spagnola | espanhol/espanhola
+french | fransk | franska/fransk | fransk | französisch | frans | français/française | francés/francesa | francese | francês/francesa
+german | tysk | tyska/tysk | tysk | deutsch | duits | allemand/allemande | alemán/alemana | tedesco/tedesca | alemão/alemã
+
+[joints]
+under | - | - | - | - | minder dan | à moins de/de moins de/en dessous de | de menos de/a menos de/por menos de/por debajo de | a meno di/sotto i | por menos de/abaixo de
+again | - | - | - | nochmal/noch einmal/noch mal/erneut | opnieuw/nog een keer/nog eens | à nouveau/de nouveau/encore une fois | otra vez/de nuevo/nuevamente | di nuovo/un'altra volta/ancora una volta | outra vez/de novo/novamente
+as last time | som sist/som forrige gang | som sist/som förra gången | som sidst/som sidste gang | wie letztes mal/wie beim letzten mal/wie das letzte mal | zoals de vorige keer/als vorige keer/zoals vorige keer | que la dernière fois/comme la dernière fois | que la última vez/como la última vez | dell'ultima volta/come l'ultima volta/dell'altra volta | da última vez/que da última vez/como da última vez
+last year | i fjor | i fjol/förra året | sidste år | letztes jahr/voriges jahr/im letzten jahr | vorig jaar/afgelopen jaar | l'année dernière/l'an dernier/l'année passée | el año pasado | l'anno scorso/lo scorso anno | o ano passado/no ano passado/ano passado
+last month | forrige måned | förra månaden | sidste måned | letzten monat/im letzten monat | vorige maand/afgelopen maand | le mois dernier/le mois passé | el mes pasado | il mese scorso/lo scorso mese | o mês passado/no mês passado
+last week | forrige uke | förra veckan | sidste uge | letzte woche/in der letzten woche | vorige week/afgelopen week | la semaine dernière/la semaine passée | la semana pasada | la settimana scorsa/la scorsa settimana | a semana passada/na semana passada
+
+[label]
+de | tisch reservieren=book a table, einen tisch reservieren=book a table, platz reservieren=book a seat, termin buchen=book an appointment
+fr | réserver une table=book a table, réserver une place=book a seat
+es | reservar mesa=book a table, reservar una mesa=book a table
+it | prenota un tavolo=book a table, prenotare un tavolo=book a table
+nl | tafel reserveren=book a table, reserveer een tafel=book a table
+no | bestill bord=book a table
+sv | boka bord=book a table
+da | bestil bord=book a table
+
+[object]
+de | schießen + goal/gate = score, aus+stellen + alarm/heating/light/lamp/radio/tv/device/sound/notification/timer/oven/stove = turn off, auf+heben + mute/lock/pause/suspension/freeze = remove, setzen + checkbox = select, entfernen + checkbox = uncheck, raus+nehmen + checkbox = uncheck, an+stellen + alarm/heating/light/lamp/radio/tv/device/oven/stove = turn on
+fr | marquer + goal = score, mettre + video/movie/song = play, faire + invoice/quote/copy/list/backup = make, consommer + electricity/water/gas/energy/power/heating/data = use, couper + sound/microphone/mic = turn off, remettre + sound/microphone/mic = turn on, barrer + road/street = block
+es | marcar + goal = score, gastar + electricity/water/gas/energy/power/data = use, poner + list/waiting list = put, hacer + invoice/quote/copy/list/backup = make, dar + star/stars/star rating = give, subir + volume/brightness/temperature/heating/price/speed/sound/limit = raise, bajar + volume/brightness/temperature/heating/price/speed/sound/limit = lower
+it | segnare + goal = score, abbassare + * = lower, alzare + * = raise
+nl | zetten + list/waiting list/calendar = put, af+halen + list/waiting list = remove, uit+halen + list/cart = remove
+pt | apagar + light/lamp/heating/tv/radio/alarm = turn off, marcar + goal = score, gastar + electricity/water/gas/energy/power/data = use
+
+[fix]
+es | pisos=apartments
+
+[first]
+es | factura=invoice, facturas=invoice

@@ -111,7 +111,7 @@
 นี้=this
 การ=
 ใน=in/on
-วัน=today/day
+วัน=day/today
 ให้=to/me
 ได้=
 คุณ=

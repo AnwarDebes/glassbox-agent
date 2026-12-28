@@ -95,3 +95,16 @@ ja | start date: 開始日, 入社日 | end date: 終了日, 退社日 | date of
 ko | start date: 시작일, 시작 날짜, 입사일 | end date: 종료일, 종료 날짜, 퇴사일 | date of birth: 생년월일 | deadline: 마감일
 zh | start date: 开始日期, 入职日期 | end date: 结束日期, 离职日期 | date of birth: 出生日期 | deadline: 截止日期
 tw | start date: 開始日期, 到職日期 | end date: 結束日期, 離職日期 | date of birth: 出生日期 | deadline: 截止日期
+
+# words that the counting got wrong, or gives a rare meaning first
+tr | new: yeni | all: hepsi | new event: yeni etkinlik | event: etkinlik, etkinliği, etkinliğini
+hu | friend: barát
+cs | friend: přítel
+fi | add: lisää
+th | day: วัน
+id | day: hari | old: lama | message: pesan
+zh | week: 星期
+ja | reservation: 予約
+ko | first: 첫 번째
+ar | day: يوم
+vi | first: đầu tiên | last: cuối cùng

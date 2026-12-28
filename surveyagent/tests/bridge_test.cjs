@@ -1,7 +1,7 @@
 // Orders and pages in 29 languages are read in English: node tests/bridge_test.cjs [language ...]
 // tests/world/words.txt holds the labels of a small app and eight orders in each language; tests/run_world.py lets the agent carry them out in a browser.
 const fs = require('fs'), path = require('path'), ext = path.join(__dirname, '../extension'), core = f => require(path.join(ext, 'core', f + '.js'));
-for (const f of ['world_words', 'world', 'reldays', 'bridge_words', 'cutwords', 'bridge']) core(f);
+for (const f of ['world_words', 'world', 'reldays', 'bridge_words', 'cutwords', 'tongue', 'bridge']) core(f);
 const only = process.argv.slice(2), lines = fs.readFileSync(path.join(__dirname, 'world/words.txt'), 'utf8').split(/\r?\n/), labels = {}, orders = {};
 for (const l of lines) { const m = /^([a-z]{2}) ([=>]) (.*)$/.exec(l); if (m) (m[2] === '=' ? labels : orders)[m[1]] = m[3].split(' | '); }
 let good = 0; const bad = [], ok = (name, x, detail) => { if (x) good++; else bad.push(name + (detail ? ': ' + detail : '')); };

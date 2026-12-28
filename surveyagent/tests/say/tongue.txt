@@ -1,0 +1,189 @@
+# Orders and pages in other languages, read by their grammar (tests/tongue_test.cjs).   kind | language | text | wanted
+# An English order on a page in another language belongs to the other readers: it has to come back as null.
+english | de | Change my email to jo@example.com | null
+english | en | What homework does Oskar have for Tuesday? | null
+english | fr | Cancel my reservation for Le Sentier des renards but leave the other one alone | null
+english | de | Add Nudeln mit Soße to my list | null
+english | de | Renew Der Vorleser | null
+english | de | Cancel appointment | null
+english | es | Show invoices | null
+english | de | Delete Karl | null
+english | it | Book a table for 4 at 19:00 | null
+english | de | Is Emma here? | null
+english | de | Open the Rechnung | null
+english | de | Pay Stadtwerke 45,20 | null
+english | de | Log in | null
+english | es | Remove the pan | null
+english | no | Move the meeting with Anders to 3 pm | null
+english | de | Reply "Vielen Dank, bis dann" to Anna | null
+english | da | Mark 4 as done | null
+english | no | Send 200 kr to Ola | null
+english | fr | Renew the cookbook please, I haven't tried half of the recipes yet | null
+english | fr | Put my son and me down for the games night on the 15th | null
+english | fr | Which books by Solène Kervadec do you have? | null
+english | fr | Is the Tanneurs library open on Sundays? | null
+english | fr | Reserve Capitaine Mirabelle volume 3 | null
+english | de | Book me an appointment for a new ID card at the Mitte office on February 3 at 9 in the morning | null
+english | de | pay the dog tax in 4 instalments | null
+english | de | My new phone number is 0151 2345678 | null
+english | de | Write to the tax office that our dog died in November, but only save it as a draft, don't send it | null
+english | es | Give the burger place 4 stars for my last order | null
+english | es | Tip the driver 40 pesos, use the ENVIOGRATIS coupon and pay with the card ending in 9082 | null
+english | es | Make it five al pastor tacos | null
+english | es | When will my sushi arrive? | null
+english | pt | Do I have any messages? | null
+english | nl | Turn off the lamp in the hall | null
+english | sv | Show me my order | null
+english | da | Give me the address | null
+english | fr | Stop sending me text messages before things are due | null
+english | fr | Open Mes prêts | null
+english | it | Play Bella Ciao | null
+english | es | Search for Cien años de soledad | null
+english | de | Download the form to deregister a dog | null
+english | fr | What number am I on the waiting list for L'Horloger de minuit? | null
+english | es | Is delivery from La Esquina Verde free? | null
+english | de | Mute the chat | null
+english | nl | Print it | null
+english | de | Sign me up for Rückenfit | null
+english | fr | Reply to the caretaker: I will pick up the parcel tonight | null
+english | it | Cancel it | null
+english | no | 42 | null
+english | de | jo@example.com | null
+english | fr | Book Capitaine Mirabelle | null
+english | fr | Extend my loans | null
+english | es | Reserve a table for two | null
+# Orders and questions
+order | de | Guten Tag, meinen Führerschein habe ich inzwischen schon umgetauscht, könnten Sie den Termin dafür bitte absagen? | Cancel the appointment for my driving licence
+order | de | Ich brauche einen neuen Reisepass. Mach mir bitte einen Termin im Bürgeramt Nord am 12. Januar um 10 Uhr | Book an appointment for a new passport in the citizen office Nord on 12 January at 10:00
+order | de | Verlängere meinen Anwohnerparkausweis und bezahl gleich noch den Strafzettel | Renew my resident parking permit and pay the parking fine
+order | de | Ich habe ein neues Auto mit dem Kennzeichen ELF-KM 88, bitte beim Parkausweis ändern | Change the number plate for the parking permit to ELF-KM 88
+order | de | Mein Mann soll meinen Reisepass abholen. Lad mir mal die Vollmacht dafür runter | Download the power of attorney for the pickup of my passport
+order | de | SMS-Erinnerung vor Terminen an, Newsletter aus | Turn on text message reminder before appointments and turn off newsletter
+order | de | Bis wann muss ich die Müllgebühren bezahlen? | By when do I have to pay the waste fees?
+order | de | Hat das Bürgeramt Mitte am Donnerstag um 17 Uhr noch offen? | Is the citizen office Mitte open on Thursday at 17:00?
+order | de | Trag bei der Ummeldung schon mal Ahornallee 7, 45999 Erlenfurt und den Einzug am 1. Februar 2027 ein, aber schick noch nichts ab | Fill in Ahornallee 7, 45999 Erlenfurt and the moving in on 1 February 2027 at the change of address, but do not send anything yet
+order | de | Sag meinen Termin am 4. Februar ab | Cancel my appointment on 4 February
+order | de | Kannst du Der Garten hinterm Deich verlängern? | Renew Der Garten hinterm Deich
+order | de | Ich muss das Buch bis Freitag zurückgeben, kannst du es verlängern? | Renew the book
+order | de | Antworte Herrn Tamm: Die Unterlagen kommen morgen. Danke! | Reply to Mr Tamm: Die Unterlagen kommen morgen. Danke!
+order | de | Schreib Frau Wiesner, dass Mia krank ist | Write to Ms Wiesner that Mia is sick
+order | de | Meld mich bitte vom Badminton ab | Cancel my registration for the Badminton
+order | de | Meld mich zum Yogakurs an | Sign up to the yoga course
+order | de | Sag niemandem etwas | Do not tell anyone anything
+order | de | Nimm keine Termine an | Do not accept any appointments
+order | de | Bezahl die Rechnung noch nicht | Do not pay the invoice yet
+order | de | Schick das Foto an niemanden | Do not send the photo to anyone
+order | de | Melde Lukas vom Fußballtraining ab | Cancel the practice for Lukas
+order | nl | Kun je mijn afspraak van donderdag verzetten naar 15 uur? | Move my appointment of Thursday to 15:00
+order | nl | Stuur het nog niet op | Do not send it yet
+order | nl | Wanneer moet ik de boeken terugbrengen? | When do I have to return the books?
+order | nl | Wie behandelt mijn aanvraag? | Who handles my application?
+order | no | Slett ikke meldingen | Do not delete the message
+order | no | Kan du flytte timen min på torsdag til klokka 15? | Move my appointment on Thursday to 15:00
+order | no | Når må jeg levere bøkene? | When do I have to return the books?
+order | sv | Skicka inte meddelandet | Do not send the message
+order | sv | Det nya numret är 070 123 45 67 | The new number is 070 123 45 67
+order | da | Send ikke noget endnu | Do not send anything yet
+order | da | Slå notifikationerne på e-mail fra | Turn off notifications on email
+order | fr | Bonjour, serait-il possible de me réserver Un potager sur le balcon ? Je passerai le prendre au Moulin. Merci beaucoup ! | Book me Un potager sur le balcon. I will pick it up at Moulin
+order | fr | Finalement je n'ai plus envie de lire L'Horloger de minuit, tu peux annuler ma réservation ? | Cancel my reservation for L'Horloger de minuit
+order | fr | Quand est-ce que je dois rendre le film Les Marées ? | When do I have to return the movie Les Marées?
+order | fr | À quelle heure ferme le Moulin le vendredi ? | When does the Moulin close on Friday?
+order | fr | Vous pouvez archiver le mail de la mairie et supprimer celui de la banque ? | Archive the email from the town hall and delete the one from the bank
+order | fr | Il ne reste plus de lait, ajoute-le à la liste de courses | Add milk to the shopping list
+order | fr | Mon nouveau numéro est le 06 12 34 56 78 | My new number is 06 12 34 56 78
+order | fr | N'envoie rien à personne | Do not send anything to anyone
+order | fr | Ne paie pas encore | Do not pay yet
+order | fr | Écris à la gardienne : la lumière de l'escalier ne marche plus. | Write to the caretaker: la lumière de l'escalier ne marche plus.
+order | fr | Combien de places reste-t-il pour la soirée jeux ? | How many places are left for the games night?
+order | fr | Où en est ma demande de logement ? | What is the status of my housing request?
+order | es | ¿Podrías cancelar mi cita del jueves? | Cancel my appointment on Thursday
+order | es | Buenos días, ya no puedo ir el martes, anula la clase de pilates, por favor | Cancel the class of pilates on Tuesday
+order | es | ¿Hasta cuándo puedo devolver los libros? | Until when can I return the books?
+order | es | Dile a Marta que llegaré tarde | Tell Marta that I will arrive late
+order | es | No borres el mensaje del banco | Do not delete the message from the bank
+order | es | No envíes el mensaje todavía | Do not send the message yet
+order | es | Tengo que devolver el libro antes del viernes, ¿puedes renovarlo? | Renew the book
+order | es | Ya no queda leche, añádela a la lista de la compra | Add milk to the shopping list
+order | it | Potresti disdire il mio appuntamento di giovedì? | Cancel my appointment on Thursday
+order | it | Ciao, mi puoi mandare l'ultima fattura? | Send me the last invoice
+order | it | Non dirlo a nessuno | Do not tell it to anyone
+order | it | Ho perso la tessera della biblioteca, me ne serve una nuova | I have lost the membership card of the library. I need a new one
+order | pt | Podes cancelar a minha consulta de quinta-feira? | Cancel my appointment on Thursday
+order | pt | Não apagues nada | Do not delete anything
+order | pt | Quantas vagas restam para o curso? | How many seats are left for the course?
+# Labels, buttons, the person's own words, names, answers in the words of the page
+label | de | Unterlagen fehlen | Documents missing
+label | de | Bitte reichen Sie bis zum 15.01.2027 nach: Mietvertrag, Gehaltsnachweis für November. | Submit by 15 January 2027: rental contract, payslip for November
+label | de | Zuständig: Frau Wiesner | Responsible: Ms Wiesner
+label | de | Kinderturnen | Children's gymnastics
+label | de | 1. Halbjahr 2027 | 1st half-year 2027
+label | fr | Loge ouverte du lundi au vendredi de 8h à 12h et de 16h à 19h. | Open porter's lodge from Monday to Friday from 8:00 to 12:00 and from 16:00 to 19:00.
+label | fr | En attente : vous êtes 2e sur la liste | Pending: you are 2nd on the list
+label | es | De lunes a viernes de 9:00 a 14:00 | From Monday to Friday from 9:00 to 14:00
+button | de | Absagen | Cancel
+button | de | Auf die Warteliste | Join the waiting list
+button | de | Ja, löschen | Yes, delete
+button | de | Weitere Aktionen | More actions
+button | fr | Régler | Pay
+button | fr | Payer en trois fois | Pay in 3 instalments
+button | fr | Confirmer le paiement | Confirm payment
+button | fr | Changer de carte | Switch card
+button | es | Sí, cancelar | Yes, cancel
+button | es | Agregar $38.00 | Add $38.00
+link | de | Postfach | Inbox
+back | de | Schreib dem Steueramt, dass unser Hund im November gestorben ist => our dog has died in the November | unser Hund im November gestorben ist
+back | fr | Réserve L'Horloger de minuit au Moulin => L'Horloger de minuit | L'Horloger de minuit
+name | de | Frag Frau Wiesner nach dem Weg zur Ahornallee 7 | Ms: Frau ; Wiesner ; Ahornallee 7
+name | de | Schritt 2 im Januar 2027 | null
+name | nl | Verleng De laatste trein | De laatste trein
+name | es | Agrega La Esquina Verde a mis favoritos | La Esquina Verde
+own | de | 31 January 2027 (Due on 31 January 2027) [Fällig am 31.01.2027] | 31.01.2027 (Fällig am 31.01.2027)
+own | de | Yes, Thursday: 08:00 until 18:00 [Donnerstag ; 08:00 bis 18:00 Uhr] | Yes, Donnerstag: 08:00 bis 18:00 Uhr
+own | fr | Mr Delcourt [Suivie par M. Delcourt] | M. Delcourt
+own | de | Yes [Ja, das geht] | Yes
+label | fr | Médiathèque préférée | Preferred library
+label | de | Offen insgesamt: 114,50 € | Open total: 114.50 €
+button | it | Paga ora | Pay now
+button | pt | Não, manter | No, keep
+button | nl | Ja, annuleren | Yes, cancel
+
+# Everyday orders of all kinds of websites: lists, tables to book, switches, waiting lists; ticking off is not unticking, and a list is sorted by something
+order | de | Hak die Aufgabe "Rechnung prüfen" ab | Check off the task "Rechnung prüfen"
+order | de | Ich möchte mich von der Warteliste streichen lassen | Remove me from the waiting list
+order | de | Trag mich für die Frühschicht am Dienstag ein | Sign up for the early shift on Tuesday
+order | de | Trag Mia in die Warteliste ein | Add Mia to the waiting list
+order | de | Sortier die Liste nach Preis | Sort the list by price
+order | de | Bestell das Buch nochmal | Order the book again
+order | de | Kündige mein Fitnessstudio zum Jahresende | Cancel my gym at the end of the year
+order | de | Ich hätte gern einen Tisch für zwei | Get a table for two
+order | de | Ich würde gern einen Tisch reservieren | Book a table
+order | de | Wo steht das Buch über Vögel? | Where is the book about birds?
+order | de | Reich meinen Urlaub vom 3. bis 14. August ein | Submit my holiday from 3 to 14 August
+order | de | Verschieb meinen Zahnarzttermin auf nächsten Donnerstag um 14 Uhr | Move my dentist appointment to next Thursday at 14:00
+order | de | Stell den Wecker aus | Turn off the alarm
+order | de | Wie viel Strom habe ich letztes Jahr verbraucht? | How much electricity have I used last year?
+order | de | Erinnere mich morgen um 9 an den Anruf bei der Versicherung | Remind me tomorrow at 9:00 about the call at the insurance
+order | fr | Mets-moi sur la liste d'attente pour le yoga | Put me on the waiting list for the yoga
+order | fr | Retire-moi de la liste d'attente | Remove me from the waiting list
+order | fr | Coupe le son | Turn off the sound
+order | fr | Suis cette chaîne | Follow this channel
+order | fr | Ajoute du lait à la liste | Add milk to the list
+order | fr | Déplace mon rendez-vous chez le dentiste à jeudi prochain à 14h | Move my appointment at the dentist to next Thursday at 14:00
+order | fr | Quel est le solde de mon compte ? | What is my account balance?
+order | fr | Rappelle-moi demain à 9h d'appeler l'assurance | Remind me tomorrow at 9:00 to call the insurance
+order | es | Tacha el pan de la lista | Check off the bread from the list
+order | es | Sube el volumen | Raise the volume
+order | es | Ponme en la lista de espera de yoga | Put me on the waiting list of yoga
+order | es | ¿Qué cursos hay el viernes? | Which courses are on Friday?
+order | es | ¿Qué facturas están sin pagar? | Which invoices are unpaid?
+order | es | Mueve mi cita con el dentista al jueves que viene a las 14:00 | Move my appointment with the dentist to next Thursday at 14:00
+order | es | Invita a Paul y a Mia a la reunión | Invite Paul and Mia to the meeting
+order | es | Dale cuatro estrellas a la película | Give four stars to the movie
+order | nl | Ik wil graag een tafel voor vier personen reserveren op zaterdag om 20:00 | Book a table for four people on Saturday at 20:00
+order | nl | Zet me op de wachtlijst voor yoga | Put me on the waiting list for yoga
+order | nl | Haal me van de wachtlijst af | Remove me from the waiting list
+order | nl | Doe het licht in de woonkamer uit | Turn off the light in the living room
+order | it | Vorrei un tavolo per quattro persone sabato alle 20 | Get a table for four people on Saturday at 20:00
+order | it | Toglimi dalla lista d'attesa | Remove me from the waiting list
+order | pt | Queria uma mesa para quatro pessoas no sábado às 20 | Get a table for four people on Saturday at 20:00
