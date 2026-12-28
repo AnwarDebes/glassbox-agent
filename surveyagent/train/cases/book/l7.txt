@@ -79,7 +79,7 @@ then: save ; activate ; start ; schedule
 done: recurring invoice created ; the next invoice goes out on the first ; schedule is active ; {p} will be billed every {d} ; series saved
 not: new invoice ; pause ; stop recurring ; send now ; standing order ; delete schedule
 ## stop the recurring invoice to {p}
-say: {p} has cancelled the contract, so no more automatic bills ; don't invoice {p} on repeat any longer ; {p} got billed again although we ended it last month ; end the monthly billing for {p} ; the regular bill must not go out again, {p} is leaving us ; no further invoices for {p} after this one ; our retainer with {p} is over ; switch off {p}'s repeating invoice ; {p} complains that the bills keep coming by themselves ; take {p} off the billing schedule ; {p} only wanted the subscription for a year, and the year is up ; I don't want next month's bill going out to {p} ; finish the invoice series for {p} ; the automatic one to {p}, turn it off please ; billing {p} every month was right until now, but we've stopped working for them
+say: {p} has cancelled the contract, so no more automatic bills ; don't invoice {p} on repeat any longer ; we ended the arrangement last month and still {p} got billed again ; end the monthly billing for {p} ; the regular bill must not go out again, {p} is leaving us ; no further invoices for {p} after this one ; our retainer with {p} is over ; switch off {p}'s repeating invoice ; {p} complains that the bills keep coming by themselves ; take {p} off the billing schedule ; {p} only wanted the subscription for a year, and the year is up ; I don't want next month's bill going out to {p} ; finish the invoice series for {p} ; the automatic one to {p}, turn it off please ; billing {p} every month was right until now, but we've stopped working for them
 label: stop recurring ; end schedule ; cancel recurring invoice ; deactivate ; turn off recurring ; end series ; pause schedule ; stop billing ; set to inactive ; delete schedule ; stop repeating ; end recurring invoice ; finish series ; stop automatic invoices
 kept: recurring invoices ; schedules ; invoices ; subscriptions ; templates ; customer page
 form: {d} = end date, last invoice on, ends
@@ -119,7 +119,7 @@ then: confirm ; match ; save ; assign
 done: transaction matched ; payment assigned to invoice ; 1 transaction reconciled ; matched with {x} ; no open items
 not: undo match ; ignore transaction ; create new invoice ; split transaction ; mark as private ; exclude
 ## book {x} to the account {y} in the accounts
-say: {x} belongs under {y} in our books, not where it is now ; post {x} to {y} ; for tax purposes {x} is {y} ; the program booked {x} wrongly, it should be {y} ; my accountant says {x} goes under {y} ; change the posting of {x}, it's {y} ; wrong ledger account for {x}, {y} is right ; file the cost of {x} with the {y} ; {x} was for the van, so {y} ; recode {x} as {y} ; when we do the yearly accounts {x} has to sit in {y} ; get {x} out of sundries and into {y} ; treat {x} as {y}, not as private ; {x} is deductible as {y}, book it like that ; the bookkeeping has {x} as entertainment but it was {y}
+say: {x} belongs under {y} in our books, not where it is now ; post {x} to {y} ; for tax purposes {x} is {y} ; the program booked {x} wrongly, it should be {y} ; my accountant says {x} goes under {y} ; change the posting of {x}, it's {y} ; wrong ledger account for {x}, {y} is right ; file the cost of {x} with the {y} ; {x} was for the van, so {y} ; give {x} another code, the one for {y} ; when we do the yearly accounts {x} has to sit in {y} ; get {x} out of sundries and into {y} ; treat {x} as {y}, not as private ; {x} is deductible as {y}, book it like that ; the bookkeeping has {x} as entertainment but it was {y}
 label: change category ; category ; choose account ; assign account ; posting account ; recode ; cost category ; expense category ; set category ; reclassify ; general ledger account ; booking account ; edit posting ; type of expense ; change account
 kept: transactions ; bookings ; receipts ; expenses ; bank ; ledger ; chart of accounts
 form: {y} = category, account, posting account, type of cost
@@ -151,7 +151,7 @@ then: save ; apply ; add ; add and send
 done: late fee added ; {m} was added to {x} ; the new amount due is shown ; fee saved ; invoice updated
 not: discount ; waive fee ; send reminder without fee ; credit note ; write off ; mark as paid
 ## take {n} percent off the invoice for {p}
-say: {n} percent discount for {p} ; knock {n} percent off {p}'s bill ; I promised {p} a rebate of {n} percent ; {p} is a regular, make their bill {n} percent cheaper ; because of the delay {p} pays {n} percent less ; minus {n} percent for {p} ; give {p} our friends' price, {n} percent under the list ; on {p}'s invoice, {n} percent reduction please ; we agreed {n} percent with {p} ; lower the total for {p} by {n} percent ; {p} ordered a lot, so {n} percent comes off ; put a discount line on the invoice ; let {p} have {n} percent off this time only ; make {p}'s bill a bit smaller, {n} percent or so ; can the invoice show what they save, {n} percent
+say: {n} percent discount for {p} ; knock {n} percent off {p}'s bill ; I promised {p} a rebate of {n} percent ; {p} is a regular, make their bill {n} percent cheaper ; because of the delay {p} pays {n} percent less ; minus {n} percent on the whole thing, {p} negotiated well ; give {p} our friends' price, {n} percent under the list ; on {p}'s invoice, {n} percent reduction please ; we agreed {n} percent with {p} ; lower the total for {p} by {n} percent ; {p} ordered a lot, so {n} percent comes off ; put a discount line on the invoice ; let {p} have {n} percent off this time only ; make {p}'s bill a bit smaller, {n} percent or so ; can the invoice show what they save, {n} percent
 label: add discount ; discount ; apply discount ; percentage discount ; discount in percent ; reduce price ; rebate ; add a reduction ; total discount ; price reduction ; line discount ; give discount ; special price ; allowance
 kept: invoice details ; invoices ; edit invoice ; line items ; totals ; customer settings
 form: {n} = percent, discount, rate, percentage ; {q} = reason, description
@@ -159,7 +159,7 @@ then: apply ; save ; update invoice
 done: discount applied ; the total was updated ; {n} percent off ; invoice saved ; new total shown
 not: late fee ; credit note ; tax rate ; delete line ; early payment terms ; add surcharge
 ## give the tax adviser {p} access to the books
-say: {p} does our taxes and has to see everything ; let our accountant {p} in ; {p} needs to look at the figures of the firm ; my tax adviser asked for a login, it's {p} ; open the books to {p} ; {p} should be able to fetch the receipts without asking me ; our bookkeeper is {p} now, give them a key ; I'm tired of sending folders to {p}, they can look for themselves ; accountant access for {p} ; {p} will do the year-end accounts, so they need to get in ; connect us with {p}'s tax office ; we changed accountants, the new one is {p} ; let the lady who does our VAT work in here directly ; hook {p} up so they can pull the numbers ; our accountant wants to see the ledger from her own desk
+say: {p} does our taxes and has to see everything ; let our accountant {p} in ; the figures of the firm should be visible to {p} ; my tax adviser asked for a login, it's {p} ; open the books to {p} ; {p} should be able to fetch the receipts without asking me ; our bookkeeper is {p} now, give them a key ; I'm tired of sending folders to {p}, they can look for themselves ; accountant access for {p} ; {p} will do the year-end accounts, so they need to get in ; connect us with {p}'s tax office ; we changed accountants, the new one is {p} ; let the lady who does our VAT work in here directly ; hook {p} up so they can pull the numbers ; our accountant wants to see the ledger from her own desk
 label: invite accountant ; add accountant ; accountant access ; invite your tax adviser ; give access ; connect accountant ; add bookkeeper ; advisor access ; share with accountant ; tax adviser ; invite adviser ; external access ; add an advisor ; work with your accountant
 kept: settings ; users ; team ; accountant ; users and permissions ; company settings ; access rights
 form: {p} = e-mail, name, accountant's e-mail ; {q} = role, permissions, message
@@ -174,3 +174,177 @@ form: {d} = period, month, quarter, tax period
 then: submit ; send ; transmit now ; confirm ; file now
 done: VAT return submitted ; your return was transmitted ; accepted by the tax office ; receipt number received ; status: filed
 not: income tax return ; pay tax ; correct return ; export ; save draft ; delete report
+# online banking
+## open a pot for {x}
+say: I want to start saving for {x} ; somewhere separate for the {x} money ; {x} needs its own little jar ; set money aside for {x}, away from the main account ; the {x} money keeps getting spent, give it a place of its own ; make a space called {x} ; start a kitty for {x} ; I'd like a piggy bank for {x} ; put up a savings envelope for {x} ; so I don't touch what's meant for {x}, split it off from the rest ; a sub-account for {x} would help me ; we've decided to save up for {x} ; begin a nest egg for {x} ; open something in the savings section and call it {x} ; my wages and the {x} fund shouldn't be mixed up ; new pot, {x}
+label: new pot ; create a pot ; add pot ; open a space ; new space ; create savings goal ; new savings pot ; add a goal ; start saving ; create sub-account ; new jar ; add a vault ; new savings space ; open savings pot
+kept: pots ; savings ; spaces ; accounts ; goals ; home
+form: {x} = name, pot name, goal name, what are you saving for ; {m} = target amount, goal, starting amount ; {d} = target date
+then: create ; create pot ; save ; done ; next
+done: pot created ; your new pot is ready ; {x} was added to your savings ; space opened ; add money now
+not: open a new account ; close pot ; withdraw ; fixed-term deposit ; delete goal ; transfer money
+## put {m} into the pot {x}
+say: {m} for {x}, into the pot ; stash {m} in {x} ; I have {m} left over this month, that goes to {x} ; add {m} to what I've saved for {x} ; {x} can have another {m} ; drop {m} into {x} ; tuck {m} away for {x} before I spend it ; feed the {x} jar with {m} ; granny gave me {m}, save it for {x} ; from the main account to my {x} savings, {m} ; the {x} pot is looking thin, give it {m} ; pop {m} in the {x} space ; this payday I can spare {m} for {x} ; squirrel away {m} ; make {x} grow by {m} ; a little something for the {x} fund, {m}
+label: add money ; deposit ; top up pot ; add to pot ; put money in ; pay in ; add funds ; move money in ; transfer to pot ; save money ; top up ; fill pot ; contribute ; add to savings
+kept: pots ; savings ; spaces ; goals ; accounts ; pot details
+form: {m} = amount, how much ; {x} = pot, to, destination
+then: add ; confirm ; add money ; transfer
+done: {m} added to {x} ; your pot has grown ; money moved ; pot balance updated ; saved
+not: withdraw ; take money out ; close pot ; send money ; set target ; lock pot
+## take {m} out of the pot {x}
+say: I need {m} from {x} now ; {m} back from {x} to my main account ; pull {m} out of the {x} savings ; the washing machine broke, so {x} has to give up {m} ; use {m} of the {x} money ; get me {m} from the {x} jar ; raid {x} for {m} ; I put too much in {x}, {m} should come back ; release {m} from {x} ; I'm short this month, borrow {m} from {x} ; dip into {x}, {m} ; it's time to spend some of what I saved for {x} ; free up {m} from my {x} space ; the {x} pot has enough, let {m} go ; my account is nearly empty but there's money in {x}, bring {m} over ; we're off tomorrow, so the holiday savings can come out, {m}
+label: withdraw ; take money out ; withdraw from pot ; move money out ; transfer out ; take out ; withdraw money ; move to main account ; get money back ; remove money ; release funds ; cash out ; transfer to account ; withdraw savings
+kept: pots ; savings ; spaces ; goals ; accounts ; pot details
+form: {m} = amount, how much ; {x} = pot, from
+then: withdraw ; confirm ; move money ; transfer
+done: {m} is back in your account ; withdrawal complete ; money moved ; pot balance updated ; you took {m} out of {x}
+not: add money ; close pot ; withdraw everything ; delete pot ; pay ; lock pot
+## set a target of {m} for the pot {x}
+say: {x} will cost {m}, so that's what I'm saving towards ; I need {m} for {x} in the end ; the goal for {x} is {m} ; show me how far I am on the way to {m} for {x} ; {x}, aim for {m} ; once {x} reaches {m} I'm there ; we're hoping to have {m} in {x} by summer ; make {m} the finishing line for {x} ; at the end there should be {m} in {x} ; I've worked it out, {x} comes to {m} altogether, let me save up to that ; the price of {x} went up, so I'm saving for {m} now ; put a mark at {m} so I can see the {x} pot filling up ; save until {m} for {x} ; the progress bar for {x} should run to {m} ; I'd be more motivated if I saw how much is still missing for {x} ; how much I want in the jar in total, {m}
+label: set target ; set goal ; target amount ; savings goal ; edit goal ; add a target ; goal amount ; change target ; set a savings goal ; edit pot ; goal ; how much do you need ; target ; add goal amount
+kept: pots ; savings ; goals ; pot settings ; pot details ; spaces
+form: {m} = target, goal amount, how much, target amount ; {d} = target date, by when
+then: save ; set goal ; done ; confirm
+done: target saved ; your goal is {m} ; goal updated ; 12% of your goal reached ; you're on your way
+not: add money ; withdraw ; spending limit ; close pot ; remove goal ; standing order
+## lock the pot {x} until {d}
+say: I don't want to be able to touch {x} before {d} ; keep my fingers off {x} until {d} ; {x} stays shut until {d} ; make it impossible to take anything from {x} before {d} ; I always plunder {x}, so close it off until {d} ; nothing comes out of {x} before {d} ; freeze the {x} savings up to {d} ; {x} is for {d}, not for pizza in between ; protect the {x} money from me ; put a padlock on {x}, key back on {d} ; no withdrawals from {x} until {d} ; bolt the door on {x} till {d} ; save me from myself and seal {x} ; the {x} money should only be free again on {d} ; lock my savings away, I can have them on {d}
+label: lock pot ; lock ; lock until ; restrict withdrawals ; lock savings ; set lock date ; block withdrawals ; protect pot ; lock away ; turn on lock ; lock this space ; set a release date ; commit until ; time lock
+kept: pots ; pot settings ; savings ; spaces ; goals ; pot details
+form: {d} = unlock date, lock until, release date
+then: lock ; confirm ; save ; yes, lock it
+done: pot locked ; {x} is locked until {d} ; withdrawals are blocked ; you can withdraw again on {d}
+not: unlock ; withdraw ; close pot ; freeze card ; hide pot ; delete
+## round up my purchases into the pot {x}
+say: save my spare change in {x} ; every card payment gets rounded and the rest goes to {x} ; pay 3.40, save 60 cents for {x} ; the pennies from each purchase into {x} ; I'd like to save for {x} without noticing it ; whenever I buy something, a few cents should drop into {x} ; loose change to {x} ; make my coffee pay a little towards {x} ; small amounts for {x} every time I use the card ; up to the next full pound and the difference to {x} ; let {x} fill up by itself from my shopping ; collect the change from the till in {x} ; to the next whole euro please, {x} gets what's over ; turn on round-ups for {x} ; odd cents are no use to me, put them in {x} each time I pay ; my friend saves by rounding up her shopping, I want that too
+label: round-ups ; turn on round-ups ; round up ; save the change ; spare change ; round up purchases ; save spare change ; automatic saving ; round to the nearest ; activate rounding ; change jar ; save as you spend ; round up my payments ; saving rules
+kept: pots ; savings ; saving rules ; card settings ; goals ; automations
+form: {x} = pot, save to, destination ; {n} = multiply by, round to
+then: turn on ; save ; activate ; confirm
+done: round-ups are on ; your spare change now goes to {x} ; rule saved ; rounding activated
+not: turn off round-ups ; standing order ; add money ; set budget ; donate the change ; close pot
+## close the pot {x}
+say: I've bought {x}, the savings pot isn't needed any more ; break open the {x} piggy bank ; shut {x} and give me everything that's in it ; we're not doing {x} after all, put the savings back in my account ; get rid of the {x} jar ; empty {x} and dissolve it ; {x} is paid for, all the money back to the main account and the pot can go ; the {x} goal has been reached, wind it up ; I no longer save for {x} ; too many pots, {x} is one of those I can do without ; smash the {x} money box ; take the whole lot out of {x} and scrap the pot ; no separate place for {x} now, please ; the holiday is over, so is the holiday pot ; what's left in {x} goes to my account and then it disappears
+label: close pot ; delete pot ; close space ; remove pot ; close ; empty and close ; end goal ; delete goal ; break the piggy bank ; archive pot ; close savings pot ; withdraw all and close ; delete this space ; finish goal
+kept: pots ; pot settings ; savings ; spaces ; goals ; more options
+form: {y} = move the money to, destination account
+then: close ; yes, close it ; confirm ; delete
+done: pot closed ; {x} was closed and the money moved ; your savings are back in your account ; space deleted ; goal ended
+not: close account ; withdraw a part ; lock pot ; add money ; rename pot ; cancel card
+## tell the bank about my trip to {x} on {d}
+say: I'm in {x} {d}, make sure my card isn't blocked ; travel notice, {x}, {d} ; going to {x} on {d}, the bank should know ; last time they blocked my card in {x}, let them know beforehand ; I'll be paying in {x} from {d}, that's really me ; holiday in {x} {d}, please don't let them freeze anything ; if there are payments from {x} around {d} it's not fraud ; flying to {x} {d} and need the cards to work there ; warn the bank, I'm off to {x} ; we leave for {x} on {d}, I don't want to stand there without money ; I'm afraid the card will be refused in {x} ; register my vacation with the bank, {x}, {d} ; business trip {d}, {x}, no fraud alarm please ; the bank ought to have it on file that I'm away {d} ; let my bank know where I'm travelling, {x} ; so the fraud people don't panic, I'm in {x} on {d}
+label: travel notice ; set travel notice ; travel plans ; add a trip ; travelling abroad ; tell us you're travelling ; travel notification ; going abroad ; notify us of travel ; let us know you're going away ; add travel dates ; travel alert ; register a trip ; holiday notice
+kept: cards ; card settings ; security ; services ; travel ; card management
+form: {x} = destination, country, where are you going ; {d} = travel dates, from, departure, return, dates
+then: save ; submit ; confirm ; add trip
+done: travel notice added ; we've noted your trip to {x} ; your card is ready for {x} ; thanks for letting us know ; trip saved
+not: travel insurance ; order foreign currency ; block card ; report stolen ; change address ; book a trip
+## let my card {x} work abroad
+say: {x} was declined in Spain, switch foreign payments on ; allow {x} in other countries ; {x} should also work outside Europe ; my card only works at home, change that ; unblock {x} for abroad ; activate {x} worldwide ; I want to draw cash with {x} overseas ; open {x} up for payments in foreign countries ; the machine in Turkey spat {x} out again ; lift the country block on {x} ; foreign transactions on, card {x} ; {x} needs the whole world, not just here ; I can't pay with {x} over here in the States ; geo-blocking off for {x} ; shops outside the country turn {x} away, fix it
+label: use abroad ; enable foreign transactions ; international payments ; allow payments abroad ; overseas use ; foreign use ; international transactions ; worldwide ; regions ; country settings ; geo-control ; turn on international use ; card usage abroad ; location settings
+kept: cards ; card settings ; card controls ; security ; manage card ; payment settings
+form: {y} = countries, regions, continents
+then: save ; turn on ; confirm ; allow
+done: your card can now be used abroad ; international payments are on ; settings saved ; region unlocked
+not: travel insurance ; block abroad ; freeze card ; online payments ; raise limit ; order foreign currency
+## block online purchases with my card {x}
+say: nobody should be able to shop on the internet with {x} ; {x} only for real shops ; my son used {x} for games online, put a stop to it ; turn internet payments off for {x} ; no web shopping with {x} ; {x} is for the supermarket, not for the net ; disable e-commerce on {x} ; someone tried to buy things online with {x} ; I never order anything on the internet with {x}, so shut that off ; make {x} useless for web shops ; stop myself from buying stuff online at night with {x} ; I'm scared my card number gets used on some website ; refuse every internet charge to {x} ; the card number was in a data leak, so no paying online with it for now ; at the till {x} is fine, on websites it should fail
+label: online payments ; turn off online payments ; block online purchases ; internet payments ; online shopping ; disable online transactions ; e-commerce payments ; online transactions ; card-not-present payments ; switch off internet use ; online use ; deactivate online purchases ; allow online payments ; internet purchases
+kept: cards ; card settings ; card controls ; security ; manage card ; payment settings
+then: save ; turn off ; confirm ; block
+done: online payments are off ; {x} can no longer be used online ; settings saved ; internet purchases blocked
+not: freeze card ; report stolen ; contactless ; cash withdrawals ; cancel card ; change limit
+## turn off contactless on my card {x}
+say: I don't want anybody to tap money off {x} on the bus ; no more tapping with {x} ; {x} should always ask for the PIN ; disable the wireless paying on {x} ; the card pays by itself when I hold it near a till, I don't like that ; make {x} work only when it's stuck into the reader ; tap to pay shouldn't work with {x} ; pickpockets with readers scare me, shut off the radio chip in {x} ; NFC off for {x} ; always put {x} in the slot, never just wave it ; please stop {x} from paying without a code ; I'd feel safer if {x} had to be inserted ; contactless off, {x} ; paying by holding {x} against the terminal, end that ; my bag beeped at the till and {x} had paid, never again
+label: contactless payments ; turn off contactless ; contactless ; disable contactless ; tap to pay ; contactless off ; NFC payments ; block contactless ; tap and pay ; deactivate contactless ; allow contactless ; wireless payments ; contactless function ; contactless limit
+kept: cards ; card settings ; card controls ; security ; manage card ; payment settings
+then: save ; turn off ; confirm
+done: contactless is off ; {x} now needs the PIN every time ; settings saved ; contactless payments disabled
+not: freeze card ; online payments ; mobile wallet ; cancel card ; change PIN ; cash withdrawals
+## choose a new PIN for my card {x}
+say: I want another number for {x}, one I can remember ; someone looked over my shoulder when I typed the code for {x} ; change the secret number of {x} ; my ex knows the PIN of {x} ; I can never keep the code for {x} in my head, let me pick my own ; the four digits of {x} should be different ones ; give {x} a code that's easier for me ; the PIN that came with {x} is awful ; swap the code on {x} for one of mine ; my old card code isn't safe any more ; the kids have found out the number of {x} ; {x} needs fresh digits ; I wrote the PIN of {x} on a note and lost the note, so make it a different one ; new PIN, {x} ; could I set the card code to something I already know by heart
+label: change PIN ; set PIN ; new PIN ; choose your PIN ; reset PIN ; PIN settings ; pick a PIN ; edit PIN ; set a new PIN ; PIN management ; choose own PIN ; card PIN ; create PIN ; order new PIN
+kept: cards ; card settings ; security ; manage card ; PIN ; card details
+form: {n} = new PIN, repeat PIN, four digits
+then: save ; confirm ; change PIN ; set PIN
+done: your PIN has been changed ; new PIN saved ; PIN set for {x} ; use your new PIN from now on
+not: show PIN ; freeze card ; unblock PIN ; order new card ; change password ; login code
+## cancel the direct debit for {x}
+say: {x} must not take any more money from my account ; stop {x} from collecting ; I've left {x} and they keep debiting me ; end the mandate for {x} ; {x} has no right to my account any longer ; no more automatic payments to {x} ; revoke what I signed for {x} ; turn off autopay for {x} ; my contract with {x} is over, they shouldn't be able to draw money ; I'd rather pay {x} by hand from now on, not by debit ; withdraw the permission to debit {x} ; {x} takes too much each month, shut them out of my account ; kill the {x} direct debit ; the gym still collects its fee though I quit, end the debit ; don't let {x} pull money again ; bank should refuse the next collection by {x}
+label: cancel direct debit ; cancel mandate ; direct debits ; stop direct debit ; revoke mandate ; delete mandate ; end direct debit ; stop automatic payment ; turn off autopay ; remove authorisation ; revoke authorisation ; block payee ; stop collection ; cancel this direct debit
+kept: direct debits ; mandates ; payments ; regular payments ; autopay ; scheduled payments ; account
+then: cancel ; yes, cancel it ; confirm ; revoke
+done: direct debit cancelled ; {x} can no longer take money ; mandate revoked ; autopay is off ; the mandate was deleted
+not: cancel standing order ; return direct debit ; close account ; pause ; dispute transaction ; pay now
+## send back the direct debit of {m} from {x}
+say: {x} took {m} that I never agreed to, get it back ; {m} from {x} was debited twice, reverse one ; return the {m} to my account, {x} had no right to it ; {x} collected {m} too much this month ; undo the {m} that {x} pulled ; I already paid {x} by transfer, so recall the {m} they debited ; claim {m} back from {x} through the bank ; we cancelled {x} ages ago and now {m} is gone from the account ; the bank should reverse {m} from {x} ; that debit over {m} is wrong ; charge back {m}, {x} collected it by mistake ; {x} helped themselves to {m}, I want it on my account again ; I don't accept the {m} debit by {x} ; bounce the {x} debit ; they booked {m} off my account without asking, make the bank return it
+label: return direct debit ; refund direct debit ; reverse direct debit ; request a refund ; reject direct debit ; recall payment ; return payment ; reverse payment ; chargeback ; claim back ; dispute direct debit ; indemnity claim ; send back ; return debit
+kept: transactions ; direct debits ; payment details ; account activity ; bookings ; services
+form: {q} = reason, reason for return
+then: confirm ; return ; submit ; yes, send it back
+done: direct debit returned ; {m} will be credited to your account ; refund requested ; your claim was received
+not: cancel mandate ; cancel standing order ; pay again ; report fraud ; freeze card ; send money
+## open a joint account with {p}
+say: {p} and I want one account for both of us ; we're moving in together, {p} and I, and need one place for the rent money ; account for two, me and {p} ; getting married to {p} soon, so let's have a common account ; an account that {p} can use just as I do ; household money with {p} in one place ; {p} should be a co-owner of a new account ; I'd like a shared bank account with {p} ; both names on it, mine and {p}'s ; rent and shopping should come out of one account for {p} and me ; my flatmate {p} and I want to pay the bills from the same account ; instead of sending {p} half each time, one account together ; start a common checking account, {p}'s the second holder ; {p} and me, joint, please ; we argue less about money if it's ours together, open an account in both our names
+label: open a joint account ; joint account ; new joint account ; add joint holder ; shared account ; account for two ; apply for a joint account ; open shared account ; couple's account ; invite a partner ; joint current account ; joint checking ; add a co-owner ; open an account together
+kept: accounts ; products ; open an account ; account settings ; new account ; services
+form: {p} = partner, second account holder, name, e-mail, phone number
+then: continue ; invite ; open account ; send invitation
+done: invitation sent to {p} ; your joint account is open ; waiting for {p} to confirm ; application received ; welcome to your joint account
+not: add payee ; authorised user ; close account ; additional card ; split bill ; open savings account
+## give {p} power over my account {x}
+say: {p} should be able to use {x} when I'm in hospital ; I can't get to the bank any more, {p} will look after {x} ; let {p} sign for {x} ; authorise {p} on {x} ; {p} gets a power of attorney for {x} ; if something happens to me, {p} must be able to get at {x} ; {p} may withdraw from {x} as well ; put {p} down as authorised signatory ; I trust {p} with {x} ; my daughter {p} does my banking for me now ; a second person for {x}, {p}, but it stays my account ; give my wife {p} the right to make transfers from {x} ; our club's treasurer is {p} now, let them run {x} ; could {p} be allowed to manage {x} on my behalf ; someone has to pay my bills while I'm away, that's {p}
+label: power of attorney ; add authorised person ; authorised user ; grant access ; add signatory ; account access ; third-party access ; authorise someone ; add a user ; manage authorisations ; give authority ; account mandate ; trusted person ; delegate access ; account permissions
+kept: account settings ; accounts ; authorisations ; services ; security ; users ; profile
+form: {p} = name, date of birth, e-mail, authorised person ; {x} = account, accounts
+then: continue ; confirm ; grant access ; submit
+done: {p} is now authorised ; power of attorney added ; request received ; access granted to {p} ; {p} has to confirm
+not: joint account ; remove authorisation ; close account ; add payee ; transfer ownership ; share account number
+## get the statements of {x} online instead of on paper
+say: no more letters for {x}, I read them here ; stop sending me paper for {x} ; {x} statements as PDF only ; save the trees, {x} without post ; my letterbox is full of bank post, I want it in here ; I'm moving a lot, better to have {x}'s statements in the app ; go paperless with {x} ; the postman shouldn't bring {x} statements any more ; electronic statements for {x} please ; paying postage for {x} is silly, make it digital ; put the monthly sheets for {x} in the online mailbox ; I don't want anyone in the house to open my {x} statements ; turn the paper off for {x} ; the bank letters for {x} go straight into the bin anyway ; envelopes from the bank, no thanks, e-mail me when there's a new statement
+label: go paperless ; paperless statements ; e-statements ; online statements ; switch to paperless ; statement settings ; electronic statements ; stop paper statements ; delivery preferences ; document delivery ; turn off paper ; digital mailbox ; statement preferences ; mail preferences
+kept: statements ; documents ; settings ; account settings ; communication preferences ; mailbox
+form: {x} = account, accounts
+then: save ; confirm ; switch ; agree
+done: you've gone paperless ; statements for {x} will be online only ; your preferences were saved ; we will no longer send paper
+not: order paper statement ; download statement ; close account ; delete documents ; unsubscribe from newsletter ; change address
+## save {p} as a payee
+say: keep {p}'s bank details for next time ; I send {p} money every month, don't make me type the number again ; {p} into the payee list ; store the account number of {p} ; add {p} so that I can pay them later ; the landlord's bank details are new, it's {p} now ; put {p} among the people I pay ; remember {p} as somebody I transfer to ; {p} gave me their account number, note it down in the bank ; set {p} up for transfers, I won't send anything yet ; I'd like {p} on my beneficiary list ; sort code and number of {p}, save them ; I'm going to be paying {p} often ; have {p} ready for the next payment ; new recipient, {p}
+label: add payee ; new payee ; add recipient ; save recipient ; new recipient ; add beneficiary ; add to address book ; save as template ; new contact ; create payee ; save details ; add account details ; new beneficiary ; trusted recipient
+kept: payees ; payments ; transfers ; recipients ; beneficiaries ; address book ; templates
+form: {p} = name, payee, account holder, recipient ; {q} = account number, IBAN, sort code, routing number, reference
+then: save ; add ; confirm ; continue
+done: payee added ; {p} was saved ; new recipient saved ; you can now pay {p} ; beneficiary confirmed
+not: send money ; delete payee ; set up standing order ; request money ; joint account ; pay now
+## change my overdraft to {m}
+say: I need to be able to go {m} into the red ; overdraft up to {m} ; raise the credit line on my account to {m} ; sometimes the rent goes out before my pay comes in, {m} of leeway would help ; let me dip below zero, by {m} at most ; my arranged overdraft should be {m} ; lower what I can overdraw to {m} so I don't slide into debt ; a cushion of {m} in case the account runs dry ; I don't want to be able to go further than {m} into minus ; the car broke down, could I go below zero up to {m} ; payments keep bouncing, I need {m} to fall back on ; allow minus {m} on the current account ; checking account should cover me to {m} under ; ask the bank whether I may overdraw a bit ; {m} less than nothing, that's how far my account may go
+label: change overdraft ; overdraft limit ; arrange an overdraft ; apply for an overdraft ; overdraft ; increase overdraft ; manage overdraft ; edit overdraft limit ; credit line ; reduce overdraft ; overdraft protection ; overdraft settings ; change credit line ; arranged overdraft
+kept: account settings ; accounts ; borrowing ; services ; manage account ; limits
+form: {m} = new limit, overdraft amount, desired limit ; {q} = income, employment, reason
+then: apply ; confirm ; save ; submit request
+done: overdraft changed ; your new limit is {m} ; request received ; overdraft approved ; we're checking your request
+not: loan ; card limit ; transfer limit ; credit card ; close account ; pay off overdraft
+## pay in a cheque of {m} with my phone
+say: I got a cheque over {m} ; photograph this cheque for {m} and get it into my account ; grandad still writes cheques, this one is {m} ; {m} cheque, front and back ; I don't want to walk to the branch with this check ; the insurance sent a check for {m} ; cash in the {m} cheque ; here's a check from my aunt, let the camera do it ; bank this {m} cheque for me ; a paper cheque came in the mail, {m} ; take a picture of the check and credit me {m} ; turn this cheque into money on my account ; my tax refund came as a check of {m} ; put the cheque on my savings account, the amount is {m} ; mobile check deposit, {m} ; no idea what to do with a cheque these days, it's {m}
+label: deposit a check ; deposit cheque ; pay in a cheque ; mobile deposit ; scan cheque ; cheque deposit ; check deposit ; snap a cheque ; pay in by photo ; photo deposit ; deposit checks ; capture cheque ; deposit ; pay in
+kept: accounts ; move money ; payments ; deposits ; services ; more
+form: {m} = amount, cheque amount ; {q} = note, reference
+then: deposit ; submit ; confirm ; continue
+done: cheque received ; your deposit is being processed ; {m} will be available tomorrow ; deposit submitted ; cheque paid in
+not: order a cheque book ; stop a cheque ; write a cheque ; cash withdrawal ; request money ; transfer
+## make a virtual card for {x}
+say: a throwaway card number for {x} ; I don't want to give {x} my real card ; a card just for {x} ; {x} looks fishy, pay it with a disposable number ; create a second card number and use it for {x} ; so that {x} can't charge me again later, a temporary card ; burner card, {x} ; the free trial at {x} wants a card, give it one that I can delete ; separate card details for {x}, without plastic ; I need a card for {x} right away and can't wait for the post ; an online-only card for my {x} spending ; generate new card details for {x} ; paying {x} with a number that works only once would calm me down ; digital card for {x} please ; can I get a card that exists only in the app
+label: create virtual card ; new virtual card ; virtual card ; disposable card ; one-time card ; digital card ; get a virtual card ; generate card ; temporary card ; single-use card ; new digital card ; new card ; online card ; instant card ; add virtual card
+kept: cards ; virtual cards ; card overview ; wallet ; payments ; home
+form: {x} = card name, label, used for ; {m} = limit, spending limit
+then: create ; create card ; confirm ; get card
+done: your virtual card is ready ; card created ; show card details ; {x} card added ; your new card is active
+not: order physical card ; freeze card ; delete card ; replace card ; add a payment method ; report stolen
+## tell me when the account {x} falls below {m}
+say: I want to hear about it if there's less than {m} in {x} ; warn me before {x} is empty, at {m} or so ; low balance alert for {x}, {m} ; ping me as soon as {x} is under {m} ; less than {m} in {x} and you send me a message ; never again overdrawn without noticing, {m} is the mark ; I keep running out of money before the month ends, let me know at {m} ; give me a heads-up when {x} drops to {m} ; {x} under {m}, text me ; if the balance of {x} sinks below {m}, I need a warning ; my rent bounced last month, so alert me when {x} gets low ; keep an eye on {x}, {m} is the minimum ; when there's hardly anything left in {x}, shout ; set the danger line for {x} at {m} ; the account should cry for help before it hits zero
+label: low balance alert ; balance alert ; set an alert ; account alerts ; add alert ; notify me when balance is below ; alerts ; balance notification ; minimum balance alert ; create alert ; balance warning ; alert threshold ; low funds alert ; balance reminder
+kept: notifications ; alerts ; account settings ; settings ; messages ; accounts
+form: {m} = amount, threshold, below, limit ; {x} = account
+then: save ; turn on ; create alert ; done
+done: alert saved ; we'll tell you when {x} is below {m} ; balance alert is on ; notification created
+not: overdraft ; spending limit ; turn off alerts ; set budget ; savings goal ; block account

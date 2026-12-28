@@ -195,3 +195,202 @@ form: {x} = add-on, option, service ; {d} = end date, cancel on
 then: cancel add-on ; confirm ; yes, remove ; continue
 done: {x} has been cancelled ; you can use {x} until the end of the month ; the option has been removed from your plan ; you will not be charged for {x} again
 not: cancel contract ; change plan ; book add-on ; pause my line ; cancel the whole line ; block SIM card
+
+# an internet and television provider
+
+## report that the {x} has been down since {d}
+say: the {x} has been dead since {d} ; no {x} since {d}, nothing at all ; {x} gone again ; since {d} the box only blinks red and there's no {x} ; I work from home and haven't had {x} since {d} ; our {x} keeps cutting out, it started {d} ; tell them the {x} isn't working and they should get on with it ; the whole street has been without {x} since {d} ; {x} went off {d} and never came back ; how long is this going to take, no {x} since {d} ; I've pulled the plug and put it back in, still no {x} ; the diggers outside must have cut something, {x} out since {d} ; can somebody look into it, the {x} stopped {d} ; grandma can't phone or watch anything, her {x} has been broken since {d} ; after the storm {d} there was no {x} any more ; {d} it was still fine, now the {x} is completely dead
+label: report a fault ; report a problem ; report an outage ; fault report ; something is not working ; get help with a fault ; service problem ; start troubleshooting ; report disruption ; report no service ; create a ticket ; fix a problem ; outage report ; no connection ; report a technical problem
+kept: help ; support ; faults ; service status ; troubleshooting ; outages ; my services
+form: {x} = service, what is affected, product ; {d} = since when, start of the problem, date ; {q} = describe the problem, what happens
+then: send ; submit ; report now ; continue ; start check
+done: thank you, we have received your report ; your ticket number is ... ; we are working on it ; you will get a text when it is fixed ; there is a known outage in your area
+not: outage map ; cancel contract ; restart router ; book a technician ; order a new router ; close ticket ; move my service
+
+## restart the router
+say: the internet hangs, give that box a kick ; turn the box off and on again for me ; I'm not at home, but somebody has to start the router afresh ; everything's been crawling since lunch, try the old off-and-on trick ; router needs a fresh start ; could you reboot the thing in the hall ; the wifi box is behind the cupboard and I can't get at the plug ; the lamp on the box is orange, try a fresh connection ; wifi's acting up, give the modem a nudge ; my mother can't find the button, do it from here ; off, ten seconds, on again, please ; the hub has frozen ; before I ring the hotline, let it start up once more ; kids complain that the game lags, wake the modem up properly ; cut the power to the router for a second and bring it back ; give the modem a quick restart from where I am
+label: restart router ; reboot ; restart ; reboot router ; restart modem ; restart hub ; reset connection ; power cycle ; restart my equipment ; restart gateway ; reboot device ; send a restart signal ; refresh connection ; restart now ; reconnect
+kept: router ; my devices ; troubleshooting ; internet ; home network ; equipment ; help
+then: restart now ; confirm ; yes, restart ; continue
+done: your router is restarting ; this can take up to five minutes ; your router is online again ; the restart signal has been sent
+not: factory reset ; reset to default settings ; change Wi-Fi password ; turn off Wi-Fi ; return router ; unregister device
+
+## test the line at {y}
+say: something's wrong with the connection at {y}, measure it from your side ; is it the cable or my computer, have a look at {y} ; can you see from there whether a signal gets to {y} ; before anybody comes out, let the system go over {y} ; find out where the fault sits, in the house or in the street at {y} ; do that automatic check for {y} ; I'm not sure if the trouble's at {y} or at your end ; the line crackles at {y}, listen into it ; let the computer go through the wires at {y} and tell me what's wrong ; my calls keep breaking up at {y}, could it be the cable ; hotline told me to do some kind of check on the website first ; diagnosis for {y}, please ; check that everything's all right with the socket at {y} ; see whether the signal is strong enough at {y} ; no idea what's broken at {y}, so let the machine work it out ; line check, {y}
+label: line test ; test my line ; connection test ; run a test ; check my connection ; start diagnosis ; service test ; run diagnostics ; test connection ; troubleshoot ; start check ; signal test ; health check ; test my service ; check for problems
+kept: troubleshooting ; help ; internet ; faults ; support ; service status ; my connection
+form: {y} = address, connection, line, phone number, customer number
+then: start test ; run check ; continue ; begin
+done: the test is running, this can take a few minutes ; no fault found on your line ; we have found a fault ; your connection is working properly
+not: measure my speed ; book a technician ; report a fault ; restart router ; cancel test ; upgrade speed
+
+## report that only {n} megabits arrive
+say: I pay for five times as much but only {n} megabits get through ; {n} megabits is a joke ; our internet is like treacle, the speed test says {n} ; contract says one thing, the meter says {n} megabits ; only {n} Mbit in the evening, films stop all the time ; you promised me a fast line and I get {n} ; tell the provider that it's never above {n} ; the download runs at {n} at best, that isn't what we agreed ; measured it three times, {n} each time ; two people on a video call and it's over, {n} megabits just won't do ; complain about the speed, {n} is far below what's in the contract ; barely {n} megabits here, the neighbour gets ten times that with the same plan ; could someone look at why I only see {n} ; it takes half an hour to load a photo ; {n} instead of what I pay for ; either they fix it or I pay less, {n} megabits isn't acceptable
+label: slow internet ; report slow speed ; speed problem ; internet too slow ; slow connection ; report low speed ; speed not as promised ; speed complaint ; my internet is slow ; improve my speed ; bandwidth problem ; speed guarantee claim ; send speed test result ; speed issues ; connection too slow
+kept: help ; troubleshooting ; internet ; support ; faults ; speed test ; my connection
+form: {n} = measured speed, download, megabits ; {d} = when, time of day ; {q} = description, what do you notice
+then: send ; submit ; continue ; report
+done: we have received your report about the speed ; your ticket number is ... ; a technician will check your line ; your measured speed has been saved
+not: upgrade to a faster plan ; order extender ; cancel contract ; report total outage ; restart router ; measure again
+
+## change the Wi-Fi password to {q}
+say: the neighbours are surfing on our wifi, make the new password {q} ; wifi password {q} from now on ; I want something I can remember for the wifi, {q} ; our network key should be {q} ; my ex still knows the wifi code, {q} would keep him out ; nobody can type that endless key on the back of the box, {q} is better ; {q} for the wifi, please ; new key for the wireless, {q} ; the kids gave the password to half the school, so make it {q} ; we've just moved in and want our own password on the network, say {q} ; can the code for the internet at home be {q} ; set {q} as the thing you have to type in to get on our network ; too many people know our wifi password ; lock everyone out of the wifi and let in only those who know {q} ; old wifi password out, {q} in ; after the party I'd rather have a different one, {q} will do
+label: change Wi-Fi password ; Wi-Fi password ; network key ; change network key ; new Wi-Fi password ; Wi-Fi security ; edit password ; wireless password ; security key ; change Wi-Fi key ; network password ; Wi-Fi settings ; set new password ; passphrase ; update Wi-Fi password
+kept: Wi-Fi ; router ; home network ; network settings ; my devices ; internet ; security
+form: {q} = new password, network key, passphrase, repeat password
+then: save ; apply ; change password ; confirm
+done: your Wi-Fi password has been changed ; please connect your devices again with the new password ; the settings have been saved ; your router needs a moment to take over the change
+not: change account password ; forgot password ; rename Wi-Fi ; factory reset ; turn off encryption ; guest network ; share password
+
+## rename the Wi-Fi to {x}
+say: our network should be called {x} ; call the wifi {x} ; I can't tell ours from the neighbours', make it {x} ; nobody knows which network is ours, {x} would be clear ; {x} instead of that string of numbers ; give our wireless the name {x} ; the list shows five networks that all look the same, ours should read {x} ; my daughter wants the wifi to show up as {x} ; could the network at home appear as {x} ; something funnier for the wifi, {x} ; new box, but I want the old name {x} back so that all the gadgets find it ; our surname shouldn't be visible to the whole street, {x} is better ; from now on visitors should look for {x} ; let it say {x} when people search for a network ; what about {x} for our wifi, the factory one is awful ; wifi name {x}
+label: Wi-Fi name ; network name ; SSID ; rename network ; change Wi-Fi name ; edit network name ; name your network ; wireless name ; change SSID ; rename Wi-Fi ; customise Wi-Fi ; network details ; edit Wi-Fi ; Wi-Fi settings
+kept: Wi-Fi ; router ; home network ; network settings ; internet ; my devices
+form: {x} = network name, SSID, name of your Wi-Fi
+then: save ; apply ; confirm ; rename
+done: your Wi-Fi is now called {x} ; please connect your devices again ; the name has been changed ; settings saved
+not: change Wi-Fi password ; hide network ; guest network ; factory reset ; rename device ; delete network
+
+## turn on the guest Wi-Fi
+say: friends are coming over and want to get online, but not on our own network ; visitors should have their own wifi ; let guests surf without seeing our computers ; we rent out a room and the lodger needs internet, separate from ours ; I don't want to hand out our real password to everybody who drops in ; party on Saturday, open something up for people's phones ; my customers in the waiting room would like internet ; babysitter needs wifi, but not ours ; a second network for visitors would be nice ; could the grandparents' phones get in while they're here, just not into our files ; open the wifi for the neighbours' kids while they're playing here ; keep the work laptop apart from the visitors' phones ; something temporary for the guests please, with its own password ; make us an extra wifi for people who come round ; let people in on the wifi for one evening ; guest network on
+label: guest Wi-Fi ; guest network ; turn on guest Wi-Fi ; guest access ; visitor network ; enable guest network ; set up guest network ; guest Wi-Fi on ; create guest network ; share guest Wi-Fi ; add guest network ; second network ; hotspot for guests ; guest mode
+kept: Wi-Fi ; router ; home network ; network settings ; my devices ; internet
+form: {x} = name of the guest network ; {q} = guest password ; {n} = switch off after, hours
+then: turn on ; save ; activate ; apply
+done: your guest network is on ; your guests can now connect ; the guest Wi-Fi switches off by itself after ... ; scan this code to join
+not: change Wi-Fi password ; turn off Wi-Fi ; share my own password ; open network without password ; block device ; turn off guest network
+
+## turn the Wi-Fi off every night from {t}
+say: no wifi after {t}, the kids need their sleep ; {t} and the wireless is off, every day ; from {t} until morning nobody should be online here ; the children sit up with their tablets half the night, cut the internet at {t} ; I want less radiation in the bedroom, so the wireless should rest from {t} ; can the router go quiet at {t} by itself ; save some power, the box doesn't have to send all night, stop it at {t} ; internet curfew at {t}, school mornings are hard enough ; at {t} it's lights out for the network ; a timer for the wifi, off at {t} ; the router should only send during the day ; let the wifi sleep from {t} on ; nights without wifi please, starting {t} ; my son games until three in the morning, pull the plug at {t} each evening ; it should switch itself off around {t} and be back when we get up ; {t}, wifi goes to bed
+label: Wi-Fi schedule ; night mode ; Wi-Fi timer ; time schedule ; night switch-off ; schedule Wi-Fi ; bedtime ; pause Wi-Fi at night ; Wi-Fi off at night ; access times ; set a schedule ; downtime ; automatic switch-off ; internet pause ; online times
+kept: Wi-Fi ; router ; home network ; schedules ; parental controls ; network settings ; energy saving
+form: {t} = from, start time, off at ; {y} = until, end time, on again at ; {d} = days, every day, weekdays
+then: save ; apply ; turn on schedule ; confirm
+done: your schedule has been saved ; the Wi-Fi turns off every night at {t} ; the timer is on ; next pause tonight at {t}
+not: restart router ; turn off Wi-Fi now ; block device ; guest network ; factory reset ; delete schedule
+
+## throw {x} off the Wi-Fi
+say: there's a {x} on our network that isn't ours ; kick {x} off our wifi ; {x} mustn't get onto our internet any more ; somebody's leeching with {x}, shut them out ; no internet for {x} ; I don't know what {x} is, get it away from our network ; my son's grounded, so {x} offline please ; keep {x} out of the wifi ; {x} eats up the whole line, cut it off ; unknown gadget called {x} in the list, that has to go ; the old {x} was sold, it shouldn't be able to connect here any more ; {x} out ; could you stop {x} from getting online at ours ; the neighbour is on our wifi with {x} ; take the internet away from {x} ; ban {x}, everybody else may stay
+label: block device ; remove device ; disconnect ; pause device ; deny access ; block ; forget device ; blocked devices ; manage devices ; access control ; pause internet ; block internet access ; connected devices ; remove from network ; suspend device
+kept: connected devices ; home network ; router ; Wi-Fi ; my devices ; parental controls ; security
+form: {x} = device, device name, choose a device
+then: block ; confirm ; save ; yes, disconnect
+done: {x} has been blocked ; {x} can no longer go online ; the device has been disconnected ; your list of devices has been updated
+not: unblock device ; block a website ; restart router ; rename device ; turn off Wi-Fi ; change Wi-Fi password ; allow device
+
+## book a technician for {d} at {t}
+say: somebody has to come and look at the box, {d} at {t} would suit me ; send a man round on {d} ; {d} I'm at home from {t}, the engineer can come then ; the socket in the wall is loose, who can fix it {d} at {t} ; we've tried everything on the phone, now someone must come over ; I took {d} off, so your fitter could be here at {t} ; get an expert to our place, best {d} around {t} ; could a fitter drop by on {d}, preferably at {t} ; the cable has to be laid into the new room, {d} at {t} ; my dad can't manage the set-up, have someone do it for him {d} ; can't solve it myself, please send help {d} at {t} ; {t} on {d} for the repair man ; line needs putting in, any time after {t} on {d} ; let someone from the company come over {d}, I'll be in from {t} ; the connection has to be wired up by a professional, {d} if possible ; engineer visit {d}, {t}
+label: book a technician ; book an engineer ; technician visit ; schedule a visit ; choose an appointment ; book appointment ; request a technician ; engineer appointment ; home visit ; schedule a repair ; arrange installation ; choose a time slot ; on-site service ; set up a visit ; pick a date
+kept: appointments ; help ; faults ; my orders ; support ; installation ; visits
+form: {d} = date, day, preferred date ; {t} = time slot, time, morning or afternoon ; {q} = notes for the technician, phone number on the day
+then: book ; confirm appointment ; choose slot ; continue
+done: your appointment is booked for {d} at {t} ; the technician will ring you before arriving ; please make sure somebody is at home ; we will remind you by text message
+not: cancel appointment ; change appointment ; ring the hotline ; install it yourself ; order a router ; report a fault
+
+## move the technician's visit to {d} at {t}
+say: I can't be at home when the engineer comes, {d} at {t} is better ; the fitter was going to come tomorrow, but I have to work, make it {d} ; {d} at {t} instead for the man with the cable ; put the technician off until {d} ; something's come up, could the engineer come {d} at {t} ; the day for the installation doesn't suit me, {d} would be fine ; engineer later please, {d} {t} ; nobody will be in when your colleague comes, try {d} at {t} ; my child is ill, so the repair visit has to wait until {d} ; can they come at {t} rather than in the morning, and on {d} ; we only get the cellar key {d}, so there's no point in coming before that ; push the cable people back to {d}, {t} or later ; we're away that week, let's do the installation {d} ; earlier would be great, {d} at {t} if there's a gap ; swap my engineer slot for {d} at {t} ; he'll stand in front of a closed door, please make it {d}
+label: change appointment ; reschedule ; reschedule visit ; move appointment ; change engineer visit ; pick another date ; manage appointment ; new appointment ; change date ; choose another time ; reschedule technician ; edit visit ; change installation date ; find a later slot ; my appointment
+kept: appointments ; my orders ; visits ; installation ; my account ; order status ; help
+form: {d} = new date, day, preferred date ; {t} = time slot, new time, morning or afternoon
+then: confirm new date ; save ; choose slot ; reschedule
+done: your appointment has been moved to {d} at {t} ; we have told the technician ; your old appointment no longer applies ; a new confirmation is on its way to you
+not: cancel appointment ; cancel order ; book another visit ; report a fault ; keep appointment ; track the technician
+
+## get the return label for the old {x}
+say: the old {x} is lying around here, how do I send it to you ; I need something to stick on the parcel with the {x} ; you want the {x} back, so give me the sticker for the post ; contract's over, {x} goes back ; {x} still here, don't want to be charged for it ; they say I have to hand in the {x} within two weeks ; post the {x} back for me, or at least print what I need ; the new {x} has come and the old one belongs to you ; get the paperwork for sending the {x} home ; before they bill me for the {x}, let's get it out of the house ; a box and a sticker for the {x} would help ; {x}, remote and cables, all packed, only the address is missing ; the rented {x} has to go, we don't need it any more ; could you send me a slip with your address for the {x} ; I've changed to another company and your {x} is still under my desk ; free postage for the borrowed {x}, please
+label: return equipment ; return label ; print return label ; send back device ; return router ; equipment return ; return a device ; get shipping label ; send equipment back ; device return ; create return slip ; hand back rented equipment ; how to return ; return kit ; download label
+kept: my devices ; equipment ; orders ; returns ; help ; my account ; contract
+form: {x} = device, serial number, what are you sending back ; {q} = reason for the return
+then: print label ; create label ; download ; continue
+done: your return label is ready ; we have sent you the label by mail ; please drop the parcel off within 14 days ; thank you, your device has arrived with us
+not: order new equipment ; keep the device and pay ; exchange faulty device ; cancel contract ; restart router ; buy the router
+
+## take the internet along to {y} on {d}
+say: we're moving to {y} on {d} and the internet should come with us ; new flat, {y}, from {d} ; from {d} we live at {y}, the line has to work there ; I'm changing house on {d} ; keep the contract but at {y}, starting {d} ; {y} needs internet from {d}, the old place doesn't any more ; tell the internet people that we'll be at {y} from {d} ; pack up the connection and set it up again at {y} ; the removal van comes {d}, please have {y} online by then ; getting out of here and into {y} {d} ; don't want to be cut off when we get to {y} on {d} ; our phone, TV and internet go to {y} with us ; I've bought a place at {y} and want to stay with you ; could the line be switched over to {y} on {d} ; same contract, different house, {y}, {d} ; boxes are packed, off to {y} {d}, please sort out the broadband
+label: moving home ; move my service ; I am moving ; moving house ; take my contract with me ; change of address ; transfer service ; relocate ; report a move ; moving ; move to a new address ; plan my move ; move my broadband ; switch address ; relocation service
+kept: moving ; my contract ; my account ; help ; my details ; contract changes
+form: {y} = new address, street, postcode, floor ; {d} = moving date, start date at the new address
+then: check address ; continue ; confirm move ; submit
+done: we have your moving date ; your connection will be ready at {y} on {d} ; a technician will come to your new home ; your old connection ends on {d}
+not: cancel contract ; change billing address only ; new contract ; order for a new customer ; end contract because of a move ; change e-mail address
+
+## upgrade the internet to {n} megabits
+say: we need more speed, {n} megabits ; {n} Mbit please, the kids stream all day ; three of us work from home now, the small contract won't do, let's have {n} ; give us the {n} line ; my neighbour has {n} and everything flies, I want that too ; the next size up, {n} megabits ; games take all night to download, get me {n} ; put me on the {n} one ; if fibre's finally here, I'd take {n} ; could we go up to {n} megabits ; I'd pay a bit more for {n} ; what we've got now isn't enough, {n} would be right ; make our line quicker ; go from what we have to {n} megabits ; {n} instead of that lame thing ; time for proper internet in this house, {n} at least
+label: upgrade speed ; increase speed ; faster internet ; upgrade my internet ; speed upgrade ; change speed ; more bandwidth ; get faster broadband ; upgrade plan ; boost my speed ; switch to fibre ; check faster plans ; higher speed ; speed options ; upgrade now
+kept: my contract ; internet ; my plan ; offers ; contract changes ; upgrade ; shop
+form: {n} = speed, megabits per second, download speed ; {y} = address, postcode
+then: continue ; upgrade now ; order ; agree and order
+done: your order has been received ; from ... you will surf at {n} megabits ; your contract has been changed ; no technician is needed for the change
+not: downgrade ; report slow speed ; measure speed ; add channels ; cancel contract ; book a technician
+
+## add the channel package {x}
+say: I want to watch {x} at home ; get me {x} on the telly ; all the matches are on {x}, so we need that ; {x} for the winter please ; without {x} there's nothing on ; my wife loves those series, could we have {x} ; we'd like to get {x} as well ; put {x} on our TV contract ; the kids want {x} ; can't see the game because we haven't got {x} ; that film bundle, {x}, sign me up ; unlock {x} on our box ; {x} on top of what we have ; it says I'm not allowed to watch this programme, get {x} then ; one month of {x}, for the tournament ; grandpa would be happy with {x} from the old country
+label: add channels ; add package ; channel packages ; book channels ; order a package ; add TV package ; extra channels ; upgrade TV ; premium channels ; subscribe to channels ; add to my TV ; more channels ; sports and films ; browse packages ; choose packages ; TV options
+kept: TV ; my TV ; packages ; channels ; offers ; extras ; my contract ; shop
+form: {x} = package, channel, bundle ; {d} = start date, minimum term
+then: add ; order now ; subscribe ; confirm order
+done: {x} has been added to your TV ; you can watch the new channels in a few minutes ; please restart your TV box ; the package will appear on your next bill
+not: cancel package ; rent a film ; change internet speed ; order TV box ; free trial ends ; remove channels
+
+## cancel the channel package {x}
+say: the season's over, we don't need {x} any more ; {x} costs a fortune and nobody watches it ; get {x} off our television bill ; TV without {x} from next month ; end {x}, but leave the normal channels ; I only took {x} for the cup ; take {x} away again ; haven't turned on {x} since Christmas ; no more {x} ; the free months of {x} are up and I don't want to pay for it ; the kids have grown out of {x} ; drop the {x} stations ; can {x} go when the month is over ; we stream everything now, so {x} is a waste of money ; I'd like a cheaper bill, throw out {x} ; the news and a bit of sport are plenty for us, {x} can go
+label: cancel package ; remove channels ; cancel TV package ; remove package ; manage channels ; cancel option ; end subscription ; remove add-on ; downgrade TV ; cancel premium channels ; change my TV package ; unsubscribe ; drop channels ; delete package ; cancel extras
+kept: TV ; my TV ; packages ; my contract ; extras ; bill ; active packages
+form: {x} = package, channel, bundle ; {d} = end date, cancel on ; {q} = reason
+then: cancel package ; confirm ; continue ; yes, remove
+done: {x} has been cancelled ; you can watch {x} until the end of the month ; the package has been removed from your contract ; your bill will be lower from next month
+not: cancel whole contract ; add package ; pause contract ; return TV box ; keep package ; cancel internet
+
+## order another TV box for the {y}
+say: we'd like to watch in the {y} too ; the {y} has a telly but no box ; one more receiver please, it goes in the {y} ; my husband watches football, so I want my own programme in the {y} ; can the {y} have television as well ; the set in the {y} shows nothing without your box ; another decoder for the {y} ; we're always arguing about the remote, put one in the {y} too ; television in the {y}, get me whatever I need for it ; send us a further receiver ; I put an old TV in the {y} and it needs a signal ; the children should be able to watch their cartoons in the {y} ; get the {y} connected to the TV, with a box of its own ; TV number two is in the {y}, box please ; could we have the same thing we've got in the living room for the {y} ; two people, two tastes, so the {y} gets its own box
+label: add a TV box ; order a second box ; extra box ; additional receiver ; multiroom ; add a room ; order another box ; add a device ; second receiver ; order equipment ; extra TV ; TV in another room ; add a set-top box ; more TVs ; order a decoder
+kept: TV ; equipment ; my devices ; shop ; extras ; my contract ; hardware
+form: {y} = room, name of the box, where will it stand ; {n} = number of boxes ; {x} = type of box
+then: order now ; add ; continue ; confirm order
+done: your TV box is on its way ; the second box has been added to your contract ; plug it in and follow the steps on the screen ; delivery in two to four days
+not: return TV box ; exchange faulty box ; add channels ; order a router ; buy a television ; cancel box
+
+## put the channel {x} on number {n}
+say: {x} should be on {n} ; I always press {n} for {x}, make it like that again ; since the update {x} is somewhere at the back, bring it to {n} ; {n} on the remote has to be {x} ; my mother only knows the numbers, {x} was always {n} ; swap the stations round so that {x} comes at {n} ; sort the list, {x} at {n} ; everything's been jumbled up, {x} belongs on {n} ; when I press {n} I want to see {x} ; have {x} sit at {n} in the list ; nobody finds {x} any more, put it on {n} ; news on one, {x} on {n} ; it's madness to zap through two hundred stations to get to {x} ; could {x} move up to {n} ; station number {n}, {x} ; grandad gets lost with the new order, {x} on {n} as it used to be
+label: sort channels ; channel order ; edit channel list ; channel list ; move channel ; favourites list ; rearrange channels ; change channel number ; reorder channels ; arrange channels ; channel numbering ; my channels ; edit order ; channel setup ; customise channel list
+kept: TV ; my TV ; channels ; TV settings ; channel list ; box settings
+form: {x} = channel, station ; {n} = position, channel number, place in the list
+then: save ; apply ; done ; send to box
+done: your channel list has been saved ; {x} is now on number {n} ; the new order has been sent to your TV box ; please turn your box off and on again
+not: delete channel ; lock channel ; reset channel list ; search for channels again ; hide channel ; add package
+
+## lock the channel {x} with a PIN
+say: the children mustn't see {x} ; {x} only with a code ; I don't want the kids to end up on {x} ; put a lock on {x} ; could {x} ask for a number before it starts ; my six-year-old found {x} yesterday, that mustn't happen again ; hide what's on {x} from the little ones ; make sure nobody under sixteen watches {x} ; {x} is not for children, shut it away ; babysitter's here tonight, lock {x} ; a PIN for {x}, please ; there's stuff on {x} that isn't for their eyes ; I'd feel better if {x} was closed off when we're out ; keep {x} away from the kids ; no {x} without me typing something in first ; after that film last night my son couldn't sleep, so {x} gets a lock
+label: parental controls ; lock channel ; child lock ; channel lock ; block channel ; set PIN ; parental lock ; restrict channels ; youth protection ; PIN protection ; age restriction ; lock with PIN ; parental PIN ; channel restrictions ; locked channels
+kept: TV ; TV settings ; parental controls ; channels ; security ; box settings ; my TV
+form: {x} = channel, station, age limit ; {n} = PIN, four-digit code, repeat PIN
+then: save ; lock ; confirm ; turn on
+done: {x} is now locked ; the channel can only be opened with your PIN ; parental controls are on ; your settings have been saved
+not: unlock channel ; delete channel ; cancel package ; change account password ; turn off parental controls ; reset PIN
+
+## record {x} on {d}
+say: I'm out on {d} and don't want to miss {x} ; tape {x} for me on {d} ; {x} on {d}, keep it so I can watch it later ; we won't be back in time for {x} {d} ; save {x}, it's on {d} ; set the box to catch {x} {d} ; {x} is on {d} and I've got choir practice ; grab {x} for me when it's on ; {d} they're showing {x}, I'd like to have it ; my husband wants to see {x} but works late {d} ; can the machine take {x} on {d} ; put {x} from {d} on the hard disk ; I'll watch {x} at the weekend, so hold on to it {d} ; don't let me miss {x} {d} ; {x} clashes with the match on {d}, get it on the box for later ; {d}, {x}, recording please
+label: record ; schedule recording ; record programme ; set recording ; add to recordings ; record series ; plan recording ; record once ; record this ; save to recorder ; timer recording ; set timer ; add recording ; remote record ; record episode
+kept: TV guide ; programme guide ; recordings ; my TV ; planned recordings ; TV
+form: {x} = programme, title, channel ; {d} = date, day, start time, end time
+then: record ; save ; confirm ; record series
+done: {x} will be recorded ; your recording has been planned ; you will find it under recordings ; there is enough space for this recording
+not: delete recording ; cancel recording ; watch live ; start over ; download ; remind me when it starts
+
+## ask for money back for the outage on {d}
+say: we had no internet {d}, I'm not paying for that ; three days without a connection, since {d}, they owe me something ; give me something off the bill for {d}, nothing worked ; {d} the line was dead all day and I want that money back ; I couldn't work {d} because of you, who's going to pay for that ; compensation for {d} ; why should I pay the full price when {d} there was nothing ; get some money back, the TV was down {d} during the final ; nobody came {d} although the technician had promised ; a little something for the days without internet, {d} ; my bill doesn't show that we were cut off {d} ; knock {d} off my next bill, the internet was down ; I'm entitled to something after {d}, I've read ; can they make up for {d} ; had to buy mobile data {d} because the line was down, I'd like that back ; it's only fair that they charge less after {d}
+label: claim compensation ; outage credit ; request a refund ; service credit ; compensation ; bill credit ; claim for loss of service ; apply for credit ; get compensated ; request a credit ; outage refund ; automatic compensation ; claim form ; report loss of service ; reduce my bill for an outage
+kept: help ; bills ; faults ; complaints ; my account ; support ; compensation
+form: {d} = date of the outage, from and to, how long ; {q} = what happened, reason ; {n} = ticket number, customer number
+then: send claim ; submit ; continue ; apply
+done: we have received your claim ; the credit will appear on your next bill ; we will answer within ten days ; your claim number is ...
+not: pay bill ; report a new fault ; cancel contract ; dispute the whole bill ; change plan ; complain about a technician
+
+## get a Wi-Fi extender for the {y}
+say: there's no wifi in the {y} ; the signal doesn't reach the {y} ; in the {y} I only get one bar ; our walls are thick and the {y} is a dead spot ; I want to surf in the {y} too ; wifi that gets as far as the {y}, please ; my desk is in the {y} and every call drops out ; something to push the wireless into the {y} ; you have to stand by the door to get online, the {y} is hopeless ; what do I plug in so the {y} gets a signal, order me one ; a repeater for the {y} ; ever since we moved the box, the {y} has been out of reach ; could we have better reception in the {y} ; the kids' room is too far from the router ; it dies as soon as I walk into the {y} with my laptop ; make the network stretch to the {y}
+label: Wi-Fi extender ; order a repeater ; better Wi-Fi ; mesh Wi-Fi ; Wi-Fi booster ; improve my Wi-Fi ; whole-home Wi-Fi ; Wi-Fi amplifier ; add a Wi-Fi point ; extend Wi-Fi ; boost my signal ; Wi-Fi in every room ; signal booster ; improve coverage ; Wi-Fi guarantee
+kept: Wi-Fi ; extras ; shop ; equipment ; home network ; help ; my contract
+form: {y} = room, floor, name of the device ; {n} = number of devices, size of the home
+then: order now ; add ; continue ; confirm order
+done: your Wi-Fi extender is on its way ; plug it in halfway between the router and the room ; the extender has been added to your contract ; delivery in two to four days
+not: upgrade speed ; order a new router ; book a technician ; guest network ; restart router ; return equipment
