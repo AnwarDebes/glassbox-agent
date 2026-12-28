@@ -325,6 +325,10 @@ async def main():
         row = await panel.inner_text("#facts .item")
         check("memory: a secret needs its site, is hidden in the list, and one click forgets it", need_site == 0 and "hunter-two" not in row and "127.0.0.1" in row, (need_site, row))
         await panel.dispatch_event("#facts [data-do=del]", "click")
+        for _ in range(40):
+            if not await sw.evaluate("() => E.facts.length"):
+                break
+            await asyncio.sleep(0.05)
         check("memory is empty again after Forget", await sw.evaluate("() => E.facts.length") == 0)
         await panel.dispatch_event(".views [data-view=settings]", "click")
         await panel.dispatch_event("#rail [data-p=bypass]", "click")
