@@ -120,10 +120,12 @@
     // the strip about cookies is only in the way of what lies under it: a menu that has slid over the button is no cookie question
     const c = gbxCookieBox(); if (!c || c.el.contains(t)) return ''; let own = false; for (let x = e; x; x = x.parentElement || (x.getRootNode && x.getRootNode().host) || null) if (x === c.el) { own = true; break; } const q = c.el.getBoundingClientRect(), z = t.getBoundingClientRect(), meets = q.left < z.right && q.right > z.left && q.top < z.bottom && q.bottom > z.top; return own || meets || q.height > innerHeight * 0.55 ? 'cookies' : ''; };
   // Before real typing: the field has the cursor and what it holds is selected, so typing replaces it.
-  globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; let el = r.el; const at = el.getBoundingClientRect();
+  globalThis.gbxSelectIn = id => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r) return false; let el = r.el; const at = el.getBoundingClientRect(); if (el.isConnected) r.at = {left: at.left, top: at.top, right: at.right, bottom: at.bottom, width: at.width, height: at.height, x: at.x, y: at.y};
     if (document.activeElement !== el) { el.focus({preventScroll: true}); const x = globalThis.gbxSameField ? gbxSameField(el, at) : el; if (x && x !== el) { el = r.el = x; if (document.activeElement !== el) el.focus({preventScroll: true}); } }
     if (el.isContentEditable) document.execCommand('selectAll', false, null); else if (el.select) el.select();
     return (el.getRootNode().activeElement || document.activeElement) === el; };
+  // Some pages draw a field anew with every change, and the rest of what is typed is lost. Then the new field is taken, with all it holds selected; true when it has to be written once more, all at once.
+  globalThis.gbxRedrawn = (id, v) => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; if (!r || !r.at || r.el.isConnected || !globalThis.gbxSameField) return false; const x = gbxSameField(r.el, r.at); if (!x || x === r.el || !x.isConnected || !('value' in x)) return false; r.el = x; if (v !== undefined && String(x.value) === v) return false; if (document.activeElement !== x) x.focus({preventScroll: true}); if (x.select) x.select(); return true; };
   globalThis.gbxHolds = (id, v) => { const r = globalThis.__gbxScanEls && __gbxScanEls[id]; return !r || !r.el.isConnected || !('value' in r.el) || String(r.el.value) === v; };
   // A misspelt word in the name asked for is read as the closest word on the page, when nothing matched as written.
   const near = (a, b) => { const lim = a.length >= 8 ? 2 : a.length >= 5 ? 1 : 0; if (!lim || Math.abs(a.length - b.length) > lim) return 99;

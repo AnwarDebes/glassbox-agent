@@ -6,7 +6,7 @@ https://books.toscrape.com/ | What is the cheapest travel book and is it in stoc
 https://books.toscrape.com/ | How many mystery books are there? | =32
 https://httpbin.org/forms/post | Order a large pizza with bacon and onion for Aiko Tan, phone 555 0142, e-mail aiko@example.com, delivery at 19:30. Tell them to ring the bell twice | @"custname": "Aiko Tan", @"size": "large", @"bacon", @"onion", @"delivery": "19:30", @ring the bell twice
 https://quotes.toscrape.com/ | Show me the quotes about love | =It is better to be hated
-https://practicesoftwaretesting.com/ | Add two of the Combination Pliers to the cart | @2
+https://practicesoftwaretesting.com/ | Add two of the Bolt Cutters to the cart | #[data-test="cart-quantity"]:has-text("2")
 https://automationexercise.com/ | Search for blue top and tell me the price | =500
 https://demoblaze.com/ | Which is the cheapest laptop? | =700
 https://the-internet.herokuapp.com/tables | Who owes the most and what is the e-mail address of Jason Doe? | =Doe, =jdoe@hotmail.com

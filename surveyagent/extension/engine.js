@@ -336,7 +336,9 @@ async function permit(t, cat, text, watch, o = {}) {
   return false;
 }
 // A page is there when its own words are there. Many websites go on loading counters and advertisements for ten seconds and more: that is not waited for.
-const NAVS = new Map(); chrome.webNavigation.onBeforeNavigate.addListener(d => { if (!d.frameId) NAVS.set(d.tabId, {before: Date.now(), at: 0}); }); chrome.webNavigation.onCommitted.addListener(d => { if (!d.frameId) NAVS.set(d.tabId, {...(NAVS.get(d.tabId) || {}), at: Date.now()}); }); chrome.tabs.onRemoved.addListener(id => NAVS.delete(id));
+const NAVS = new Map(); chrome.webNavigation.onBeforeNavigate.addListener(d => { if (!d.frameId) NAVS.set(d.tabId, {before: Date.now(), at: 0}); }); chrome.webNavigation.onCommitted.addListener(d => { if (!d.frameId) NAVS.set(d.tabId, {...(NAVS.get(d.tabId) || {}), at: Date.now()}); }); chrome.webNavigation.onErrorOccurred.addListener(d => { if (!d.frameId && NAVS.has(d.tabId)) NAVS.get(d.tabId).at = Date.now(); }); chrome.tabs.onRemoved.addListener(id => NAVS.delete(id));
+// a new page was called, and its first word has not come yet (a slow website)
+const underWay = tabId => { const n = NAVS.get(tabId); return !!n && n.before > (n.at || 0) && Date.now() - n.before < 12000; };
 async function wordsThere(tabId) { const n = NAVS.get(tabId); if (!n || !n.at || n.at < (n.before || 0) || Date.now() - n.at < 900) return false; const r = await chrome.scripting.executeScript({target: {tabId}, func: () => document.readyState !== 'loading' && !!document.body && document.body.innerText.trim().length > 200}).then(r => r[0].result).catch(() => false); return r === true; }
 async function settle(tabId, first = 0) {
   if (first) await sleep(first);
@@ -491,9 +493,12 @@ async function realDo(t, step, r) {
   if (d.do === 'clear') return;
   const v = String(step.value == null ? '' : step.value);
   const keys = async () => { for (const ch of v) { if (t.stopAsked) throw STOP; await realKey(id, ch); if (t.mode === 'human') await sleep(35); } }, holds = () => inPage((i, x) => gbxHolds(i, x), [d.id, v]).catch(() => true);
-  if (v.length > 200 || /[\n\r]/.test(v)) await cdp(id, 'Input.insertText', {text: v});
+  const anew = x => inPage((i, x) => !!(globalThis.gbxRedrawn && gbxRedrawn(i, x)), [d.id, x]).catch(() => false);
+  if (v && await anew()) await cdp(id, 'Input.insertText', {text: v});
+  else if (v.length > 200 || /[\n\r]/.test(v)) await cdp(id, 'Input.insertText', {text: v});
   else if (t.mode !== 'fast' || v.length < 4) await keys();
   else { await cdp(id, 'Input.insertText', {text: v.slice(0, -1)}); await realKey(id, v.slice(-1)); if (!await holds() && await inPage(i => gbxSelectIn(i), [d.id])) { await realKey(id, 'Backspace'); await keys(); } }
+  if (v && v.length < 200 && await anew(v)) await cdp(id, 'Input.insertText', {text: v});
   if (!await holds()) r.entry.note = 'The field changed what was typed.';
   if (step.enter) await realKey(id, 'Enter');
 }
