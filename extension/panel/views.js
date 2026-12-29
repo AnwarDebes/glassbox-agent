@@ -18,7 +18,7 @@ VIEWS.inbox = () => {
 $('view-inbox').addEventListener('click', e => {
   const b = e.target.closest('[data-do]'); if (!b) return; const a = b.dataset.do, app = b.closest('[data-app]'), msg = b.closest('[data-msg]');
   if (a === 'open') { show('tasks'); const t = E.inbox.find(m => m.id === msg.dataset.msg).taskId, row = document.querySelector(`#tasks [data-id="${t}"]`); if (row) { const d = row.closest('details'); if (d) d.open = true; row.scrollIntoView({block: 'center'}); } }
-  else if (a === 'appAnswer') { const x = E.apps.find(y => y.id === app.dataset.app), keep = app.querySelector('[data-keepall]').checked; E.call(a, x.id, x.asks.map((f, i) => ({q: f.q, key: f.key, part: f.part, a: app.querySelector(`[data-field="${i}"]`).value, keep}))); }
+  else if (a === 'appAnswer') { const x = E.apps.find(y => y.id === app.dataset.app), keep = app.querySelector('[data-keepall]').checked; E.call(a, x.id, x.asks.map((f, i) => ({q: f.q, key: f.key, part: f.part, a: valueOf(app, i), keep}))); }
   else if (app) E.call(a, app.dataset.app); else E.call(a, ...(msg ? [msg.dataset.msg] : []));
 });
 

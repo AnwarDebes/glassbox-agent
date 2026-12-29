@@ -31,7 +31,7 @@
 
   // ---- the facts as one background
   const first = (...l) => l.find(x => x) || '';
-  globalThis.gbxProfile = facts => {
+  globalThis.gbxProfile = facts => { facts = (facts || []).map(f => f && !f.kind && /^e-?\s?(?:mail|post)(?:[\s-]?(?:address|adresse?))?$/i.test(String(f.key || '').trim()) && f.key !== 'email' ? {...f, key: 'email'} : f);
     const b = {}, p = {basics: b, summary: '', work: [], education: [], skills: [], languages: [], certificates: [], projects: [], volunteer: [], references: [], interests: [], answers: []};
     for (const f of facts) { if (f.secret || (f.site && !f.kind)) continue;
       const list = {work: 'work', education: 'education', skill: 'skills', language: 'languages', certificate: 'certificates', project: 'projects', volunteer: 'volunteer', reference: 'references', interest: 'interests', answer: 'answers'}[f.kind];

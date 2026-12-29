@@ -16,7 +16,9 @@ Most runners take a part of a name to run only those cases, and `-v` to show wha
 | `run_daily.py` | 601 everyday orders on small pages that show nothing of what they do: mail, feed, shop, tickets, settings, calendar, hotels, flights, calculators, sliders, boards, sheets, folders, a city's park pages, a dashboard with boxes, a price that moves, a German page. A check that starts with `==` wants exactly that answer |
 | `run_kinds.py` | 411 orders for whole small websites that were built by people who had never seen the agent: a bank, a board, a calendar, a cinema, a clinic, food in Spanish and in English, a forum, a house, a player and more (`kinds/`) |
 | `run_many.py` | the same few tasks said in 74 ways |
-| `run_rounds.py` | 19 ways through surveys: page after page to the end, and from one survey to the next with each finished tab closed |
+| `run_random.py` | random surveys: other looks, kinds of questions and wordings every time, on a server that refuses a page with an answer missing. Counts how many are complete and how many facts about the person were answered wrongly; `paid` lets a person answer what nobody has told |
+| `run_card.py` | surveys that pay, answered by a person in the panel: one press for each choice, and it goes on by itself |
+| `run_rounds.py` | 25 ways through surveys: page after page to the end, and from one survey to the next with each finished tab closed |
 | `run_world.py` | one small app and the same eight orders in 29 languages, page and order in the same language |
 | `run_town.py` | a town of practice websites: the task finds the right one by itself, compares shops, collects jobs from two boards, signs in, makes an account, takes the code from the mailbox |
 | `run_several.py` | one of several: the cheapest, the oldest, the second, the one with the attachment |
@@ -29,6 +31,7 @@ Most runners take a part of a name to run only those cases, and `-v` to show wha
 | `run_live.py` | real websites, reading only. It leaves your computer, so it runs only when you start it with `--yes` |
 | `run_web.py` | orders on real websites: shops and forms that were made for practice, Wikipedia, GitHub, the weather, a university (`web/orders.txt`). Only reading and practice pages. Facts change, so a line can need a new answer |
 | `intent_test.cjs`, `talk_test.cjs`, `plain_test.cjs`, `when_test.cjs`, `address_test.cjs` | how sentences are understood |
+| `canon_test.cjs` | what somebody has told about themselves is found again in other words, in other languages and with other choices, and questions that look alike but mean something else are left alone |
 | `say_test.cjs` | the readers for handwork, sheets, letters, tools, amounts, moments, free times, terminals, folders, filters and the form of an answer, what saved pages answer, and sentences these readers must leave alone (`say/*.txt`) |
 | `phrases_test.cjs` | what people say in a shop, in a forum, to a player, to a bank, and plain talk that means an order; shop orders in nine languages |
 | `tally_test.cjs` | questions about whole lists |

@@ -18,7 +18,7 @@ function morphKids(a, b) {
   while (at) { const x = at.nextSibling; at.remove(); at = x; }
 }
 function morphNode(m, n) {
-  for (const {name, value} of [...n.attributes]) if (m.getAttribute(name) !== value && !(name === 'open' && m.dataset.mine)) m.setAttribute(name, value);
+  for (const {name, value} of [...n.attributes]) if (m.getAttribute(name) !== value && !(name === 'open' && m.dataset.mine) && !(name === 'aria-pressed' && m.dataset.pick !== undefined)) m.setAttribute(name, value);
   for (const {name} of [...m.attributes]) if (!n.hasAttribute(name) && name !== 'open' && name !== 'data-mine') m.removeAttribute(name);
   if (/^(?:INPUT|TEXTAREA|SELECT)$/.test(m.nodeName)) {
     if (m === document.activeElement || m.dataset.keep !== undefined) return;  // what a person is writing stays theirs
@@ -26,6 +26,8 @@ function morphNode(m, n) {
   }
   morphKids(m, n);
 }
+// what somebody has put into field i of a card
+const valueOf = (box, i) => { const e = box.querySelector(`[data-field="${i}"]`); return !e ? '' : e.matches('.pick') ? [...e.querySelectorAll('[data-pick][aria-pressed=true]')].map(b => b.textContent).join('; ') : e.value; };
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details')) e.target.dataset.mine = '1'; }, true);
 
 // ---------------------------------------------------------------- the rail: twelve states from "ask me first" to "no limits"
@@ -98,10 +100,11 @@ const stepLine = (s, i) => `<li data-k="s${i}" class="${s.state === 'todo' ? '' 
 
 // what it needs from the person: a yes, a choice, answers, or a hand on the page
 const btn = (a, name, c = '') => `<button type="button" class="${c}" data-act="${a}">${esc(name)}</button>`;
-const field = (f, i) => { const id = `data-field="${i}" data-keep`, opts = f.options || []; return `<label>${esc(f.q)}${f.why ? ` <small>${esc(f.why)}</small>` : ''}${opts.length ? `<select ${id}><option value=""></option>${opts.map(o => `<option>${esc(o.text || o.label || o)}</option>`).join('')}</select>` : f.kind === 'area' ? `<textarea ${id} rows="3"></textarea>` : `<input ${id} type="${f.part ? 'password' : /^(?:date|number|email|tel)$/.test(f.type) ? f.type : 'text'}">`}</label>`; };
+const optSaid = o => String(o.text || o.label || o), pills = f => { const l = f.options || []; return l.length > 0 && (f.kind === 'checks' || l.length < 12) && l.every(o => optSaid(o).length < 90); };
+const field = (f, i) => { const id = `data-field="${i}" data-keep`, opts = f.options || []; if (pills(f)) return `<fieldset class="pick" data-field="${i}"${f.kind === 'checks' ? ' data-many' : ''}><legend>${esc(f.q)}${f.why ? ` <small>${esc(f.why)}</small>` : ''}</legend><div>${opts.map(o => `<button type="button" data-pick data-keep aria-pressed="false">${esc(optSaid(o))}</button>`).join('')}</div></fieldset>`; return `<label>${esc(f.q)}${f.why ? ` <small>${esc(f.why)}</small>` : ''}${opts.length ? `<select ${id}><option value=""></option>${opts.map(o => `<option>${esc(o.text || o.label || o)}</option>`).join('')}</select>` : f.kind === 'area' ? `<textarea ${id} rows="3"></textarea>` : `<input ${id} type="${f.part ? 'password' : /^(?:date|number|email|tel)$/.test(f.type) ? f.type : 'text'}">`}</label>`; };
 function askBox(t) {
   if (t.ask) return `<div class="ask"><p>May I ${esc(t.ask.text[0].toLowerCase() + t.ask.text.slice(1))}?</p>${t.ask.why || t.ask.detail ? `<p class="more">${esc([t.ask.why, t.ask.detail].filter(Boolean).join('. '))}</p>` : ''}<div class="tools">${btn('once', 'Yes', 'main')}${btn('always', 'Yes, for this whole task')}${btn('deny', 'No, stop', 'danger')}</div>${GBX_ACTS[t.ask.cat] ? `<div class="tools"><button type="button" class="plain" data-act="never" data-cat="${t.ask.cat}">Never ask me about this again</button></div>` : ''}</div>`;
-  const c = t.choice; if (c) return `<div class="ask"><p>${esc(c.title)}</p>${c.about || c.detail ? `<p class="more">${esc([c.about, c.detail].filter(Boolean).join('. '))}</p>` : ''}${c.sheet && c.sheet.length ? `<dl>${c.sheet.map(x => `<dt>${esc(x.q)}</dt><dd>${esc([].concat(x.v).join(', '))}</dd>`).join('')}</dl>` : ''}${c.files ? `<div class="tools">${Object.values(c.files).filter(Boolean).map(f => `<button type="button" data-file="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</div>` : ''}
+  const c = t.choice; if (c) return `<div class="ask" data-k="ask${(c.fields || []).map(f => f.q).join('|').length}-${[...(c.fields || []).map(f => f.q).join('|') + c.title].reduce((n, x) => (n * 31 + x.charCodeAt(0)) % 1e9, 7)}"><p>${esc(c.title)}</p>${c.about || c.detail ? `<p class="more">${esc([c.about, c.detail].filter(Boolean).join('. '))}</p>` : ''}${c.sheet && c.sheet.length ? `<dl>${c.sheet.map(x => `<dt>${esc(x.q)}</dt><dd>${esc([].concat(x.v).join(', '))}</dd>`).join('')}</dl>` : ''}${c.files ? `<div class="tools">${Object.values(c.files).filter(Boolean).map(f => `<button type="button" data-file="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</div>` : ''}
     ${c.fields ? c.fields.map(field).join('') + '<label class="check"><input type="checkbox" data-keepall data-keep checked> <span>Remember my answers</span></label>' : ''}<div class="tools ${c.options.some(o => o.length > 26) || c.options.length > 4 ? 'stack' : ''}">${c.options.map((o, i) => `<button type="button" class="${i || !c.fields ? '' : 'main'}" data-act="${c.fields && !i ? 'answers' : 'choose'}" data-name="${esc(o)}">${esc(o)}</button>`).join('')}${c.fields ? '' : btn('stop', 'None of these, stop', 'danger')}</div></div>`;
   if (t.need) return `<div class="ask"><p>${esc(t.need[0].toUpperCase() + t.need.slice(1))}.</p><div class="tools">${btn('resume', 'Continue', 'main')}${btn('stop', 'Stop', 'danger')}</div></div>`;
   return '';
@@ -133,13 +136,16 @@ setInterval(() => document.querySelectorAll('.clock').forEach(c => { c.textConte
 
 const save = (name, body, type = 'text/html') => { const a = document.createElement('a'); a.href = URL.createObjectURL(body instanceof Blob ? body : new Blob([body], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
 const saveFile = async id => { const f = await E.call('fileData', id); if (!f) return say('This file is no longer kept'); const b = atob(f.b64); save(f.name, new Blob([Uint8Array.from(b, c => c.charCodeAt(0))], {type: f.type})); };
+let goSoon = 0;
 document.addEventListener('click', e => {
+  const pk = e.target.closest('[data-pick]'); if (pk) { const set = pk.closest('.pick'), ask = set.closest('.ask'), many = set.dataset.many !== undefined, on = pk.getAttribute('aria-pressed') !== 'true'; if (!many) set.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', 'false')); pk.setAttribute('aria-pressed', String(on || !many)); clearTimeout(goSoon);
+    const all = [...ask.querySelectorAll('[data-field]')], go = ask.querySelector('[data-act=answers]'); if (go && all.every(x => x.matches('.pick') && x.dataset.many === undefined && x.querySelector('[aria-pressed=true]'))) goSoon = setTimeout(() => { if (go.isConnected) go.click(); }, all.length > 1 ? 700 : 250); return; }
   const file = e.target.closest('[data-file]'); if (file) return saveFile(file.dataset.file); if (e.target.closest('[data-more]')) { more += 40; return drawTasks(); }
   const b = e.target.closest('[data-act]'), box = b && b.closest('[data-id]'), t = box && E.tasks.find(x => x.id === box.dataset.id); if (!t) return; const a = b.dataset.act, ask = b.closest('.ask');
   if (['once', 'always', 'deny'].includes(a)) E.call('answer', t.id, a);
   else if (a === 'never') { E.call('set', {grid: {...E.set.grid, [b.dataset.cat]: 'allow'}}); E.call('answer', t.id, 'always'); }
   else if (a === 'choose') E.call('choose', t.id, b.dataset.name);
-  else if (a === 'answers') { const keep = ask.querySelector('[data-keepall]').checked; E.call('choose', t.id, {answers: t.choice.fields.map((f, i) => ({q: f.q, key: f.key, part: f.part, a: ask.querySelector(`[data-field="${i}"]`).value, keep}))}); }
+  else if (a === 'answers') { const keep = ask.querySelector('[data-keepall]').checked; E.call('choose', t.id, {answers: t.choice.fields.map((f, i) => ({q: f.q, key: f.key, part: f.part, a: valueOf(ask, i), keep}))}); }
   else if (a === 'resume' || a === 'stop' || a === 'remove') E.call(a, t.id);
   else if (a === 'pause' || a === 'go') E.call('pause', t.id, a === 'pause');
   else if (a === 'takeup') E.call('takeUp', t.id);
@@ -187,6 +193,11 @@ $('file').onchange = async () => { const l = await takeFiles([...$('file').files
 $('composer').addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
 $('composer').addEventListener('drop', async e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); given.push(...await takeFiles([...e.dataTransfer.files])); drawGiven(); });
 $('given').onclick = e => { const b = e.target.closest('[data-drop]'); if (b) { given = given.filter(d => d.id !== b.dataset.drop); E.call('delDoc', b.dataset.drop); drawGiven(); } };
+// on a profile page and on a page with surveys: the order one would write there, as a button that runs it
+const QUICK = [[/profil|account|konto|my.?page|min.?side/i, 'Learn my profile from this page'], [/survey|unders(?:\u00f8|%C3%B8|o)k|umfrage|encuesta|questionnaire|quiz|mobrog|lifepoints|confirmit|decipher/i, 'Start a survey and answer it until it is finished']];
+async function drawQuick() { const [tab] = await chrome.tabs.query({active: true, lastFocusedWindow: true}).catch(() => []), s = tab ? (tab.title || '') + ' ' + (tab.url || '') : ''; morph($('quick'), QUICK.map(([rx, n], i) => rx.test(s) ? `<button type="button" data-q="${i}">${esc(n)}</button>` : '').join('')); }
+$('quick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { $('cmd').value = QUICK[+b.dataset.q][1]; drawPlan(); $('composer').requestSubmit(); } });
+chrome.tabs.onActivated.addListener(drawQuick); chrome.tabs.onUpdated.addListener((id, c) => { if (c.title || c.url || c.status === 'complete') drawQuick(); }); drawQuick();
 $('examples').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { $('cmd').value = EXAMPLES[+b.dataset.i]; drawPlan(); drawExamples(); $('cmd').focus(); } });
 function look() { const r = document.documentElement; if (E.set.look && E.set.look !== 'auto') r.dataset.look = E.set.look; else delete r.dataset.look; if (E.set.size && E.set.size !== 'normal') r.dataset.size = E.set.size; else delete r.dataset.size; document.body.classList.toggle('norules', E.set.showRules === false); }
 function news() { const n = (VIEWS.count ? VIEWS.count() : 0), b = $('news'); b.hidden = !n; b.textContent = n || ''; }

@@ -62,7 +62,7 @@
     const send = own.send || (best && best[1]) || (alone.length === 1 ? alone[0] : null), next = own.next || (send ? null : going) || null; return {...own, send: next && own.next && !own.send && form.step && form.step.n < form.step.of ? null : send === next ? null : send, next}; };
 
   globalThis.gbxApplyButtons = form => {
-    const l = form.buttons.filter(b => !b.nav && !b.filter), score = (b, rx) => rx.test(b.text) ? (b.off ? 1 : 4) + (b.submit ? 2 : 0) + (b.inForm ? 1 : 0) + (b.main ? 1 : 0) - (b.link ? 1.5 : 0) : 0;
+    const l = form.buttons.filter(b => !b.nav && !b.filter), score = (b, rx) => rx.test(b.text) || (rx === NEXT && form.survey && b.main && /^[\s>\u00bb\u203a\u2192\u276f\u2794\u279c]+$/.test(b.text)) ? (b.off ? 1 : 4) + (b.submit ? 2 : 0) + (b.inForm ? 1 : 0) + (b.main ? 1 : 0) - (b.link ? 1.5 : 0) : 0;
     const best = (rx, skip) => l.map(b => [NEVER.test(b.text) || (skip && skip(b)) ? 0 : score(b, rx), b]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || null;
     let next = best(NEXT), send = best(SEND), confirm = form.dialog ? best(YES) : null; const guest = l.find(b => GUEST.test(b.text) && !SOCIAL.test(b.text)) || null;
     if (!next && !send) next = best(PASS);  // a question that may be left out

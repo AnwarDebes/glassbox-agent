@@ -29,6 +29,11 @@ one wants an e-mail address nobody has told: left open, on with the next|rounds.
 the same without limits|rounds.html#mail|keep doing surveys|0|bypass|mail
 in a shop nothing is bought by it|rounds.html#shop|continue||bypass|shop
 in a shop nothing is bought by it, more words|rounds.html#shop|keep going until it is finished||bypass|shop
+the user's own order, from the start link through two companies|panel.html?p=home|start a survey and continue to answer it until finish|panel|bypass|panel
+continue on a page with nothing but its button|panel.html?p=s&ID=5|answer the survey and continue until it finishes|panel|bypass|panel
+continue in the middle|panel.html?p=router&ID=5|continue and never stop until you finish|panel|bypass|panel
+the same, careful|panel.html?p=router&ID=5|continue|panel|careful|panel
+a survey page that is broken says so|panel.html?p=s|continue the survey||bypass|dead
 somebody pays: the answers are the person's|rounds.html#paid|keep doing surveys|0 1|bypass|paid"""
 
 
@@ -44,7 +49,10 @@ async def main():
             name, where, order, want, limits, how = line.split("|")
             page, tab = await rig.tab(f"{base}/{where.split('#')[0]}{'' if '?' in where else '?' + str(abs(hash(name)))}{'#' + where.split('#')[1] if '#' in where else ''}")
             await page.evaluate("() => { localStorage.clear(); }")
-            await page.reload()
+            if how in ("panel", "dead"):
+                await page.goto(f"{base}/{where}")
+            else:
+                await page.reload()
             await page.wait_for_timeout(200)
             if how == "inside":  # a survey that was opened from the list is in front
                 async with rig.ctx.expect_page() as p:
@@ -52,10 +60,22 @@ async def main():
                 await (await p.value).wait_for_load_state()
                 tab = await rig.js("async u => (await chrome.tabs.query({})).find(t => t.url.includes(u)).id", "rounds_s.html")
             try:
-                x = await asyncio.wait_for(rig.js(RUN, [order, tab, limits, how == "paid"]), 100)
+                x = await asyncio.wait_for(rig.js(RUN, [order, tab, limits, how in ("paid", "panel")]), 100)
             except Exception as e:
                 x = {"status": "no end", "why": repr(e)[:90], "ms": 0, "check": "", "asked": [], "out": "", "log": await rig.js("() => E.tasks[0] ? E.tasks[0].log.map(l => [l.t, l.what, l.text, l.label].filter(Boolean).join(' ')) : []")}
                 await rig.js("() => E.tasks.forEach(t => t.ended || E.stop(t))")
+            if how in ("panel", "dead"):
+                P = [p for p in rig.ctx.pages if "panel.html" in p.url]
+                done = json.loads(await P[-1].evaluate("() => localStorage.panel || '{}'"))
+                wrong = [w for w, no in ([("not finished", not done.get("done")), ("a hidden field was filled in", (done.get("A") or {}).get("trap")), ("an answer is missing", len(done.get("A") or {}) < 8), ("status " + x["status"], x["status"] != "done")] if how == "panel" else [("it does not say what is wrong", "SE-03" not in x["why"] and "proper information" not in x["why"]), ("it opened the page again", len(P) != 1), ("it tries again later", await rig.js("() => (E.tasks[0].later || []).some(y => y.n < 5)"))]) if no]
+                bad += bool(wrong)
+                print(("NO  " if wrong else "OK  ") + f"{x['ms'] / 1000:.1f} s  {name}: {order[:60]}" + (f"  -> {', '.join(wrong)} | {str(x['why'])[:200]}" if wrong else ""), flush=True)
+                if V or wrong:
+                    for z in x["log"][:40]:
+                        print("        ", str(z)[:170])
+                for p in rig.ctx.pages[1:]:
+                    await p.close()
+                continue
             left = [p for p in rig.ctx.pages if "rounds" in p.url]
             did = json.loads(await left[0].evaluate("() => localStorage.done || '[]'")) if left else []
             got = " ".join(str(d["i"]) for d in did)
@@ -69,6 +89,21 @@ async def main():
                     print("        ", str(z)[:170])
             for p in rig.ctx.pages[1:]:
                 await p.close()
+        if not A or any("profile" in a for a in A):  # what somebody has told once is not asked again, in whatever words
+            L.append("profile")
+            page, tab = await rig.tab(f"{base}/myprofile.html")
+            await page.wait_for_timeout(200)
+            x = await asyncio.wait_for(rig.js(RUN.replace("globalThis.asked_ = [];", "globalThis.asked_ = []; E.facts = [];"), ["Learn my profile from this page", tab, "bypass", True]), 60)
+            have = await rig.js("() => E.facts.map(f => f.kind ? f.data.q + '=' + f.data.a : f.key + '=' + f.value)")
+            page, tab = await rig.tab(f"{base}/panel.html?p=home")
+            await page.evaluate("() => localStorage.clear()")
+            y = await asyncio.wait_for(rig.js(RUN, ["Start a survey and answer it until it is finished", tab, "bypass", True]), 90)
+            done = json.loads(await [p for p in rig.ctx.pages if "panel.html" in p.url][-1].evaluate("() => localStorage.panel || '{}'"))
+            got = done.get("A") or {}
+            want = {"Hvilket \u00e5r er du f\u00f8dt?": "1995", "Er du ...?": "Kvinne", "Inkludert deg selv, hvor mange personer er dere i husstanden?": "3 personer", "Hva er din sivilstatus?": "Samboende", "Hvilken bransje arbeider du i?": "Undervisning og utdanning", "Har du bil?": "Ja"}
+            wrong = [w for w, no in [(f"only {len(have)} things learned", len(have) < 13), ("the survey is not finished", not done.get("done")), ("wrong: " + "; ".join(f"{k}: {got.get(k)}" for k, v in want.items() if got.get(k) != v), any(got.get(k) != v for k, v in want.items())), (f"asked {len(y['asked'])} things", len(y["asked"]) > 6)] if no]
+            bad += bool(wrong)
+            print(("NO  " if wrong else "OK  ") + "learn my profile, then a survey: only what nobody has told is asked" + (f"  -> {', '.join(wrong)} | {x['why'][:120]} | {y['why'][:120]}" if wrong else ""), flush=True)
         await rig.stop()
     print(f"{len(L) - bad}/{len(L)}")
     srv.shutdown()
