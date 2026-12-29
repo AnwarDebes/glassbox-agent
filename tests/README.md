@@ -16,6 +16,7 @@ Most runners take a part of a name to run only those cases, and `-v` to show wha
 | `run_daily.py` | 601 everyday orders on small pages that show nothing of what they do: mail, feed, shop, tickets, settings, calendar, hotels, flights, calculators, sliders, boards, sheets, folders, a city's park pages, a dashboard with boxes, a price that moves, a German page. A check that starts with `==` wants exactly that answer |
 | `run_kinds.py` | 411 orders for whole small websites that were built by people who had never seen the agent: a bank, a board, a calendar, a cinema, a clinic, food in Spanish and in English, a forum, a house, a player and more (`kinds/`) |
 | `run_many.py` | the same few tasks said in 74 ways |
+| `run_rounds.py` | 19 ways through surveys: page after page to the end, and from one survey to the next with each finished tab closed |
 | `run_world.py` | one small app and the same eight orders in 29 languages, page and order in the same language |
 | `run_town.py` | a town of practice websites: the task finds the right one by itself, compares shops, collects jobs from two boards, signs in, makes an account, takes the code from the mailbox |
 | `run_several.py` | one of several: the cheapest, the oldest, the second, the one with the attachment |

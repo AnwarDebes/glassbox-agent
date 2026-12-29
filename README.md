@@ -33,6 +33,7 @@ It needs Chrome 120 or newer. Edge, Brave and other browsers built on Chromium l
 | Tables, folders, boxes | `Put 42 into B7`, `Open minutes.docx in Documents/2025`, `Move the Weather box below Useful links` |
 | Search and choose | `Find a flight from Lima to Quito on 3 May for two`, `Show only hotels with free breakfast under 100 euros`, `Find the cheapest kettle` |
 | Get in | `Log in`, `Make an account here`. Codes and links are fetched from your mailbox if you allow it |
+| Surveys, one after another | `Continue`, `Keep going until it is finished`, `Keep doing surveys: when one is finished, go to the next one and close the old tab` |
 | Go through a list | `Open every lamp, note the price and tell me which one is the cheapest`, `For each ticket, open it, set the priority to Low and save`, `Click Next. Read the title. Repeat 500 times` |
 | Later and again | `Every morning at 8, read me the headlines`, `Tell me when this page changes` |
 

@@ -71,6 +71,16 @@ to be the same: a Japanese order fills in a French form, with the date written t
 Some websites ask in a small window of the browser itself: "Please type DELETE", "New name?", or a user name and a password. The agent answers those as well, with what your order says
 or with a login you saved.
 
+## Surveys and questionnaires
+
+* `Continue`, `Keep going`, `Continue the survey until it is finished`: it answers page after page and presses Start, Next and Submit until the page says that it is over.
+* `Keep doing surveys`, `Do all the surveys on this page`, `Do 5 surveys, one after another`: it opens the first survey of the list, goes through it, closes its tab, takes the next one, and stops when none is left. Start it on the page with the list, or in a survey that you opened from there.
+* What Memory knows is used. What it does not know gets a neutral answer ("Neither agree nor disagree", "Other", "Prefer not to say"), and the report lists every such answer. With `Answer the survey` in **Careful** it asks you instead, on one card for each page.
+* A name, an e-mail address or a birth date is never made up. A survey that insists on one stays open for you, and the next one begins. Put them under Memory and it can fill them in.
+* Where somebody pays for the answers, only yours count: it fills in what Memory holds and asks you the rest. Made-up answers would cheat the people who pay for them. What you answer there is kept for the next survey, if you leave the tick on.
+* It never buys anything and never makes an account on this way. On a checkout or a sign-up page `Continue` is one press, nothing more.
+* A check that you are human is yours to do, as everywhere.
+
 ## Speed
 
 * **Fast** is the default. Nothing is drawn, nothing waits longer than the page needs.
