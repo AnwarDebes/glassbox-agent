@@ -37,7 +37,7 @@ It needs Chrome 120 or newer. Edge, Brave and other browsers built on Chromium l
 | Go through a list | `Open every lamp, note the price and tell me which one is the cheapest`, `For each ticket, open it, set the priority to Low and save`, `Click Next. Read the title. Repeat 500 times` |
 | Later and again | `Every morning at 8, read me the headlines`, `Tell me when this page changes` |
 
-The page you have open comes first. A question about your own things never goes to a search engine. For plain facts it asks Wikipedia, for anything else it searches the web.
+The page you have open comes first. A question about your own things never goes to a search engine. For plain facts it asks Wikidata and Wikipedia, for anything else it searches the web.
 It asks for a website only when it cannot tell which one you mean. It works on pages in many languages and understands
 orders in them too: 29 were tested with orders, 33 with questions. [The guide](docs/GUIDE.md) shows more.
 

@@ -30,7 +30,7 @@ An order can be meant for the page that is open, for another website, or for the
 3. It is about something of one's own ("What was my vitamin D value?"): the open page, and never a search engine. No search engine knows it, and it is none of its business.
 4. It is the weather, a sum, a measure or an exchange rate: there are skills for these.
 5. The open page is a shop, a tool or an account, or its words fit the order: the open page.
-6. A plain fact about something that has a name: the article in Wikipedia, in the language of the question.
+6. A plain fact about something that has a name: the exact value in Wikidata, the open database behind Wikipedia, when the question is in English and names one of about 90 kinds of facts (height, founder, capital, age ...). "The longest river in Norway" goes to the ranked list. Everything else: the article in Wikipedia, in the language of the question.
 7. Otherwise a short look round on the open page, only through links that speak of it, and then a web search. A search engine that wants to see a human is left for the next one.
 
 While it looks round, the agent does not follow links to other websites, and it does not wait for the last advertisement to load: a page is there when its own words are there.

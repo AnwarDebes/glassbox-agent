@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Glassbox Agent",
-  "version": "5.0.4",
+  "version": "5.0.5",
   "description": "Does tasks in your browser from plain words. No language model, no server: every choice is a rule you can read.",
   "minimum_chrome_version": "120",
   "permissions": [
