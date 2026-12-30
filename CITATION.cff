@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Debes"
     given-names: "Anwar"
-version: 5.0.6
-date-released: 2026-12-28
+version: 5.0.7
+date-released: 2026-12-30
 license: MIT
 repository-code: "https://github.com/AnwarDebes/glassbox-agent"
 keywords:

@@ -123,6 +123,20 @@ async def main():
         check(f"the browser is closed after {was} clicks and opened again: the work goes on by itself to the end", r and r["taken"] >= 1 and r["count"] >= 120, (was, r, cart, await rig.js("() => E.tasks.map(t => [t.status, t.why, t.count, t.taken, JSON.stringify(t.log.slice(-6))])")))
         check("memory, plans, settings and alarms are all still there", kept == [["Ada"], 1, False] and "plan" in al and "beat" in al, (kept, al))
 
+        # ---- a survey that was open when the browser was closed is not opened a second time: its address is good for one visit
+        await rig.js(RESET, [])
+        page, tid = await rig.tab(base + "/index.html")
+        await rig.js("id => { API.run('Click Add to cart next to Blue Mug. Repeat 200 times', {tabId: id, perm: 'bypass'}); E.tasks[0].text = 'Start a survey and answer it until it is finished'; E.tasks[0].forPay = true; }", tid)
+        await rig.until("() => E.tasks[0].count > 10", 30)
+        await asyncio.sleep(3.2)
+        folder, rig.mine = rig.folder, False
+        await rig.stop()
+        rig = await Rig(pw, folder).start()
+        rig.mine = True
+        r = await rig.until("() => { const t = E.tasks.find(t => /survey/.test(t.text)); return t && t.ended && !t.old ? [t.status, t.why, t.taken || 0] : null; }", 30)
+        pages = await rig.js("async b => (await chrome.tabs.query({})).filter(t => (t.url || '').startsWith(b)).length", base)
+        check("a survey that was cut off by closing the browser is not opened again, and the task says why", r and r[0] == "stopped" and "second time" in r[1] and r[2] == 0 and pages == 0, (r, pages))
+
         # ---- a task that hangs is started again; one that keeps hanging is given up
         await rig.js(RESET, [])
         await rig.js("u => { const t = E.create('Open ' + u + '/help.html. Wait 2 seconds. Read the headings', {where: 'new', name: 'Stuck'}); E.start(t); }", base)

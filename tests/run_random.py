@@ -9,8 +9,8 @@ from playwright.async_api import async_playwright
 from rig import Rig
 import surveys
 
-RUN = """async ([text, tabId, facts, answers, paid, kids]) => { E.limits('bypass'); E.set.ways = false; E.facts = facts; for (const [q, a] of answers) E.addAnswer(q, a); E.paidHere = async () => paid; let asked = 0; const qs = [];
-  const w = setInterval(() => { const t = E.tasks[0]; if (t && t.choice && t.choice.fields) { asked++; qs.push(...t.choice.fields.map(f => f.q)); t.choice.done({answers: t.choice.fields.map(f => ({q: f.q, key: f.key, a: (/a parent|any kids/i.test(f.q) && (f.options || []).find(o => (kids ? /^yes/i : /^no/i).test(o))) || (f.options || [])[2] || (f.options || [])[1] || (f.type === 'number' || /how many|number of|age/i.test(f.q) ? '3' : 'My own words'), keep: true}))}); } }, 200);
+RUN = """async ([text, tabId, facts, answers, paid, kids, home]) => { E.limits('bypass'); E.set.ways = false; E.facts = facts; for (const [q, a] of answers) E.addAnswer(q, a); E.paidHere = async () => paid; let asked = 0; const qs = [];
+  const w = setInterval(() => { const t = E.tasks[0]; if (t && t.choice && t.choice.fields) { asked++; qs.push(...t.choice.fields.map(f => f.q)); t.choice.done({answers: t.choice.fields.map(f => ({q: f.q, key: f.key, a: (/a parent|any kids/i.test(f.q) && (f.options || []).find(o => (kids ? /^yes/i : /^no/i).test(o))) || (f.options || [])[2] || (f.options || [])[1] || (f.type === 'number' || /how many|number of|age/i.test(f.q) ? String(home) : 'My own words'), keep: true}))}); } }, 200);
   const x = await E.run(text, {tabId, mode: 'fast', timeout: 3, interactive: true}); clearInterval(w); return {status: x.status, why: x.why, ms: x.ms, asked, qs}; }"""
 WORK = {"full": "Full time", "part": "Part time", "self": "Self-employed", "student": "Student", "unemployed": "Unemployed", "retired": "Retired", "home": "Homemaker"}
 SCHOOL = {"bachelor": "Bachelor's degree", "master": "Master's degree", "high": "High school", "secondary": "Secondary school", "primary": "Primary school", "phd": "Doctorate", "vocational": "Vocational training"}
@@ -46,7 +46,7 @@ async def main():
             if "panel" in sys.argv:
                 told = panel(me)
             try:
-                x = await asyncio.wait_for(rig.js(RUN, ["answer the survey and continue until it finishes", tab, facts, told, paid, me["children"]]), 75)
+                x = await asyncio.wait_for(rig.js(RUN, ["answer the survey and continue until it finishes", tab, facts, told, paid, me["children"], me["household"]]), 75)
             except Exception as e:
                 x = {"status": "no end", "why": repr(e)[:80], "ms": 75000, "asked": 0}
                 await rig.js("() => E.tasks.forEach(t => t.ended || E.stop(t))")

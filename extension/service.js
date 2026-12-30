@@ -141,8 +141,14 @@ function revive(t) {
   E.log(fresh, {t: 'note', text: 'Nothing happened for five minutes, so this is started again from the last saved point.'});
   E.takeUp(fresh).catch(e => E.trouble('restart', e));
 }
+// A survey cannot be opened a second time: its address is good for one visit. One that was cut off goes on only when its page still stands there untouched.
+async function surveyCut(t) {
+  const said = String(t.text || (t.steps[0] || {}).src || ''); if (!(t.forPay || (E.goOn && E.goOn(said)) || (E.paysFor && E.paysFor(t.url || '', '')))) return false;
+  const tab = t.tabId ? await chrome.tabs.get(t.tabId).catch(() => null) : null; return !tab || (t.taken || 0) > 0 || hostOf(tab.url || '') !== hostOf(t.url || tab.url || '');
+}
 // After a crash or a restart: everything that was running runs again. What keeps breaking at one place is left for the person.
-function comeBack(t) {
+async function comeBack(t) {
+  if (await surveyCut(t)) { (t.steps[t.i] || {}).state = 'failed'; t.begun = 1; return endTask(t, 'stopped', 'The browser was closed in the middle of this survey. A survey cannot be opened a second time, so start a new one from your list'); }
   t.backs = (t.backs || []).filter(x => Date.now() - x.at < 2 * HOUR);
   if (t.backs.filter(x => x.count === t.count).length >= 4 && !mayWait(t) && t.i < t.steps.length - 1) { const s = t.steps[t.i]; s.state = 'failed'; t.i++; t.backs = []; E.log(t, {t: 'note', text: 'It was cut off four times at \u201c' + s.text + '\u201d, so I go on with the next step.'}); }
   else if (t.backs.filter(x => x.count === t.count).length >= 4 && !mayWait(t)) { t.begun = 1; const why = 'It was cut off four times at the same place: ' + ((t.steps[t.i] || {}).text || t.name); (t.steps[t.i] || {}).state = 'failed'; return endTask(t, 'failed', why); }

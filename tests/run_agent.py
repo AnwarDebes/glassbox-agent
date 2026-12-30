@@ -126,7 +126,11 @@ async def main():
                 for i, q in enumerate(now["fields"]):
                     answer = {"Do you drive your own car?": "Yes", "Overall, how would you rate our service?": "Good", "My last order arrived on time.": "Mostly agree", "Which of these do you own? Tick every one that applies.": "Laptop"}.get(q, "Longer opening hours")
                     f = panel.locator(f'#tasks .ask [data-field="{i}"]')
-                    await (f.select_option(answer) if await f.evaluate("e => e.tagName") == "SELECT" else f.fill(answer))
+                    tag = await f.evaluate("e => e.tagName")
+                    if tag == "FIELDSET":  # one button for each choice
+                        await f.locator("[data-pick]", has_text=answer).first.click()
+                    else:
+                        await (f.select_option(answer) if tag == "SELECT" else f.fill(answer))
                 await panel.dispatch_event("#tasks .ask [data-act=answers]" if now["fields"] else "#tasks .ask [data-act=choose] >> nth=0", "click")
                 await until(panel, lambda t: t["status"] != "needs-you", 5)
             await asyncio.sleep(0.05)
